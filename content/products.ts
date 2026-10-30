@@ -24,8 +24,8 @@ export const products: Product[] = [
       zh: ["追蹤已界定的話題、品牌及競爭對手", "把提及內容歸納成主題並附情緒觀察", "草擬附證據連結的洞察簡報", "標示討論急升情況供分析師審閱"],
     },
     exclusions: {
-      en: ["Private groups or messages", "Measuring how AI assistants answer questions (that is AISO)", "Replying to or engaging with posts"],
-      zh: ["私人群組或訊息", "量度 AI 助手如何回答問題（屬 AISO 範圍）", "回覆或互動貼文"],
+      en: ["Private groups or messages", "Measuring how AI assistants answer questions (that is GEO)", "Replying to or engaging with posts"],
+      zh: ["私人群組或訊息", "量度 AI 助手如何回答問題（屬 GEO 範圍）", "回覆或互動貼文"],
     },
     dependencies: {
       en: ["Source coverage available through the licensed listening provider", "Agreed keyword and competitor set", "Analyst time for review"],
@@ -39,8 +39,8 @@ export const products: Product[] = [
       { title: { en: "Analyst sign-off", zh: "分析師確認" }, copy: { en: "An analyst checks, edits and prioritises before sharing.", zh: "分析師檢查、修改及排序後才發出。" } },
     ],
     distinction: {
-      en: "Social Listening measures what people say in public conversation. It is a different dataset from AI-search answers, which AISO reviews.",
-      zh: "社交聆聽量度公開討論的內容，與 AISO 所檢視的 AI 搜尋答案屬不同資料。",
+      en: "Social Listening measures what people say in public conversation. It is a different dataset from AI-search answers, which GEO reviews.",
+      zh: "社交聆聽量度公開討論的內容，與 GEO 所檢視的 AI 搜尋答案屬不同資料。",
     },
     example: "intelligence",
     faqs: [
@@ -52,7 +52,7 @@ export const products: Product[] = [
   {
     id: "aiso",
     headlineAccent: { en: "and improvements", zh: "檢視與改善" },
-    name: "AISO — AI Search Operations",
+    name: "GEO — Generative Engine Optimization",
     descriptor: { en: "Defined AI-search review and improvements", zh: "具明確範圍的 AI 搜尋檢視與改善" },
     solution: "market-intelligence",
     availability: "discuss",
@@ -82,12 +82,12 @@ export const products: Product[] = [
       { title: { en: "Prioritise", zh: "排序" }, copy: { en: "A specialist decides which improvements to make first.", zh: "由專家決定先處理哪些改善。" } },
     ],
     distinction: {
-      en: "AISO reviews AI-assistant answers for defined questions. It does not measure social conversation, and it cannot promise how an assistant will answer.",
-      zh: "AISO 檢視 AI 助手就既定問題的答案，不量度社交討論，亦不能保證 AI 助手的回答方式。",
+      en: "GEO reviews AI-assistant answers for defined questions. It does not measure social conversation, and it cannot promise how an assistant will answer.",
+      zh: "GEO 檢視 AI 助手就既定問題的答案，不量度社交討論，亦不能保證 AI 助手的回答方式。",
     },
     example: "intelligence",
     faqs: [
-      { q: { en: "How does AISO relate to SEO?", zh: "AISO 與 SEO 有何關係？" }, a: { en: "AISO focuses on AI-generated answers; SEO focuses on search engines. The improvements often overlap — clear facts, structured pages and credible sources — so they are planned together in the SEO, GEO & AEO service.", zh: "AISO 聚焦於 AI 生成的答案，SEO 聚焦於搜尋引擎；兩者的改善方向常有重疊（清晰資料、結構化頁面、可信來源），因此會在 SEO、GEO 及 AEO 服務中一併規劃。" } },
+      { q: { en: "How does GEO relate to SEO?", zh: "GEO 與 SEO 有何關係？" }, a: { en: "GEO focuses on AI-generated answers; SEO focuses on search engines. The improvements often overlap — clear facts, structured pages and credible sources — so they are planned together in the SEO, GEO & AEO service.", zh: "GEO 聚焦於 AI 生成的答案，SEO 聚焦於搜尋引擎；兩者的改善方向常有重疊（清晰資料、結構化頁面、可信來源），因此會在 SEO、GEO 及 AEO 服務中一併規劃。" } },
     ],
     services: ["seo-aeo"],
   },

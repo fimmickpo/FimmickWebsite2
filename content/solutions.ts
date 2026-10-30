@@ -48,7 +48,7 @@ export const solutions: Solution[] = [
       zh: "一個品牌、最多三個競爭對手及一個市場，每月一份簡報，加一組 AI 搜尋問題。",
     },
     faqs: [
-      { q: { en: "Is AI-search visibility the same as social listening?", zh: "AI 搜尋曝光與社交聆聽是同一回事嗎？" }, a: { en: "No. Listening measures public conversation. AISO checks how AI assistants answer a defined set of questions. They use different data and are reported separately.", zh: "不是。社交聆聽量度公開討論；AISO 檢查 AI 助手如何回答一組已界定的問題。兩者資料來源不同，會分開報告。" } },
+      { q: { en: "Is AI-search visibility the same as social listening?", zh: "AI 搜尋曝光與社交聆聽是同一回事嗎？" }, a: { en: "No. Listening measures public conversation. GEO checks how AI assistants answer a defined set of questions. They use different data and are reported separately.", zh: "不是。社交聆聽量度公開討論；GEO 檢查 AI 助手如何回答一組已界定的問題。兩者資料來源不同，會分開報告。" } },
       { q: { en: "Which sources can you monitor?", zh: "可以監察哪些來源？" }, a: { en: "Only sources that are permitted for the engagement — typically public platforms available through licensed tools, or exports you supply. We confirm coverage before starting.", zh: "只限合作範圍內獲准使用的來源，一般是透過授權工具取得的公開平台資料，或由你提供的匯出檔。開始前會先確認覆蓋範圍。" } },
       { q: { en: "Do you guarantee a ranking in AI answers?", zh: "你們會保證 AI 答案中的排名嗎？" }, a: { en: "No one can guarantee how an AI assistant will answer. We define the questions, record the answers on a date and recommend improvements you can act on.", zh: "沒有人能保證 AI 助手會如何回答。我們會界定問題、按日期記錄答案，並提出你可以執行的改善建議。" } },
     ],

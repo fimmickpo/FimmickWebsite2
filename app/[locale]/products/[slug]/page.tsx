@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { href, t, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
-import { paths } from "@/lib/routes";
+import { paths, productSlug } from "@/lib/routes";
 import { products } from "@/content/products";
 import { solutionById } from "@/content/solutions";
 import { ui } from "@/content/ui";
@@ -17,10 +17,10 @@ import { CaseCards, EnquirySection, ExampleBlock, FlowStrip, IndustryCards, Rela
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return localeSlugParams(products.map((p) => p.id));
+  return localeSlugParams(products.map((p) => productSlug(p.id)));
 }
 
-const find = (slug: string) => products.find((p) => p.id === slug);
+const find = (slug: string) => products.find((p) => productSlug(p.id) === slug);
 
 export async function generateMetadata({ params }: SlugParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
