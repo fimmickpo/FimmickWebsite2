@@ -1,10 +1,17 @@
-import { canonicalOrigin } from "@/lib/env";
-
 /** llmstxt.org: H1, blockquote summary, then sections of markdown links. */
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
-export function GET() {
-  const origin = canonicalOrigin;
+/** Host that served this request, so links resolve on that deployment. */
+function requestOrigin(request: Request): string {
+  const url = new URL(request.url);
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host"))?.split(",")[0]?.trim();
+  if (!host) return url.origin;
+  const proto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() || url.protocol.replace(/:$/, "");
+  return `${proto}://${host}`;
+}
+
+export function GET(request: Request) {
+  const origin = requestOrigin(request);
   const body = `# FIMMICK
 
 > AI solutions for the AI age. FIMMICK builds AI products for marketing and sales work in Hong Kong: helping businesses get found by AI search, draft on-brand content, and follow up enquiries. Your team approves the work.
@@ -29,6 +36,9 @@ export function GET() {
 `;
 
   return new Response(body, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      Vary: "Host, X-Forwarded-Host, X-Forwarded-Proto",
+    },
   });
 }
