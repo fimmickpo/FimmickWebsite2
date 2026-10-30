@@ -41,8 +41,8 @@ export const cases: CaseStudy[] = [
     publicationBasis: { en: "FIMMICK’s own operating experience, described by the company.", zh: "由 FIMMICK 描述的自身營運經驗。" },
     period: { en: "2024 onwards (company timeline)", zh: "2024 年起（公司發展時間線）" },
     context: {
-      en: "Founded in Hong Kong in 2008, FIMMICK spent years running campaigns, content, CRM, social and reporting work for brands. From 2024 the company began turning its own recurring delivery work into configured AI workflows.",
-      zh: "FIMMICK 於 2008 年在香港成立，多年來為品牌處理宣傳、內容、CRM、社交及報告工作。由 2024 年起，公司開始把自身的經常性交付工作轉化為已配置的 AI 流程。",
+      en: "FIMMICK spent years running campaigns, content, CRM, social and reporting work for brands. From 2024 the company began turning its own recurring delivery work into configured AI workflows.",
+      zh: "FIMMICK 多年來為品牌處理宣傳、內容、CRM、社交及報告工作。由 2024 年起，公司開始把自身的經常性交付工作轉化為已配置的 AI 流程。",
     },
     problem: {
       en: "Research, content preparation, reporting and follow-up were repeated by hand for every client, and quality depended on who happened to do the work.",

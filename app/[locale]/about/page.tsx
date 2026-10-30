@@ -12,8 +12,8 @@ import { EnquirySection } from "@/components/blocks";
 const copy = {
   title: { en: "About FIMMICK", zh: "關於 FIMMICK" },
   lead: {
-    en: "FIMMICK started in Hong Kong in 2008 as a digital agency. Today it is an Agentic AI platform and business-solutions company: products for defined business jobs, transformation and specialist services, and an ecosystem it has built along the way.",
-    zh: "FIMMICK 於 2008 年在香港以數碼代理起步。今天，它是一家企業 AI 智能體平台與業務解決方案公司：提供針對明確業務工作的產品、轉型及專業服務，以及一路建立的生態系統。",
+    en: "FIMMICK started in Hong Kong as a digital agency. Today it is an Agentic AI platform and business-solutions company: products for defined business jobs, transformation and specialist services, and an ecosystem it has built along the way.",
+    zh: "FIMMICK 在香港以數碼代理起步。今天，它是一家企業 AI 智能體平台與業務解決方案公司：提供針對明確業務工作的產品、轉型及專業服務，以及一路建立的生態系統。",
   },
 };
 
@@ -51,8 +51,8 @@ export default async function AboutPage({ params }: LocaleParams) {
       </section>
       <section className="section section--surface">
         <div className="container">
-          <SectionHead eyebrow={en ? "Timeline" : zh("發展歷程", locale)} title={en ? "Eighteen years of digital work" : zh("十八年的數碼工作", locale)} />
-          <ol className="steps steps--row" style={{ ["--cols" as string]: "5" }}>
+          <SectionHead eyebrow={en ? "Timeline" : zh("發展歷程", locale)} title={en ? "From a digital agency to an AI platform" : zh("由數碼代理到 AI 平台", locale)} />
+          <ol className="steps steps--row" style={{ ["--cols" as string]: "4" }}>
             {timeline.map((m) => (
               <li key={m.year}>
                 <p className="number-tag" style={{ fontSize: "1.1rem" }}>{m.year}</p>

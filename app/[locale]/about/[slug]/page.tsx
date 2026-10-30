@@ -65,7 +65,7 @@ function Body({ slug, locale }: { slug: AboutPage; locale: Locale }) {
       <>
         <section className="section">
           <div className="container">
-            <ol className="steps steps--row" style={{ ["--cols" as string]: "5" }}>
+            <ol className="steps steps--row" style={{ ["--cols" as string]: "4" }}>
               {timeline.map((m) => (
                 <li key={m.year}>
                   <p className="number-tag" style={{ fontSize: "1.1rem" }}>{m.year}</p>

@@ -101,7 +101,6 @@ export function organizationJsonLd() {
     name: company.name,
     url: canonicalOrigin,
     logo: `${canonicalOrigin}/brand/fimmick-logo.png`,
-    foundingDate: String(company.founded),
     email: company.generalEmail,
     sameAs: company.social.map((s) => s.url),
     contactPoint: { "@type": "ContactPoint", telephone: "+852-3622-5388", contactType: "sales", email: company.email },
