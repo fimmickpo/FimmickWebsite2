@@ -7,9 +7,9 @@ test.describe("language switch", () => {
   const traditional = (page: Page) => page.locator(".utility-bar .lang-switch a[hreflang='zh-Hant-HK']");
 
   test("keeps the hash, with and without a query", async ({ page }) => {
-    await page.goto("/en/platform#how-it-works");
+    await page.goto("/en/platform/creative-studio#how-it-works");
     await traditional(page).click();
-    await expect(page).toHaveURL(/\/zh-hant\/platform#how-it-works$/);
+    await expect(page).toHaveURL(/\/zh-hant\/platform\/creative-studio#how-it-works$/);
 
     await page.goto("/en/contact?intent=service&service=seo-aeo#form");
     await traditional(page).click();

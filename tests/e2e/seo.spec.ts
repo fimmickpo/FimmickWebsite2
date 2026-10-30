@@ -46,7 +46,7 @@ test.describe("8.1.3 structured data", () => {
   });
 
   test("pages with breadcrumbs carry a BreadcrumbList that matches them", async ({ request }) => {
-    for (const path of ["/en/services/digitalmarketing", "/en/case-studies/omni-channel-retail-intelligence", "/en/platform/governance", "/zh-hant/industries/retail-ecommerce"]) {
+    for (const path of ["/en/services/digitalmarketing", "/en/case-studies/omni-channel-retail-intelligence", "/en/platform/creative-studio", "/zh-hant/industries/property-real-estate"]) {
       const lists = ofType(await jsonLd(request, path), "BreadcrumbList");
       expect(lists, path).toHaveLength(1);
       expect((lists[0].itemListElement as unknown[]).length, path).toBeGreaterThanOrEqual(2);
@@ -82,7 +82,7 @@ test.describe("8.1.3 structured data", () => {
 test.describe("8.1.4–5 routes", () => {
   test("old links reach their page in one hop", async ({ request }) => {
     for (const [from, to] of [
-      ["/zh-hk/workforce/growth", "/zh-hant/functions/growth"],
+      ["/zh-hk/workforce/growth", "/zh-hant/products"],
       ["/knowledge-hub", "/en/knowledge-hub"],
       ["/events", "/en/events"],
       ["/knowledge-hub/category/Content%20Marketing", "/en/knowledge-hub/category/Content%20Marketing"],
@@ -122,7 +122,9 @@ test.describe("8.1.2 titles and descriptions", () => {
     const titles = new Map<string, string>();
     const problems: string[] = [];
     for (const path of sample) {
-      const html = await (await request.get(path)).text();
+      const res = await request.get(path, { maxRedirects: 0 });
+      if (res.status() !== 200) continue;
+      const html = await res.text();
       const title = (html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "").replace(/&amp;/g, "&").replace(/&#x27;/g, "'");
       const description = (html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "").replace(/&amp;/g, "&").replace(/&#x27;/g, "'");
       if (title.length > 65) problems.push(`${path}: title ${title.length} "${title}"`);

@@ -41,10 +41,10 @@ test("home renders its hero and sample card, with working navigation", async ({ 
   expect(problems).toEqual([]);
 });
 
-test("platform lists its editorial rows", async ({ page }) => {
-  await page.goto("/en/platform");
+test("a platform capability page renders its headline", async ({ page }) => {
+  await page.goto("/en/platform/creative-studio");
   await expect(page.locator("h1")).toBeVisible();
-  expect(await page.locator(".editorial-row").count()).toBeGreaterThanOrEqual(10);
+  await expect(page).toHaveURL(/\/en\/platform\/creative-studio$/);
 });
 
 test("the services filter narrows the list in place", async ({ page }) => {

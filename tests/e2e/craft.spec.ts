@@ -146,7 +146,7 @@ test.describe("1.3 lazily rendered bands keep a stable document height", () => {
   }
   for (const [path, width, height, budget] of [
     ["/en", 390, 844, 400], ["/zh-hant", 390, 844, 400], ["/en", 1440, 900, 150], ["/zh-hant", 1440, 900, 150],
-    ["/en/platform", 390, 844, 0], ["/en/platform", 1440, 900, 0], ["/en/services", 390, 844, 0], ["/en/services", 1440, 900, 0],
+    ["/en/platform/creative-studio", 390, 844, 0], ["/en/platform/creative-studio", 1440, 900, 0], ["/en/services", 390, 844, 0], ["/en/services", 1440, 900, 0],
   ] as const) {
     test(`${path} at ${width}px drifts at most ${budget}px on the first scroll`, async ({ page }) => {
       await page.setViewportSize({ width, height });
@@ -277,10 +277,10 @@ test.describe("1.5 drawer and route-change coordination", () => {
       () =>
         new Promise<string>((resolve) => {
           const tick = () => {
-            if (location.pathname === "/en/platform") resolve(getComputedStyle(document.querySelector(".site-header")!).transform);
+            if (location.pathname === "/en/services") resolve(getComputedStyle(document.querySelector(".site-header")!).transform);
             else requestAnimationFrame(tick);
           };
-          (document.querySelector('a[href="/en/platform"]') as HTMLElement).click();
+          (document.querySelector('a[href="/en/services"]') as HTMLElement).click();
           requestAnimationFrame(tick);
         }),
     );
@@ -404,11 +404,11 @@ test.describe("1.7 icons, titles, archive banner, leadership", () => {
     await expect(page.locator(".archive-banner")).toHaveCount(1);
   });
 
-  test("the leadership page has no pending-approval note and shows a context photograph", async ({ page }) => {
+  test("about subpages redirect to the about page", async ({ page }) => {
     await page.goto("/en/about/team");
+    await expect(page).toHaveURL(/\/en\/about$/);
     await expect(page.getByText(/will be added once they are approved/)).toHaveCount(0);
-    await expect(page.locator("main figure.photo")).toHaveCount(1);
     await page.goto("/zh-hant/about/team");
-    await expect(page.getByText(/獲批准公開後會在此加入/)).toHaveCount(0);
+    await expect(page).toHaveURL(/\/zh-hant\/about$/);
   });
 });

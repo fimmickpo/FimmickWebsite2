@@ -15,7 +15,7 @@ import { casesFor } from "@/content/relations";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
 import { CaseCards, EnquirySection, FlowStrip, IndustryCards, ProductCards, RelatedSection } from "@/components/blocks";
 
-/** No /services detail page: the canonical overview is /ai-transformation. */
+/** No detail route. /services/ai-transformation redirects to /products. */
 const detailServices = services.filter((s) => !s.canonicalPath);
 
 export const dynamicParams = false;

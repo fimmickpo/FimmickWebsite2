@@ -42,25 +42,33 @@ test.describe("routes, redirects and indexing", () => {
     }
   });
 
-  test("workforce and service transformation URLs are no longer redirects", async ({ request }) => {
+  test("ai-transformation URLs redirect straight to products", async ({ request }) => {
     const paths = [
-      "/workforce",
-      "/workforce/cx",
-      "/workforce/executive",
-      "/workforce/expansion",
-      "/workforce/finance",
-      "/workforce/growth",
-      "/workforce/hr",
-      "/workforce/operations",
+      "/ai-transformation",
+      "/ai-transformation/ai-readiness-maturity",
+      "/ai-transformation/governance-adoption",
+      "/ai-transformation/strategy-roadmap",
+      "/ai-transformation/workflow-agent-design",
       "/services/ai-transformation",
     ];
     for (const locale of ["en", "zh-hant", "zh-hans"]) {
       for (const path of paths) {
         const url = `/${locale}${path}`;
         const res = await request.get(url, { maxRedirects: 0 });
-        expect(res.status(), url).toBe(404);
-        expect(res.headers()["location"], url).toBeUndefined();
+        expect(res.status(), url).toBe(308);
+        expect(new URL(res.headers().location, "http://x").pathname, url).toBe(`/${locale}/products`);
+        expect((await request.get(`/${locale}/products`, { maxRedirects: 0 })).status(), url).toBe(200);
       }
+    }
+    for (const [from, to] of [
+      ["/zh-hk/services/ai-transformation", "/zh-hant/products"],
+      ["/zh-cn/ai-transformation", "/zh-hans/products"],
+      ["/zh-hk/ai-transformation/strategy-roadmap", "/zh-hant/products"],
+      ["/zh-hk/workforce/growth", "/zh-hant/products"],
+    ] as const) {
+      const res = await request.get(from, { maxRedirects: 0 });
+      expect(res.status(), from).toBe(308);
+      expect(new URL(res.headers().location, "http://x").pathname, from).toBe(to);
     }
   });
 
@@ -309,7 +317,7 @@ test.describe("locale continuity and media", () => {
   });
 
   test("photographs are labelled as illustrative and described", async ({ page }) => {
-    for (const path of ["/en", "/zh-hant", "/en/industries/hospitality-travel"]) {
+    for (const path of ["/en", "/zh-hant", "/en/industries/property-real-estate"]) {
       await page.goto(path);
       const labelled = page.locator("figure.photo:has(.photo__label)");
       expect(await labelled.count(), path).toBeGreaterThan(0);

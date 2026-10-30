@@ -9,8 +9,6 @@ test.beforeEach(async ({ page }) => {
 for (const { path, rows } of [
   { path: "/en/services", rows: 16 },
   { path: "/en/products", rows: 6 },
-  { path: "/en/functions", rows: 7 },
-  { path: "/en/platform", rows: 0 },
 ]) {
   test(`${path}: editorial rows, no card grid, the row link is named by its headline`, async ({ page }) => {
     await page.goto(path);
@@ -28,11 +26,9 @@ for (const { path, rows } of [
   });
 }
 
-test("products and functions name what the link opens", async ({ page }) => {
+test("products name what the link opens", async ({ page }) => {
   await page.goto("/en/products");
   await expect(page.locator(".editorial-row__cue").first()).toHaveText(/How it works/);
-  await page.goto("/en/functions");
-  await expect(page.locator(".editorial-row__cue").first()).toHaveText(/See the workflows/);
 });
 
 test("the services filter works in place: no server round trip, URL kept in step", async ({ page }) => {

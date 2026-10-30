@@ -118,7 +118,7 @@ test.describe("4.2 mega menu", () => {
   });
 
   test("a link to the current page closes the panel", async ({ page }) => {
-    await page.goto("/en/platform");
+    await page.goto("/en/services");
     const trigger = page.locator(".pillar-trigger").first();
     await trigger.click();
     await page.locator(".mega:not([hidden]) .mega-overview a").click();

@@ -3,8 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 /** Award pass 2, Phase 3: headlines, hero and disclaimers. */
 
 test("inner-page headlines carry the editorial accent", async ({ page }) => {
-  await page.goto("/en/platform");
-  await expect(page.locator("h1 em.accent")).toHaveText("One workflow you can run.");
+  await page.goto("/en/platform/creative-studio");
+  await expect(page.locator("h1 em.accent")).toHaveText("Keep the brand human.");
   await page.goto("/en/services/digitalmarketing");
   await expect(page.locator("h1")).toHaveText("Campaigns that run as one system");
   await expect(page.locator("h1 em.accent")).toHaveText("as one system");
@@ -88,7 +88,7 @@ test("case pages read job, what changed, who decided, now offered as", async ({ 
 });
 
 test("detail-page heroes say each thing once (headline and lead appear once in main)", async ({ page }) => {
-  for (const path of ["/en/solutions/market-intelligence", "/en/products/social-listening", "/en/services/digitalmarketing", "/en/industries/retail-ecommerce"]) {
+  for (const path of ["/en/solutions/content-production", "/en/products/social-listening", "/en/services/digitalmarketing", "/en/industries/property-real-estate"]) {
     await page.goto(path);
     const repeats = await page.locator("main").evaluate((main) => {
       const norm = (s: string | null) => (s ?? "").replace(/\s+/g, " ").trim();

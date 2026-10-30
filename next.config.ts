@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
-import { localeMoves, type LegacyMove } from "./lib/redirects";
+import { activeCutoverRedirects } from "./lib/cutover-redirects";
+import { localeMoves } from "./lib/redirects";
 
 /** Knowledge-hub articles whose "en" record is Chinese text: they live under zh-hant (8.1.1). */
 const chineseArticles = (
@@ -11,27 +12,6 @@ const chineseArticles = (
   .map((a) => a.slug);
 /** Moved pages; the two retired case studies answer 410 from their own route instead. */
 const moved = localeMoves.filter((move) => !move.gone);
-
-/**
- * Path pairs whose en / zh-hant / zh-hans HTTP redirects are removed.
- * Direction does not matter: a move either way is dropped. Nine paths × three
- * locales = 27. zh-hk / zh-cn combined rules and in-article link rewrites stay.
- */
-const droppedLocaleRedirect = (move: Pick<LegacyMove, "from" | "to">) => {
-  const stems = ["", "/cx", "/executive", "/expansion", "/finance", "/growth", "/hr", "/operations"];
-  const pairs: [string, string][] = [
-    ...stems.map((stem): [string, string] => [`/functions${stem}`, `/workforce${stem}`]),
-    ["/ai-transformation", "/services/ai-transformation"],
-  ];
-  return pairs.some(([a, b]) => (move.from === a && move.to === b) || (move.from === b && move.to === a));
-};
-
-const droppedMoves = moved.filter(droppedLocaleRedirect);
-if (droppedMoves.length !== 9) {
-  throw new Error(
-    `Expected 9 legacy moves to drop (27 locale redirects); found ${droppedMoves.length}: ${droppedMoves.map((move) => `${move.from} -> ${move.to}`).join(", ")}`,
-  );
-}
 
 const indexable = process.env.SITE_ENV === "production";
 
@@ -74,22 +54,34 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    const moves = moved.filter((move) => !droppedLocaleRedirect(move)).map((move) => ({
-      source: `/:locale(en|zh-hant|zh-hans)${move.from}`,
-      destination: `/:locale${move.to}`,
-      permanent: true,
-    }));
+    const prefix = activeCutoverRedirects("prefix");
+    const locale = activeCutoverRedirects("locale");
+    const prelocale = activeCutoverRedirects("prelocale");
+    // /ai-workshop still goes to /workshop until /seminars exists. The specific
+    // zh-hk / zh-cn copies stay ahead of the prefix catch-alls so they do not
+    // chain through /:loc/ai-workshop.
+    const workshopCovered = [...prefix, ...locale].some((rule) => rule.source.endsWith("/ai-workshop"));
+    const workshop = moved.find((move) => move.from === "/ai-workshop");
+    const workshopPrefix = workshop && !workshopCovered
+      ? [
+          { source: `/zh-hk${workshop.from}`, destination: `/zh-hant${workshop.to}`, permanent: true as const },
+          { source: `/zh-cn${workshop.from}`, destination: `/zh-hans${workshop.to}`, permanent: true as const },
+        ]
+      : [];
+    const workshopLocale = workshop && !workshopCovered
+      ? [{ source: `/:locale(en|zh-hant|zh-hans)${workshop.from}`, destination: `/:locale${workshop.to}`, permanent: true as const }]
+      : [];
+    const events = prelocale.find((rule) => rule.source === "/events");
+    const eventSlug = prelocale.find((rule) => rule.source === "/events/:slug");
     // Rules run in order and the first match wins, so the specific single-hop rules come first and
     // no old link takes two redirects to reach its page (8.1.5).
     return [
       // Root follows production behaviour (language home). Temporary so a
       // future language-negotiation decision is not cached by clients.
       { source: "/", destination: "/en", permanent: false },
-      // An old locale prefix on a moved path goes straight to the final URL.
-      ...moved.flatMap((move) => [
-        { source: `/zh-hk${move.from}`, destination: `/zh-hant${move.to}`, permanent: true },
-        { source: `/zh-cn${move.from}`, destination: `/zh-hans${move.to}`, permanent: true },
-      ]),
+      // zh-hk / zh-cn copies of the cutover map, final URL in one hop, before the catch-alls.
+      ...prefix,
+      ...workshopPrefix,
       // Chinese articles: the /en URL and the old prefix-less URL go straight to zh-hant (308).
       ...chineseArticles.flatMap((slug) => [
         { source: `/en/knowledge-hub/${slug}`, destination: `/zh-hant/knowledge-hub/${slug}`, permanent: true },
@@ -108,11 +100,12 @@ const nextConfig: NextConfig = {
       { source: "/zh-cn/:path*", destination: "/zh-hans/:path*", permanent: true },
       // Pre-locale WordPress URLs still linked from old material.
       { source: "/knowledge-hub", destination: "/en/knowledge-hub", permanent: true },
-      { source: "/events", destination: "/en/events", permanent: true },
+      { source: "/events", destination: events?.destination ?? "/en/events", permanent: true },
       { source: "/knowledge-hub/category/:category", destination: "/en/knowledge-hub/category/:category", permanent: true },
-      { source: "/events/:slug", destination: "/en/events/:slug", permanent: true },
+      { source: "/events/:slug", destination: eventSlug?.destination ?? "/en/events/:slug", permanent: true },
       { source: "/knowledge-hub/:slug", destination: "/en/knowledge-hub/:slug", permanent: true },
-      ...moves,
+      ...locale,
+      ...workshopLocale,
     ];
   },
 };
