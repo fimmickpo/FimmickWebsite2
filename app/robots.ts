@@ -1,17 +1,15 @@
 import type { MetadataRoute } from "next";
-import { canonicalOrigin } from "@/lib/env";
 
 /**
  * Crawl policy.
  *
  * The live production deployment does not set SITE_ENV, so that variable cannot
- * be the only gate (it currently ships `Disallow: /`). A Vercel production
- * deployment sets VERCEL_ENV=production; preview sets VERCEL_ENV=preview, and a
- * local build sets neither, so both still disallow everything.
+ * be the only gate. A Vercel production deployment sets VERCEL_ENV=production;
+ * preview sets VERCEL_ENV=preview, and a local build sets neither, so both
+ * still disallow everything.
  *
- * SITE_ENV=production is still honoured. CI and the release check build with it
- * and assert an allow-list robots.txt, and this change cannot add an env var
- * to that workflow.
+ * SITE_ENV=production is still honoured. CI builds with it. The Sitemap line
+ * is omitted until domain cutover: the sitemap lists another host's URLs.
  *
  * Allowed builds crawl the public site and disallow `/api/` — the only private
  * route. There is no admin, draft, or preview path.
@@ -21,14 +19,27 @@ const AI_AND_SEARCH_CRAWLERS = [
   "OAI-SearchBot",
   "ChatGPT-User",
   "ClaudeBot",
-  "Claude-Web",
-  "anthropic-ai",
+  "Claude-SearchBot",
+  "Claude-User",
   "PerplexityBot",
-  "Google-Extended",
+  "Perplexity-User",
   "Googlebot",
+  "Google-Extended",
   "Bingbot",
+  "Applebot",
   "Applebot-Extended",
+  "Amazonbot",
+  "Meta-ExternalAgent",
+  "Meta-ExternalFetcher",
+  "MistralAI-User",
+  "DuckAssistBot",
+  "YouBot",
+  "cohere-ai",
   "CCBot",
+  "Bytespider",
+  "LinkedInBot",
+  "Twitterbot",
+  "FacebookBot",
 ];
 
 function allowCrawling(): boolean {
@@ -43,6 +54,5 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", ...rule },
       { userAgent: AI_AND_SEARCH_CRAWLERS, ...rule },
     ],
-    sitemap: `${canonicalOrigin}/sitemap.xml`,
   };
 }
