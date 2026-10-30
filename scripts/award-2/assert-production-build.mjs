@@ -6,9 +6,9 @@
  *
  *   SITE_ENV=production npx next build && node scripts/award-2/assert-production-build.mjs
  *
- * Checks: robots.txt allows crawling and names the sitemap; no prerendered page carries a noindex
- * robots meta (404 and error pages excepted); no header rule sends X-Robots-Tag; /en, /zh-hant and
- * /zh-hans carry self-canonicals on https://www.fimmick.com.
+ * Checks: robots.txt allows crawling (`User-Agent: *`, `Allow: /`, `Disallow: /api/`); no prerendered
+ * page carries a noindex robots meta (404 and error pages excepted); no header rule sends
+ * X-Robots-Tag; /en, /zh-hant and /zh-hans carry self-canonicals on https://www.fimmick.com.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -25,11 +25,12 @@ if (!fs.existsSync(app)) {
   process.exit(2);
 }
 
-// robots.txt
+// robots.txt. The Sitemap line is omitted until the 9 Nov domain cutover; the sitemap
+// check comes back on the cutover branch.
 const robots = fs.existsSync(path.join(app, "robots.txt.body")) ? fs.readFileSync(path.join(app, "robots.txt.body"), "utf8") : "";
 if (!/^Allow: \/$/m.test(robots)) fail("robots.txt has no `Allow: /` (is SITE_ENV=production set for this build?)");
 if (/^Disallow: \/$/m.test(robots)) fail("robots.txt disallows everything");
-if (!/^Sitemap: https:\/\/www\.fimmick\.com\/sitemap\.xml$/m.test(robots)) fail("robots.txt has no `Sitemap:` line for the production origin");
+if (!/^User-Agent: \*\nAllow: \/\nDisallow: \/api\/$/m.test(robots)) fail("robots.txt has no `User-Agent: *` group with `Allow: /` and `Disallow: /api/`");
 
 // Header rules
 const manifest = fs.readFileSync(path.join(root, ".next", "routes-manifest.json"), "utf8");
@@ -64,4 +65,4 @@ if (failures.length) {
   console.error(`Production build check FAILED (${failures.length}):\n- ${shown.join("\n- ")}${failures.length > shown.length ? `\n- … ${failures.length - shown.length} more` : ""}`);
   process.exit(1);
 }
-console.log(`Production build check passed: robots allows crawling with a sitemap, ${pages} prerendered pages without noindex, no X-Robots-Tag rule, self-canonicals on /en, /zh-hant, /zh-hans.`);
+console.log(`Production build check passed: robots allows crawling, ${pages} prerendered pages without noindex, no X-Robots-Tag rule, self-canonicals on /en, /zh-hant, /zh-hans.`);
