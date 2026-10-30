@@ -16,11 +16,12 @@ export const sections = {
  * and photographs first; detailed explanations live on the destination pages.
  */
 export const cinema = {
-  /** Visible line under the homepage headline. */
+  /** Visible line under the homepage headline. Simplified is Tess's copy, not a hans conversion. */
   heroSubhead: {
     en: "AI products for the work that wins customers.",
-    zh: "為你贏客嘅工作而設嘅 AI 產品。",
+    zh: "為贏得客戶的關鍵工作而設的 AI 產品。",
   } as L,
+  heroSubheadHans: "为赢得客户的关键工作而设的 AI 产品。",
   /** Search description. Kept longer than the subhead so it stays within the 70–160 character rule. */
   heroBody: {
     en: "Insight briefs, launch content, enquiry replies and page updates — drafted from your approved facts, reviewed by a named person, exported with a record.",
