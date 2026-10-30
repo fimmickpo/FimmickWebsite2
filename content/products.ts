@@ -52,7 +52,7 @@ export const products: Product[] = [
   {
     id: "aiso",
     headlineAccent: { en: "and improvements", zh: "檢視與改善" },
-    name: "GEO — Generative Engine Optimization",
+    name: "GEO — Generative Engine Optimisation",
     descriptor: { en: "Defined AI-search review and improvements", zh: "具明確範圍的 AI 搜尋檢視與改善" },
     solution: "market-intelligence",
     availability: "discuss",
@@ -87,7 +87,7 @@ export const products: Product[] = [
     },
     example: "intelligence",
     faqs: [
-      { q: { en: "How does GEO relate to SEO?", zh: "GEO 與 SEO 有何關係？" }, a: { en: "GEO focuses on AI-generated answers; SEO focuses on search engines. The improvements often overlap — clear facts, structured pages and credible sources — so they are planned together in the SEO, GEO & AEO service.", zh: "GEO 聚焦於 AI 生成的答案，SEO 聚焦於搜尋引擎；兩者的改善方向常有重疊（清晰資料、結構化頁面、可信來源），因此會在 SEO、GEO 及 AEO 服務中一併規劃。" } },
+      { id: "seo", q: { en: "How does GEO relate to SEO?", zh: "GEO 與 SEO 有何關係？" }, a: { en: "GEO focuses on AI-generated answers; SEO focuses on search engines. The improvements often overlap — clear facts, structured pages and credible sources — so they are planned together in the SEO, GEO & AEO service.", zh: "GEO 聚焦於 AI 生成的答案，SEO 聚焦於搜尋引擎；兩者的改善方向常有重疊（清晰資料、結構化頁面、可信來源），因此會在 SEO、GEO 及 AEO 服務中一併規劃。" } },
     ],
     services: ["seo-aeo"],
   },
