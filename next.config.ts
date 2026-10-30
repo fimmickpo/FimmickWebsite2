@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
-import { localeMoves } from "./lib/redirects";
+import { localeMoves, type LegacyMove } from "./lib/redirects";
 
 /** Knowledge-hub articles whose "en" record is Chinese text: they live under zh-hant (8.1.1). */
 const chineseArticles = (
@@ -11,6 +11,27 @@ const chineseArticles = (
   .map((a) => a.slug);
 /** Moved pages; the two retired case studies answer 410 from their own route instead. */
 const moved = localeMoves.filter((move) => !move.gone);
+
+/**
+ * Path pairs whose en / zh-hant / zh-hans HTTP redirects are removed.
+ * Direction does not matter: a move either way is dropped. Nine paths × three
+ * locales = 27. zh-hk / zh-cn combined rules and in-article link rewrites stay.
+ */
+const droppedLocaleRedirect = (move: Pick<LegacyMove, "from" | "to">) => {
+  const stems = ["", "/cx", "/executive", "/expansion", "/finance", "/growth", "/hr", "/operations"];
+  const pairs: [string, string][] = [
+    ...stems.map((stem): [string, string] => [`/functions${stem}`, `/workforce${stem}`]),
+    ["/ai-transformation", "/services/ai-transformation"],
+  ];
+  return pairs.some(([a, b]) => (move.from === a && move.to === b) || (move.from === b && move.to === a));
+};
+
+const droppedMoves = moved.filter(droppedLocaleRedirect);
+if (droppedMoves.length !== 9) {
+  throw new Error(
+    `Expected 9 legacy moves to drop (27 locale redirects); found ${droppedMoves.length}: ${droppedMoves.map((move) => `${move.from} -> ${move.to}`).join(", ")}`,
+  );
+}
 
 const indexable = process.env.SITE_ENV === "production";
 
@@ -53,7 +74,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    const moves = moved.map((move) => ({
+    const moves = moved.filter((move) => !droppedLocaleRedirect(move)).map((move) => ({
       source: `/:locale(en|zh-hant|zh-hans)${move.from}`,
       destination: `/:locale${move.to}`,
       permanent: true,

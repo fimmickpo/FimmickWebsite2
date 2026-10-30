@@ -15,7 +15,7 @@ import { casesFor } from "@/content/relations";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
 import { CaseCards, EnquirySection, FlowStrip, IndustryCards, ProductCards, RelatedSection } from "@/components/blocks";
 
-/** /services/ai-transformation permanently redirects to the transformation hub (next.config.ts). */
+/** No /services detail page: the canonical overview is /ai-transformation. */
 const detailServices = services.filter((s) => !s.canonicalPath);
 
 export const dynamicParams = false;

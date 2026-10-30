@@ -6,6 +6,9 @@
  * redirects, the legacy-article renderer uses them to rewrite old in-body
  * links, and `docs/redesign/route-migration.csv` is generated from them.
  * Paths are locale-neutral; they apply under `/en`, `/zh-hant` and `/zh-hans`.
+ * The workforce/functions pairs and `/services/ai-transformation` are not emitted
+ * as those three-locale HTTP redirects (next.config.ts). They still rewrite
+ * in-article links, and the zh-hk / zh-cn combined rules still use them.
  */
 export type LegacyMove = {
   from: string;

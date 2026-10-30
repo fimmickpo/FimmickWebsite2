@@ -28,10 +28,6 @@ test.describe("routes, redirects and indexing", () => {
   test("legacy URLs redirect to meaningful destinations without chains", async ({ request }) => {
     const cases: [string, string, number][] = [
       ["/", "/en", 307],
-      ["/en/workforce", "/en/functions", 308],
-      ["/en/workforce/cx", "/en/functions/cx", 308],
-      ["/zh-hans/workforce/finance", "/zh-hans/functions/finance", 308],
-      ["/zh-hant/services/ai-transformation", "/zh-hant/ai-transformation", 308],
       ["/en/ai-workshop", "/en/workshop", 308],
       ["/zh-hk/contact", "/zh-hant/contact", 308],
       ["/zh-cn/services", "/zh-hans/services", 308],
@@ -43,6 +39,28 @@ test.describe("routes, redirects and indexing", () => {
       expect(new URL(res.headers().location, "http://x").pathname, from).toBe(to);
       const final = await request.get(to, { maxRedirects: 0 });
       expect(final.status(), `${to} should not redirect again`).toBe(200);
+    }
+  });
+
+  test("workforce and service transformation URLs are no longer redirects", async ({ request }) => {
+    const paths = [
+      "/workforce",
+      "/workforce/cx",
+      "/workforce/executive",
+      "/workforce/expansion",
+      "/workforce/finance",
+      "/workforce/growth",
+      "/workforce/hr",
+      "/workforce/operations",
+      "/services/ai-transformation",
+    ];
+    for (const locale of ["en", "zh-hant", "zh-hans"]) {
+      for (const path of paths) {
+        const url = `/${locale}${path}`;
+        const res = await request.get(url, { maxRedirects: 0 });
+        expect(res.status(), url).toBe(404);
+        expect(res.headers()["location"], url).toBeUndefined();
+      }
     }
   });
 

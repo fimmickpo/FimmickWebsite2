@@ -12,6 +12,7 @@ import { cinema, hero, homeFaqs } from "@/content/home";
 import { contextQuery, parseContext } from "@/lib/intent";
 import { safeQueryForLocaleSwitch } from "@/lib/safe-query";
 import { localeMoves, resolveLegacyHref, resolveMove } from "@/lib/redirects";
+import nextConfig from "../../next.config";
 import { filterResources, articleIndex, hasEnglish, legacyEvents } from "@/lib/resources";
 import { guides } from "@/content/resources";
 import { publicPages } from "@/lib/pages";
@@ -137,6 +138,28 @@ describe("legacy route migration", () => {
       expect(resolveMove(move.to)).toBe(move.to);
     }
   });
+  it("does not emit the 27 en, zh-hant and zh-hans HTTP redirects", async () => {
+    const rules = await nextConfig.redirects!();
+    const pairs = [
+      ["/workforce", "/functions"],
+      ["/workforce/cx", "/functions/cx"],
+      ["/workforce/executive", "/functions/executive"],
+      ["/workforce/expansion", "/functions/expansion"],
+      ["/workforce/finance", "/functions/finance"],
+      ["/workforce/growth", "/functions/growth"],
+      ["/workforce/hr", "/functions/hr"],
+      ["/workforce/operations", "/functions/operations"],
+      ["/services/ai-transformation", "/ai-transformation"],
+    ] as const;
+    for (const [from, to] of pairs) {
+      expect(rules.some((rule) => rule.source === `/:locale(en|zh-hant|zh-hans)${from}` && rule.destination === `/:locale${to}`)).toBe(false);
+      expect(rules).toContainEqual({ source: `/zh-hk${from}`, destination: `/zh-hant${to}`, permanent: true });
+      expect(rules).toContainEqual({ source: `/zh-cn${from}`, destination: `/zh-hans${to}`, permanent: true });
+    }
+    const threeLocale = rules.filter((rule) => rule.source.includes("(en|zh-hant|zh-hans)"));
+    expect(threeLocale.some((rule) => /workforce|\/functions|ai-transformation/.test(rule.source))).toBe(false);
+  });
+
   it("rewrites old in-article links to current URLs", () => {
     expect(resolveLegacyHref("/workforce", "en")).toBe("/en/functions");
     expect(resolveLegacyHref("/workforce/cx", "zh-hant")).toBe("/zh-hant/functions/cx");
