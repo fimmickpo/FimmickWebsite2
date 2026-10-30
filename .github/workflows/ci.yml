@@ -9,9 +9,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  # Manual start. A push to this PR did not create a pull_request run, and this
-  # workflow had no other way to launch the quality gate on the current head.
-  workflow_dispatch:
 
 permissions:
   contents: read
