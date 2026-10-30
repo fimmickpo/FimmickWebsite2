@@ -26,12 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ...pageMetadata({
       locale,
       path: "/",
-      title: locale === "en" ? "FIMMICK — Agentic AI Platform & Business Solutions" : zh("FIMMICK — 企業 AI 智能體平台與業務解決方案", locale),
-      // The meta description is the visible hero body, so search results match the page.
+      title: locale === "en" ? "FIMMICK | AI solutions for the AI age" : zh("FIMMICK｜為 AI 時代而設的 AI 方案", locale),
       description: t(cinema.heroBody, locale),
       generatedImage: true,
     }),
-    title: { absolute: locale === "en" ? "FIMMICK — Agentic AI Platform & Business Solutions" : zh("FIMMICK — 企業 AI 智能體平台與業務解決方案", locale) },
+    title: { absolute: locale === "en" ? "FIMMICK | AI solutions for the AI age" : zh("FIMMICK｜為 AI 時代而設的 AI 方案", locale) },
   };
 }
 

@@ -14,7 +14,7 @@ test("inner-page headlines carry the editorial accent", async ({ page }) => {
 
 test("the hero states the idea, and its Chinese accent uses emphasis marks", async ({ page }) => {
   await page.goto("/en");
-  await expect(page.locator("h1")).toHaveText("AI prepares the work. Your people decide.");
+  await expect(page.locator("h1")).toHaveText("AI solutions for the AI age");
   await page.goto("/zh-hant");
   const emphasis = await page.locator("h1 em.accent").evaluate((el) => getComputedStyle(el).getPropertyValue("text-emphasis-style") || getComputedStyle(el).getPropertyValue("-webkit-text-emphasis-style"));
   expect(emphasis).toContain("dot");
@@ -42,12 +42,12 @@ async function lineTops(page: Page, selector: string, word: string) {
   }, word);
 }
 
-test("Chinese hero text never breaks inside a word at 390 px (決定, 批准)", async ({ page }) => {
+test("Chinese hero text never breaks inside a word at 390 px (時代, 產品)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/zh-hant");
   await page.waitForTimeout(1500);
-  expect(await lineTops(page, "h1", "決定")).toHaveLength(1);
-  expect(await lineTops(page, ".cine-hero__body", "批准")).toHaveLength(1);
+  expect(await lineTops(page, "h1", "時代")).toHaveLength(1);
+  expect(await lineTops(page, ".cine-hero__body", "產品")).toHaveLength(1);
 });
 
 test("the homepage carries one sample notice; 'Illustrative' and 'people decide' stay rare", async ({ page }) => {

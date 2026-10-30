@@ -50,7 +50,7 @@ export const ui = {
   modeRecorded: { en: "Recorded demonstration", zh: "錄製示範" },
   modeLive: { en: "Live product", zh: "實際產品" },
   reset: { en: "Reset example", zh: "重設示例" },
-  footerTagline: { en: "Agentic AI platform and business solutions. Hong Kong.", zh: "企業 AI 智能體平台與業務解決方案。香港。" },
+  footerTagline: { en: "AI solutions for the AI age", zh: "為 AI 時代而設的 AI 方案" },
   rights: { en: "All rights reserved.", zh: "版權所有。" },
   privacy: { en: "Privacy", zh: "私隱政策" },
   terms: { en: "Terms", zh: "條款" },

@@ -1,11 +1,10 @@
 import type { L } from "@/lib/i18n";
 
 export const hero = {
-  eyebrow: { en: "FIMMICK Agentic AI Platform", zh: "FIMMICK 企業 AI 智能體平台" } as L,
-  title: { en: "AI prepares the work. Your people decide.", zh: "AI 準備工作，由你的人決定。" } as L,
+  title: { en: "AI solutions for the AI age", zh: "為 AI 時代而設的 AI 方案" } as L,
   /** The title split for display: the accent part is set in the editorial face (zh: emphasis marks). */
-  titleLead: { en: "AI prepares the work.", zh: "AI 準備工作，" } as L,
-  titleAccent: { en: "Your people decide.", zh: "由你的人決定。" } as L,
+  titleLead: { en: "AI solutions for", zh: "為 AI 時代而設的 " } as L,
+  titleAccent: { en: "the AI age", zh: "AI 方案" } as L,
 };
 
 export const sections = {
@@ -17,6 +16,12 @@ export const sections = {
  * and photographs first; detailed explanations live on the destination pages.
  */
 export const cinema = {
+  /** Visible line under the homepage headline. */
+  heroSubhead: {
+    en: "AI products for the work that wins customers.",
+    zh: "為你贏客嘅工作而設嘅 AI 產品。",
+  } as L,
+  /** Search description. Kept longer than the subhead so it stays within the 70–160 character rule. */
   heroBody: {
     en: "Insight briefs, launch content, enquiry replies and page updates — drafted from your approved facts, reviewed by a named person, exported with a record.",
     zh: "AI 根據已確認的資料草擬，由指定的人審閱批准，匯出時連同紀錄。",

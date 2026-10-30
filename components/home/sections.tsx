@@ -55,9 +55,8 @@ export function CinematicHero({ locale }: P) {
   return (
     <section className="cine-hero" aria-labelledby="home-title">
       <div className="cine-hero__copy">
-        <p className="eyebrow">{t(hero.eyebrow, locale)}</p>
         <Headline as="h1" id="home-title" className="cine-hero__title" text={`${t(hero.titleLead, locale)}${locale === "en" ? " " : ""}${t(hero.titleAccent, locale)}`} accent={t(hero.titleAccent, locale)} split />
-        <p className="cine-hero__body">{t(cinema.heroBody, locale)}</p>
+        <p className="cine-hero__body">{t(cinema.heroSubhead, locale)}</p>
         <div className="btn-row">
           <LinkButton to={href(locale, "/solutions")}>{t(ui.exploreSolutions, locale)}</LinkButton>
           <LinkButton to={href(locale, "/contact?intent=demo")} variant="ghost">
