@@ -19,17 +19,20 @@
 }
 .cine-hero__title { font-size: var(--fs-cine); line-height: 0.98; letter-spacing: -0.045em; max-width: 11ch; }
 .cine-hero__title .accent { color: var(--magenta-700); display: inline; }
-/* The word "AI" is the only #EB008B text, and only once that word is 64px or larger.
-   English titles use min(5vw, 4.1rem) from 1000px, which hits 64px at 1280px.
-   Chinese titles use 0.4rem + 3.6vw (capped at 4rem), which hits 64px at 1600px.
-   Below those widths the word uses the text magenta. */
-.cine-hero__title > span:first-child .w:first-child { color: var(--magenta-700); }
+/* Magenta in the hero title is only Headline's accent span (<em class="accent">), the phrase
+   "the AI age" / 「AI 方案」. This branch's hero still has an eyebrow, so these overrides do
+   not match and the rule is a no-op here. Inside that span, "AI" is #EB008B (--magenta) only
+   once the accent is 64px or larger, otherwise #C4007A (--magenta-700). English titles use
+   min(5vw, 4.1rem) from 1000px, which hits 64px at 1280px. Chinese titles use 0.4rem + 3.6vw
+   (capped at 4rem), which hits 64px at 1600px. Chinese em.accent sets color: inherit in
+   editorial.css, so the hero rule has to outrank it. */
+:is(:lang(zh-Hant-HK), :lang(zh-Hans)) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title em.accent,
+:lang(en) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title .accent { color: var(--magenta-700); }
 @media (min-width: 1280px) {
-  :lang(en) .cine-hero__title > span:first-child .w:first-child { color: var(--magenta); }
+  :lang(en) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title .accent { color: var(--magenta); }
 }
 @media (min-width: 1600px) {
-  :lang(zh-Hant-HK) .cine-hero__title > span:first-child .w:first-child,
-  :lang(zh-Hans) .cine-hero__title > span:first-child .w:first-child { color: var(--magenta); }
+  :is(:lang(zh-Hant-HK), :lang(zh-Hans)) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title em.accent { color: var(--magenta); }
 }
 /* Award pass 3: the English accent sentence starts its own line at every width, so "Your" never hangs
    at the end of "the work." (against the sample card on wide screens). */
