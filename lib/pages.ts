@@ -11,6 +11,7 @@ import { capabilities } from "@/content/platform-pages";
 import { knowledgeCategories } from "@/app/[locale]/knowledge-hub/categories";
 import { articleIndex, articleLocales, legacyEvents } from "./resources";
 import type { LegacyLocale } from "./i18n";
+import { paths } from "./routes";
 
 /** Release date of the rebuilt pages (genuine modification date for sitemaps). */
 export const REBUILD_DATE = "2026-09-28";
@@ -26,7 +27,7 @@ export function publicPages(): PublicPage[] {
     page("/solutions", "hub"),
     ...solutions.map((s) => page(`/solutions/${s.id}`, "solution")),
     page("/products", "hub"),
-    ...products.map((p) => page(`/products/${p.id}`, "product")),
+    ...products.map((p) => page(paths.product(p.id), "product")),
     page("/platform", "platform"),
     page("/platform/integrations", "platform"),
     page("/platform/governance", "platform"),

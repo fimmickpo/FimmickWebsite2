@@ -31,8 +31,10 @@
 .cine-hero__copy { grid-column: 2; padding: clamp(40px, 6vw, 88px) clamp(40px, 7.5vw, 116px) clamp(40px, 6vw, 88px) 0; }
 .cine-hero__title { font-size: var(--fs-cine); line-height: 1; letter-spacing: -0.035em; color: var(--ink); max-width: 12ch; text-wrap: balance; }
 :lang(zh-Hant-HK) .cine-hero__title, :lang(zh-Hans) .cine-hero__title { letter-spacing: 0; line-height: 1.12; max-width: none; word-break: keep-all; overflow-wrap: anywhere; }
-.cine-hero__body { margin-top: 26px; font-size: var(--fs-lead); line-height: 1.55; color: var(--ink-2); max-width: 34ch; }
-:lang(zh-Hant-HK) .cine-hero__body, :lang(zh-Hans) .cine-hero__body { max-width: 24em; }
+.cine-hero__sub { margin-top: 22px; max-width: 28em; font-size: var(--fs-lead); font-weight: 700; line-height: 1.4; color: var(--ink); }
+:lang(zh-Hant-HK) .cine-hero__sub, :lang(zh-Hans) .cine-hero__sub { max-width: 22em; }
+.cine-hero__body { margin-top: 12px; font-size: var(--fs-lead); line-height: 1.55; color: var(--ink-2); max-width: 42ch; }
+:lang(zh-Hant-HK) .cine-hero__body, :lang(zh-Hans) .cine-hero__body { max-width: 28em; }
 .cine-hero .btn-row { margin-top: 32px; }
 
 .cine-hero__media { grid-column: 3 / 5; position: relative; align-self: stretch; min-height: clamp(460px, 68vh, 720px); margin-block: clamp(20px, 3vw, 40px); }

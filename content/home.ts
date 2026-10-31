@@ -1,13 +1,46 @@
-import type { L } from "@/lib/i18n";
+import { t, type L, type Locale } from "@/lib/i18n";
 
 export const hero = {
-  eyebrow: { en: "FIMMICK AI Platform", zh: "FIMMICK AI 平台" } as L,
-  /** Brand line, not the tagline. */
-  title: { en: "AI prepares the work. Your people decide.", zh: "AI 準備工作，由你的人決定。" } as L,
+  title: { en: "AI solutions for the AI age", zh: "為 AI 時代而設的 AI 方案" } as L,
   /** The title split for display: the accent part is set in the editorial face (zh: emphasis marks). */
-  titleLead: { en: "AI prepares the work.", zh: "AI 準備工作，" } as L,
-  titleAccent: { en: "Your people decide.", zh: "由你的人決定。" } as L,
+  titleLead: { en: "AI solutions for", zh: "為 AI 時代而設的 " } as L,
+  titleAccent: { en: "the AI age", zh: "AI 方案" } as L,
 };
+
+/**
+ * Simplified hero lines. Hard-coded from Tess's zh-hans file — not an OpenCC conversion.
+ * The tagline matches the approved Traditional line; Willy has not signed off the Simplified.
+ */
+export const heroHans = {
+  title: "为 AI 时代而设的 AI 方案",
+  titleLead: "为 AI 时代而设的 ",
+  titleAccent: "AI 方案",
+  brand: "AI 负责准备，决定权在您的团队。",
+};
+
+export function heroLead(locale: Locale): string {
+  return locale === "zh-hans" ? heroHans.titleLead : t(hero.titleLead, locale);
+}
+
+export function heroAccent(locale: Locale): string {
+  return locale === "zh-hans" ? heroHans.titleAccent : t(hero.titleAccent, locale);
+}
+
+export function heroTitle(locale: Locale): string {
+  return locale === "zh-hans" ? heroHans.title : t(hero.title, locale);
+}
+
+/** Homepage document title and the layout fallback. The tagline, not the old brand line. */
+export function homeDocumentTitle(locale: Locale): string {
+  if (locale === "en") return "FIMMICK | AI solutions for the AI age";
+  return `FIMMICK｜${heroTitle(locale)}`;
+}
+
+/** Search description: the two hero lines. There is no supporting paragraph. */
+export function homeMetaDescription(locale: Locale): string {
+  const stop = locale === "en" ? ". " : "。";
+  return `${heroTitle(locale)}${stop}${heroBrandText(locale)}`;
+}
 
 export const sections = {
   faq: { eyebrow: { en: "Questions", zh: "常見問題" }, title: { en: "What happens next?", zh: "接下來會怎樣？" }, other: { en: "Something else? Email us and someone on the team will reply.", zh: "還有其他問題？歡迎電郵給我們，團隊同事會回覆你。" } },
@@ -18,9 +51,10 @@ export const sections = {
  * and photographs first; detailed explanations live on the destination pages.
  */
 export const cinema = {
-  heroBody: {
-    en: "Insight briefs, launch content, enquiry replies and page updates — drafted from your approved facts, reviewed by a named person, exported with a record.",
-    zh: "AI 根據已確認的資料草擬，由指定的人審閱批准，匯出時連同紀錄。",
+  /** Subtitle under the tagline: the full brand line. */
+  heroBrand: {
+    en: "AI prepares the work, your people decide.",
+    zh: "AI 負責準備，決定權在您的團隊。",
   } as L,
   heroCard: {
     label: { en: "Sample output · launch caption", zh: "示例成果·推出文案" } as L,
@@ -166,6 +200,10 @@ export const cinema = {
     } as L,
   },
 };
+
+export function heroBrandText(locale: Locale): string {
+  return locale === "zh-hans" ? heroHans.brand : t(cinema.heroBrand, locale);
+}
 
 export const startOptions: { id: "product" | "deployment" | "managed"; title: L; forWho: L; includes: L<string[]>; youProvide: L; cta: L; intent: string }[] = [
   {

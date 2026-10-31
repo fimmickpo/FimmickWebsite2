@@ -19,13 +19,13 @@
 }
 .cine-hero__title { font-size: var(--fs-cine); line-height: 0.98; letter-spacing: -0.045em; max-width: 11ch; }
 .cine-hero__title .accent { color: var(--magenta-700); display: inline; }
-/* Magenta in the hero title is only Headline's accent span (<em class="accent">), the phrase
-   "the AI age" / 「AI 方案」. This branch's hero still has an eyebrow, so these overrides do
-   not match and the rule is a no-op here. Inside that span, "AI" is #EB008B (--magenta) only
-   once the accent is 64px or larger, otherwise #C4007A (--magenta-700). English titles use
-   min(5vw, 4.1rem) from 1000px, which hits 64px at 1280px. Chinese titles use 0.4rem + 3.6vw
-   (capped at 4rem), which hits 64px at 1600px. Chinese em.accent sets color: inherit in
-   editorial.css, so the hero rule has to outrank it. */
+/* Magenta in the hero title is only Headline's accent span (<em class="accent">),
+   "the AI age" / 「AI 方案」. Inside that span, "AI" is #EB008B (--magenta) only
+   once the accent is 64px or larger, otherwise #C4007A (--magenta-700). English
+   titles use min(5vw, 4.1rem) from 1000px, which hits 64px at 1280px. Chinese
+   titles use 0.4rem + 3.6vw (capped at 4rem), which hits 64px at 1600px.
+   Chinese em.accent sets color: inherit in editorial.css, so the hero rule has
+   to outrank it. */
 :is(:lang(zh-Hant-HK), :lang(zh-Hans)) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title em.accent,
 :lang(en) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title .accent { color: var(--magenta-700); }
 @media (min-width: 1280px) {
@@ -34,25 +34,18 @@
 @media (min-width: 1600px) {
   :is(:lang(zh-Hant-HK), :lang(zh-Hans)) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title em.accent { color: var(--magenta); }
 }
-/* Award pass 3: the English accent sentence starts its own line at every width, so "Your" never hangs
-   at the end of "the work." (against the sample card on wide screens). */
-/* Roboto is wider than the old serif, so from 1000–1679 px the accent sentence is 0.92em.
-   That keeps "Your people decide." on one line, clear of the sample card (it overhangs the
-   copy column by ~85 px). From 1680 px the column is wide enough at full size. */
+/* The English accent ("the AI age") starts its own line at every width, clear of the sample card.
+   min(5vw, 4.1rem) below keeps that accent on one line from 1000 px up. */
 :lang(en) .cine-hero__title .accent { display: block; }
-@media (min-width: 1000px) and (max-width: 1679px) {
-  :lang(en) .cine-hero__title .accent { font-size: 0.92em; }
-}
-/* Below 1000 px the title keeps its 11ch measure for "AI prepares / the work.", but the sentence may run
-   to the container's width, so it wraps only on the narrowest phones. */
+/* Below 1000 px the accent may run to the container's width, so it wraps only on the narrowest phones. */
 @media (max-width: 999px) { :lang(en) .cine-hero__title .accent { width: max-content; max-width: calc(100vw - 2 * var(--gutter)); } }
 @media (min-width: 1000px) { :lang(en) .cine-hero__title { font-size: min(5vw, 4.1rem); max-width: none; } }
 /* CJK: the accent line is one unbroken phrase (keep-all), so size it to fit the copy column. */
 :lang(zh-Hant-HK) .cine-hero__title, :lang(zh-Hans) .cine-hero__title { font-size: clamp(2.1rem, 0.4rem + 3.6vw, 4rem); }
 @media (max-width: 999px) { :lang(zh-Hant-HK) .cine-hero__title, :lang(zh-Hans) .cine-hero__title { font-size: min(11vw, 3.4rem); } }
 /* ≥1680 px: the copy column widens (still aligned with the page container) and the headline sits on
-   two lines, the English accent sentence on its own line. The size is fitted to the 44rem column
-   ("AI prepares the work." is ~9.3 em wide), not grown with the viewport. */
+   two lines, the English accent on its own line. The size is fitted to the 44rem column, not grown
+   with the viewport. */
 @media (min-width: 1680px) {
   .cine-hero { grid-template-columns: calc((100% - var(--container)) / 2) minmax(0, 1.1fr) minmax(0, 1fr) 0; }
   .cine-hero__copy { padding-right: 72px; max-width: calc(44rem + 72px); }
@@ -72,6 +65,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .cine-hero__title .w > span { animation: word-up 1000ms var(--ease-out) both; animation-delay: calc(100ms + var(--i) * 65ms); }
   .cine-hero .eyebrow { animation: fade-up 900ms var(--ease-out) 60ms both; }
+  .cine-hero__sub { animation: fade-up 900ms var(--ease-out) 360ms both; }
   .cine-hero__body { animation: fade-up 900ms var(--ease-out) 420ms both; }
   .cine-hero .btn-row { animation: fade-up 900ms var(--ease-out) 520ms both; }
   .scroll-cue { animation: fade-up 900ms var(--ease-out) 1300ms both; }

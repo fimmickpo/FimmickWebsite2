@@ -90,7 +90,7 @@ export const intelInterpretation: Record<IntelTopic, { summary: L; priorities: L
   },
 };
 
-/** Separate AI-search dataset (AISO). Assistants are anonymised in the sample. */
+/** Separate AI-search dataset (GEO). Assistants are anonymised in the sample. */
 export const aisoChecks: { id: string; topic: IntelTopic; question: L; assistant: string; date: string; mentioned: boolean; note: L }[] = [
   { id: "Q-01", topic: "lids", question: { en: "Which reusable bottle won’t leak in a bag?", zh: "邊款可重用水樽放袋都唔會漏？" }, assistant: "Assistant A", date: "2026-09-15", mentioned: false, note: { en: "Answer cites two competitors; sample brand page lacks a clear leak-proof statement.", zh: "答案引用兩個競爭對手；示例品牌頁面欠缺清晰的防漏說明。" } },
   { id: "Q-02", topic: "cleaning", question: { en: "Are stainless steel bottles dishwasher safe?", zh: "不銹鋼水樽可以放洗碗碟機嗎？" }, assistant: "Assistant B", date: "2026-09-15", mentioned: false, note: { en: "Generic answer; no brand cited. A care FAQ could be a citable source.", zh: "答案屬一般資訊，未引用品牌；清洗常見問題可成為可被引用的來源。" } },

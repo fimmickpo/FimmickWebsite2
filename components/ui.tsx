@@ -113,11 +113,11 @@ export function TextLink({ to, children }: { to: string; children: ReactNode }) 
   );
 }
 
-export function Faq({ items, locale }: { items: { q: L; a: L }[]; locale: Locale }) {
+export function Faq({ items, locale }: { items: { id?: string; q: L; a: L }[]; locale: Locale }) {
   return (
     <div className="faq">
       {items.map((item, index) => (
-        <details key={index}>
+        <details key={item.id ?? index} id={item.id}>
           <summary>{t(item.q, locale)}</summary>
           <div>
             <p>{t(item.a, locale)}</p>

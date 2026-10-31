@@ -18,6 +18,12 @@ export type LegacyMove = {
    * the legacy-article link rewriter, which points old in-body links somewhere useful.
    */
   gone?: true;
+  /**
+   * Also send `from/:rest` to `to` (the page itself, not a mirrored subpath).
+   * `next.config.ts` emits the zh-hk and zh-cn copies of these rules before the
+   * `/:path*` catch-alls, so a prefixed subpath does not chain through `/products/aiso`.
+   */
+  subpaths?: true;
 };
 
 export const localeMoves: LegacyMove[] = [
@@ -33,13 +39,22 @@ export const localeMoves: LegacyMove[] = [
   { from: "/ai-workshop", to: "/workshop", reason: "Reference alias for the production workshop page", evidence: "reference-repo" },
   { from: "/case-studies/regional-beauty-loyalty-orchestration", to: "/case-studies", reason: "Reference-only case with unverified metrics; case library", evidence: "reference-repo", gone: true },
   { from: "/case-studies/asia-operating-footprint", to: "/case-studies", reason: "Reference-only portfolio claim with unverified figures; case library", evidence: "reference-repo", gone: true },
+  {
+    from: "/products/aiso",
+    to: "/products/geo",
+    reason: "Product path renamed from AISO to GEO. The page, and any subpath, resolves to /products/geo in one hop.",
+    evidence: "production-nav",
+    subpaths: true,
+  },
 ];
 
 /** Resolve a locale-neutral path through the move table (single hop, no chains). */
 export function resolveMove(path: string): string {
   const clean = path.replace(/\/+$/, "") || "/";
-  const hit = localeMoves.find((m) => m.from === clean);
-  return hit ? hit.to : clean;
+  const exact = localeMoves.find((m) => m.from === clean);
+  if (exact) return exact.to;
+  const nested = localeMoves.find((m) => m.subpaths && clean.startsWith(`${m.from}/`));
+  return nested ? nested.to : clean;
 }
 
 /**

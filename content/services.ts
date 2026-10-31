@@ -140,7 +140,7 @@ export const services: Service[] = [
     eyebrow: { en: "Found in search and AI answers", zh: "在搜尋及 AI 答案中被發現" },
     summary: { en: "Search and content improvements plus defined AI-answer visibility checks.", zh: "搜尋及內容改善，加上有明確範圍的 AI 答案曝光檢查。" },
     problem: { en: "Pages are hard for search engines and AI assistants to understand, so competitors get cited instead.", zh: "網頁難以被搜尋引擎及 AI 助手理解，結果引用的都是競爭對手。" },
-    deliverables: { en: ["Technical and content audit", "Prioritised fix list", "Answer-ready page content", "AI-answer check for defined questions (via AISO)"], zh: ["技術及內容審核", "按優先次序排列的修正清單", "適合被 AI 引用的頁面內容", "既定問題的 AI 答案檢查（透過 AISO）"] },
+    deliverables: { en: ["Technical and content audit", "Prioritised fix list", "Answer-ready page content", "AI-answer check for defined questions (via GEO)"], zh: ["技術及內容審核", "按優先次序排列的修正清單", "適合被 AI 引用的頁面內容", "既定問題的 AI 答案檢查（透過 GEO）"] },
     inputs: { en: ["Website access", "Priority products or services", "Search console data", "Approved facts"], zh: ["網站存取權", "重點產品或服務", "Search Console 資料", "已確認資料"] },
     process: [
       { ...p("Audit", "審核"), copy: { en: "Technical health and content gaps.", zh: "技術狀況及內容缺口。" } },
