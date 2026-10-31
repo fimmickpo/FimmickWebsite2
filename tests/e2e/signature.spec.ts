@@ -5,6 +5,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
+  // The card tests start from the end frame. A fresh 1440×900 visit would play the film and insert controls into the tab order.
+  await page.addInitScript(() => localStorage.setItem("fimmick:hero-film:v1", "played"));
 });
 
 /** Tab forward from the hero's last button until `selector` has focus. */

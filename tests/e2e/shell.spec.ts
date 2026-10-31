@@ -84,11 +84,10 @@ test.describe("4.2 mega menu", () => {
     await page.goto("/en");
     const trigger = page.locator(".pillar-trigger").first();
     await trigger.hover();
-    await page.waitForTimeout(250);
-    expect(await trigger.getAttribute("aria-expanded")).toBe("true");
+    // 150ms hover intent. The read retries: a one-shot check at 250ms raced the film's first paint.
+    await expect(trigger).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
     await page.mouse.move(700, 880);
-    await page.waitForTimeout(400);
-    expect(await trigger.getAttribute("aria-expanded")).toBe("false");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false", { timeout: 1000 });
   });
 
   test("an open panel has a scrim and its featured card uses the right-hand column", async ({ page }) => {

@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { CinematicHero } from "@/components/home/sections";
-import { hero, heroBrandText, heroHans, heroTitle, homeDocumentTitle, homeMetaDescription } from "@/content/home";
+import { hero, heroBrandText, heroC2Line, heroHans, heroTitle, homeDocumentTitle, homeMetaDescription } from "@/content/home";
 import { fitDescription } from "@/lib/seo";
 import type { Locale } from "@/lib/i18n";
 
@@ -38,7 +38,7 @@ describe("homepage hero copy", () => {
   it("is the tagline, the brand line, and the two calls to action", () => {
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
       const { html, text } = heroCopy(locale);
-      expect(html.match(/<p /g)?.length ?? 0, locale).toBe(1);
+      expect(html.match(/<p /g)?.length ?? 0, locale).toBe(2);
       expect(html.match(/<a /g)?.length ?? 0, locale).toBe(2);
       expect(text).toContain(heroTitle(locale));
       expect(text).toContain(heroBrandText(locale));
@@ -72,6 +72,18 @@ describe("homepage hero copy", () => {
       const { text } = heroCopy(locale);
       for (const phrase of gone) expect(text, phrase).not.toContain(phrase);
     }
+  });
+
+  it("uses Tess's Simplified disclaimer and skip label, and leaves the other Simplified lines", () => {
+    expect(heroC2Line("zh-hans", "disclaimer")).toBe("体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。");
+    expect(heroC2Line("zh-hans", "skip")).toBe("跳过动画");
+    expect(heroC2Line("zh-hans", "book")).toBe("预约 20 分钟咨询");
+    expect(heroC2Line("zh-hans", "scan")).toBe("免费体检您的网站");
+    expect(heroC2Line("zh-hans", "pause")).toBe("暂停动画");
+    expect(heroC2Line("zh-hans", "play")).toBe("播放动画");
+    expect(heroC2Line("zh-hans", "controls")).toBe("开场动画控制");
+    expect(heroC2Line("zh-hant", "skip")).toBe("略過動畫");
+    expect(heroC2Line("en", "skip")).toBe("Skip animation");
   });
 
   it("uses the two hero lines as the search description", () => {

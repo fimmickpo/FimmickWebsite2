@@ -32,25 +32,25 @@ test("chapter 05 is a sector index: four linked rows, scenes only as hover previ
   await expect(page.locator(".industry-shot")).toHaveCount(0);
 });
 
-test("the English hero accent sits on its own line beside the photo, clear of the card", async ({ page }) => {
-  // Reduced motion: the words are measured at rest, not mid-entrance.
+test("the English hero accent is the first AI, one line, in magenta on black", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en");
   await page.evaluate(() => document.fonts.ready);
   const box = await page.locator(".cine-hero__title .accent").evaluate((el) => {
-    // The accent is a block; measure its text, not its box.
     const range = document.createRange();
     range.selectNodeContents(el);
     const rects = [...range.getClientRects()].filter((r) => r.width > 0);
-    // Word masks nest spans whose tops differ by a few pixels: a new line is a jump of most of a line height (~64 px).
     const tops = rects.map((r) => r.top).sort((x, y) => x - y);
     const lines = tops.filter((top, i) => i === 0 || top - tops[i - 1] > 30).length;
-    const card = document.querySelector(".hero-card")!.getBoundingClientRect();
-    return { lines, right: Math.max(...rects.map((r) => r.right)), card: card.left };
+    const hero = document.querySelector(".c2-stage")!.getBoundingClientRect();
+    const right = Math.max(...rects.map((r) => r.right));
+    return { lines, right, heroRight: hero.right, color: getComputedStyle(el).color, text: el.textContent };
   });
+  expect(box.text).toBe("AI");
   expect(box.lines).toBe(1);
-  expect(box.right).toBeLessThan(box.card - 16);
+  expect(box.right).toBeLessThan(box.heroRight - 16);
+  expect(box.color).toBe("rgb(235, 0, 139)");
 });
 
 test("the 404 returns the address as a request record", async ({ page }) => {

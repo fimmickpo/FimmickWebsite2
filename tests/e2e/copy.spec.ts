@@ -12,27 +12,28 @@ test("inner-page headlines carry the editorial accent", async ({ page }) => {
   await expect(page.locator("h1 em.accent")).toHaveText("一體化運作");
 });
 
-test("the hero states the idea, and its Chinese accent uses emphasis marks", async ({ page }) => {
+test("the hero states the idea, and the black stage accents the first AI", async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator("h1")).toHaveText("AI Solutions for the AI Age");
-  await expect(page.locator("h1 em.accent")).toHaveText("the AI Age");
+  await expect(page.locator("h1 em.accent")).toHaveText("AI");
   await expect(page.locator(".cine-hero__sub")).toHaveText("AI prepares the work, your people decide.");
-  await expect(page.locator(".cine-hero__copy p")).toHaveCount(1);
+  await expect(page.locator(".cine-hero__copy p")).toHaveCount(2);
   await expect(page.locator(".cine-hero__body")).toHaveCount(0);
   await expect(page.getByText("Insight briefs, launch content")).toHaveCount(0);
   await expect(page.getByText("AI products for the work that wins customers")).toHaveCount(0);
   await page.goto("/zh-hant");
   await expect(page.locator("h1")).toHaveText("為 AI 時代而設的 AI 方案");
-  await expect(page.locator("h1 em.accent")).toHaveText("AI 方案");
+  await expect(page.locator("h1 em.accent")).toHaveText("AI");
   await expect(page.locator(".cine-hero__sub")).toHaveText("AI 負責準備，決定權在您的團隊。");
-  await expect(page.locator(".cine-hero__copy p")).toHaveCount(1);
+  await expect(page.locator(".cine-hero__copy p")).toHaveCount(2);
   await expect(page.getByText("為贏得客戶的關鍵工作而設的 AI 產品")).toHaveCount(0);
   const emphasis = await page.locator("h1 em.accent").evaluate((el) => getComputedStyle(el).getPropertyValue("text-emphasis-style") || getComputedStyle(el).getPropertyValue("-webkit-text-emphasis-style"));
-  expect(emphasis).toContain("dot");
+  expect(emphasis).toContain("none");
   await page.goto("/zh-hans");
   await expect(page.locator("h1")).toHaveText("为 AI 时代而设的 AI 方案");
+  await expect(page.locator("h1 em.accent")).toHaveText("AI");
   await expect(page.locator(".cine-hero__sub")).toHaveText("AI 负责准备，决定权在您的团队。");
-  await expect(page.locator(".cine-hero__copy p")).toHaveCount(1);
+  await expect(page.locator(".cine-hero__copy p")).toHaveCount(2);
   await expect(page.getByText("为赢得客户的关键工作而设的 AI 产品")).toHaveCount(0);
   await expect(page.getByText("由 AI 準備，由您決定")).toHaveCount(0);
   await expect(page.getByText("待確認")).toHaveCount(0);

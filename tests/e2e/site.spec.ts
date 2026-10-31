@@ -292,25 +292,35 @@ test.describe("locale continuity and media", () => {
       displayScale: getComputedStyle(document.documentElement).getPropertyValue("--fs-cine"),
       photoOverflow: getComputedStyle(document.querySelector(".photo")!).overflow,
       heroOverflow: getComputedStyle(document.querySelector(".cine-hero")!).overflow,
+      stageBackground: getComputedStyle(document.querySelector(".c2-stage")!).backgroundColor,
     }));
     expect(styles.displayScale).toContain("5.9rem");
     expect(styles.photoOverflow).toBe("clip");
-    expect(styles.heroOverflow).toBe("clip");
+    expect(styles.heroOverflow).toBe("visible");
+    expect(styles.stageBackground).toBe("rgb(0, 0, 0)");
   });
 
   test("photographs are labelled as illustrative and described", async ({ page }) => {
     for (const path of ["/en", "/zh-hant", "/en/industries/hospitality-travel"]) {
       await page.goto(path);
-      const labelled = page.locator("figure.photo:has(.photo__label)");
+      // The homepage hero is a black stage with no photograph. Provenance is the pill on heroes
+      // that still use one, or the title on captioned photographs.
+      const labelled = page.locator("figure.photo:has(.photo__label), figure.photo img[title]");
       expect(await labelled.count(), path).toBeGreaterThan(0);
       const missingAlt = await page.locator("figure.photo img").evaluateAll((imgs) => imgs.filter((i) => i.getAttribute("alt") === null).length);
       expect(missingAlt, path).toBe(0);
     }
-    // File names are content-hashed (award pass 2, 6.6): take the homepage hero's 1536 AVIF from its srcset.
+    // File names are content-hashed (award pass 2, 6.6): take a 1536 AVIF from a homepage photograph.
     await page.goto("/en");
-    const srcset = await page.locator(".cine-hero__photo source[type='image/avif']").first().getAttribute("srcset");
-    const file = srcset!.split(",").map((s) => s.trim().split(" ")).find(([, w]) => w === "1536w")![0];
-    const hero = await (await page.request.get(file)).body();
+    const file = await page.locator("main figure.photo source[type='image/avif']").evaluateAll((sources) => {
+      for (const source of sources) {
+        const hit = (source.getAttribute("srcset") ?? "").split(",").map((s) => s.trim().split(" ")).find(([, w]) => w === "1536w");
+        if (hit) return hit[0];
+      }
+      return null;
+    });
+    expect(file).toBeTruthy();
+    const hero = await (await page.request.get(file!)).body();
     expect(hero.length).toBeGreaterThan(10_000);
   });
 });

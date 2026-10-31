@@ -1,6 +1,7 @@
+import NextLink from "next/link";
 import { href, t, type L, type Locale, zh } from "@/lib/i18n";
 import { paths } from "@/lib/routes";
-import { cinema, heroAccent, heroBrandText, heroLead, startOptions } from "@/content/home";
+import { cinema, heroBrandText, heroC2Line, startOptions } from "@/content/home";
 import { solutions } from "@/content/solutions";
 import { productById } from "@/content/products";
 import { cases, caseKindLabel } from "@/content/cases";
@@ -40,6 +41,8 @@ function sampleCaptionLang(locale: Locale) {
 import { workstreamCardsData } from "@/components/blocks";
 import { SignatureStage } from "./SignatureStage";
 import { HeroCard } from "./HeroCard";
+import { C2Field } from "./C2Field";
+import { C2Film } from "./C2Film";
 import { Headline, zhBreaks } from "@/components/motion/Headline";
 
 /** One accented phrase per display headline (Traditional copy is converted for Simplified). */
@@ -60,6 +63,40 @@ type P = { locale: Locale };
 
 /* ------------------------------------------------------------------ 1. hero */
 
+/** Title Case / site tagline, with the first "AI" as the accent on the black stage. */
+function heroTitleNodes(locale: Locale) {
+  if (locale === "en") {
+    return (
+      <>
+        <em className="accent">AI</em>
+        {" Solutions "}
+        <br />
+        {"for the AI Age"}
+      </>
+    );
+  }
+  if (locale === "zh-hans") {
+    return (
+      <>
+        {"为 "}
+        <em className="accent">AI</em>
+        {" 时代而设的 "}
+        <br />
+        {"AI 方案"}
+      </>
+    );
+  }
+  return (
+    <>
+      {"為 "}
+      <em className="accent">AI</em>
+      {" 時代而設的 "}
+      <br />
+      {"AI 方案"}
+    </>
+  );
+}
+
 export function CinematicHero({ locale }: P) {
   const card = cinema.heroCard;
   // One caption for the page's locale. English and Chinese both exist in heroSample; the other
@@ -67,20 +104,45 @@ export function CinematicHero({ locale }: P) {
   const sampleLang = locale === "en" ? "en" : zhSample(locale).lang;
   const sampleText = sampleCaptionText(locale);
   const samplePhrases: [string, string][] = ex.heroSample.facts.map((f) => [f.id, locale === "en" ? f.phrase.en : zh(f.phrase.zh, locale)]);
+  const line = (key: Parameters<typeof heroC2Line>[1]) => heroC2Line(locale, key);
   return (
-    <section className="cine-hero" aria-labelledby="home-title">
-      <div className="cine-hero__copy">
-        <Headline as="h1" id="home-title" className="cine-hero__title" text={`${heroLead(locale)}${locale === "en" ? " " : ""}${heroAccent(locale)}`} accent={heroAccent(locale)} split />
-        <p className="cine-hero__sub">{heroBrandText(locale)}</p>
-        <div className="btn-row">
-          <LinkButton to={href(locale, "/solutions")}>{t(ui.exploreSolutions, locale)}</LinkButton>
-          <LinkButton to={href(locale, "/contact?intent=demo")} variant="ghost">
-            {t(ui.requestDemo, locale)}
-          </LinkButton>
+    <section className="cine-hero" aria-labelledby="home-title" tabIndex={-1}>
+      <div className="c2-stage">
+        <C2Field />
+        <span className="c2-circle" aria-hidden="true" />
+        <div className="cine-hero__copy c2-copy">
+          <span className="c2-rule" aria-hidden="true" />
+          <h1 id="home-title" className="cine-hero__title">
+            {heroTitleNodes(locale)}
+          </h1>
+          <p className="cine-hero__sub">{heroBrandText(locale)}</p>
+          <div className="btn-row c2-ctas">
+            <NextLink className="c2-btn" href={href(locale, "/contact?intent=demo")}>
+              {line("book")}
+              <svg className="c2-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </NextLink>
+            <a className="c2-scan" href="#scan">
+              {line("scan")}
+            </a>
+          </div>
+          <p className="c2-disc">{line("disclaimer")}</p>
         </div>
+        <span className="c2-scroll" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </span>
+        <div className="c2-slot" aria-hidden="true" />
+        <div className="c2-ticks" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, i) => (
+            <i key={i} />
+          ))}
+        </div>
+        <C2Film labels={{ pause: line("pause"), play: line("play"), skip: line("skip"), controls: line("controls") }} />
       </div>
       <div className="cine-hero__media">
-        <Photo id="review-desk" locale={locale} priority sizes="(min-width: 1100px) 60vw, 100vw" className="cine-hero__photo" />
         <HeroCard
           label={t(card.label, locale)}
           factsLabel={t(card.facts, locale)}

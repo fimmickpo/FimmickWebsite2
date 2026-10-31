@@ -1,9 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Hero accent text on the light hero must stay at least 4.5:1.
- * English reaches 64px at 1280; Chinese reaches 64px at 1600. Both used to
- * switch the whole phrase to #EB008B (3.92:1 on #F5F5F4).
+ * The homepage hero is black. The first "AI" is #EB008B (--magenta), which is
+ * 4.91:1 on #000. Light-background accents elsewhere stay --magenta-700.
  */
 
 const cases = [
@@ -33,17 +32,16 @@ for (const { path, width } of cases) {
     await page.goto(path);
     const measured = await page.locator("h1 em.accent").evaluate((el) => {
       const color = getComputedStyle(el).color;
-      const token = getComputedStyle(document.documentElement).getPropertyValue("--magenta-700").trim();
-      const bright = getComputedStyle(document.documentElement).getPropertyValue("--magenta").trim();
-      return { text: el.textContent ?? "", color, token, bright };
+      const token = getComputedStyle(document.documentElement).getPropertyValue("--magenta").trim();
+      const button = getComputedStyle(document.documentElement).getPropertyValue("--magenta-700").trim();
+      return { text: el.textContent ?? "", color, token, button };
     });
     const fg = measured.color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
-    const onSurface = contrast(fg, [245, 245, 244]);
-    const onWhite = contrast(fg, [255, 255, 255]);
-    expect(measured.text.length, path).toBeGreaterThan(0);
-    expect(measured.color, `${path} @ ${width} should use --magenta-700 (${measured.token}), not --magenta (${measured.bright})`).not.toBe("rgb(235, 0, 139)");
-    expect(measured.color, path).toBe("rgb(196, 0, 122)");
-    expect(onSurface, `${path} @ ${width} on #F5F5F4`).toBeGreaterThanOrEqual(4.5);
-    expect(onWhite, `${path} @ ${width} on #FFFFFF`).toBeGreaterThanOrEqual(4.5);
+    const onBlack = contrast(fg, [0, 0, 0]);
+    expect(measured.text, path).toBe("AI");
+    expect(measured.color, `${path} @ ${width} should use --magenta (${measured.token}) on #000`).toBe("rgb(235, 0, 139)");
+    expect(measured.color, path).not.toBe("rgb(196, 0, 122)");
+    expect(onBlack, `${path} @ ${width} on #000`).toBeGreaterThanOrEqual(4.5);
+    expect(measured.button.toLowerCase()).toBe("#c4007a");
   });
 }
