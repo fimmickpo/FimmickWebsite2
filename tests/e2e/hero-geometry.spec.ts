@@ -111,6 +111,116 @@ test("the film is framed to the stage below the header", async ({ page }) => {
   expect(Math.abs(frame.canvasRight - frame.stageRight)).toBeLessThanOrEqual(1);
 });
 
+test("circle and slot sit on Elle's x ranges", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  // x is set by width. Heights are the spec's own rows, where one is given.
+  const rows = [
+    { width: 1440, height: 900, circle: [810, 1410], slot: [860, 1360] },
+    { width: 1366, height: 768, circle: [810, 1410], slot: [866, 1286] },
+    { width: 1365, height: 800, circle: [810, 1409], slot: [865, 1285] },
+    { width: 1326, height: 800, circle: [810, 1370], slot: [826, 1246] },
+    { width: 1280, height: 800, circle: [764, 1324], slot: [780, 1200] },
+    { width: 1200, height: 800, circle: [684, 1244], slot: [700, 1120] },
+    { width: 1156, height: 800, circle: [640, 1200], slot: [656, 1076] },
+    { width: 1100, height: 800, circle: [640, 1144], slot: [600, 1020] },
+    { width: 1024, height: 640, circle: [640, 1068], slot: [524, 944] },
+    { width: 390, height: 844, circle: [40, 540], slot: [20, 370] },
+    { width: 375, height: 812, circle: [40, 540], slot: [20, 355] },
+    { width: 320, height: 568, circle: [40, 540], slot: [20, 300] },
+  ];
+  const measured: string[] = [];
+  for (const row of rows) {
+    await page.setViewportSize({ width: row.width, height: row.height });
+    await page.goto("/en");
+    const box = await page.evaluate(() => {
+      const circle = document.querySelector(".c2-circle")!.getBoundingClientRect();
+      const slot = document.querySelector(".c2-slot")!.getBoundingClientRect();
+      return { circle: [circle.left, circle.right], slot: [slot.left, slot.right] };
+    });
+    measured.push(`${row.width}: circle ${box.circle.map((n) => Math.round(n)).join("–")} slot ${box.slot.map((n) => Math.round(n)).join("–")}`);
+    for (const [name, actual, expected] of [
+      ["circle", box.circle, row.circle],
+      ["slot", box.slot, row.slot],
+    ] as const) {
+      expect(Math.abs(actual[0] - expected[0]), `${row.width} ${name} x0 ${actual[0]} vs ${expected[0]}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(actual[1] - expected[1]), `${row.width} ${name} x1 ${actual[1]} vs ${expected[1]}`).toBeLessThanOrEqual(1);
+    }
+  }
+  expect(measured.join("\n")).toContain("1280: circle 764–1324");
+});
+
+test.describe("stage controls stay off the copy", () => {
+  const sizes = [
+    { width: 1440, height: 900 },
+    { width: 1280, height: 800 },
+    { width: 1024, height: 640 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+  ];
+  const locales = ["/en", "/zh-hant", "/zh-hans"] as const;
+
+  async function overlaps(page: import("@playwright/test").Page) {
+    return page.evaluate(() => {
+      const stage = document.querySelector(".c2-stage");
+      if (!stage) return [];
+      const texts: { t: string; x0: number; y0: number; x1: number; y1: number; node: Node }[] = [];
+      const walker = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT);
+      let n: Node | null;
+      while ((n = walker.nextNode())) {
+        if (!n.textContent?.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        for (const q of range.getClientRects()) {
+          if (q.width < 1 || q.height < 1) continue;
+          texts.push({ t: n.textContent.trim().slice(0, 32), x0: q.left, y0: q.top, x1: q.right, y1: q.bottom, node: n });
+        }
+      }
+      const hits: string[] = [];
+      const controls = [document.querySelector(".c2-scroll"), ...document.querySelectorAll(".c2-controls, .c2-controls button")];
+      for (const el of controls) {
+        if (!(el instanceof HTMLElement)) continue;
+        const s = getComputedStyle(el);
+        const b = el.getBoundingClientRect();
+        if (s.display === "none" || s.visibility === "hidden" || b.width < 1 || b.height < 1) continue;
+        for (const t of texts) {
+          if (el.contains(t.node)) continue;
+          if (b.right > t.x0 && b.left < t.x1 && b.bottom > t.y0 && b.top < t.y1) hits.push(`${el.className || el.tagName} × ${t.t}`);
+        }
+      }
+      return hits;
+    });
+  }
+
+  test("ended frame, every locale and listed viewport", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const found: string[] = [];
+    for (const path of locales) {
+      for (const size of sizes) {
+        await page.setViewportSize(size);
+        await page.goto(path);
+        for (const hit of await overlaps(page)) found.push(`ended ${path} ${size.width}x${size.height} ${hit}`);
+      }
+    }
+    expect(found).toEqual([]);
+  });
+
+  test("while the film is playing, every locale and listed viewport", async ({ page }) => {
+    // Each load has to be allowed to start. A played key from the previous size would skip the film.
+    await page.addInitScript(() => localStorage.removeItem("fimmick:hero-film:v1"));
+    const found: string[] = [];
+    for (const path of locales) {
+      for (const size of sizes) {
+        await page.setViewportSize(size);
+        await page.goto(path);
+        const film = page.locator("[data-c2-film]");
+        if (await film.count()) await expect(film).not.toHaveAttribute("data-c2-film", "pending", { timeout: 8_000 });
+        for (const hit of await overlaps(page)) found.push(`playing ${path} ${size.width}x${size.height} ${hit}`);
+      }
+    }
+    expect(found).toEqual([]);
+  });
+});
+
 test("no light-background text or link is #EB008B", async ({ page }) => {
   const paths = [
     "/en",
