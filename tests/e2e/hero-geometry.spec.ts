@@ -159,11 +159,27 @@ test.describe("stage controls stay off the copy", () => {
   ];
   const locales = ["/en", "/zh-hant", "/zh-hans"] as const;
 
-  async function overlaps(page: import("@playwright/test").Page) {
+  /** Scroll cue and film controls must stay 24px clear of every text box, the rule, Book and Scan. */
+  async function tooClose(page: import("@playwright/test").Page) {
     return page.evaluate(() => {
       const stage = document.querySelector(".c2-stage");
       if (!stage) return [];
-      const texts: { t: string; x0: number; y0: number; x1: number; y1: number; node: Node }[] = [];
+      const box = (el: Element) => {
+        const b = el.getBoundingClientRect();
+        return { x0: b.left, y0: b.top, x1: b.right, y1: b.bottom };
+      };
+      const shown = (el: Element | null): el is HTMLElement => {
+        if (!(el instanceof HTMLElement)) return false;
+        const s = getComputedStyle(el);
+        const b = el.getBoundingClientRect();
+        return s.display !== "none" && s.visibility !== "hidden" && b.width >= 1 && b.height >= 1;
+      };
+      const gap = (a: { x0: number; y0: number; x1: number; y1: number }, b: { x0: number; y0: number; x1: number; y1: number }) => {
+        const dx = Math.max(a.x0 - b.x1, b.x0 - a.x1, 0);
+        const dy = Math.max(a.y0 - b.y1, b.y0 - a.y1, 0);
+        return Math.hypot(dx, dy);
+      };
+      const targets: { t: string; x0: number; y0: number; x1: number; y1: number; node: Node | null }[] = [];
       const walker = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT);
       let n: Node | null;
       while ((n = walker.nextNode())) {
@@ -172,19 +188,24 @@ test.describe("stage controls stay off the copy", () => {
         range.selectNodeContents(n);
         for (const q of range.getClientRects()) {
           if (q.width < 1 || q.height < 1) continue;
-          texts.push({ t: n.textContent.trim().slice(0, 32), x0: q.left, y0: q.top, x1: q.right, y1: q.bottom, node: n });
+          targets.push({ t: n.textContent.trim().slice(0, 32), x0: q.left, y0: q.top, x1: q.right, y1: q.bottom, node: n });
         }
       }
+      for (const sel of [".c2-rule", ".c2-btn", ".c2-scan"]) {
+        const el = stage.querySelector(sel);
+        if (!shown(el)) continue;
+        const b = box(el);
+        targets.push({ t: sel, ...b, node: el });
+      }
       const hits: string[] = [];
-      const controls = [document.querySelector(".c2-scroll"), ...document.querySelectorAll(".c2-controls, .c2-controls button")];
+      const controls = [document.querySelector(".c2-scroll"), ...document.querySelectorAll(".c2-controls button")];
       for (const el of controls) {
-        if (!(el instanceof HTMLElement)) continue;
-        const s = getComputedStyle(el);
-        const b = el.getBoundingClientRect();
-        if (s.display === "none" || s.visibility === "hidden" || b.width < 1 || b.height < 1) continue;
-        for (const t of texts) {
-          if (el.contains(t.node)) continue;
-          if (b.right > t.x0 && b.left < t.x1 && b.bottom > t.y0 && b.top < t.y1) hits.push(`${el.className || el.tagName} × ${t.t}`);
+        if (!shown(el)) continue;
+        const b = box(el);
+        for (const t of targets) {
+          if (t.node && el.contains(t.node)) continue;
+          const space = gap(b, t);
+          if (space < 24) hits.push(`${el.className || el.tagName} ${Math.round(space)}px from ${t.t}`);
         }
       }
       return hits;
@@ -198,7 +219,7 @@ test.describe("stage controls stay off the copy", () => {
       for (const size of sizes) {
         await page.setViewportSize(size);
         await page.goto(path);
-        for (const hit of await overlaps(page)) found.push(`ended ${path} ${size.width}x${size.height} ${hit}`);
+        for (const hit of await tooClose(page)) found.push(`ended ${path} ${size.width}x${size.height} ${hit}`);
       }
     }
     expect(found).toEqual([]);
@@ -214,7 +235,7 @@ test.describe("stage controls stay off the copy", () => {
         await page.goto(path);
         const film = page.locator("[data-c2-film]");
         if (await film.count()) await expect(film).not.toHaveAttribute("data-c2-film", "pending", { timeout: 8_000 });
-        for (const hit of await overlaps(page)) found.push(`playing ${path} ${size.width}x${size.height} ${hit}`);
+        for (const hit of await tooClose(page)) found.push(`playing ${path} ${size.width}x${size.height} ${hit}`);
       }
     }
     expect(found).toEqual([]);
