@@ -52,6 +52,11 @@ type P = { locale: Locale };
 
 export function CinematicHero({ locale }: P) {
   const card = cinema.heroCard;
+  // One caption for the page's locale. English and Chinese both exist in heroSample; the other
+  // language stays in the content module and is not rendered here.
+  const sampleLang = locale === "en" ? "en" : zhSample(locale).lang;
+  const sampleText = locale === "en" ? ex.heroSample.caption.en : zh(ex.heroSample.caption.zh, locale);
+  const samplePhrases: [string, string][] = ex.heroSample.facts.map((f) => [f.id, locale === "en" ? f.phrase.en : zh(f.phrase.zh, locale)]);
   return (
     <section className="cine-hero" aria-labelledby="home-title">
       <div className="cine-hero__copy">
@@ -70,13 +75,7 @@ export function CinematicHero({ locale }: P) {
           label={t(card.label, locale)}
           factsLabel={t(card.facts, locale)}
           facts={ex.heroSample.facts.map((f) => ({ id: f.id, label: t(f.label, locale) }))}
-          captions={[
-            { lang: "en", runs: ex.captionRuns(ex.heroSample.caption.en, ex.heroSample.facts.map((f) => [f.id, f.phrase.en])) },
-            {
-              lang: zhSample(locale).lang,
-              runs: ex.captionRuns(zh(ex.heroSample.caption.zh, locale), ex.heroSample.facts.map((f) => [f.id, zh(f.phrase.zh, locale)])),
-            },
-          ]}
+          captions={[{ lang: sampleLang, runs: ex.captionRuns(sampleText, samplePhrases) }]}
           approved={t(card.approved, locale)}
           approve={t(card.approve, locale)}
           ledgerLabel={locale === "en" ? "Workflow stages" : zh("流程階段", locale)}

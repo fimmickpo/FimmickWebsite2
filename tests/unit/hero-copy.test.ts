@@ -12,6 +12,28 @@ function heroCopy(locale: Locale) {
   return { html: copy, text: copy.replace(/<[^>]+>/g, "") };
 }
 
+function heroCardDrafts(locale: Locale) {
+  const html = renderToStaticMarkup(createElement(CinematicHero, { locale }));
+  const start = html.indexOf('class="hero-card"');
+  const end = html.indexOf("hero-card__notice");
+  const card = html.slice(start, end);
+  return [...card.matchAll(/class="hero-card__draft"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, ""));
+}
+
+describe("homepage hero sample caption", () => {
+  it("renders only the current locale's caption, with the confirmed wording", () => {
+    expect(heroCardDrafts("en")).toEqual([
+      "Meet the 750 ml bottle that stays put in your bag. Double-wall stainless steel, a lid that locks, and three colours: Harbour Blue, Stone and Lime. Which one is yours?",
+    ]);
+    expect(heroCardDrafts("zh-hant")).toEqual([
+      "750 毫升，放進袋中也安心。雙層不銹鋼、杯蓋設鎖扣，三款顏色：海港藍、岩石灰、青檸。您會選哪一款？",
+    ]);
+    expect(heroCardDrafts("zh-hans")).toEqual([
+      "750 毫升，放进包里也安心。双层不锈钢、杯盖设锁扣，三款颜色：海港蓝、岩石灰、青柠。您会选哪一款？",
+    ]);
+  });
+});
+
 describe("homepage hero copy", () => {
   it("is the tagline, the brand line, and the two calls to action", () => {
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
