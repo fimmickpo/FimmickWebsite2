@@ -27,6 +27,16 @@ import { HoverPrefetchLink as Link } from "@/components/shell/HoverPrefetchLink"
  * Simplified, so it is tagged zh-Hans and labelled 简中; elsewhere it is the Traditional original.
  */
 const zhSample = (locale: Locale) => (locale === "zh-hans" ? { lang: "zh-Hans", label: zh("簡中", locale) } : { lang: "zh-Hant-HK", label: "繁中" });
+
+/** The launch caption the hero card shows for this locale. Caption cards use the same string. */
+function sampleCaptionText(locale: Locale) {
+  return locale === "en" ? ex.heroSample.caption.en : zh(ex.heroSample.caption.zh, locale);
+}
+
+/** Language tag for a caption card that shows only the page locale. */
+function sampleCaptionLang(locale: Locale) {
+  return locale === "zh-hans" ? "zh-Hans" : "zh-Hant";
+}
 import { workstreamCardsData } from "@/components/blocks";
 import { SignatureStage } from "./SignatureStage";
 import { HeroCard } from "./HeroCard";
@@ -55,7 +65,7 @@ export function CinematicHero({ locale }: P) {
   // One caption for the page's locale. English and Chinese both exist in heroSample; the other
   // language stays in the content module and is not rendered here.
   const sampleLang = locale === "en" ? "en" : zhSample(locale).lang;
-  const sampleText = locale === "en" ? ex.heroSample.caption.en : zh(ex.heroSample.caption.zh, locale);
+  const sampleText = sampleCaptionText(locale);
   const samplePhrases: [string, string][] = ex.heroSample.facts.map((f) => [f.id, locale === "en" ? f.phrase.en : zh(f.phrase.zh, locale)]);
   return (
     <section className="cine-hero" aria-labelledby="home-title">
@@ -122,16 +132,18 @@ function BriefArtifact({ locale }: P) {
 }
 
 function ContentArtifact({ locale }: P) {
-  const draft = ex.contentScenarios[0].formats[0].draft;
+  const text = sampleCaptionText(locale);
   return (
     <div className="artifact artifact--captions">
-      <div className="caption-card">
-        <p className="caption-card__meta">Instagram · EN</p>
-        <p lang="en">{draft.en}</p>
-      </div>
+      {locale === "en" ? (
+        <div className="caption-card">
+          <p className="caption-card__meta">Instagram · EN</p>
+          <p lang="en">{text}</p>
+        </div>
+      ) : null}
       <div className="caption-card">
         <p className="caption-card__meta">Instagram · {zhSample(locale).label}</p>
-        <p lang={zhSample(locale).lang}>{zh(draft.zh, locale)}</p>
+        <p lang={locale === "en" ? zhSample(locale).lang : sampleCaptionLang(locale)}>{locale === "en" ? zh(ex.heroSample.caption.zh, locale) : text}</p>
       </div>
       <p className="artifact__check">
         <span aria-hidden="true">✓</span> {t(cinema.content.check, locale)}
@@ -329,9 +341,8 @@ export function CaseEvidence({ locale }: P) {
 
 export function SignatureWorkflow({ locale }: P) {
   const s = cinema.signature;
-  const launch = ex.contentScenarios[0];
-  const draft = launch.formats[0].draft;
-  const firstSentence = (text: string) => text.split(/(?<=[.。])\s*/)[0];
+  const text = sampleCaptionText(locale);
+  const firstSentence = (value: string) => value.split(/(?<=[.。])\s*/)[0];
   const facts = t(ex.contentFacts, locale);
   const frames = [
     <div key="source" className="frame frame--facts">
@@ -343,13 +354,15 @@ export function SignatureWorkflow({ locale }: P) {
       </ul>
     </div>,
     <div key="work" className="frame frame--drafts">
-      <div className="caption-card caption-card--night">
-        <p className="caption-card__meta">EN</p>
-        <p lang="en">{firstSentence(draft.en)} …</p>
-      </div>
+      {locale === "en" ? (
+        <div className="caption-card caption-card--night">
+          <p className="caption-card__meta">EN</p>
+          <p lang="en">{firstSentence(text)} …</p>
+        </div>
+      ) : null}
       <div className="caption-card caption-card--night">
         <p className="caption-card__meta">{zhSample(locale).label}</p>
-        <p lang={zhSample(locale).lang}>{zh(firstSentence(draft.zh), locale)} …</p>
+        <p lang={locale === "en" ? zhSample(locale).lang : sampleCaptionLang(locale)}>{firstSentence(locale === "en" ? zh(ex.heroSample.caption.zh, locale) : text)} …</p>
       </div>
       <p className="frame__check">
         <span aria-hidden="true">✓</span> {t(s.linked, locale)} · {t(cinema.content.check, locale)}

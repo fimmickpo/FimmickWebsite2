@@ -69,6 +69,46 @@ test("the hero sample card shows only the current locale's caption", async ({ pa
   await expect(page.locator(".hero-card__notice")).toContainText("让你看清流程");
 });
 
+test("caption cards, the night frame, and the page payload use only that locale's sentence", async ({ page, request }) => {
+  const en = "Meet the 750 ml bottle that stays put in your bag. Double-wall stainless steel, a lid that locks, and three colours: Harbour Blue, Stone and Lime. Which one is yours?";
+  const hant = "750 毫升，放進袋中也安心。雙層不銹鋼、杯蓋設鎖扣，三款顏色：海港藍、岩石灰、青檸。您會選哪一款？";
+  const hans = "750 毫升，放进包里也安心。双层不锈钢、杯盖设锁扣，三款颜色：海港蓝、岩石灰、青柠。您会选哪一款？";
+  const cases = [
+    { path: "/zh-hant", text: hant, lang: "zh-Hant", first: "750 毫升，放進袋中也安心。" },
+    { path: "/zh-hans", text: hans, lang: "zh-Hans", first: "750 毫升，放进包里也安心。" },
+  ] as const;
+
+  const enHtml = await (await request.get("/en")).text();
+  expect(enHtml).toContain(`<p lang="en">${en}</p>`);
+  expect(enHtml).toContain("Meet the 750 ml bottle that stays put in your bag.");
+  expect(enHtml).toContain(`<p lang="zh-Hant-HK">${hant}</p>`);
+
+  for (const item of cases) {
+    const html = await (await request.get(item.path)).text();
+    expect(html, item.path).not.toContain("Meet the 750 ml");
+    expect(html, item.path).toContain(`<p lang="${item.lang}">${item.text}</p>`);
+    expect(html, item.path).toContain(`<p lang="${item.lang}">${item.first}`);
+
+    await page.goto(item.path);
+    const artifact = page.locator(".artifact--captions .caption-card");
+    await expect(artifact, item.path).toHaveCount(1);
+    await expect(artifact.locator("p[lang]"), item.path).toHaveAttribute("lang", item.lang);
+    await expect(artifact.locator("p[lang]"), item.path).toHaveText(item.text);
+    const night = page.locator(".caption-card--night");
+    await expect(night, item.path).toHaveCount(1);
+    await expect(night.locator("p[lang]"), item.path).toHaveAttribute("lang", item.lang);
+    await expect(night.locator("p[lang]"), item.path).toHaveText(`${item.first} …`);
+  }
+
+  await page.goto("/en");
+  await expect(page.locator(".artifact--captions .caption-card")).toHaveCount(2);
+  await expect(page.locator(".artifact--captions .caption-card").first().locator("p[lang]")).toHaveText(en);
+  await expect(page.locator(".artifact--captions .caption-card").nth(1).locator("p[lang]")).toHaveText(hant);
+  await expect(page.locator(".caption-card--night")).toHaveCount(2);
+  await expect(page.locator(".caption-card--night").first().locator("p[lang]")).toHaveText("Meet the 750 ml bottle that stays put in your bag. …");
+  await expect(page.locator(".caption-card--night").nth(1).locator("p[lang]")).toHaveText("750 毫升，放進袋中也安心。 …");
+});
+
 test("each hero fact highlights only that locale's phrase", async ({ page }) => {
   const expected = {
     "/en": ["750 ml", "Double-wall stainless steel", "lid that locks", "three colours: Harbour Blue, Stone and Lime"],

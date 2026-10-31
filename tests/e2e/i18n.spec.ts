@@ -15,16 +15,29 @@ async function unmarkedTraditional(page: Page, selector: string) {
 
 test("the homepage's Chinese samples are tagged and labelled for the page's script", async ({ page }) => {
   await page.goto("/zh-hans");
-  const meta = page.locator(".artifact--captions .caption-card__meta").nth(1);
+  const meta = page.locator(".artifact--captions .caption-card__meta");
+  await expect(meta).toHaveCount(1);
   await expect(meta).toHaveText("Instagram · 简中");
-  await expect(page.locator(".artifact--captions .caption-card").nth(1).locator("p[lang]")).toHaveAttribute("lang", "zh-Hans");
-  const frame = page.locator(".frame--drafts .caption-card").nth(1);
+  await expect(page.locator(".artifact--captions .caption-card p[lang]")).toHaveAttribute("lang", "zh-Hans");
+  const frame = page.locator(".frame--drafts .caption-card");
+  await expect(frame).toHaveCount(1);
   await expect(frame.locator(".caption-card__meta")).toHaveText("简中");
   await expect(frame.locator("p[lang]")).toHaveAttribute("lang", "zh-Hans");
 
   await page.goto("/zh-hant");
-  await expect(page.locator(".artifact--captions .caption-card__meta").nth(1)).toHaveText("Instagram · 繁中");
+  await expect(page.locator(".artifact--captions .caption-card")).toHaveCount(1);
+  await expect(page.locator(".artifact--captions .caption-card__meta")).toHaveText("Instagram · 繁中");
+  await expect(page.locator(".artifact--captions .caption-card p[lang]")).toHaveAttribute("lang", "zh-Hant");
+  await expect(page.locator(".frame--drafts .caption-card")).toHaveCount(1);
+  await expect(page.locator(".frame--drafts .caption-card p[lang]")).toHaveAttribute("lang", "zh-Hant");
+
+  await page.goto("/en");
+  await expect(page.locator(".artifact--captions .caption-card")).toHaveCount(2);
+  await expect(page.locator(".artifact--captions .caption-card").first().locator("p[lang]")).toHaveAttribute("lang", "en");
   await expect(page.locator(".artifact--captions .caption-card").nth(1).locator("p[lang]")).toHaveAttribute("lang", "zh-Hant-HK");
+  await expect(page.locator(".frame--drafts .caption-card")).toHaveCount(2);
+  await expect(page.locator(".frame--drafts .caption-card").first().locator("p[lang]")).toHaveAttribute("lang", "en");
+  await expect(page.locator(".frame--drafts .caption-card").nth(1).locator("p[lang]")).toHaveAttribute("lang", "zh-Hant-HK");
 });
 
 test("the explainer defaults to the page's own caption track", async ({ page }) => {
