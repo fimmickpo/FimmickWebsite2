@@ -38,6 +38,28 @@ test("the hero states the idea, and its Chinese accent uses emphasis marks", asy
   await expect(page.getByText("待確認")).toHaveCount(0);
 });
 
+test("the hero sample card stays clear of the header", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const size of [
+    { width: 1280, height: 800 },
+    { width: 1280, height: 720 },
+    { width: 375, height: 812 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const path of ["/en", "/zh-hant", "/zh-hans"]) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const gap = await page.evaluate(() => {
+        const header = document.querySelector(".site-header")!.getBoundingClientRect().bottom;
+        const card = document.querySelector(".hero-card")!.getBoundingClientRect().top;
+        return card - header;
+      });
+      // The photo's top margin is the designed gap. The card must not cross the header.
+      expect(gap, `${path} @ ${size.width}x${size.height}`).toBeGreaterThanOrEqual(24);
+    }
+  }
+});
+
 test("the hero copy stays inside the hero at 1280 px and on a phone", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const size of [

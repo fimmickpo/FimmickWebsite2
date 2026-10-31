@@ -325,6 +325,24 @@ html:lang(zh-Hant-HK), html:lang(zh-Hans) { --band-outputs: 2540px; --band-evide
 .hero-card__record[data-pending] { visibility: hidden; }
 .hero-card__record-id { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .hero-card__record[data-typed] .hero-card__record-id { animation: hero-type 520ms steps(8) both; }
+/* From 1000 px the card stays pinned to the bottom of the photograph (the same inset as
+   cinematic.css: bottom clamp(24px, 6vh, 64px), and the same left overhang). It is in
+   flow, so a card taller than the photo lengthens the column instead of climbing through
+   the top margin into the header. That happened once the copy column stopped stretching
+   the row: the absolute card is ~547 px plus its bottom inset, and the media min-height
+   (clamp(460px, 68vh, 720px)) is shorter than that on a typical laptop, so the card's
+   top crossed the header. */
+@media (min-width: 1000px) {
+  .cine-hero__media { display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero-card {
+    position: relative;
+    inset: auto;
+    align-self: flex-start;
+    margin-top: auto;
+    margin-bottom: clamp(24px, 6vh, 64px);
+    left: clamp(-96px, -6vw, -24px);
+  }
+}
 /* Below 1000 px the card (taller with its chips and captions) sits in the flow under the photo,
    still overlapping it by 64 px, instead of hanging into a fixed reserve the hero would clip. */
 @media (max-width: 999px) {
