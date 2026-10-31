@@ -117,10 +117,13 @@
 
 /* Cleo's --font-zh: Roboto, then Noto Sans TC, PingFang HK, Microsoft JhengHei.
    var(--font-roboto) is the self-hosted next/font face and resolves to Roboto.
-   Noto is linked on these routes only (app/[locale]/layout.tsx). */
-:root:lang(zh-Hant-HK),
-:root:lang(zh-Hans) {
+   Each Noto sheet is linked on its own locale only (app/[locale]/layout.tsx).
+   Simplified Chinese uses Noto Sans SC and does not load the TC sheet. */
+:root:lang(zh-Hant-HK) {
   --font-sans: var(--font-roboto), "Roboto", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+}
+:root:lang(zh-Hans) {
+  --font-sans: var(--font-roboto), "Roboto", "Noto Sans SC", "PingFang HK", "Microsoft JhengHei", sans-serif;
 }
 
 /* Shared by the cinematic homepage and inner pages. */

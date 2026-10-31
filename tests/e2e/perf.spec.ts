@@ -163,7 +163,7 @@ test("8.2.4 fonts are self-hosted; Roboto is the only preloaded face", async ({ 
   expect(inner[0]).toMatch(/roboto/);
   expect(home).toHaveLength(1);
   expect(home[0]).toMatch(/roboto/);
-  expect(home.join(" ")).not.toMatch(/instrument-serif|manrope|noto-sans-tc/);
+  expect(home.join(" ")).not.toMatch(/instrument-serif|manrope|noto-sans-tc|noto-sans-sc/);
   // The preloaded file is the one the page uses: Roboto downloads once. Noto stays off English routes.
   const fonts: string[] = [];
   page.on("request", (req) => {
@@ -189,19 +189,43 @@ test("8.2.5 the header logo is at most 248 px wide", async ({ page }) => {
   expect(width).toBeLessThanOrEqual(248);
 });
 
-test("8.2.6 Chinese pages lead with Roboto, then Noto Sans TC", async ({ page }) => {
-  for (const route of ["/zh-hant", "/zh-hans"] as const) {
-    await page.goto(route);
-    const names = await page.evaluate(() => getComputedStyle(document.body).fontFamily.split(",").map((part) => part.replace(/["']/g, "").trim()));
-    // next/font names the self-hosted face "roboto" (lowercase), ahead of Noto.
-    expect(names[0], route).toMatch(/^roboto$/i);
-    const noto = names.indexOf("Noto Sans TC");
-    const pingfang = names.indexOf("PingFang HK");
-    expect(noto, route).toBeGreaterThan(0);
-    expect(pingfang, route).toBeGreaterThan(noto);
-  }
+test("8.2.6 Chinese pages lead with Roboto, then the locale's Noto Sans", async ({ page }) => {
+  const stack = () => page.evaluate(() => getComputedStyle(document.body).fontFamily.split(",").map((part) => part.replace(/["']/g, "").trim()));
+  await page.goto("/zh-hant");
+  const hant = await stack();
+  // next/font names the self-hosted face "roboto" (lowercase), ahead of Noto.
+  expect(hant[0]).toMatch(/^roboto$/i);
+  expect(hant.indexOf("Noto Sans TC")).toBeGreaterThan(0);
+  expect(hant.indexOf("PingFang HK")).toBeGreaterThan(hant.indexOf("Noto Sans TC"));
+  expect(hant).not.toContain("Noto Sans SC");
+  await page.goto("/zh-hans");
+  const hans = await stack();
+  expect(hans[0]).toMatch(/^roboto$/i);
+  expect(hans.indexOf("Noto Sans SC")).toBeGreaterThan(0);
+  expect(hans.indexOf("PingFang HK")).toBeGreaterThan(hans.indexOf("Noto Sans SC"));
+  expect(hans).not.toContain("Noto Sans TC");
   await page.goto("/en");
-  expect((await page.evaluate(() => getComputedStyle(document.body).fontFamily)).split(",")[0]).not.toMatch(/PingFang/);
+  expect((await stack())[0]).not.toMatch(/PingFang/);
+});
+
+test("CJK slices load only on their locale", async ({ page }) => {
+  const requested = async (route: string) => {
+    const paths: string[] = [];
+    const onRequest = (req: import("@playwright/test").Request) => paths.push(new URL(req.url()).pathname);
+    page.on("request", onRequest);
+    await page.goto(route);
+    await page.waitForLoadState("networkidle");
+    page.off("request", onRequest);
+    return paths;
+  };
+  const en = await requested("/en");
+  expect(en.filter((p) => /noto-sans-(sc|tc)/.test(p))).toEqual([]);
+  const hant = await requested("/zh-hant");
+  expect(hant.filter((p) => /noto-sans-sc/.test(p))).toEqual([]);
+  expect(hant.some((p) => /\/fonts\/noto\/noto-sans-tc-.*\.woff2$/.test(p))).toBe(true);
+  const hans = await requested("/zh-hans");
+  expect(hans.filter((p) => /noto-sans-tc/.test(p))).toEqual([]);
+  expect(hans.some((p) => /\/fonts\/noto\/noto-sans-sc-.*\.woff2$/.test(p))).toBe(true);
 });
 
 test.describe("8.2.7 smaller items", () => {
