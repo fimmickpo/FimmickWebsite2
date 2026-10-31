@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { isLocale, t, type Locale, zh } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { cinema, homeFaqs, sections } from "@/content/home";
+import { cinema, homeDocumentTitle, homeFaqs, homeMetaDescription, sections } from "@/content/home";
 import { Faq, SectionHead } from "@/components/ui";
 import { company } from "@/content/company";
 import { ChapterRail } from "@/components/home/ChapterRail";
@@ -26,11 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ...pageMetadata({
       locale,
       path: "/",
-      title: locale === "en" ? "FIMMICK | AI solutions for the AI age" : zh("FIMMICK｜為 AI 時代而設的 AI 方案", locale),
-      description: t(cinema.heroBody, locale),
+      title: homeDocumentTitle(locale),
+      description: homeMetaDescription(locale),
       generatedImage: true,
     }),
-    title: { absolute: locale === "en" ? "FIMMICK | AI solutions for the AI age" : zh("FIMMICK｜為 AI 時代而設的 AI 方案", locale) },
+    title: { absolute: homeDocumentTitle(locale) },
   };
 }
 

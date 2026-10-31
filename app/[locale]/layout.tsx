@@ -16,7 +16,8 @@ import { Shell } from "@/components/shell/Shell";
 import { Gtm } from "@/components/analytics/Gtm";
 import { ClickTracker } from "@/components/analytics/ClickTracker";
 import { JsonLd } from "@/components/JsonLd";
-import { isLocale, localeMeta, locales, zh } from "@/lib/i18n";
+import { homeDocumentTitle } from "@/content/home";
+import { isLocale, localeMeta, locales } from "@/lib/i18n";
 import { canonicalOrigin, isProduction } from "@/lib/env";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) return {};
   return {
     metadataBase: new URL(canonicalOrigin),
-    title: { default: locale !== "en" ? zh("FIMMICK｜為 AI 時代而設的 AI 方案", locale) : "FIMMICK | AI solutions for the AI age", template: "%s | FIMMICK" },
+    title: { default: homeDocumentTitle(locale), template: "%s | FIMMICK" },
     applicationName: "FIMMICK",
     // Icons and the manifest come from the file conventions: app/icon.svg, app/apple-icon.png, app/manifest.ts.
     robots: isProduction() ? { index: true, follow: true } : { index: false, follow: false },
