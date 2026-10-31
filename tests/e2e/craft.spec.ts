@@ -345,13 +345,6 @@ test.describe("1.6 small visible breaks", () => {
     });
   }
 
-  test("the scroll cue drops twice, then rests", async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/en");
-    const count = await page.evaluate(() => getComputedStyle(document.querySelector(".scroll-cue__line")!, "::after").animationIterationCount);
-    expect(count).toBe("2");
-  });
-
   test("the explainer falls back to WebM when the MP4 source fails", async ({ page }) => {
     // Playwright's Chromium now decodes H.264, so a browser without it is simulated by failing the
     // MP4 request: the <source> error is what such a browser produces.

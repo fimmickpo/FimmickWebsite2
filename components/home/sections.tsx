@@ -1,6 +1,6 @@
 import { href, t, type L, type Locale, zh } from "@/lib/i18n";
 import { paths } from "@/lib/routes";
-import { cinema, hero, startOptions } from "@/content/home";
+import { cinema, heroAccent, heroBrandText, heroLead, startOptions } from "@/content/home";
 import { solutions } from "@/content/solutions";
 import { productById } from "@/content/products";
 import { cases, caseKindLabel } from "@/content/cases";
@@ -55,19 +55,14 @@ export function CinematicHero({ locale }: P) {
   return (
     <section className="cine-hero" aria-labelledby="home-title">
       <div className="cine-hero__copy">
-        <p className="eyebrow">{t(hero.eyebrow, locale)}</p>
-        <Headline as="h1" id="home-title" className="cine-hero__title" text={`${t(hero.titleLead, locale)}${locale === "en" ? " " : ""}${t(hero.titleAccent, locale)}`} accent={t(hero.titleAccent, locale)} split />
-        <p className="cine-hero__body">{t(cinema.heroBody, locale)}</p>
+        <Headline as="h1" id="home-title" className="cine-hero__title" text={`${heroLead(locale)}${locale === "en" ? " " : ""}${heroAccent(locale)}`} accent={heroAccent(locale)} split />
+        <p className="cine-hero__sub">{heroBrandText(locale)}</p>
         <div className="btn-row">
           <LinkButton to={href(locale, "/solutions")}>{t(ui.exploreSolutions, locale)}</LinkButton>
           <LinkButton to={href(locale, "/contact?intent=demo")} variant="ghost">
             {t(ui.requestDemo, locale)}
           </LinkButton>
         </div>
-        <span className="scroll-cue" aria-hidden="true">
-          <span className="scroll-cue__line" />
-          {locale === "en" ? "Scroll" : zh("向下捲動", locale)}
-        </span>
       </div>
       <div className="cine-hero__media">
         <Photo id="review-desk" locale={locale} priority sizes="(min-width: 1100px) 60vw, 100vw" className="cine-hero__photo" />

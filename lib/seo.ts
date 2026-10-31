@@ -81,7 +81,7 @@ export function pageMetadata({ locale, path, title: rawTitle, description: rawDe
       url: localeUrl(locale, path),
       locale: localeMeta[locale].ogLocale,
       alternateLocale: alternates.filter((alt) => alt !== locale).map((alt) => localeMeta[alt].ogLocale),
-      ...(generatedImage ? {} : { images: [{ url: image, width: 1200, height: 630, alt: "FIMMICK — Agentic AI Platform & Business Solutions" }] }),
+      ...(generatedImage ? {} : { images: [{ url: image, width: 1200, height: 630, alt: "AI solutions for the AI age" }] }),
       ...(type === "article" ? { publishedTime, modifiedTime } : {}),
     },
     // No twitter:image: X falls back to og:image, so a template's own share image reaches X too.
@@ -101,7 +101,6 @@ export function organizationJsonLd() {
     name: company.name,
     url: canonicalOrigin,
     logo: `${canonicalOrigin}/brand/fimmick-logo.png`,
-    foundingDate: String(company.founded),
     email: company.generalEmail,
     sameAs: company.social.map((s) => s.url),
     contactPoint: { "@type": "ContactPoint", telephone: "+852-3622-5388", contactType: "sales", email: company.email },

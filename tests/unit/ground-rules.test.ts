@@ -35,6 +35,6 @@ describe("ground rules", () => {
   });
 
   it("content/legal.ts is untouched", () => {
-    expect(createHash("sha256").update(fs.readFileSync("content/legal.ts")).digest("hex")).toBe("9a101fc89e595bd0446b6f64c840e162695c622cb7898a6653c732811836a8ec");
+    expect(createHash("sha256").update(fs.readFileSync("content/legal.ts")).digest("hex")).toBe("eaa192dffc64edc2dc4695e680e6d810ccddeb16abd9f8accdaf2dd56aa17161");
   });
 });

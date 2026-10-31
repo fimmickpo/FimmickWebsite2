@@ -12,9 +12,11 @@ import { cinema, hero, homeFaqs } from "@/content/home";
 import { contextQuery, parseContext } from "@/lib/intent";
 import { safeQueryForLocaleSwitch } from "@/lib/safe-query";
 import { localeMoves, resolveLegacyHref, resolveMove } from "@/lib/redirects";
+import nextConfig from "../../next.config";
 import { filterResources, articleIndex, hasEnglish, legacyEvents } from "@/lib/resources";
 import { guides } from "@/content/resources";
 import { publicPages } from "@/lib/pages";
+import { paths } from "@/lib/routes";
 import { businessFunctions } from "@/content/functions";
 import { agentAnatomy, capabilities, taskPatterns, workflowTemplates } from "@/content/platform-pages";
 import { t } from "@/lib/i18n";
@@ -137,6 +139,34 @@ describe("legacy route migration", () => {
       expect(resolveMove(move.to)).toBe(move.to);
     }
   });
+  it("sends the old AISO product path to /products/geo in one hop, including legacy locale prefixes", async () => {
+    expect(paths.product("aiso")).toBe("/products/geo");
+    expect(resolveMove("/products/aiso")).toBe("/products/geo");
+    expect(resolveMove("/products/aiso/extra")).toBe("/products/geo");
+    expect(resolveMove("/products/geo")).toBe("/products/geo");
+    expect(resolveLegacyHref("/en/products/aiso", "zh-hant")).toBe("/en/products/geo");
+    expect(resolveLegacyHref("/zh-hk/products/aiso", "en")).toBe("/zh-hant/products/geo");
+    expect(resolveLegacyHref("/zh-cn/products/aiso/extra", "en")).toBe("/zh-hans/products/geo");
+    expect(publicPages().map((p) => p.path)).toContain("/products/geo");
+    expect(publicPages().map((p) => p.path)).not.toContain("/products/aiso");
+
+    const rules = await nextConfig.redirects!();
+    const at = (source: string) => rules.findIndex((rule) => rule.source === source);
+    const zhHkCatch = at("/zh-hk/:path*");
+    const zhCnCatch = at("/zh-cn/:path*");
+    expect(zhHkCatch).toBeGreaterThan(-1);
+    expect(zhCnCatch).toBeGreaterThan(-1);
+    for (const source of ["/zh-hk/products/aiso", "/zh-hk/products/aiso/:path*", "/zh-cn/products/aiso", "/zh-cn/products/aiso/:path*"]) {
+      const index = at(source);
+      expect(index, source).toBeGreaterThan(-1);
+      expect(index, source).toBeLessThan(source.startsWith("/zh-hk") ? zhHkCatch : zhCnCatch);
+    }
+    expect(rules[at("/zh-hk/products/aiso")].destination).toBe("/zh-hant/products/geo");
+    expect(rules[at("/zh-cn/products/aiso")].destination).toBe("/zh-hans/products/geo");
+    expect(rules[at("/zh-hk/products/aiso/:path*")].destination).toBe("/zh-hant/products/geo");
+    expect(rules[at("/zh-cn/products/aiso/:path*")].destination).toBe("/zh-hans/products/geo");
+    expect(rules[at("/:locale(en|zh-hant|zh-hans)/products/aiso")].destination).toBe("/:locale/products/geo");
+  });
   it("rewrites old in-article links to current URLs", () => {
     expect(resolveLegacyHref("/workforce", "en")).toBe("/en/functions");
     expect(resolveLegacyHref("/workforce/cx", "zh-hant")).toBe("/zh-hant/functions/cx");
@@ -172,6 +202,8 @@ describe("sitemap and media", () => {
     const paths = publicPages().map((p) => p.path);
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths).toContain("/services/crm-sales");
+    expect(paths).toContain("/products/geo");
+    expect(paths).not.toContain("/products/aiso");
     expect(paths).not.toContain("/services/ai-transformation");
     expect(paths.some((p) => p.startsWith("/launch-plan"))).toBe(false);
     for (const p of ["/functions/cx", "/platform/architecture", "/platform/agents", "/platform/marketplace", "/platform/pricing", "/platform/intelligence", "/services/digital-experience", "/growth", "/insights", "/about/asia-delivery"]) expect(paths).toContain(p);

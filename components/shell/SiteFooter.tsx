@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { href, t, type Locale, zh } from "@/lib/i18n";
-import { ui } from "@/content/ui";
+import { footerTaglineText, ui } from "@/content/ui";
 import { pillars } from "@/content/nav";
 import { company } from "@/content/company";
 import { photoCaption } from "@/content/photography";
@@ -63,7 +63,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <div className="footer-brand">
             {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size raster logo */}
             <img src="/brand/fimmick-logo-light-264.webp" width={132} height={33} alt="FIMMICK" loading="lazy" />
-            <p>{t(ui.footerTagline, locale)}</p>
+            <p>{footerTaglineText(locale)}</p>
             <p className="small footer-contact">
               <a href={`mailto:${company.email}`}>{company.email}</a>
               <br />

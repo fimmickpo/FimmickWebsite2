@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { ui } from "@/content/ui";
+import { footerTaglineText } from "@/content/ui";
 import { canonicalOrigin } from "./env";
 import { t, type Locale } from "./i18n";
 
@@ -71,7 +71,7 @@ function titleSize(title: string, cjk: boolean) {
 type Card = { locale: Locale; eyebrow: string; title: string; accent?: string };
 
 export async function shareImage({ locale, eyebrow, title, accent }: Card): Promise<Response> {
-  const tagline = t(ui.footerTagline, locale);
+  const tagline = footerTaglineText(locale);
   const clipped = title.length > 140 ? `${title.slice(0, 137).trimEnd()}…` : title;
   const cjk = CJK.test(clipped);
   const cjkText = [...new Set([...`${eyebrow}${clipped}${tagline}`].filter((c) => CJK.test(c)))].join("");

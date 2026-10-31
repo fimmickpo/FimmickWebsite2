@@ -53,11 +53,10 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    const moves = moved.map((move) => ({
-      source: `/:locale(en|zh-hant|zh-hans)${move.from}`,
-      destination: `/:locale${move.to}`,
-      permanent: true,
-    }));
+    const moves = moved.flatMap((move) => {
+      const exact = { source: `/:locale(en|zh-hant|zh-hans)${move.from}`, destination: `/:locale${move.to}`, permanent: true as const };
+      return move.subpaths ? [exact, { source: `/:locale(en|zh-hant|zh-hans)${move.from}/:path*`, destination: `/:locale${move.to}`, permanent: true as const }] : [exact];
+    });
     // Rules run in order and the first match wins, so the specific single-hop rules come first and
     // no old link takes two redirects to reach its page (8.1.5).
     return [
@@ -65,9 +64,17 @@ const nextConfig: NextConfig = {
       // future language-negotiation decision is not cached by clients.
       { source: "/", destination: "/en", permanent: false },
       // An old locale prefix on a moved path goes straight to the final URL.
+      // /zh-hk/products/aiso and /zh-cn/products/aiso (and their subpaths) are
+      // in this list, ahead of the /zh-hk/:path* and /zh-cn/:path* catch-alls.
       ...moved.flatMap((move) => [
-        { source: `/zh-hk${move.from}`, destination: `/zh-hant${move.to}`, permanent: true },
-        { source: `/zh-cn${move.from}`, destination: `/zh-hans${move.to}`, permanent: true },
+        { source: `/zh-hk${move.from}`, destination: `/zh-hant${move.to}`, permanent: true as const },
+        { source: `/zh-cn${move.from}`, destination: `/zh-hans${move.to}`, permanent: true as const },
+        ...(move.subpaths
+          ? [
+              { source: `/zh-hk${move.from}/:path*`, destination: `/zh-hant${move.to}`, permanent: true as const },
+              { source: `/zh-cn${move.from}/:path*`, destination: `/zh-hans${move.to}`, permanent: true as const },
+            ]
+          : []),
       ]),
       // Chinese articles: the /en URL and the old prefix-less URL go straight to zh-hant (308).
       ...chineseArticles.flatMap((slug) => [

@@ -89,7 +89,7 @@ export type Product = {
   workflow: TitledCopy[];
   distinction: L;
   example: ExampleId;
-  faqs: { q: L; a: L }[];
+  faqs: { id?: string; q: L; a: L }[];
   services: ServiceId[];
 };
 

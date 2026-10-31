@@ -35,6 +35,14 @@ test.describe("routes, redirects and indexing", () => {
       ["/en/ai-workshop", "/en/workshop", 308],
       ["/zh-hk/contact", "/zh-hant/contact", 308],
       ["/zh-cn/services", "/zh-hans/services", 308],
+      ["/en/products/aiso", "/en/products/geo", 308],
+      ["/zh-hant/products/aiso", "/zh-hant/products/geo", 308],
+      ["/zh-hans/products/aiso", "/zh-hans/products/geo", 308],
+      ["/zh-hk/products/aiso", "/zh-hant/products/geo", 308],
+      ["/zh-cn/products/aiso", "/zh-hans/products/geo", 308],
+      ["/en/products/aiso/extra", "/en/products/geo", 308],
+      ["/zh-hk/products/aiso/extra", "/zh-hant/products/geo", 308],
+      ["/zh-cn/products/aiso/extra", "/zh-hans/products/geo", 308],
       ["/events/ai-agent-strategy-seminar", "/en/events/ai-agent-strategy-seminar", 308],
     ];
     for (const [from, to, status] of cases) {
