@@ -27,7 +27,7 @@ export const members: EcosystemMember[] = [
     scope: { en: "The full product and platform specification lives on the Platform and Products pages; this entry explains its place in the ecosystem.", zh: "完整的產品及平台說明見「平台」及「產品」頁面；此處說明其在生態系統中的角色。" },
     activity: { en: ["Powers the sample workflows shown on this site", "Grew out of FIMMICK’s own delivery work"], zh: ["支援本網站展示的示例流程", "源自 FIMMICK 自身的交付工作"] },
     why: { en: "It turns years of campaign, content and customer operations experience into repeatable workflows.", zh: "把多年宣傳、內容及顧客營運經驗，轉化為可重複運作的流程。" },
-    externalUrl: { url: "https://aip.fimmick.com/", label: { en: "AIP login (existing customers)", zh: "AIP 登入（現有客戶）" } },
+    externalUrl: { url: "https://aip.fimmick.com/", label: { en: "FIMMICK AI Platform login (existing customers)", zh: "FIMMICK AI Platform 登入（現有客戶）" } },
     canonicalInternal: "/platform",
     services: ["ai-transformation", "workflow-automation", "data-hub"],
     industries: ["retail-ecommerce", "property-real-estate", "b2b-professional-services"],

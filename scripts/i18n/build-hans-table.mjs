@@ -37,8 +37,8 @@ const phrases = [
   // mainland word. A native reviewer's corrections go here too, never into the generated strings.
   ["質素", "质量"], ["搜尋", "搜索"], ["預設", "默认"], ["介面", "界面"], ["程式", "程序"], ["影片", "视频"],
   ["檔案", "文件"], ["存取", "访问"], ["登入", "登录"], ["電郵", "邮件"], ["資訊", "信息"], ["軟件", "软件"],
-  // Confirmed hero-card wording. Character conversion keeps 袋/中/檬; these are the mainland forms.
-  ["放進袋中", "放进包里"], ["青檬", "青柠"],
+  // Confirmed hero-card wording. Character conversion keeps 袋/中; this is the mainland form.
+  ["放進袋中", "放进包里"],
 ];
 const charOverrides = { "著": "着" };
 

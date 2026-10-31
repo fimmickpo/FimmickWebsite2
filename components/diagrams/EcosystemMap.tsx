@@ -99,7 +99,7 @@ export function EcosystemMap({ groups, labels }: { groups: GroupView[]; labels: 
             {current.detail.label}
           </Link>
           {current.external ? (
-            <a className="text-link" href={current.external.href} rel="noopener noreferrer" target="_blank">
+            <a className={current.id === "aip" ? "text-link text-link--wrap" : "text-link"} href={current.external.href} rel="noopener noreferrer" target="_blank">
               {current.external.label} <span aria-hidden="true">↗</span>
             </a>
           ) : null}

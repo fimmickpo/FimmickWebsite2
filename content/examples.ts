@@ -103,7 +103,7 @@ export type ContentScenario = "launch" | "invitation" | "product-page";
 
 export const contentFacts: L<string[]> = {
   en: ["750 ml reusable bottle", "Double-wall stainless steel", "Lid with lock", "Colours: Harbour Blue, Stone, Lime", "No price supplied — do not mention price"],
-  zh: ["750 毫升可重用水樽", "雙層不銹鋼", "杯蓋附鎖扣", "顏色：海港藍、岩石灰、青檬", "未提供價格——不得提及價錢"],
+  zh: ["750 毫升可重用水樽", "雙層不銹鋼", "杯蓋附鎖扣", "顏色：海港藍、岩石灰、青檸", "未提供價格——不得提及價錢"],
 };
 
 export const contentScenarios: {
@@ -122,7 +122,7 @@ export const contentScenarios: {
         label: { en: "Instagram caption", zh: "Instagram 文案" },
         draft: {
           en: "Meet the 750 ml bottle that stays put in your bag. Double-wall stainless steel, a lid that locks, and three colours: Harbour Blue, Stone and Lime. Which one is yours?",
-          zh: "750 毫升，放進袋中也安心。雙層不銹鋼、杯蓋設鎖扣，三款顏色：海港藍、岩石灰、青檬。您會選哪一款？",
+          zh: "750 毫升，放進袋中也安心。雙層不銹鋼、杯蓋設鎖扣，三款顏色：海港藍、岩石灰、青檸。您會選哪一款？",
         },
       },
       {
@@ -195,7 +195,7 @@ export const heroSample = {
     { id: "capacity", label: { en: contentFacts.en[0], zh: contentFacts.zh[0] }, phrase: { en: "750 ml", zh: "750 毫升" } },
     { id: "material", label: { en: contentFacts.en[1], zh: contentFacts.zh[1] }, phrase: { en: "Double-wall stainless steel", zh: "雙層不銹鋼" } },
     { id: "lid", label: { en: contentFacts.en[2], zh: contentFacts.zh[2] }, phrase: { en: "lid that locks", zh: "杯蓋設鎖扣" } },
-    { id: "colours", label: { en: contentFacts.en[3], zh: contentFacts.zh[3] }, phrase: { en: "three colours: Harbour Blue, Stone and Lime", zh: "三款顏色：海港藍、岩石灰、青檬" } },
+    { id: "colours", label: { en: contentFacts.en[3], zh: contentFacts.zh[3] }, phrase: { en: "three colours: Harbour Blue, Stone and Lime", zh: "三款顏色：海港藍、岩石灰、青檸" } },
   ] as { id: string; label: L; phrase: L }[],
 };
 

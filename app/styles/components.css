@@ -43,6 +43,23 @@
 
 .btn--accent { --btn-bg: var(--magenta-700); --btn-fg: #fff; }
 .btn--accent:hover { --btn-bg: var(--magenta-800); }
+/* Full existing-customer login label: wrap inside the control instead of shortening the words.
+   Tap height stays at least 48px. Other buttons keep nowrap. */
+.btn--wrap {
+  display: inline-block;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-wrap: balance;
+  word-break: keep-all;
+  height: auto;
+  text-align: center;
+  min-height: 48px;
+  line-height: 1.35;
+}
+
 .btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); --btn-border: var(--line-strong); }
 .btn--ghost:hover { --btn-bg: var(--card); }
 .btn--light { --btn-bg: #fff; --btn-fg: var(--ink); }
@@ -71,6 +88,21 @@
   color: var(--ink);
   font-weight: 750;
   text-decoration: none;
+}
+
+/* Ecosystem map: the same full login label wraps inside the panel instead of overflowing it. */
+.selector-panel .btn-row > .text-link--wrap {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-wrap: balance;
+  word-break: keep-all;
+  min-height: 44px;
+  height: auto;
+  line-height: 1.35;
+  padding-block: 10px;
 }
 
 .text-link span.arrow { transition: transform var(--t-fast) var(--ease); }
