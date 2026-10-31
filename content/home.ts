@@ -40,10 +40,10 @@ export const heroC2 = {
 export const heroC2Hans = {
   book: "预约 20 分钟咨询",
   scan: "免费体检您的网站",
-  disclaimer: "体检量度的是就绪程度，并非 AI 实际提及次数，亦不保证被引用。",
+  disclaimer: "体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。",
   pause: "暂停动画",
   play: "播放动画",
-  skip: "略过动画",
+  skip: "跳过动画",
   controls: "开场动画控制",
 };
 

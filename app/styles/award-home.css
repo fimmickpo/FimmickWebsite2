@@ -11,8 +11,10 @@
 
 /* ================================================================
    Hero v0.2.5.2 — black stage, one circle, static end frame.
-   The site header stays light. The stage is 100vh and is pulled up under
-   that header so the circle formula matches the viewport.
+   The site header stays light. The stage starts below it and fills the
+   rest of the viewport (utility 37 + bar 72 + the header's 1px border).
+   The circle and its slot are centred in that band, never under the header,
+   with 16px kept above the circle so the particle ring is not clipped.
 ================================================================ */
 .cine-hero { position: relative; display: block; background: transparent; overflow: visible; isolation: isolate; }
 .cine-hero:focus { outline: none; }
@@ -22,10 +24,11 @@
   --cd: 600px;
   --sgap: 16px;
   --sh: 48px;
-  --ct: max(80px, calc((100vh - 10px + 80px - var(--cd) - var(--sgap) - var(--sh)) / 2));
+  --c2-band: calc(100vh - var(--utility-h) - var(--header-h) - 1px);
+  --ct: max(16px, calc((var(--c2-band) - 10px - var(--cd) - var(--sgap) - var(--sh)) / 2));
   position: relative;
-  height: 100vh;
-  margin-top: calc(-1 * (var(--utility-h) + var(--header-h)));
+  height: var(--c2-band);
+  margin-top: 0;
   background: #000;
   color: #cfcfcd;
   overflow: clip;
