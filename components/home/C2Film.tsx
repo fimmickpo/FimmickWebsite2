@@ -133,18 +133,20 @@ export function C2Film({ labels }: { labels: Labels }) {
       const W = canvas.clientWidth;
       const H = canvas.clientHeight;
       if (W < 2 || H < 2) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, W <= 600 ? 1.5 : 2);
-      const bw = Math.round(W * dpr);
-      const bh = Math.round(H * dpr);
+      const dprCap = Math.min(window.devicePixelRatio || 1, W <= 600 ? 1.5 : 2);
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      // The export is 1×. A larger buffer only upscales it, and that paint was long enough
+      // to push the header's 150ms hover timer past a waiting pointer.
+      const dpr = vw && vh ? Math.min(dprCap, vw / W, vh / H) : dprCap;
+      const bw = Math.max(1, Math.round(W * dpr));
+      const bh = Math.max(1, Math.round(H * dpr));
       if (canvas.width !== bw || canvas.height !== bh) {
         canvas.width = bw;
         canvas.height = bh;
       }
       const g = canvas.getContext("2d");
-      if (!g) return;
-      const vw = video.videoWidth;
-      const vh = video.videoHeight;
-      if (!vw || !vh) return;
+      if (!g || !vw || !vh) return;
       const scale = Math.max(bw / vw, bh / vh);
       const dw = vw * scale;
       const dh = vh * scale;
@@ -152,9 +154,20 @@ export function C2Film({ labels }: { labels: Labels }) {
       g.drawImage(video, (bw - dw) / 2, (bh - dh) / 2, dw, dh);
     };
     let raf = 0;
+    let frameHandle = 0;
+    const videoFrame = video as HTMLVideoElement & {
+      requestVideoFrameCallback?: (cb: () => void) => number;
+      cancelVideoFrameCallback?: (handle: number) => void;
+    };
+    const stopLoop = () => {
+      window.cancelAnimationFrame(raf);
+      videoFrame.cancelVideoFrameCallback?.(frameHandle);
+    };
     const loop = () => {
       paint();
-      if (!video.paused && !video.ended && phaseRef.current === "playing") raf = window.requestAnimationFrame(loop);
+      if (video.paused || video.ended || phaseRef.current !== "playing") return;
+      if (typeof videoFrame.requestVideoFrameCallback === "function") frameHandle = videoFrame.requestVideoFrameCallback(loop);
+      else raf = window.requestAnimationFrame(loop);
     };
     const begin = () => {
       if (cancelled || phaseRef.current !== "playing") return;
@@ -170,7 +183,7 @@ export function C2Film({ labels }: { labels: Labels }) {
       void video.play().catch(() => finish());
     };
     const onPlay = () => {
-      window.cancelAnimationFrame(raf);
+      stopLoop();
       loop();
     };
     const afterLcp = (cb: () => void) => {
@@ -209,7 +222,7 @@ export function C2Film({ labels }: { labels: Labels }) {
     return () => {
       cancelled = true;
       window.clearTimeout(resizeTimer);
-      window.cancelAnimationFrame(raf);
+      stopLoop();
       reduced.removeEventListener("change", onReduced);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibility);

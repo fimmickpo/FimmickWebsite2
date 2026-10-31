@@ -15,8 +15,10 @@ export function C2Field() {
     if (!canvas) return;
     let alive = true;
     let timer = 0;
+    let frame = 0;
 
     const draw = () => {
+      window.cancelAnimationFrame(frame);
       const stage = canvas.parentElement;
       if (!stage) return;
       const W = stage.clientWidth;
@@ -84,30 +86,39 @@ export function C2Field() {
       const rays = mobile ? 120 : 200;
       const M = mobile ? 26 : 34;
       const k = mobile ? 0.62 : 1;
-      for (let i = 0; i < rays; i++) {
-        const a0 = (i / rays) * Math.PI * 2 + (rnd() - 0.5) * 0.012;
-        const len = M * (0.45 + rnd() * 0.55);
-        for (let j = 0; j < len; j++) {
-          if (j > 2 && rnd() < 0.08 + j * 0.022) continue;
-          const sz = Math.max(1.6, (7.2 - j * 0.2) * k);
-          const d = R + 7.2 * k * Math.SQRT1_2 + 2 + (9 * j + 0.62 * j * j) * k;
-          const a = a0 + 0.0045 * j * j * (mobile ? 0.8 : 1);
-          const x = cx + Math.cos(a) * d;
-          const y = cy + Math.sin(a) * d;
-          if (!(x > -10 && x < W + 10 && y > -10 && y < H + 10)) continue;
-          const gap = zones.length ? edge(x, y, sz) : HARD + FADE;
-          if (gap < HARD) continue;
-          if (gap < HARD + FADE && hash(i, j) > smooth((gap - HARD) / FADE)) continue;
-          g.save();
-          g.translate(x, y);
-          g.rotate(a);
-          g.fillStyle = tone(j);
-          g.beginPath();
-          g.roundRect(-sz / 2, -sz / 2, sz, sz, Math.max(0.5, sz * 0.26));
-          g.fill();
-          g.restore();
+      const paintFrom = (i0: number) => {
+        if (!alive) return;
+        const started = performance.now();
+        for (let i = i0; i < rays; i++) {
+          if (i > i0 && performance.now() - started > 12) {
+            frame = window.requestAnimationFrame(() => paintFrom(i));
+            return;
+          }
+          const a0 = (i / rays) * Math.PI * 2 + (rnd() - 0.5) * 0.012;
+          const len = M * (0.45 + rnd() * 0.55);
+          for (let j = 0; j < len; j++) {
+            if (j > 2 && rnd() < 0.08 + j * 0.022) continue;
+            const sz = Math.max(1.6, (7.2 - j * 0.2) * k);
+            const d = R + 7.2 * k * Math.SQRT1_2 + 2 + (9 * j + 0.62 * j * j) * k;
+            const a = a0 + 0.0045 * j * j * (mobile ? 0.8 : 1);
+            const x = cx + Math.cos(a) * d;
+            const y = cy + Math.sin(a) * d;
+            if (!(x > -10 && x < W + 10 && y > -10 && y < H + 10)) continue;
+            const gap = zones.length ? edge(x, y, sz) : HARD + FADE;
+            if (gap < HARD) continue;
+            if (gap < HARD + FADE && hash(i, j) > smooth((gap - HARD) / FADE)) continue;
+            g.save();
+            g.translate(x, y);
+            g.rotate(a);
+            g.fillStyle = tone(j);
+            g.beginPath();
+            g.roundRect(-sz / 2, -sz / 2, sz, sz, Math.max(0.5, sz * 0.26));
+            g.fill();
+            g.restore();
+          }
         }
-      }
+      };
+      paintFrom(0);
     };
 
     const schedule = () => {
@@ -122,6 +133,7 @@ export function C2Field() {
     return () => {
       alive = false;
       window.clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
       observer.disconnect();
     };
   }, []);
