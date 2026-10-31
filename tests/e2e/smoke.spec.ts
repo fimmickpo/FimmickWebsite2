@@ -34,7 +34,7 @@ async function navigationWorks(page: Page) {
 test("home renders its hero and sample card, with working navigation", async ({ page }) => {
   const problems = errors(page);
   await page.goto("/en");
-  await expect(page.locator("h1")).toHaveText("AI solutions for the AI age");
+  await expect(page.locator("h1")).toHaveText("AI Solutions for the AI Age");
   await expect(page.locator(".hero-card")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   await navigationWorks(page);

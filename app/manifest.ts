@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 /** Web app manifest: name, colours and the icon set (app/icon.svg, app/apple-icon.png). */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "FIMMICK | AI solutions for the AI age",
+    name: "FIMMICK | AI Solutions for the AI Age",
     short_name: "FIMMICK",
     start_url: "/en",
     display: "browser",

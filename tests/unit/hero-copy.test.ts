@@ -50,7 +50,7 @@ describe("homepage hero copy", () => {
     expect(heroBrandText("en")).toBe("AI prepares the work, your people decide.");
     expect(heroBrandText("zh-hant")).toBe("AI 負責準備，決定權在您的團隊。");
     expect(homeDocumentTitle("zh-hans")).toBe(`FIMMICK｜${heroHans.title}`);
-    expect(homeDocumentTitle("en")).toBe("FIMMICK | AI solutions for the AI age");
+    expect(homeDocumentTitle("en")).toBe("FIMMICK | AI Solutions for the AI Age");
     expect(homeDocumentTitle("zh-hant")).toBe(`FIMMICK｜${hero.title.zh}`);
   });
 
@@ -75,7 +75,7 @@ describe("homepage hero copy", () => {
   });
 
   it("uses the two hero lines as the search description", () => {
-    expect(homeMetaDescription("en")).toBe("AI solutions for the AI age. AI prepares the work, your people decide.");
+    expect(homeMetaDescription("en")).toBe("AI Solutions for the AI Age. AI prepares the work, your people decide.");
     expect(homeMetaDescription("zh-hant")).toBe("為 AI 時代而設的 AI 方案。AI 負責準備，決定權在您的團隊。");
     expect(homeMetaDescription("zh-hans")).toBe(`${heroHans.title}。${heroHans.brand}`);
     const description = fitDescription(homeMetaDescription("en"));

@@ -14,8 +14,8 @@ test("inner-page headlines carry the editorial accent", async ({ page }) => {
 
 test("the hero states the idea, and its Chinese accent uses emphasis marks", async ({ page }) => {
   await page.goto("/en");
-  await expect(page.locator("h1")).toHaveText("AI solutions for the AI age");
-  await expect(page.locator("h1 em.accent")).toHaveText("the AI age");
+  await expect(page.locator("h1")).toHaveText("AI Solutions for the AI Age");
+  await expect(page.locator("h1 em.accent")).toHaveText("the AI Age");
   await expect(page.locator(".cine-hero__sub")).toHaveText("AI prepares the work, your people decide.");
   await expect(page.locator(".cine-hero__copy p")).toHaveCount(1);
   await expect(page.locator(".cine-hero__body")).toHaveCount(0);
