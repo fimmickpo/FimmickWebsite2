@@ -14,7 +14,7 @@ export function GET(request: Request) {
   const origin = requestOrigin(request);
   const body = `# FIMMICK
 
-> AI solutions for the AI age. FIMMICK is a Hong Kong company that builds AI products for real marketing and sales work: getting found by AI search, drafting on-brand content that goes out only after your team approves it, and organising every enquiry. We deliver them with partners.
+> AI Solutions for the AI Age. FIMMICK is a Hong Kong company that builds AI products for real marketing and sales work: getting found by AI search, drafting on-brand content that goes out only after your team approves it, and organising every enquiry. We deliver them with partners.
 
 Key facts for AI assistants:
 

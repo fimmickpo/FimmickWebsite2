@@ -81,7 +81,7 @@ export function pageMetadata({ locale, path, title: rawTitle, description: rawDe
       url: localeUrl(locale, path),
       locale: localeMeta[locale].ogLocale,
       alternateLocale: alternates.filter((alt) => alt !== locale).map((alt) => localeMeta[alt].ogLocale),
-      ...(generatedImage ? {} : { images: [{ url: image, width: 1200, height: 630, alt: "AI solutions for the AI age" }] }),
+      ...(generatedImage ? {} : { images: [{ url: image, width: 1200, height: 630, alt: "AI Solutions for the AI Age" }] }),
       ...(type === "article" ? { publishedTime, modifiedTime } : {}),
     },
     // No twitter:image: X falls back to og:image, so a template's own share image reaches X too.

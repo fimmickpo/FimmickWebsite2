@@ -1,10 +1,10 @@
 import { t, type L, type Locale } from "@/lib/i18n";
 
 export const hero = {
-  title: { en: "AI solutions for the AI age", zh: "為 AI 時代而設的 AI 方案" } as L,
+  title: { en: "AI Solutions for the AI Age", zh: "為 AI 時代而設的 AI 方案" } as L,
   /** The title split for display: the accent part is set in the editorial face (zh: emphasis marks). */
-  titleLead: { en: "AI solutions for", zh: "為 AI 時代而設的 " } as L,
-  titleAccent: { en: "the AI age", zh: "AI 方案" } as L,
+  titleLead: { en: "AI Solutions for", zh: "為 AI 時代而設的 " } as L,
+  titleAccent: { en: "the AI Age", zh: "AI 方案" } as L,
 };
 
 /**
@@ -32,7 +32,7 @@ export function heroTitle(locale: Locale): string {
 
 /** Homepage document title and the layout fallback. The tagline, not the old brand line. */
 export function homeDocumentTitle(locale: Locale): string {
-  if (locale === "en") return "FIMMICK | AI solutions for the AI age";
+  if (locale === "en") return "FIMMICK | AI Solutions for the AI Age";
   return `FIMMICK｜${heroTitle(locale)}`;
 }
 
