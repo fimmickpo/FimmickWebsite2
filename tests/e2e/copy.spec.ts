@@ -121,9 +121,13 @@ test("each hero fact highlights only that locale's phrase", async ({ page }) => 
     const chips = page.locator(".hero-fact");
     await expect(chips, path).toHaveCount(phrases.length);
     for (let i = 0; i < phrases.length; i++) {
-      await chips.nth(i).hover();
+      const chip = chips.nth(i);
       const lit = page.locator(".hero-card [data-lit]");
-      await expect(lit, `${path} fact ${i}`).toHaveCount(1);
+      // A single hover can be lost when the font swaps under the pointer. Re-enter inside the poll.
+      await expect.poll(async () => {
+        await chip.hover();
+        return lit.count();
+      }, { timeout: 8_000 }).toBe(1);
       await expect(lit, `${path} fact ${i}`).toHaveText(phrases[i]);
     }
   }
