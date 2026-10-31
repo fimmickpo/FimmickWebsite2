@@ -1,4 +1,4 @@
-import type { L } from "@/lib/i18n";
+import { t, type L, type Locale } from "@/lib/i18n";
 
 /** Shared interface strings. Keep keys stable; both locales are required. */
 export const ui = {
@@ -79,3 +79,11 @@ export const ui = {
 } satisfies Record<string, L>;
 
 export type UiKey = keyof typeof ui;
+
+/** Simplified footer tagline. Hard-coded; not produced by OpenCC. */
+export const footerTaglineHans = "为 AI 时代而设的 AI 方案";
+
+export function footerTaglineText(locale: Locale): string {
+  if (locale === "zh-hans") return footerTaglineHans;
+  return t(ui.footerTagline, locale);
+}
