@@ -38,6 +38,56 @@ test("the hero states the idea, and its Chinese accent uses emphasis marks", asy
   await expect(page.getByText("待確認")).toHaveCount(0);
 });
 
+test("the hero sample card shows only the current locale's caption", async ({ page }) => {
+  const cases = [
+    {
+      path: "/en",
+      text: "Meet the 750 ml bottle that stays put in your bag. Double-wall stainless steel, a lid that locks, and three colours: Harbour Blue, Stone and Lime. Which one is yours?",
+      absent: "放進袋中也安心",
+    },
+    {
+      path: "/zh-hant",
+      text: "750 毫升，放進袋中也安心。雙層不銹鋼、杯蓋設鎖扣，三款顏色：海港藍、岩石灰、青檸。您會選哪一款？",
+      absent: "Meet the 750 ml bottle",
+    },
+    {
+      path: "/zh-hans",
+      text: "750 毫升，放进包里也安心。双层不锈钢、杯盖设锁扣，三款颜色：海港蓝、岩石灰、青柠。您会选哪一款？",
+      absent: "Meet the 750 ml bottle",
+    },
+  ] as const;
+  for (const item of cases) {
+    await page.goto(item.path);
+    const drafts = page.locator(".hero-card__draft");
+    await expect(drafts, item.path).toHaveCount(1);
+    await expect(drafts, item.path).toHaveText(item.text);
+    await expect(page.locator(".hero-card"), item.path).not.toContainText(item.absent);
+  }
+  await page.goto("/zh-hant");
+  await expect(page.locator(".hero-card__notice")).toContainText("讓你看清流程");
+  await page.goto("/zh-hans");
+  await expect(page.locator(".hero-card__notice")).toContainText("让你看清流程");
+});
+
+test("each hero fact highlights only that locale's phrase", async ({ page }) => {
+  const expected = {
+    "/en": ["750 ml", "Double-wall stainless steel", "lid that locks", "three colours: Harbour Blue, Stone and Lime"],
+    "/zh-hant": ["750 毫升", "雙層不銹鋼", "杯蓋設鎖扣", "三款顏色：海港藍、岩石灰、青檸"],
+    "/zh-hans": ["750 毫升", "双层不锈钢", "杯盖设锁扣", "三款颜色：海港蓝、岩石灰、青柠"],
+  } as const;
+  for (const [path, phrases] of Object.entries(expected)) {
+    await page.goto(path);
+    const chips = page.locator(".hero-fact");
+    await expect(chips, path).toHaveCount(phrases.length);
+    for (let i = 0; i < phrases.length; i++) {
+      await chips.nth(i).hover();
+      const lit = page.locator(".hero-card [data-lit]");
+      await expect(lit, `${path} fact ${i}`).toHaveCount(1);
+      await expect(lit, `${path} fact ${i}`).toHaveText(phrases[i]);
+    }
+  }
+});
+
 test("the hero sample card stays clear of the header", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const size of [

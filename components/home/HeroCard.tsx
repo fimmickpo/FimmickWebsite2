@@ -29,7 +29,7 @@ const keys: Record<string, (i: number, last: number) => number> = {
 
 /**
  * The homepage hero card, live (award pass 2, 7). Hovering, focusing or pressing a fact chip
- * underlines the caption words that fact supplied, in both languages; Approve toggles the stamp and
+ * underlines the caption words that fact supplied; Approve toggles the stamp and
  * the export step. The server renders the finished state (approved, exported), so the view without
  * JavaScript and the LCP are unchanged; nothing moves without input and no timer runs.
  */

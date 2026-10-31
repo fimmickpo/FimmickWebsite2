@@ -25,8 +25,8 @@ test("keyboard: a fact chip lights the words it supplied; Approve toggles the st
   await page.keyboard.press("Enter");
   await expect(chip).toHaveAttribute("aria-pressed", "true");
   const lit = page.locator(".hero-card [data-lit]");
-  await expect(lit).toHaveCount(2); // the English and the Chinese caption
-  await expect(lit.first()).toHaveText("750 ml");
+  await expect(lit).toHaveCount(1);
+  await expect(lit).toHaveText("750 ml");
 
   // One tab stop for the chip group: the next Tab reaches Approve.
   await page.keyboard.press("Tab");
