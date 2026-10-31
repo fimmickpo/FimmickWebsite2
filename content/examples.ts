@@ -59,7 +59,7 @@ export const intelEvidence: { id: string; topic: IntelTopic; source: IntelSource
   { id: "E-202", topic: "cleaning", source: "forums", date: "2026-09-10", tone: "mixed", text: { en: "“Is it dishwasher safe? The box doesn’t say.”", zh: "「可唔可以放洗碗碟機？盒上面冇寫。」" } },
   { id: "E-203", topic: "cleaning", source: "social", date: "2026-09-12", tone: "positive", text: { en: "“Wide mouth makes it easy to add ice and wash.”", zh: "「闊口加冰同洗都方便。」" } },
   { id: "E-301", topic: "colours", source: "social", date: "2026-09-04", tone: "positive", text: { en: "“The lime one is so bright, love it.”", zh: "「青檸色好鮮，好鍾意。」" } },
-  { id: "E-302", topic: "colours", source: "reviews", date: "2026-09-09", tone: "mixed", text: { en: "“Stone looks greyer than the photos.”", zh: "「石灰色實物比相片灰。」" } },
+  { id: "E-302", topic: "colours", source: "reviews", date: "2026-09-09", tone: "mixed", text: { en: "“Stone looks greyer than the photos.”", zh: "「岩石灰色實物比相片灰。」" } },
   { id: "E-303", topic: "colours", source: "forums", date: "2026-09-11", tone: "mixed", text: { en: "“Which colour hides scratches best?”", zh: "「邊隻顏色最唔顯花？」" } },
 ];
 
@@ -81,11 +81,11 @@ export const intelInterpretation: Record<IntelTopic, { summary: L; priorities: L
     ],
   },
   colours: {
-    summary: { en: "Lime drives enthusiasm; Stone photos may not match the product, creating expectation gaps.", zh: "青檸色最受歡迎；石灰色相片可能與實物不符，造成期望落差。" },
+    summary: { en: "Lime drives enthusiasm; Stone photos may not match the product, creating expectation gaps.", zh: "青檸色最受歡迎；岩石灰色相片可能與實物不符，造成期望落差。" },
     priorities: [
-      { en: "Reshoot Stone product photos in natural light", zh: "以自然光重拍石灰色產品相" },
+      { en: "Reshoot Stone product photos in natural light", zh: "以自然光重拍岩石灰色產品相" },
       { en: "Feature Lime in social launch visuals", zh: "在社交新品視覺中突出青檸色" },
-      { en: "Monitor Stone reviews after the reshoot", zh: "重拍後持續留意石灰色評論" },
+      { en: "Monitor Stone reviews after the reshoot", zh: "重拍後持續留意岩石灰色評論" },
     ],
   },
 };
@@ -103,7 +103,7 @@ export type ContentScenario = "launch" | "invitation" | "product-page";
 
 export const contentFacts: L<string[]> = {
   en: ["750 ml reusable bottle", "Double-wall stainless steel", "Lid with lock", "Colours: Harbour Blue, Stone, Lime", "No price supplied — do not mention price"],
-  zh: ["750 毫升可重用水樽", "雙層不銹鋼", "杯蓋附鎖扣", "顏色：海港藍、石灰、青檸", "未提供價格——不得提及價錢"],
+  zh: ["750 毫升可重用水樽", "雙層不銹鋼", "杯蓋附鎖扣", "顏色：海港藍、岩石灰、青檬", "未提供價格——不得提及價錢"],
 };
 
 export const contentScenarios: {
@@ -122,7 +122,7 @@ export const contentScenarios: {
         label: { en: "Instagram caption", zh: "Instagram 文案" },
         draft: {
           en: "Meet the 750 ml bottle that stays put in your bag. Double-wall stainless steel, a lid that locks, and three colours: Harbour Blue, Stone and Lime. Which one is yours?",
-          zh: "750 毫升，放入袋都安心。雙層不銹鋼、杯蓋有鎖扣，三款顏色：海港藍、石灰、青檸。你揀邊隻？",
+          zh: "750 毫升，放進袋中也安心。雙層不銹鋼、杯蓋設鎖扣，三款顏色：海港藍、岩石灰、青檬。您會選哪一款？",
         },
       },
       {
@@ -130,7 +130,7 @@ export const contentScenarios: {
         label: { en: "Facebook post", zh: "Facebook 貼文" },
         draft: {
           en: "New this autumn: our 750 ml reusable bottle. Double-wall stainless steel with a locking lid, made for commutes and long days. Available in Harbour Blue, Stone and Lime.",
-          zh: "今個秋季全新登場：750 毫升可重用水樽。雙層不銹鋼配鎖扣杯蓋，陪你返工返學、忙足一整天。有海港藍、石灰及青檸三色。",
+          zh: "今個秋季全新登場：750 毫升可重用水樽。雙層不銹鋼配鎖扣杯蓋，陪你返工返學、忙足一整天。有海港藍、岩石灰及青檸三色。",
         },
       },
     ],
@@ -153,7 +153,7 @@ export const contentScenarios: {
         label: { en: "Store poster copy", zh: "門市海報文字" },
         draft: {
           en: "Preview day — this Saturday. Try the 750 ml bottle with the locking lid. Harbour Blue · Stone · Lime.",
-          zh: "預覽日——本星期六。即場試用 750 毫升鎖扣杯蓋水樽。海港藍·石灰·青檸。",
+          zh: "預覽日——本星期六。即場試用 750 毫升鎖扣杯蓋水樽。海港藍·岩石灰·青檸。",
         },
       },
     ],
@@ -168,7 +168,7 @@ export const contentScenarios: {
         label: { en: "Product description", zh: "產品描述" },
         draft: {
           en: "A 750 ml reusable bottle in double-wall stainless steel, with a locking lid for bags and commutes. Choose Harbour Blue, Stone or Lime. Care instructions: to be confirmed.",
-          zh: "750 毫升雙層不銹鋼可重用水樽，杯蓋附鎖扣，適合放入手袋及通勤使用。可選海港藍、石灰或青檸。保養說明：有待確認。",
+          zh: "750 毫升雙層不銹鋼可重用水樽，杯蓋附鎖扣，適合放入手袋及通勤使用。可選海港藍、岩石灰或青檸。保養說明：有待確認。",
         },
       },
       {
@@ -176,7 +176,7 @@ export const contentScenarios: {
         label: { en: "Key feature bullets", zh: "重點特色" },
         draft: {
           en: "• 750 ml capacity\n• Double-wall stainless steel\n• Locking lid\n• Harbour Blue, Stone, Lime",
-          zh: "• 750 毫升容量\n• 雙層不銹鋼\n• 鎖扣杯蓋\n• 海港藍、石灰、青檸",
+          zh: "• 750 毫升容量\n• 雙層不銹鋼\n• 鎖扣杯蓋\n• 海港藍、岩石灰、青檸",
         },
       },
     ],
@@ -194,8 +194,8 @@ export const heroSample = {
   facts: [
     { id: "capacity", label: { en: contentFacts.en[0], zh: contentFacts.zh[0] }, phrase: { en: "750 ml", zh: "750 毫升" } },
     { id: "material", label: { en: contentFacts.en[1], zh: contentFacts.zh[1] }, phrase: { en: "Double-wall stainless steel", zh: "雙層不銹鋼" } },
-    { id: "lid", label: { en: contentFacts.en[2], zh: contentFacts.zh[2] }, phrase: { en: "lid that locks", zh: "杯蓋有鎖扣" } },
-    { id: "colours", label: { en: contentFacts.en[3], zh: contentFacts.zh[3] }, phrase: { en: "three colours: Harbour Blue, Stone and Lime", zh: "三款顏色：海港藍、石灰、青檸" } },
+    { id: "lid", label: { en: contentFacts.en[2], zh: contentFacts.zh[2] }, phrase: { en: "lid that locks", zh: "杯蓋設鎖扣" } },
+    { id: "colours", label: { en: contentFacts.en[3], zh: contentFacts.zh[3] }, phrase: { en: "three colours: Harbour Blue, Stone and Lime", zh: "三款顏色：海港藍、岩石灰、青檬" } },
   ] as { id: string; label: L; phrase: L }[],
 };
 
@@ -319,11 +319,11 @@ export const recordChanges: {
     label: { en: "Rename a colour", zh: "修改顏色名稱" },
     record: "BTL-750-ST (sample)",
     fields: [
-      { name: { en: "Name", zh: "名稱" }, before: { en: "750 ml Bottle — Grey", zh: "750 毫升水樽——灰色" }, after: { en: "750 ml Bottle — Stone", zh: "750 毫升水樽——石灰" }, changed: true, valid: true, note: { en: "Matches approved colour list", zh: "符合已確認的顏色清單" } },
-      { name: { en: "Image alt text", zh: "圖片替代文字" }, before: { en: "Grey bottle", zh: "灰色水樽" }, after: { en: "Stone-coloured 750 ml bottle", zh: "石灰色 750 毫升水樽" }, changed: true, valid: true },
+      { name: { en: "Name", zh: "名稱" }, before: { en: "750 ml Bottle — Grey", zh: "750 毫升水樽——灰色" }, after: { en: "750 ml Bottle — Stone", zh: "750 毫升水樽——岩石灰" }, changed: true, valid: true, note: { en: "Matches approved colour list", zh: "符合已確認的顏色清單" } },
+      { name: { en: "Image alt text", zh: "圖片替代文字" }, before: { en: "Grey bottle", zh: "灰色水樽" }, after: { en: "Stone-coloured 750 ml bottle", zh: "岩石灰色 750 毫升水樽" }, changed: true, valid: true },
       { name: { en: "Status", zh: "狀態" }, before: { en: "Published", zh: "已發布" }, after: { en: "Published", zh: "已發布" }, changed: false, valid: true },
     ],
-    preview: { title: { en: "750 ml Bottle — Stone", zh: "750 毫升水樽——石灰" }, lines: [{ en: "Double-wall stainless steel · Locking lid", zh: "雙層不銹鋼·鎖扣杯蓋" }, { en: "Colour: Stone", zh: "顏色：石灰" }] },
+    preview: { title: { en: "750 ml Bottle — Stone", zh: "750 毫升水樽——岩石灰" }, lines: [{ en: "Double-wall stainless steel · Locking lid", zh: "雙層不銹鋼·鎖扣杯蓋" }, { en: "Colour: Stone", zh: "顏色：岩石灰" }] },
   },
   {
     id: "missing-field",
