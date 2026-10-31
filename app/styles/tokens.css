@@ -3,8 +3,10 @@
    The locked block is the source of truth. A tokens-v0.3.css export
    replaces those values on Tue 3 Nov; every colour below is a token.
 
-   #EB008B (--magenta) is the logo, the hero word "AI" at 64px or
-   larger, and decoration. Never body text, and never white text on it.
+   #EB008B (--magenta) is the logo and non-text graphics on light
+   backgrounds: circles, particles and large colour blocks. Text on a
+   light background uses #C4007A (--magenta-700), including display
+   accents. Never white text on #EB008B.
    #8BC540 (--green) is fills and rules only. Never text, and never
    white text on it.
 ------------------------------------------------------------------- */

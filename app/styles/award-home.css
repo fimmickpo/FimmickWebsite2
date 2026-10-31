@@ -19,21 +19,13 @@
 }
 .cine-hero__title { font-size: var(--fs-cine); line-height: 0.98; letter-spacing: -0.045em; max-width: 11ch; }
 .cine-hero__title .accent { color: var(--magenta-700); display: inline; }
-/* Magenta in the hero title is only Headline's accent span (<em class="accent">),
-   "the AI age" / 「AI 方案」. Inside that span, "AI" is #EB008B (--magenta) only
-   once the accent is 64px or larger, otherwise #C4007A (--magenta-700). English
-   titles use min(5vw, 4.1rem) from 1000px, which hits 64px at 1280px. Chinese
-   titles use 0.4rem + 3.6vw (capped at 4rem), which hits 64px at 1600px.
-   Chinese em.accent sets color: inherit in editorial.css, so the hero rule has
-   to outrank it. */
+/* The hero accent is the whole phrase in Headline's <em class="accent">
+   ("the AI age" / 「AI 方案」). Text on this light hero stays --magenta-700
+   (#C4007A) at every size. --magenta (#EB008B) is 3.92:1 on #F5F5F4, so it is
+   not used once the phrase reaches 64px (English at 1280px, Chinese at 1600px).
+   Chinese em.accent sets color: inherit in editorial.css, so this rule outranks it. */
 :is(:lang(zh-Hant-HK), :lang(zh-Hans)) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title em.accent,
 :lang(en) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title .accent { color: var(--magenta-700); }
-@media (min-width: 1280px) {
-  :lang(en) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title .accent { color: var(--magenta); }
-}
-@media (min-width: 1600px) {
-  :is(:lang(zh-Hant-HK), :lang(zh-Hans)) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title em.accent { color: var(--magenta); }
-}
 /* The English accent ("the AI age") starts its own line at every width, clear of the sample card.
    min(5vw, 4.1rem) below keeps that accent on one line from 1000 px up. */
 :lang(en) .cine-hero__title .accent { display: block; }
