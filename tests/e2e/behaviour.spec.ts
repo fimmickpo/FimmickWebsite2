@@ -167,7 +167,7 @@ test.describe("signature stage", () => {
   });
 });
 
-test("the hero accent is Roboto in English and emphasis marks in both Chinese scripts", async ({ page }) => {
+test("the hero accent is Roboto in English and magenta without emphasis dots on the black stage", async ({ page }) => {
   await page.goto("/en");
   const en = page.locator("h1 .accent").first();
   const enFamily = await en.evaluate((el) => getComputedStyle(el).fontFamily);
@@ -177,10 +177,10 @@ test("the hero accent is Roboto in English and emphasis marks in both Chinese sc
     await page.goto(route);
     const style = await page.locator("h1 em.accent").evaluate((el) => {
       const s = getComputedStyle(el);
-      return { family: s.fontFamily, emphasis: s.getPropertyValue("text-emphasis-style") || s.getPropertyValue("-webkit-text-emphasis-style") };
+      return { family: s.fontFamily, emphasis: s.getPropertyValue("text-emphasis-style") || s.getPropertyValue("-webkit-text-emphasis-style"), color: s.color };
     });
-    // The small filled dot (award pass 3), not the circle.
-    expect(style.emphasis, route).toContain("dot");
+    expect(style.emphasis, route).toContain("none");
+    expect(style.color, route).toBe("rgb(235, 0, 139)");
     expect(style.family, route).not.toMatch(/Instrument Serif/);
   }
 });

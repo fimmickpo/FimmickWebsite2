@@ -38,7 +38,7 @@ describe("homepage hero copy", () => {
   it("is the tagline, the brand line, and the two calls to action", () => {
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
       const { html, text } = heroCopy(locale);
-      expect(html.match(/<p /g)?.length ?? 0, locale).toBe(1);
+      expect(html.match(/<p /g)?.length ?? 0, locale).toBe(2);
       expect(html.match(/<a /g)?.length ?? 0, locale).toBe(2);
       expect(text).toContain(heroTitle(locale));
       expect(text).toContain(heroBrandText(locale));
