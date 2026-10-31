@@ -10,7 +10,7 @@
   gap: 12px;
   padding: 26px;
   border-radius: var(--radius-l);
-  background: var(--surface);
+  background: var(--card);
   border: 1px solid var(--line);
   text-decoration: none;
   color: inherit;
@@ -30,9 +30,9 @@
 .section--eco { background: linear-gradient(180deg, var(--canvas), #eef3e6 120%); }
 
 .start-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
-.start-card { display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: var(--radius-l); background: var(--surface); border: 1px solid var(--line); }
+.start-card { display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: var(--radius-l); background: var(--card); border: 1px solid var(--line); }
 .start-card .text-link { margin-top: auto; }
-.partner-line { margin-top: 24px; padding: 16px 20px; border-radius: var(--radius); background: var(--surface); border: 1px dashed var(--line-strong); font-weight: 650; }
+.partner-line { margin-top: 24px; padding: 16px 20px; border-radius: var(--radius); background: var(--card); border: 1px dashed var(--line-strong); font-weight: 650; }
 .partner-line a { color: var(--magenta-ink); font-weight: 800; }
 
 /* ------------------------------------------------------------------
@@ -42,14 +42,14 @@
 .player__poster { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: var(--night); cursor: pointer; }
 .player__poster img { width: 100%; height: 100%; object-fit: cover; }
 /* Below the poster's brief card (award pass 3): centred, the button covered the sample text. */
-.player__play { position: absolute; left: 50%; top: 70%; display: grid; place-items: center; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--magenta); color: #fff; box-shadow: 0 10px 30px rgb(229 0 127 / 45%); transition: transform var(--t-fast) var(--ease); }
+.player__play { position: absolute; left: 50%; top: 70%; display: grid; place-items: center; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--magenta-700); color: #fff; box-shadow: 0 10px 30px rgb(196 0 122 / 45%); transition: transform var(--t-fast) var(--ease); }
 .player__poster:hover .player__play, .player__poster:focus-visible .player__play { transform: scale(1.06); }
 /* Narrow players: the caption bar wraps to two lines, so the button moves right of the brief card. */
 @media (max-width: 699px) { .player__play { left: 80%; top: 44%; width: 60px; height: 60px; margin: -30px 0 0 -30px; } }
-.player__meta { position: absolute; left: 16px; bottom: 14px; right: 16px; padding: 6px 10px; border-radius: 8px; background: rgb(10 15 38 / 72%); color: #fff; font-size: var(--fs-micro); font-weight: 700; text-align: left; }
+.player__meta { position: absolute; left: 16px; bottom: 14px; right: 16px; padding: 6px 10px; border-radius: 8px; background: rgb(42 42 41 / 72%); color: #fff; font-size: var(--fs-micro); font-weight: 700; text-align: left; }
 .player__video { width: 100%; height: 100%; background: #000; }
 .player__error { position: absolute; left: 12px; right: 12px; top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--amber-soft); color: var(--amber-ink); font-size: var(--fs-small); font-weight: 700; }
-.transcript { padding: 24px; border-radius: var(--radius-l); background: var(--surface); border: 1px solid var(--line); }
+.transcript { padding: 24px; border-radius: var(--radius-l); background: var(--card); border: 1px solid var(--line); }
 .transcript ol { list-style: none; display: grid; gap: 12px; }
 .transcript li { display: grid; grid-template-columns: 70px 1fr; gap: 12px; }
 .transcript time { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--magenta-ink); font-size: var(--fs-small); }
@@ -62,7 +62,7 @@
 .detail-aside { display: grid; gap: 16px; }
 @media (min-width: 1000px) { .detail-aside { position: sticky; top: calc(var(--header-h) + 24px); } }
 .io-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-.io-card { padding: 24px; border-radius: var(--radius-l); background: var(--surface); border: 1px solid var(--line); }
+.io-card { padding: 24px; border-radius: var(--radius-l); background: var(--card); border: 1px solid var(--line); }
 .io-card h3 { font-size: 1.05rem; margin-bottom: 14px; }
 .io-card--out { border-color: var(--ink); box-shadow: inset 0 4px 0 var(--ink); }
 .decision-callout { display: grid; gap: 8px; padding: 22px 24px; border-radius: var(--radius-l); background: var(--lime-soft); border: 1px solid var(--lime); }
@@ -71,7 +71,7 @@
 .distinction { padding: 20px 24px; border-radius: var(--radius-l); background: var(--sky-soft); color: var(--ink); font-weight: 600; }
 
 /* Hubs */
-.hub-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: var(--radius-l); background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: inherit; position: relative; transition: transform var(--t-fast) var(--ease); }
+.hub-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: var(--radius-l); background: var(--card); border: 1px solid var(--line); text-decoration: none; color: inherit; position: relative; transition: transform var(--t-fast) var(--ease); }
 .hub-card:hover { transform: translateY(-3px); }
 .hub-card h3 { font-size: 1.2rem; }
 .hub-card .card-foot { margin-top: auto; font-weight: 750; color: var(--ink); }
@@ -95,7 +95,7 @@
 
 /* Offices (contact and about) */
 .office-list { display: grid; gap: 12px; }
-.office { padding: 16px 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); font-size: var(--fs-small); }
+.office { padding: 16px 18px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); font-size: var(--fs-small); }
 .office strong, .office__address, .office__contact { display: block; }
 .office strong { color: var(--ink); }
 

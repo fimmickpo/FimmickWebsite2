@@ -2,8 +2,8 @@
    Award pass: editorial type, choreographed motion, texture, finish.
 
    Principles
-   - One accent face (Instrument Serif italic) for one phrase per display
-     headline; CJK keeps the sans and carries the accent in colour only.
+   - One accent phrase per display headline, in the same sans (Roboto, or
+     Noto Sans TC in Chinese). CJK also carries the accent with emphasis dots.
    - Motion is transform/opacity/clip only. Time-based entrances run once;
      everything continuous is scroll-linked (CSS scroll-driven animations),
      so nothing moves unless the visitor scrolls. All of it is off with
@@ -20,7 +20,7 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-::selection { background: var(--magenta); color: #fff; }
+::selection { background: var(--magenta-700); color: #fff; }
 
 /* The accent face itself lives in editorial.css (shared with the global 404). This file loads on
    every route; the homepage-only rules are in award-home.css, which loads after cinematic.css (see
@@ -45,7 +45,7 @@
   /* A solid fill, not a backdrop blur (8.2.7): the blur re-rendered everything under the header on
      every scrolled frame. Fully opaque since award pass 3: at 96 % without a blur, scrolled headings
      ghosted through between the logo and the navigation. */
-  background: var(--surface);
+  background: var(--card);
   box-shadow: 0 1px 0 var(--line);
 }
 .utility-bar { height: var(--utility-h); background: transparent; }
@@ -186,7 +186,7 @@ body[data-menu-open="true"] .site-header { transform: none !important; }
 .footer-cta__actions { display: grid; gap: 18px; justify-items: start; }
 @media (min-width: 1000px) { .footer-cta__actions { justify-items: end; } }
 .footer-cta__mail { color: #fff; font-size: clamp(1.2rem, 1rem + 0.8vw, 1.7rem); font-weight: 650; letter-spacing: -0.01em; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; padding-bottom: 4px; transition: background-size 600ms var(--ease-out), color 300ms ease; }
-.footer-cta__mail:hover { color: #ff7dbd; background-size: 0 1.5px; background-position: 100% 100%; }
+.footer-cta__mail:hover { color: var(--pink); background-size: 0 1.5px; background-position: 100% 100%; }
 /* Award pass 3: a page that already closes on its own call to action (CtaBand, with the page's
    intent) does not get a second, generic one in the footer. */
 main:has(.cta-band) + .site-footer .footer-cta { display: none; }
@@ -218,7 +218,7 @@ main:has(.cta-band) + .site-footer .footer-cta { display: none; }
   height: 92px;
   margin: -46px 0 0 -46px;
   border-radius: 50%;
-  background: var(--magenta);
+  background: var(--magenta-700);
   color: #fff;
   font-size: 0.82rem;
   font-weight: 800;
@@ -256,7 +256,7 @@ html.has-bubble [data-cursor] { cursor: none; }
       right: 0;
       bottom: -1px;
       height: 2px;
-      background: linear-gradient(90deg, var(--magenta), #ff6fb5);
+      background: linear-gradient(90deg, var(--magenta), var(--pink));
       transform-origin: left;
       transform: scaleX(0);
       animation: read-progress linear both;
@@ -297,7 +297,7 @@ html.has-bubble [data-cursor] { cursor: none; }
 .editorial-row { position: relative; display: grid; gap: 16px 48px; padding-block: 32px; border-bottom: 1px solid var(--line); }
 @media (min-width: 900px) { .editorial-row { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) auto; align-items: start; } }
 .editorial-row__meta { display: flex; align-items: baseline; gap: 14px; margin: 0; }
-.editorial-row__index { font-family: var(--font-display-accent); font-style: italic; font-size: 1.6rem; line-height: 1; color: var(--magenta-ink); }
+.editorial-row__index { font-family: inherit; font-style: normal; font-size: 1.6rem; line-height: 1; color: var(--magenta-ink); }
 .editorial-row__label { font-size: var(--fs-micro); font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--subtle); }
 .editorial-row__title { margin-top: 10px; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; max-width: 32ch; }
 :lang(zh-Hant-HK) .editorial-row__title, :lang(zh-Hans) .editorial-row__title { letter-spacing: 0; line-height: 1.35; }
@@ -310,13 +310,13 @@ html.has-bubble [data-cursor] { cursor: none; }
 /* Award pass 3: the cue is an arrow disc (with its label when the row has one) at the row's end,
    not a stray arrow under the text; hover wipes a pale panel across the row and fills the disc. */
 .editorial-row { isolation: isolate; }
-.editorial-row::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * clamp(12px, 1.6vw, 24px)); border-radius: 18px; background: var(--surface); transform: scaleX(0); transform-origin: 0 50%; transition: transform 700ms var(--ease-out); pointer-events: none; }
+.editorial-row::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * clamp(12px, 1.6vw, 24px)); border-radius: 18px; background: var(--card); transform: scaleX(0); transform-origin: 0 50%; transition: transform 700ms var(--ease-out); pointer-events: none; }
 .editorial-row:hover::before, .editorial-row:focus-within::before { transform: none; }
 .editorial-row__title { transition: color 300ms ease; }
 .editorial-row:hover .editorial-row__title { color: var(--magenta-ink); }
 .editorial-row__cue { display: inline-flex; align-items: center; gap: 12px; justify-self: start; font-size: var(--fs-small); font-weight: 750; color: var(--ink); }
 .editorial-row__cue .arrow { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; transition: transform 500ms var(--ease-out), background-color 300ms ease, color 300ms ease, border-color 300ms ease; }
-.editorial-row:hover .editorial-row__cue .arrow { transform: translateX(4px); background: var(--ink); border-color: var(--ink); color: #fff; }
+.editorial-row:hover .editorial-row__cue .arrow { transform: translateX(4px); background: var(--footer); border-color: var(--ink); color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .editorial-row:hover .editorial-row__cue .arrow { transform: none; }
 }

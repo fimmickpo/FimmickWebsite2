@@ -100,7 +100,7 @@ export function organizationJsonLd() {
     "@id": organizationId,
     name: company.name,
     url: canonicalOrigin,
-    logo: `${canonicalOrigin}/brand/fimmick-logo.png`,
+    logo: `${canonicalOrigin}/logo.png`,
     foundingDate: String(company.founded),
     email: company.generalEmail,
     sameAs: company.social.map((s) => s.url),

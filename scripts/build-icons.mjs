@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const lime = "#8dc63f";
+const lime = "#8bc540";
 // Same proportions as app/icon.svg (bar 8 × 44 on a 64 grid), without the rounded corners.
 const square = (size) =>
   Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}"><rect width="64" height="64" fill="#fff"/><rect x="28" y="10" width="8" height="44" fill="${lime}"/></svg>`);

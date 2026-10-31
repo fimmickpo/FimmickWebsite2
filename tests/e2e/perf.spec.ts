@@ -150,7 +150,7 @@ test("8.2.3 /en/services loads at most 50 KB of CSS; the home route still gets t
   expect((await sheets("/en")).text).toMatch(cinematic);
 });
 
-test("8.2.4 fonts are self-hosted; the serif is preloaded on the home route only", async ({ page, request }) => {
+test("8.2.4 fonts are self-hosted; Roboto is the only preloaded face", async ({ page, request }) => {
   const external: string[] = [];
   page.on("request", (req) => {
     if (/fonts\.(googleapis|gstatic)\.com/.test(req.url())) external.push(req.url());
@@ -160,11 +160,11 @@ test("8.2.4 fonts are self-hosted; the serif is preloaded on the home route only
   const inner = await preloads("/en/services");
   const home = await preloads("/en");
   expect(inner).toHaveLength(1);
-  expect(inner[0]).toMatch(/manrope/);
-  expect(home).toHaveLength(2);
-  const serif = home.find((h) => /instrument-serif/.test(h));
-  expect(serif).toBeTruthy();
-  // The preloaded file is the one the page uses: each face downloads once.
+  expect(inner[0]).toMatch(/roboto/);
+  expect(home).toHaveLength(1);
+  expect(home[0]).toMatch(/roboto/);
+  expect(home.join(" ")).not.toMatch(/instrument-serif|manrope|noto-sans-tc/);
+  // The preloaded file is the one the page uses: Roboto downloads once. Noto stays off English routes.
   const fonts: string[] = [];
   page.on("request", (req) => {
     if (req.resourceType() === "font") fonts.push(new URL(req.url()).pathname);
@@ -172,10 +172,12 @@ test("8.2.4 fonts are self-hosted; the serif is preloaded on the home route only
   await page.goto("/en");
   await page.waitForLoadState("networkidle");
   expect(external).toEqual([]);
-  expect(fonts.filter((f) => /instrument-serif/.test(f))).toEqual([serif]);
-  expect(fonts.filter((f) => /manrope/.test(f))).toHaveLength(1);
-  expect(fs.readFileSync("app/fonts.ts", "utf8")).not.toContain("next/font/google");
-  expect((await request.get(serif!)).headers()["cache-control"]).toContain("immutable");
+  expect(fonts.filter((f) => /roboto/.test(f))).toHaveLength(1);
+  expect(fonts.filter((f) => /instrument-serif|manrope|noto/.test(f))).toEqual([]);
+  const fontsTs = fs.readFileSync("app/fonts.ts", "utf8");
+  expect(fontsTs).not.toContain("next/font/google");
+  expect(fontsTs).toContain("next/font/local");
+  expect((await request.get(home[0]!)).headers()["cache-control"]).toContain("immutable");
 });
 
 test("8.2.5 the header logo is at most 248 px wide", async ({ page }) => {
@@ -188,7 +190,7 @@ test("8.2.5 the header logo is at most 248 px wide", async ({ page }) => {
 });
 
 test("8.2.6 Chinese pages name CJK families first", async ({ page }) => {
-  for (const [route, first] of [["/zh-hant", "PingFang HK"], ["/zh-hans", "PingFang SC"]] as const) {
+  for (const [route, first] of [["/zh-hant", "Noto Sans TC"], ["/zh-hans", "Noto Sans TC"]] as const) {
     await page.goto(route);
     const family = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
     expect(family.split(",")[0].replace(/["']/g, "").trim(), route).toBe(first);

@@ -167,10 +167,12 @@ test.describe("signature stage", () => {
   });
 });
 
-test("the hero accent is the serif in English and emphasis marks in both Chinese scripts", async ({ page }) => {
+test("the hero accent is Roboto in English and emphasis marks in both Chinese scripts", async ({ page }) => {
   await page.goto("/en");
   const en = page.locator("h1 .accent").first();
-  expect(await en.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Instrument Serif/);
+  const enFamily = await en.evaluate((el) => getComputedStyle(el).fontFamily);
+  expect(enFamily).toMatch(/Roboto/);
+  expect(enFamily).not.toMatch(/Instrument Serif/);
   for (const route of ["/zh-hant", "/zh-hans"]) {
     await page.goto(route);
     const style = await page.locator("h1 em.accent").evaluate((el) => {
