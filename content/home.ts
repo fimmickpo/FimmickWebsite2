@@ -2,6 +2,7 @@ import type { L } from "@/lib/i18n";
 
 export const hero = {
   eyebrow: { en: "FIMMICK AI Platform", zh: "FIMMICK AI 平台" } as L,
+  /** Brand line, not the tagline. */
   title: { en: "AI prepares the work. Your people decide.", zh: "AI 準備工作，由你的人決定。" } as L,
   /** The title split for display: the accent part is set in the editorial face (zh: emphasis marks). */
   titleLead: { en: "AI prepares the work.", zh: "AI 準備工作，" } as L,

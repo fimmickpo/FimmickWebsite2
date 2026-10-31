@@ -13,7 +13,7 @@
   --magenta: #eb008b;
   --magenta-700: #c4007a;
   --magenta-800: #a8006a;
-  --pink: #f8a6d7;
+  --pink: #f8a6d7; /* Labels and magenta-family text on dark surfaces (#2A2A29); decoration */
   --pink-50: #fde6f3;
   --green: #8bc540;
   --green-50: #eaf5dc;
