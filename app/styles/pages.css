@@ -27,7 +27,7 @@
 
 .detail-grid > *, .contact-grid > * { min-width: 0; }
 
-.section--eco { background: linear-gradient(180deg, var(--canvas), #eef3e6 120%); }
+.section--eco { background: linear-gradient(180deg, var(--canvas), var(--green-50) 120%); }
 
 .start-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
 .start-card { display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: var(--radius-l); background: var(--card); border: 1px solid var(--line); }

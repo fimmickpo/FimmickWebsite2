@@ -1,7 +1,7 @@
 import type { L } from "@/lib/i18n";
 
 export const hero = {
-  eyebrow: { en: "FIMMICK Agentic AI Platform", zh: "FIMMICK 企業 AI 智能體平台" } as L,
+  eyebrow: { en: "FIMMICK AI Platform", zh: "FIMMICK AI 平台" } as L,
   title: { en: "AI prepares the work. Your people decide.", zh: "AI 準備工作，由你的人決定。" } as L,
   /** The title split for display: the accent part is set in the editorial face (zh: emphasis marks). */
   titleLead: { en: "AI prepares the work.", zh: "AI 準備工作，" } as L,

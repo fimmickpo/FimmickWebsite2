@@ -113,11 +113,12 @@
   --lh-tight: 1.22;
 }
 
-/* Noto Sans TC is first in both Chinese stacks, ahead of PingFang HK.
-   The faces are self-hosted and linked on these routes only (app/[locale]/layout.tsx). */
+/* Cleo's --font-zh: Roboto, then Noto Sans TC, PingFang HK, Microsoft JhengHei.
+   var(--font-roboto) is the self-hosted next/font face and resolves to Roboto.
+   Noto is linked on these routes only (app/[locale]/layout.tsx). */
 :root:lang(zh-Hant-HK),
 :root:lang(zh-Hans) {
-  --font-sans: "Noto Sans TC", "PingFang HK", "PingFang SC", "Noto Sans CJK HK", "Noto Sans CJK SC", "Source Han Sans TC", "Microsoft JhengHei", "Microsoft YaHei", var(--font-roboto), "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-roboto), "Roboto", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
 }
 
 /* Shared by the cinematic homepage and inner pages. */

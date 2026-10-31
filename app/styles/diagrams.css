@@ -205,9 +205,9 @@
 .ba-lane li { position: relative; padding: 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); min-height: 120px; }
 .ba-lane li strong { display: block; color: var(--ink); margin-bottom: 6px; }
 .ba-lane li p { font-size: var(--fs-small); color: var(--muted); }
-.ba-lane li[data-kind="pain"] { border-color: #f4c7cf; background: #fff6f7; }
+.ba-lane li[data-kind="pain"] { border-color: var(--pink); background: var(--pink-50); }
 .ba-lane li[data-kind="human"] { border-color: var(--lime); background: var(--lime-soft); }
-.ba-lane li[data-kind="ai"] { border-color: #f6bfdc; background: var(--magenta-soft); }
+.ba-lane li[data-kind="ai"] { border-color: var(--pink); background: var(--magenta-soft); }
 .ba-lane .tag { display: inline-block; margin-bottom: 8px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .ba-note { font-size: var(--fs-small); color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
@@ -288,7 +288,7 @@
 }
 .roadmap-steps button .n { display: block; margin-bottom: 8px; font-size: var(--fs-micro); color: var(--magenta-ink); font-weight: 800; letter-spacing: 0.08em; }
 .roadmap-steps button[aria-pressed="true"] { background: var(--footer); color: #fff; border-color: var(--ink); }
-.roadmap-steps button[aria-pressed="true"] .n { color: #ff8ec6; }
+.roadmap-steps button[aria-pressed="true"] .n { color: var(--pink); }
 @media (min-width: 1000px) {
   .roadmap-steps li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -8px; width: 8px; height: 2px; background: var(--line-strong); }
 }

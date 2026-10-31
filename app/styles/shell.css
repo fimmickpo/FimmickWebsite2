@@ -153,13 +153,13 @@
   border-bottom: 1px solid var(--line);
   background: var(--card);
   /* A bottom shadow separates the panel from the page it covers. */
-  box-shadow: var(--shadow-3), 0 36px 56px -32px rgb(7 11 31 / 38%);
+  box-shadow: var(--shadow-3), 0 36px 56px -32px rgb(42 42 41 / 38%);
 }
 
 .mega[hidden] { display: none; }
 
 /* Dims the page under an open panel; the header (z-index 50) stays above it. */
-.mega-scrim { position: fixed; inset: 0; z-index: 49; background: rgb(7 11 31 / 24%); }
+.mega-scrim { position: fixed; inset: 0; z-index: 49; background: rgb(42 42 41 / 24%); }
 @media (prefers-reduced-motion: no-preference) {
   .mega-scrim:not([hidden]) { animation: mega-scrim-in 200ms var(--ease); }
 }
@@ -219,10 +219,10 @@
 }
 
 .drawer[hidden], .drawer-scrim[hidden] { display: none; }
-.drawer-scrim { position: fixed; inset: 0; z-index: 59; background: rgb(7 11 31 / 40%); }
+.drawer-scrim { position: fixed; inset: 0; z-index: 59; background: rgb(42 42 41 / 40%); }
 /* Tablets and narrow desktop windows: a sheet from the right, not a phone screen stretched wide. */
 @media (min-width: 700px) {
-  .drawer { inset: 0 0 0 auto; width: min(420px, 100%); box-shadow: -24px 0 60px -30px rgb(7 11 31 / 45%); }
+  .drawer { inset: 0 0 0 auto; width: min(420px, 100%); box-shadow: -24px 0 60px -30px rgb(42 42 41 / 45%); }
 }
 @media (max-width: 699px) {
   .drawer-scrim { display: none; }

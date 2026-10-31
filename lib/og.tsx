@@ -10,9 +10,11 @@ import { t, type Locale } from "./i18n";
  * accent phrase in pink on the dark surface, the wordmark and the tagline. There is no serif.
  *
  * next/og (satori) reads TTF, OTF and WOFF but not WOFF2, so the variable Roboto file cannot be
- * reused. Latin is the committed Roboto WOFF in app/fonts. Chinese uses a Noto Sans HK / SC subset
- * of the card's own text, fetched once per process; if a font cannot be read, the static
- * public/og.png is served instead, so a share never fails.
+ * reused. Latin is the committed Roboto WOFF in app/fonts. The self-hosted Noto Sans TC files are
+ * unicode-range woff2 slices, which satori cannot read, and a full Traditional Chinese TTF is too
+ * large to subset here without a woff2 decoder (the runtime dependencies stay next, react and
+ * react-dom). Chinese still uses a Noto subset of the card's own text, fetched once per process;
+ * if a font cannot be read, the static public/og.png is served instead, so a share never fails.
  */
 export const shareImageSize = { width: 1200, height: 630 };
 export const shareImageAlt = "FIMMICK";
