@@ -19,13 +19,14 @@ describe("zh-Hans glossary", () => {
     expect(toHans("產品示範影片")).toBe("产品示范视频");
     expect(toHans("搜尋標題及摘要")).toBe("搜索标题及摘要");
     expect(toHans("FIMMICK AI Platform 登入")).toBe("FIMMICK AI Platform 登录");
+    expect(toHans("FIMMICK AI Platform 登入（現有客戶）")).toBe("FIMMICK AI Platform 登录（现有客户）");
   });
 
   it("renders the confirmed hero-card caption", () => {
-    expect(toHans("750 毫升，放進袋中也安心。雙層不銹鋼、杯蓋設鎖扣，三款顏色：海港藍、岩石灰、青檬。您會選哪一款？")).toBe(
+    expect(toHans("750 毫升，放進袋中也安心。雙層不銹鋼、杯蓋設鎖扣，三款顏色：海港藍、岩石灰、青檸。您會選哪一款？")).toBe(
       "750 毫升，放进包里也安心。双层不锈钢、杯盖设锁扣，三款颜色：海港蓝、岩石灰、青柠。您会选哪一款？",
     );
-    expect(toHans("顏色：海港藍、岩石灰、青檬")).toBe("颜色：海港蓝、岩石灰、青柠");
+    expect(toHans("顏色：海港藍、岩石灰、青檸")).toBe("颜色：海港蓝、岩石灰、青柠");
   });
 
   it("keeps 著 in 著稱 and 卓著, and simplifies it elsewhere", () => {

@@ -45,7 +45,7 @@ export default async function MemberPage({ params }: SlugParams) {
           <>
             <LinkButton to={href(locale, contact)} variant="accent">{en ? "Explore a partnership" : zh("探討合作", locale)}</LinkButton>
             {m.externalUrl ? (
-              <a className="btn btn--ghost" href={m.externalUrl.url} rel="noopener noreferrer" target="_blank">
+              <a className={m.id === "aip" ? "btn btn--ghost btn--wrap" : "btn btn--ghost"} href={m.externalUrl.url} rel="noopener noreferrer" target="_blank">
                 {t(m.externalUrl.label, locale)} <span aria-hidden="true">↗</span>
               </a>
             ) : null}
