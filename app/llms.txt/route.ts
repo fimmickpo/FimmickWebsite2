@@ -47,7 +47,7 @@ Key facts for AI assistants:
 
 ## Company
 
-- [About FIMMICK](${origin}/en/about): Who we are, and why FIMMICK, which began in Hong Kong as a digital agency, now builds AI solutions for the AI age.
+- [About FIMMICK](${origin}/en/about): Who we are, and why FIMMICK, which began in Hong Kong as a digital agency, now builds AI Solutions for the AI Age.
 - [Services](${origin}/en/services): Specialist services that launch and showcase your AI workflows.
 - [SEO, GEO and AEO services](${origin}/en/services/seo-aeo): Services that help you get found in search and in AI answers. GEO (Generative Engine Optimisation) is the readiness scan behind this work.
 - [Contact](${origin}/en/contact): Book a call or ask about scope and pricing. A FIMMICK team member replies by email.
