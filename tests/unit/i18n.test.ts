@@ -18,6 +18,7 @@ describe("zh-Hans glossary", () => {
     expect(toHans("工作電郵")).toBe("工作邮件");
     expect(toHans("產品示範影片")).toBe("产品示范视频");
     expect(toHans("搜尋標題及摘要")).toBe("搜索标题及摘要");
+    expect(toHans("FIMMICK AI Platform 登入")).toBe("FIMMICK AI Platform 登录");
   });
 
   it("keeps 著 in 著稱 and 卓著, and simplifies it elsewhere", () => {
