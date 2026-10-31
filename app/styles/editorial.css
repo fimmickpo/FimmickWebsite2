@@ -5,48 +5,20 @@
    before layout-only CSS. Nothing here overrides cinematic.css or the
    other layout-only stylesheets, so its place in the bundle does not matter.
 ------------------------------------------------------------------- */
-/* The accent face (award pass 2, 8.2.4): Instrument Serif italic, Latin, from @fontsource/instrument-serif
-   5.3.0 (SIL OFL 1.1; licence in app/fonts). A plain @font-face on a stable, versioned URL rather than
-   next/font: the homepage preloads exactly this file (app/[locale]/page.tsx), and every page shares
-   it. A next/font preload is a separate file, which a prefetched homepage's hint would also fetch on
-   inner pages. Rename the file when it changes (it is cached as immutable). The fallback face is the
-   metric-matched Arial next/font generated. */
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/instrument-serif-latin-400-italic-5.3.0.woff2") format("woff2");
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Instrument Serif Fallback";
-  src: local("Arial");
-  ascent-override: 121.98%;
-  descent-override: 38.19%;
-  line-gap-override: 0%;
-  size-adjust: 81.16%;
-}
-:root {
-  --font-display-accent: "Instrument Serif", "Instrument Serif Fallback", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-}
+/* Headings use Roboto (the sans). The brand has no serif, so an accented phrase
+   keeps the heading face and is distinguished by colour. */
 
 /* One accented phrase per display headline (components/motion/Headline.tsx). */
 .accent {
-  font-family: var(--font-display-accent);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.1em;
-  line-height: 0.9;
-  letter-spacing: -0.012em;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
   color: var(--magenta-ink);
-  /* Italic overhang: keep the last glyph from touching the next word. */
-  padding-inline-end: 0.04em;
 }
-.chapter-night .accent, .closing .accent, .site-footer .accent { color: #ff7dbd; }
-/* The serif has no CJK glyphs: Chinese keeps the sans and marks the phrase with emphasis dots
-   (着重號) under the characters, the editorial emphasis of Chinese typesetting, rather than a
-   louder coloured line. em.accent outranks the hero's colour rule in award.css. */
+.chapter-night .accent, .closing .accent, .site-footer .accent { color: var(--pink); }
+/* Chinese keeps the sans and marks the phrase with emphasis dots (着重號) under the
+   characters. em.accent outranks the hero colour rule. */
 :lang(zh-Hant-HK) .accent, :lang(zh-Hans) .accent {
   font-family: inherit;
   font-style: normal;
@@ -65,7 +37,7 @@
   -webkit-text-emphasis-position: under;
   text-emphasis-position: under left;
 }
-:lang(zh-Hant-HK) :is(.chapter-night, .closing, .site-footer) em.accent, :lang(zh-Hans) :is(.chapter-night, .closing, .site-footer) em.accent { -webkit-text-emphasis-color: #ff7dbd; text-emphasis-color: #ff7dbd; }
+:lang(zh-Hant-HK) :is(.chapter-night, .closing, .site-footer) em.accent, :lang(zh-Hans) :is(.chapter-night, .closing, .site-footer) em.accent { -webkit-text-emphasis-color: var(--pink); text-emphasis-color: var(--pink); }
 @supports not ((text-emphasis: filled circle) or (-webkit-text-emphasis: filled circle)) {
   :lang(zh-Hant-HK) em.accent, :lang(zh-Hans) em.accent { color: var(--magenta-ink); }
 }

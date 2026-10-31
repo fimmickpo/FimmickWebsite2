@@ -1,18 +1,21 @@
 import localFont from "next/font/local";
 
-/*
- * Self-hosted faces (award pass 2, 8.2.4), so the build no longer fetches from Google: the Latin file of
- * @fontsource-variable/manrope here, and @fontsource/instrument-serif’s in public/fonts (SIL OFL 1.1,
- * licences in app/fonts).
+/**
+ * Self-hosted faces (brand v0.3). Roboto is the Latin face on every route.
+ * Noto Sans TC is a public stylesheet (public/fonts/noto-sans-tc.css), linked
+ * on Chinese routes only. The unicode-range CSS is about 100 KB, which would
+ * push the English stylesheet over the 50 KB services budget if it lived here.
+ * No runtime font CDN. Licences: app/fonts/OFL-Roboto.txt, OFL-NotoSansTC.txt (SIL OFL 1.1).
  */
 
-/** UI and body face. */
-export const manrope = localFont({ src: "./fonts/manrope-latin-wght-normal.woff2", variable: "--font-manrope", display: "swap", weight: "200 800", style: "normal" });
+/** UI, body and headings. Variable weight 100–900, Latin. */
+export const roboto = localFont({
+  src: "./fonts/roboto-latin-wght-normal.woff2",
+  variable: "--font-roboto",
+  display: "swap",
+  weight: "100 900",
+  style: "normal",
+});
 
-/*
- * The editorial accent face (one italic phrase per display headline; CJK keeps the sans) is a plain
- * @font-face in app/styles/editorial.css, preloaded only by the English homepage (app/[locale]/page.tsx).
- */
-
-/** Class names that define the font variables on <html>. Every root layout must apply them. */
-export const fontVariables = manrope.variable;
+/** Class name that defines the Latin font variable on <html>. */
+export const fontVariables = roboto.variable;

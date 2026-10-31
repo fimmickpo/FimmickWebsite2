@@ -47,7 +47,7 @@ export const platformLayers: PlatformLayer[] = [
       label: { en: "Approved brand facts", zh: "已確認品牌資料" },
       items: {
         en: ["Product: 750 ml reusable bottle", "Double-wall stainless steel", "Colours: Harbour Blue, Stone, Lime", "No price supplied — do not mention price"],
-        zh: ["產品：750 毫升可重用水樽", "雙層不銹鋼", "顏色：海港藍、石灰、青檸", "未提供價格——不得提及價錢"],
+        zh: ["產品：750 毫升可重用水樽", "雙層不銹鋼", "顏色：海港藍、岩石灰、青檸", "未提供價格——不得提及價錢"],
       },
     },
   },

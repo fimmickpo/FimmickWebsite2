@@ -38,7 +38,7 @@ function Table({ locale, head, rows, caption }: { locale: Locale; head: L[]; row
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i}>{r.map((c, j) => (j === 0 ? <th scope="row" key={j} style={{ background: "var(--surface)", textTransform: "none", letterSpacing: 0, color: "var(--ink)", fontSize: "var(--fs-small)" }}>{t(c, locale)}</th> : <td key={j}>{t(c, locale)}</td>))}</tr>
+            <tr key={i}>{r.map((c, j) => (j === 0 ? <th scope="row" key={j} style={{ background: "var(--card)", textTransform: "none", letterSpacing: 0, color: "var(--ink)", fontSize: "var(--fs-small)" }}>{t(c, locale)}</th> : <td key={j}>{t(c, locale)}</td>))}</tr>
           ))}
         </tbody>
       </table>

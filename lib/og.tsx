@@ -7,14 +7,14 @@ import { t, type Locale } from "./i18n";
 
 /**
  * Share images (Open Graph, 1200 × 630): the template's category as the eyebrow, the title with its
- * accent phrase in the editorial serif (Chinese: the accent colour), the wordmark and the tagline.
+ * accent phrase in pink on the dark surface, the wordmark and the tagline. There is no serif.
  *
- * next/og (satori) reads TTF, OTF and WOFF but not WOFF2, so the site's next/font files cannot be
- * reused. Instrument Serif is the committed WOFF in app/fonts; Manrope is fetched as TTF from the
- * Google Fonts CSS API (the self-hosted file is a variable WOFF2, which satori cannot read); both are
- * kept for the life of the process. Chinese uses a Noto
- * Sans HK / SC subset of the card's own text. If a font cannot be fetched, the static public/og.png
- * is served instead, so a share never fails.
+ * next/og (satori) reads TTF, OTF and WOFF but not WOFF2, so the variable Roboto file cannot be
+ * reused. Latin is the committed Roboto WOFF in app/fonts. The self-hosted Noto Sans TC files are
+ * unicode-range woff2 slices, which satori cannot read, and a full Traditional Chinese TTF is too
+ * large to subset here without a woff2 decoder (the runtime dependencies stay next, react and
+ * react-dom). Chinese still uses a Noto subset of the card's own text, fetched once per process;
+ * if a font cannot be read, the static public/og.png is served instead, so a share never fails.
  */
 export const shareImageSize = { width: 1200, height: 630 };
 export const shareImageAlt = "FIMMICK";
@@ -35,13 +35,13 @@ async function googleFont(family: string, text?: string): Promise<ArrayBuffer> {
 
 const localFont = (file: string) => readFile(join(process.cwd(), "app", "fonts", file)).then((b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer);
 
-let latinFonts: Promise<[ArrayBuffer, ArrayBuffer]> | undefined;
-function loadLatinFonts() {
-  latinFonts ??= Promise.all([googleFont("Manrope:wght@700"), localFont("instrument-serif-latin-400-italic.woff")]).catch((error) => {
-    latinFonts = undefined;
+let latinFont: Promise<ArrayBuffer> | undefined;
+function loadLatinFont() {
+  latinFont ??= localFont("roboto-latin-700-normal.woff").catch((error) => {
+    latinFont = undefined;
     throw error;
   });
-  return latinFonts;
+  return latinFont;
 }
 
 let logo: Promise<string> | undefined;
@@ -79,15 +79,14 @@ export async function shareImage({ locale, eyebrow, title, accent }: Card): Prom
   let fonts: { name: string; data: ArrayBuffer; weight: 400 | 700; style: "normal" | "italic" }[];
   let wordmark: string;
   try {
-    const [[sans, serif], mark, han] = await Promise.all([
-      loadLatinFonts(),
+    const [sans, mark, han] = await Promise.all([
+      loadLatinFont(),
       loadLogo(),
       cjkText ? googleFont(`${locale === "zh-hans" ? "Noto+Sans+SC" : "Noto+Sans+HK"}:wght@700`, cjkText) : Promise.resolve(null),
     ]);
     wordmark = mark;
     fonts = [
-      { name: "Manrope", data: sans, weight: 700, style: "normal" },
-      { name: "Instrument Serif", data: serif, weight: 400, style: "italic" },
+      { name: "Roboto", data: sans, weight: 700, style: "normal" },
       ...(han ? [{ name: "Noto Sans", data: han, weight: 700 as const, style: "normal" as const }] : []),
     ];
   } catch (error) {
@@ -95,7 +94,7 @@ export async function shareImage({ locale, eyebrow, title, accent }: Card): Prom
     return fallback();
   }
 
-  // Split the title around the accent so its chunks can take the serif (or, in Chinese, the colour).
+  // Split the title around the accent so that phrase can take the pink colour.
   const at = accent ? clipped.indexOf(accent) : -1;
   const parts = at < 0 ? [{ text: clipped, accent: false }] : [
     { text: clipped.slice(0, at), accent: false },
@@ -120,24 +119,24 @@ export async function shareImage({ locale, eyebrow, title, accent }: Card): Prom
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          backgroundColor: "#0a0f26",
-          backgroundImage: "radial-gradient(900px 520px at 0% 0%, rgba(229, 0, 127, 0.22), rgba(10, 15, 38, 0) 70%)",
+          backgroundColor: "#2a2a29",
+          backgroundImage: "radial-gradient(900px 520px at 0% 0%, rgba(235, 0, 139, 0.22), rgba(42, 42, 41, 0) 70%)",
           color: "#fff",
-          fontFamily: "Manrope, Noto Sans",
+          fontFamily: "Roboto, Noto Sans",
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- satori renders plain <img> */}
         <img src={wordmark} width={187} height={47} alt="" />
         <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
-          <div style={{ display: "flex", fontSize: 22, letterSpacing: cjk ? 2 : 3.5, textTransform: "uppercase", color: "#ff7dbd" }}>{eyebrow}</div>
+          <div style={{ display: "flex", fontSize: 22, letterSpacing: cjk ? 2 : 3.5, textTransform: "uppercase", color: "#f8a6d7" }}>{eyebrow}</div>
           <div style={{ display: "flex", flexWrap: "wrap", maxWidth: 1000, fontSize: size, lineHeight: 1.08, letterSpacing: cjk ? 0 : -1.5 }}>
             {items.map((item, i) => item.lineBreak ? <div key={i} style={{ display: "flex", flexBasis: "100%", height: 0 }} /> : (
               <span
                 key={i}
                 style={
-                  item.accent && !cjk
-                    ? { fontFamily: "Instrument Serif", fontStyle: "italic", fontWeight: 400, fontSize: size * 1.1, color: "#ff7dbd", letterSpacing: -0.5, marginRight: size * 0.24 }
-                    : { color: item.accent ? "#ff7dbd" : "#fff", marginRight: cjk ? 0 : size * 0.24 }
+                  item.accent
+                    ? { color: "#f8a6d7", marginRight: cjk ? 0 : size * 0.24 }
+                    : { color: "#fff", marginRight: cjk ? 0 : size * 0.24 }
                 }
               >
                 {item.text}
@@ -145,7 +144,7 @@ export async function shareImage({ locale, eyebrow, title, accent }: Card): Prom
             ))}
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: 24, borderTop: "1px solid rgba(255, 255, 255, 0.14)", fontSize: 22, color: "rgba(255, 255, 255, 0.62)" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: 24, borderTop: "1px solid rgba(207, 207, 205, 0.38)", fontSize: 22, color: "#cfcfcd" }}>
           <span>{tagline}</span>
           <span style={{ color: "rgba(255, 255, 255, 0.82)" }}>{new URL(canonicalOrigin).host}</span>
         </div>

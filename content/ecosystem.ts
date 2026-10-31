@@ -17,7 +17,7 @@ export const memberGroups: { id: EcosystemMember["group"]; name: L; copy: L }[] 
 export const members: EcosystemMember[] = [
   {
     id: "aip",
-    name: "FIMMICK AIP",
+    name: "FIMMICK AI Platform",
     group: "platform",
     role: { en: "Agentic AI platform and configured business workflows", zh: "企業 AI 智能體平台及已配置的業務流程" },
     relationship: { en: "Built and operated by FIMMICK.", zh: "由 FIMMICK 建立及營運。" },

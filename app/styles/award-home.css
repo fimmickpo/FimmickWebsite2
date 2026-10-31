@@ -18,10 +18,24 @@
   .cine-hero__copy { padding-right: clamp(32px, 4.5vw, 72px); }
 }
 .cine-hero__title { font-size: var(--fs-cine); line-height: 0.98; letter-spacing: -0.045em; max-width: 11ch; }
-.cine-hero__title .accent { color: var(--magenta); display: inline; }
-/* The English accent ("the AI age") starts its own line at every width, clear of the sample card. */
-/* min(5vw, 4.1rem) keeps that accent on one line in the copy column from 1000 px up. The card
-   overhangs the column by ~85 px at 1280–1679 px. */
+.cine-hero__title .accent { color: var(--magenta-700); display: inline; }
+/* Magenta in the hero title is only Headline's accent span (<em class="accent">),
+   "the AI age" / 「AI 方案」. Inside that span, "AI" is #EB008B (--magenta) only
+   once the accent is 64px or larger, otherwise #C4007A (--magenta-700). English
+   titles use min(5vw, 4.1rem) from 1000px, which hits 64px at 1280px. Chinese
+   titles use 0.4rem + 3.6vw (capped at 4rem), which hits 64px at 1600px.
+   Chinese em.accent sets color: inherit in editorial.css, so the hero rule has
+   to outrank it. */
+:is(:lang(zh-Hant-HK), :lang(zh-Hans)) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title em.accent,
+:lang(en) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title .accent { color: var(--magenta-700); }
+@media (min-width: 1280px) {
+  :lang(en) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title .accent { color: var(--magenta); }
+}
+@media (min-width: 1600px) {
+  :is(:lang(zh-Hant-HK), :lang(zh-Hans)) .cine-hero__copy:not(:has(> .eyebrow)) .cine-hero__title em.accent { color: var(--magenta); }
+}
+/* The English accent ("the AI age") starts its own line at every width, clear of the sample card.
+   min(5vw, 4.1rem) below keeps that accent on one line from 1000 px up. */
 :lang(en) .cine-hero__title .accent { display: block; }
 /* Below 1000 px the accent may run to the container's width, so it wraps only on the narrowest phones. */
 @media (max-width: 999px) { :lang(en) .cine-hero__title .accent { width: max-content; max-width: calc(100vw - 2 * var(--gutter)); } }
@@ -62,7 +76,7 @@
 
 /* Hero card: paper with depth and a living status. */
 .hero-card__notice { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--subtle); font-size: 0.74rem; line-height: 1.45; }
-.hero-card { border: 1px solid rgb(13 20 51 / 6%); box-shadow: 0 1px 0 rgb(13 20 51 / 5%), 0 40px 80px -32px rgb(13 20 51 / 50%), 0 12px 24px -16px rgb(13 20 51 / 20%); }
+.hero-card { border: 1px solid rgb(0 0 0 / 6%); box-shadow: 0 1px 0 rgb(0 0 0 / 5%), 0 40px 80px -32px rgb(0 0 0 / 50%), 0 12px 24px -16px rgb(0 0 0 / 20%); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .door__photo picture,
@@ -91,19 +105,19 @@
 /* ================================================================
    Cards: fewer borders, more depth; consistent lift language
 ================================================================ */
-.output-tile, .case-photo, .door, .decision__opt, .shelf__item { border-color: transparent; box-shadow: 0 1px 0 rgb(13 20 51 / 5%), 0 0 0 1px rgb(13 20 51 / 6%); transition: transform 600ms var(--ease-out); }
-.output-tile:hover, .case-photo:hover, .shelf__item:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(13 20 51 / 6%); }
+.output-tile, .case-photo, .door, .decision__opt, .shelf__item { border-color: transparent; box-shadow: 0 1px 0 rgb(0 0 0 / 5%), 0 0 0 1px rgb(0 0 0 / 6%); transition: transform 600ms var(--ease-out); }
+.output-tile:hover, .case-photo:hover, .shelf__item:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(0 0 0 / 6%); }
 /* Lift (8.2.7): the raised shadow fades in on ::after (opacity), so a hover animates transform and
    opacity only, never box-shadow. The cards keep their hairline as their own shadow; the clipping that
    rounded their media moved onto the media (cinematic.css), so nothing clips the shadow. */
-.output-tile::after, .case-photo::after, .shelf__item::after, .brand-tiles a::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 34px 60px -30px rgb(13 20 51 / 38%); opacity: 0; transition: opacity 600ms var(--ease-out); pointer-events: none; }
-.brand-tiles a::after { box-shadow: 0 26px 50px -28px rgb(13 20 51 / 40%); }
+.output-tile::after, .case-photo::after, .shelf__item::after, .brand-tiles a::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 34px 60px -30px rgb(0 0 0 / 38%); opacity: 0; transition: opacity 600ms var(--ease-out); pointer-events: none; }
+.brand-tiles a::after { box-shadow: 0 26px 50px -28px rgb(0 0 0 / 40%); }
 .output-tile:hover::after, .case-photo:hover::after, .shelf__item:hover::after, .brand-tiles a:hover::after { opacity: 1; }
 /* Hover must not replace the keyboard focus ring (cinematic.css sets it on :focus-within). */
 .output-tile:focus-within:hover { box-shadow: var(--focus); }
 .output-tile__paper { transition: transform 800ms var(--ease-out); }
 /* Under the stacked sheet (::before, z-index -1), as the paper’s own shadow is. */
-.output-tile__paper::after { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; box-shadow: 0 36px 60px -30px rgb(13 20 51 / 55%); opacity: 0; transition: opacity 800ms var(--ease-out); pointer-events: none; }
+.output-tile__paper::after { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; box-shadow: 0 36px 60px -30px rgb(0 0 0 / 55%); opacity: 0; transition: opacity 800ms var(--ease-out); pointer-events: none; }
 .output-tile:hover .output-tile__paper::after { opacity: 1; }
 .output-tile:hover .output-tile__paper { transform: translateY(-6px) rotate(-0.6deg); }
 .output-tile__go, .case-photo h3 { transition: transform 500ms var(--ease-out), color 300ms ease; }
@@ -122,12 +136,12 @@
 .sector-row:focus-visible { box-shadow: none; outline: none; }
 .sector-row:focus-visible::before { outline: 3px solid transparent; box-shadow: var(--focus); }
 @media (forced-colors: active) { .sector-row:focus-visible::before { outline-color: Highlight; } }
-.sector-row__index { grid-column: 1; grid-row: 1; font-family: var(--font-display-accent); font-style: italic; font-size: 1.3rem; line-height: 1; color: var(--magenta-ink); }
+.sector-row__index { grid-column: 1; grid-row: 1; font-family: inherit; font-style: normal; font-size: 1.3rem; line-height: 1; color: var(--magenta-ink); }
 .sector-row__name { grid-column: 1; grid-row: 2; font-size: clamp(1.75rem, 0.9rem + 2.5vw, 3.4rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; transition: transform 700ms var(--ease-out); }
 :lang(zh-Hant-HK) .sector-row__name, :lang(zh-Hans) .sector-row__name { letter-spacing: 0; line-height: 1.2; word-break: keep-all; }
 .sector-row__rule { grid-column: 1; grid-row: 3; max-width: 46ch; color: var(--muted); font-size: var(--fs-small); line-height: 1.55; }
 .sector-row__go { grid-column: 2; grid-row: 2; display: grid; place-items: center; width: 44px; height: 44px; margin-top: 0.15em; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 1.1rem; color: var(--ink); transition: transform 500ms var(--ease-out), background-color 300ms ease, color 300ms ease, border-color 300ms ease; }
-.sector-row:hover .sector-row__go, .sector-row:focus-visible .sector-row__go { background: var(--ink); border-color: var(--ink); color: #fff; transform: translateX(4px); }
+.sector-row:hover .sector-row__go, .sector-row:focus-visible .sector-row__go { background: var(--footer); border-color: var(--ink); color: #fff; transform: translateX(4px); }
 .sector-row:hover .sector-row__name, .sector-row:focus-visible .sector-row__name { transform: translateX(10px); }
 .sector-row__peek { display: none; }
 @media (min-width: 1000px) {
@@ -142,13 +156,13 @@
    neighbours. Decorative (aria-hidden): the row's text is the link's name. */
 @media (hover: hover) and (min-width: 1000px) {
   .sector-row__peek { display: block; grid-column: 3; grid-row: 1 / span 2; align-self: center; position: relative; z-index: 2; height: 0; pointer-events: none; }
-  .sector-row__peek .photo { position: absolute; left: 0; right: 0; top: 50%; aspect-ratio: 4 / 5; margin: 0; translate: 0 -50%; border-radius: 20px; overflow: clip; box-shadow: 0 40px 70px -36px rgb(13 20 51 / 60%); clip-path: inset(50% 0 50% 0 round 20px); opacity: 0; transition: clip-path 700ms var(--ease-out), opacity 300ms ease; }
+  .sector-row__peek .photo { position: absolute; left: 0; right: 0; top: 50%; aspect-ratio: 4 / 5; margin: 0; translate: 0 -50%; border-radius: 20px; overflow: clip; box-shadow: 0 40px 70px -36px rgb(0 0 0 / 60%); clip-path: inset(50% 0 50% 0 round 20px); opacity: 0; transition: clip-path 700ms var(--ease-out), opacity 300ms ease; }
   .sector-row__peek img { transform: scale(1.12); transition: transform 1100ms var(--ease-out); }
   .sector-row:hover .sector-row__peek .photo, .sector-row:focus-visible .sector-row__peek .photo { clip-path: inset(0 round 20px); opacity: 1; }
   .sector-row:hover .sector-row__peek img, .sector-row:focus-visible .sector-row__peek img { transform: none; }
 }
 @media (hover: none), (max-width: 999px) { .sector-index__caption { display: none; } }
-.brand-tiles a { box-shadow: 0 0 0 1px rgb(13 20 51 / 6%); border-color: transparent; transition: transform 600ms var(--ease-out); }
+.brand-tiles a { box-shadow: 0 0 0 1px rgb(0 0 0 / 6%); border-color: transparent; transition: transform 600ms var(--ease-out); }
 .brand-tiles a:hover { transform: translateY(-3px); }
 .brand-tiles a::before { transition: width 600ms var(--ease-out); }
 .brand-tiles a:hover::before { width: 10px; }
@@ -241,7 +255,7 @@ main:has(.closing) + .site-footer .footer-cta { display: none; }
 }
 
 /* Editorial numerals */
-.output-tile__meta .number-tag, .decision__n { font-family: var(--font-display-accent); font-style: italic; font-weight: 400; font-size: 1.7rem; line-height: 0.9; letter-spacing: 0; color: var(--magenta-ink); }
+.output-tile__meta .number-tag, .decision__n { font-family: inherit; font-style: normal; font-weight: 400; font-size: 1.7rem; line-height: 0.9; letter-spacing: 0; color: var(--magenta-ink); }
 .decision__n { font-size: 1.5rem; margin-right: 6px; }
 
 /* Closing chapter rises as a sheet over the light page: rounded top edge, and a
@@ -249,7 +263,7 @@ main:has(.closing) + .site-footer .footer-cta { display: none; }
 .closing { border-radius: clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) 0 0; }
 /* What shows past the rounded corners (and beside the sheet while it scales) is the white of
    the questions section above, not the grey page canvas: the stage is exactly the closing's box. */
-.closing-stage { background: var(--surface); }
+.closing-stage { background: var(--card); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .closing { transform-origin: 50% 0; animation: sheet-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
@@ -303,7 +317,7 @@ html:lang(zh-Hant-HK), html:lang(zh-Hans) { --band-outputs: 2540px; --band-evide
 .hero-card__draft [data-fact] { background: linear-gradient(var(--magenta), var(--magenta)) no-repeat 0 100% / 0% 2px; transition: background-size 360ms var(--ease-out); }
 .hero-card__draft [data-lit] { background-size: 100% 2px; }
 .hero-card__approved { border: 0; font-family: inherit; cursor: pointer; }
-.hero-card__approved[aria-pressed="false"] { background: var(--ink); color: #fff; }
+.hero-card__approved[aria-pressed="false"] { background: var(--footer); color: #fff; }
 .hero-card__approved[data-stamp] { animation: hero-stamp 240ms var(--ease-out) both; }
 .hero-ledger [data-state="pending"] .hero-ledger__node { border-color: var(--line); background: var(--paper); color: var(--subtle); }
 .hero-ledger [data-state="pending"] .hero-ledger__label { color: var(--subtle); }
@@ -350,14 +364,14 @@ html:lang(zh-Hant-HK), html:lang(zh-Hans) { --band-outputs: 2540px; --band-evide
     transition: opacity 400ms ease, transform 600ms var(--ease-out), visibility 0s linear 400ms;
   }
   .chapter-rail[data-on] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-  .chapter-rail[data-tone="dark"] { --rail: rgb(255 255 255 / 60%); --rail-on: #ff6fb5; --rail-tick: rgb(255 255 255 / 28%); }
+  .chapter-rail[data-tone="dark"] { --rail: rgb(255 255 255 / 60%); --rail-on: var(--pink); --rail-tick: rgb(255 255 255 / 28%); }
   .chapter-rail ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
   .chapter-rail a { position: relative; display: flex; align-items: center; gap: 6px; height: 24px; color: var(--rail); font-size: 0.6875rem; font-weight: 750; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; text-decoration: none; transition: color 300ms ease; }
   .chapter-rail__tick { width: 18px; height: 2px; border-radius: 2px; background: var(--rail-tick); transform: scaleX(0.5); transform-origin: 0 50%; transition: transform 500ms var(--ease-out), background-color 300ms ease; }
   .chapter-rail a:hover .chapter-rail__tick { transform: scaleX(0.75); }
   .chapter-rail a[aria-current] { color: var(--rail-on); }
   .chapter-rail a[aria-current] .chapter-rail__tick { transform: none; background: currentColor; }
-  .chapter-rail__label { position: absolute; top: 50%; left: calc(100% + 8px); padding: 5px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.75rem; letter-spacing: 0.02em; white-space: nowrap; opacity: 0; transform: translate(-6px, -50%); transition: opacity 250ms ease, transform 400ms var(--ease-out); pointer-events: none; }
+  .chapter-rail__label { position: absolute; top: 50%; left: calc(100% + 8px); padding: 5px 10px; border-radius: 999px; background: var(--footer); color: #fff; font-size: 0.75rem; letter-spacing: 0.02em; white-space: nowrap; opacity: 0; transform: translate(-6px, -50%); transition: opacity 250ms ease, transform 400ms var(--ease-out); pointer-events: none; }
   .chapter-rail a:hover .chapter-rail__label, .chapter-rail a:focus-visible .chapter-rail__label { opacity: 1; transform: translate(0, -50%); }
   .chapter-rail[data-tone="dark"] .chapter-rail__label { background: #fff; color: var(--ink); }
 }

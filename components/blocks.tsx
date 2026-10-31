@@ -355,7 +355,7 @@ export function HeatmapTable({ locale }: { locale: Locale }) {
         <tbody>
           {sampleHeatmap.map((row) => (
             <tr key={row.area.en}>
-              <th scope="row" style={{ background: "var(--surface)", textTransform: "none", letterSpacing: 0, color: "var(--ink)", fontSize: "var(--fs-small)" }}>
+              <th scope="row" style={{ background: "var(--card)", textTransform: "none", letterSpacing: 0, color: "var(--ink)", fontSize: "var(--fs-small)" }}>
                 {tr(row.area, locale)}
               </th>
               {row.ratings.map((r, i) => (

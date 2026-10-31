@@ -96,7 +96,7 @@ test.describe("4.2 mega menu", () => {
     await page.locator(".pillar-trigger").first().click();
     const scrim = page.locator(".mega-scrim");
     await expect(scrim).toBeVisible();
-    expect(await scrim.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(7, 11, 31, 0.24)");
+    expect(await scrim.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(42, 42, 41, 0.24)");
     const gap = await page.locator(".mega:not([hidden]) .mega-inner").evaluate((inner) => {
       const columns = [...inner.querySelectorAll(".mega-groups > *")];
       const last = columns[columns.length - 1];

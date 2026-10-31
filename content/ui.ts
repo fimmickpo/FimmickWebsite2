@@ -9,7 +9,7 @@ export const ui = {
   exploreSolutions: { en: "Explore solutions", zh: "查看業務解決方案" },
   discussConfiguration: { en: "Scope this product", zh: "界定這個產品的範圍" },
   discussScope: { en: "Discuss a starting scope", zh: "討論起步範圍" },
-  login: { en: "AIP login", zh: "AIP 登入" },
+  login: { en: "FIMMICK AI Platform login", zh: "FIMMICK AI Platform 登入" },
   language: { en: "Language", zh: "語言" },
   overview: { en: "Overview", zh: "概覽" },
   /** Object-specific link labels for the hub rows (award pass 2, 5.4); zh drafted, for native review. */

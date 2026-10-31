@@ -25,23 +25,23 @@ const logo = `data:image/png;base64,${fs.readFileSync(path.join(root, "public", 
 
 const css = `
   * { box-sizing: border-box; }
-  body { font-family: "Segoe UI", "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", Arial, sans-serif; color: #161c35; font-size: 10.5pt; line-height: 1.5; margin: 0; }
-  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0d1433; padding-bottom: 8px; margin-bottom: 14px; }
+  body { font-family: "Segoe UI", "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", Arial, sans-serif; color: #343434; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #000000; padding-bottom: 8px; margin-bottom: 14px; }
   header img { height: 22px; }
-  header span { font-size: 8.5pt; color: #545d7a; }
-  h1 { font-size: 20pt; margin: 0 0 6px; color: #0d1433; }
-  h2 { font-size: 12.5pt; margin: 14px 0 6px; color: #0d1433; border-left: 4px solid #e5007f; padding-left: 8px; }
-  p.lead { color: #545d7a; margin: 0 0 10px; }
+  header span { font-size: 8.5pt; color: #6b6b6a; }
+  h1 { font-size: 20pt; margin: 0 0 6px; color: #000000; }
+  h2 { font-size: 12.5pt; margin: 14px 0 6px; color: #000000; border-left: 4px solid #c4007a; padding-left: 8px; }
+  p.lead { color: #6b6b6a; margin: 0 0 10px; }
   table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.5pt; }
-  th, td { border: 1px solid #c9cedb; padding: 6px 8px; text-align: left; vertical-align: top; }
-  th { background: #eef0f5; }
+  th, td { border: 1px solid #e6e6e4; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f5f5f4; }
   td.blank { height: 26px; }
-  .sample { background: #fff3dc; color: #7a4b00; font-weight: 700; padding: 3px 8px; border-radius: 4px; font-size: 8.5pt; display: inline-block; }
+  .sample { background: #f5f5f4; color: #343434; font-weight: 700; padding: 3px 8px; border-radius: 4px; font-size: 8.5pt; display: inline-block; }
   ul { margin: 4px 0 8px 18px; padding: 0; }
   li { margin: 2px 0; }
-  .note { font-size: 8.5pt; color: #545d7a; border-top: 1px solid #e1e4ec; padding-top: 8px; margin-top: 14px; }
+  .note { font-size: 8.5pt; color: #6b6b6a; border-top: 1px solid #e6e6e4; padding-top: 8px; margin-top: 14px; }
   .break { page-break-before: always; }
-  .box { border: 1px solid #c9cedb; border-radius: 6px; min-height: 34px; margin: 4px 0 6px; }
+  .box { border: 1px solid #e6e6e4; border-radius: 6px; min-height: 34px; margin: 4px 0 6px; }
 `;
 
 const docs = {

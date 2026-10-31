@@ -11,11 +11,6 @@ import { notFound } from "next/navigation";
 // comes last.
 import "../styles/cinematic.css";
 import "../styles/award-home.css";
-import { preload } from "react-dom";
-
-/** The accent face’s file, as named in editorial.css’s @font-face (kept here, not imported from app/fonts.ts,
- *  so this route does not pull the next/font stylesheet into a chunk of its own). */
-const accentFontUrl = "/fonts/instrument-serif-latin-400-italic-5.3.0.woff2";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -38,11 +33,6 @@ export default async function HomePage({ params }: Props) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
-  // The hero headline’s accent phrase is set in the serif, above the fold: preload it on this route
-  // only (8.2.4), and only in English (Chinese accents keep the sans). Same URL as the @font-face in
-  // editorial.css, so it is one download on any page.
-  if (locale === "en") preload(accentFontUrl, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
-
   const en = locale === "en";
   // The chapter rail (award pass 3): each chapter by its eyebrow, linked to its heading.
   const rail = [

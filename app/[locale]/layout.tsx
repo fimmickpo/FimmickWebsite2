@@ -55,6 +55,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={localeMeta[locale].htmlLang} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        {locale !== "en" ? (
+          // Noto's unicode-range sheet stays off the English bundle (the 50 KB services budget).
+          // eslint-disable-next-line @next/next/no-css-tags
+          <link rel="stylesheet" href="/fonts/noto-sans-tc.css" />
+        ) : null}
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd(locale)} />
       </head>
