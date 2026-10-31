@@ -59,7 +59,11 @@ test.describe("signature stage", () => {
   test("pausing holds the step's progress and playing again resumes from there", async ({ page }) => {
     await page.goto("/en");
     const play = page.locator(".sig__btn").first();
-    await page.locator(".sig__frames").scrollIntoViewIfNeeded();
+    const stage = page.locator(".sig");
+    // The page scrolls smoothly. Bring the stage itself to the centre in one jump, once it
+    // has switched out of the storyboard, so a quarter of it is on screen and it can start.
+    await expect(stage).toHaveClass(/sig--stage/);
+    await stage.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
     await expect(play).toHaveAttribute("aria-pressed", "true");
     await expect.poll(() => progress(page)).toBeGreaterThan(0.15);
     await play.click();

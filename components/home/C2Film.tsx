@@ -163,7 +163,19 @@ export function C2Film({ labels }: { labels: Labels }) {
       window.cancelAnimationFrame(raf);
       videoFrame.cancelVideoFrameCallback?.(frameHandle);
     };
+    // Area of the stage inside the viewport. The observer pauses below a quarter, but its
+    // callback can sit behind this loop, so the loop applies the same rule itself.
+    const shown = () => {
+      const box = stage.getBoundingClientRect();
+      if (box.height <= 0) return 1;
+      const visible = Math.max(0, Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0));
+      return visible / box.height;
+    };
     const loop = () => {
+      if (shown() < 0.25) {
+        video.pause();
+        return;
+      }
       paint();
       if (video.paused || video.ended || phaseRef.current !== "playing") return;
       if (typeof videoFrame.requestVideoFrameCallback === "function") frameHandle = videoFrame.requestVideoFrameCallback(loop);
