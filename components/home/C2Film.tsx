@@ -9,6 +9,34 @@ const PLAYED_KEY = "fimmick:hero-film:v1";
 const DESKTOP_FILM = "/hero/c2-movie-1440x900.mp4";
 const MOBILE_FILM = "/hero/c2-movie-390x844.mp4";
 
+/**
+ * Vera's exports are full-frame captures: nav, copy, buttons and the DRAFT label
+ * sit in the same picture as the circle. `clear` blacks that chrome in source
+ * pixels. The circle, the particles around it, and the scene line stay.
+ * On the phone the captured Pause/Skip pills sit on the disc, so `restore`
+ * paints them back to the disc colour instead of leaving a label or a hole.
+ * Circle centres are the measured magenta disc (desktop 810–1410 × 153–753,
+ * mobile 40,576 Ø500).
+ */
+const DISC = "#EB008A";
+const FILM_ART = {
+  desktop: {
+    circle: { cx: 1110, cy: 453, d: 600 },
+    clear: [
+      [0, 0, 1440, 96],
+      [0, 96, 700, 730],
+      [0, 826, 830, 74],
+    ] as const,
+    restore: [] as const,
+  },
+  mobile: {
+    circle: { cx: 290, cy: 826, d: 500 },
+    // Scene line starts near y 512. Disclaimer ends near y 467.
+    clear: [[0, 0, 390, 496]] as const,
+    restore: [[160, 772, 220, 56]] as const,
+  },
+};
+
 type Phase = "pending" | "static" | "playing" | "ended";
 
 type Labels = {
@@ -127,6 +155,8 @@ export function C2Film({ labels }: { labels: Labels }) {
       { threshold: [0, 0.25] },
     );
 
+    const scratch = document.createElement("canvas");
+    const sg = scratch.getContext("2d");
     const paint = () => {
       const canvas = frameRef.current;
       if (!canvas || video.readyState < 2) return;
@@ -147,11 +177,28 @@ export function C2Film({ labels }: { labels: Labels }) {
       }
       const g = canvas.getContext("2d");
       if (!g || !vw || !vh) return;
-      const scale = Math.max(bw / vw, bh / vh);
-      const dw = vw * scale;
-      const dh = vh * scale;
+      const art = vw <= 600 ? FILM_ART.mobile : FILM_ART.desktop;
+      const live = stage.querySelector(".c2-circle")?.getBoundingClientRect();
+      const host = stage.getBoundingClientRect();
       g.setTransform(1, 0, 0, 1, 0, 0);
-      g.drawImage(video, (bw - dw) / 2, (bh - dh) / 2, dw, dh);
+      g.fillStyle = "#000";
+      g.fillRect(0, 0, bw, bh);
+      if (!live || live.width < 2 || !sg) return;
+      if (scratch.width !== vw || scratch.height !== vh) {
+        scratch.width = vw;
+        scratch.height = vh;
+      }
+      sg.setTransform(1, 0, 0, 1, 0, 0);
+      sg.drawImage(video, 0, 0);
+      sg.fillStyle = "#000";
+      for (const [x, y, rw, rh] of art.clear) sg.fillRect(x, y, rw, rh);
+      sg.fillStyle = DISC;
+      for (const [x, y, rw, rh] of art.restore) sg.fillRect(x, y, rw, rh);
+      const fit = live.width / art.circle.d;
+      const liveCx = (live.left + live.right) / 2 - host.left;
+      const liveCy = (live.top + live.bottom) / 2 - host.top;
+      g.setTransform(fit * dpr, 0, 0, fit * dpr, (liveCx - art.circle.cx * fit) * dpr, (liveCy - art.circle.cy * fit) * dpr);
+      g.drawImage(scratch, 0, 0);
     };
     let raf = 0;
     let frameHandle = 0;
