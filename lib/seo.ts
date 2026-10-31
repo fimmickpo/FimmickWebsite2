@@ -94,6 +94,8 @@ export function pageMetadata({ locale, path, title: rawTitle, description: rawDe
 export const organizationId = `${canonicalOrigin}/#organization`;
 
 export function organizationJsonLd() {
+  // Emit a founding year only while company.founded exists. PR #4 deletes the field.
+  const founded = "founded" in company ? (company as { founded?: string | number }).founded : undefined;
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -101,7 +103,7 @@ export function organizationJsonLd() {
     name: company.name,
     url: canonicalOrigin,
     logo: `${canonicalOrigin}/logo.png`,
-    foundingDate: String(company.founded),
+    ...(founded == null ? {} : { foundingDate: String(founded) }),
     email: company.generalEmail,
     sameAs: company.social.map((s) => s.url),
     contactPoint: { "@type": "ContactPoint", telephone: "+852-3622-5388", contactType: "sales", email: company.email },
