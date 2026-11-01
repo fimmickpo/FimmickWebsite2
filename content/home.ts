@@ -18,40 +18,6 @@ export const heroHans = {
   brand: "AI 负责准备，决定权在您的团队。",
 };
 
-/**
- * Hero v0.2.5.2 calls to action and the film controls.
- * Simplified lines are written here. They are not run through the Traditional→Simplified table.
- * Traditional matches Elle's static. Simplified CTA, disclaimer and control labels have no earlier
- * page to copy, so they are stored beside the Traditional lines. Tagline and brand stay on heroHans.
- */
-export const heroC2 = {
-  book: { en: "Book a 20-minute call", zh: "預約 20 分鐘諮詢" } as L,
-  scan: { en: "Scan your site for free", zh: "免費體檢您的網站" } as L,
-  disclaimer: {
-    en: "It measures readiness; it does not track AI mentions or guarantee citations.",
-    zh: "體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。",
-  } as L,
-  pause: { en: "Pause animation", zh: "暫停動畫" } as L,
-  play: { en: "Play animation", zh: "播放動畫" } as L,
-  skip: { en: "Skip animation", zh: "略過動畫" } as L,
-  controls: { en: "Intro animation controls", zh: "開場動畫控制" } as L,
-};
-
-export const heroC2Hans = {
-  book: "预约 20 分钟咨询",
-  scan: "免费体检您的网站",
-  disclaimer: "体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。",
-  pause: "暂停动画",
-  play: "播放动画",
-  skip: "跳过动画",
-  controls: "开场动画控制",
-};
-
-export function heroC2Line(locale: Locale, key: keyof typeof heroC2Hans): string {
-  if (locale === "zh-hans") return heroC2Hans[key];
-  return t(heroC2[key], locale);
-}
-
 export function heroLead(locale: Locale): string {
   return locale === "zh-hans" ? heroHans.titleLead : t(hero.titleLead, locale);
 }
