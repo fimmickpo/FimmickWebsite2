@@ -290,16 +290,21 @@ test.describe("1.5 drawer and route-change coordination", () => {
 
 test.describe("1.6 small visible breaks", () => {
   for (const [width, height] of [[390, 844], [320, 640]] as const) {
-    test(`the sample card does not cover the hero headline at ${width}px`, async ({ page }) => {
+    test(`hero photo badge is not covered by the sample card at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/en");
-      await page.locator("h1").scrollIntoViewIfNeeded();
-      const clear = await page.evaluate(() => {
-        const title = document.querySelector("h1")!.getBoundingClientRect();
-        const card = document.querySelector(".hero-card")!.getBoundingClientRect();
-        return card.top >= title.bottom;
+      const badge = page.locator(".cine-hero .photo__label");
+      await badge.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(1500);
+      const onTop = await badge.evaluate((el) => {
+        // The badge is pointer-events: none (it never blocks the photo link); enable hit-testing
+        // for the measurement so elementFromPoint reports what is painted on top.
+        (el as HTMLElement).style.pointerEvents = "auto";
+        const r = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return !!hit && (hit === el || el.contains(hit));
       });
-      expect(clear).toBe(true);
+      expect(onTop).toBe(true);
     });
   }
 

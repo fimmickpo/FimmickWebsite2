@@ -59,11 +59,7 @@ test.describe("signature stage", () => {
   test("pausing holds the step's progress and playing again resumes from there", async ({ page }) => {
     await page.goto("/en");
     const play = page.locator(".sig__btn").first();
-    const stage = page.locator(".sig");
-    // The page scrolls smoothly. Bring the stage itself to the centre in one jump, once it
-    // has switched out of the storyboard, so a quarter of it is on screen and it can start.
-    await expect(stage).toHaveClass(/sig--stage/);
-    await stage.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.locator(".sig__frames").scrollIntoViewIfNeeded();
     await expect(play).toHaveAttribute("aria-pressed", "true");
     await expect.poll(() => progress(page)).toBeGreaterThan(0.15);
     await play.click();
@@ -171,7 +167,7 @@ test.describe("signature stage", () => {
   });
 });
 
-test("the hero accent is Roboto in English and magenta without emphasis dots on the black stage", async ({ page }) => {
+test("the hero accent is Roboto in English and emphasis marks in both Chinese scripts", async ({ page }) => {
   await page.goto("/en");
   const en = page.locator("h1 .accent").first();
   const enFamily = await en.evaluate((el) => getComputedStyle(el).fontFamily);
@@ -181,10 +177,10 @@ test("the hero accent is Roboto in English and magenta without emphasis dots on 
     await page.goto(route);
     const style = await page.locator("h1 em.accent").evaluate((el) => {
       const s = getComputedStyle(el);
-      return { family: s.fontFamily, emphasis: s.getPropertyValue("text-emphasis-style") || s.getPropertyValue("-webkit-text-emphasis-style"), color: s.color };
+      return { family: s.fontFamily, emphasis: s.getPropertyValue("text-emphasis-style") || s.getPropertyValue("-webkit-text-emphasis-style") };
     });
-    expect(style.emphasis, route).toContain("none");
-    expect(style.color, route).toBe("rgb(235, 0, 139)");
+    // The small filled dot (award pass 3), not the circle.
+    expect(style.emphasis, route).toContain("dot");
     expect(style.family, route).not.toMatch(/Instrument Serif/);
   }
 });
