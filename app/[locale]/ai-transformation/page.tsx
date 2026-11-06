@@ -23,7 +23,7 @@ const copy = {
 const faqs = [
   { q: { en: "Do we have to buy all six workstreams?", zh: "我們需要購買全部六個工作範疇嗎？" }, a: { en: "No. They form a programme framework. Most organisations begin with one — often a readiness assessment or a single workflow design.", zh: "不需要。六個範疇組成一個計劃框架，大部分機構只由其中一個開始，通常是準備度評估或單一流程設計。" } },
   { q: { en: "Is the readiness assessment a score?", zh: "準備度評估是一個分數嗎？" }, a: { en: "It is an evidence-based view of what can move now, what needs preparation and what should wait. We do not publish a generic maturity score.", zh: "它以證據說明哪些可即時推進、哪些需要準備、哪些應暫緩；我們不會給出籠統的成熟度分數。" } },
-  { q: { en: "Can FIMMICK also build what the roadmap recommends?", zh: "FIMMICK 可以執行路線圖的建議嗎？" }, a: { en: "Yes, through FIMMICK AIP products and specialist services — but delivery is scoped separately and you are free to use other providers.", zh: "可以，透過 FIMMICK AIP 產品及專業服務執行；但執行工作會另行界定範圍，你亦可選用其他供應商。" } },
+  { q: { en: "Can FIMMICK also build what the roadmap recommends?", zh: "FIMMICK 可以執行路線圖的建議嗎？" }, a: { en: "Yes, through FIMMICK AI Platform products and specialist services — but delivery is scoped separately and you are free to use other providers.", zh: "可以，透過 FIMMICK AI Platform 產品及專業服務執行；但執行工作會另行界定範圍，你亦可選用其他供應商。" } },
   { q: { en: "How long does it take?", zh: "需要多長時間？" }, a: { en: "Timing depends on scope and is agreed before starting. Any timeline shown on this site is an illustrative example, not a commitment.", zh: "時間視乎範圍，會在開始前議定。本網站所示的任何時間表均為示例，並非承諾。" } },
 ];
 

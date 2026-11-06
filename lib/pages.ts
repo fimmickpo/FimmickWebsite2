@@ -1,5 +1,5 @@
 import { solutions } from "@/content/solutions";
-import { products } from "@/content/products";
+import { promotedProducts } from "@/content/products";
 import { workstreams } from "@/content/transformation";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
@@ -27,7 +27,7 @@ export function publicPages(): PublicPage[] {
     page("/solutions", "hub"),
     ...solutions.map((s) => page(`/solutions/${s.id}`, "solution")),
     page("/products", "hub"),
-    ...products.map((p) => page(paths.product(p.id), "product")),
+    ...promotedProducts.map((p) => page(paths.product(p.id), "product")),
     page("/platform", "platform"),
     page("/platform/integrations", "platform"),
     page("/platform/governance", "platform"),

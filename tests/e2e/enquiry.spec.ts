@@ -106,7 +106,7 @@ test.describe("2.2 validation and status", () => {
 test.describe("2.2 context and email handoff", () => {
   test("the context chip's remove button is a 44 px target", async ({ page }) => {
     await page.goto("/en/contact?intent=configuration&product=creativemax");
-    const remove = page.getByRole("button", { name: /Remove CreativeMax/ });
+    const remove = page.getByRole("button", { name: /Remove FIMMICK CreativeAIMax OS/ });
     const box = (await remove.boundingBox())!;
     expect(box.width).toBeGreaterThanOrEqual(44);
     expect(box.height).toBeGreaterThanOrEqual(44);

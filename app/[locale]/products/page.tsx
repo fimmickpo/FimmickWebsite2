@@ -4,7 +4,7 @@ import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
-import { products } from "@/content/products";
+import { promotedProducts } from "@/content/products";
 import { solutions } from "@/content/solutions";
 import { ui } from "@/content/ui";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
@@ -12,7 +12,7 @@ import { EditorialList, EnquirySection } from "@/components/blocks";
 
 const copy = {
   title: { en: "Products", zh: "產品" },
-  lead: { en: "Six named products, each with a specific job, a defined output and clear exclusions. Availability is confirmed when we configure your workflow.", zh: "六個產品，各有明確工作、清晰輸出及排除範圍。供應安排於配置流程時確認。" },
+  lead: { en: "Five named products, each with a specific job, a defined output and clear exclusions. Availability is confirmed when we configure your workflow.", zh: "五個產品，各有明確工作、清晰輸出及排除範圍。供應安排於配置流程時確認。" },
 };
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
@@ -28,8 +28,8 @@ export default async function ProductsPage({ params }: LocaleParams) {
       <PageHero
         locale={locale}
         crumbs={[{ label: t(copy.title, locale) }]}
-        eyebrow="FIMMICK AIP"
-        title={en ? "Six products for four business jobs." : zh("六個產品，對應四項業務工作。", locale)} accent={en ? "four business jobs." : zh("四項業務工作", locale)}
+        eyebrow="FIMMICK AI Platform"
+        title={en ? "Five products for four business jobs." : zh("五個產品，對應四項業務工作。", locale)} accent={en ? "four business jobs." : zh("四項業務工作", locale)}
         lead={t(copy.lead, locale)}
         actions={<LinkButton to={href(locale, "/contact?intent=configuration")} variant="accent">{t(ui.discussConfiguration, locale)}</LinkButton>}
       />
@@ -38,8 +38,8 @@ export default async function ProductsPage({ params }: LocaleParams) {
           <div className="container">
             <SectionHead eyebrow={`${s.number} · ${t(s.short, locale)}`} title={t(s.name, locale)} lead={t(s.deliverable, locale)} action={<Link className="text-link" href={href(locale, paths.solution(s.id))}>{en ? "Solution overview" : zh("解決方案概覽", locale)} <span className="arrow" aria-hidden="true">→</span></Link>} />
             <EditorialList
-              start={products.findIndex((p) => p.solution === s.id) + 1}
-              rows={products.filter((p) => p.solution === s.id).map((p) => ({
+              start={promotedProducts.findIndex((p) => p.solution === s.id) + 1}
+              rows={promotedProducts.filter((p) => p.solution === s.id).map((p) => ({
                 id: p.id,
                 href: href(locale, paths.product(p.id)),
                 label: p.name,

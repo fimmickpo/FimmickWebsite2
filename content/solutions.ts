@@ -85,7 +85,7 @@ export const solutions: Solution[] = [
     example: "content",
     workflow: [
       { title: { en: "Brief and facts", zh: "簡報與資料" }, copy: { en: "Start from the brief and the approved facts, so claims come from a source rather than memory.", zh: "由簡報及已確認資料出發，令每項宣稱都有來源，而不是憑記憶撰寫。" } },
-      { title: { en: "Prepare variants", zh: "準備不同版本" }, copy: { en: "CreativeMax prepares copy and visual options for each requested format.", zh: "CreativeMax 按所需格式準備文案及視覺選項。" } },
+      { title: { en: "Prepare variants", zh: "準備不同版本" }, copy: { en: "FIMMICK CreativeAIMax OS prepares copy and visual options for each requested format.", zh: "FIMMICK CreativeAIMax OS 按所需格式準備文案及視覺選項。" } },
       { title: { en: "Edit and review", zh: "修改與審閱" }, copy: { en: "Your team edits, approves or returns each variant. Editing an approved item sends it back for review.", zh: "團隊可修改、批准或退回每個版本；已批准的內容一經修改，便需重新審閱。" } },
       { title: { en: "Export and record", zh: "匯出與記錄" }, copy: { en: "Selected items are exported with their review history for reuse.", zh: "選定的內容連同審閱紀錄一併匯出，方便日後重用。" } },
     ],
@@ -102,7 +102,6 @@ export const solutions: Solution[] = [
       zh: "一個品牌、一類宣傳及最多三種渠道格式，設一個審閱步驟。",
     },
     faqs: [
-      { q: { en: "Does WhatsApp AIGC reply to customers?", zh: "WhatsApp AIGC 會回覆顧客嗎？" }, a: { en: "No. WhatsApp AIGC is a material-submission and content workflow: people send materials in, and content is prepared for review. Customer messaging is a separate service.", zh: "不會。WhatsApp AIGC 是素材提交及內容製作流程：用戶傳入素材，系統準備內容供審閱。顧客訊息溝通屬另一項服務。" } },
       { q: { en: "Who owns the approved content?", zh: "已批准的內容由誰擁有？" }, a: { en: "Content ownership follows your agreement with FIMMICK. The workflow records who approved each item.", zh: "內容擁有權按你與 FIMMICK 的協議處理；流程會記錄每項內容由誰批准。" } },
       { q: { en: "Can we use our own brand guidelines?", zh: "可以使用我們自己的品牌指引嗎？" }, a: { en: "Yes. Your tone, claims and visual rules are configured as the approved inputs for each workflow.", zh: "可以。你的語調、宣稱及視覺規範會設定為每個流程的已確認輸入。" } },
     ],

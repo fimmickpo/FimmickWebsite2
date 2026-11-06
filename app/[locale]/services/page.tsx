@@ -12,8 +12,8 @@ import { ObjectiveFilter } from "@/components/hubs/ObjectiveFilter";
 const copy = {
   title: { en: "Services", zh: "專業服務" },
   lead: {
-    en: "Sixteen specialist services, each with defined deliverables, inputs, review responsibilities and a starting scope. Commission a service on its own; an AIP subscription is not required.",
-    zh: "十六項專業服務，每項都有明確的交付成果、所需輸入、審閱責任及起步範圍。服務可以單獨委託，無須訂閱 AIP。",
+    en: "Sixteen specialist services, each with defined deliverables, inputs, review responsibilities and a starting scope. Commission a service on its own; a FIMMICK AI Platform subscription is not required.",
+    zh: "十六項專業服務，每項都有明確的交付成果、所需輸入、審閱責任及起步範圍。服務可以單獨委託，無須訂閱 FIMMICK AI Platform。",
   },
 };
 

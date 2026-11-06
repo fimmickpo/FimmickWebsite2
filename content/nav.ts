@@ -1,7 +1,7 @@
 import type { L } from "@/lib/i18n";
 import { paths } from "@/lib/routes";
 import { solutions } from "./solutions";
-import { products } from "./products";
+import { promotedProducts, productMenuLabel } from "./products";
 import { workstreams } from "./transformation";
 import { services, objectives } from "./services";
 import { industries, industryGroups } from "./industries";
@@ -30,7 +30,7 @@ export const pillars: NavPillar[] = [
     overview: { label: { en: "Platform overview", zh: "平台概覽" }, href: "/platform" },
     groups: [
       { heading: { en: "Business jobs", zh: "業務工作" }, links: solutions.map((s) => ({ label: s.name, href: `/solutions/${s.id}` })) },
-      { heading: { en: "Products", zh: "產品" }, links: [...products.map((p) => ({ label: { en: p.name, zh: p.name }, href: paths.product(p.id) })), { label: { en: "All products", zh: "全部產品" }, href: "/products" }] },
+      { heading: { en: "Products", zh: "產品" }, links: [...promotedProducts.map((p) => ({ label: { en: productMenuLabel(p.id), zh: productMenuLabel(p.id) }, href: paths.product(p.id) })), { label: { en: "All products", zh: "全部產品" }, href: "/products" }] },
       { heading: { en: "Platform", zh: "平台" }, links: [
         { label: { en: "Architecture", zh: "平台架構" }, href: "/platform/architecture" },
         { label: { en: "AI agents & tasks", zh: "AI 智能體與任務" }, href: "/platform/agents" },

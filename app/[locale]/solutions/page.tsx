@@ -7,7 +7,7 @@ import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { solutions } from "@/content/solutions";
-import { productById } from "@/content/products";
+import { productById, promotedProductIds } from "@/content/products";
 import { ui } from "@/content/ui";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
 import { EnquirySection, ExampleTabs } from "@/components/blocks";
@@ -15,8 +15,8 @@ import { EnquirySection, ExampleTabs } from "@/components/blocks";
 const copy = {
   title: { en: "Business solutions", zh: "業務解決方案" },
   lead: {
-    en: "Four jobs FIMMICK AIP is configured for. Each one starts from your approved information, prepares work for review, and ends in an output your team can use.",
-    zh: "FIMMICK AIP 為四項工作而配置。每一項都由你的已確認資料出發，準備工作供審閱，並以團隊可用的成果作結。",
+    en: "Four jobs FIMMICK AI Platform is configured for. Each one starts from your approved information, prepares work for review, and ends in an output your team can use.",
+    zh: "FIMMICK AI Platform 為四項工作而配置。每一項都由你的已確認資料出發，準備工作供審閱，並以團隊可用的成果作結。",
   },
 };
 
@@ -39,7 +39,7 @@ export default async function SolutionsPage({ params }: LocaleParams) {
         actions={
           <>
             <LinkButton to={href(locale, "/contact?intent=demo")} variant="accent">{t(ui.requestDemo, locale)}</LinkButton>
-            <LinkButton to={href(locale, "/products")} variant="ghost">{en ? "Six products" : zh("六個產品", locale)}</LinkButton>
+            <LinkButton to={href(locale, "/products")} variant="ghost">{en ? "Five products" : zh("五個產品", locale)}</LinkButton>
           </>
         }
       />
@@ -66,7 +66,7 @@ export default async function SolutionsPage({ params }: LocaleParams) {
                       <br />
                       <span className="muted small">{t(s.job, locale)}</span>
                     </td>
-                    <td>{s.products.map((p) => productById(p).name).join(", ")}</td>
+                    <td>{promotedProductIds(s.products).map((p) => productById(p).name).join(", ")}</td>
                     <td>{t(s.deliverable, locale)}</td>
                     <td className="small">{t(s.humanDecision, locale)}</td>
                   </tr>

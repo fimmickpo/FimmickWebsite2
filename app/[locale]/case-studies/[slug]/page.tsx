@@ -10,7 +10,7 @@ import { paths } from "@/lib/routes";
 import { cases, caseKindLabel } from "@/content/cases";
 import { industryById } from "@/content/industries";
 import { serviceById } from "@/content/services";
-import { productById } from "@/content/products";
+import { productById, promotedProductIds } from "@/content/products";
 import { ui } from "@/content/ui";
 import { PageHero, SectionHead, LinkButton, Chips } from "@/components/ui";
 import { casePhotos } from "@/content/photography";
@@ -69,7 +69,7 @@ export default async function CasePage({ params }: SlugParams) {
             <div className="io-card">
               <h3>{en ? "Services and products involved" : zh("涉及的服務及產品", locale)}</h3>
               <Chips items={c.services.map((s) => ({ label: t(serviceById(s).name, locale), to: href(locale, paths.service(s)) }))} />
-              {c.products.length ? <div style={{ marginTop: 10 }}><Chips tone="magenta" items={c.products.map((p) => ({ label: productById(p).name, to: href(locale, paths.product(p)) }))} /></div> : null}
+              {promotedProductIds(c.products).length ? <div style={{ marginTop: 10 }}><Chips tone="magenta" items={promotedProductIds(c.products).map((p) => ({ label: productById(p).name, to: href(locale, paths.product(p)) }))} /></div> : null}
               {c.industries.length ? <div style={{ marginTop: 10 }}><Chips tone="sky" items={c.industries.map((i) => ({ label: t(industryById(i).name, locale), to: href(locale, paths.industry(i)) }))} /></div> : null}
             </div>
           </div>
@@ -102,7 +102,7 @@ export default async function CasePage({ params }: SlugParams) {
           <div className="stack">
             <p className="eyebrow">{en ? "Now offered as" : zh("現已提供", locale)}</p>
             <h2>{t(c.reusable, locale)}</h2>
-            {c.products.length ? <Chips tone="magenta" items={c.products.map((p) => ({ label: productById(p).name, to: href(locale, paths.product(p)) }))} /> : null}
+            {promotedProductIds(c.products).length ? <Chips tone="magenta" items={promotedProductIds(c.products).map((p) => ({ label: productById(p).name, to: href(locale, paths.product(p)) }))} /> : null}
           </div>
           {c.limitations ? (
             <div className="archive-banner">
