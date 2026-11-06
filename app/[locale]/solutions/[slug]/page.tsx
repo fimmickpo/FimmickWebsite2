@@ -8,7 +8,7 @@ import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { solutions } from "@/content/solutions";
-import { productById } from "@/content/products";
+import { productById, promotedProductIds } from "@/content/products";
 import { industryById } from "@/content/industries";
 import { ui } from "@/content/ui";
 import type { SolutionId } from "@/content/types";
@@ -59,7 +59,7 @@ export default async function SolutionPage({ params }: SlugParams) {
               <h2 className="h3" style={{ fontSize: "1rem" }}>{t(ui.outputs, locale)}</h2>
               <p style={{ fontWeight: 650, color: "var(--ink)" }}>{t(s.deliverable, locale)}</p>
             </div>
-            <StatusPanel locale={locale} availability="discuss" mode="illustrative-sample" extra={[{ label: en ? "Products" : zh("產品", locale), value: s.products.map((p) => productById(p).name).join(" · ") }]} />
+            <StatusPanel locale={locale} availability="discuss" mode="illustrative-sample" extra={[{ label: en ? "Products" : zh("產品", locale), value: promotedProductIds(s.products).map((p) => productById(p).name).join(" · ") }]} />
           </div>
         }
       />
@@ -96,7 +96,7 @@ export default async function SolutionPage({ params }: SlugParams) {
         <div className="container">
           <SectionHead eyebrow={t(ui.relatedProducts, locale)} title={en ? "Products that do this work" : zh("負責這項工作的產品", locale)} />
           <div className="grid grid-2">
-            {s.products.map((id) => {
+            {promotedProductIds(s.products).map((id) => {
               const p = productById(id);
               return (
                 <a key={id} className="hub-card" href={href(locale, paths.product(id))}>

@@ -216,7 +216,7 @@ export const capabilityById = (id: CapabilityId) => capabilities.find((c) => c.i
 /* AI agents & tasks (/platform/agents)                                */
 /* ------------------------------------------------------------------ */
 
-/** What every configured agent in FIMMICK AIP must define before it runs. */
+/** What every configured agent in FIMMICK AI Platform must define before it runs. */
 export const agentAnatomy: TitledCopy[] = [
   tc("Purpose", "目的", "One business job, written down: what the agent prepares and for whom.", "以文字寫明一項業務工作：智能體準備甚麼、為誰準備。"),
   tc("Approved inputs", "已確認輸入", "The sources it may read — nothing broader by default.", "它可以讀取的來源——預設不會開放更多。"),
@@ -278,7 +278,7 @@ export const runSteps: TitledCopy[] = [
 ];
 
 export const buildingBlocks: { name: L; role: L; control: L }[] = [
-  { name: { en: "Workspace", zh: "工作區" }, role: { en: "Where your team sees workflows, queues and records (FIMMICK AIP).", zh: "團隊查看流程、隊列及紀錄的地方（FIMMICK AIP）。" }, control: { en: "Access by named user and role", zh: "按指定用戶及角色存取" } },
+  { name: { en: "Workspace", zh: "工作區" }, role: { en: "Where your team sees workflows, queues and records (FIMMICK AI Platform).", zh: "團隊查看流程、隊列及紀錄的地方（FIMMICK AI Platform）。" }, control: { en: "Access by named user and role", zh: "按指定用戶及角色存取" } },
   { name: { en: "Sources", zh: "來源" }, role: { en: "Approved facts, documents, answer libraries and data exports.", zh: "已確認的資料、文件、答案庫及資料匯出。" }, control: { en: "Listed per workflow; owned by you", zh: "按流程列明，由你擁有" } },
   { name: { en: "Workflow definition", zh: "流程定義" }, role: { en: "Purpose, steps, rules, reviewers and outputs, written down.", zh: "以文字寫明目的、步驟、規則、審閱人及輸出。" }, control: { en: "Changes are reviewed and versioned", zh: "修改須經審閱並保留版本" } },
   { name: { en: "AI tasks", zh: "AI 任務" }, role: { en: "The steps that prepare work using permitted models and tools.", zh: "使用獲准模型及工具準備工作的步驟。" }, control: { en: "Permitted actions listed; the rest refused", zh: "列明獲准行動，其餘一律拒絕" } },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { solutions } from "@/content/solutions";
-import { products } from "@/content/products";
+import { isPromotedProduct, productMenuLabel, products, promotedProducts } from "@/content/products";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { workstreams, programme } from "@/content/transformation";
@@ -57,6 +57,31 @@ describe("catalogue scope (master instruction §4, §8)", () => {
   it("keeps the seven production workforce functions as function pages", () => {
     expect(businessFunctions.map((f) => f.id)).toEqual(["growth", "operations", "finance", "hr", "cx", "expansion", "executive"]);
     for (const f of businessFunctions) expect(localeMoves.find((m) => m.from === `/workforce/${f.id}`)?.to).toBe(`/functions/${f.id}`);
+  });
+
+  it("uses the approved public product names and keeps WhatsApp AIGC off public lists", () => {
+    expect(products.find((p) => p.id === "aiso")?.name).toBe("FIMMICK GEOAIMax OS");
+    expect(productMenuLabel("aiso")).toBe("GEO");
+    expect(products.find((p) => p.id === "social-listening")?.name).toBe("FIMMICK InsightAIMax OS (Social Listening)");
+    expect(products.find((p) => p.id === "creativemax")?.name).toBe("FIMMICK CreativeAIMax OS");
+    expect(isPromotedProduct("whatsapp-aigc")).toBe(false);
+    expect(promotedProducts.map((p) => p.id)).toEqual(["social-listening", "aiso", "creativemax", "customer-ops", "website-cms"]);
+    const visible = [
+      ...promotedProducts.map((p) => p.name),
+      ...pillars.flatMap((p) => p.groups.flatMap((g) => g.links.map((l) => l.label.en))),
+    ].join("\n");
+    expect(visible).not.toMatch(/AISO/);
+    expect(visible).not.toContain("WhatsApp AIGC");
+    expect(visible).not.toContain("FIMMICK AIP");
+    expect(visible).not.toContain("CreativeMax");
+    expect(pillars.find((p) => p.id === "platform")?.groups.find((g) => g.heading.en === "Products")?.links.map((l) => l.label.en)).toEqual([
+      "FIMMICK InsightAIMax OS (Social Listening)",
+      "GEO",
+      "FIMMICK CreativeAIMax OS",
+      "Customer Ops",
+      "Website / CMS",
+      "All products",
+    ]);
   });
 
   it("preserves the six ecosystem slugs", () => {
@@ -204,6 +229,7 @@ describe("sitemap and media", () => {
     expect(paths).toContain("/services/crm-sales");
     expect(paths).toContain("/products/geo");
     expect(paths).not.toContain("/products/aiso");
+    expect(paths).not.toContain("/products/whatsapp-aigc");
     expect(paths).not.toContain("/services/ai-transformation");
     expect(paths.some((p) => p.startsWith("/launch-plan"))).toBe(false);
     for (const p of ["/functions/cx", "/platform/architecture", "/platform/agents", "/platform/marketplace", "/platform/pricing", "/platform/intelligence", "/services/digital-experience", "/growth", "/insights", "/about/asia-delivery"]) expect(paths).toContain(p);

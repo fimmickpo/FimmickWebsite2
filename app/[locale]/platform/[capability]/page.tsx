@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const c = find((await params).capability);
   if (!c) return {};
-  return pageMetadata({ locale, path: paths.capability(c.id), title: `${t(c.name, locale)} — FIMMICK AIP`, description: t(c.intro, locale) });
+  return pageMetadata({ locale, path: paths.capability(c.id), title: `${t(c.name, locale)} — FIMMICK AI Platform`, description: t(c.intro, locale) });
 }
 
 export default async function CapabilityPage({ params }: Props) {

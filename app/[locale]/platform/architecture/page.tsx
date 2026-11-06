@@ -15,8 +15,8 @@ import { EnquirySection, PlatformLayersBlock } from "@/components/blocks";
 const copy = {
   title: { en: "Platform architecture", zh: "平台架構" },
   lead: {
-    en: "How FIMMICK AIP is put together: four layers, eight building blocks and one path every workflow run follows — from trigger to record.",
-    zh: "FIMMICK AIP 的組成：四個層面、八個構成部分，以及每次流程運作都會依循的路徑——由觸發到記錄。",
+    en: "How FIMMICK AI Platform is put together: four layers, eight building blocks and one path every workflow run follows — from trigger to record.",
+    zh: "FIMMICK AI Platform 的組成：四個層面、八個構成部分，以及每次流程運作都會依循的路徑——由觸發到記錄。",
   },
 };
 

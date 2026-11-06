@@ -53,9 +53,9 @@ export const cases: CaseStudy[] = [
     workflowAfter: { en: ["Defined workflows with approved inputs", "AI prepares drafts; named people review", "Records kept so the next round improves"], zh: ["以已確認輸入界定流程", "AI 準備草稿，由指定人員審閱", "保留紀錄，令下一輪有所改善"] },
     humanDecisions: { en: "Account leads and specialists approve every client-facing output. Commercial and creative judgement stays with people.", zh: "所有面向客戶的輸出均由客戶主管及專家批准；商業及創意判斷仍由人負責。" },
     dataFoundation: { en: "Internal templates, approved client briefs and brand facts, reporting exports.", zh: "內部範本、已確認的客戶簡報及品牌資料、報告匯出檔。" },
-    outcome: { en: "The practical experience behind FIMMICK AIP and the transformation method: what to automate, where people must decide, and what records make work reusable.", zh: "成為 FIMMICK AIP 及轉型方法背後的實戰經驗：哪些工作應自動化、哪些地方必須由人決定，以及哪些記錄能令工作得以重用。" },
+    outcome: { en: "The practical experience behind FIMMICK AI Platform and the transformation method: what to automate, where people must decide, and what records make work reusable.", zh: "成為 FIMMICK AI Platform 及轉型方法背後的實戰經驗：哪些工作應自動化、哪些地方必須由人決定，以及哪些記錄能令工作得以重用。" },
     limitations: { en: "Internal experience, not a client result. Staffing and productivity figures are not published here.", zh: "此為內部經驗，並非客戶成果；此處不公開人手及生產力數字。" },
-    reusable: { en: "Workflow patterns now offered through AIP products and transformation services.", zh: "相關流程模式現已透過 AIP 產品及轉型服務提供。" },
+    reusable: { en: "Workflow patterns now offered through FIMMICK AI Platform products and transformation services.", zh: "相關流程模式現已透過 FIMMICK AI Platform 產品及轉型服務提供。" },
   },
   client({
     slug: "omni-channel-retail-intelligence", legacyId: 1,

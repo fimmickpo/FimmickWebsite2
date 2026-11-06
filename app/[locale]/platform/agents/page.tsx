@@ -15,8 +15,8 @@ import { EnquirySection, PlatformLayersBlock } from "@/components/blocks";
 const copy = {
   title: { en: "AI agents & tasks", zh: "AI 智能體與任務" },
   lead: {
-    en: "In FIMMICK AIP, an agent is a configured sequence of AI tasks with one purpose, approved inputs, permitted tools and a named human owner. Here is what that means in practice.",
-    zh: "在 FIMMICK AIP 中，智能體是一組已配置的 AI 任務：目的單一、輸入已確認、工具獲准使用，並有指定的人手負責人。以下說明實際運作方式。",
+    en: "In FIMMICK AI Platform, an agent is a configured sequence of AI tasks with one purpose, approved inputs, permitted tools and a named human owner. Here is what that means in practice.",
+    zh: "在 FIMMICK AI Platform 中，智能體是一組已配置的 AI 任務：目的單一、輸入已確認、工具獲准使用，並有指定的人手負責人。以下說明實際運作方式。",
   },
 };
 

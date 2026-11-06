@@ -73,7 +73,15 @@ export type Product = {
   seoTitle?: L;
   seoDescription?: L;
   id: ProductId;
+  /** Public name (document title, product-page eyebrow, listings). English proper name where no Chinese marketing translation is on file. */
   name: string;
+  /** Shorter main-menu label. Omit to use `name`. */
+  menuLabel?: string;
+  /**
+   * Public catalogue. `false` keeps the page and the internal id, and omits the product from nav,
+   * overviews, tiles and other inspectable product lists.
+   */
+  promoted?: boolean;
   descriptor: L;
   /** Phrase inside `descriptor` set as the H1 accent (detail-page headline = `descriptor`). */
   headlineAccent?: L;

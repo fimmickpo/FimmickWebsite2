@@ -90,7 +90,7 @@ export const guides: Guide[] = [
 
 export const explainerVideo = {
   slug: "fimmick-aip-explainer",
-  title: { en: "From brief to reviewed output: a FIMMICK AIP workflow", zh: "由簡報到經審閱的成果：FIMMICK AIP 流程示範" } as L,
+  title: { en: "From brief to reviewed output: a FIMMICK AI Platform workflow", zh: "由簡報到經審閱的成果：FIMMICK AI Platform 流程示範" } as L,
   summary: {
     en: "A 42-second product demonstration using the same sample data as the interactive examples: brand facts, a prepared draft, a reviewer’s decision, an export and its record.",
     zh: "一段 42 秒的產品示範，使用與互動示例相同的示例資料：品牌資料、準備好的草稿、審閱人的決定、匯出及其記錄。",

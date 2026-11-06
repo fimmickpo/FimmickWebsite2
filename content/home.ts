@@ -156,7 +156,7 @@ export const cinema = {
     services: {
       label: { en: "Services", zh: "專業服務" } as L,
       title: { en: "For teams that need specialists", zh: "為需要專家的團隊而設" } as L,
-      body: { en: "Sixteen services with defined deliverables. No AIP subscription required.", zh: "十六項服務，各有明確交付成果；無須訂閱 AIP。" } as L,
+      body: { en: "Sixteen services with defined deliverables. No FIMMICK AI Platform subscription required.", zh: "十六項服務，各有明確交付成果；無須訂閱 FIMMICK AI Platform。" } as L,
       count: { en: "services", zh: "項服務" } as L,
       deliverable: { en: "Example deliverable: SEO fix list (sample)", zh: "成果示例：SEO 修正清單（示例）" } as L,
       cta: { en: "Discuss a service", zh: "討論服務" } as L,
@@ -236,7 +236,7 @@ export const startOptions: { id: "product" | "deployment" | "managed"; title: L;
 ];
 
 export const homeFaqs: { q: L; a: L }[] = [
-  { q: { en: "Is FIMMICK a software company or an agency?", zh: "FIMMICK 是軟件公司還是代理？" }, a: { en: "Both parts are real. FIMMICK AIP and six products handle defined business jobs; transformation and specialist services add people when you need them. You can buy a service without an AIP subscription.", zh: "兩者皆是。FIMMICK AIP 及六個產品負責明確的業務工作；需要人手時，轉型及專業服務可提供支援。你亦可以只購買服務，無須訂閱 AIP。" } },
+  { q: { en: "Is FIMMICK a software company or an agency?", zh: "FIMMICK 是軟件公司還是代理？" }, a: { en: "Both parts are real. FIMMICK AI Platform and five products handle defined business jobs; transformation and specialist services add people when you need them. You can buy a service without a FIMMICK AI Platform subscription.", zh: "兩者皆是。FIMMICK AI Platform 及五個產品負責明確的業務工作；需要人手時，轉型及專業服務可提供支援。你亦可以只購買服務，無須訂閱 FIMMICK AI Platform。" } },
   { q: { en: "Are the examples on this site real customer data?", zh: "網站上的示例是真實客戶資料嗎？" }, a: { en: "No. Every interactive example is labelled as an illustrative sample. It shows how the workflow behaves; it does not run AI on your data or send anything.", zh: "不是。所有互動示例都標示為示例，只展示流程如何運作，不會以你的資料運行 AI，亦不會發送任何內容。" } },
   { q: { en: "What happens after I send an enquiry?", zh: "提交查詢後會怎樣？" }, a: { en: "A FIMMICK team member reviews it and replies by email to arrange a conversation. A request is not a confirmed meeting until we agree a time with you.", zh: "FIMMICK 同事會審閱你的查詢，並以電郵回覆安排傾談。在與你確認時間前，提交的要求並不等於已確認會面。" } },
   { q: { en: "How long does a first workflow take?", zh: "第一個流程需要多久？" }, a: { en: "It depends on the workflow, the data and your review capacity. We agree scope and timing before starting and do not promise a fixed timeline in advance.", zh: "視乎流程、資料及你的審閱能力而定。我們會在開始前議定範圍及時間，不會預先承諾固定時間表。" } },

@@ -81,7 +81,7 @@ function Body({ slug, locale }: { slug: AboutPage; locale: Locale }) {
             <div className="stack">
               <p className="eyebrow">{en ? "What the journey created" : zh("歷程帶來的成果", locale)}</p>
               <h2>{en ? "A platform, a practice and an ecosystem" : zh("一個平台、一套實務及一個生態系統", locale)}</h2>
-              <p className="muted">{en ? "FIMMICK AIP grew out of our own delivery work. The transformation practice grew out of redesigning that work. The ecosystem — creator programmes, communities, a travel platform and a social enterprise — grew out of building audiences and ventures ourselves." : zh("FIMMICK AIP 源自我們自身的交付工作；轉型實務源自重新設計這些工作；而生態系統——創作者計劃、社群、旅遊平台及社會企業——則源自我們親身建立受眾及項目。", locale)}</p>
+              <p className="muted">{en ? "FIMMICK AI Platform grew out of our own delivery work. The transformation practice grew out of redesigning that work. The ecosystem — creator programmes, communities, a travel platform and a social enterprise — grew out of building audiences and ventures ourselves." : zh("FIMMICK AI Platform 源自我們自身的交付工作；轉型實務源自重新設計這些工作；而生態系統——創作者計劃、社群、旅遊平台及社會企業——則源自我們親身建立受眾及項目。", locale)}</p>
             </div>
             <CaseCards locale={locale} items={[caseBySlug("fimmick-ai-native-operating-model")!]} />
           </div>

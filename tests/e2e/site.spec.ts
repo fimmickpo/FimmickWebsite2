@@ -173,7 +173,7 @@ test.describe("interactive examples", () => {
 test.describe("enquiry journey", () => {
   test("context is preserved, validation works, and no false success without a backend", async ({ page }) => {
     await page.goto("/en/contact?intent=configuration&product=creativemax&industry=bogus");
-    await expect(page.getByText("Product: CreativeMax")).toBeVisible();
+    await expect(page.getByText("Product: FIMMICK CreativeAIMax OS")).toBeVisible();
     await expect(page.getByText(/bogus/)).toHaveCount(0);
     await page.getByRole("button", { name: "Send request" }).click();
     await expect(page.getByText("Please fill this in.").first()).toBeVisible();

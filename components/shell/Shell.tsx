@@ -11,7 +11,7 @@ import { aipLoginUrl } from "@/lib/env";
 import type { L } from "@/lib/i18n";
 
 const pillarDescriptions: Record<string, L> = {
-  platform: { en: "FIMMICK AIP, four business jobs and six products — with examples you can inspect.", zh: "FIMMICK AIP、四項業務工作及六個產品——附可查看的示例。" },
+  platform: { en: "FIMMICK AI Platform, four business jobs and five products — with examples you can inspect.", zh: "FIMMICK AI Platform、四項業務工作及五個產品——附可查看的示例。" },
   transformation: { en: "Readiness, roadmap, workflow design and governance for leadership teams.", zh: "為管理團隊提供準備度、路線圖、流程設計及管治支援。" },
   services: { en: "Sixteen specialist services, grouped by the business objective they serve.", zh: "十六項專業服務，按業務目標分類。" },
   industries: { en: "How the same products and services apply to eight sectors.", zh: "同一套產品及服務如何應用於八個行業。" },

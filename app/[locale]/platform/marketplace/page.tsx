@@ -5,7 +5,7 @@ import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { workflowTemplates } from "@/content/platform-pages";
-import { productById } from "@/content/products";
+import { isPromotedProduct, productById } from "@/content/products";
 import { serviceById } from "@/content/services";
 import { solutionById } from "@/content/solutions";
 import { ui } from "@/content/ui";
@@ -60,7 +60,7 @@ export default async function TemplatesPage({ params }: LocaleParams) {
                     <div><dt style={{ fontWeight: 800, color: "var(--lime-ink)" }}>{en ? "Reviewer" : zh("審閱人", locale)}</dt><dd style={{ margin: 0 }}>{t(w.review, locale)}</dd></div>
                   </dl>
                   <p className="small" style={{ marginTop: 14 }}>
-                    {w.product ? <><Link href={href(locale, paths.product(w.product))}>{productById(w.product).name}</Link>{link ? " · " : null}</> : null}
+                    {w.product && isPromotedProduct(w.product) ? <><Link href={href(locale, paths.product(w.product))}>{productById(w.product).name}</Link>{link ? " · " : null}</> : null}
                     {link ? <Link href={href(locale, link.to)}>{link.label}</Link> : null}
                   </p>
                 </article>

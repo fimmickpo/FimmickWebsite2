@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { href, t, type L, type Locale, zh } from "@/lib/i18n";
 import { paths } from "@/lib/routes";
 import { ui } from "@/content/ui";
-import { products, productById } from "@/content/products";
+import { promotedProducts, productById, promotedProductIds, isPromotedProduct } from "@/content/products";
 import { services, serviceById } from "@/content/services";
 import { industries, industryById } from "@/content/industries";
 import { cases, caseKindLabel } from "@/content/cases";
@@ -147,7 +147,7 @@ export function ExampleTabs({ locale, initial = "content" }: { locale: Locale; i
   const tabs = (["intelligence", "content", "follow-up", "website-ops"] as const).map((id) => ({
     id,
     label: tr(solutionById(ex.exampleMeta[id].solution).short, locale),
-    hint: ex.exampleMeta[id].products.map((p) => productById(p).name).join(" · "),
+    hint: promotedProductIds(ex.exampleMeta[id].products).map((p) => productById(p).name).join(" · "),
   }));
   return <ExampleViewer bundle={bundle} tabs={tabs} initial={initial} label={locale === "en" ? "Choose an example" : zh("選擇示例", locale)} />;
 }
@@ -228,10 +228,10 @@ export function IndustryMapBlock({ locale, ids }: { locale: Locale; ids?: Indust
     return {
       id: i.id,
       name: tr(i.name, locale),
-      short: i.products.map((p) => productById(p).name).join(" · "),
+      short: promotedProductIds(i.products).map((p) => productById(p).name).join(" · "),
       problem: tr(i.problem, locale),
-      journey: i.journey.map((j) => ({ step: tr(j.step, locale), copy: tr(j.copy, locale), human: !!j.human, who: j.human ? (en ? "Your team decides" : zh("由你的團隊決定", locale)) : j.product ? productById(j.product).name : "" })),
-      products: i.products.map((p) => ({ label: productById(p).name, href: href(locale, paths.product(p)) })),
+      journey: i.journey.map((j) => ({ step: tr(j.step, locale), copy: tr(j.copy, locale), human: !!j.human, who: j.human ? (en ? "Your team decides" : zh("由你的團隊決定", locale)) : j.product && isPromotedProduct(j.product) ? productById(j.product).name : "" })),
+      products: promotedProductIds(i.products).map((p) => ({ label: productById(p).name, href: href(locale, paths.product(p)) })),
       services: i.services.map((s) => ({ label: tr(serviceById(s).name, locale), href: href(locale, paths.service(s)) })),
       evidence: evidenceCase ? { label: tr(evidenceCase.title, locale), href: href(locale, paths.case(evidenceCase.slug)), kind: tr(caseKindLabel[evidenceCase.kind], locale) } : undefined,
       proof: tr(i.proof, locale),
@@ -252,7 +252,7 @@ export function IndustryMatrix({ locale }: { locale: Locale }) {
         <thead>
           <tr>
             <th scope="col">{en ? "Industry" : zh("行業", locale)}</th>
-            {products.map((p) => (
+            {promotedProducts.map((p) => (
               <th scope="col" key={p.id}>
                 {p.name}
               </th>
@@ -265,7 +265,7 @@ export function IndustryMatrix({ locale }: { locale: Locale }) {
               <th scope="row">
                 <Link href={href(locale, paths.industry(i.id))}>{tr(i.name, locale)}</Link>
               </th>
-              {products.map((p) =>
+              {promotedProducts.map((p) =>
                 i.products.includes(p.id) ? (
                   <td key={p.id} className="on">
                     <span aria-hidden="true" />
@@ -374,9 +374,11 @@ export function HeatmapTable({ locale }: { locale: Locale }) {
 /* ------------------------------------------------------------ card groups */
 
 export function ProductCards({ locale, ids }: { locale: Locale; ids: ProductId[] }) {
+  const shown = promotedProductIds(ids);
+  if (!shown.length) return null;
   return (
     <div className="related-grid">
-      {ids.map((id) => {
+      {shown.map((id) => {
         const p = productById(id);
         return (
           <Link key={id} className="card card--link" href={href(locale, paths.product(id))}>
@@ -439,7 +441,7 @@ export function SolutionCards({ locale, ids }: { locale: Locale; ids: SolutionId
         const s = solutionById(id);
         return (
           <Link key={id} className="card card--link" href={href(locale, paths.solution(id))}>
-            <span className="card-meta">{s.products.map((p) => productById(p).name).join(" · ")}</span>
+            <span className="card-meta">{promotedProductIds(s.products).map((p) => productById(p).name).join(" · ")}</span>
             <h3>{tr(s.name, locale)}</h3>
             <p className="small muted">{tr(s.job, locale)}</p>
             <span className="card-foot">

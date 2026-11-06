@@ -4,7 +4,7 @@ import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { contextKeys, intentLabels, intents, knownIds, type ContextKey } from "@/lib/intent";
 import { solutionById } from "@/content/solutions";
-import { productById } from "@/content/products";
+import { isPromotedProduct, productById } from "@/content/products";
 import { serviceById } from "@/content/services";
 import { industryById } from "@/content/industries";
 import { workstreamById } from "@/content/transformation";
@@ -51,7 +51,7 @@ function label(key: ContextKey, value: string, locale: Locale): { kind: string; 
 export default async function ContactPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
   const en = locale === "en";
-  const contextOptions = Object.fromEntries(contextKeys.map((k) => [k, Object.fromEntries(knownIds(k).map((id) => [id, label(k, id, locale)]))])) as ContextOptions;
+  const contextOptions = Object.fromEntries(contextKeys.map((k) => [k, Object.fromEntries(knownIds(k).filter((id) => k !== "product" || isPromotedProduct(id as never)).map((id) => [id, label(k, id, locale)]))])) as ContextOptions;
   const s: ContactStrings = en
     ? {
         legend: "About you and the work", name: "Name", email: "Work email", company: "Company", work: "What work do you want to improve?", workHint: "One or two sentences is enough — e.g. “Product launch content takes too many rounds of approval.”", optional: "optional", more: "Add more detail (optional)", phone: "Phone", website: "Website", tools: "Current tools", message: "Anything else", intent: "Enquiry type", context: "Context from the page you came from", contextHint: "remove anything that doesn’t apply.", remove: "Remove", submit: "Send request", submitting: "Sending…", required: "Please fill this in.", invalidEmail: "Please enter a valid email address.", tooLong: "This is too long.", invalidPhone: "Please check the phone number.",

@@ -2,7 +2,7 @@ import { href, t, type L, type Locale, zh } from "@/lib/i18n";
 import { paths } from "@/lib/routes";
 import { cinema, heroAccent, heroBrandText, heroLead, startOptions } from "@/content/home";
 import { solutions } from "@/content/solutions";
-import { productById } from "@/content/products";
+import { productById, promotedProductIds } from "@/content/products";
 import { cases, caseKindLabel } from "@/content/cases";
 import { objectives, serviceById, services } from "@/content/services";
 import { industryById } from "@/content/industries";
@@ -246,7 +246,7 @@ export function BusinessOutputs({ locale }: P) {
                       <Link href={href(locale, paths.solution(s.id))}>{t(cinema.outputs.names[s.id], locale)}</Link>
                     </h3>
                     <p className="output-tile__solution">{t(s.name, locale)}</p>
-                    <p className="output-tile__products">{s.products.map((p) => productById(p).name).join(" · ")}</p>
+                    <p className="output-tile__products">{promotedProductIds(s.products).map((p) => productById(p).name).join(" · ")}</p>
                   </div>
                   <span className="output-tile__go" aria-hidden="true">
                     →

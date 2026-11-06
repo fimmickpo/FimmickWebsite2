@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { exampleMeta } from "@/content/examples";
 import { solutionById } from "@/content/solutions";
-import { productById } from "@/content/products";
+import { productById, promotedProductIds } from "@/content/products";
 import { explainerVideo } from "@/content/resources";
 import { explainerMedia } from "@/content/media";
 import { PageHero, SectionHead } from "@/components/ui";
@@ -63,7 +63,7 @@ export default async function DemosPage({ params }: LocaleParams) {
               return (
                 <Link key={id} className="hub-card" href={href(locale, paths.solution(m.solution))}>
                   <h3>{t(m.title, locale)}</h3>
-                  <p className="small muted">{t(solutionById(m.solution).name, locale)} · {m.products.map((p) => productById(p).name).join(", ")}</p>
+                  <p className="small muted">{t(solutionById(m.solution).name, locale)} · {promotedProductIds(m.products).map((p) => productById(p).name).join(", ")}</p>
                   <span className="card-foot">{en ? "Solution page" : zh("解決方案頁面", locale)} →</span>
                 </Link>
               );

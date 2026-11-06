@@ -8,7 +8,7 @@ import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { industries } from "@/content/industries";
-import { productById } from "@/content/products";
+import { isPromotedProduct, productById } from "@/content/products";
 import { memberById } from "@/content/ecosystem";
 import { ui } from "@/content/ui";
 import { casesFor } from "@/content/relations";
@@ -63,7 +63,7 @@ export default async function IndustryPage({ params }: SlugParams) {
               <li key={step.step.en} data-human={!!step.human}>
                 <strong>{t(step.step, locale)}</strong>
                 <p>{t(step.copy, locale)}</p>
-                <span className="who">{step.human ? (en ? "Your team decides" : zh("由你的團隊決定", locale)) : step.product ? productById(step.product).name : ""}</span>
+                <span className="who">{step.human ? (en ? "Your team decides" : zh("由你的團隊決定", locale)) : step.product && isPromotedProduct(step.product) ? productById(step.product).name : ""}</span>
               </li>
             ))}
           </ol>

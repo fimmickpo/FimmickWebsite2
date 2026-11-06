@@ -7,7 +7,7 @@ import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { solutions } from "@/content/solutions";
-import { productById } from "@/content/products";
+import { productById, promotedProductIds } from "@/content/products";
 import { governanceBoundary } from "@/content/platform";
 import { capabilities } from "@/content/platform-pages";
 import { ui } from "@/content/ui";
@@ -16,10 +16,10 @@ import { BeforeAfterBlock, EditorialList, EnquirySection, ExampleBlock, Platform
 import { FlowScene } from "@/components/diagrams/FlowScene";
 
 const copy = {
-  title: { en: "FIMMICK AIP — Agentic AI Platform", zh: "FIMMICK AIP — 企業 AI 智能體平台" },
+  title: { en: "FIMMICK AI Platform — Agentic AI Platform", zh: "FIMMICK AI Platform — 企業 AI 智能體平台" },
   lead: {
-    en: "FIMMICK AIP connects approved data, AI tasks and human approvals into workflows your team can run and check. Four layers answer four business questions.",
-    zh: "FIMMICK AIP 把已確認的資料、AI 任務及人手批核連成團隊可以運作及檢查的流程。四個層面回答四個業務問題。",
+    en: "FIMMICK AI Platform connects approved data, AI tasks and human approvals into workflows your team can run and check. Four layers answer four business questions.",
+    zh: "FIMMICK AI Platform 把已確認的資料、AI 任務及人手批核連成團隊可以運作及檢查的流程。四個層面回答四個業務問題。",
   },
 };
 
@@ -82,7 +82,7 @@ export default async function PlatformPage({ params }: LocaleParams) {
       </section>
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow={en ? "What runs on the platform" : zh("平台上運作的工作", locale)} title={en ? "Four business jobs, six products" : zh("四項業務工作，六個產品", locale)} />
+          <SectionHead eyebrow={en ? "What runs on the platform" : zh("平台上運作的工作", locale)} title={en ? "Four business jobs, five products" : zh("四項業務工作，五個產品", locale)} />
           <EditorialList
             rows={solutions.map((s) => ({
               id: s.id,
@@ -93,7 +93,7 @@ export default async function PlatformPage({ params }: LocaleParams) {
               line: t(s.deliverable, locale),
               aside: (
                 <ul className="editorial-row__list">
-                  {s.products.map((p) => <li key={p}>{productById(p).name}</li>)}
+                  {promotedProductIds(s.products).map((p) => <li key={p}>{productById(p).name}</li>)}
                 </ul>
               ),
             }))}

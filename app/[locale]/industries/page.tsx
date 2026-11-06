@@ -53,7 +53,7 @@ export default async function IndustriesPage({ params }: LocaleParams) {
       </section>
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow={en ? "Industry-to-product map" : zh("行業與產品對照", locale)} title={en ? "Same products, different jobs" : zh("同一產品，不同工作", locale)} lead={en ? "FIMMICK does not build separate software per sector. Each industry applies a subset of the six products to its own workflow." : zh("FIMMICK 不會為每個行業另建軟件；各行業按自身流程應用六個產品中的部分產品。", locale)} />
+          <SectionHead eyebrow={en ? "Industry-to-product map" : zh("行業與產品對照", locale)} title={en ? "Same products, different jobs" : zh("同一產品，不同工作", locale)} lead={en ? "FIMMICK does not build separate software per sector. Each industry applies a subset of the five products to its own workflow." : zh("FIMMICK 不會為每個行業另建軟件；各行業按自身流程應用五個產品中的部分產品。", locale)} />
           <IndustryMatrix locale={locale} />
         </div>
       </section>
