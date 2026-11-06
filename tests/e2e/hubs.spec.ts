@@ -8,7 +8,8 @@ test.beforeEach(async ({ page }) => {
 
 for (const { path, rows } of [
   { path: "/en/services", rows: 16 },
-  { path: "/en/products", rows: 6 },
+  // WhatsApp AIGC stays as a page but is not in the public list (t713s3446).
+  { path: "/en/products", rows: 5 },
   { path: "/en/functions", rows: 7 },
   { path: "/en/platform", rows: 0 },
 ]) {
