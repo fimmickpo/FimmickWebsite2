@@ -2,7 +2,9 @@
 import "@/app/styles/diagrams.css";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Shell } from "@/components/shell/Shell";
 import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
+import { localePath } from "@/lib/v52/server-pathname";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
@@ -36,10 +38,17 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 
 export default async function TransformationPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
-  if (locale !== "zh-hans") return <V52Screen locale={locale} id="ai-transformation" />;
+  if (locale !== "zh-hans") {
+    return (
+      <Shell locale={locale} pathname={localePath(locale, "ai-transformation")}>
+        <V52Screen locale={locale} id="ai-transformation" />
+      </Shell>
+    );
+  }
   const en = false;
   const internal = caseBySlug("fimmick-ai-native-operating-model")!;
   return (
+    <Shell locale={locale} pathname={localePath(locale, "ai-transformation")}>
     <>
       <PageHero
         locale={locale}
@@ -128,5 +137,6 @@ export default async function TransformationPage({ params }: LocaleParams) {
       </section>
       <EnquirySection locale={locale} title={en ? "Discuss where AI should change your work" : zh("討論 AI 應在哪裏改變你的工作", locale)} primary={{ label: en ? "Discuss a transformation scope" : zh("討論轉型範圍", locale), to: paths.contact({ intent: "transformation" }) }} secondary={{ label: en ? "Request a workshop" : zh("申請工作坊", locale), to: paths.contact({ intent: "workshop" }) }} />
     </>
+    </Shell>
   );
 }

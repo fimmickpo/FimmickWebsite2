@@ -1,111 +1,54 @@
-import { workAsyncStorage } from "next/dist/server/app-render/work-async-storage.external";
-import { workUnitAsyncStorage } from "next/dist/server/app-render/work-unit-async-storage.external";
-
 type ParamValue = string | string[];
-type ParamMap = Record<string, ParamValue>;
 
-type Slot = {
-  params: ParamMap | null;
-  resolve: (params: ParamMap) => void;
-  promise: Promise<ParamMap>;
-};
-
-const slots = new WeakMap<object, Slot>();
-
-function slot(store: object): Slot {
-  let current = slots.get(store);
-  if (!current) {
-    let resolve!: (params: ParamMap) => void;
-    const promise = new Promise<ParamMap>((done) => {
-      resolve = done;
-    });
-    current = { params: null, resolve, promise };
-    slots.set(store, current);
+/**
+ * Encode one URL path segment a single time.
+ * A value that is already percent-encoded (for example `Learning%20%26%20Culture`)
+ * is decoded and encoded again, so it does not become `%2520` or `%2526`.
+ * A raw value (`Learning & Culture`, `Career Tips`) is encoded once.
+ */
+export function encodePathSegment(segment: string): string {
+  try {
+    const decoded = decodeURIComponent(segment);
+    if (encodeURIComponent(decoded) === segment) return segment;
+  } catch {
+    // The segment is not valid percent-encoding, so encode the raw text.
   }
-  return current;
+  return encodeURIComponent(segment);
 }
 
-function workStore(): object | undefined {
-  return workAsyncStorage.getStore();
+function encodedPieces(value: string): string[] {
+  return value
+    .split("/")
+    .filter((piece) => piece.length > 0)
+    .map(encodePathSegment);
 }
 
-/** Copy the page's params onto the render store the locale layout is already using. */
-export function publishPageParams(params: object) {
-  const store = workStore();
-  if (!store) return;
-  const plain: ParamMap = {};
-  for (const key of Object.keys(params)) {
-    const value = (params as Record<string, unknown>)[key];
-    if (typeof value === "string") plain[key] = value;
-    else if (Array.isArray(value) && value.every((item) => typeof item === "string")) plain[key] = value as string[];
+/** Build `/locale/...` from the locale and the path parts the page already knows. */
+export function localePath(locale: string, ...parts: Array<string | string[] | null | undefined>): string {
+  const encoded = encodedPieces(locale);
+  for (const part of parts) {
+    if (part == null) continue;
+    const list = Array.isArray(part) ? part : [part];
+    for (const item of list) encoded.push(...encodedPieces(item));
   }
-  const current = slot(store);
-  if (current.params && Object.keys(plain).length < Object.keys(current.params).length) return;
-  current.params = plain;
-  current.resolve(plain);
+  return `/${encoded.join("/")}`;
 }
 
-/** Fill a Next route template (`/[locale]/products/[slug]`) from its params. */
+/** Fill a Next route template (`/[locale]/products/[slug]`) from its params, encoding each segment once. */
 export function pathnameFromRoute(route: string, params: Record<string, ParamValue | undefined>): string {
+  const substitute = (value: ParamValue | undefined, missing: string) => {
+    if (value == null || value === "") return missing;
+    const list = Array.isArray(value) ? value : [value];
+    return list.flatMap(encodedPieces).join("/");
+  };
   let path = route.replace(/\[\[\.\.\.([^\]]+)\]\]/g, (_, key: string) => {
-    const value = params[key];
-    if (value == null || value === "") return "";
-    const joined = Array.isArray(value) ? value.join("/") : value;
+    const joined = substitute(params[key], "");
     return joined ? `/${joined}` : "";
   });
-  path = path.replace(/\[\.\.\.([^\]]+)\]/g, (_, key: string) => {
-    const value = params[key];
-    if (value == null) return `[...${key}]`;
-    return Array.isArray(value) ? value.join("/") : value;
-  });
-  path = path.replace(/\[([^\]]+)\]/g, (_, key: string) => {
-    const value = params[key];
-    if (value == null) return `[${key}]`;
-    return Array.isArray(value) ? value.join("/") : value;
-  });
+  path = path.replace(/\[\.\.\.([^\]]+)\]/g, (_, key: string) => substitute(params[key], `[...${key}]`));
+  path = path.replace(/\[([^\]]+)\]/g, (_, key: string) => substitute(params[key], `[${key}]`));
   path = path.replace(/\/{2,}/g, "/");
   if (!path.startsWith("/")) path = `/${path}`;
   if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
   return path;
-}
-
-function rootParams(): ParamMap {
-  const unit = workUnitAsyncStorage.getStore();
-  const root = unit && "rootParams" in unit ? (unit.rootParams as Record<string, unknown>) : {};
-  const plain: ParamMap = {};
-  for (const key of Object.keys(root)) {
-    const value = root[key];
-    if (typeof value === "string") plain[key] = value;
-  }
-  return plain;
-}
-
-/**
- * The locale layout's own params are only the locale during static prerender, and
- * its child slot is the router outlet, not the page element. The page publishes
- * the remaining params on the shared render store before this resolves.
- */
-export async function serverPathname(): Promise<string> {
-  const store = workStore();
-  const route = store && "route" in store && typeof store.route === "string" ? store.route : "/[locale]";
-  const base = rootParams();
-  const needsPageParams = route.replace("[locale]", "").includes("[");
-  let params: ParamMap = base;
-  if (needsPageParams) {
-    if (!store) throw new Error(`locale nav: no render store for ${route}`);
-    const published = slot(store);
-    const pageParams = published.params
-      ? published.params
-      : await new Promise<ParamMap>((resolve, reject) => {
-          const timer = setTimeout(() => reject(new Error(`locale nav: page params were not published for ${route}`)), 2000);
-          published.promise.then((value) => {
-            clearTimeout(timer);
-            resolve(value);
-          });
-        });
-    params = { ...base, ...pageParams };
-  }
-  const pathname = pathnameFromRoute(route, params);
-  if (pathname.includes("[")) throw new Error(`locale nav unresolved: ${route} -> ${pathname}`);
-  return pathname;
 }

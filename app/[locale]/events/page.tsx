@@ -4,6 +4,8 @@ import { href, t, formatDate, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { eventIsoDate, legacyEvents } from "@/lib/resources";
+import { Shell } from "@/components/shell/Shell";
+import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero, LinkButton } from "@/components/ui";
 import { EnquirySection } from "@/components/blocks";
 
@@ -22,6 +24,7 @@ export default async function EventsPage({ params }: LocaleParams) {
   const en = locale === "en";
   const sorted = [...legacyEvents].sort((a, b) => eventIsoDate(b.date).localeCompare(eventIsoDate(a.date)));
   return (
+    <Shell locale={locale} pathname={localePath(locale, "events")}>
     <>
       <PageHero
         locale={locale}
@@ -68,5 +71,6 @@ export default async function EventsPage({ params }: LocaleParams) {
       </section>
       <EnquirySection locale={locale} title={en ? "Bring a session to your team" : zh("為你的團隊安排一節", locale)} body={en ? "Requests are confirmed by our team; submitting one is not a booking." : zh("申請會由我們的團隊確認；提交申請並不等於已預約。", locale)} primary={{ label: en ? "Request a workshop" : zh("申請工作坊", locale), to: "/contact?intent=workshop" }} />
     </>
+    </Shell>
   );
 }

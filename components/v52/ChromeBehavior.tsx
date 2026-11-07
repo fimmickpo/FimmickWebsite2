@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { stripLocale } from "@/lib/i18n";
 import { safeQueryForLocaleSwitch } from "@/lib/safe-query";
+import { encodePathSegment } from "@/lib/v52/server-pathname";
 
 const useClientLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -15,7 +16,14 @@ export function ChromeBehavior() {
     const { locale, rest } = stripLocale(pathname);
     const current = locale ?? "en";
     const suffix = () => `${safeQueryForLocaleSwitch(window.location.search)}${window.location.hash}`;
-    const pathFor = (code: string) => `/${code}${rest === "/" ? "" : rest}`;
+    const pathFor = (code: string) => {
+      if (rest === "/") return `/${code}`;
+      const encoded = rest
+        .split("/")
+        .map((piece) => (piece ? encodePathSegment(piece) : piece))
+        .join("/");
+      return `/${code}${encoded}`;
+    };
     const cleanups: Array<() => void> = [];
     document.querySelectorAll<HTMLElement>(".lang, .mm-lang").forEach((nav) => {
       nav.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {

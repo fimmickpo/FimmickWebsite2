@@ -8,6 +8,8 @@ import { industries } from "@/content/industries";
 import { services } from "@/content/services";
 import { ui } from "@/content/ui";
 import type { CaseKind } from "@/content/types";
+import { Shell } from "@/components/shell/Shell";
+import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero } from "@/components/ui";
 import { CaseCard, EnquirySection } from "@/components/blocks";
 import { CaseFilter } from "@/components/hubs/CaseFilter";
@@ -28,6 +30,7 @@ export default async function CaseStudiesPage({ params }: LocaleParams) {
   const en = locale === "en";
   const usedServices = services.filter((s) => cases.some((c) => c.services.includes(s.id)));
   return (
+    <Shell locale={locale} pathname={localePath(locale, "case-studies")}>
     <>
       <PageHero locale={locale} crumbs={[{ label: t(copy.title, locale) }]} eyebrow={t(copy.title, locale)} title={en ? "Work we did. Decisions people made." : zh("我們做過的工作，由人作出的決定。", locale)} accent={en ? "Decisions people made." : zh("由人作出的決定", locale)} lead={t(copy.lead, locale)} />
       <section className="section">
@@ -51,5 +54,6 @@ export default async function CaseStudiesPage({ params }: LocaleParams) {
       </section>
       <EnquirySection locale={locale} title={en ? "Discuss a similar piece of work" : zh("討論類似的工作", locale)} primary={{ label: t(ui.discussScope, locale), to: "/contact?intent=general" }} />
     </>
+    </Shell>
   );
 }

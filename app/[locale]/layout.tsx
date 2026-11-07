@@ -12,7 +12,6 @@ import "../styles/pages.css";
 import "../styles/editorial.css";
 import "../styles/award.css";
 import { fontVariables } from "../fonts";
-import { Shell } from "@/components/shell/Shell";
 import { Gtm } from "@/components/analytics/Gtm";
 import { ClickTracker } from "@/components/analytics/ClickTracker";
 import { JsonLd } from "@/components/JsonLd";
@@ -68,7 +67,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body>
         <Gtm />
         <ClickTracker />
-        <Shell locale={locale}>{children}</Shell>
+        {children}
       </body>
     </html>
   );

@@ -1,7 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { v52Chrome, v52Doc, v52Route } from "@/lib/v52/catalog";
 import { applyLocaleNav, localeSwitchHref, localeSwitchNav } from "@/lib/v52/locale-switch";
-import { pathnameFromRoute } from "@/lib/v52/server-pathname";
+import { encodePathSegment, localePath, pathnameFromRoute } from "@/lib/v52/server-pathname";
 
 const locked = {
   enSl: "A social listening platform we run for you. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections.",
@@ -131,12 +133,48 @@ describe("t839s3994 public fields", () => {
     expect(v52Doc("en", "products/property-tools").main).toContain("待確認：new-client availability");
   });
 
-  it("fills a route template without a client pathname", () => {
+  it("fills a route template without a client pathname and encodes each segment once", () => {
     expect(pathnameFromRoute("/[locale]", { locale: "en" })).toBe("/en");
     expect(pathnameFromRoute("/[locale]/contact", { locale: "zh-hant" })).toBe("/zh-hant/contact");
     expect(pathnameFromRoute("/[locale]/products/[slug]", { locale: "en", slug: "geo" })).toBe("/en/products/geo");
-    expect(pathnameFromRoute("/[locale]/knowledge-hub/category/[category]", { locale: "en", category: "Career Tips" })).toBe("/en/knowledge-hub/category/Career Tips");
+    expect(pathnameFromRoute("/[locale]/knowledge-hub/category/[category]", { locale: "en", category: "Career Tips" })).toBe("/en/knowledge-hub/category/Career%20Tips");
     expect(pathnameFromRoute("/[locale]/[...rest]", { locale: "zh-hans", rest: ["a", "b"] })).toBe("/zh-hans/a/b");
+    const learning = "/en/knowledge-hub/category/Learning%20%26%20Culture";
+    expect(pathnameFromRoute("/[locale]/knowledge-hub/category/[category]", { locale: "en", category: "Learning & Culture" })).toBe(learning);
+    expect(pathnameFromRoute("/[locale]/knowledge-hub/category/[category]", { locale: "en", category: "Learning%20%26%20Culture" })).toBe(learning);
+    expect(localePath("en", "knowledge-hub", "category", "Learning & Culture")).toBe(learning);
+    expect(encodePathSegment("Learning%20%26%20Culture")).toBe("Learning%20%26%20Culture");
+    expect(learning).not.toContain("%2520");
+    expect(learning).not.toContain("%2526");
+    const nav = localeSwitchNav("lang", learning);
+    expect(nav).toContain('href="/en/knowledge-hub/category/Learning%20%26%20Culture"');
+    expect(nav).toContain('href="/zh-hans/knowledge-hub/category/Learning%20%26%20Culture"');
+    expect(nav).not.toContain("%2520");
+    expect(nav).not.toContain("%2526");
+    expect(nav).not.toContain("Learning & Culture");
+  });
+
+  it("does not import Next private render stores", () => {
+    const roots = ["app", "components", "lib"];
+    const files = roots.flatMap((root) => {
+      const found: string[] = [];
+      const walk = (dir: string) => {
+        for (const name of fs.readdirSync(dir)) {
+          const full = path.join(dir, name);
+          if (fs.statSync(full).isDirectory()) walk(full);
+          else if (/\.(tsx?|mjs)$/.test(name)) found.push(full);
+        }
+      };
+      walk(root);
+      return found;
+    });
+    for (const file of files) {
+      const text = fs.readFileSync(file, "utf8");
+      expect(text, file).not.toContain("next/dist/");
+      expect(text, file).not.toContain("workAsyncStorage");
+      expect(text, file).not.toContain("workUnitAsyncStorage");
+      expect(text, file).not.toContain("page params were not published");
+    }
   });
 
   it("builds a real three-locale switch for the current path", () => {

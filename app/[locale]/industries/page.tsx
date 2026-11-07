@@ -8,6 +8,8 @@ import { pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { industries, industryGroups } from "@/content/industries";
 import { ui } from "@/content/ui";
+import { Shell } from "@/components/shell/Shell";
+import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero, SectionHead } from "@/components/ui";
 import { EnquirySection, IndustryMapBlock, IndustryMatrix } from "@/components/blocks";
 
@@ -25,6 +27,7 @@ export default async function IndustriesPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
   const en = locale === "en";
   return (
+    <Shell locale={locale} pathname={localePath(locale, "industries")}>
     <>
       <PageHero locale={locale} crumbs={[{ label: t(copy.title, locale) }]} eyebrow={t(copy.title, locale)} title={en ? "One set of products, configured for your sector." : zh("同一套產品，按你的行業配置。", locale)} accent={en ? "configured for your sector." : zh("按你的行業配置", locale)} lead={t(copy.lead, locale)} />
       <section className="section">
@@ -59,5 +62,6 @@ export default async function IndustriesPage({ params }: LocaleParams) {
       </section>
       <EnquirySection locale={locale} title={en ? "Discuss your sector’s workflow" : zh("討論你所屬行業的流程", locale)} primary={{ label: t(ui.discussScope, locale), to: "/contact?intent=configuration" }} />
     </>
+    </Shell>
   );
 }

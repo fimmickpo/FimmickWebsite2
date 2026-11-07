@@ -12,11 +12,11 @@ export function languageOptions(current: LegacyLocale, available: LegacyLocale[]
   return available.map((code) => ({ code, label: localeMeta[code].label, short: localeMeta[code].short, lang: localeMeta[code].htmlLang, current: code === current }));
 }
 
-export function Shell({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function Shell({ locale, pathname, children }: { locale: Locale; pathname: string; children: ReactNode }) {
   const chrome = v52Chrome(locale);
   return (
     <>
-      <LocaleChrome html={chrome.header} />
+      <LocaleChrome html={chrome.header} pathname={pathname} />
       <V52Main>{children}</V52Main>
       <div className="v52-chrome" dangerouslySetInnerHTML={{ __html: chrome.footer }} />
       <ChromeBehavior />

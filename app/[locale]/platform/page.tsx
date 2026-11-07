@@ -11,6 +11,8 @@ import { productById, promotedProductIds } from "@/content/products";
 import { governanceBoundary } from "@/content/platform";
 import { capabilities } from "@/content/platform-pages";
 import { ui } from "@/content/ui";
+import { Shell } from "@/components/shell/Shell";
+import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
 import { BeforeAfterBlock, EditorialList, EnquirySection, ExampleBlock, PlatformLayersBlock } from "@/components/blocks";
 import { FlowScene } from "@/components/diagrams/FlowScene";
@@ -42,6 +44,7 @@ export default async function PlatformPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
   const en = locale === "en";
   return (
+    <Shell locale={locale} pathname={localePath(locale, "platform")}>
     <>
       <PageHero
         locale={locale}
@@ -137,5 +140,6 @@ export default async function PlatformPage({ params }: LocaleParams) {
       </section>
       <EnquirySection locale={locale} title={en ? "See the platform on your workflow" : zh("以你的流程了解平台", locale)} body={en ? "A demo request is reviewed by our team; we confirm a time with you by email." : zh("我們的團隊會審閱示範要求，並以電郵與你確認時間。", locale)} primary={{ label: t(ui.requestDemo, locale), to: "/contact?intent=demo" }} secondary={{ label: t(ui.discussConfiguration, locale), to: "/contact?intent=configuration" }} />
     </>
+    </Shell>
   );
 }
