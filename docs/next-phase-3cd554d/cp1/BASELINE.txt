@@ -1,0 +1,30 @@
+CP1b exact baseline. Application code was not changed. A row passes only when the emitted route, location, value, and count still match. A new row fails. A stale row fails. This is not a waiver.
+
+2xx rows and raw 404 rows stay in separate http classes.
+
+Passing when the inventory is unchanged:
+- Locale nav: one desktop nav.lang and one mobile nav.mm-lang, EN / 繁 / 简, same route, on every emitted locale page.
+- Public-note count stays the 179 allowlisted main-text occurrences. scripts/v52/fixtures/public-notes-allowlist.json is unchanged.
+- The 20-page / 39-field zh-hans metadata allowlist is unchanged and is not the KHM list.
+- Expected routes from publicPages(), knowledge-hub pagination from page 2, and every legacy event in all locales are present. A missing expected route fails.
+- Production indexability passes only on the SITE_ENV=production build.
+- Review X-Robots-Tag is exactly "noindex, nofollow" as a parsed header value. A missing review build or a check that covers 0 pages fails.
+- Full-DOM markers, including header, footer, nav, and the mobile menu, match scripts/v52/fixtures/known-baseline.json.
+
+Inventory owners, from that fixture:
+- KHM-001..073: 38 zh-hans knowledge-hub fallback pages, title and meta_desc only. Each row pins the value hash, source record, and current canonical. The gate requires the visible notice 此文章没有简体中文版本, meta equal to the fitted source field, and canonical equal to the pinned source URL. og/twitter are OG-* rows, not part of the 73.
+- Five legacy en records are Chinese content labelled contentLanguage=en. Those rows set dataIssue and verifiedEnglish false. /en is not verified English. Canonical and source text stay as emitted.
+- MK-01 and MK-02: /en/products/creativemax main Pending confirmation and 待確認. Fiona, D5/C4 HOLD.
+- MK-03: /en/scan main Unwired. Fiona, D6/C2 HOLD.
+- MK-04 and MK-05: /zh-hant/cases main t721u and t713s3446. CP2.
+- MK-06: /zh-hant/products/creativemax main 待確認. Fiona, D5/C4 HOLD.
+- INS-001: the DRAFT token in that same /zh-hant/cases sentence. CP2.
+- FTR-*: zh-hans footer stray 〔. CP2 C1.
+- CHR-*: chrome 待確認 / Pending confirmation, including the mobile menu. Fiona. Outside approved C1/C3. Chrome-copy baseline only, not a waiver.
+- TID-*: id attribute scenario-expansions-t789u. Fiona. Not in approved C1/C3. Baseline only.
+- M20-*: og/twitter on the original 20 allowlisted pages. Distinct from the 39 fields.
+- 404-01..07: raw 404 characteristic paths, including /x. Status is 404. Locale URLs have no lang, no heading, no site-header, and no locale nav. /totally-unknown and /x have lang=en and a heading, and still have no site-header or locale nav. Owner CP2 C3.
+
+The final-head layer1 files are written after this commit, outside git, so they can name the commit SHA. The layer1 JSON already in this directory is the earlier CP1 record.
+
+Lighthouse floor 74 and baseline 76 were not changed.

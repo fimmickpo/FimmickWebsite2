@@ -1,0 +1,7 @@
+PASS live build-output gate
+FAIL live locale nav mutation
+PASS live locale nav restored
+FAIL live public note extra occurrence on /en
+PASS live public note restored
+FAIL live new note marker on /en/contact
+PASS live note marker mutation restored the file

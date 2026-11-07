@@ -1,0 +1,8 @@
+FAIL 404 /zh-hant/platform/nope: lang missing != zh-Hant-HK; raw HTML has no site-header; raw HTML has no desktop locale nav; raw HTML has no mobile locale nav
+FAIL 404 /zh-hant/knowledge-hub/nope: lang missing != zh-Hant-HK; raw HTML has no site-header; raw HTML has no desktop locale nav; raw HTML has no mobile locale nav
+FAIL 404 /zh-hans/nope: lang missing != zh-Hans; raw HTML has no site-header; raw HTML has no desktop locale nav; raw HTML has no mobile locale nav
+FAIL 404 /en/nope: lang missing != en; raw HTML has no site-header; raw HTML has no desktop locale nav; raw HTML has no mobile locale nav
+FAIL 404 /en/services/not-a-service: lang missing != en; raw HTML has no site-header; raw HTML has no desktop locale nav; raw HTML has no mobile locale nav
+FAIL 404 /totally-unknown: raw HTML has no site-header; raw HTML has no desktop locale nav; raw HTML has no mobile locale nav
+FAIL 404 /x: raw HTML has no site-header; raw HTML has no desktop locale nav; raw HTML has no mobile locale nav
+Locale 404 raw gate FAILED on 7 of 7 URLs.

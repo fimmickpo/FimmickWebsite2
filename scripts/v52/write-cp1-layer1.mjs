@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+/**
+ * Write a compact layer-1 evidence file for the build currently in .next.
+ *   node scripts/v52/write-cp1-layer1.mjs --kind=production --out=docs/next-phase-3cd554d/cp1/layer1-production.json
+ */
+import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { checkExpectedRoutes, loadExpectedRoutes } from "./cp1b-lib.mjs";
+import {
+  checkHansMetadata,
+  checkPublicNotes,
+  checkReviewIndexability,
+  checkRouteLocaleNav,
+  loadMetadataAllowlist,
+  loadNotesAllowlist,
+  loadPages,
+  localeOf,
+  navSnippet,
+  parseArgs,
+  repoRoot,
+} from "./cp1-lib.mjs";
+
+const args = parseArgs(process.argv.slice(2));
+const kind = String(args.kind || "build");
+const out = path.resolve(String(args.out || path.join(repoRoot, "docs/next-phase-3cd554d/cp1", `layer1-${kind}.json`)));
+const appDir = path.join(repoRoot, ".next/server/app");
+const buildId = fs.existsSync(path.join(repoRoot, ".next/BUILD_ID")) ? fs.readFileSync(path.join(repoRoot, ".next/BUILD_ID"), "utf8").trim() : "";
+const manifestPath = path.join(repoRoot, ".next/routes-manifest.json");
+const manifest = fs.existsSync(manifestPath) ? fs.readFileSync(manifestPath) : Buffer.from("");
+const manifestSha256 = createHash("sha256").update(manifest).digest("hex");
+const head = spawnSync("git", ["rev-parse", "HEAD"], { cwd: repoRoot, encoding: "utf8" }).stdout.trim();
+
+const pages = loadPages(appDir);
+const localePages = pages.filter((page) => localeOf(page.route));
+const navFailures = [];
+for (const page of localePages) navFailures.push(...checkRouteLocaleNav(page.html, page.route));
+const notes = loadNotesAllowlist();
+const noteResult = checkPublicNotes(localePages, notes.entries);
+const metadata = loadMetadataAllowlist();
+const metaFailures = checkHansMetadata(pages, metadata.entries);
+const expected = loadExpectedRoutes();
+const missingRoutes = checkExpectedRoutes(pages, expected.routes);
+const production = spawnSync(process.execPath, [path.join(repoRoot, "scripts/award-2/assert-production-build.mjs")], { cwd: repoRoot, encoding: "utf8" });
+const review = checkReviewIndexability(repoRoot);
+
+const samples = [
+  "/en", "/zh-hant", "/zh-hans",
+  "/en/products/geo", "/zh-hant/services", "/zh-hans/contact",
+  "/en/knowledge-hub", "/zh-hant/cases", "/zh-hans/scan",
+  "/en/solutions", "/zh-hant/about", "/zh-hans/products",
+].flatMap((route) => {
+  const page = localePages.find((item) => item.route === route);
+  if (!page) return [];
+  return [{
+    route,
+    lang: page.html.match(/<html\b[^>]*\blang="([^"]*)"/)?.[1] || "",
+    desktop: navSnippet(page.html, "lang"),
+    mobile: navSnippet(page.html, "mm-lang"),
+  }];
+});
+
+const robots = fs.existsSync(path.join(appDir, "robots.txt.body")) ? fs.readFileSync(path.join(appDir, "robots.txt.body"), "utf8") : "";
+const doc = {
+  kind,
+  head,
+  buildId,
+  manifestSha256,
+  emittedHtml: pages.length,
+  localePages: localePages.length,
+  expectedRoutes: expected.routes.length,
+  missingExpectedRoutes: missingRoutes,
+  localeNavFailures: navFailures.length,
+  noteInventoryFailures: noteResult.inventory.length,
+  noteOccurrences: notes.entries.reduce((sum, entry) => sum + entry.count, 0),
+  uncoveredNoteMarkers: noteResult.markers.length,
+  uncoveredNoteMarkerSample: [...new Set(noteResult.markers.map((hit) => `${hit.route}\t${hit.marker}`))].slice(0, 20),
+  hansMetadataFailures: metaFailures.length,
+  hansMetadataFailureLines: metaFailures,
+  hansMetadataAllowlistPages: new Set(metadata.entries.map((entry) => entry.path)).size,
+  productionIndexability: { exitCode: production.status, tail: (production.stdout || production.stderr || "").trim().split("\n").slice(-2) },
+  reviewIndexability: { failures: Array.isArray(review) ? review : review.failures, pages: review.pages || 0 },
+  robotsTxt: robots,
+  navSampleCount: samples.length,
+  navSamples: samples,
+};
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, `${JSON.stringify(doc, null, 2)}\n`);
+console.log(`wrote ${out}`);

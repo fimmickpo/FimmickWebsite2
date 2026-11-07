@@ -1,0 +1,27 @@
+PASS locale nav fixture
+FAIL locale nav mutated href: /en/example lang: EN|en|/en/example 繁|zh-Hant|/zh-hant/example 简|zh-Hans|/zh-hant/example != EN|en|/en/example 繁|zh-Hant|/zh-hant/example 简|zh-Hans|/zh-hans/example
+PASS locale nav restored
+PASS public notes fixture
+FAIL public notes extra occurrence: /en/example ×2 != allowlisted ×1: 待確認：example note
+PASS public notes restored
+FAIL public notes new marker: Unwired
+PASS public notes marker restored
+PASS zh-hans metadata fixture
+FAIL zh-hans metadata mutated title: allowlisted zh-hans metadata changed /zh-hans/example title
+PASS zh-hans metadata restored
+FAIL zh-hans metadata new page: new zh-hans Traditional metadata /zh-hans/other title: 簡體頁
+PASS zh-hans metadata new page restored
+PASS review noindex fixture
+FAIL review noindex mutated robots: review robots.txt does not disallow all crawling
+PASS review noindex robots restored
+FAIL review noindex removed meta: review page is indexable: en.html
+PASS review noindex meta restored
+PASS locale 404 characteristics cover /zh-hant/platform/nope, /zh-hant/knowledge-hub/nope, /zh-hans/nope, /en/nope, /en/services/not-a-service, /zh-hant/platform/nope, /en/nope, /totally-unknown
+PASS 404 fixture
+FAIL 404 mutated lang: lang missing != en
+PASS 404 restored
+FAIL 404 mutated header: raw HTML has no site-header
+PASS 404 header restored
+PASS 404 server fixture
+FAIL 404 server mutated lang: lang missing != zh-Hant-HK
+PASS 404 server restored
