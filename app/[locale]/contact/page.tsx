@@ -76,9 +76,11 @@ export default async function ContactPage({ params }: LocaleParams) {
                 <li>{en ? "A meeting is confirmed only when we agree a time." : zh("只有在議定時間後，會面才算確認。", locale)}</li>
               </ol>
               <p className="small" style={{ marginTop: 12 }}>
-                {en ? "Prefer to pick a slot yourself? " : zh("想自行選擇時段？", locale)}
-                <a href="https://calendly.com/fimmick/30min" rel="noopener noreferrer" target="_blank">{en ? "FIMMICK’s Calendly page ↗" : zh("FIMMICK 的 Calendly 頁面 ↗", locale)}</a>
-                {en ? " — bookings there are confirmed by Calendly." : zh("——在該處的預約由 Calendly 確認。", locale)}
+                {en ? (
+                  <>Prefer email? Write to <a href="mailto:business@fimmick.com">business@fimmick.com</a> — we reply to arrange a time. A meeting is confirmed only when we agree it with you.</>
+                ) : (
+                  <>{zh("想用電郵？請寄 ", locale)}<a href="mailto:business@fimmick.com">business@fimmick.com</a>{zh("——我們會回覆安排時間。只有在雙方議定後，會面才算確認。", locale)}</>
+                )}
               </p>
             </div>
             <div className="office-list">
