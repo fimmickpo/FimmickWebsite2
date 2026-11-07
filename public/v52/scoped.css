@@ -31,7 +31,7 @@
 
 /* Buttons */
 :is(.v52-page, .v52-chrome) .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:var(--r-md);font:700 16px/24px var(--font-en);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
-:is(.v52-page.scan-page) .btn,:is(.v52-page.scan-page) .tbc{white-space:normal}
+:is(.v52-page.scan-page) a.btn.btn-secondary,:is(.v52-page.scan-page) a.btn.btn-secondary .new-unwired-label{white-space:normal}
 :is(.v52-page, .v52-chrome) :lang(zh-Hant) .btn{font-family:var(--font-zh)}
 :is(.v52-page, .v52-chrome) .btn-primary{background:var(--c-magenta-700);color:#fff}
 :is(.v52-page, .v52-chrome) .btn-primary:hover{background:var(--c-magenta-800)}

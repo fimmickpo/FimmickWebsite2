@@ -577,8 +577,17 @@ function h1Text(html) {
   return match ? decodeEntities(match[1].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim() : "";
 }
 
+/** Drop inert regions before a 404 probe. A header that exists only inside one of these is absent. */
+export function visible404Html(html) {
+  return String(html)
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
+    .replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, "");
+}
+
 export function assess404({ status, html, xRobots, expected }) {
   const failures = [];
+  html = visible404Html(html);
   if (status !== 404) failures.push(`status ${status} != 404`);
   const lang = html.match(/<html\b[^>]*\blang="([^"]*)"/)?.[1] ?? "";
   if (lang !== expected.lang) failures.push(`lang ${lang || "missing"} != ${expected.lang}`);

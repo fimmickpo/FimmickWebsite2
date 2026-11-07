@@ -616,6 +616,9 @@ function prove404Fixture() {
   mustPass("404 restored", assess404({ status: 404, html: good, xRobots: "", expected }).failures);
   mustFail("404 mutated header", assess404({ status: 404, html: good.replace('class="site-header"', 'class="page"'), xRobots: "", expected }).failures);
   mustPass("404 header restored", assess404({ status: 404, html: good, xRobots: "", expected }).failures);
+  const onlyInTemplate = good.replace(/<body>([\s\S]*)<\/body>/, "<body><template>$1</template></body>");
+  mustFail("404 required nodes only inside template", assess404({ status: 404, html: onlyInTemplate, xRobots: "", expected }).failures);
+  mustPass("404 template mutation restored", assess404({ status: 404, html: good, xRobots: "", expected }).failures);
 }
 
 function proveLive() {
