@@ -40,8 +40,33 @@ test.describe("404 language nav at 390px without JavaScript", () => {
         });
         expect(hit).toBe(true);
       }
-      await nav.getByRole("link", { name: links[0][0], exact: true }).click();
-      await expect(page).toHaveURL(new RegExp(`${links[0][1].replaceAll("/", "\\/")}$`));
+      const fonts = await page.evaluate(() => {
+        const family = (selector: string) => getComputedStyle(document.querySelector(selector)!).fontFamily;
+        return {
+          body: family("body"),
+          h1: family("h1"),
+          nav: family("nav.nf-lang"),
+          variable: getComputedStyle(document.documentElement).getPropertyValue("--font-roboto").trim(),
+        };
+      });
+      expect(fonts.variable).toBe("Roboto");
+      for (const family of [fonts.body, fonts.h1, fonts.nav]) {
+        expect(family).not.toContain("Times New Roman");
+        expect(family.toLowerCase()).toContain("sans-serif");
+      }
+      for (const [text, href] of links) {
+        await page.goto(path, { waitUntil: "domcontentloaded" });
+        const link = page.locator("nav.nf-lang").getByRole("link", { name: text, exact: true });
+        const [landing] = await Promise.all([
+          page.waitForNavigation({ waitUntil: "domcontentloaded" }),
+          link.click(),
+        ]);
+        expect(new URL(page.url()).pathname).toBe(href);
+        const home = href === "/en" || href === "/zh-hant" || href === "/zh-hans";
+        expect(landing?.status()).toBe(home ? 200 : 404);
+        const lang = href.startsWith("/zh-hant") ? "zh-Hant-HK" : href.startsWith("/zh-hans") ? "zh-Hans" : "en";
+        await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      }
     });
   }
 

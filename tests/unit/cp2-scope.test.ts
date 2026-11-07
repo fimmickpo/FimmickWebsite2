@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { v52Catalog, v52Doc } from "@/lib/v52/catalog";
-import { notFoundDocument } from "@/lib/v52/not-found-document";
+import { NOT_FOUND_FONT_ROBOTO, notFoundDocument } from "@/lib/v52/not-found-document";
+import { localeSheetNames, localeSheetsCss, prefixlessSheetNames, prefixlessSheetsCss } from "@/lib/v52/not-found-styles";
 import { localeSwitchHref } from "@/lib/v52/locale-switch";
 
 const PROBES = ["/zh-hant/platform/nope", "/zh-hant/knowledge-hub/nope", "/zh-hans/nope", "/en/nope", "/en/services/not-a-service", "/totally-unknown", "/x"];
@@ -92,6 +94,28 @@ describe("visible locale 404 document", () => {
     expect(prefixless).toContain("English home");
     expect(prefixless).toContain("繁體中文首頁");
     expect(prefixless).toContain('lang="zh-Hant-HK">找不到此頁面');
+  });
+
+  it("defines --font-roboto so the shared token stack stays valid", () => {
+    const token = readFileSync("app/styles/tokens.css", "utf8");
+    expect(token).toMatch(/--font-sans:\s*var\(--font-roboto\),/);
+    expect(token).not.toMatch(/var\(--font-roboto\s*,/);
+    for (const path of ["/en/nope", "/zh-hant/platform/nope", "/zh-hans/nope", "/x"]) {
+      const html = notFoundDocument(path);
+      expect(html).toContain(`--font-roboto:${NOT_FOUND_FONT_ROBOTO}`);
+      expect(html).not.toMatch(/--font-roboto:\s*var\(/);
+    }
+  });
+
+  it("inlines the original stylesheets and does not read them at runtime", () => {
+    const source = readFileSync("lib/v52/not-found-document.ts", "utf8");
+    expect(source).not.toMatch(/readFileSync|node:fs|from "node:path"/);
+    const read = (names: readonly string[]) => names.map((name) => readFileSync(join("app/styles", name), "utf8")).join("\n");
+    expect(localeSheetsCss).toBe(read(localeSheetNames));
+    expect(prefixlessSheetsCss).toBe(read(prefixlessSheetNames));
+    expect(notFoundDocument("/en/nope")).toContain("--fs-micro: 0.8125rem");
+    expect(notFoundDocument("/x")).toContain("--fs-micro: 0.8125rem");
+    expect(notFoundDocument("/x")).not.toContain(".site-header {");
   });
 
   it("loses the required nodes when they are moved into a template", () => {

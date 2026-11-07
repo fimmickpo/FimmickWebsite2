@@ -1,9 +1,8 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { zh, type Locale } from "@/lib/i18n";
 import { notFoundCss } from "@/components/shell/not-found-css";
 import { v52Chrome } from "@/lib/v52/catalog";
 import { applyLocaleNav, localeSwitchNav } from "@/lib/v52/locale-switch";
+import { localeSheetsCss, prefixlessSheetsCss } from "@/lib/v52/not-found-styles";
 
 const LOCALES = ["en", "zh-hant", "zh-hans"] as const;
 const HTML_LANG: Record<Locale, string> = { en: "en", "zh-hant": "zh-Hant-HK", "zh-hans": "zh-Hans" };
@@ -11,26 +10,18 @@ const LINK_LANG = { en: "en", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" };
 const LINK_TEXT = { en: "EN", "zh-hant": "繁", "zh-hans": "简" };
 const ENGLISH_H1 = "We couldn’t find that page";
 
-/** Styles the original locale layout already loads. Inlined so the standalone 404 can use the same classes. */
-const LOCALE_SHEETS = ["tokens.css", "base.css", "components.css", "shell.css", "pages.css", "editorial.css", "award.css"];
-/** Styles the original prefixless global 404 already loads. */
-const PREFIXLESS_SHEETS = ["tokens.css", "base.css", "components.css", "pages.css", "editorial.css"];
+/**
+ * The locale layout sets this through next/font. The token `--font-sans: var(--font-roboto), ...`
+ * has no fallback argument, so a missing variable makes the whole font-family invalid.
+ * This names the same family the token already lists. It does not load the self-hosted file.
+ */
+export const NOT_FOUND_FONT_ROBOTO = "Roboto";
 
 /**
  * Shown only when scripting is off and the desktop language nav is hidden.
  * Ordinary pages do not include this. The catalog header rules are unchanged.
  */
-const FALLBACK_CSS = `.nf-lang{display:none}@media (max-width:1023px){html:not(.js) .nf-lang{display:flex;gap:8px;margin:0 0 12px;padding:8px 0;background:var(--card,#fff)}.nf-lang a{flex:1;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line,#e6e6e4);border-radius:8px;text-decoration:none;font-weight:700;color:var(--text,#343434)}}`;
-
-const sheetCache = new Map<string, string>();
-function sheets(names: readonly string[]) {
-  const key = names.join(",");
-  const cached = sheetCache.get(key);
-  if (cached) return cached;
-  const css = names.map((name) => readFileSync(join(process.cwd(), "app/styles", name), "utf8")).join("\n");
-  sheetCache.set(key, css);
-  return css;
-}
+const FALLBACK_CSS = `:root{--font-roboto:${NOT_FOUND_FONT_ROBOTO}}.nf-lang{display:none}@media (max-width:1023px){html:not(.js) .nf-lang{display:flex;gap:8px;margin:0 0 12px;padding:8px 0;background:var(--card,#fff)}.nf-lang a{flex:1;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line,#e6e6e4);border-radius:8px;text-decoration:none;font-weight:700;color:var(--text,#343434)}}`;
 
 export function localeOfPath(pathname: string): Locale | null {
   const match = pathname.match(/^\/(en|zh-hant|zh-hans)(?=\/|$)/);
@@ -101,6 +92,6 @@ export function notFoundDocument(pathname: string) {
     ? `<main id="main" class="legacy-main">${fallback}${localeBody(pathname, locale)}</main>`
     : `<main id="main" class="nf legacy-main">${fallback}${prefixlessBody()}</main>`;
   const noto = locale && locale !== "en" ? `<link rel="stylesheet" href="/fonts/noto-sans-tc.css"/>` : "";
-  const css = `${sheets(locale ? LOCALE_SHEETS : PREFIXLESS_SHEETS)}\n${locale ? notFoundCss : ""}\n${FALLBACK_CSS}`;
+  const css = `${locale ? localeSheetsCss : prefixlessSheetsCss}\n${locale ? notFoundCss : ""}\n${FALLBACK_CSS}`;
   return `<!DOCTYPE html><html lang="${HTML_LANG[shell]}"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>${escapeText(titleFor(pathname, locale))}</title><meta name="robots" content="noindex, nofollow"/><link rel="stylesheet" href="/v52/scoped.css"/>${noto}<style>${css}</style><script>document.documentElement.classList.add("js")</script></head><body><div class="v52-chrome">${header}</div>${main}<div class="v52-chrome">${chrome.footer}</div><script>(function(){var path=location.pathname.slice(0,80);var referrer="direct";if(document.referrer){try{referrer=new URL(document.referrer).hostname;}catch(e){referrer="direct";}}var layer=window.dataLayer=window.dataLayer||[];layer.push({event:"page_not_found",path:path,referrer:referrer});})();</script></body></html>`;
 }
