@@ -248,6 +248,22 @@ test.describe("locale continuity and media", () => {
     }
   });
 
+  test("award styles win the cascade in the production bundle", async ({ page }) => {
+    // award-home.css overrides cinematic.css at equal specificity, so it must load after it (both are
+    // imported by the home route, in that order; 8.2.3). Importing award CSS from a second root layout
+    // would hoist it into the shared chunk (loaded first) and silently undo it.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/en");
+    const styles = await page.evaluate(() => ({
+      displayScale: getComputedStyle(document.documentElement).getPropertyValue("--fs-cine"),
+      photoOverflow: getComputedStyle(document.querySelector(".photo")!).overflow,
+      heroOverflow: getComputedStyle(document.querySelector(".cine-hero")!).overflow,
+    }));
+    expect(styles.displayScale).toContain("5.9rem");
+    expect(styles.photoOverflow).toBe("clip");
+    expect(styles.heroOverflow).toBe("clip");
+  });
+
   test("the locked hero stylesheet is the one the home page uses", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en");
