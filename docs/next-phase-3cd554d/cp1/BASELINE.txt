@@ -1,0 +1,24 @@
+CP1 baseline recorded from local builds of parent 3cd554d before this commit.
+Application code was not changed. Known gate failures are not allowlisted.
+
+Passing on both the production build and the review build:
+- 1400 emitted locale HTML pages have one desktop nav.lang and one mobile nav.mm-lang.
+- Each nav has EN, 繁, and 简 links to the same route. Percent-encoding is normalized.
+- Public-note inventory matches the 179 allowlisted occurrences exactly.
+- Production indexability assertion passes only on the SITE_ENV=production build.
+- Review noindex assertion passes only on the review build. The production assertion fails on that same output.
+
+Failing, left failing:
+- Public-note markers outside the 179: 6 hits.
+  /en/products/creativemax Pending confirmation
+  /en/products/creativemax 待確認
+  /en/scan Unwired
+  /zh-hant/cases t721u
+  /zh-hant/cases t713s3446
+  /zh-hant/products/creativemax 待確認
+- zh-hans metadata: the 20-page / 39-field allowlist still matches, and 73 additional title or description fields on 38 emitted knowledge-hub pages contain Traditional text. Those pages are not in the allowlist.
+- Raw locale 404: HTTP status is 404 on all 7 probed URLs. Locale URLs have no html lang and no server header or locale nav. /totally-unknown and /x have lang=en and no server header. Browser tests in tests/e2e/craft.spec.ts were not changed.
+
+Negative proofs: docs/next-phase-3cd554d/cp1/negative-proofs/
+Layer 1: layer1-production.json and layer1-review.json
+Lighthouse floor 74 and baseline 76 were not changed.

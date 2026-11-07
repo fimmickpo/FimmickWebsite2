@@ -1,0 +1,7 @@
+PASS review indexability on review build
+FAIL production indexability assertion on the same review build (the two assertions are distinct)
+Review build indexability FAILED (1):
+- review page is indexable: en.html
+FAIL review noindex removed from /en
+Review build is not indexable: robots disallow all crawling, X-Robots-Tag is set, 1400 prerendered pages carry noindex.
+PASS review noindex restored
