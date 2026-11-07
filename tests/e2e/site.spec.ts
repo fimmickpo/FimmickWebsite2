@@ -249,19 +249,19 @@ test.describe("locale continuity and media", () => {
   });
 
   test("award styles win the cascade in the production bundle", async ({ page }) => {
-    // award-home.css overrides cinematic.css at equal specificity, so it must load after it (both are
-    // imported by the home route, in that order; 8.2.3). Importing award CSS from a second root layout
-    // would hoist it into the shared chunk (loaded first) and silently undo it.
+    // award.css is imported only by the locale layout, after pages.css and tokens.css. The v5.2
+    // home page has no .photo and no .cine-hero. figure.photo still renders on the hospitality
+    // page: pages.css sets overflow:hidden and award.css sets overflow:clip at equal specificity,
+    // so the later sheet must win. On /en, :root --fs-cine must be award.css's clamp (5.9rem),
+    // not the tokens.css clamp (4.6rem). Hoisting award.css earlier, or not loading it, leaves
+    // the competing values.
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/en/industries/hospitality-travel");
+    const photoOverflow = await page.locator("main figure.photo").evaluate((el) => getComputedStyle(el).overflow);
+    expect(photoOverflow).toBe("clip");
     await page.goto("/en");
-    const styles = await page.evaluate(() => ({
-      displayScale: getComputedStyle(document.documentElement).getPropertyValue("--fs-cine"),
-      photoOverflow: getComputedStyle(document.querySelector(".photo")!).overflow,
-      heroOverflow: getComputedStyle(document.querySelector(".cine-hero")!).overflow,
-    }));
-    expect(styles.displayScale).toContain("5.9rem");
-    expect(styles.photoOverflow).toBe("clip");
-    expect(styles.heroOverflow).toBe("clip");
+    const displayScale = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fs-cine").trim());
+    expect(displayScale).toContain("5.9rem");
   });
 
   test("the locked hero stylesheet is the one the home page uses", async ({ page }) => {
