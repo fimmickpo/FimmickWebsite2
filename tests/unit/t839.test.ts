@@ -108,6 +108,24 @@ describe("t839s3994 public fields", () => {
     expect(v52Doc("zh-hans", "services").main).not.toContain("Specialists for a defined job");
   });
 
+  it("drops internal ledger notes outside locked heroes and keeps the solutions services hint", () => {
+    expect(v52Doc("en", "services/digitalmarketing").main).not.toContain("t806s3866");
+    expect(v52Doc("zh-hant", "services/digitalmarketing").main).not.toContain("t806s3866");
+    expect(v52Doc("zh-hans", "services/digitalmarketing").main).not.toContain("t806s3866");
+    // The services index note sits in the hero, which stays locked. No approved replacement.
+    expect(v52Doc("en", "services").main).toContain("t806s3866");
+    expect(v52Doc("zh-hans", "services").main).toContain("t806s3866");
+    const solutions = v52Doc("zh-hans", "solutions").main;
+    expect(solutions).toContain('<a href="/zh-hans/services">需要专项支持？请参阅我们的服务。</a>');
+    expect(solutions).toContain('href="mailto:business@fimmick.com">预约 20 分钟咨询</a>');
+    expect(v52Doc("en", "home").main).toContain(locked.enSl);
+    expect(v52Doc("zh-hant", "home").main).toContain(locked.hantAds);
+    expect(v52Doc("en", "privacy").main).toContain("Depending on your jurisdiction");
+    expect(v52Doc("en", "products").main).toContain("待確認：產品範圍尚未核實");
+    expect(v52Doc("en", "products/property-tools").main).toContain("Property tools within AI Ops — monitor work, review decisions.");
+    expect(v52Doc("en", "products/property-tools").main).toContain("待確認：new-client availability");
+  });
+
   it("builds a real three-locale switch for the current path", () => {
     expect(localeSwitchHref("/zh-hans/products/property-tools", "en")).toBe("/en/products/property-tools");
     expect(localeSwitchHref("/en", "zh-hans")).toBe("/zh-hans");

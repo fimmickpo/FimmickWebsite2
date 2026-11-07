@@ -4,6 +4,12 @@ Provenance: Daphne reports Fiona editorial selection, QC PASS 19:33 HKT, for dra
 
 The 18 Public field values are in the slots named below. The Property tools Hero H1 is also filled, from `t844s4012-property-tools-hero-title` line 10, after Daphne reported Fiona content QC PASS. That report is not an independently inspected owner card. Everything in this file is a remaining gap: no Simplified (or other) sentence was invented to fill it. Traditional text was not converted to Simplified. Other page Heroes stay locked.
 
+## Public notes from the 299-row scan
+
+Every occurrence is classified in `PUBLIC-NOTE-CLASSIFICATION.md`: 108 delete, 138 retain, 53 gap. Deletes remove only an internal message id, “via Fiona”, policy-pending, or ledger annotation. No replacement sentence was written. Public limitations, example labels, image placeholders, and legal disclosures stay. Notes inside a legal body or a locked hero are gaps and were not edited. The Property tools H1 is unchanged. The services-index policy note stays because it sits in that hero; the same note was removed from the service detail pages, where it sat after the article.
+
+`/zh-hans/solutions` again has the services hint `需要专项支持？请参阅我们的服务。` linked to `/zh-hans/services`, and the body control `预约 20 分钟咨询` to `mailto:business@fimmick.com`. Those strings are the main `95f20062` render of Tess `zh-hans/05-industries.md` line 21 and the mailto control on that page. The sixteen English service cards stay English.
+
 ## Filled, so no longer gaps
 
 1A, 2A–2E, 3A–3D, 4A–4B, 5A–5B, 6A, 7A, 8A–8B. See `IMPLEMENTATION-REPORT.md` for the field, source line, and the three rendered values. The stale D1 “awaits approval” note is not a blocker for 5B.
@@ -12,6 +18,9 @@ The 18 Public field values are in the slots named below. The Property tools Hero
 
 | Page | Locale | Location | Current text | What is still required | Why it was not written |
 |---|---|---|---|---|---|
+| `/services`, `/zh-hant/services`, `/zh-hans/services` | all | Hero note, between the introduction and the hero buttons | The t806s3866 via Fiona policy note | Nothing, unless a selected sentence replaces it | The note is inside the locked hero. No approved replacement exists, so it was not deleted and not rewritten. |
+| Home, Products, Property tools | all | Availability chip, including the Property tools hero | `待確認：new-client availability` / `待確認：新客戶安排` | A selected public sentence, if the chip should change | This is a business-meaningful pending. No approved replacement. The Property tools occurrence is also inside the locked hero. |
+| Product and solution cards | all | Image placeholder | `image TBD` | An approved image or caption | Not an internal ledger note. No approved replacement. |
 | `/zh-hans/services` | 简 | Sixteen service cards, including `#digital-marketing`, `#social-listening`, `#whatsapp-automation`, `#ai-training-and-enablement` | English directory names and descriptions, marked `lang="en"`. The page heading and introduction are the approved Simplified sentences. | A selected Simplified sentence for each service | No selected Public field. The same English directory layer is what Traditional publishes. The anchors are the cards. |
 | `/zh-hans/solutions` | 简 | Eleven scenario cards, `#scenario-buying` through `#scenario-sme` | English scenario titles. The page heading is the approved two-industry Simplified text. The English expansion essays were removed. | A selected Simplified sentence for each scenario | No selected Public field. Removing the essay leaves the card and its id. |
 | `/zh-hans/products` | 简 | AI Buyer OS, AI SME Solution, AI Creator Studio | Names and Concept status. The English description sentences were removed. | Selected Simplified card sentences, if those products are to be translated | They are outside the seven. Concept status stays. |

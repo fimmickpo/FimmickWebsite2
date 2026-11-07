@@ -124,4 +124,10 @@ Browser check on this production server: the three Property tools headings above
 - `zh-hans-property-tools-hero.png`
 - `zh-hans-about-desktop.png`
 
+## Ledger notes and the solutions hint
+
+Internal message-id, via Fiona, policy-pending, and ledger annotations were removed where they sat outside legal bodies and locked heroes. The 299-row classification is `PUBLIC-NOTE-CLASSIFICATION.md`. Public limitations, including product-scope notes, seminar-date notes, illustrative caveats, image placeholders, and legal disclosures, were left in place. No replacement sentence was written.
+
+`/zh-hans/solutions` again includes `需要专项支持？请参阅我们的服务。` as a link to `/zh-hans/services`, and `预约 20 分钟咨询` as a `mailto:business@fimmick.com` control. The sixteen English service cards stay English.
+
 The draft pull request stays a draft. GitHub Actions is the CI record. A Vercel preview is not that record, and this batch does not merge or deploy.
