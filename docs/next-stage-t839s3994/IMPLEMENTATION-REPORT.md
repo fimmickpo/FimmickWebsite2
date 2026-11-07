@@ -33,7 +33,7 @@ Em dashes in the fragment tables are empty EN/繁 cells for 2E and 8B. They were
 
 ## What else changed
 
-- Language switches in the desktop and mobile header are real links to the same path under `en`, `zh-hant`, and `zh-hans`. The active language is marked. The links are in the static HTML. After JavaScript loads, the existing behaviour keeps the query and hash.
+- Language switches in the desktop and mobile header are real links to the same path under `en`, `zh-hant`, and `zh-hans`. The active language is marked. A post-build stamp writes those links into the static HTML, so the header stays server-rendered and the links are correct without JavaScript. After JavaScript loads, the existing behaviour keeps the query and hash.
 - The 34 Simplified fragment IDs resolve to existing sections with real content. Simplified pages that had been raw editorial dumps now use the structured page, with the selected Simplified sentences overlaid. English left around those sentences is listed in `COPY-GAPS.md`.
 - `/zh-hans/contact` no longer renders the old form. All three contact locales are mailto pages. Nothing on the page reports a sent, booked, or registered enquiry.
 - `/zh-hans/products/creativemax` renders the same Studio section as `/zh-hans/products/aip#creativemax`.
@@ -63,7 +63,7 @@ Local run against this draft, in the same order as CI:
 - Production build passed `scripts/award-2/assert-production-build.mjs`: robots allow crawling, 1400 prerendered pages without noindex, self-canonicals on `/en`, `/zh-hant`, and `/zh-hans`.
 - Review build: `scripts/i18n/check-hans.mjs` checked 148 Simplified sitemap URLs and found no unmarked Traditional text.
 - `npx playwright test`: 258 passed, 1 skipped. That includes axe, the locale switch, the 34-anchor pages that the suite already visits, and mailto contact with no success state.
-- Lighthouse mobile `/en`: median 76 of 5, baseline 76, floor 74.
+- Lighthouse mobile `/en`, local: median 76 of 5, baseline 76, floor 74. The first GitHub Actions run scored 73 after the header was hydrated as a client component. The header is server-rendered again, and the language links are stamped into the built HTML.
 
 Browser check on the review server: the language link on `/en/products/geo` points at `/zh-hans/products/geo` before hydration and opens that page; `#ai-ad-copilot` contains 2A; `/zh-hans/contact` has no form; English and Traditional Home keep the locked Ads and Social Listening sentences; Property tools keeps its name and 5B. Screenshots, at most twelve:
 
