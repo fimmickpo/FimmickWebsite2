@@ -1,0 +1,3 @@
+The JSON files layer1-production.json and layer1-review.json in this directory are the CP1 record for parent 3cd554d18868144861572f265aab0e5d02cc2857. They are historical. They are not the final-head provenance for a later commit.
+
+CI writes the final-head production and review manifests into the cp1b-known-baseline artifact, with the git HEAD of the checkout, the GitHub run id, and the build id taken from that job's .next output. The production manifest is written before the review build replaces .next. SHA256SUMS in the same artifact is the hash list for those files.

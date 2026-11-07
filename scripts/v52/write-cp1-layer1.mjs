@@ -31,6 +31,14 @@ const manifestPath = path.join(repoRoot, ".next/routes-manifest.json");
 const manifest = fs.existsSync(manifestPath) ? fs.readFileSync(manifestPath) : Buffer.from("");
 const manifestSha256 = createHash("sha256").update(manifest).digest("hex");
 const head = spawnSync("git", ["rev-parse", "HEAD"], { cwd: repoRoot, encoding: "utf8" }).stdout.trim();
+const provenance = {
+  gitHead: head,
+  githubSha: process.env.GITHUB_SHA || "",
+  pullRequestHeadSha: process.env.CP1B_HEAD_SHA || "",
+  runId: process.env.GITHUB_RUN_ID || "",
+  runAttempt: process.env.GITHUB_RUN_ATTEMPT || "",
+  generatedBy: "scripts/v52/write-cp1-layer1.mjs",
+};
 
 const pages = loadPages(appDir);
 const localePages = pages.filter((page) => localeOf(page.route));
@@ -64,13 +72,16 @@ const samples = [
 const robots = fs.existsSync(path.join(appDir, "robots.txt.body")) ? fs.readFileSync(path.join(appDir, "robots.txt.body"), "utf8") : "";
 const doc = {
   kind,
+  historical: false,
   head,
-  buildId,
+  provenance,
   manifestSha256,
   emittedHtml: pages.length,
   localePages: localePages.length,
+  buildId,
   expectedRoutes: expected.routes.length,
-  missingExpectedRoutes: missingRoutes,
+  missingExpectedRoutes: missingRoutes.filter((line) => line.startsWith("missing ")),
+  extraEmittedRoutes: missingRoutes.filter((line) => line.startsWith("extra ")),
   localeNavFailures: navFailures.length,
   noteInventoryFailures: noteResult.inventory.length,
   noteOccurrences: notes.entries.reduce((sum, entry) => sum + entry.count, 0),

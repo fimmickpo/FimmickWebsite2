@@ -1,0 +1,5 @@
+{
+  "applyAuthorized": false,
+  "note": "Fiona's selected exact-target list is editorial QC only. applyAuthorized stays false, so these entries do not waive source equality and are not an implementation approval. A future approved override has to pin literal, selector, count, oldHash, and newValue. Do not apply knowledge-hub metadata from this file.",
+  "entries": []
+}

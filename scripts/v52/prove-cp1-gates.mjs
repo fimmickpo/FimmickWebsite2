@@ -15,6 +15,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import {
+  GLOBAL_404_H1,
   LOCALE_404_CASES,
   assess404,
   characteristicPathsIn,
@@ -24,11 +25,25 @@ import {
   checkRouteLocaleNav,
   loadNotesAllowlist,
   loadPages,
+  mainPresenceFailures,
+  markerHits,
   parseArgs,
   repoRoot,
+  textSegments,
   xRobotsHeaderValues,
 } from "./cp1-lib.mjs";
-import { checkExpectedRoutes, checkMarkerInventory, checkPinnedMeta, expectedEmittedValue, hansArticleSource, sha256 } from "./cp1b-lib.mjs";
+import {
+  baselineShapeFailures,
+  checkExpectedRoutes,
+  checkMarkerInventory,
+  checkPinnedMeta,
+  checkRaw404Inventory,
+  expectedEmittedValue,
+  hansArticleSource,
+  loadBaseline,
+  loadMetaOverrides,
+  sha256,
+} from "./cp1b-lib.mjs";
 import { spawnGroup } from "./server-group.mjs";
 
 const args = parseArgs(process.argv.slice(2));
@@ -214,7 +229,79 @@ function proveKhFallback() {
 
 function proveRoutes() {
   mustFail("missing expected route", checkExpectedRoutes([{ route: "/en" }], ["/en", "/zh-hant"]));
+  const extra = checkExpectedRoutes([{ route: "/en" }, { route: "/zh-hant" }, { route: "/zh-hans/extra" }], ["/en", "/zh-hant"]);
+  if (!extra.some((line) => line.includes("extra emitted route /zh-hans/extra"))) fail("extra emitted route was accepted");
+  log("FAIL extra emitted route");
   mustPass("expected routes present", checkExpectedRoutes([{ route: "/en" }, { route: "/zh-hant" }], ["/en", "/zh-hant"]));
+}
+
+function proveMainAndScanLimits() {
+  const withMain = [{ route: "/en", html: "<html><body><main><p>Clean</p></main></body></html>" }];
+  mustPass("main present", mainPresenceFailures(withMain));
+  mustFail("no main", mainPresenceFailures([{ route: "/en", html: "<html><body><p>OpenCC</p></body></html>" }]));
+  const hidden = "<html><body><script>OpenCC 未经批准</script><style>未经批准</style><noscript>未經批准</noscript><svg>未经批准</svg><main class=\"未经批准\"><p>Clean</p></main></body></html>";
+  const split = "<html><body><main>未<span>经批准</span></main></body></html>";
+  const visible = "<html><body><main><p>未经批准</p><p>OpenCC</p></main></body></html>";
+  const hits = (html) => checkPublicNotes([{ route: "/en", html }], []).markers.map((row) => row.marker);
+  if (hits(hidden).length || hits(split).length) fail("scanner treated a skipped tree, attribute, or split marker as visible");
+  log("PASS scanner limits skip script, style, noscript, svg, non-id attributes, and split markers");
+  const seen = new Set(hits(visible));
+  if (!seen.has("未经批准") || !seen.has("OpenCC")) fail("visible OpenCC or 未经批准 was not detected");
+  log("FAIL visible OpenCC and 未经批准");
+  if (markerHits("opencc").length || markerHits("未经验").some((hit) => hit.includes("批准")) || markerHits("待确认问题").length || markerHits("待確認問題").length) fail("exemption negative matched");
+  if (!markerHits("未經批准").includes("未經批准")) fail("traditional 未經批准 was not detected");
+  const idHit = textSegments('<main id="scenario-expansions-t789u"><p>Clean</p></main>').ids.join(" ");
+  if (!idHit.includes("t789u")) fail("id attributes were dropped");
+  log("PASS vocabulary exemptions and id-attribute coverage");
+}
+
+function proveDebtBurnDown() {
+  const committed = loadBaseline();
+  const khm = committed.entries.filter((entry) => entry.id.startsWith("KHM-"));
+  if (khm.length !== 73) fail(`committed baseline no longer records the 73 KH fields (${khm.length})`);
+  const hold = khm.find((entry) => entry.id === "KHM-041");
+  if (!hold || !hold.route.endsWith("/instagram-2022-top-10-hashtags-reels-and-selection-tips") || hold.field !== "title") fail("KHM-041 is not the held title");
+  const socialTitles = committed.entries.filter((entry) => entry.kind === "kh-social" && entry.route === hold.route && entry.field.endsWith("title"));
+  if (socialTitles.length < 2) fail("the held article is missing its social title rows");
+  const shrunk = committed.entries.filter((entry) => !entry.id.startsWith("KHM-") || entry.id === "KHM-041");
+  const shape = baselineShapeFailures(shrunk);
+  if (shape.some((line) => /KHM entries|missing KHM-|data-issue routes/.test(line))) fail(`shrunk baseline was rejected for a historical count:\n${shape.join("\n")}`);
+  log("PASS deleting 72 KHM rows leaves KHM-041 without a fixed count");
+  const other = khm.find((entry) => entry.id !== "KHM-041" && entry.field === "title");
+  const page = (route, title, social = []) => ({
+    route,
+    html: `<html lang="zh-Hans"><head><title>${title}</title>${social.map((row) => `<meta property="${row.field === "og:title" ? "og:title" : "twitter:title"}" content="${row.value}"/>`).join("")}<link rel="canonical" href="${hold.canonical}"/></head><body><main><p>此文章没有简体中文版本，以下以原文显示。</p></main></body></html>`,
+  });
+  const holdPage = page(hold.route, hold.value, socialTitles);
+  const fixedPage = page(other.route, "简体已修标题");
+  const stillDebt = page(other.route, other.value);
+  const index = loadArticleIndexSafe();
+  mustPass("KHM-041 hold and removed fixed field", checkPinnedMeta([holdPage, fixedPage], [hold, ...socialTitles], index));
+  mustFail("deleted KHM row whose traditional title remains", checkPinnedMeta([holdPage, stillDebt], [hold, ...socialTitles], index));
+  mustFail("resolved KHM row still listed", checkPinnedMeta([holdPage, fixedPage], [hold, other, ...socialTitles], index));
+  mustFail("social title hold removed while the value remains", checkPinnedMeta([holdPage], [hold], index));
+  const unauthorized = { applyAuthorized: false, entries: [{ route: hold.route, field: "title", selector: "title", literal: hold.value, count: 1, oldHash: hold.valueSha256, newValue: "简体新标题" }], failures: [] };
+  mustFail("unauthorized override does not replace source equality", checkPinnedMeta([page(hold.route, "简体新标题", socialTitles)], [hold, ...socialTitles], index, unauthorized));
+  const incomplete = { applyAuthorized: true, entries: [{ route: hold.route, field: "title", newValue: "简体新标题", oldHash: hold.valueSha256 }], failures: [] };
+  mustFail("override without selector, count, and literal", checkPinnedMeta([page(hold.route, "简体新标题")], [hold], index, incomplete));
+  const authorized = { applyAuthorized: true, entries: [{ route: hold.route, field: "title", selector: "head > title", literal: hold.value, count: 1, oldHash: hold.valueSha256, newValue: "简体新标题" }], failures: [] };
+  mustFail("authorized title override does not waive the description", checkPinnedMeta([page(hold.route, "简体新标题")], [{ ...hold, field: "meta_desc", value: hold.value, valueSha256: sha256(hold.value) }], index, authorized));
+  const policy = loadMetaOverrides();
+  if (policy.applyAuthorized !== false || policy.entries.length) fail("committed kh metadata override file is not an implementation hold");
+  log("PASS metadata override stays unauthorized and pinned");
+  const markerRow = { id: "MK-01", kind: "marker", httpClass: "2xx", route: "/en/example", location: "main", marker: "Unwired", value: "Unwired", count: 1, owner: "Fiona", resolvingCp: "D5/C4 HOLD" };
+  mustPass("marker debt removed after the marker is gone", checkMarkerInventory([], []));
+  mustFail("marker debt still listed after the marker is gone", checkMarkerInventory([], [markerRow]));
+  mustFail("new marker with no debt row", checkMarkerInventory([{ route: "/en/example", location: "main", marker: "Unwired", value: "Unwired", count: 1, httpClass: "2xx" }], []));
+  const probe = LOCALE_404_CASES.map((item) => ({ path: item.path, status: 404, failures: item.path === "/x" ? [] : ["heading missing"] }));
+  mustPass("fixed 404 row removed", checkRaw404Inventory(probe, probe.filter((item) => item.path !== "/x").map((item, index) => ({ id: `404-${index}`, kind: "raw-404", path: item.path, failures: item.failures }))));
+  mustFail("resolved 404 row still listed", checkRaw404Inventory(probe, [{ id: "404-07", kind: "raw-404", path: "/x", failures: ["heading missing"] }]));
+  if (baselineShapeFailures([{ id: "KHM-041", kind: "kh-fallback", httpClass: "2xx", route: hold.route, field: "title", valueSha256: hold.valueSha256, sourceRecord: hold.sourceRecord, canonical: hold.canonical, owner: "Fiona", resolvingCp: "CP2", verifiedEnglish: false }]).some((line) => line.includes("!= 73"))) fail("one remaining KHM row was measured against 73");
+  log("PASS debt burn-down keeps probes and rejects stale rows");
+}
+
+function loadArticleIndexSafe() {
+  return JSON.parse(fs.readFileSync(path.join(repoRoot, "content/legacy/article-index.json"), "utf8"));
 }
 
 async function proveCleanup() {
@@ -247,12 +334,13 @@ function prove404Fixture() {
   if (missing.length) fail(`locale 404 characteristics dropped: ${missing.join(", ")}`);
   log(`PASS locale 404 characteristics cover ${described.join(", ")}`);
   const homes = `<a href="/en" lang="en">EN</a><a href="/zh-hant" lang="zh-Hant">繁</a><a href="/zh-hans" lang="zh-Hans">简</a>`;
-  const good = `<!doctype html><html lang="en"><head><meta name="robots" content="noindex, nofollow"/></head><body><header class="site-header"><nav class="lang">${homes}</nav></header><nav class="mm-lang">${homes}</nav><h1>Page</h1></body></html>`;
-  const expected = { path: "/x", lang: "en", heading: "" };
+  const good = `<!doctype html><html lang="en"><head><meta name="robots" content="noindex, nofollow"/></head><body><header class="site-header"><nav class="lang">${homes}</nav></header><nav class="mm-lang">${homes}</nav><h1>${GLOBAL_404_H1}</h1><p>找不到此頁面</p></body></html>`;
+  const expected = { path: "/x", lang: "en", heading: GLOBAL_404_H1 };
   mustPass("404 fixture", assess404({ status: 404, html: good, xRobots: "", expected }).failures);
   mustFail("404 status mismatch", assess404({ status: 200, html: good, xRobots: "", expected }).failures);
   mustFail("404 empty nav", assess404({ status: 404, html: good.replaceAll(homes, ""), xRobots: "", expected }).failures);
-  mustFail("404 missing heading", assess404({ status: 404, html: good.replace("<h1>Page</h1>", ""), xRobots: "", expected }).failures);
+  mustFail("404 missing heading", assess404({ status: 404, html: good.replace(`<h1>${GLOBAL_404_H1}</h1>`, `<p>${GLOBAL_404_H1}</p>`), xRobots: "", expected }).failures);
+  mustFail("404 heading is not text outside h1", assess404({ status: 404, html: good.replace(`<h1>${GLOBAL_404_H1}</h1>`, `<h1>Page</h1>`), xRobots: "", expected }).failures);
   const wrongHome = good.replace('href="/zh-hans"', 'href="/en"');
   mustFail("404 wrong locale link", assess404({ status: 404, html: wrongHome, xRobots: "", expected }).failures);
   const dropped = good.replace(' lang="en"', "");
@@ -376,6 +464,8 @@ if (runFixtures) {
   proveMarkerIsolation();
   proveKhFallback();
   proveRoutes();
+  proveMainAndScanLimits();
+  proveDebtBurnDown();
   await proveCleanup();
   prove404Fixture();
   await prove404Server();

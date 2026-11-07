@@ -17,6 +17,7 @@ import {
   checkHansMetadata,
   checkPublicNotes,
   loadMetadataAllowlist,
+  mainPresenceFailures,
   loadNotesAllowlist,
   loadPages,
   localeOf,
@@ -31,6 +32,7 @@ import {
   loadArticleIndex,
   loadBaseline,
   loadExpectedRoutes,
+  loadMetaOverrides,
 } from "./cp1b-lib.mjs";
 
 const args = parseArgs(process.argv.slice(2));
@@ -38,7 +40,8 @@ const part = String(args.part || "all");
 const appDir = path.resolve(args.app || path.join(repoRoot, ".next/server/app"));
 const baseline = loadBaseline();
 const expected = loadExpectedRoutes();
-const failures = [...baseline.failures, ...expected.failures];
+const overrides = loadMetaOverrides();
+const failures = [...baseline.failures, ...expected.failures, ...overrides.failures];
 let pages = [];
 let markers = [];
 let pinned = [];
@@ -54,6 +57,7 @@ if (part === "html" || part === "all") {
     const notes = loadNotesAllowlist();
     failures.push(...notes.failures);
     markers = checkPublicNotes(pages, notes.entries).markers;
+    failures.push(...mainPresenceFailures(pages));
     failures.push(...checkMarkerInventory(markers, baseline.entries));
     const index = loadArticleIndex();
     pinned = checkPinnedMeta(pages, baseline.entries, index);

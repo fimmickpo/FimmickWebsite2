@@ -47,6 +47,13 @@ jobs:
         run: node scripts/v52/assert-known-baseline.mjs --part=html --out=cp1b-inventory/production.json
       - name: CP1b live new-marker counterproof
         run: node scripts/v52/prove-cp1-gates.mjs --live
+      - name: Production layer1 manifest
+        run: node scripts/v52/write-cp1-layer1.mjs --kind=production --out=cp1b-inventory/layer1-production.json
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          CP1B_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Review build (what previews serve)
         run: npx next build && node scripts/v52/assert-unstamped-locale-nav.mjs && node scripts/v52/stamp-locale-hrefs.mjs
@@ -56,6 +63,13 @@ jobs:
         run: node scripts/v52/assert-cp1-build-output.mjs --expect=review --checks=nav,notes,routes
       - name: CP1b exact baseline on the review build
         run: node scripts/v52/assert-known-baseline.mjs --part=html --out=cp1b-inventory/review.json
+      - name: Review layer1 manifest
+        run: node scripts/v52/write-cp1-layer1.mjs --kind=review --out=cp1b-inventory/layer1-review.json
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          CP1B_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Simplified Chinese pages carry no unmarked Traditional text
         # Next's own binary, not npx: killing an npx wrapper leaves the server holding the port, and
         # Playwright (which never reuses a server in CI) starts its own on it next.
@@ -83,6 +97,11 @@ jobs:
       - name: Locale 404 exact baseline
         if: always()
         run: node scripts/v52/run-locale-404.mjs --out=cp1b-inventory/raw-404.json
+      - name: Hash CP1b artifacts
+        if: always()
+        run: |
+          mkdir -p cp1b-inventory
+          find cp1b-inventory -type f ! -name SHA256SUMS -printf '%P\n' | sort | while read -r file; do sha256sum "cp1b-inventory/$file"; done > cp1b-inventory/SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
