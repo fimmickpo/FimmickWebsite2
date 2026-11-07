@@ -24,6 +24,7 @@ Public values come from `t839s3994-controlled-trilingual-fragments` at the line 
 | 4B | Fragments:55. Ledger `01-crm-browser.md:44-51`; `crm-source-and-copy-t795u.md:34-40,53-59` | `View lead stages and customer relationships alongside task boards, AI Review, approval queues and reporting views. Discuss the connections and actions required for your workflow; messages, quotes and other sensitive actions need human confirmation.` `#crm-workspace-intro` on `/en/products/customer-ops`. Consent kept. WhatsApp-only “What is live today” removed | `在商機階段及客戶關係視圖以外，亦可檢視任務看板、AI Review、審批佇列及報表介面。請先商討工作流程所需的接駁與操作；訊息、報價及其他敏感行動須由人員確認。` on `/zh-hant/products/customer-ops` | `工作区展示商机阶段与客户关系，并设有任务看板、AI Review、审批队列及报表视图。具体接入与操作需按工作流程商定；消息、报价及其他敏感操作须经人工确认。` on `/zh-hans/products/customer-ops` |
 | 5A | Fragments:67. Ledger `10-ops-staff-delta-t829u.md:8-17` | `An operations workspace interface for viewing work status, queues and human-review checkpoints.` Home and `/en/products` AI Ops card body. Title stays AI Ops | `營運工作空間介面，供檢視工作狀態、佇列及人工審閱關卡。` on `/zh-hant` and `/zh-hant/products` | `用于查看工作状态、队列及人工审核环节的运营工作区界面。` on `/zh-hans` and `/zh-hans/products` |
 | 5B | Fragments:68. Ledger `10-ops-staff-delta-t829u.md:8-17`; `03-products-property-tools.md:1-5`; `10-global-nav-footer.md:31-32,42`; `next-stage-scope.md:54,64`. D1, as relayed, is narrative grouping only | `Within our AI Ops offering, discuss the work your property team needs to monitor and the decisions people must review. The operations workspace includes work-status and queue views with human-review checkpoints; the scope and delivery of property-related tools are agreed separately.` `/en/products/property-tools`. Public name `Property tools`. URL unchanged | `在 AI Ops 的營運工作範圍內，商討地產團隊需要監察的工作及須由人員審閱的決定。營運工作空間設有工作狀態、佇列視圖及人工審閱關卡；地產相關工具的範圍與交付另行議定。` on `/zh-hant/products/property-tools` | `在 AI Ops 的运营服务范围内，梳理地产团队需要跟进的工作，以及必须由人员审核的决策。运营工作区设有工作状态、队列视图和人工审核环节；地产相关工具的范围与交付需另行商定。` on `/zh-hans/products/property-tools` |
+| Property H1 | `t844s4012-property-tools-hero-title` line 10. Ledger lines 14–15 and 20–22 of that file are internal and are not rendered. Daphne reports Fiona content QC PASS. The original owner card was not independently inspected. The Simplified sentence is the supplied text, not a conversion. | `Property tools within AI Ops — monitor work, review decisions.` inside `<h1 class="scan-h1">` on `/en/products/property-tools` | `AI Ops 營運範圍內的 Property tools——監察工作，審閱決定。` on `/zh-hant/products/property-tools` | `AI Ops 运营范围内的 Property tools——跟进工作，审核决策。` on `/zh-hans/products/property-tools` |
 | 6A | Fragments:81. Ledger `02-geo-browser.md:7-9,25-30,39-41` | `“Save PDF” opens your browser’s print preview for the visible scan results, where you can choose “Save as PDF”.` `/en/products/geo` and `/en/scan` | `「Save PDF」會開啟瀏覽器的列印預覽，供您就目前可見的掃描結果選擇「另存為 PDF」。` `/zh-hant/products/geo` and `/zh-hant/scan` | `点击“Save PDF”会打开浏览器打印预览，您可针对当前可见的扫描结果选择“另存为 PDF”。` `/zh-hans/products/geo` and `/zh-hans/scan` |
 | 7A | Fragments:92. Ledger `next-stage-scope.md:59,83`; `publication-selection-t789u.md:125-126` | `Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting.` `/en/contact`, and the four English case studies that previously said “call booking form” | `請電郵 business@fimmick.com 提出查詢，合適時間將另行商議。電郵查詢不代表會面已獲確認。` `/zh-hant/contact` | `请将咨询内容发送至 business@fimmick.com，具体沟通时间另行商定。发送邮件不代表已确认会面。` `/zh-hans/contact`. The old form is not rendered |
 | 8A | Fragments:104. Ledger `social-listening-correction-t792u.md:34-36,44-46`; `publication-selection-t789u.md:17-18` | `FIMMICK operates the social listening platform; your team views dashboard insights and decides what to do next. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections.` Products card and intro on `/en/products/social-listening` | `FIMMICK 代為營運社交聆聽平台；您的團隊查看 dashboard 洞察，再決定下一步。公開來源範圍按項目評估，並以許可、平台規則及已確認接駁為前提。` `/zh-hant/products` and `/zh-hant/products/social-listening` | `FIMMICK 负责运营社交聆听平台，您的团队查看看板洞察并决定下一步。公开来源的范围需逐个项目评估，并取决于相关许可、平台规则和已确认的接入情况。` `/zh-hans/products` and `/zh-hans/products/social-listening` |
@@ -33,9 +34,10 @@ Em dashes in the fragment tables are empty EN/繁 cells for 2E and 8B. They were
 
 ## What else changed
 
-- Language switches in the desktop and mobile header are real links to the same path under `en`, `zh-hant`, and `zh-hans`. The active language is marked. A post-build stamp writes those links into the static HTML, so the header stays server-rendered and the links are correct without JavaScript. After JavaScript loads, the existing behaviour keeps the query and hash.
-- The 34 Simplified fragment IDs resolve to existing sections with real content. Simplified pages that had been raw editorial dumps now use the structured page, with the selected Simplified sentences overlaid. English left around those sentences is listed in `COPY-GAPS.md`.
-- `/zh-hans/contact` no longer renders the old form. All three contact locales are mailto pages. Nothing on the page reports a sent, booked, or registered enquiry.
+- Language switches in the desktop and mobile header are real links to the same path under `en`, `zh-hant`, and `zh-hans`. The active language is marked. A post-build stamp writes those links into the static HTML, so the header stays server-rendered and the links are correct without JavaScript. After JavaScript loads, the existing behaviour keeps the query and hash. The matrix below is the stamped HTML, checked on this head.
+- The 34 Simplified fragment IDs resolve to existing sections. About, cases, partners, the AI website page, the solutions introduction, and the product pages that had been replaced with English now use the approved Simplified text, with the 18 field sentences kept. Service cards stay the English directory, marked `lang="en"`, because no Simplified service sentence was selected. Scenario expansion essays were removed for the same reason; the scenario card ids remain. Remaining English is listed in `COPY-GAPS.md`.
+- `/zh-hans/contact` no longer renders the old form. Removing that form is authorized by the t839s3994 batch, not by the 18-field file. All three contact locales are mailto pages. Nothing on the page reports a sent, booked, or registered enquiry.
+- The Property tools Hero H1 is the t844s4012 sentence on `/en/products/property-tools`, `/zh-hant/products/property-tools`, and `/zh-hans/products/property-tools`. The previous blocked note for this heading is withdrawn. Subhead, CTAs, 5A, 5B, and every other Hero are unchanged. Other Heroes remain locked.
 - `/zh-hans/products/creativemax` renders the same Studio section as `/zh-hans/products/aip#creativemax`.
 - AI website and FIMMICK AI Platform stay Live. Buyer OS, SME Solution, and Creator Studio stay Concept. Seminars stay Coming soon / 即將公布.
 - Home job lines and a few headings on the Simplified home, products, GEO, scan, about, and contact pages use existing Tess sentences that were already selected and do not conflict with the 18 fields. No new sentence was written for them.
@@ -53,30 +55,73 @@ SHA-256 before and after, both `95f20062a2e7b016b26f264f9f2b881a92b9581f` and th
 
 The catalog bodies for terms, privacy, cookies, and data deletion are byte-identical to the baseline in English and Traditional. The Home hero sections are byte-identical in English, Traditional, and Simplified. `/products/aiso` still redirects to `/geo`. WhatsApp AIGC stays out of the nav and noindex.
 
+## 34 Simplified fragments
+
+Checked in `content/v52/catalog.json` for `/zh-hans`. “Present” means the id is in that page and the excerpt is the text that follows it. This is a catalog check. A browser visit of the same path is recorded with the screenshots when one was made.
+
+| URL | Excerpt | Outcome |
+|---|---|---|
+| `/zh-hans/about#group` | 集团。FIMMICK 隶属一个由多家独立运营业务组成的集团 | Present |
+| `/zh-hans/products#ai-ad-copilot` | 在同一工作区查看广告分析、账户快照和 Google Ads 周报 | Present, field 2A |
+| `/zh-hans/products#ai-buyer-os` | AI Buyer OS, Concept. The English description was removed | Present |
+| `/zh-hans/products#ai-content-calendar` | 用日、周、月视图、草稿看板及素材筛选 | Present, field 2C |
+| `/zh-hans/products#ai-creator-studio` | AI Creator Studio, Concept | Present |
+| `/zh-hans/products#ai-sme-solution` | AI SME Solution, Concept | Present |
+| `/zh-hans/products/aip#creativemax` | AI Content Studio 已推出。工作区设有活动与视觉内容编辑界面 | Present, field 3B. The same document is `/zh-hans/products/creativemax` |
+| `/zh-hans/services#ai-training-and-enablement` | AI Training & Enablement. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#ai-transformation` | AI Transformation. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#business-intelligence` | Business Intelligence. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#content-and-creative` | Content & Creative. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#crm-and-sales-automation` | CRM & Sales Automation. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#customer-experience` | Customer Experience. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#data-hub-and-integration` | Data Hub & Integration. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#digital-experience` | Digital Experience. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#digital-marketing` | Digital Marketing. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#e-commerce-growth` | E-commerce Growth. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#influencer-kol-and-koc` | Influencer, KOL & KOC. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#marketing-automation` | Marketing Automation. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#seo-geo-and-aeo` | SEO, GEO & AEO. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#social-listening` | Social Listening. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#whatsapp-automation` | WhatsApp Automation. Directory copy is `lang="en"` | Present |
+| `/zh-hans/services#workflow-automation` | Workflow Automation. Directory copy is `lang="en"` | Present |
+| `/zh-hans/solutions#scenario-buying` | Buying and merchandising teams | Present. English expansion essay removed |
+| `/zh-hans/solutions#scenario-content` | In-house content teams | Present. English expansion essay removed |
+| `/zh-hans/solutions#scenario-creators` | Creator teams | Present. English expansion essay removed |
+| `/zh-hans/solutions#scenario-education` | Education | Present. English expansion essay removed |
+| `/zh-hans/solutions#scenario-fnb` | F&B | Present. English expansion essay removed |
+| `/zh-hans/solutions#scenario-hospitality` | Hospitality & tourism | Present. English expansion essay removed |
+| `/zh-hans/solutions#scenario-ngo` | NGO | Present. English expansion essay removed |
+| `/zh-hans/solutions#scenario-performance` | Performance marketers | Present. English expansion essay removed |
+| `/zh-hans/solutions#scenario-professional` | Professional services | Present. English expansion essay removed |
+| `/zh-hans/solutions#scenario-retail` | Retail | Present. English expansion essay removed |
+| `/zh-hans/solutions#scenario-sme` | SME | Present. English expansion essay removed |
+
+`/zh-hans/products/aip` and `/zh-hans/products/creativemax` are the same page (`products/aip`). In all three locales that page contains field 3C and a `mailto:business@fimmick.com` control labelled with field 3D (`Enquire by email`, `電郵查詢`, `邮件咨询`). There is no registration success state.
+
+## Language switch without JavaScript
+
+The stamp rewrites `<nav class="lang">` and `<nav class="mm-lang">` after `next build`. JavaScript, in `ChromeBehavior`, keeps `?intent=` and `#hash` on click. The two HTML files the stamp skips are `.next/server/app/_global-error.html` and `.next/server/app/_not-found.html`. They have no language nav. They are the 2 in “1400 of 1402”. The home, products, and contact links for all three locales were read from the production HTML of this head; the result is in Checks.
+
 ## Checks
 
-Local run against this draft, in the same order as CI:
+Verified on this catalog, against the production build (`SITE_ENV=production`, then the locale-link stamp):
 
 - `npm run typecheck` passed.
-- `npm run lint` passed. Existing warnings in `lib/og.tsx` and `public/hero-c2.js` are unchanged.
+- `npm run lint` passed. The five existing warnings in `lib/og.tsx` and `public/hero-c2.js` are unchanged.
 - `npm test` passed: 125 unit tests, and the Simplified character table is current (423 pairs). Captions were not rewritten.
-- Production build, including the locale-link stamp, passed `scripts/award-2/assert-production-build.mjs`: robots allow crawling, 1400 prerendered pages without noindex, self-canonicals on `/en`, `/zh-hant`, and `/zh-hans`. The stamp rewrote language links in 1400 of 1402 HTML files.
-- Review build: `scripts/i18n/check-hans.mjs` checked 148 Simplified sitemap URLs and found no unmarked Traditional text.
-- `npx playwright test`: 258 passed, 1 skipped. That includes axe, the locale switch, the 34-anchor pages that the suite already visits, and mailto contact with no success state.
-- Lighthouse mobile `/en`, local, on the server-rendered header: median 76 of 5, baseline 76, floor 74. GitHub Actions run [42370459239](https://github.com/fimmickpo/FimmickWebsite2/actions/runs/42370459239) scored a median 73 after the header was hydrated as a client component. The header is server-rendered again, and the language links are stamped into the built HTML. The Actions run on this head is the CI record.
+- The production assert passed: robots allow crawling, 1400 prerendered pages without noindex, self-canonicals on `/en`, `/zh-hant`, and `/zh-hans`. The stamp rewrote language links in 1400 of 1402 HTML files. The two files without a language nav are `_global-error.html` and `_not-found.html`.
+- On that stamped HTML, home, products, and contact each have `EN`, `繁`, and `简` links. The active locale is `aria-current="true"` and the other two point at the same path. This was read from the files, not from this paragraph.
+- `scripts/i18n/check-hans.mjs` checked 148 Simplified sitemap URLs on the review server and found no unmarked Traditional text.
+- `npx playwright test --project=chromium` on that review server: 234 passed, 1 skipped. That includes the language switch, the mailto contact page, and the locked Home hero. Firefox, WebKit, and Lighthouse were not re-run locally.
+- The three Property tools pages render the t844 H1 and still render 5B. `/zh-hans/about` renders 「为 AI 时代而设的 AI 方案」 and the approved story paragraph. `/zh-hans/products/aip` and `/zh-hans/products/creativemax` both contain 3C and the mailto 3D label. English and Traditional pages other than Property tools are unchanged from the previous draft.
 
-Browser check on the review server: the language link on `/en/products/geo` points at `/zh-hans/products/geo` before hydration and opens that page; `#ai-ad-copilot` contains 2A; `/zh-hans/contact` has no form; English and Traditional Home keep the locked Ads and Social Listening sentences; Property tools keeps its name and 5B. Screenshots, at most twelve:
+GitHub Actions on this head is the CI record for Firefox, WebKit, and Lighthouse. Run [42370459239](https://github.com/fimmickpo/FimmickWebsite2/actions/runs/42370459239) scored a Lighthouse median of 73 on an older client-header build. That figure is not this head. The award-2 evidence checkboxes stay unchecked.
 
-- `en-geo-locale-desktop.png`
-- `zh-hans-geo-desktop.png`
-- `zh-hans-ads-anchor-desktop.png`
-- `zh-hans-products-desktop.png`
-- `zh-hans-products-mobile.png`
-- `zh-hans-contact-desktop.png`
-- `zh-hans-contact-mobile.png`
-- `en-home-desktop.png`
-- `zh-hant-home-desktop.png`
-- `en-ai-ops-desktop.png`
-- `zh-hans-ai-ops-mobile.png`
+Browser check on this production server: the three Property tools headings above, the Simplified About story, and the language links in the header. Screenshots of this head:
+
+- `en-property-tools-hero.png`
+- `zh-hant-property-tools-hero.png`
+- `zh-hans-property-tools-hero.png`
+- `zh-hans-about-desktop.png`
 
 The draft pull request stays a draft. GitHub Actions is the CI record. A Vercel preview is not that record, and this batch does not merge or deploy.

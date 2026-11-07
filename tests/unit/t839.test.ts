@@ -49,7 +49,10 @@ describe("t839s3994 public fields", () => {
     expect(v52Route("products/property-tools")).toBe("/products/property-tools");
     expect(ops).toContain("the scope and delivery of property-related tools are agreed separately");
     expect(ops).toContain(">Property tools<");
-    expect(ops).toContain("From listing to poster, ready for your review.");
+    expect(ops).toContain("Property tools within AI Ops — monitor work, review decisions.");
+    expect(ops).not.toContain("From listing to poster, ready for your review.");
+    expect(v52Doc("zh-hant", "products/property-tools").main).toContain("AI Ops 營運範圍內的 Property tools——監察工作，審閱決定。");
+    expect(v52Doc("zh-hans", "products/property-tools").main).toContain("AI Ops 运营范围内的 Property tools——跟进工作，审核决策。");
     expect(ops).not.toContain("Headshot");
     expect(v52Doc("zh-hans", "products/property-tools").main).toContain("地产相关工具的范围与交付需另行商定");
     expect(v52Doc("en", "products/geo").main).toContain("opens your browser’s print preview");
@@ -96,6 +99,13 @@ describe("t839s3994 public fields", () => {
     }
     expect(v52Doc("zh-hans", "products").main).not.toContain("Meta title");
     expect(v52Doc("zh-hans", "about").main).not.toContain("H1：");
+    expect(v52Doc("zh-hans", "about").main).toContain("因此，我们为 AI 时代开发 AI 方案。");
+    expect(v52Doc("zh-hans", "about").main).not.toContain("When business moved online");
+    const ads = v52Doc("zh-hans", "products").main;
+    const adsCard = ads.slice(ads.indexOf('id="ai-ad-copilot"'), ads.indexOf('id="ai-content-calendar"'));
+    expect(adsCard).toContain("在同一工作区查看广告分析");
+    expect(v52Doc("zh-hans", "services").main).toContain("协助推出及展示您 AI 工作流程的专项服务。");
+    expect(v52Doc("zh-hans", "services").main).not.toContain("Specialists for a defined job");
   });
 
   it("builds a real three-locale switch for the current path", () => {

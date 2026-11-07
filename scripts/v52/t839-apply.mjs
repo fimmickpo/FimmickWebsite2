@@ -105,6 +105,12 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function flexIf(html, text, replacement, label) {
+  const re = new RegExp(text.split(/\s+/).map(escapeRegExp).join("\\s+"));
+  if (!re.test(html)) return html;
+  return flexGlobal(html, text, replacement, label);
+}
+
 function flexGlobal(html, text, replacement, label, min = 1) {
   const re = new RegExp(text.split(/\s+/).map(escapeRegExp).join("\\s+"), "g");
   const found = html.match(re)?.length ?? 0;
@@ -396,15 +402,12 @@ function markHansEditorial(html) {
 
 function overlayHans(catalog, hansHero) {
   const ids = ["home", "products", "products/aip", "products/customer-ops", "products/property-tools", "products/geo", "products/social-listening", "products/website-cms", "scan", "contact", "about", "services", "solutions", "solutions/property", "cases", "partners"];
+  // Never copy an English page over an approved Simplified body.
   for (const id of ids) {
-    const en = catalog.pages[id].en;
-    catalog.hans[id] = {
-      ...catalog.hans[id],
-      title: catalog.hans[id]?.title || en.title,
-      description: catalog.hans[id]?.description || en.description,
-      main: en.main,
-      source: `t839s3994 structured template from en ${id}; simplified public fields overlaid; no converter`,
-    };
+    if (!catalog.hans[id]?.main) throw new Error(`missing simplified body ${id}`);
+    if (catalog.hans[id].main.includes("When business moved online") || catalog.hans[id].main.includes("Specialists for a defined job")) {
+      throw new Error(`refusing to keep English fallback on simplified ${id}`);
+    }
   }
   const swap = [
     [FIELDS["2A"].en, FIELDS["2A"]["zh-hans"]],
@@ -433,9 +436,9 @@ function overlayHans(catalog, hansHero) {
   home = home.replace(/<section class="hero c2-hero"[\s\S]*?<\/section>/, hansHero);
   home = home.replace(/<p>A social listening platform we run for you\.[\s\S]*?<\/p>/, `<p>${FIELDS["8B"]["zh-hans"]}</p>`);
   home = home.replace(/<p>A copilot for paid-advertising workflows\. Your team reviews recommendations and drafts; the tool does not automatically create, change or publish ads\.<\/p>/, `<p>${FIELDS["2E"]["zh-hans"]}</p>`);
-  home = flexGlobal(home, "When a customer asks AI for a recommendation, your site needs to be ready. Our GEO (Generative Engine Optimisation) scan shows how prepared your site is to be found and recommended by AI search, and what to fix first. We pair GEO with SEO so your site is ready for AI search and for search engines.", "当客人向 AI 查询推荐，您的网站需要准备就绪，才能被找到。我们的 GEO（生成式引擎优化）体检检查您的网站是否准备就绪，能被 AI 搜索找到并推荐，并指出应优先修正的项目。我们将 GEO 与 SEO 结合，让网站同时为 AI 搜索及搜索引擎做好准备。", "hans job 1");
-  home = flexGlobal(home, "Research topics and draft on-brand posts in one place. Your team approves every post.", "FIMMICK AI Platform 负责资料研究，并撰写符合品牌、由您的团队审批的 post 草稿。每一个 post 均须经您的团队批准，方会对外发出。", "hans job 2");
-  home = flexGlobal(home, "An unanswered enquiry is often a lost customer. Per client, we set up enquiry workflows and inbox reporting so your team can see which enquiries remain open.", "未获回复的查询，往往等同流失的客户。我们按每位客户设定查询处理流程及收件箱报表，让您的团队清楚掌握尚未处理的查询。", "hans job 3");
+  home = flexIf(home, "When a customer asks AI for a recommendation, your site needs to be ready. Our GEO (Generative Engine Optimisation) scan shows how prepared your site is to be found and recommended by AI search, and what to fix first. We pair GEO with SEO so your site is ready for AI search and for search engines.", "当客人向 AI 查询推荐，您的网站需要准备就绪，才能被找到。我们的 GEO（生成式引擎优化）体检检查您的网站是否准备就绪，能被 AI 搜索找到并推荐，并指出应优先修正的项目。我们将 GEO 与 SEO 结合，让网站同时为 AI 搜索及搜索引擎做好准备。", "hans job 1");
+  home = flexIf(home, "Research topics and draft on-brand posts in one place. Your team approves every post.", "FIMMICK AI Platform 负责资料研究，并撰写符合品牌、由您的团队审批的 post 草稿。每一个 post 均须经您的团队批准，方会对外发出。", "hans job 2");
+  home = flexIf(home, "An unanswered enquiry is often a lost customer. Per client, we set up enquiry workflows and inbox reporting so your team can see which enquiries remain open.", "未获回复的查询，往往等同流失的客户。我们按每位客户设定查询处理流程及收件箱报表，让您的团队清楚掌握尚未处理的查询。", "hans job 3");
   home = home.replace(">Be found by AI search.<", ">被 AI 搜索找到。<");
   home = home.replace(">Produce on-brand content.<", ">制作符合品牌的内容。<");
   home = home.replace(">Help your team follow up enquiries.<", ">协助团队跟进查询。<");
@@ -453,7 +456,7 @@ function overlayHans(catalog, hansHero) {
   ];
   for (const [id, from, to, leadFrom, leadTo] of hansHeads) {
     if (from) catalog.hans[id].main = catalog.hans[id].main.replace(from, to);
-    if (leadFrom) catalog.hans[id].main = flexGlobal(catalog.hans[id].main, leadFrom, leadTo, `hans lead ${id}`);
+    if (leadFrom) catalog.hans[id].main = flexIf(catalog.hans[id].main, leadFrom, leadTo, `hans lead ${id}`);
   }
   catalog.hans.contact.main = catalog.hans.contact.main.replaceAll("Book a 20-minute call", "预约 20 分钟咨询");
   catalog.hans.contact.main = catalog.hans.contact.main.replaceAll("Get your free AI-readiness scan", "免费体检您的网站");
