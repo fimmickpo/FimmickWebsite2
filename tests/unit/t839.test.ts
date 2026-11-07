@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { v52Chrome, v52Doc, v52Route } from "@/lib/v52/catalog";
-import { localeSwitchHref, localeSwitchNav } from "@/lib/v52/locale-switch";
+import { applyLocaleNav, localeSwitchHref, localeSwitchNav } from "@/lib/v52/locale-switch";
 
 const locked = {
   enSl: "A social listening platform we run for you. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections.",
@@ -139,5 +139,18 @@ describe("t839s3994 public fields", () => {
     expect(nav).toContain('lang="zh-Hans"');
     expect(nav).toContain('aria-current="true"');
     expect(nav.match(/aria-current/g)).toHaveLength(1);
+  });
+
+  it("replaces the shared chrome placeholders with three same-page links", () => {
+    const placeholder = `<nav class="lang" aria-label="Language"><a href="/en" lang="en" aria-current="true">EN</a><a href="/en" lang="zh-Hant" aria-current="false">繁</a></nav><nav class="mm-lang" aria-label="Language"><a href="/en" lang="en" aria-current="true">EN</a><a href="/en" lang="zh-Hant" aria-current="false">繁</a></nav>`;
+    const html = applyLocaleNav(placeholder, "/zh-hans/products/geo");
+    for (const cls of ["lang", "mm-lang"]) {
+      const nav = html.slice(html.indexOf(`<nav class="${cls}"`), html.indexOf("</nav>", html.indexOf(`<nav class="${cls}"`)) + 6);
+      expect(nav, cls).toContain('href="/en/products/geo"');
+      expect(nav, cls).toContain('href="/zh-hant/products/geo"');
+      expect(nav, cls).toContain('href="/zh-hans/products/geo"');
+      expect(nav, cls).toContain('lang="zh-Hans"');
+      expect(nav, cls).not.toContain('href="/zh-hans"');
+    }
   });
 });

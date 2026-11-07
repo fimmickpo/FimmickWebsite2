@@ -22,3 +22,10 @@ export function localeSwitchNav(className: string, pathname: string) {
   }).join("");
   return `<nav class="${className}" aria-label="Language">${links}</nav>`;
 }
+
+/** Replace the shared chrome's placeholder language navs with same-page links. */
+export function applyLocaleNav(html: string, pathname: string) {
+  return html
+    .replace(/<nav class="lang"[\s\S]*?<\/nav>/, localeSwitchNav("lang", pathname))
+    .replace(/<nav class="mm-lang"[\s\S]*?<\/nav>/, localeSwitchNav("mm-lang", pathname));
+}

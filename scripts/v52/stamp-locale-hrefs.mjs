@@ -1,7 +1,9 @@
 /**
- * The shared chrome is one string, so its language links cannot know the page.
- * Static HTML is stamped after `next build` so the links are correct without
- * hydrating the header. JavaScript still adds the query and hash on click.
+ * Second pass over `.next/server/app` after `next build`.
+ * The links are already written by the server render (LocaleChrome). This pass
+ * repeats the same markup for the local and CI trees. Vercel runs `next build`
+ * and does not run this file; the prerendered HTML is the served source.
+ * JavaScript still adds the query and hash on click.
  */
 import fs from "node:fs";
 import path from "node:path";

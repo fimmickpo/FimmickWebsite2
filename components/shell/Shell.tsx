@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { RevealObserver } from "@/components/motion/Reveal";
 import { Motion } from "@/components/motion/Motion";
 import { ChromeBehavior } from "@/components/v52/ChromeBehavior";
+import { LocaleChrome } from "@/components/v52/LocaleChrome";
 import { V52Main } from "@/components/v52/V52Main";
 import { v52Chrome } from "@/lib/v52/catalog";
 import type { LanguageOption } from "./LanguageSwitch";
@@ -15,7 +16,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
   const chrome = v52Chrome(locale);
   return (
     <>
-      <div className="v52-chrome" dangerouslySetInnerHTML={{ __html: chrome.header }} />
+      <LocaleChrome html={chrome.header} />
       <V52Main>{children}</V52Main>
       <div className="v52-chrome" dangerouslySetInnerHTML={{ __html: chrome.footer }} />
       <ChromeBehavior />
