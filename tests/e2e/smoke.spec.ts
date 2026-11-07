@@ -16,26 +16,28 @@ function errors(page: Page) {
   return list;
 }
 
-/** Narrow screens use the menu button; wide ones show the primary navigation. */
+/** Narrow screens use the menu button; wide ones show the five-item navigation. */
 async function navigationWorks(page: Page) {
-  const toggle = page.locator(".header-actions .menu-toggle");
+  const toggle = page.locator(".hamburger");
   if (await toggle.isVisible()) {
     await toggle.click();
-    const drawer = page.locator(".drawer");
+    const drawer = page.locator("#mm");
     await expect(drawer).toBeVisible();
-    await expect(drawer.locator("details").first()).toBeVisible();
+    await expect(drawer.getByRole("button", { name: "Products" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(drawer).toBeHidden();
   } else {
-    await expect(page.locator(".primary-nav .pillar-trigger").first()).toBeVisible();
+    await expect(page.locator(".nav-desktop .nav-link").first()).toBeVisible();
+    await expect(page.locator(".nav-desktop .nav-link")).toHaveCount(5);
   }
 }
 
 test("home renders its hero and sample card, with working navigation", async ({ page }) => {
   const problems = errors(page);
   await page.goto("/en");
-  await expect(page.locator("h1")).toHaveText("AI Solutions for the AI Age");
-  await expect(page.locator(".hero-card")).toBeVisible();
+  await expect(page.locator("h1")).toHaveText(/AI Solutions\s*for the AI Age/);
+  await expect(page.locator(".c2-hero")).toBeVisible();
+  await expect(page.locator(".c2-hero a[href^='mailto:business@fimmick.com']")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   await navigationWorks(page);
   expect(problems).toEqual([]);
@@ -47,17 +49,19 @@ test("platform lists its editorial rows", async ({ page }) => {
   expect(await page.locator(".editorial-row").count()).toBeGreaterThanOrEqual(10);
 });
 
-test("the services filter narrows the list in place", async ({ page }) => {
+test("the services page offers the consultation link and does not claim an independent commission", async ({ page }) => {
   await page.goto("/en/services");
-  const rows = page.locator(".editorial-row:visible");
-  const all = await rows.count();
-  await page.locator(".filter-pill").nth(1).click();
-  await expect(page).toHaveURL(/\?objective=/);
-  await expect.poll(() => rows.count()).toBeLessThan(all);
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first()).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("Commission a service on its own");
+  await expect(page.locator("body")).not.toContainText(/calendly/i);
 });
 
-test("contact: the form enables, and an empty submit is reported on the first field", async ({ page }) => {
-  await page.goto("/en/contact?intent=demo");
+test("contact is a mailto page in English and the preserved form still validates in Simplified Chinese", async ({ page }) => {
+  await page.goto("/en/contact");
+  await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first()).toBeVisible();
+  await expect(page.locator("form.form")).toHaveCount(0);
+  await page.goto("/zh-hans/contact?intent=demo");
   const name = page.locator("#f-name");
   await expect(name).toBeEnabled();
   await expect(page.locator("#f-intent")).toHaveValue("demo");

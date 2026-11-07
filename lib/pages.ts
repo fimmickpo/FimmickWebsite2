@@ -65,6 +65,16 @@ export function publicPages(): PublicPage[] {
     page("/privacy", "legal", "2026-05-01"),
     page("/terms", "legal", "2026-05-01"),
     page("/cookies", "legal", "2026-05-01"),
+    page("/data-deletion", "legal", "2026-11-07"),
+    page("/cases", "hub", "2026-11-07"),
+    ...["property", "b2b-exporter", "education", "food-and-beverage", "hospitality", "cross-border-ecommerce"].map((slug) => page(`/cases/${slug}`, "case", "2026-11-07")),
+    page("/partners", "hub", "2026-11-07"),
+    page("/seminars", "hub", "2026-11-07"),
+    page("/scan", "conversion", "2026-11-07"),
+    page("/products/aip", "product", "2026-11-07"),
+    page("/products/property-tools", "product", "2026-11-07"),
+    page("/solutions/property", "solution", "2026-11-07"),
+    page("/solutions/management", "solution", "2026-11-07"),
   ];
   for (const article of articleIndex) {
     // Chinese "en" records have no /en page (8.1.1).

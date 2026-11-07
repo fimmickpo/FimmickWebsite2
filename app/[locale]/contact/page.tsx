@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
 import { href, t, type Locale, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
@@ -25,6 +26,7 @@ const copy = {
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
+  if (locale !== "zh-hans") return v52Metadata(locale, "contact");
   return pageMetadata({ locale, path: "/contact", title: t(copy.title, locale), description: t(copy.lead, locale) });
 }
 
@@ -50,7 +52,8 @@ function label(key: ContextKey, value: string, locale: Locale): { kind: string; 
 /** Static: the form reads ?intent and the page context in the browser (8.2.1). */
 export default async function ContactPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
-  const en = locale === "en";
+  if (locale !== "zh-hans") return <V52Screen locale={locale} id="contact" />;
+  const en = false;
   const contextOptions = Object.fromEntries(contextKeys.map((k) => [k, Object.fromEntries(knownIds(k).filter((id) => k !== "product" || isPromotedProduct(id as never)).map((id) => [id, label(k, id, locale)]))])) as ContextOptions;
   const s: ContactStrings = en
     ? {

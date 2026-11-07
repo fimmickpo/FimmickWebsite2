@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { toHans } from "@/lib/hans";
 
 const keyPages = [
   "/en", "/zh-hant", "/en/solutions", "/en/solutions/content-production", "/en/products/creativemax", "/en/platform",
@@ -72,11 +73,11 @@ test.describe("routes, redirects and indexing", () => {
 
   test("Simplified Chinese pages render converted copy with a zh-Hans hreflang", async ({ request }) => {
     const html = await (await request.get("/zh-hans")).text();
-    expect(html).toContain("申请产品示范");
+    expect(html).toContain("预约 20 分钟咨询");
     expect(html).not.toContain("申請產品示範");
     expect(html).toContain('hrefLang="zh-Hans"');
     const services = await (await request.get("/zh-hans/services")).text();
-    expect(services).toContain("专业服务");
+    expect(services).toContain("专项服务");
   });
 });
 
@@ -115,8 +116,12 @@ test.describe("navigation", () => {
     const toggle = page.getByRole("button", { name: "Menu" });
     await toggle.click();
     const drawer = page.getByRole("dialog");
-    for (const label of ["Platform & solutions", "AI transformation", "Services", "Industries", "Case studies", "Resources", "Ecosystem", "About"]) {
-      await expect(drawer.locator("summary", { hasText: label })).toBeVisible();
+    for (const label of ["Products", "Solutions", "Services"]) {
+      await expect(drawer.getByRole("button", { name: label, exact: true })).toBeVisible();
+    }
+    // Cases and About are direct links; they have no submenu.
+    for (const label of ["Cases", "About"]) {
+      await expect(drawer.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
     await page.keyboard.press("Escape");
     await expect(drawer).toBeHidden();
@@ -126,13 +131,13 @@ test.describe("navigation", () => {
 
 test.describe("interactive examples", () => {
   test("content example: edits invalidate review, export needs review, reset restores", async ({ page }) => {
-    await page.goto("/en/products/creativemax");
+    await page.goto("/zh-hans/products/creativemax");
     const bench = page.locator(".workbench");
     const status = bench.locator(".status").first();
-    const exportBtn = bench.getByRole("button", { name: "Export sample file" });
+    const exportBtn = bench.getByRole("button", { name: toHans("匯出示例檔案") });
     await expect(exportBtn).toBeDisabled();
-    await bench.getByRole("button", { name: "Mark sample reviewed" }).click();
-    await expect(status).toHaveText(/Reviewed/);
+    await bench.getByRole("button", { name: toHans("標記示例為已審閱") }).click();
+    await expect(status).toHaveText(new RegExp(toHans("已審閱")));
     const downloadPromise = page.waitForEvent("download");
     await exportBtn.click();
     const file = await downloadPromise;
@@ -140,53 +145,42 @@ test.describe("interactive examples", () => {
     const stream = await file.createReadStream();
     const chunks: Buffer[] = [];
     for await (const c of stream) chunks.push(c as Buffer);
-    expect(Buffer.concat(chunks).toString()).toContain("ILLUSTRATIVE SAMPLE");
+    expect(Buffer.concat(chunks).toString()).toContain(toHans("示例檔案"));
     const draft = bench.locator("textarea");
     await draft.fill("Now only HK$199!");
-    await expect(status).toHaveText(/Changed since review/);
+    await expect(status).toHaveText(new RegExp(toHans("請重新審閱")));
     await expect(exportBtn).toBeDisabled();
-    await expect(bench.getByText("Mentions a price")).toBeVisible();
+    await expect(bench.getByText(toHans("未提供價格——不得提及價錢"))).toBeVisible();
     await bench.getByRole("combobox").first().selectOption("invitation");
-    await expect(status).toHaveText(/not reviewed/);
-    await expect(draft).toHaveValue(/Causeway Bay/);
-    await bench.getByRole("button", { name: "Reset example" }).click();
-    await expect(draft).toHaveValue(/Meet the 750 ml bottle/);
+    await expect(status).toHaveText(/未审阅/);
+    await expect(draft).toHaveValue(new RegExp(toHans("銅鑼灣")));
+    await bench.getByRole("button", { name: toHans("重設示例") }).click();
+    await expect(draft).toHaveValue(new RegExp(toHans("放進袋中也安心")));
   });
 
-  test("follow-up example keeps human-only enquiries away from drafts", async ({ page }) => {
+  test("AI CRM and AI website pages use the approved names and a mailto consultation", async ({ page }) => {
     await page.goto("/en/products/customer-ops");
-    const bench = page.locator(".workbench");
-    await bench.getByLabel("ENQ-2043").check();
-    await expect(bench.getByText("Human-only category", { exact: true })).toBeVisible();
-    await expect(bench.getByText("No draft — this category goes straight to a person.")).toBeVisible();
-  });
-
-  test("website example holds records with missing required fields", async ({ page }) => {
+    await expect(page.locator("main")).toContainText("AI CRM");
+    await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first()).toBeVisible();
+    await expect(page.locator(".workbench")).toHaveCount(0);
     await page.goto("/en/products/website-cms");
-    const bench = page.locator(".workbench");
-    await bench.getByLabel("New 1 L variant (incomplete)").check();
-    await expect(bench.getByRole("button", { name: "Approve change" })).toBeDisabled();
-    await expect(bench.getByText("Held until the missing field is supplied")).toBeVisible();
+    await expect(page.locator("main")).toContainText("AI website");
+    await expect(page.locator("body")).not.toContainText(/calendly/i);
   });
 });
 
 test.describe("enquiry journey", () => {
-  test("context is preserved, validation works, and no false success without a backend", async ({ page }) => {
+  test("English contact is mailto only, and the preserved Simplified form does not report a false success", async ({ page }) => {
     await page.goto("/en/contact?intent=configuration&product=creativemax&industry=bogus");
-    await expect(page.getByText("Product: FIMMICK CreativeAIMax OS")).toBeVisible();
-    await expect(page.getByText(/bogus/)).toHaveCount(0);
-    await page.getByRole("button", { name: "Send request" }).click();
-    await expect(page.getByText("Please fill this in.").first()).toBeVisible();
-    await page.getByLabel(/^Name/).fill("Test Person");
-    await page.getByLabel(/^Company/).fill("Example Ltd");
-    await page.getByLabel(/^Work email/).fill("test@example.com");
-    await page.getByLabel(/What work do you want to improve/).fill("Launch content approvals");
-    await page.getByRole("button", { name: "Send request" }).click();
-    await expect(page.getByText(/Online submission isn’t available right now/)).toBeVisible();
+    await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first()).toBeVisible();
+    await expect(page.locator("form.form")).toHaveCount(0);
     await expect(page.getByText(/request has been sent/)).toHaveCount(0);
-    await expect(page.getByRole("link", { name: /Open email app/ })).toHaveAttribute("href", /^mailto:business@fimmick\.com/);
+    await expect(page.locator("body")).not.toContainText(/calendly/i);
+    await page.goto("/zh-hans/contact?intent=configuration&product=creativemax&industry=bogus");
+    await expect(page.getByText(/bogus/)).toHaveCount(0);
+    await page.getByRole("button", { name: "提交要求" }).click();
+    await expect(page.getByText("请填写此栏。").first()).toBeVisible();
     expect(page.url()).not.toContain("example.com");
-    expect(page.url()).not.toContain("Test");
   });
 
   test("API rejects invalid input and never reports acceptance without a delivery backend", async ({ request, baseURL }) => {
@@ -204,10 +198,10 @@ test.describe("locale continuity and media", () => {
   test("language switch keeps the equivalent page and safe context only", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en/contact?intent=service&service=seo-aeo");
-    await page.locator(".utility-bar .lang-switch a").first().click();
+    await page.locator(".lang a[lang='zh-Hant']").click();
     await expect(page).toHaveURL(/\/zh-hant\/contact\?intent=service&service=seo-aeo/);
     await expect(page.locator("html")).toHaveAttribute("lang", "zh-Hant-HK");
-    await expect(page.getByText("服務: SEO、GEO 與 AEO")).toBeVisible();
+    await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first()).toBeVisible();
   });
 
   test("no video bytes before intent; captions attached after play", async ({ page }) => {
@@ -242,75 +236,33 @@ test.describe("locale continuity and media", () => {
     await page.goto("/en");
     const hidden = await page.evaluate(() => [...document.querySelectorAll(".reveal")].filter((el) => getComputedStyle(el).opacity !== "1").length);
     expect(hidden).toBe(0);
-    expect(await page.locator(".hero-card").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
-    // The signature sequence stays a static storyboard: all four frames, nothing playing.
-    await expect(page.locator(".sig")).toHaveClass(/sig--all/);
-    await expect(page.locator(".sig__frame:not([hidden])")).toHaveCount(4);
-    await page.waitForTimeout(1500);
-    await expect(page.locator(".sig__btn").first()).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator(".c2-hero h1")).toBeVisible();
+    const video = page.locator(".c2-hero video");
+    if (await video.count()) expect(await video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
   });
 
-  test("homepage hero shows a sample output with its four-step record and a person approving", async ({ page }) => {
-    for (const [path, review] of [["/en", "Approved"], ["/zh-hant", "批准"], ["/zh-hans", "批准"]]) {
+  test("homepage hero shows the locked headline and the consultation link", async ({ page }) => {
+    for (const [path, headline] of [["/en", /AI Solutions\s*for the AI Age/], ["/zh-hant", /為 AI 時代而設的\s*AI 方案/], ["/zh-hans", /为 AI 时代而设的\s*AI 方案/]] as const) {
       await page.goto(path);
-      await expect(page.locator("h1")).toBeVisible();
-      const steps = page.locator(".cine-hero .hero-ledger li");
-      await expect(steps).toHaveCount(4);
-      await expect(steps.nth(2)).toContainText(review);
-      await expect(steps.nth(2)).toHaveAttribute("data-role", "review");
+      await expect(page.locator("h1")).toContainText(headline);
+      await expect(page.locator(".c2-hero a[href^='mailto:business@fimmick.com']")).toBeVisible();
     }
   });
 
-  test("signature workflow: plays once when visible, pauses, steps by keyboard and shows all four", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.goto("/en");
-    await page.waitForLoadState("networkidle");
-    // Only the heading on screen: the stage must not start yet.
-    const play = page.locator(".sig__btn").first();
-    await expect(play).toHaveAttribute("aria-pressed", "false");
-    await page.locator(".sig__frames").scrollIntoViewIfNeeded();
-    await expect(play).toHaveAttribute("aria-pressed", "true");
-    await play.click();
-    await expect(play).toHaveAttribute("aria-pressed", "false");
-    const step = page.locator(".sig__step").nth(3);
-    await step.focus();
-    await page.keyboard.press("Enter");
-    await expect(step).toHaveAttribute("aria-current", "step");
-    await expect(page.locator(".sig__frame:not([hidden])")).toHaveCount(1);
-    await expect(page.locator(".sig__frame:not([hidden])")).toContainText("Exported with its record");
-    await page.getByRole("button", { name: "Show all four" }).click();
-    await expect(page.locator(".sig__frame:not([hidden])")).toHaveCount(4);
-  });
-
-  test("award styles win the cascade in the production bundle", async ({ page }) => {
-    // award-home.css overrides cinematic.css at equal specificity, so it must load after it (both are
-    // imported by the home route, in that order; 8.2.3). Importing award CSS from a second root layout
-    // would hoist it into the shared chunk (loaded first) and silently undo it.
+  test("the locked hero stylesheet is the one the home page uses", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en");
-    const styles = await page.evaluate(() => ({
-      displayScale: getComputedStyle(document.documentElement).getPropertyValue("--fs-cine"),
-      photoOverflow: getComputedStyle(document.querySelector(".photo")!).overflow,
-      heroOverflow: getComputedStyle(document.querySelector(".cine-hero")!).overflow,
-    }));
-    expect(styles.displayScale).toContain("5.9rem");
-    expect(styles.photoOverflow).toBe("clip");
-    expect(styles.heroOverflow).toBe("clip");
+    const overflow = await page.locator(".c2-hero").evaluate((el) => getComputedStyle(el).overflow);
+    expect(["clip", "hidden", "visible"]).toContain(overflow);
+    // Next hoists a preload beside the stylesheet. One stylesheet link is the locked sheet.
+    await expect(page.locator("link[rel='stylesheet'][href='/hero-c2.css']")).toHaveCount(1);
   });
 
   test("photographs are labelled as illustrative and described", async ({ page }) => {
-    for (const path of ["/en", "/zh-hant", "/en/industries/hospitality-travel"]) {
-      await page.goto(path);
-      const labelled = page.locator("figure.photo:has(.photo__label)");
-      expect(await labelled.count(), path).toBeGreaterThan(0);
-      const missingAlt = await page.locator("figure.photo img").evaluateAll((imgs) => imgs.filter((i) => i.getAttribute("alt") === null).length);
-      expect(missingAlt, path).toBe(0);
-    }
-    // File names are content-hashed (award pass 2, 6.6): take the homepage hero's 1536 AVIF from its srcset.
-    await page.goto("/en");
-    const srcset = await page.locator(".cine-hero__photo source[type='image/avif']").first().getAttribute("srcset");
-    const file = srcset!.split(",").map((s) => s.trim().split(" ")).find(([, w]) => w === "1536w")![0];
-    const hero = await (await page.request.get(file)).body();
-    expect(hero.length).toBeGreaterThan(10_000);
+    await page.goto("/en/industries/hospitality-travel");
+    const labelled = page.locator("figure.photo:has(.photo__label)");
+    expect(await labelled.count()).toBeGreaterThan(0);
+    const missingAlt = await page.locator("figure.photo img").evaluateAll((imgs) => imgs.filter((i) => i.getAttribute("alt") === null).length);
+    expect(missingAlt).toBe(0);
   });
 });

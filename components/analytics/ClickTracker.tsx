@@ -42,7 +42,7 @@ export function ClickTracker() {
         track("outbound_clicked", { kind: "link", host: url.hostname, placement: placement(link) });
         return;
       }
-      if (link.closest(".lang-switch")) {
+      if (link.closest(".lang-switch, .lang, .mm-lang")) {
         const to = LOCALE_PATH.exec(url.pathname)?.[1];
         const from = LOCALE_PATH.exec(window.location.pathname)?.[1];
         if (to && to !== from) track("locale_switched", { from, to });

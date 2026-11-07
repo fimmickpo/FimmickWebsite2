@@ -3,6 +3,8 @@ import "@/app/styles/diagrams.css";
 import "@/app/styles/examples.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
+import { v52SolutionIds } from "@/lib/v52/routes";
 import { href, t, type Locale, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
@@ -19,21 +21,25 @@ import { BeforeAfterBlock, CaseCards, EnquirySection, ExampleBlock, FlowStrip, I
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return localeSlugParams(solutions.map((s) => s.id));
+  return localeSlugParams([...solutions.map((s) => s.id), "property", "management"]);
 }
 
 const find = (slug: string) => solutions.find((s) => s.id === slug);
 
 export async function generateMetadata({ params }: SlugParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
-  const s = find((await params).slug);
+  const slug = (await params).slug;
+  if (v52SolutionIds[slug]) return v52Metadata(locale, v52SolutionIds[slug]);
+  const s = find(slug);
   if (!s) return {};
   return pageMetadata({ locale, path: paths.solution(s.id), title: t(s.seoTitle ?? s.name, locale), description: s.seoDescription ? t(s.seoDescription, locale) : `${t(s.job, locale)} ${t(s.deliverable, locale)}`, generatedImage: true });
 }
 
 export default async function SolutionPage({ params }: SlugParams) {
   const locale: Locale = await resolveLocale(params);
-  const s = find((await params).slug);
+  const slug = (await params).slug;
+  if (v52SolutionIds[slug]) return <V52Screen locale={locale} id={v52SolutionIds[slug]} />;
+  const s = find(slug);
   if (!s) notFound();
   const en = locale === "en";
   const contact = paths.contact({ intent: "configuration", solution: s.id as SolutionId });

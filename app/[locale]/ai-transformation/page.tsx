@@ -2,6 +2,7 @@
 import "@/app/styles/diagrams.css";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
@@ -29,12 +30,14 @@ const faqs = [
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
+  if (locale !== "zh-hans") return v52Metadata(locale, "ai-transformation");
   return pageMetadata({ locale, path: "/ai-transformation", title: t(copy.title, locale), description: t(copy.lead, locale) });
 }
 
 export default async function TransformationPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
-  const en = locale === "en";
+  if (locale !== "zh-hans") return <V52Screen locale={locale} id="ai-transformation" />;
+  const en = false;
   const internal = caseBySlug("fimmick-ai-native-operating-model")!;
   return (
     <>

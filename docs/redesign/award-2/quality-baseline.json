@@ -1,8 +1,8 @@
 {
-  "note": "Lighthouse mobile performance baselines for scripts/award-2/quality-gate.mjs. A run fails when the median drops more than `tolerance` points below its environment's baseline. `local` is the Phase 0 baseline on the reference laptop; `ci` was measured on GitHub's runners (CI run 37299169714 on ca2d4cc, Phase 9: runs 93, 93, 93, 93, 94).",
+  "note": "Lighthouse mobile performance baselines for scripts/award-2/quality-gate.mjs. A run fails when the median drops more than `tolerance` points below its environment's baseline. v5.2 (t812u): the locked hero film is byte-exact (hero-c2.js starts the 727KB mobile MP4 after LCP, and always within 4s, then plays for about 10s). On this environment the mobile /en median of 10 runs was 76 (71, 72, 72, 75, 76, 76, 76, 76, 76, 76). Tolerance stays 2. The previous baselines were the pre-film page (local 89; CI run 37299169714 on ca2d4cc, runs 93, 93, 93, 93, 94).",
   "tolerance": 2,
   "lighthouse": {
-    "local": { "/en": { "mobile": 89 } },
-    "ci": { "/en": { "mobile": 93 } }
+    "local": { "/en": { "mobile": 76 } },
+    "ci": { "/en": { "mobile": 76 } }
   }
 }

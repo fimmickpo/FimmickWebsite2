@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
 import { locales, t, zh } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
@@ -17,6 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const { legal } = await params;
+  if (locale !== "zh-hans" && policies.some((x) => x.id === legal)) return v52Metadata(locale, legal);
   const p = policies.find((x) => x.id === legal);
   if (!p) return {};
   return pageMetadata({ locale, path: `/${p.id}`, title: t(p.title, locale), description: `${p.sections[0].body[0]} Last updated ${p.updated}.` });
@@ -25,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PolicyPage({ params }: Props) {
   const locale = await resolveLocale(params);
   const { legal } = await params;
+  if (locale !== "zh-hans" && policies.some((x) => x.id === legal)) return <V52Screen locale={locale} id={legal} />;
   const p = policies.find((x) => x.id === legal);
   if (!p) notFound();
   const en = locale === "en";

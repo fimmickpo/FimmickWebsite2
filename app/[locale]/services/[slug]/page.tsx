@@ -3,6 +3,8 @@ import "@/app/styles/diagrams.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
+import { v52ServiceIds } from "@/lib/v52/routes";
 import { href, t, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
@@ -27,14 +29,18 @@ const find = (slug: string) => detailServices.find((s) => s.id === slug);
 
 export async function generateMetadata({ params }: SlugParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
-  const s = find((await params).slug);
+  const slug = (await params).slug;
+  if (locale !== "zh-hans" && v52ServiceIds[slug]) return v52Metadata(locale, v52ServiceIds[slug]);
+  const s = find(slug);
   if (!s) return {};
   return pageMetadata({ locale, path: paths.service(s.id), title: t(s.seoTitle ?? s.name, locale), description: s.seoDescription ? t(s.seoDescription, locale) : `${t(s.summary, locale)} ${t(s.problem, locale)}`, generatedImage: true });
 }
 
 export default async function ServicePage({ params }: SlugParams) {
   const locale = await resolveLocale(params);
-  const s = find((await params).slug);
+  const slug = (await params).slug;
+  if (locale !== "zh-hans" && v52ServiceIds[slug]) return <V52Screen locale={locale} id={v52ServiceIds[slug]} />;
+  const s = find(slug);
   if (!s) notFound();
   const en = locale === "en";
   const objective = objectives.find((o) => o.id === s.objective)!;

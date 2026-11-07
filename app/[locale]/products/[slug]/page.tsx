@@ -4,6 +4,9 @@ import "@/app/styles/examples.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
+import { v52Description, v52Doc } from "@/lib/v52/catalog";
+import { v52ProductIds } from "@/lib/v52/routes";
 import { href, t, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
@@ -17,21 +20,38 @@ import { CaseCards, EnquirySection, ExampleBlock, FlowStrip, IndustryCards, Rela
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return localeSlugParams(products.map((p) => productSlug(p.id)));
+  return localeSlugParams([...products.map((p) => productSlug(p.id)), "aip", "property-tools"]);
 }
 
 const find = (slug: string) => products.find((p) => productSlug(p.id) === slug);
 
 export async function generateMetadata({ params }: SlugParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
-  const p = find((await params).slug);
+  const slug = (await params).slug;
+  const v52 = v52ProductIds[slug];
+  if (v52 && !(locale === "zh-hans" && slug === "creativemax")) {
+    // /products/creativemax renders the platform page (CreativeAIMax OS is a section). The title stays distinct.
+    if (slug === "creativemax") {
+      return pageMetadata({
+        locale,
+        path: paths.product("creativemax"),
+        title: "FIMMICK CreativeAIMax OS — FIMMICK AI Platform",
+        description: v52Description(v52Doc(locale, v52)),
+      });
+    }
+    return v52Metadata(locale, v52);
+  }
+  const p = find(slug);
   if (!p) return {};
   return pageMetadata({ locale, path: paths.product(p.id), title: p.seoTitle ? t(p.seoTitle, locale) : `${p.name} — ${t(p.descriptor, locale)}`, description: t(p.seoDescription ?? p.summary, locale) });
 }
 
 export default async function ProductPage({ params }: SlugParams) {
   const locale = await resolveLocale(params);
-  const p = find((await params).slug);
+  const slug = (await params).slug;
+  const v52 = v52ProductIds[slug];
+  if (v52 && !(locale === "zh-hans" && slug === "creativemax")) return <V52Screen locale={locale} id={v52} />;
+  const p = find(slug);
   if (!p) notFound();
   const en = locale === "en";
   const solution = solutionById(p.solution);
