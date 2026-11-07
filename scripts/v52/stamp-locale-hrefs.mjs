@@ -33,10 +33,21 @@ function pagePath(file) {
   return "/" + without;
 }
 
+function hrefs(block) {
+  return [...block.matchAll(/href="([^"]*)"/g)].map((m) => {
+    try { return decodeURIComponent(m[1]); } catch { return m[1]; }
+  }).join(" ");
+}
+
 function stamp(html, pathname) {
   let next = html;
-  if (html.includes('<nav class="lang"')) next = next.replace(/<nav class="lang"[\s\S]*?<\/nav>/, nav("lang", pathname));
-  if (html.includes('<nav class="mm-lang"')) next = next.replace(/<nav class="mm-lang"[\s\S]*?<\/nav>/, nav("mm-lang", pathname));
+  for (const className of ["lang", "mm-lang"]) {
+    const pattern = new RegExp(`<nav class="${className}"[\\s\\S]*?<\\/nav>`);
+    const existing = next.match(pattern);
+    const generated = nav(className, pathname);
+    if (!existing || hrefs(existing[0]) === hrefs(generated)) continue;
+    next = next.replace(pattern, generated);
+  }
   return next;
 }
 
