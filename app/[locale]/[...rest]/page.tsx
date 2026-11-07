@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { publishPageParams } from "@/lib/v52/server-pathname";
 
 /**
  * Catch-all for unknown paths inside a locale (including unknown slugs, which the slug routes'
@@ -8,6 +9,7 @@ import { notFound } from "next/navigation";
  */
 export const dynamicParams = true;
 
-export default function LocaleCatchAll(): never {
+export default async function LocaleCatchAll({ params }: { params: Promise<{ locale: string; rest?: string[] }> }): Promise<never> {
+  publishPageParams(await params);
   notFound();
 }

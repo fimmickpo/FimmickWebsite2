@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { v52Chrome, v52Doc, v52Route } from "@/lib/v52/catalog";
 import { applyLocaleNav, localeSwitchHref, localeSwitchNav } from "@/lib/v52/locale-switch";
+import { pathnameFromRoute } from "@/lib/v52/server-pathname";
 
 const locked = {
   enSl: "A social listening platform we run for you. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections.",
@@ -128,6 +129,14 @@ describe("t839s3994 public fields", () => {
     expect(v52Doc("en", "products").main).toContain("待確認：產品範圍尚未核實");
     expect(v52Doc("en", "products/property-tools").main).toContain("Property tools within AI Ops — monitor work, review decisions.");
     expect(v52Doc("en", "products/property-tools").main).toContain("待確認：new-client availability");
+  });
+
+  it("fills a route template without a client pathname", () => {
+    expect(pathnameFromRoute("/[locale]", { locale: "en" })).toBe("/en");
+    expect(pathnameFromRoute("/[locale]/contact", { locale: "zh-hant" })).toBe("/zh-hant/contact");
+    expect(pathnameFromRoute("/[locale]/products/[slug]", { locale: "en", slug: "geo" })).toBe("/en/products/geo");
+    expect(pathnameFromRoute("/[locale]/knowledge-hub/category/[category]", { locale: "en", category: "Career Tips" })).toBe("/en/knowledge-hub/category/Career Tips");
+    expect(pathnameFromRoute("/[locale]/[...rest]", { locale: "zh-hans", rest: ["a", "b"] })).toBe("/zh-hans/a/b");
   });
 
   it("builds a real three-locale switch for the current path", () => {

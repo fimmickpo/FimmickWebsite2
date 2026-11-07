@@ -3,7 +3,7 @@
  * The links are already written by the server render (LocaleChrome). This pass
  * repeats the same markup for the local and CI trees. Vercel runs `next build`
  * and does not run this file; the prerendered HTML is the served source.
- * JavaScript still adds the query and hash on click.
+ * The browser does not replace the header. It only updates the existing anchors when a query, hash, or client navigation changes the URL.
  */
 import fs from "node:fs";
 import path from "node:path";

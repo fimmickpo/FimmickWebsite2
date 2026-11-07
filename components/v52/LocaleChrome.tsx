@@ -1,14 +1,11 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import { applyLocaleNav } from "@/lib/v52/locale-switch";
+import { serverPathname } from "@/lib/v52/server-pathname";
 
 /**
- * The catalog chrome is one string per locale, so its language links cannot name the page.
- * This renders those two navs during the server pass from the request pathname, which is
- * what the static HTML contains. No click handler is required for the three hrefs.
+ * Server-rendered header. The browser does not hydrate this markup or replace it.
+ * Query, hash, and in-app route changes update the existing anchors in ChromeBehavior.
  */
-export function LocaleChrome({ html }: { html: string }) {
-  const pathname = usePathname() || "/en";
+export async function LocaleChrome({ html }: { html: string }) {
+  const pathname = await serverPathname();
   return <div className="v52-chrome" dangerouslySetInnerHTML={{ __html: applyLocaleNav(html, pathname) }} />;
 }
