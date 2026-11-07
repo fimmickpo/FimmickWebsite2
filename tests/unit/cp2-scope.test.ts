@@ -1,7 +1,10 @@
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { v52Catalog, v52Doc } from "@/lib/v52/catalog";
+import { v52Chrome } from "@/lib/v52/catalog";
+import { notFoundChrome, notFoundChromeHtml } from "@/lib/v52/not-found-chrome";
 import { NOT_FOUND_FONT_ROBOTO, notFoundDocument } from "@/lib/v52/not-found-document";
 import { localeSheetNames, localeSheetsCss, prefixlessSheetNames, prefixlessSheetsCss } from "@/lib/v52/not-found-styles";
 import { localeSwitchHref } from "@/lib/v52/locale-switch";
@@ -105,6 +108,19 @@ describe("visible locale 404 document", () => {
       expect(html).toContain(`--font-roboto:${NOT_FOUND_FONT_ROBOTO}`);
       expect(html).not.toMatch(/--font-roboto:\s*var\(/);
     }
+  });
+
+  it("uses the catalog chrome bytes without importing the catalog loader", () => {
+    for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
+      expect(notFoundChromeHtml[locale]).toBe(v52Catalog().chrome[locale]);
+      expect(notFoundChrome(locale)).toEqual(v52Chrome(locale));
+    }
+    expect(readFileSync("lib/v52/not-found-document.ts", "utf8")).not.toContain("v52/catalog");
+    const closure = spawnSync(process.execPath, ["scripts/v52/prove-404-closure.mjs"], {
+      encoding: "utf8",
+      env: { ...process.env, CLOSURE_SOURCE_ONLY: "1" },
+    });
+    expect(closure.status, closure.stdout + closure.stderr).toBe(0);
   });
 
   it("inlines the original stylesheets and does not read them at runtime", () => {

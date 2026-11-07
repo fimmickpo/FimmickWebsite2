@@ -1,6 +1,6 @@
 import { zh, type Locale } from "@/lib/i18n";
 import { notFoundCss } from "@/components/shell/not-found-css";
-import { v52Chrome } from "@/lib/v52/catalog";
+import { notFoundChrome } from "@/lib/v52/not-found-chrome";
 import { applyLocaleNav, localeSwitchNav } from "@/lib/v52/locale-switch";
 import { localeSheetsCss, prefixlessSheetsCss } from "@/lib/v52/not-found-styles";
 
@@ -83,7 +83,7 @@ function prefixlessBody() {
 export function notFoundDocument(pathname: string) {
   const locale = localeOfPath(pathname);
   const shell: Locale = locale ?? "en";
-  const chrome = v52Chrome(shell);
+  const chrome = notFoundChrome(shell);
   const header = locale
     ? applyLocaleNav(chrome.header, pathname)
     : chrome.header.replace(/<nav class="lang"[\s\S]*?<\/nav>/, homeNav("lang")).replace(/<nav class="mm-lang"[\s\S]*?<\/nav>/, homeNav("mm-lang"));
