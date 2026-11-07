@@ -9,6 +9,7 @@ import {
   HANS_META_FIELDS,
   HANS_META_PAGES,
   LOCALE_404_CASES,
+  decodeEntities,
   extractPublicMeta,
   loadMetadataAllowlist,
   localeOf,
@@ -19,10 +20,20 @@ import {
 export const baselinePath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/known-baseline.json");
 export const expectedRoutesPath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/expected-routes.json");
 export const metaOverridePath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/kh-meta-overrides.json");
+export const khProvenancePath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/kh-fallback-provenance.json");
 export const articleIndexPath = path.join(repoRoot, "content/legacy/article-index.json");
 
 export const KH_NOTICE = "此文章没有简体中文版本";
 export const CANONICAL_ORIGIN = "https://www.fimmick.com";
+/** Fields an authorized override may name. Anything else is an unauthorized field. */
+export const KH_OVERRIDE_FIELDS = ["title", "meta_desc", "og:title", "og:description", "twitter:title", "twitter:description"];
+/** Shared copies checked even after a debt row is removed. 38 articles × these four fields = 152. */
+export const KH_SHARED_FIELDS = ["og:title", "og:description", "twitter:title", "twitter:description"];
+/**
+ * Fallback titles with no Traditional-character debt row. They stay source-pinned.
+ * This list is not an apply set and it does not add the 225 candidates.
+ */
+export const KH_TITLE_HOLDS = ["instagram-ban", "instagram-likes-tips", "generate-instagram-lead"];
 const BRAND_SUFFIX = " | FIMMICK";
 
 const DATA_ISSUE_SLUGS = [
@@ -141,23 +152,208 @@ export function loadMetaOverrides(file = metaOverridePath) {
   const failures = [];
   if (typeof doc.applyAuthorized !== "boolean") failures.push("kh metadata override applyAuthorized must be boolean");
   if (doc.applyAuthorized === true) {
+    const selectors = new Set();
+    const fields = new Set();
     for (const entry of entries) {
-      const pinned = entry.route && entry.field && entry.selector && entry.literal && Number.isInteger(entry.count) && entry.count >= 1 && entry.oldHash && typeof entry.newValue === "string";
-      if (!pinned || entry.route === "*" || String(entry.route).includes("*")) failures.push(`kh metadata override ${entry.route || "?"} ${entry.field || "?"} is not a pinned literal/selector/count/oldHash/newValue`);
+      const expectedCount = Number.isInteger(entry.expectedCount) ? entry.expectedCount : entry.count;
+      const countAgrees = entry.count == null || entry.expectedCount == null || entry.count === entry.expectedCount;
+      const pinned = entry.route && KH_OVERRIDE_FIELDS.includes(entry.field) && entry.selector && typeof entry.before === "string" && entry.oldHash && typeof entry.literal === "string" && entry.newHash && Number.isInteger(expectedCount) && expectedCount >= 1 && countAgrees;
+      const key = `${entry.route}\t${entry.selector || ""}`;
+      const fieldKey = `${entry.route}\t${entry.field || ""}`;
+      if (!pinned || entry.route === "*" || String(entry.route).includes("*") || selectors.has(key) || fields.has(fieldKey)) {
+        failures.push(`kh metadata override ${entry.route || "?"} ${entry.field || "?"} is not a unique route/selector/expectedCount/before/oldHash/literal/newHash`);
+      }
+      selectors.add(key);
+      fields.add(fieldKey);
     }
   }
   return { applyAuthorized: doc.applyAuthorized === true, entries, failures };
 }
 
-function pinnedOverride(overrides, route, field, oldHash) {
-  if (!overrides?.applyAuthorized) return null;
-  const hits = overrides.entries.filter((entry) => entry.route === route && entry.field === field);
-  if (!hits.length) return null;
-  if (hits.length !== 1) return { invalid: true };
-  const hit = hits[0];
-  const pinned = hit.selector && hit.literal && Number.isInteger(hit.count) && hit.count >= 1 && hit.oldHash && typeof hit.newValue === "string";
-  if (!pinned || hit.oldHash !== oldHash) return { invalid: true };
-  return { hit };
+function normText(text) {
+  return decodeEntities(String(text || "")).replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function plainInline(text) {
+  return normText(String(text || "").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1"));
+}
+
+/** Selector match texts. null means the selector is not enforceable, so the caller fails closed. */
+export function selectorTexts(html, selector) {
+  const sel = String(selector || "").replace(/\s+/g, "").replace(/["']/g, "");
+  if (!sel) return [];
+  if (sel === "head>title" || sel === "title") return [...html.matchAll(/<title>([\s\S]*?)<\/title>/gi)].map((match) => normText(match[1]));
+  if (sel === "h1") return [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((match) => normText(match[1].replace(/<[^>]+>/g, " ")));
+  const meta = sel.match(/^meta\[(?:name|property)=([^[\]]+)\]$/);
+  if (!meta) return null;
+  const want = meta[1].toLowerCase();
+  const tags = html.match(/<meta\b[^>]*>/gi) || [];
+  const found = [];
+  for (const tag of tags) {
+    const attr = tag.match(/\b(?:name|property)=["']?([^"'\s>]+)/i)?.[1]?.toLowerCase() || "";
+    if (attr !== want) continue;
+    found.push(normText(tag.match(/\bcontent=["']([^"']*)["']/i)?.[1] || ""));
+  }
+  return found;
+}
+
+function sourceProvenance(index, route, field) {
+  const slug = String(route || "").split("/").filter(Boolean).pop() || "";
+  const found = hansArticleSource(index, slug);
+  if (!found?.meta) return { slug, missing: true };
+  return { slug, found, value: expectedEmittedValue(found.meta, field) };
+}
+
+function titleHoldField(slug, field) {
+  return KH_TITLE_HOLDS.includes(slug) && (field === "title" || String(field || "").endsWith("title"));
+}
+
+/** One authorized pin. Returns only the first target failure so a negative can name its reason. */
+export function overridePinFailures(entry, page, sourceValue) {
+  const id = `${entry.route || "?"} ${entry.field || "?"}`;
+  const slug = String(entry.route || "").split("/").filter(Boolean).pop() || "";
+  if (!KH_OVERRIDE_FIELDS.includes(entry.field)) return [`unauthorized field ${id}`];
+  if (titleHoldField(slug, entry.field)) return [`title hold ${slug} ${entry.field}`];
+  if (!entry.selector) return [`missing selector ${id}`];
+  if (sourceValue == null) return [`old-value provenance unavailable ${id}`];
+  const before = entry.before;
+  if (before !== sourceValue || entry.oldHash !== sha256(sourceValue) || entry.oldHash !== sha256(String(before ?? ""))) return [`wrong oldHash ${id}`];
+  const expectedCount = Number.isInteger(entry.expectedCount) ? entry.expectedCount : entry.count;
+  if (!Number.isInteger(expectedCount) || expectedCount < 1) return [`missing expected count ${id}`];
+  if (entry.count != null && entry.expectedCount != null && entry.count !== entry.expectedCount) return [`count ${entry.expectedCount} != ${entry.count} ${id}`];
+  if (!page) return [`missing selector ${entry.route} ${entry.selector}`];
+  const matches = selectorTexts(page.html, entry.selector);
+  if (matches == null) return [`selector not enforceable ${entry.route} ${entry.selector}`];
+  if (matches.length === 0) return [`missing selector ${entry.route} ${entry.selector}`];
+  if (matches.length > expectedCount) return [`extra occurrence ${entry.route} ${entry.selector}`];
+  if (matches.length !== expectedCount) return [`count ${expectedCount} != ${matches.length} ${id}`];
+  if (typeof entry.literal !== "string" || entry.newHash !== sha256(entry.literal)) return [`literal candidate ${id}`];
+  if (entry.newValue != null && entry.newValue !== entry.literal) return [`literal candidate != newValue ${id}`];
+  if (matches.some((text) => text !== entry.literal)) return [`literal candidate != selector text ${id}`];
+  return [];
+}
+
+export function khBodySha256(blocks) {
+  return sha256(JSON.stringify(blocks));
+}
+
+export function visibleBodyStrings(blocks) {
+  let body = Array.isArray(blocks) ? blocks.slice() : [];
+  const heading = (block, text) => block?.t === "h" && String(block.x || "").trim() === text;
+  if (body.length >= 4 && heading(body[body.length - 4], "About FIMMICK") && heading(body[body.length - 2], "Get Started")) body = body.slice(0, -4);
+  const strings = [];
+  for (let i = 0; i < body.length; i += 1) {
+    const block = body[i];
+    const next = body[i + 1];
+    if (block?.t === "p" && /^explore further\s*[:：]?\s*$/i.test(String(block.x || "").trim()) && next && next.t !== "ul") {
+      i += 1;
+      const after = body[i + 1];
+      if (after?.t === "p" && /^[?？]$/.test(String(after.x || "").trim())) i += 1;
+      continue;
+    }
+    if (block?.t === "ul") strings.push(...(block.items || []).map(plainInline).filter((item) => item.length >= 12));
+    else if (block?.x) {
+      const text = plainInline(block.x);
+      if (text.length >= 12) strings.push(text);
+    }
+  }
+  return strings;
+}
+
+function readArticleBodies(locale) {
+  const file = path.join(repoRoot, "content/legacy", `articles-${locale}.json`);
+  if (!fs.existsSync(file)) return null;
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+}
+
+function pagePlain(html) {
+  const prose = html.match(/<div\b[^>]*class="[^"]*\bprose\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+  const source = prose ? prose[1] : html;
+  return normText(source.replace(/<[^>]+>/g, " "));
+}
+
+/**
+ * Body hash, notice, canonical, and the 152 shared targets.
+ * Debt rows are not an input. Missing source provenance fails closed.
+ */
+export function checkKhSourceProtection(pages, index, options = {}) {
+  const failures = [];
+  const byRoute = new Map(pages.filter((page) => page.route?.startsWith("/zh-hans/")).map((page) => [page.route, page]));
+  const articles = [];
+  for (const item of index) {
+    const found = hansArticleSource(index, item.slug);
+    if (!found || found.hasZhHans) continue;
+    if (!found.meta) {
+      failures.push(`old-value provenance unavailable ${item.slug}`);
+      continue;
+    }
+    articles.push({ slug: item.slug, found });
+  }
+  if (articles.length !== 38) failures.push(`fallback article count ${articles.length} != 38`);
+  const pins = options.pins || (fs.existsSync(khProvenancePath) ? JSON.parse(fs.readFileSync(khProvenancePath, "utf8")) : null);
+  if (!pins?.bodies) failures.push("body hash pin unavailable");
+  const holds = pins?.titleHolds || [];
+  if (holds.length !== KH_TITLE_HOLDS.length || KH_TITLE_HOLDS.some((slug) => !holds.includes(slug))) failures.push("title holds changed");
+  const bodiesByLocale = new Map();
+  const readBodies = options.readBodies || ((locale) => {
+    if (!bodiesByLocale.has(locale)) bodiesByLocale.set(locale, readArticleBodies(locale));
+    return bodiesByLocale.get(locale);
+  });
+  let shared = 0;
+  for (const article of articles) {
+    const route = `/zh-hans/knowledge-hub/${article.slug}`;
+    const page = byRoute.get(route);
+    const source = article.found.source;
+    const stored = readBodies(source);
+    const blocks = stored ? stored[article.slug] : null;
+    const pin = pins?.bodies?.[article.slug];
+    if (!stored || !Array.isArray(blocks)) failures.push(`body provenance unavailable ${article.slug}`);
+    else if (!pin?.bodySha256) failures.push(`body hash pin unavailable ${article.slug}`);
+    else if (pin.source !== source || pin.bodySha256 !== khBodySha256(blocks)) failures.push(`body hash ${article.slug}`);
+    if (!page) {
+      failures.push(`fallback page missing ${route}`);
+      continue;
+    }
+    if (!pageNotice(page)) failures.push(`missing notice ${route}`);
+    const meta = extractPublicMeta(page.html);
+    const canonical = `${CANONICAL_ORIGIN}/${source}/knowledge-hub/${article.slug}`;
+    if (meta.canonical !== canonical) failures.push(`canonical ${route} ${meta.canonical || "missing"} != ${canonical}`);
+    if (Array.isArray(blocks)) {
+      const plain = pagePlain(page.html);
+      for (const text of visibleBodyStrings(blocks)) {
+        if (!plain.includes(text)) {
+          failures.push(`body text missing ${article.slug}`);
+          break;
+        }
+      }
+    }
+    for (const field of KH_SHARED_FIELDS) {
+      shared += 1;
+      const value = expectedEmittedValue(article.found.meta, field);
+      if (typeof value !== "string" || !value) {
+        failures.push(`old-value provenance unavailable ${route} ${field}`);
+        continue;
+      }
+      const hit = options.overrides?.applyAuthorized ? (options.overrides.entries || []).find((entry) => entry.route === route && entry.field === field) : null;
+      if (hit && titleHoldField(article.slug, field)) {
+        failures.push(`title hold ${article.slug} ${field}`);
+        if ((meta[field] || "") !== value) failures.push(`shared target ${route} ${field}`);
+        continue;
+      }
+      if (hit) {
+        const pinFailures = overridePinFailures(hit, page, value);
+        if (pinFailures.length) {
+          failures.push(...pinFailures);
+          continue;
+        }
+        if ((meta[field] || "") !== hit.literal) failures.push(`shared target ${route} ${field}`);
+        continue;
+      }
+      if ((meta[field] || "") !== value) failures.push(`shared target ${route} ${field}`);
+    }
+  }
+  if (shared !== 152) failures.push(`shared target count ${shared} != 152`);
+  return failures;
 }
 
 export function loadExpectedRoutes(file = expectedRoutesPath) {
@@ -199,6 +395,23 @@ export function checkPinnedMeta(pages, entries, index, overrides = null) {
   const byRoute = new Map();
   for (const page of pages) if (page.route.startsWith("/zh-hans/")) byRoute.set(page.route, page);
   const handled = new Set();
+  const overrideByKey = new Map();
+  if (policy.applyAuthorized) {
+    const selectors = new Set();
+    const fields = new Set();
+    for (const hit of policy.entries || []) {
+      const selectorKey = `${hit.route}\t${hit.selector || ""}`;
+      const fieldKey = `${hit.route}\t${hit.field || ""}`;
+      if (selectors.has(selectorKey) || fields.has(fieldKey)) failures.push(`duplicate route/selector ${hit.route} ${hit.selector || hit.field}`);
+      selectors.add(selectorKey);
+      fields.add(fieldKey);
+      const source = sourceProvenance(index, hit.route, hit.field);
+      const pinFailures = overridePinFailures(hit, byRoute.get(hit.route), source.missing ? null : source.value);
+      failures.push(...pinFailures);
+      overrideByKey.set(fieldKey, { hit, pinFailures });
+      if (!pinFailures.length) handled.add(fieldKey);
+    }
+  }
   for (const entry of entries.filter((item) => item.kind === "kh-fallback" || item.kind === "kh-social")) {
     const page = byRoute.get(entry.route);
     if (!page) {
@@ -215,28 +428,23 @@ export function checkPinnedMeta(pages, entries, index, overrides = null) {
     if (!pageNotice(page)) failures.push(`${entry.id} missing notice ${KH_NOTICE}`);
     const meta = extractPublicMeta(page.html);
     const emitted = meta[entry.field] ?? "";
-    const override = pinnedOverride(policy, entry.route, entry.field, entry.valueSha256);
-    if (override?.invalid) failures.push(`${entry.id} metadata override is not a pinned literal/selector/count/oldHash/newValue`);
-    const expected = override?.hit ? override.hit.newValue : expectedEmittedValue(found.meta, entry.field);
-    if (emitted !== expected) failures.push(`${entry.id} meta != ${override?.hit ? "pinned new value" : "source field"}`);
-    if (sha256(emitted) !== entry.valueSha256) failures.push(`${entry.id} value hash drifted`);
+    const key = `${entry.route}\t${entry.field}`;
+    const override = policy.applyAuthorized ? overrideByKey.get(key) : null;
+    if (!override) {
+      const expected = expectedEmittedValue(found.meta, entry.field);
+      if (emitted !== expected) failures.push(`${entry.id} meta != source field`);
+      if (sha256(emitted) !== entry.valueSha256) failures.push(`${entry.id} value hash drifted`);
+    } else if (!override.pinFailures.length) {
+      if (emitted !== override.hit.literal) failures.push(`${entry.id} literal candidate != emitted`);
+      if (sha256(emitted) !== override.hit.newHash) failures.push(`${entry.id} newHash != emitted`);
+    }
     if (meta.canonical !== entry.canonical) failures.push(`${entry.id} canonical ${meta.canonical || "missing"} != ${entry.canonical}`);
     const sourceRecord = sourceRecordId(slug, found.source, entry.field);
     if (entry.sourceRecord !== sourceRecord) failures.push(`${entry.id} source record ${entry.sourceRecord} != ${sourceRecord}`);
     const issue = dataIssueFor(slug, found.source);
     if (Boolean(entry.dataIssue) !== Boolean(issue)) failures.push(`${entry.id} data-issue annotation drifted`);
     if (issue && entry.verifiedEnglish !== false) failures.push(`${entry.id} presents /en as verified English`);
-    handled.add(`${entry.route}\t${entry.field}`);
-  }
-  if (policy.applyAuthorized) {
-    for (const hit of policy.entries) {
-      const key = `${hit.route}\t${hit.field}`;
-      if (handled.has(key)) continue;
-      const page = byRoute.get(hit.route);
-      const emitted = page ? (extractPublicMeta(page.html)[hit.field] ?? "") : "";
-      if (!page || emitted !== hit.newValue) failures.push(`override ${hit.route} ${hit.field} emitted != pinned newValue`);
-      else handled.add(key);
-    }
+    handled.add(key);
   }
   for (const entry of entries.filter((item) => item.kind === "m20-social")) {
     const page = byRoute.get(entry.route);

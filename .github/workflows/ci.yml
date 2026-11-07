@@ -103,7 +103,15 @@ jobs:
         if: always()
         run: |
           mkdir -p cp1b-inventory
-          find cp1b-inventory -type f ! -name SHA256SUMS -printf '%P\n' | sort | while read -r file; do sha256sum "cp1b-inventory/$file"; done > cp1b-inventory/SHA256SUMS
+          find cp1b-inventory -type f ! -name SHA256SUMS ! -name layer1-archive.tar -printf '%P\n' | sort | while read -r file; do sha256sum "cp1b-inventory/$file"; done > cp1b-inventory/SHA256SUMS
+          files=()
+          for f in layer1-production.json layer1-review.json build-production.json build-review.json SHA256SUMS; do
+            [ -f "cp1b-inventory/$f" ] && files+=("$f")
+          done
+          if [ "${#files[@]}" -gt 0 ]; then
+            tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner -cf cp1b-inventory/layer1-archive.tar -C cp1b-inventory "${files[@]}"
+            echo "layer1-archive bytes=$(wc -c < cp1b-inventory/layer1-archive.tar) sha256=$(sha256sum cp1b-inventory/layer1-archive.tar)"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

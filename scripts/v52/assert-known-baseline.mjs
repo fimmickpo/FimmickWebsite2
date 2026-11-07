@@ -27,6 +27,7 @@ import {
 import {
   checkExpectedRoutes,
   checkMarkerInventory,
+  checkKhSourceProtection,
   checkPinnedMeta,
   checkRaw404Inventory,
   loadArticleIndex,
@@ -62,6 +63,7 @@ if (part === "html" || part === "all") {
     const index = loadArticleIndex();
     pinned = checkPinnedMeta(pages, baseline.entries, index);
     failures.push(...pinned);
+    failures.push(...checkKhSourceProtection(pages, index, { overrides }));
     const skipKeys = new Set(baseline.entries.filter((entry) => entry.kind === "kh-fallback").map((entry) => `${entry.route}\t${entry.field}`));
     const allow = loadMetadataAllowlist();
     hans = checkHansMetadata(pages, allow.entries, { skipKeys });

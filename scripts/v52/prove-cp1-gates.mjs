@@ -34,16 +34,21 @@ import {
 } from "./cp1-lib.mjs";
 import {
   baselineShapeFailures,
+  CANONICAL_ORIGIN,
+  KH_SHARED_FIELDS,
   checkExpectedRoutes,
+  checkKhSourceProtection,
   checkMarkerInventory,
   checkPinnedMeta,
   checkRaw404Inventory,
   dataIssueFor,
   expectedEmittedValue,
   hansArticleSource,
+  loadArticleIndex,
   loadBaseline,
   loadMetaOverrides,
   sha256,
+  visibleBodyStrings,
 } from "./cp1b-lib.mjs";
 import { spawnGroup } from "./server-group.mjs";
 
@@ -324,6 +329,16 @@ function proveDebtBurnDown() {
   if (staleUnrelated.length) fail(`resolved KHM row still listed also failed for an unrelated reason: ${staleUnrelated.join(" | ")}`);
   log(`FAIL resolved KHM row still listed: ${other.id} meta != source field`);
   mustFail("social title hold removed while the value remains", checkPinnedMeta([holdPage], [hold], index));
+  const bareHold = holdPage.html.replace(/<meta property="[^"]+" content="[^"]*"\/>/g, "");
+  const noNotice = { ...holdPage, html: bareHold.replace("此文章没有简体中文版本，以下以原文显示。", "正文") };
+  mustFailOnly("KHM-041 notice removed", checkPinnedMeta([noNotice], [hold], index), "KHM-041 missing notice 此文章没有简体中文版本");
+  const wrongCanonical = { ...holdPage, html: bareHold.replace(hold.canonical, "https://www.fimmick.com/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips") };
+  mustFailOnly("KHM-041 canonical mutated", checkPinnedMeta([wrongCanonical], [hold], index), "KHM-041 canonical");
+  const driftedTitle = page(hold, "另一标题");
+  const drifted = checkPinnedMeta([driftedTitle], [hold], index);
+  if (!drifted.includes("KHM-041 meta != source field")) fail(`KHM-041 source drift did not fail: ${drifted.join(" | ") || "no failures"}`);
+  if (drifted.some((line) => !line.startsWith("KHM-041 meta != source field") && !line.startsWith("KHM-041 value hash drifted"))) fail(`KHM-041 source drift failed for an unrelated reason: ${drifted.join(" | ")}`);
+  log("FAIL KHM-041 source drift");
   const unauthorized = { applyAuthorized: false, entries: [{ route: hold.route, field: "title", selector: "title", literal: hold.value, count: 1, oldHash: hold.valueSha256, newValue: "简体新标题" }], failures: [] };
   mustFail("unauthorized override does not replace source equality", checkPinnedMeta([page(hold, "简体新标题", socialTitles)], [hold, ...socialTitles], index, unauthorized));
   const incomplete = { applyAuthorized: true, entries: [{ route: hold.route, field: "title", newValue: "简体新标题", oldHash: hold.valueSha256 }], failures: [] };
@@ -344,6 +359,105 @@ function proveDebtBurnDown() {
   mustFailOnly("resolved 404 row still listed", checkRaw404Inventory(resolvedProbe, [{ id: "404-07", kind: "raw-404", path: "/x", failures: ["heading missing"] }]), "resolved 404 still listed 404-07");
   if (baselineShapeFailures([hold]).some((line) => line.includes("!= 73"))) fail("one remaining KHM row was measured against 73");
   log("PASS debt burn-down keeps probes and rejects stale rows");
+}
+
+function proveOverrideEnforcement() {
+  const index = loadArticleIndexSafe();
+  const found = hansArticleSource(index, "instagram-algorithm-tips");
+  const route = "/zh-hans/knowledge-hub/instagram-algorithm-tips";
+  const before = expectedEmittedValue(found.meta, "title");
+  const literal = "简体新标题";
+  const canonical = `${CANONICAL_ORIGIN}/${found.source}/knowledge-hub/instagram-algorithm-tips`;
+  const html = (title) => `<html lang="zh-Hans"><head>${title}<link rel="canonical" href="${canonical}"/></head><body><main><p>此文章没有简体中文版本，以下以原文显示。</p></main></body></html>`;
+  const goodHtml = html(`<title>${literal}</title>`);
+  const page = { route, html: goodHtml };
+  const pin = {
+    route,
+    field: "title",
+    selector: "head > title",
+    expectedCount: 1,
+    before,
+    oldHash: sha256(before),
+    literal,
+    newHash: sha256(literal),
+    newValue: literal,
+  };
+  const policy = (entry) => ({ applyAuthorized: true, entries: [entry], failures: [] });
+  const debt = [{
+    id: "KHM-042",
+    kind: "kh-fallback",
+    httpClass: "2xx",
+    route,
+    field: "title",
+    value: before,
+    valueSha256: sha256(before),
+    sourceRecord: `content/legacy/article-index.json#instagram-algorithm-tips/${found.source}/title`,
+    canonical,
+    owner: "Fiona",
+    resolvingCp: "CP2",
+    dataIssue: dataIssueFor("instagram-algorithm-tips", found.source),
+    verifiedEnglish: false,
+  }];
+  mustPass("authorized override with debt row", checkPinnedMeta([page], debt, index, policy(pin)));
+  mustPass("authorized override with debt row removed", checkPinnedMeta([page], [], index, policy(pin)));
+  const wrong = policy({ ...pin, oldHash: sha256("not-the-source") });
+  mustFailOnly("wrong oldHash with debt row removed", checkPinnedMeta([page], [], index, wrong), `wrong oldHash ${route} title`);
+  mustFailOnly("wrong oldHash with debt row", checkPinnedMeta([page], debt, index, wrong), `wrong oldHash ${route} title`);
+  const missing = { ...page, html: html("") };
+  mustFailOnly("missing selector with debt row removed", checkPinnedMeta([missing], [], index, policy(pin)), `missing selector ${route} head > title`);
+  mustFailOnly("count 99 with debt row removed", checkPinnedMeta([page], [], index, policy({ ...pin, expectedCount: 99 })), `count 99 != 1 ${route} title`);
+  const extra = { ...page, html: html(`<title>${literal}</title><title>${literal}</title>`) };
+  mustFailOnly("extra occurrence with debt row removed", checkPinnedMeta([extra], [], index, policy(pin)), `extra occurrence ${route} head > title`);
+  const unauthorized = policy({ ...pin, field: "keywords" });
+  const heldPage = { route, html: html(`<title>${before}</title>`) };
+  mustFailOnly("unauthorized field", checkPinnedMeta([heldPage], debt, index, unauthorized), `unauthorized field ${route} keywords`);
+  const ghost = policy({ ...pin, route: "/zh-hans/knowledge-hub/not-a-real-article" });
+  mustFailOnly("old-value provenance unavailable", checkPinnedMeta([{ route: "/zh-hans/knowledge-hub/not-a-real-article", html: goodHtml }], [], index, ghost), "old-value provenance unavailable");
+  const holdPin = { ...pin, route: "/zh-hans/knowledge-hub/instagram-ban", field: "og:title", selector: "meta[property=og:title]" };
+  const holdFound = hansArticleSource(index, "instagram-ban");
+  holdPin.before = expectedEmittedValue(holdFound.meta, "og:title");
+  holdPin.oldHash = sha256(holdPin.before);
+  holdPin.literal = "简体标题";
+  holdPin.newValue = holdPin.literal;
+  holdPin.newHash = sha256(holdPin.literal);
+  const holdHtml = `<html><head><title>${expectedEmittedValue(holdFound.meta, "title")}</title><meta property="og:title" content="${holdPin.before}"/></head><body><main><p>此文章没有简体中文版本</p></main></body></html>`;
+  mustFailOnly("title hold blocks an override", checkPinnedMeta([{ route: holdPin.route, html: holdHtml }], [], index, policy(holdPin)), "title hold instagram-ban og:title");
+  mustPass("authorized override restored", checkPinnedMeta([page], [], index, policy(pin)));
+  const committed = loadMetaOverrides();
+  if (committed.applyAuthorized !== false || committed.entries.length) fail("committed kh metadata override file is not an implementation hold");
+  log("PASS override pins stay empty and title holds are not an apply list");
+}
+
+function proveKhSourceProtection() {
+  const index = loadArticleIndex();
+  const files = {
+    en: JSON.parse(fs.readFileSync(path.join(repoRoot, "content/legacy/articles-en.json"), "utf8")),
+    "zh-hant": JSON.parse(fs.readFileSync(path.join(repoRoot, "content/legacy/articles-zh-hant.json"), "utf8")),
+  };
+  const pages = [];
+  for (const item of index) {
+    const found = hansArticleSource(index, item.slug);
+    if (!found || found.hasZhHans || !found.meta) continue;
+    const blocks = files[found.source][item.slug];
+    const route = `/zh-hans/knowledge-hub/${item.slug}`;
+    const canonical = `${CANONICAL_ORIGIN}/${found.source}/knowledge-hub/${item.slug}`;
+    const meta = KH_SHARED_FIELDS.map((field) => `<meta property="${field}" content="${String(expectedEmittedValue(found.meta, field)).replace(/"/g, "&quot;")}"/>`).join("");
+    const prose = visibleBodyStrings(blocks).map((text) => `<p>${text.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>`).join("");
+    pages.push({
+      route,
+      html: `<html><head><title>${expectedEmittedValue(found.meta, "title")}</title>${meta}<link rel="canonical" href="${canonical}"/></head><body><main><p>此文章没有简体中文版本，以下以原文显示。</p><div class="prose">${prose}</div></main></body></html>`,
+    });
+  }
+  mustPass("source protection without debt rows", checkKhSourceProtection(pages, index));
+  const brokenNotice = pages.map((page, index) => index === 0 ? { ...page, html: page.html.replace("此文章没有简体中文版本，以下以原文显示。", "正文") } : page);
+  mustFailOnly("notice survives debt removal", checkKhSourceProtection(brokenNotice, index), `missing notice ${pages[0].route}`);
+  const brokenCanonical = pages.map((page, index) => index === 1 ? { ...page, html: page.html.replace(/rel="canonical" href="[^"]+"/, 'rel="canonical" href="https://example.invalid/changed"') } : page);
+  mustFailOnly("canonical survives debt removal", checkKhSourceProtection(brokenCanonical, index), `canonical ${pages[1].route}`);
+  const brokenShared = pages.map((page, index) => index === 2 ? { ...page, html: page.html.replace(/property="og:title" content="[^"]*"/, 'property="og:title" content="改过的标题"') } : page);
+  mustFailOnly("shared target survives debt removal", checkKhSourceProtection(brokenShared, index), `shared target ${pages[2].route} og:title`);
+  const unavailable = checkKhSourceProtection(pages, index, { readBodies: () => null });
+  mustFailOnly("body provenance fail closed", unavailable, "body provenance unavailable");
+  log("PASS source protection does not depend on debt rows");
 }
 
 function proveLayer1Unavailable() {
@@ -548,6 +662,8 @@ if (runFixtures) {
   proveRoutes();
   proveMainAndScanLimits();
   proveDebtBurnDown();
+  proveOverrideEnforcement();
+  proveKhSourceProtection();
   proveLayer1Unavailable();
   await proveCleanup();
   prove404Fixture();

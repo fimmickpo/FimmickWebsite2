@@ -1,0 +1,162 @@
+{
+  "note": "Source provenance for the 38 zh-hans knowledge-hub fallbacks. Body hashes are the current article JSON. This file is not an apply list and it does not authorize new metadata.",
+  "titleHolds": [
+    "instagram-ban",
+    "instagram-likes-tips",
+    "generate-instagram-lead"
+  ],
+  "bodies": {
+    "influencer-marketing-challenges-in-finding-kols-blog": {
+      "source": "zh-hant",
+      "bodySha256": "87367bead612de4aa60ab9d336ea5328aa89959745948b1c14766f548ccdd9f5"
+    },
+    "ai-market-insights-linkedin-ai-trend-blog": {
+      "source": "zh-hant",
+      "bodySha256": "e1fe516e67061fa6bdedff83baef8056ef85b78fd8116640b6521ad521c33e56"
+    },
+    "market-insights-hong-kong-customer-data-collection-and-usage-marketing-survey-2023": {
+      "source": "zh-hant",
+      "bodySha256": "f9a91a5f98c02b10eff2a719f68467b884ce7c6d07c84dcd9bf63f6180f1e10b"
+    },
+    "market-insights-generative-ai-hong-kong-survey-2023": {
+      "source": "zh-hant",
+      "bodySha256": "2b8ff225e391e02e766246700997c27eaea3b02622829c5912e1a67fb282705e"
+    },
+    "fimmick-booster-webinar-2023-digital-marketing-trends": {
+      "source": "zh-hant",
+      "bodySha256": "9f7e02a9e8651a0ab969bf012cfce1e0cd8d7192788bae46eae7c846af60f368"
+    },
+    "market-insights-social-media-usage-hong-kong-survey-2023": {
+      "source": "en",
+      "bodySha256": "1f60489510f48533f252687091c7b04c86da2d6388082b7d7044ee8373b5054a"
+    },
+    "instagram-reels-vs-feed-post": {
+      "source": "zh-hant",
+      "bodySha256": "ab1103cc6173495be674837db81b098a2a694f6a9fc0861386591d88e0e635f5"
+    },
+    "fimmick-adfocate-webinar-2022-reels-performance-ad-strategies": {
+      "source": "zh-hant",
+      "bodySha256": "39f66340aa05a794862b7d3d1d80f9fd5790e74ec3e2e2466bc0edc7d6b186ae"
+    },
+    "instagram-2022-top-10-hashtags-reels-and-selection-tips": {
+      "source": "en",
+      "bodySha256": "534eea801c66040f6540308f61564a3f472138edc4753ccd5709bcbceb94b2c9"
+    },
+    "market-insights-nft-marketing-hong-kong-survey": {
+      "source": "zh-hant",
+      "bodySha256": "21503e44e68b842aee96ec9a33066c75b26c3043ff54cbcfb504b8d9a77706d9"
+    },
+    "fimmick-booster-webinar-2022-nft-crm-loyalty-programme-strategies": {
+      "source": "zh-hant",
+      "bodySha256": "2ab1bc888e3da04b5bc2f8ce67adaa1f7a2729be09a48f54e6b030438dce93e3"
+    },
+    "web3-what-is-web3-nft-metaverse-marketing": {
+      "source": "zh-hant",
+      "bodySha256": "1bc0eae956374fcce7ba730e9fc3e9c5f1dbaf4aff5fb6b1d704be24b0ff0c86"
+    },
+    "fimmick-booster-webinar-2022-metaverse-marketing-strategies": {
+      "source": "zh-hant",
+      "bodySha256": "5c273c92f258cd4a80ec4e7fe323838a7a6c8fd0df363a49a69211569b7d72ec"
+    },
+    "instagram-chronological-feed-expected-early-2022": {
+      "source": "zh-hant",
+      "bodySha256": "b37a08fea5df34dde687e9c9e7cf34a5aa021839e6c26f0d1ade70c9274d8320"
+    },
+    "instagram-2021-top-10-hashtags-and-selection-tips": {
+      "source": "en",
+      "bodySha256": "9dcc1eb3ef07b2e10e9953a90283d7c17d1fd96825d9481153c46564ce7b7cae"
+    },
+    "smb-what-is-tofu-mofu-bofu-sales-funnel": {
+      "source": "en",
+      "bodySha256": "49c54976ad04dc672c44bbc042dc8bd32d99fca24bfe7bb644f3d261a4c56a7a"
+    },
+    "2022-digital-marketing-trends-hong-kong": {
+      "source": "en",
+      "bodySha256": "84e64fff25729420ecf6c100ba1775e5230a8cf26efc376abb2eba4cc788818e"
+    },
+    "fimmick-booster-webinar-2021-data-driven-marketing-strategies": {
+      "source": "zh-hant",
+      "bodySha256": "ac0ce89e04d2b3bdba4b1756ae994bbd1c6aa54667e59e5dc359af2ca1a9e683"
+    },
+    "fimmick-booster-webinar-2021-short-form-video-marketing-trends": {
+      "source": "zh-hant",
+      "bodySha256": "1cce7f253f9df597b17abd61a6da0c1785e981a168a6734d3a8833661427b715"
+    },
+    "fimmick-booster-webinar-2021-digital-marketing-cdp-dmp": {
+      "source": "zh-hant",
+      "bodySha256": "2e4ee44ab524038c5d08723455b2b5a6537927e88d06cb4354c974e9eed35ecb"
+    },
+    "fimmick-booster-webinar-2021-digital-marketing-transformation": {
+      "source": "zh-hant",
+      "bodySha256": "04b0c63707076769fd7a3a97167e2810e5c61dd8b8c991313c59948cc63da08a"
+    },
+    "fimmick-dday-webinar-2020": {
+      "source": "zh-hant",
+      "bodySha256": "54ef0490bd447e7e24608e8cbfc5f1ff652b5adb353d128f59acf2aae50907f7"
+    },
+    "adfocate-influencer-marketing-webinar-2021": {
+      "source": "zh-hant",
+      "bodySha256": "016eeaa2e1db11ff35a1fb17c3af61a17d979f9fc7a7ca90788697abecf4be40"
+    },
+    "fimmick-booster-webinar-2020": {
+      "source": "zh-hant",
+      "bodySha256": "f1f6b7970dbb99b145a1f8fed5b1527896786beb4c7d16f0f196c339300c360d"
+    },
+    "fimmick-booster-smb": {
+      "source": "zh-hant",
+      "bodySha256": "d0c3ebf51ce673a3c3bd4630f7ac8dad63e9937888fba8abb57fe8d73fe93d99"
+    },
+    "instagram-like-hidden": {
+      "source": "zh-hant",
+      "bodySha256": "8489d83b46012d5ac249743e8f224da5cbf8d306f8cb608dd5eeac54fe83c865"
+    },
+    "instagram-link-in-bio": {
+      "source": "zh-hant",
+      "bodySha256": "bbb894554a775ce0e017318292a6ddc23d5faa033a46ab5071fa7065a4878975"
+    },
+    "instagram-stories-highlights": {
+      "source": "zh-hant",
+      "bodySha256": "2b5799da89bdb9aa569c203aeda38fd6e6c37082bbd0f7ed3b701d7248b29ed7"
+    },
+    "instagram-2019-trends-2": {
+      "source": "zh-hant",
+      "bodySha256": "e6d55bd24af35224625c7912f42b8b4228f53ed9694d955a3156384902fe0aea"
+    },
+    "instagram-2019-trends-1": {
+      "source": "zh-hant",
+      "bodySha256": "9140d54c8ce6a4aaf8681ee33b17c0654f256ed7d0640fb314683135585d5c82"
+    },
+    "instagram-ban": {
+      "source": "zh-hant",
+      "bodySha256": "75cc6f52fd179ba45f46bbb77a19823b18488adec134521a162230c8e09e558d"
+    },
+    "instagram-how-to-get-followers": {
+      "source": "zh-hant",
+      "bodySha256": "e95c6d772e1c7f6ce4ba365d15c0ad37aa1d599ec33974655ca9921212c8ab7b"
+    },
+    "instagram-likes-tips": {
+      "source": "zh-hant",
+      "bodySha256": "320e77fef1c71a738556692c0e4fe49d4ca587df0c2565d4e190beccfdd2af8c"
+    },
+    "how-many-instagram-hashtags": {
+      "source": "zh-hant",
+      "bodySha256": "ef060e4b21d085ca97e9443165c06261f3deb9247f23f07c11321559c7b61566"
+    },
+    "generate-instagram-lead": {
+      "source": "zh-hant",
+      "bodySha256": "54f6d37f6a4ccadb9efaaed01d2e9c5688a4f26ba5f18829fac8e9dfa6a01e48"
+    },
+    "instagram-algorithm-tips": {
+      "source": "zh-hant",
+      "bodySha256": "ab27e135faae1c5013a488b499abc6988c015f45879ad2d590c6ca748904b8d0"
+    },
+    "instagram-marketing": {
+      "source": "zh-hant",
+      "bodySha256": "64fc4580e6b565634a4edec1898fb837852a80067cee3fe79510370199f8adca"
+    },
+    "instagram-shadowban": {
+      "source": "zh-hant",
+      "bodySha256": "0dd954a1363d9e1eef2932636731560c7867651a9db7cbe9cc6dc9038e078496"
+    }
+  }
+}
