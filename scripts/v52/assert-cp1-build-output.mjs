@@ -13,6 +13,7 @@
  * Uncovered internal-note markers are reported by assert-public-note-markers.mjs
  * so a known baseline miss is not folded into this allowlist.
  */
+import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import {
@@ -27,34 +28,44 @@ import {
   parseArgs,
   repoRoot,
 } from "./cp1-lib.mjs";
+import { checkExpectedRoutes, loadExpectedRoutes } from "./cp1b-lib.mjs";
 
 const args = parseArgs(process.argv.slice(2));
-const appDir = path.resolve(args.app || path.join(repoRoot, ".next/server/app"));
+const root = path.resolve(args.root || repoRoot);
+const appDir = path.resolve(args.app || path.join(root, ".next/server/app"));
 const expectMode = args.expect ? String(args.expect) : "";
 const checks = new Set(String(args.checks || "nav,notes,metadata").split(",").map((item) => item.trim()).filter(Boolean));
 
 const notes = loadNotesAllowlist();
 const metadata = loadMetadataAllowlist();
 const failures = [...notes.failures, ...metadata.failures];
+if ((expectMode === "review" || expectMode === "production") && !fs.existsSync(appDir)) failures.push(`missing ${expectMode} build: ${appDir}`);
 
 if (expectMode === "production") {
-  const ran = spawnSync(process.execPath, [path.join(repoRoot, "scripts/award-2/assert-production-build.mjs")], { cwd: repoRoot, stdio: "inherit" });
+  const ran = spawnSync(process.execPath, [path.join(repoRoot, "scripts/award-2/assert-production-build.mjs")], { cwd: root, stdio: "inherit" });
   if (ran.status !== 0) failures.push("production indexability assertion failed");
 } else if (expectMode === "review") {
-  const review = checkReviewIndexability(repoRoot);
+  const review = checkReviewIndexability(root);
   if (review.failures?.length) failures.push(...review.failures);
-  else console.log(`Review build is not indexable: robots disallow, X-Robots-Tag, ${review.pages} pages with noindex.`);
+  else console.log(`Review build is not indexable: robots disallow, X-Robots-Tag ${review.pages} pages with noindex.`);
+  if (!review.pages) failures.push("review build covered 0 pages");
 } else if (expectMode) failures.push(`unknown --expect=${expectMode}`);
 
 const pages = loadPages(appDir);
 const localePages = pages.filter((page) => localeOf(page.route));
 let navChecked = 0;
 if (checks.has("nav")) {
+  if (!localePages.length) failures.push(`${expectMode || "build"} locale nav check covered 0 pages`);
   for (const page of localePages) {
     const found = checkRouteLocaleNav(page.html, page.route);
     if (found.length) failures.push(...found);
     else navChecked += 1;
   }
+}
+if (checks.has("routes")) {
+  const expected = loadExpectedRoutes();
+  failures.push(...expected.failures);
+  failures.push(...checkExpectedRoutes(pages, expected.routes));
 }
 let noteResult = { inventory: [], markers: [] };
 if (checks.has("notes")) {
@@ -68,8 +79,8 @@ if (checks.has("metadata")) {
 }
 
 if (failures.length) {
-  const shown = failures.slice(0, 30);
-  console.error(`CP1 build-output gates FAILED (${failures.length}):\n- ${shown.join("\n- ")}${failures.length > shown.length ? `\n- … ${failures.length - shown.length} more` : ""}`);
+  console.error(`CP1 build-output gates FAILED (${failures.length}):`);
+  for (const line of failures) console.error(`- ${line}`);
   process.exit(1);
 }
 const parts = [];

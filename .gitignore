@@ -11,6 +11,7 @@ next-env.d.ts
 # testing
 /coverage
 /test-results/
+/cp1b-inventory/
 /playwright-report/
 /blob-report/
 

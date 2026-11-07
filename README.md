@@ -32,10 +32,10 @@ node scripts/migration/verify-routes.mjs  # verify legacy URLs (server on :3100)
 node scripts/qa-sweep.mjs                 # overflow, console and link sweep (server on :3100)
 npm run i18n:hans                         # regenerate the Traditional → Simplified table after changing Chinese copy
 node scripts/i18n/check-hans.mjs          # scan built zh-Hans pages for leftover Traditional text (server on :3100)
-node scripts/v52/assert-cp1-build-output.mjs --expect=production  # after SITE_ENV=production build: locale nav, 179 public notes, 20-page zh-hans metadata
-node scripts/v52/assert-review-build.mjs   # after a review build: noindex assertion, separate from the production indexability check
-node scripts/v52/assert-public-note-markers.mjs  # markers outside the 179 allowlist (server output not required)
-node scripts/v52/assert-locale-404.mjs     # raw 404 status, lang, and header (server on :3100)
+node scripts/v52/assert-cp1-build-output.mjs --expect=production --checks=nav,notes,routes  # locale nav, 179 public notes, expected routes
+node scripts/v52/assert-review-build.mjs   # after a review build: exact X-Robots-Tag noindex, separate from the production indexability check
+node scripts/v52/assert-known-baseline.mjs --part=html  # exact full-DOM marker, KH fallback, and og/twitter inventory
+node scripts/v52/run-locale-404.mjs        # raw 404 status, heading, lang, and locale nav; stops only its own server
 node scripts/v52/prove-cp1-gates.mjs --fixtures  # negative proofs: mutate → fail, restore → pass
 ```
 

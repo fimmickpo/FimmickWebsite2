@@ -13,7 +13,7 @@ import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import {
   LOCALE_404_CASES,
   assess404,
@@ -26,7 +26,10 @@ import {
   loadPages,
   parseArgs,
   repoRoot,
+  xRobotsHeaderValues,
 } from "./cp1-lib.mjs";
+import { checkExpectedRoutes, checkMarkerInventory, checkPinnedMeta, expectedEmittedValue, hansArticleSource, sha256 } from "./cp1b-lib.mjs";
+import { spawnGroup } from "./server-group.mjs";
 
 const args = parseArgs(process.argv.slice(2));
 const logs = [];
@@ -121,9 +124,119 @@ function proveReview() {
     mustFail("review noindex removed meta", checkReviewIndexability(dir).failures);
     reviewTree(dir, robots, html);
     mustPass("review noindex meta restored", checkReviewIndexability(dir).failures);
+    fs.writeFileSync(path.join(dir, ".next/routes-manifest.json"), JSON.stringify({ headers: [{ headers: [{ key: "X-Content-Type-Options", value: "X-Robots-Tag noindex, nofollow" }] }] }));
+    const substringOnly = xRobotsHeaderValues(fs.readFileSync(path.join(dir, ".next/routes-manifest.json"), "utf8"));
+    if (substringOnly.values.length) fail("X-Robots substring was treated as a header");
+    mustFail("review X-Robots substring is not a header", checkReviewIndexability(dir).failures);
+    fs.writeFileSync(path.join(dir, ".next/routes-manifest.json"), JSON.stringify({ headers: [{ headers: [{ key: "X-Robots-Tag", value: "noindex" }] }] }));
+    mustFail("review X-Robots value is not exact", checkReviewIndexability(dir).failures);
+    reviewTree(dir, robots, html);
+    fs.rmSync(path.join(dir, ".next/server/app/en.html"));
+    mustFail("review build with 0 pages", checkReviewIndexability(dir).failures);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+}
+
+function proveReviewCli() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cp1-review-cli-"));
+  const script = path.join(repoRoot, "scripts/v52/assert-cp1-build-output.mjs");
+  try {
+    const missing = spawnSync(process.execPath, [script, "--expect=review", `--root=${dir}`, "--checks=nav"], { encoding: "utf8" });
+    if (missing.status === 0) fail("review CLI missing build was expected to FAIL");
+    log("FAIL review CLI missing build");
+    const app = path.join(dir, ".next/server/app");
+    fs.mkdirSync(app, { recursive: true });
+    fs.writeFileSync(path.join(app, "robots.txt.body"), "User-Agent: *\nDisallow: /\n");
+    fs.writeFileSync(path.join(dir, ".next/routes-manifest.json"), JSON.stringify({ headers: [{ headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] }));
+    const empty = spawnSync(process.execPath, [script, "--expect=review", `--root=${dir}`, "--checks=nav"], { encoding: "utf8" });
+    if (empty.status === 0) fail("review CLI 0 pages was expected to FAIL");
+    log("FAIL review CLI 0 pages");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function proveMarkerIsolation() {
+  const entries = [{ route: "/en/example", text: "待確認：kept baseline", count: 1 }];
+  const inventory = [{
+    id: "CHR-00001",
+    kind: "marker",
+    httpClass: "2xx",
+    route: "/en/example",
+    location: "nav",
+    marker: "待確認",
+    value: "待確認：kept baseline",
+    count: 1,
+    owner: "Fiona",
+    resolvingCp: "outside approved C1/C3; chrome-copy baseline only, not a waiver",
+  }];
+  const page = (extra) => ({
+    route: "/en/example",
+    html: `<html lang="en"><body><header><nav class="lang">待確認：kept baseline</nav></header><main><p>Clean</p>${extra}</main></body></html>`,
+  });
+  const baseline = checkPublicNotes([page("")], entries).markers;
+  mustPass("marker baseline exception", checkMarkerInventory(baseline, inventory));
+  const introduced = checkPublicNotes([page("<p>TODO CP1B-ISOLATED</p>")], entries).markers;
+  const broken = checkMarkerInventory(introduced, inventory);
+  if (!broken.some((line) => line.includes("TODO"))) fail("new marker was absorbed by the baseline exception");
+  log(`FAIL marker isolated from baseline exception: ${broken[0]}`);
+  mustPass("marker baseline restored", checkMarkerInventory(checkPublicNotes([page("")], entries).markers, inventory));
+}
+
+function proveKhFallback() {
+  const index = [{
+    slug: "example",
+    locales: { "zh-hant": { title: "為例標題", summary: "為例說明。", contentLanguage: "zh-hant" } },
+  }];
+  const source = hansArticleSource(index, "example");
+  const title = expectedEmittedValue(source.meta, "title");
+  const description = expectedEmittedValue(source.meta, "meta_desc");
+  const canonical = "https://www.fimmick.com/zh-hant/knowledge-hub/example";
+  const html = (notice, canonicalHref, titleText) => `<html lang="zh-Hans"><head><title>${titleText}</title><meta name="description" content="${description}"/><link rel="canonical" href="${canonicalHref}"/></head><body><main><p>${notice}</p></main></body></html>`;
+  const page = (body) => ({ route: "/zh-hans/knowledge-hub/example", html: body });
+  const entries = [
+    { id: "KHM-001", kind: "kh-fallback", route: "/zh-hans/knowledge-hub/example", field: "title", value: title, valueSha256: "", sourceRecord: "content/legacy/article-index.json#example/zh-hant/title", canonical, dataIssue: "", verifiedEnglish: false },
+    { id: "KHM-002", kind: "kh-fallback", route: "/zh-hans/knowledge-hub/example", field: "meta_desc", value: description, valueSha256: "", sourceRecord: "content/legacy/article-index.json#example/zh-hant/summary", canonical, dataIssue: "", verifiedEnglish: false },
+  ];
+  for (const entry of entries) entry.valueSha256 = sha256(entry.value);
+  const good = [page(html("此文章没有简体中文版本，以下以原文显示。", canonical, title))];
+  mustPass("kh fallback fixture", checkPinnedMeta(good, entries, index));
+  mustFail("kh fallback missing notice", checkPinnedMeta([page(html("存档", canonical, title))], entries, index));
+  mustFail("kh fallback canonical drift", checkPinnedMeta([page(html("此文章没有简体中文版本", "https://www.fimmick.com/zh-hans/knowledge-hub/example", title))], entries, index));
+  mustFail("kh fallback value drift", checkPinnedMeta([page(html("此文章没有简体中文版本", canonical, "為例標題改"))], entries, index));
+  const translated = [{ slug: "example", locales: { "zh-hant": index[0].locales["zh-hant"], "zh-hans": { title: "简体", summary: "简体说明", contentLanguage: "zh-hans" } } }];
+  mustFail("kh fallback stale translation", checkPinnedMeta(good, entries, translated));
+  const stray = { route: "/zh-hans/other", html: `<html><head><title>簡體新頁</title><meta name="description" content="简体"/></head></html>` };
+  mustFail("kh fallback new traditional field", checkPinnedMeta([...good, stray], entries, index));
+  mustPass("kh fallback restored", checkPinnedMeta(good, entries, index));
+}
+
+function proveRoutes() {
+  mustFail("missing expected route", checkExpectedRoutes([{ route: "/en" }], ["/en", "/zh-hant"]));
+  mustPass("expected routes present", checkExpectedRoutes([{ route: "/en" }, { route: "/zh-hant" }], ["/en", "/zh-hant"]));
+}
+
+async function proveCleanup() {
+  const decoy = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { detached: true, stdio: "ignore" });
+  const group = spawnGroup(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "ignore" });
+  const exited = new Promise((resolve) => group.child.once("exit", resolve));
+  group.stop();
+  const code = await Promise.race([exited, new Promise((resolve) => setTimeout(() => resolve("timeout"), 1000))]);
+  if (code === "timeout") fail("cleanup trap left its own process running");
+  let decoyAlive = true;
+  try {
+    process.kill(decoy.pid, 0);
+  } catch {
+    decoyAlive = false;
+  }
+  try {
+    process.kill(-decoy.pid, "SIGTERM");
+  } catch {
+    try { decoy.kill("SIGTERM"); } catch { /* already stopped */ }
+  }
+  if (!decoyAlive) fail("cleanup trap killed an unrelated PID");
+  log("PASS cleanup trap stops its own process group");
 }
 
 function prove404Fixture() {
@@ -133,9 +246,15 @@ function prove404Fixture() {
   const missing = described.filter((item) => !covered.has(item));
   if (missing.length) fail(`locale 404 characteristics dropped: ${missing.join(", ")}`);
   log(`PASS locale 404 characteristics cover ${described.join(", ")}`);
-  const good = `<!doctype html><html lang="en"><head><meta name="robots" content="noindex, nofollow"/></head><body><header class="site-header"><nav class="lang"></nav></header><nav class="mm-lang"></nav></body></html>`;
-  const expected = { lang: "en", heading: "" };
+  const homes = `<a href="/en" lang="en">EN</a><a href="/zh-hant" lang="zh-Hant">繁</a><a href="/zh-hans" lang="zh-Hans">简</a>`;
+  const good = `<!doctype html><html lang="en"><head><meta name="robots" content="noindex, nofollow"/></head><body><header class="site-header"><nav class="lang">${homes}</nav></header><nav class="mm-lang">${homes}</nav><h1>Page</h1></body></html>`;
+  const expected = { path: "/x", lang: "en", heading: "" };
   mustPass("404 fixture", assess404({ status: 404, html: good, xRobots: "", expected }).failures);
+  mustFail("404 status mismatch", assess404({ status: 200, html: good, xRobots: "", expected }).failures);
+  mustFail("404 empty nav", assess404({ status: 404, html: good.replaceAll(homes, ""), xRobots: "", expected }).failures);
+  mustFail("404 missing heading", assess404({ status: 404, html: good.replace("<h1>Page</h1>", ""), xRobots: "", expected }).failures);
+  const wrongHome = good.replace('href="/zh-hans"', 'href="/en"');
+  mustFail("404 wrong locale link", assess404({ status: 404, html: wrongHome, xRobots: "", expected }).failures);
   const dropped = good.replace(' lang="en"', "");
   mustFail("404 mutated lang", assess404({ status: 404, html: dropped, xRobots: "", expected }).failures);
   mustPass("404 restored", assess404({ status: 404, html: good, xRobots: "", expected }).failures);
@@ -191,20 +310,27 @@ function proveLive() {
   if (notesRestored.status !== 0) fail("live public note restore was expected to PASS");
   log("PASS live public note restored");
 
-  const markerScript = path.join(repoRoot, "scripts/v52/assert-public-note-markers.mjs");
+  const markerScript = path.join(repoRoot, "scripts/v52/assert-known-baseline.mjs");
   const cleanPage = loadPages(appDir).find((page) => page.route === "/en/contact") || zh;
   const cleanOriginal = fs.readFileSync(cleanPage.file, "utf8");
-  const marker = () => spawnSync(process.execPath, [markerScript], { cwd: repoRoot, encoding: "utf8" });
+  const marker = () => spawnSync(process.execPath, [markerScript, "--part=html"], { cwd: repoRoot, encoding: "utf8" });
+  const before = marker();
+  if (before.status !== 0) fail(`live marker baseline did not start PASS:\n${before.stderr}`);
+  log("PASS live marker baseline with existing exceptions");
+  const token = "TODO CP1B-LIVE-ISOLATED";
   try {
-    const mutated = cleanOriginal.replace(/<main\b[^>]*>/, (open) => `${open}<p>TODO CP1 negative proof</p>`);
+    const mutated = cleanOriginal.replace(/<main\b[^>]*>/, (open) => `${open}<p>${token}</p>`);
     fs.writeFileSync(cleanPage.file, mutated);
     const broken = marker();
-    if (broken.status === 0) fail("live new TODO marker was expected to FAIL");
-    log(`FAIL live new note marker on ${cleanPage.route}`);
+    const text = `${broken.stdout}\n${broken.stderr}`;
+    if (broken.status === 0 || !text.includes(token.split(" ")[0])) fail("live new marker was hidden by baseline exceptions");
+    log(`FAIL live new marker isolated on ${cleanPage.route}`);
   } finally {
     fs.writeFileSync(cleanPage.file, cleanOriginal);
   }
-  log("PASS live note marker mutation restored the file");
+  const after = marker();
+  if (after.status !== 0) fail(`live marker restore was expected to PASS:\n${after.stderr}`);
+  log("PASS live new marker restored");
 }
 
 function listen(handler) {
@@ -216,7 +342,8 @@ function listen(handler) {
 
 async function prove404Server() {
   let mode = "good";
-  const body = `<!doctype html><html lang="zh-Hant-HK"><head><meta name="robots" content="noindex"/></head><body><header class="site-header"><nav class="lang"></nav></header><nav class="mm-lang"></nav><h1>找不到此頁面</h1></body></html>`;
+  const links = `<a href="/en/platform/nope" lang="en">EN</a><a href="/zh-hant/platform/nope" lang="zh-Hant">繁</a><a href="/zh-hans/platform/nope" lang="zh-Hans">简</a>`;
+  const body = `<!doctype html><html lang="zh-Hant-HK"><head><meta name="robots" content="noindex"/></head><body><header class="site-header"><nav class="lang">${links}</nav></header><nav class="mm-lang">${links}</nav><h1>找不到此頁面</h1></body></html>`;
   const server = await listen((_req, res) => {
     const html = mode === "good" ? body : body.replace(' lang="zh-Hant-HK"', "");
     res.writeHead(404, { "content-type": "text/html" });
@@ -245,6 +372,11 @@ if (runFixtures) {
   proveNotes();
   proveMetadata();
   proveReview();
+  proveReviewCli();
+  proveMarkerIsolation();
+  proveKhFallback();
+  proveRoutes();
+  await proveCleanup();
   prove404Fixture();
   await prove404Server();
 }

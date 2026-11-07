@@ -11,13 +11,10 @@
 import { checkReviewIndexability } from "./cp1-lib.mjs";
 
 const result = checkReviewIndexability();
-if (Array.isArray(result)) {
-  console.error(result.join("\n"));
-  process.exit(2);
-}
-if (result.failures.length) {
-  const shown = result.failures.slice(0, 20);
-  console.error(`Review build indexability FAILED (${result.failures.length}):\n- ${shown.join("\n- ")}${result.failures.length > shown.length ? `\n- … ${result.failures.length - shown.length} more` : ""}`);
+if (result.failures.length || !result.pages) {
+  const lines = result.failures.length ? result.failures : ["review build covered 0 pages"];
+  console.error(`Review build indexability FAILED (${lines.length}):`);
+  for (const line of lines) console.error(`- ${line}`);
   process.exit(1);
 }
 console.log(`Review build is not indexable: robots disallow all crawling, X-Robots-Tag is set, ${result.pages} prerendered pages carry noindex.`);

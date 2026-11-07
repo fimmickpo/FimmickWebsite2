@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { checkExpectedRoutes, loadExpectedRoutes } from "./cp1b-lib.mjs";
 import {
   checkHansMetadata,
   checkPublicNotes,
@@ -39,10 +40,17 @@ const notes = loadNotesAllowlist();
 const noteResult = checkPublicNotes(localePages, notes.entries);
 const metadata = loadMetadataAllowlist();
 const metaFailures = checkHansMetadata(pages, metadata.entries);
+const expected = loadExpectedRoutes();
+const missingRoutes = checkExpectedRoutes(pages, expected.routes);
 const production = spawnSync(process.execPath, [path.join(repoRoot, "scripts/award-2/assert-production-build.mjs")], { cwd: repoRoot, encoding: "utf8" });
 const review = checkReviewIndexability(repoRoot);
 
-const samples = ["/en", "/zh-hant", "/zh-hans", "/en/products/geo", "/zh-hant/services", "/zh-hans/contact"].flatMap((route) => {
+const samples = [
+  "/en", "/zh-hant", "/zh-hans",
+  "/en/products/geo", "/zh-hant/services", "/zh-hans/contact",
+  "/en/knowledge-hub", "/zh-hant/cases", "/zh-hans/scan",
+  "/en/solutions", "/zh-hant/about", "/zh-hans/products",
+].flatMap((route) => {
   const page = localePages.find((item) => item.route === route);
   if (!page) return [];
   return [{
@@ -61,6 +69,8 @@ const doc = {
   manifestSha256,
   emittedHtml: pages.length,
   localePages: localePages.length,
+  expectedRoutes: expected.routes.length,
+  missingExpectedRoutes: missingRoutes,
   localeNavFailures: navFailures.length,
   noteInventoryFailures: noteResult.inventory.length,
   noteOccurrences: notes.entries.reduce((sum, entry) => sum + entry.count, 0),
@@ -72,6 +82,7 @@ const doc = {
   productionIndexability: { exitCode: production.status, tail: (production.stdout || production.stderr || "").trim().split("\n").slice(-2) },
   reviewIndexability: { failures: Array.isArray(review) ? review : review.failures, pages: review.pages || 0 },
   robotsTxt: robots,
+  navSampleCount: samples.length,
   navSamples: samples,
 };
 fs.mkdirSync(path.dirname(out), { recursive: true });
