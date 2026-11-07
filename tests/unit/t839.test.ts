@@ -112,9 +112,13 @@ describe("t839s3994 public fields", () => {
     expect(v52Doc("en", "services/digitalmarketing").main).not.toContain("t806s3866");
     expect(v52Doc("zh-hant", "services/digitalmarketing").main).not.toContain("t806s3866");
     expect(v52Doc("zh-hans", "services/digitalmarketing").main).not.toContain("t806s3866");
-    // The services index note sits in the hero, which stays locked. No approved replacement.
-    expect(v52Doc("en", "services").main).toContain("t806s3866");
-    expect(v52Doc("zh-hans", "services").main).toContain("t806s3866");
+    // t850s4042 removes the services-index t806 annotation and writes no replacement.
+    expect(v52Doc("en", "services").main).not.toContain("t806s3866");
+    expect(v52Doc("zh-hant", "services").main).not.toContain("t806s3866");
+    expect(v52Doc("zh-hans", "services").main).not.toContain("t806s3866");
+    expect(v52Doc("en", "services").main).toContain("Specialists for a defined job.");
+    expect(v52Doc("zh-hant", "services").main).toContain("待確認：繁中標題及組別譯名未經官方核實");
+    expect(v52Doc("zh-hans", "services").main).toContain("协助推出及展示您 AI 工作流程的专项服务。");
     const solutions = v52Doc("zh-hans", "solutions").main;
     expect(solutions).toContain('<a href="/zh-hans/services">需要专项支持？请参阅我们的服务。</a>');
     expect(solutions).toContain('href="mailto:business@fimmick.com">预约 20 分钟咨询</a>');
