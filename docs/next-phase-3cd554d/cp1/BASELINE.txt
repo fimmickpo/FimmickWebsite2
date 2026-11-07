@@ -25,7 +25,7 @@ Inventory owners, from that fixture:
 - M20-*: og/twitter on the original 20 allowlisted pages. Distinct from the 39 fields.
 - 404-01..07: raw 404 characteristic paths, including /x. Status is 404. Locale URLs have no lang, no heading, no site-header, and no locale nav. /totally-unknown and /x have lang=en and a heading, and still have no site-header or locale nav. Owner CP2 C3.
 
-Debt rows are exact observations, not a permanent exemption. The gate does not require 73 KHM rows, 6 MK rows, 7 raw-404 rows, or 5 data-issue routes to remain. A matching remaining row passes. A new or drifted row fails. A row that is still listed after the defect is gone fails. Removing the row after the defect is gone passes. Knowledge-hub source equality stays in force unless a future override pins literal, selector, count, oldHash, and newValue and is explicitly authorized. scripts/v52/fixtures/kh-meta-overrides.json has applyAuthorized false. The 73 fields are still the current production debt.
+Debt rows are exact observations, not a permanent exemption. The gate does not require 73 KHM rows, 6 MK rows, 7 raw-404 rows, or 5 data-issue routes to remain. The negative proof does not require the committed file to keep 73 KHM rows either. A matching remaining row passes. A new or drifted row fails. A row that is still listed after the defect is gone fails. Removing the row after the defect is gone passes. While KHM-041 remains in the fixture it must stay the exact source title for instagram-2022-top-10-hashtags-reels-and-selection-tips. Knowledge-hub source equality stays in force unless a future override pins literal, selector, count, oldHash, and newValue and is explicitly authorized. scripts/v52/fixtures/kh-meta-overrides.json has applyAuthorized false. The 73 fields are still the current production debt.
 
 The marker scan is not unlimited. It reads visible text nodes and id attributes. It does not read script, style, noscript, svg, other attributes, or a marker split across elements. Every locale page must contain <main>.
 
@@ -35,6 +35,6 @@ Expected routes are the full emitted locale set. The extra routes are the zh-han
 
 OpenCC, 未经批准, and 未經批准 are markers. Newly detected occurrences are inventory rows. 待确认問題 and the lowercase string opencc are not.
 
-The layer1 JSON in this directory is the historical CP1 record for parent 3cd554d. See LAYER1-HISTORICAL.txt. CI writes the final-head production manifest before the review build, then the review manifest, and uploads both with SHA256SUMS.
+The layer1 JSON in this directory is the historical CP1 record for parent 3cd554d. See LAYER1-HISTORICAL.txt. CI writes the final-head production manifest before the review build, then the review manifest, and uploads both with SHA256SUMS. Those writes still run when an earlier gate fails. A missing build is status unavailable and is not filled from another build.
 
 Lighthouse floor 74 and baseline 76 were not changed.

@@ -38,6 +38,7 @@ import {
   checkMarkerInventory,
   checkPinnedMeta,
   checkRaw404Inventory,
+  dataIssueFor,
   expectedEmittedValue,
   hansArticleSource,
   loadBaseline,
@@ -60,6 +61,15 @@ function fail(message) {
 function mustFail(label, failures) {
   if (!failures.length) fail(`${label} was expected to FAIL`);
   log(`FAIL ${label}: ${failures[0]}`);
+}
+
+/** The failure list must name the target and must not include a different defect. */
+function mustFailOnly(label, failures, expected) {
+  const hits = failures.filter((line) => line.includes(expected));
+  const other = failures.filter((line) => !line.includes(expected));
+  if (!hits.length) fail(`${label} did not fail for ${expected}: ${failures.join(" | ") || "no failures"}`);
+  if (other.length) fail(`${label} also failed for an unrelated reason: ${other.join(" | ")}`);
+  log(`FAIL ${label}: ${hits[0]}`);
 }
 
 function mustPass(label, failures) {
@@ -256,36 +266,70 @@ function proveMainAndScanLimits() {
 }
 
 function proveDebtBurnDown() {
-  const committed = loadBaseline();
-  const khm = committed.entries.filter((entry) => entry.id.startsWith("KHM-"));
-  if (khm.length !== 73) fail(`committed baseline no longer records the 73 KH fields (${khm.length})`);
-  const hold = khm.find((entry) => entry.id === "KHM-041");
-  if (!hold || !hold.route.endsWith("/instagram-2022-top-10-hashtags-reels-and-selection-tips") || hold.field !== "title") fail("KHM-041 is not the held title");
-  const socialTitles = committed.entries.filter((entry) => entry.kind === "kh-social" && entry.route === hold.route && entry.field.endsWith("title"));
-  if (socialTitles.length < 2) fail("the held article is missing its social title rows");
-  const shrunk = committed.entries.filter((entry) => !entry.id.startsWith("KHM-") || entry.id === "KHM-041");
-  const shape = baselineShapeFailures(shrunk);
-  if (shape.some((line) => /KHM entries|missing KHM-|data-issue routes/.test(line))) fail(`shrunk baseline was rejected for a historical count:\n${shape.join("\n")}`);
-  log("PASS deleting 72 KHM rows leaves KHM-041 without a fixed count");
-  const other = khm.find((entry) => entry.id !== "KHM-041" && entry.field === "title");
-  const page = (route, title, social = []) => ({
-    route,
-    html: `<html lang="zh-Hans"><head><title>${title}</title>${social.map((row) => `<meta property="${row.field === "og:title" ? "og:title" : "twitter:title"}" content="${row.value}"/>`).join("")}<link rel="canonical" href="${hold.canonical}"/></head><body><main><p>此文章没有简体中文版本，以下以原文显示。</p></main></body></html>`,
-  });
-  const holdPage = page(hold.route, hold.value, socialTitles);
-  const fixedPage = page(other.route, "简体已修标题");
-  const stillDebt = page(other.route, other.value);
   const index = loadArticleIndexSafe();
+  const committed = loadBaseline();
+  const holdSlug = "instagram-2022-top-10-hashtags-reels-and-selection-tips";
+  const otherSlug = "instagram-algorithm-tips";
+  const rowFor = (id, slug, field, kind = "kh-fallback") => {
+    const found = hansArticleSource(index, slug);
+    if (!found?.meta || found.hasZhHans) fail(`${slug} is not a fallback source for the burn-down fixture`);
+    const value = expectedEmittedValue(found.meta, field);
+    const recordField = field === "title" || field.endsWith("title") ? "title" : "summary";
+    return {
+      id,
+      kind,
+      httpClass: "2xx",
+      route: `/zh-hans/knowledge-hub/${slug}`,
+      field,
+      value,
+      valueSha256: sha256(value),
+      sourceRecord: `content/legacy/article-index.json#${slug}/${found.source}/${recordField}`,
+      canonical: `https://www.fimmick.com/${found.source}/knowledge-hub/${slug}`,
+      owner: "Fiona",
+      resolvingCp: "CP2",
+      dataIssue: dataIssueFor(slug, found.source),
+      verifiedEnglish: false,
+    };
+  };
+  const hold = rowFor("KHM-041", holdSlug, "title");
+  const other = rowFor("KHM-042", otherSlug, "title");
+  const socialTitles = ["og:title", "twitter:title"].map((field, index) => rowFor(`OG-T${index}`, holdSlug, field, "kh-social"));
+  const committedHold = committed.entries.find((entry) => entry.id === "KHM-041");
+  if (committedHold) {
+    const keys = ["kind", "httpClass", "route", "field", "value", "valueSha256", "sourceRecord", "canonical", "dataIssue", "verifiedEnglish"];
+    const drifted = keys.filter((key) => committedHold[key] !== hold[key]);
+    if (drifted.length || String(committedHold.route || "").includes("*")) fail(`KHM-041 hold is not the exact source title (${drifted.join(", ") || "wildcard"})`);
+    log("PASS committed KHM-041 hold stays exact");
+  } else {
+    log("PASS committed baseline has no KHM-041 row");
+  }
+  const shrunk = committed.entries.filter((entry) => !String(entry.id || "").startsWith("KHM-") || entry.id === "KHM-041");
+  const shape = baselineShapeFailures(shrunk);
+  if (shape.some((line) => /73|KHM entries|missing KHM-|data-issue routes/.test(line))) fail(`removing other KHM rows was rejected for a historical count:\n${shape.join("\n")}`);
+  log("PASS removing other KHM rows does not depend on a fixed count");
+  const page = (row, title, social = []) => ({
+    route: row.route,
+    html: `<html lang="zh-Hans"><head><title>${title}</title>${social.map((item) => `<meta property="${item.field}" content="${item.value}"/>`).join("")}<link rel="canonical" href="${row.canonical}"/></head><body><main><p>此文章没有简体中文版本，以下以原文显示。</p></main></body></html>`,
+  });
+  const holdPage = page(hold, hold.value, socialTitles);
+  const fixedPage = page(other, "简体已修标题");
+  const stillDebt = page(other, other.value);
   mustPass("KHM-041 hold and removed fixed field", checkPinnedMeta([holdPage, fixedPage], [hold, ...socialTitles], index));
-  mustFail("deleted KHM row whose traditional title remains", checkPinnedMeta([holdPage, stillDebt], [hold, ...socialTitles], index));
-  mustFail("resolved KHM row still listed", checkPinnedMeta([holdPage, fixedPage], [hold, other, ...socialTitles], index));
+  const deleted = checkPinnedMeta([holdPage, stillDebt], [hold, ...socialTitles], index);
+  mustFailOnly("deleted KHM row whose traditional title remains", deleted, `new zh-hans Traditional title ${other.route}`);
+  const staleHold = checkPinnedMeta([holdPage, fixedPage], [hold, other, ...socialTitles], index);
+  const staleRelated = new Set([`${other.id} meta != source field`, `${other.id} value hash drifted`]);
+  if (!staleHold.includes(`${other.id} meta != source field`)) fail(`resolved KHM row still listed did not fail for the remaining row: ${staleHold.join(" | ") || "no failures"}`);
+  const staleUnrelated = staleHold.filter((line) => !staleRelated.has(line));
+  if (staleUnrelated.length) fail(`resolved KHM row still listed also failed for an unrelated reason: ${staleUnrelated.join(" | ")}`);
+  log(`FAIL resolved KHM row still listed: ${other.id} meta != source field`);
   mustFail("social title hold removed while the value remains", checkPinnedMeta([holdPage], [hold], index));
   const unauthorized = { applyAuthorized: false, entries: [{ route: hold.route, field: "title", selector: "title", literal: hold.value, count: 1, oldHash: hold.valueSha256, newValue: "简体新标题" }], failures: [] };
-  mustFail("unauthorized override does not replace source equality", checkPinnedMeta([page(hold.route, "简体新标题", socialTitles)], [hold, ...socialTitles], index, unauthorized));
+  mustFail("unauthorized override does not replace source equality", checkPinnedMeta([page(hold, "简体新标题", socialTitles)], [hold, ...socialTitles], index, unauthorized));
   const incomplete = { applyAuthorized: true, entries: [{ route: hold.route, field: "title", newValue: "简体新标题", oldHash: hold.valueSha256 }], failures: [] };
-  mustFail("override without selector, count, and literal", checkPinnedMeta([page(hold.route, "简体新标题")], [hold], index, incomplete));
+  mustFail("override without selector, count, and literal", checkPinnedMeta([page(hold, "简体新标题")], [hold], index, incomplete));
   const authorized = { applyAuthorized: true, entries: [{ route: hold.route, field: "title", selector: "head > title", literal: hold.value, count: 1, oldHash: hold.valueSha256, newValue: "简体新标题" }], failures: [] };
-  mustFail("authorized title override does not waive the description", checkPinnedMeta([page(hold.route, "简体新标题")], [{ ...hold, field: "meta_desc", value: hold.value, valueSha256: sha256(hold.value) }], index, authorized));
+  mustFail("authorized title override does not waive the description", checkPinnedMeta([page(hold, "简体新标题")], [{ ...hold, field: "meta_desc", value: hold.value, valueSha256: sha256(hold.value) }], index, authorized));
   const policy = loadMetaOverrides();
   if (policy.applyAuthorized !== false || policy.entries.length) fail("committed kh metadata override file is not an implementation hold");
   log("PASS metadata override stays unauthorized and pinned");
@@ -293,11 +337,49 @@ function proveDebtBurnDown() {
   mustPass("marker debt removed after the marker is gone", checkMarkerInventory([], []));
   mustFail("marker debt still listed after the marker is gone", checkMarkerInventory([], [markerRow]));
   mustFail("new marker with no debt row", checkMarkerInventory([{ route: "/en/example", location: "main", marker: "Unwired", value: "Unwired", count: 1, httpClass: "2xx" }], []));
-  const probe = LOCALE_404_CASES.map((item) => ({ path: item.path, status: 404, failures: item.path === "/x" ? [] : ["heading missing"] }));
-  mustPass("fixed 404 row removed", checkRaw404Inventory(probe, probe.filter((item) => item.path !== "/x").map((item, index) => ({ id: `404-${index}`, kind: "raw-404", path: item.path, failures: item.failures }))));
-  mustFail("resolved 404 row still listed", checkRaw404Inventory(probe, [{ id: "404-07", kind: "raw-404", path: "/x", failures: ["heading missing"] }]));
-  if (baselineShapeFailures([{ id: "KHM-041", kind: "kh-fallback", httpClass: "2xx", route: hold.route, field: "title", valueSha256: hold.valueSha256, sourceRecord: hold.sourceRecord, canonical: hold.canonical, owner: "Fiona", resolvingCp: "CP2", verifiedEnglish: false }]).some((line) => line.includes("!= 73"))) fail("one remaining KHM row was measured against 73");
+  const resolvedProbe = LOCALE_404_CASES.map((item) => ({ path: item.path, status: 404, failures: [] }));
+  const matchingDebt = LOCALE_404_CASES.filter((item) => item.path !== "/x").map((item, index) => ({ id: `404-0${index + 1}`, kind: "raw-404", path: item.path, failures: ["heading missing"] }));
+  const stillBroken = LOCALE_404_CASES.map((item) => ({ path: item.path, status: 404, failures: item.path === "/x" ? [] : ["heading missing"] }));
+  mustPass("fixed 404 row removed", checkRaw404Inventory(stillBroken, matchingDebt));
+  mustFailOnly("resolved 404 row still listed", checkRaw404Inventory(resolvedProbe, [{ id: "404-07", kind: "raw-404", path: "/x", failures: ["heading missing"] }]), "resolved 404 still listed 404-07");
+  if (baselineShapeFailures([hold]).some((line) => line.includes("!= 73"))) fail("one remaining KHM row was measured against 73");
   log("PASS debt burn-down keeps probes and rejects stale rows");
+}
+
+function proveLayer1Unavailable() {
+  const writer = path.join(repoRoot, "scripts/v52/write-cp1-layer1.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cp1b-layer1-"));
+  const run = (extra) => {
+    const out = path.join(dir, `layer1-${extra.length}.json`);
+    const result = spawnSync(process.execPath, [writer, "--kind=production", `--out=${out}`, ...extra], { cwd: repoRoot, encoding: "utf8" });
+    if (result.status !== 0) fail(`layer1 writer failed while reporting an unavailable build:\n${result.stdout}\n${result.stderr}`);
+    const doc = JSON.parse(fs.readFileSync(out, "utf8"));
+    if (doc.available !== false || doc.status !== "unavailable" || doc.buildId !== null || doc.localePages !== null || doc.navSamples !== null) {
+      fail(`layer1 writer measured a build that was not completed: ${JSON.stringify({ available: doc.available, status: doc.status, buildId: doc.buildId, localePages: doc.localePages })}`);
+    }
+    if (doc.historical !== false) fail("unavailable layer1 manifest was marked historical");
+    return doc;
+  };
+  const missing = run([`--marker=${path.join(dir, "missing-marker.json")}`]);
+  if (!String(missing.reason || "").includes("build step did not complete")) fail(`missing build marker reason was ${missing.reason}`);
+  const marker = path.join(dir, "build-production.json");
+  fs.writeFileSync(marker, `${JSON.stringify({ kind: "production", buildId: "not-a-completed-build" })}\n`);
+  const mismatched = run([`--marker=${marker}`]);
+  if (mismatched.diagnostic?.markerBuildId !== "not-a-completed-build") fail("unavailable layer1 manifest dropped the marker diagnostic");
+  if (mismatched.localePages !== null || mismatched.emittedHtml !== null) fail("unavailable layer1 manifest invented page counts");
+  const ci = fs.readFileSync(path.join(repoRoot, ".github/workflows/ci.yml"), "utf8");
+  const between = (start, end) => {
+    const from = ci.indexOf(start);
+    const to = ci.indexOf(end, from + start.length);
+    if (from < 0 || to < 0) fail(`CI is missing ${start}`);
+    return ci.slice(from, to);
+  };
+  const productionStep = between("- name: Production layer1 manifest", "- name: Review build");
+  const reviewStep = between("- name: Review layer1 manifest", "- name: Simplified Chinese pages");
+  if (!productionStep.includes("if: always()") || !reviewStep.includes("if: always()")) fail("layer1 manifests do not run when an earlier gate fails");
+  if (!between("- name: Production build", "- name: Production build is indexable").includes("mark-cp1-build.mjs --kind=production")) fail("production build does not record completion");
+  if (!between("- name: Review build (what previews serve)", "- name: Review build is not indexable").includes("mark-cp1-build.mjs --kind=review")) fail("review build does not record completion");
+  log("PASS layer1 manifest stays unavailable when the build step did not complete");
 }
 
 function loadArticleIndexSafe() {
@@ -466,6 +548,7 @@ if (runFixtures) {
   proveRoutes();
   proveMainAndScanLimits();
   proveDebtBurnDown();
+  proveLayer1Unavailable();
   await proveCleanup();
   prove404Fixture();
   await prove404Server();
