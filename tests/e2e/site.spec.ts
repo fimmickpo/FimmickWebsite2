@@ -77,7 +77,8 @@ test.describe("routes, redirects and indexing", () => {
     expect(html).not.toContain("申請產品示範");
     expect(html).toContain('hrefLang="zh-Hans"');
     const services = await (await request.get("/zh-hans/services")).text();
-    expect(services).toContain("专项服务");
+    expect(services).toContain('id="social-listening"');
+    expect(services).not.toContain("Meta title");
   });
 });
 
@@ -131,7 +132,7 @@ test.describe("navigation", () => {
 
 test.describe("interactive examples", () => {
   test("content example: edits invalidate review, export needs review, reset restores", async ({ page }) => {
-    await page.goto("/zh-hans/products/creativemax");
+    await page.goto("/zh-hans/products/whatsapp-aigc");
     const bench = page.locator(".workbench");
     const status = bench.locator(".status").first();
     const exportBtn = bench.getByRole("button", { name: toHans("匯出示例檔案") });
@@ -170,17 +171,15 @@ test.describe("interactive examples", () => {
 });
 
 test.describe("enquiry journey", () => {
-  test("English contact is mailto only, and the preserved Simplified form does not report a false success", async ({ page }) => {
-    await page.goto("/en/contact?intent=configuration&product=creativemax&industry=bogus");
-    await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first()).toBeVisible();
-    await expect(page.locator("form.form")).toHaveCount(0);
-    await expect(page.getByText(/request has been sent/)).toHaveCount(0);
-    await expect(page.locator("body")).not.toContainText(/calendly/i);
-    await page.goto("/zh-hans/contact?intent=configuration&product=creativemax&industry=bogus");
-    await expect(page.getByText(/bogus/)).toHaveCount(0);
-    await page.getByRole("button", { name: "提交要求" }).click();
-    await expect(page.getByText("请填写此栏。").first()).toBeVisible();
-    expect(page.url()).not.toContain("example.com");
+  test("every contact locale is mailto only and does not report a false success", async ({ page }) => {
+    for (const route of ["/en/contact", "/zh-hant/contact", "/zh-hans/contact"]) {
+      await page.goto(`${route}?intent=configuration&product=creativemax&industry=bogus`);
+      await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first(), route).toBeVisible();
+      await expect(page.locator("form"), route).toHaveCount(0);
+      await expect(page.getByText(/bogus/), route).toHaveCount(0);
+      await expect(page.locator("main"), route).toContainText(/does not confirm a meeting|不代表會面已獲確認|不代表已确认会面/);
+      await expect(page.locator("body"), route).not.toContainText(/calendly/i);
+    }
   });
 
   test("API rejects invalid input and never reports acceptance without a delivery backend", async ({ request, baseURL }) => {
@@ -247,6 +246,22 @@ test.describe("locale continuity and media", () => {
       await expect(page.locator("h1")).toContainText(headline);
       await expect(page.locator(".c2-hero a[href^='mailto:business@fimmick.com']")).toBeVisible();
     }
+  });
+
+  test("award styles win the cascade in the production bundle", async ({ page }) => {
+    // award.css is imported only by the locale layout, after pages.css and tokens.css. The v5.2
+    // home page has no .photo and no .cine-hero. figure.photo still renders on the hospitality
+    // page: pages.css sets overflow:hidden and award.css sets overflow:clip at equal specificity,
+    // so the later sheet must win. On /en, :root --fs-cine must be award.css's clamp (5.9rem),
+    // not the tokens.css clamp (4.6rem). Hoisting award.css earlier, or not loading it, leaves
+    // the competing values.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/en/industries/hospitality-travel");
+    const photoOverflow = await page.locator("main figure.photo").evaluate((el) => getComputedStyle(el).overflow);
+    expect(photoOverflow).toBe("clip");
+    await page.goto("/en");
+    const displayScale = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fs-cine").trim());
+    expect(displayScale).toContain("5.9rem");
   });
 
   test("the locked hero stylesheet is the one the home page uses", async ({ page }) => {

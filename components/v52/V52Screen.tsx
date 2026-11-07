@@ -34,7 +34,7 @@ export function v52Metadata(locale: Locale, id: string): Metadata {
   return meta;
 }
 
-/** Renders one locked v5.2 page body. Chrome (nav, footer) is the locale layout. */
+/** Renders one locked v5.2 page body. The route shell supplies the nav and footer. */
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
   const crumbs = v52Crumbs(locale, id, doc.title);

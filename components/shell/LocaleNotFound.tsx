@@ -9,8 +9,9 @@ import { notFoundCss } from "./not-found-css";
 import { track } from "@/lib/analytics";
 
 /**
- * Body of the locale 404. `not-found.tsx` receives no params, so the locale comes from the URL;
- * the page around it (header, footer, language switch) is the locale layout’s.
+ * Body of the locale 404. `not-found.tsx` receives no params, so the locale comes from the URL.
+ * The header, footer and language switch come from that route's server shell, which already
+ * has the locale and path params.
  *
  * A notFound() during a request is served by Next as a 404 recovery shell (status, noindex and the
  * localised <title> from not-found’s generateMetadata) that the client then renders into this page;

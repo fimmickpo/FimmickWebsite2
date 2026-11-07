@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { applyT839 } from "./t839-apply.mjs";
 
 const src = process.env.V52_SRC || "/tmp/v52-ref/workspace/design/fimmick/website-revamp/v5.2";
 const tessRoot = process.env.TESS_SRC || "/tmp/v52-ref/workspace/content/copy/fimmick-website/zh-hans";
@@ -493,6 +494,7 @@ hans["data-deletion"] = {
 };
 
 const catalog = { pages, hans, chrome: { en: enChrome, "zh-hant": zhChrome, "zh-hans": hansChrome } };
+applyT839(catalog);
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, "catalog.json"), JSON.stringify(catalog));
 

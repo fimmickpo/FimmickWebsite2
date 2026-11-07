@@ -193,11 +193,12 @@ test.describe("1.4 focus and contrast", () => {
     expect(outline).not.toBe("none");
   });
 
-  test("form-field borders and the industry-matrix dash reach 3:1", async ({ page }) => {
+  test("the consultation control and the industry-matrix dash reach 3:1", async ({ page }) => {
     await page.goto("/zh-hans/contact");
-    const field = await page.locator(".form input[type='text']").first().evaluate((el) => {
+    await expect(page.locator("form")).toHaveCount(0);
+    const field = await page.locator("main a.btn-primary").first().evaluate((el) => {
       const s = getComputedStyle(el);
-      return { border: s.borderTopColor, bg: getComputedStyle(el.closest("section") ?? document.body).backgroundColor };
+      return { border: s.color, bg: getComputedStyle(el).backgroundColor };
     });
     expect(contrast(field.border, field.bg === "rgba(0, 0, 0, 0)" ? "rgb(255, 255, 255)" : field.bg)).toBeGreaterThanOrEqual(3);
     await page.goto("/en/industries");

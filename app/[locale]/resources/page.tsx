@@ -5,6 +5,8 @@ import { pageMetadata } from "@/lib/seo";
 import { filterRows } from "@/lib/resource-filter";
 import { resourceFormats, resourceTopics } from "@/content/resources";
 import { ui } from "@/content/ui";
+import { Shell } from "@/components/shell/Shell";
+import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero } from "@/components/ui";
 import { EnquirySection } from "@/components/blocks";
 import { ResourceBrowser } from "@/components/hubs/ResourceBrowser";
@@ -29,6 +31,7 @@ export default async function ResourcesPage({ params }: LocaleParams) {
   const base = href(locale, "/resources");
   const first = filterRows(resourceRows(locale), {});
   return (
+    <Shell locale={locale} pathname={localePath(locale, "resources")}>
     <>
       <PageHero locale={locale} crumbs={[{ label: t(copy.title, locale) }]} eyebrow={t(copy.title, locale)} title={en ? "Guides, films and worked examples you can reuse." : zh("指南、短片及實例，都可以重用。", locale)} accent={en ? "you can reuse." : zh("都可以重用", locale)} lead={t(copy.lead, locale)} />
       <section className="section">
@@ -68,5 +71,6 @@ export default async function ResourcesPage({ params }: LocaleParams) {
       </section>
       <EnquirySection locale={locale} title={en ? "Want to talk it through?" : zh("想進一步傾談？", locale)} primary={{ label: en ? "Contact FIMMICK" : zh("聯絡 FIMMICK", locale), to: "/contact?intent=general" }} secondary={{ label: en ? "Leadership workshop" : zh("管理層工作坊", locale), to: "/workshop" }} />
     </>
+    </Shell>
   );
 }

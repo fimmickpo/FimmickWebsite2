@@ -1,17 +1,59 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { stripLocale } from "@/lib/i18n";
 import { safeQueryForLocaleSwitch } from "@/lib/safe-query";
+import { encodePathSegment } from "@/lib/v52/server-pathname";
 
-const SHORT: Record<string, string> = { en: "EN", "zh-hant": "繁", "zh-hans": "简" };
-const LANG: Record<string, string> = { en: "en", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" };
+const useClientLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** Dropdowns, mobile menu, sticky bar, language links, static forms, and the locked hero script. */
 export function ChromeBehavior() {
   const pathname = usePathname() || "/en";
   const router = useRouter();
+  useClientLayoutEffect(() => {
+    const { locale, rest } = stripLocale(pathname);
+    const current = locale ?? "en";
+    const suffix = () => `${safeQueryForLocaleSwitch(window.location.search)}${window.location.hash}`;
+    const pathFor = (code: string) => {
+      if (rest === "/") return `/${code}`;
+      const encoded = rest
+        .split("/")
+        .map((piece) => (piece ? encodePathSegment(piece) : piece))
+        .join("/");
+      return `/${code}${encoded}`;
+    };
+    const cleanups: Array<() => void> = [];
+    document.querySelectorAll<HTMLElement>(".lang, .mm-lang").forEach((nav) => {
+      nav.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+        const code = link.lang === "zh-Hant" ? "zh-hant" : link.lang === "zh-Hans" ? "zh-hans" : "en";
+        const live = () => `${pathFor(code)}${suffix()}`;
+        const refresh = () => {
+          const href = live();
+          if (link.getAttribute("href") !== href) link.setAttribute("href", href);
+          if (code === current) {
+            if (link.getAttribute("aria-current") !== "true") link.setAttribute("aria-current", "true");
+          } else if (link.hasAttribute("aria-current")) link.removeAttribute("aria-current");
+        };
+        refresh();
+        const onClick = (event: MouseEvent) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+          event.preventDefault();
+          router.push(live());
+        };
+        link.addEventListener("pointerdown", refresh);
+        link.addEventListener("focus", refresh);
+        link.addEventListener("click", onClick);
+        cleanups.push(() => {
+          link.removeEventListener("pointerdown", refresh);
+          link.removeEventListener("focus", refresh);
+          link.removeEventListener("click", onClick);
+        });
+      });
+    });
+    return () => cleanups.forEach((fn) => fn());
+  }, [pathname, router]);
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".site-header");
     const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 4);
@@ -70,36 +112,6 @@ export function ChromeBehavior() {
       cleanups.push(() => row.removeEventListener("click", onClick));
     });
 
-    const { locale, rest } = stripLocale(pathname);
-    const current = locale ?? "en";
-    const suffix = () => `${safeQueryForLocaleSwitch(window.location.search)}${window.location.hash}`;
-    const pathFor = (code: string) => `/${code}${rest === "/" ? "" : rest}`;
-    document.querySelectorAll<HTMLElement>(".lang, .mm-lang").forEach((nav) => {
-      nav.innerHTML = ["en", "zh-hant", "zh-hans"]
-        .map((code) => {
-          const currentAttr = code === current ? ' aria-current="true"' : "";
-          return `<a href="${pathFor(code)}${suffix()}" lang="${LANG[code]}" hreflang="${LANG[code]}"${currentAttr}>${SHORT[code]}</a>`;
-        })
-        .join("");
-      nav.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
-        const code = link.lang === "zh-Hant" ? "zh-hant" : link.lang === "zh-Hans" ? "zh-hans" : "en";
-        const live = () => `${pathFor(code)}${suffix()}`;
-        const refresh = () => link.setAttribute("href", live());
-        const onClick = (event: MouseEvent) => {
-          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
-          event.preventDefault();
-          router.push(live());
-        };
-        link.addEventListener("pointerdown", refresh);
-        link.addEventListener("focus", refresh);
-        link.addEventListener("click", onClick);
-        cleanups.push(() => {
-          link.removeEventListener("pointerdown", refresh);
-          link.removeEventListener("focus", refresh);
-          link.removeEventListener("click", onClick);
-        });
-      });
-    });
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       if (menu?.classList.contains("is-open")) {
@@ -179,6 +191,6 @@ export function ChromeBehavior() {
       heroScript?.remove();
       if (blobUrl) URL.revokeObjectURL(blobUrl);
     };
-  }, [pathname, router]);
+  }, [pathname]);
   return null;
 }

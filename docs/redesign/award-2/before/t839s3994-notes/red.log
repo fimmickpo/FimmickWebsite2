@@ -1,0 +1,37 @@
+
+ RUN  v3.2.7 /workspace
+
+ ❯ tests/unit/t839.test.ts (6 tests | 1 failed | 5 skipped) 13ms
+   ↓ t839s3994 public fields > keeps the four approved Home sentences byte-exact and puts 2E and 8B on Simplified only
+   ↓ t839s3994 public fields > places the selected bodies and keeps Property tools separate from execution claims
+   ↓ t839s3994 public fields > marks the seven products Available and leaves Buyer, Creator, SME and seminars unchanged
+   ↓ t839s3994 public fields > gives the 34 Simplified fragments a real destination
+   × t839s3994 public fields > drops internal ledger notes outside locked heroes and keeps the solutions services hint 13ms
+     → expected '<div class="detail-wrap"><p class="ey…' not to contain 't806s3866'
+   ↓ t839s3994 public fields > builds a real three-locale switch for the current path
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/t839.test.ts > t839s3994 public fields > drops internal ledger notes outside locked heroes and keeps the solutions services hint
+AssertionError: expected '<div class="detail-wrap"><p class="ey…' not to contain 't806s3866'
+
+Expected: "t806s3866"
+Received: "<div class="detail-wrap"><p class="eyebrow" lang="en">Digital Marketing</p><article id="service-body"><p class="service-scope-note">The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.</p><h1>Give every channel a clear role.</h1><p>A campaign can become difficult to manage when creative, media activity and reporting answer different questions. Start by agreeing what the campaign is for, whom it needs to reach and how the team will judge the work.</p><h2>Who this is for</h2><p>Marketing teams preparing a campaign or reviewing activity across paid and organic channels. It is a useful starting point when different contributors need one brief rather than separate channel plans.</p><h2>A proposed approach</h2><ul><li>Review your objectives, audience priorities, current activity and available creative. Identify where a channel has a clear role and where the plan needs a decision.</li><li>Develop a campaign plan and channel mix for discussion. Connect messages and creative requirements to the role of each agreed channel.</li><li>Define the paid and organic work to undertake, who approves it and what reporting should explain. Execution is limited to the operating scope agreed with you.</li></ul><h2>Outputs to agree</h2><p>A campaign plan and channel mix; an agreed creative brief; paid and organic execution within scope; and reporting structured around the campaign questions. The channels, materials and reporting arrangements are agreed for the engagement, not assumed to be included in every project.</p><h2>What to bring</h2><p>Your campaign brief, audience priorities, existing creative and any reports you are authorised to share. Identify who can approve campaign decisions and channel access.</p><h2>Your team decides</h2><p>Your team approves the objectives, channel choices, creative and any spend decisions before the relevant activity proceeds. Reports support review; they do not guarantee sales or a particular campaign outcome.</p><div class="service-cta"><h2>Define the work before choosing the solution.</h2><p>Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.</p><a class="btn btn-primary" data-static="true" href="mailto:business@fimmick.com">Book a 20-minute call</a></div></article><p class="tbc">待確認：服務獨立委託與平台訂閱安排仍待確認（不主張獨立委託或必須訂閱）〔t806s3866 via Fiona；政策未決〕</p><p><a class="link-arrow" href="/en/services#digital-marketing">← Services directory</a></p></div>"
+
+ ❯ tests/unit/t839.test.ts:112:64
+    110| 
+    111|   it("drops internal ledger notes outside locked heroes and keeps the …
+    112|     expect(v52Doc("en", "services/digitalmarketing").main).not.toConta…
+       |                                                                ^
+    113|     expect(v52Doc("zh-hant", "services/digitalmarketing").main).not.to…
+    114|     expect(v52Doc("zh-hans", "services/digitalmarketing").main).not.to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  13:45:16
+   Duration  272ms (transform 67ms, setup 0ms, collect 76ms, tests 13ms, environment 0ms, prepare 44ms)
+
+EXIT:1

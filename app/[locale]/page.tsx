@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { isLocale } from "@/lib/i18n";
-import { notFound } from "next/navigation";
+import { Shell } from "@/components/shell/Shell";
 import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
+import { resolveLocale } from "@/lib/page";
+import { localePath } from "@/lib/v52/server-pathname";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -12,7 +14,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function HomePage({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  return <V52Screen locale={locale} id="home" />;
+  const locale = await resolveLocale(params);
+  return (
+    <Shell locale={locale} pathname={localePath(locale)}>
+      <V52Screen locale={locale} id="home" />
+    </Shell>
+  );
 }

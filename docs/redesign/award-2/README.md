@@ -12,15 +12,15 @@ Execution record for the 21-item fix plan in [`handoff/03-FimmickWebsite2-Fix-Pl
 Written by `node scripts/award-2/quality-gate.mjs` (Phase 9): typecheck, lint, unit tests and the hans table, Playwright in every project (axe and the cascade test included) and the Lighthouse median on mobile `/en` against `quality-baseline.json` (a drop of more than 2 points fails). CI runs the same Lighthouse gate on its own baseline; the PR checklist is `.github/pull_request_template.md`.
 
 <!-- quality-gate:start -->
-Last run 2026-10-05 on b509f32 with uncommitted changes (local): `node scripts/award-2/quality-gate.mjs`.
+Last run 2026-11-07 on 79db715 (local): `node scripts/award-2/quality-gate.mjs`.
 
 | Check | Result | Time |
 | --- | --- | --- |
-| typecheck | pass | 5 s |
-| lint | pass | 18 s |
-| unit + hans table | pass | 12 s |
-| playwright | pass | 266 s |
-| lighthouse mobile /en (local) | pass — median 87 of 5, baseline 89, floor 87 | 128 s |
+| typecheck | pass | 2 s |
+| lint | pass | 7 s |
+| unit + hans table | pass | 9 s |
+| playwright | pass | 144 s |
+| lighthouse mobile /en (local) | pass — median 76 of 5, baseline 76, floor 74 | 59 s |
 <!-- quality-gate:end -->
 
 ## Phase 0 baseline (4 Oct 2026, main@10c886e)
@@ -323,3 +323,4 @@ The play and view button labels used to change width with their wording (“Step
 | 9 | feat/award-pass-2-tests | Firefox, WebKit, iPhone 14 and iPad-landscape smoke projects, reduced-motion axe pass, behaviour tests for the language switch (modifier keys, hash) and the signature stage (pause/resume) with their fixes, quality-gate script and CI Lighthouse gate, PR template, ground-rules test | browser projects 1 → 5; Playwright 202 → 260 tests; 3 new behaviour tests red on main |
 | pass 3 | feat/award-pass-3 | Six self-critique rounds (record in `docs/redesign/award-3/README.md`): sector index instead of repeated photos, one closing CTA per page, row discs, chapter rail, 404 request record, opaque header, hero accent line, case and page job headlines, every display H1 accented, archive articles tidied (Explore Further links, retired blurb removed) | Lighthouse mobile /en 88 → 91, /en/services 85 → 88 (A/B vs main); H1s without accent 53 → 0 (bar legal and brand names); Playwright 273 → 274 + 7 new pass-3 tests, unit 96 → 104 |
 | 9 follow-up | fix/signature-stage-hydration | The signature stage keeps its height through hydration (pending storyboard styled as the stage) and does not replay its first frame | `.sig__frames` shift at hydration 106 px → 0 (1440), 1,067 px → 0 (390); 4 new behaviour tests, 3 red before the change |
+| t839s3994 notes | draft PR 21, `cursor/next-stage-t839-8cd3` | Ledger annotations removed outside legal bodies and locked heroes; `/zh-hans/solutions` services hint and mailto control restored. The quality-gate table above is the run on `79db715`. The following docs commit does not change the catalog. | Unit test red before the catalog edit: `before/t839s3994-notes/red.log`. Gate on `79db715`: typecheck, lint, unit + hans, Playwright 258 passed / 1 skipped, Lighthouse mobile `/en` median 76 of 5 (baseline 76, floor 74). Log: `after/t839s3994-notes/quality-gate.log`. A full historical red run of the suite on `main` was not repeated. |

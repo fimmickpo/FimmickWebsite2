@@ -7,6 +7,8 @@ import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { members, memberGroups, ecosystemBoundary } from "@/content/ecosystem";
+import { Shell } from "@/components/shell/Shell";
+import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
 import { EcosystemMapBlock, EnquirySection } from "@/components/blocks";
 
@@ -27,6 +29,7 @@ export default async function EcosystemPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
   const en = locale === "en";
   return (
+    <Shell locale={locale} pathname={localePath(locale, "fimmick-ecosystem")}>
     <>
       <PageHero
         locale={locale}
@@ -68,5 +71,6 @@ export default async function EcosystemPage({ params }: LocaleParams) {
       </section>
       <EnquirySection locale={locale} title={en ? "Explore a partnership with the ecosystem" : zh("探討與生態系統的合作", locale)} body={en ? "Brand, community, travel, creator or cultural partnerships are agreed with each member directly." : zh("品牌、社群、旅遊、創作者或文化合作，均與各成員直接議定。", locale)} primary={{ label: en ? "Explore a partnership" : zh("探討合作", locale), to: paths.contact({ intent: "partnership" }) }} secondary={{ label: en ? "Our story" : zh("我們的故事", locale), to: "/about/our-story" }} />
     </>
+    </Shell>
   );
 }

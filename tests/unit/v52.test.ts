@@ -34,7 +34,7 @@ describe("v5.2 public catalog", () => {
     expect(home).toContain("FIMMICK CreativeAIMax OS");
     expect(home).toContain("FIMMICK InsightAIMax OS");
     expect(home).not.toContain("GEO / AI SEO");
-    expect(home).not.toContain("AI Content Studio");
+    expect(home).toContain("Email business@fimmick.com to discuss AI Content Studio and your project requirements.");
     expect(home).not.toContain("AI Social Listening / Insight Discovery");
     expect(home).toContain("Public-source scope is assessed per project");
     expect(home).toContain("does not automatically create, change or publish ads");

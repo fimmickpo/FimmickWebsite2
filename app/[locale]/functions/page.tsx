@@ -5,6 +5,8 @@ import { pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { businessFunctions } from "@/content/functions";
 import { ui } from "@/content/ui";
+import { Shell } from "@/components/shell/Shell";
+import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
 import { EditorialList, EnquirySection } from "@/components/blocks";
 
@@ -25,6 +27,7 @@ export default async function FunctionsHub({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
   const en = locale === "en";
   return (
+    <Shell locale={locale} pathname={localePath(locale, "functions")}>
     <>
       <PageHero
         locale={locale}
@@ -80,5 +83,6 @@ export default async function FunctionsHub({ params }: LocaleParams) {
       </section>
       <EnquirySection locale={locale} title={en ? "Start with one function and one workflow" : zh("由一個職能、一個流程開始", locale)} body={en ? "Tell us which team and which recurring work. We reply by email to arrange a scope conversation." : zh("告訴我們是哪個團隊、哪項重複工作；我們會以電郵回覆並安排範圍傾談。", locale)} primary={{ label: t(ui.discussScope, locale), to: paths.contact({ intent: "configuration" }) }} secondary={{ label: en ? "How to start" : zh("如何開始", locale), to: "/how-to-start" }} />
     </>
+    </Shell>
   );
 }
