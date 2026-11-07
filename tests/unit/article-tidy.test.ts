@@ -45,6 +45,37 @@ describe("tidyArticleBlocks", () => {
     expect(rel.map((b) => (b.t === "rel" ? b.title : "")).join(" ")).toMatch(/WhatsApp/);
   });
 
+  it("stores the About FIMMICK block without the founded-and-price sentence", () => {
+    const kept =
+      "FIMMICK is an AI business transformation agency deploying 4,000+ AI agents for 500+ brands across 8 Asian markets. Our platform automates marketing, sales, content, reporting, and customer engagement.";
+    const booking = "Book a free industry benchmark or schedule a 30-minute AI workshop for your leadership team at fimmick.com/contact.";
+    const expected = { en: 344, "zh-hant": 352, "zh-hans": 319 } as const;
+    for (const [locale, data] of sets) {
+      expect(Object.keys(data), locale).toHaveLength(expected[locale]);
+      for (const [slug, blocks] of Object.entries(data)) {
+        expect(JSON.stringify(blocks), `${locale}:${slug}`).not.toMatch(/\$980\/month|Founded 2008, HQ Hong Kong/);
+        expect(blocks.slice(-4), `${locale}:${slug}`).toEqual([
+          { t: "h", x: "About FIMMICK" },
+          { t: "p", x: kept },
+          { t: "h", x: "Get Started" },
+          { t: "p", x: booking },
+        ]);
+      }
+    }
+  });
+
+  it("marks the five short Chinese records zh-hant after that English sentence is gone", () => {
+    for (const slug of [
+      "crm-customer-journey-map-design-in-8-steps",
+      "instagram-live-tips-2021",
+      "google-floc-explained",
+      "instagram-how-to-run-ar-filter-marketing-campaign",
+      "facebook-sequential-ads-tips",
+    ]) {
+      expect(articleBySlug(slug)?.locales.en?.contentLanguage, slug).toBe("zh-hant");
+    }
+  });
+
   it("keeps everything else in order", () => {
     const blocks: Block[] = [
       { t: "h", x: "Intro" },

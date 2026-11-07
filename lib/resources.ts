@@ -192,9 +192,9 @@ function relatedSlug(text: string, self: string): string | null {
  * - "Explore Further:" was followed by a related post's card, which survived only as its bare title or
  *   slug ("what-is-trigger-and-drip-marketing") set as a heading. It becomes a link to that article
  *   when it was migrated, and is dropped (with a stray "?" left from a split title) when it was not.
- * - Every article ended with the same "About FIMMICK" / "Get Started" blurb, which states agent and brand
- *   counts and a monthly price the site no longer publishes. The page's own aside and footer carry the
- *   call to action instead.
+ * - Every article still has the "About FIMMICK" / "Get Started" block. The appended
+ *   "Founded 2008 … $980/month" sentence is gone from the archive. The remaining block is omitted
+ *   at render; the page's own aside and footer carry the call to action instead.
  */
 export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyLocale): ArticleBlock[] {
   let body: Block[] = blocks;
