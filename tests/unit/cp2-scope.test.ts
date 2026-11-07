@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { v52Catalog, v52Doc } from "@/lib/v52/catalog";
 import { notFoundDocument } from "@/lib/v52/not-found-document";
+import { localeSwitchHref } from "@/lib/v52/locale-switch";
 
 const PROBES = ["/zh-hant/platform/nope", "/zh-hant/knowledge-hub/nope", "/zh-hans/nope", "/en/nope", "/en/services/not-a-service", "/totally-unknown", "/x"];
 
@@ -56,13 +57,41 @@ describe("visible locale 404 document", () => {
     for (const path of PROBES) {
       const html = notFoundDocument(path);
       expect(html).not.toContain("<template");
+      expect(html).not.toContain("nf-starts");
       const seen = visible(html);
+      const main = seen.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
+      expect(main).not.toContain("btn-primary");
+      expect(main).not.toContain("btn-secondary");
       expect(seen).toContain('class="site-header"');
       expect(seen).toContain("<h1>");
+      expect(seen).toContain('class="lead"');
       expect(seen.match(/<nav class="lang"/g)).toHaveLength(1);
       expect(seen.match(/<nav class="mm-lang"/g)).toHaveLength(1);
+      expect(seen.match(/<nav class="nf-lang"/g)).toHaveLength(1);
       expect(seen.match(/<html\b[^>]*\blang="/)).not.toBeNull();
+      const fallback = seen.match(/<nav class="nf-lang"[\s\S]*?<\/nav>/)?.[0] ?? "";
+      const prefixed = path.startsWith("/en") || path.startsWith("/zh-hant") || path.startsWith("/zh-hans");
+      for (const code of ["en", "zh-hant", "zh-hans"] as const) {
+        const href = prefixed ? localeSwitchHref(path, code) : `/${code}`;
+        expect(fallback).toContain(`href="${href}"`);
+      }
     }
+  });
+
+  it("keeps the original locale body classes and does not restyle the shared header", () => {
+    const html = notFoundDocument("/en/nope");
+    expect(html).toContain('class="legacy-main"');
+    expect(html).toContain('class="chips"');
+    expect(html).toContain('class="chip"');
+    expect(html).toContain('<a class="btn" href="/en">');
+    expect(html).toContain('<em class="accent">find that page</em>');
+    expect(html).toContain('class="nf__record"');
+    expect(readFileSync("public/v52/scoped.css", "utf8")).not.toContain("nf-lang");
+    const prefixless = notFoundDocument("/x");
+    expect(prefixless).toContain('class="btn-row"');
+    expect(prefixless).toContain("English home");
+    expect(prefixless).toContain("繁體中文首頁");
+    expect(prefixless).toContain('lang="zh-Hant-HK">找不到此頁面');
   });
 
   it("loses the required nodes when they are moved into a template", () => {
