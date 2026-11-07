@@ -25,13 +25,11 @@ describe("ground rules", () => {
     expect(fonts).not.toContain("next/font/google");
   });
 
-  it("award.css loads from the locale layout only; the homepage loads cinematic.css, then award-home.css", () => {
+  it("award.css loads from the locale layout only; the v5.2 homepage uses the locked hero sheet, not the retired cinematic sheets", () => {
     expect(importers("award.css")).toEqual(["app/[locale]/layout.tsx"]);
-    expect(importers("cinematic.css")).toEqual(["app/[locale]/page.tsx"]);
-    expect(importers("award-home.css")).toEqual(["app/[locale]/page.tsx"]);
-    const home = read("app/[locale]/page.tsx");
-    const at = (sheet: string) => home.search(new RegExp(`import\\s+["'][^"']*/${sheet}["']`));
-    expect(at("award-home.css")).toBeGreaterThan(at("cinematic.css"));
+    expect(importers("cinematic.css")).toEqual([]);
+    expect(importers("award-home.css")).toEqual([]);
+    expect(read("components/v52/V52Screen.tsx")).toContain('href="/hero-c2.css"');
   });
 
   it("content/legal.ts is untouched", () => {

@@ -1,0 +1,8 @@
+
+.c2-hero[data-lang="zh-hans"] h1{font-size:64px;line-height:1.18;letter-spacing:0}
+.c2-hero[data-lang="zh-hans"] .c2-sub{line-height:1.6;letter-spacing:0}
+.c2-hero[data-lang="zh-hans"] :is(.c2-call,.c2-scan,.c2-disc){letter-spacing:0}
+.c2-hero[data-lang="zh-hans"] .c2-controls button{padding:0 18px}
+@media(max-width:600px){
+.c2-hero[data-lang="zh-hans"] h1{font-size:clamp(2.25rem,11.5vw,4rem);line-height:1.22}
+}

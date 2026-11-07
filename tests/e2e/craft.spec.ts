@@ -37,7 +37,7 @@ test.describe("1.1 locale 404", () => {
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.locator(".site-header")).toHaveCount(1);
       await expect(page.locator(".site-footer")).toHaveCount(1);
-      await expect(page.locator(".lang-switch").first()).toBeAttached();
+      await expect(page.locator(".lang").first()).toBeAttached();
       await expect(page.locator("h1")).toHaveText(heading);
       const robots = await page.locator('meta[name="robots"]').first().getAttribute("content");
       expect(robots).toContain("noindex");
@@ -66,13 +66,13 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(locale);
       const layout = await page.evaluate(() => {
-        const nav = document.querySelector(".primary-nav")!;
-        const triggers = [...document.querySelectorAll<HTMLElement>(".pillar-trigger")].filter((b) => b.getClientRects().length > 0);
+        const nav = document.querySelector(".nav-desktop")!;
+        const triggers = [...document.querySelectorAll<HTMLElement>(".nav-desktop .nav-link")].filter((b) => b.getClientRects().length > 0);
         const cta = document.querySelector(".header-cta")!.getBoundingClientRect();
         const last = triggers[triggers.length - 1].getBoundingClientRect();
         return {
           nav: getComputedStyle(nav).display,
-          toggle: getComputedStyle(document.querySelector(".header-actions .menu-toggle")!).display,
+          toggle: getComputedStyle(document.querySelector(".hamburger")!).display,
           count: triggers.length,
           rows: new Set(triggers.map((b) => Math.round(b.getBoundingClientRect().top))).size,
           gapToCta: cta.left - last.right,
@@ -82,7 +82,7 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
       });
       expect(layout.nav, `${width} ${locale}`).not.toBe("none");
       expect(layout.toggle, `${width} ${locale}`).toBe("none");
-      expect(layout.count, `${width} ${locale}`).toBe(7);
+      expect(layout.count, `${width} ${locale}`).toBe(5);
       expect(layout.rows, `${width} ${locale}`).toBe(1);
       expect(layout.gapToCta, `${width} ${locale}`).toBeGreaterThanOrEqual(8);
       expect(layout.ctaVisible).toBe(true);
@@ -93,34 +93,31 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
   test("below 1024 px the menu button shows", async ({ page }) => {
     await page.setViewportSize({ width: 1023, height: 800 });
     await page.goto("/en");
-    await expect(page.locator(".header-actions .menu-toggle")).toBeVisible();
-    await expect(page.locator(".primary-nav")).toBeHidden();
+    await expect(page.locator(".hamburger")).toBeVisible();
+    await expect(page.locator(".nav-desktop")).toBeHidden();
   });
 
-  test("on tablets the drawer is a right-hand sheet over a scrim that closes it", async ({ page }) => {
+  test("the menu is a full-screen dialog and the close button returns focus", async ({ page }) => {
     await page.setViewportSize({ width: 820, height: 1180 });
     await page.goto("/en");
-    await page.locator(".header-actions .menu-toggle").click();
-    const drawer = page.locator(".drawer");
+    await page.locator(".hamburger").click();
+    const drawer = page.locator("#mm");
     await expect(drawer).toBeVisible();
-    await page.waitForTimeout(500);
     const rect = await drawer.boundingBox();
-    expect(rect!.width).toBeLessThanOrEqual(420);
-    expect(rect!.x).toBeGreaterThanOrEqual(400);
+    expect(rect!.x).toBe(0);
+    expect(rect!.width).toBe(820);
     expect(rect!.height).toBe(1180);
-    await page.mouse.click(100, 600);
+    await page.locator(".mm-close").click();
     await expect(drawer).toBeHidden();
     await expect(page.locator("body")).toHaveAttribute("data-menu-open", "false");
-    // Like Escape and the close button, the scrim returns focus to the control that opened the dialog.
-    await expect(page.locator(".header-actions .menu-toggle")).toBeFocused();
+    await expect(page.locator(".hamburger")).toBeFocused();
   });
 
   test("on phones the drawer stays full-screen", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en");
-    await page.locator(".header-actions .menu-toggle").click();
-    await page.waitForTimeout(500);
-    const rect = await page.locator(".drawer").boundingBox();
+    await page.locator(".hamburger").click();
+    const rect = await page.locator("#mm").boundingBox();
     expect(rect).toEqual({ x: 0, y: 0, width: 390, height: 844 });
   });
 });
@@ -158,26 +155,22 @@ test.describe("1.3 lazily rendered bands keep a stable document height", () => {
 });
 
 test.describe("1.4 focus and contrast", () => {
-  test("the utility row comes back into view when it takes keyboard focus", async ({ page }) => {
+  test("the fixed header stays in view so its logo can take keyboard focus", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en");
     await jump(page, 1500);
-    await page.waitForTimeout(300);
-    await jump(page, 1200);
-    await page.waitForTimeout(700);
-    await expect(page.locator("html")).toHaveAttribute("data-scroll", "up");
-    await page.locator(".header-main .brand").focus();
-    await page.keyboard.press("Shift+Tab");
-    await page.waitForTimeout(700);
-    const top = await page.evaluate(() => document.activeElement!.getBoundingClientRect().top);
+    const logo = page.locator(".site-header .logo").first();
+    await logo.focus();
+    const top = await logo.evaluate((el) => el.getBoundingClientRect().top);
     expect(top).toBeGreaterThanOrEqual(0);
+    expect(top).toBeLessThan(80);
   });
 
   test("keyboard focus stays visible in forced-colours mode", async ({ page }) => {
     await page.emulateMedia({ forcedColors: "active" });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en/contact");
-    const button = page.getByRole("button", { name: "Send request" });
+    const button = page.getByRole("link", { name: "Book a 20-minute call" }).first();
     await button.scrollIntoViewIfNeeded();
     const box = (await button.boundingBox())!;
     const clip = { x: box.x - 8, y: box.y - 8, width: box.width + 16, height: box.height + 16 };
@@ -190,20 +183,18 @@ test.describe("1.4 focus and contrast", () => {
     expect(Buffer.compare(idle, focused)).not.toBe(0);
   });
 
-  test("hovering an output tile keeps its keyboard focus ring", async ({ page }) => {
+  test("a focused product link keeps a visible focus ring while the pointer is over it", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/en");
-    const link = page.locator(".output-tile__meta h3 a").first();
+    await page.goto("/en/products/geo");
+    const link = page.locator("main a[href^='mailto:']").first();
     await link.focus();
-    const tile = page.locator(".output-tile").first();
-    await tile.hover();
-    await page.waitForTimeout(700);
-    const shadow = await tile.evaluate((el) => getComputedStyle(el).boxShadow);
-    expect(shadow).toMatch(/0px 0px 0px 5px/);
+    await link.hover();
+    const outline = await link.evaluate((el) => getComputedStyle(el).outlineStyle);
+    expect(outline).not.toBe("none");
   });
 
   test("form-field borders and the industry-matrix dash reach 3:1", async ({ page }) => {
-    await page.goto("/en/contact");
+    await page.goto("/zh-hans/contact");
     const field = await page.locator(".form input[type='text']").first().evaluate((el) => {
       const s = getComputedStyle(el);
       return { border: s.borderTopColor, bg: getComputedStyle(el.closest("section") ?? document.body).backgroundColor };
@@ -225,8 +216,8 @@ test.describe("1.4 touch targets", () => {
     const cookies = await page.locator(".footer-bottom a[href$='/cookies']").boundingBox();
     expect(cookies!.height).toBeGreaterThanOrEqual(44);
     await page.goto("/zh-hant");
-    const ghost = await page.locator(".btn--ghost.btn--small").first().boundingBox();
-    expect(ghost!.height).toBeGreaterThanOrEqual(44);
+    const call = await page.locator("main a[href^='mailto:']").first().boundingBox();
+    expect(call!.height).toBeGreaterThanOrEqual(44);
   });
 });
 
@@ -239,12 +230,12 @@ test.describe("1.5 drawer and route-change coordination", () => {
     await jump(page, 1700);
     await page.waitForTimeout(800);
     const heights = await page.evaluate(async () => {
-      (document.querySelector(".header-actions .menu-toggle") as HTMLElement).click();
+      (document.querySelector(".hamburger") as HTMLElement).click();
       const t0 = performance.now();
       const out: number[] = [];
       for (const ms of [60, 200, 450]) {
         await new Promise((r) => setTimeout(r, ms - (performance.now() - t0)));
-        out.push(Math.round(document.querySelector(".drawer")!.getBoundingClientRect().height));
+        out.push(Math.round(document.querySelector("#mm")!.getBoundingClientRect().height));
       }
       return out;
     });
@@ -254,96 +245,52 @@ test.describe("1.5 drawer and route-change coordination", () => {
   test("resizing past the breakpoint closes the drawer and unlocks the page", async ({ page }) => {
     await page.setViewportSize({ width: 1000, height: 800 });
     await page.goto("/en");
-    await page.locator(".header-actions .menu-toggle").click();
-    await expect(page.locator(".drawer")).toBeVisible();
+    await page.locator(".hamburger").click();
+    await expect(page.locator("#mm")).toBeVisible();
     await page.setViewportSize({ width: 1300, height: 800 });
     await expect(page.locator("body")).toHaveAttribute("data-menu-open", "false");
     expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe("hidden");
-    await expect(page.locator(".drawer")).toBeHidden();
+    await expect(page.locator("#mm")).toBeHidden();
   });
 
   test("the in-drawer close button is never hidden by the desktop rule", async ({ page }) => {
     await page.setViewportSize({ width: 1300, height: 800 });
     await page.goto("/en");
-    expect(await page.evaluate(() => getComputedStyle(document.querySelector(".drawer .menu-toggle")!).display)).not.toBe("none");
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector(".mm-close")!).display)).not.toBe("none");
   });
 
   test("after a route change the header is in place from the first frame", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en");
     await jump(page, 2000);
-    await page.waitForTimeout(600);
-    await jump(page, 1900);
-    await page.waitForTimeout(700);
-    const first = await page.evaluate(
-      () =>
-        new Promise<string>((resolve) => {
-          const tick = () => {
-            if (location.pathname === "/en/platform") resolve(getComputedStyle(document.querySelector(".site-header")!).transform);
-            else requestAnimationFrame(tick);
-          };
-          (document.querySelector('a[href="/en/platform"]') as HTMLElement).click();
-          requestAnimationFrame(tick);
-        }),
-    );
-    expect(first === "none" || first === "matrix(1, 0, 0, 1, 0, 0)").toBe(true);
+    // v5.2 chrome is plain anchors, so this is a document navigation rather than a client transition.
+    await page.locator("main a[href='/en/scan']").click();
+    await expect(page).toHaveURL(/\/en\/scan$/);
+    const transform = await page.locator(".site-header").evaluate((el) => getComputedStyle(el).transform);
+    expect(transform === "none" || transform === "matrix(1, 0, 0, 1, 0, 0)").toBe(true);
   });
 });
 
 test.describe("1.6 small visible breaks", () => {
   for (const [width, height] of [[390, 844], [320, 640]] as const) {
-    test(`hero photo badge is not covered by the sample card at ${width}px`, async ({ page }) => {
+    test(`the locked hero headline stays inside the viewport at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/en");
-      const badge = page.locator(".cine-hero .photo__label");
-      await badge.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(1500);
-      const onTop = await badge.evaluate((el) => {
-        // The badge is pointer-events: none (it never blocks the photo link); enable hit-testing
-        // for the measurement so elementFromPoint reports what is painted on top.
-        (el as HTMLElement).style.pointerEvents = "auto";
-        const r = el.getBoundingClientRect();
-        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-        return !!hit && (hit === el || el.contains(hit));
-      });
-      expect(onTop).toBe(true);
+      const box = await page.locator(".c2-hero h1").boundingBox();
+      expect(box!.x).toBeGreaterThanOrEqual(-1);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     });
   }
 
-  for (const [path, width, height] of [["/en", 1440, 900], ["/en", 390, 844], ["/zh-hant", 1440, 900]] as const) {
-    test(`the dark-chapter marquee rests on a whole, centred phrase (${path} at ${width}px)`, async ({ page }) => {
+  for (const [path, width, height, cta] of [["/en", 1440, 900, "Book a 20-minute call"], ["/en", 390, 844, "Book a 20-minute call"], ["/zh-hant", 1440, 900, "預約 20 分鐘諮詢"]] as const) {
+    test(`the consultation call stays in the hero (${path} at ${width}px)`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(path);
-      await page.evaluate(() => document.fonts.ready);
-      const top = await page.locator(".chapter-night").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-      // Wherever a visitor stops once the chapter has risen into view, the band holds the same phrase.
-      for (const offset of [Math.round(height * 0.35), 120, 0, -300]) {
-        await jump(page, top - offset);
-        await frames(page);
-        await page.waitForTimeout(150);
-        const band = await page.evaluate(() => {
-          const vw = document.documentElement.clientWidth;
-          const items = [...document.querySelectorAll(".marquee__item")].map((item) => {
-            const range = document.createRange();
-            range.selectNodeContents(item.firstChild!);
-            const r = range.getBoundingClientRect();
-            return { left: r.left, right: r.right, dot: item.querySelector(".marquee__dot")!.getBoundingClientRect().left };
-          });
-          const i = items.findIndex((r) => r.left >= 0 && r.right <= vw && Math.abs((r.left + r.right) / 2 - vw / 2) <= vw * 0.04);
-          return { centred: i, dotBefore: i > 0 ? items[i - 1].dot : -1 };
-        });
-        expect(band.centred, `chapter top at ${offset}px`).toBeGreaterThanOrEqual(0);
-        expect(band.dotBefore, `chapter top at ${offset}px`).toBeGreaterThanOrEqual(0);
-      }
-      // The hairlines run full-bleed: the element carrying them is not faded by the edge mask.
-      const hairline = await page.evaluate(() => {
-        const el = [...document.querySelectorAll<HTMLElement>(".chapter-night *")].find((e) => parseFloat(getComputedStyle(e).borderTopWidth) > 0 && e.querySelector(".marquee__track"))!;
-        const r = el.getBoundingClientRect();
-        return { left: r.left, right: r.right, vw: document.documentElement.clientWidth, mask: getComputedStyle(el).maskImage };
-      });
-      expect(hairline.left).toBeLessThanOrEqual(0);
-      expect(hairline.right).toBeGreaterThanOrEqual(hairline.vw);
-      expect(hairline.mask).toBe("none");
+      const link = page.locator(".c2-hero a[href^='mailto:business@fimmick.com']").first();
+      await expect(link).toBeVisible();
+      await expect(link).toContainText(cta);
+      await expect(page.locator("body")).not.toContainText(/calendly/i);
     });
   }
 

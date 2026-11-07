@@ -19,24 +19,25 @@ const events = (page: Page, name: string) =>
 test.beforeEach(async ({ page }) => prepare(page));
 
 test("a call to action that opens the form reports its intent and placement", async ({ page }) => {
-  await page.goto("/en/services");
+  await page.goto("/en/platform");
   await page.locator(".cta-band a[href*='/contact']").first().click();
   const [hit] = await events(page, "cta_clicked");
   expect(hit).toMatchObject({ cta: "contact", placement: "closing_band" });
   expect(String(hit.intent)).toMatch(/^[a-z0-9-]+$/);
 });
 
-test("the header's demo button reports the header as its placement", async ({ page }) => {
+test("the header consultation link reports an email from the header", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en/platform");
-  await page.locator(".site-header a[href*='/contact?intent=demo']").first().click();
-  expect(await events(page, "cta_clicked")).toEqual([expect.objectContaining({ intent: "demo", placement: "header" })]);
+  await page.locator(".site-header a[href^='mailto:business@fimmick.com']").first().click();
+  expect(await events(page, "outbound_clicked")).toEqual([expect.objectContaining({ kind: "email", placement: "header" })]);
+  expect(await events(page, "cta_clicked")).toEqual([]);
 });
 
 test("switching language reports from and to", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en/services");
-  await page.locator(".lang-switch a[href^='/zh-hant']").first().click();
+  await page.locator(".lang a[href^='/zh-hant']").first().click();
   expect(await events(page, "locale_switched")).toEqual([expect.objectContaining({ from: "en", to: "zh-hant" })]);
 });
 
@@ -44,24 +45,20 @@ test("links that leave the site report the host, email and phone links their kin
   await page.goto("/en/contact");
   await page.locator(".site-footer a[href^='mailto:']").first().click();
   await page.locator(".site-footer a[href^='tel:']").first().click();
-  const external = page.locator("main a[href^='https://']").first();
-  const host = new URL((await external.getAttribute("href"))!).hostname;
-  await external.click();
   const out = await events(page, "outbound_clicked");
   expect(out).toEqual([
     expect.objectContaining({ kind: "email", placement: "footer" }),
     expect.objectContaining({ kind: "phone", placement: "footer" }),
-    expect.objectContaining({ kind: "link", host }),
   ]);
   // Never the address or number itself.
   expect(JSON.stringify(out)).not.toMatch(/@|\+852/);
 });
 
 test("an empty submit is reported as a validation failure, without any field content", async ({ page }) => {
-  await page.goto("/en/contact");
-  const send = page.getByRole("button", { name: /send request/i });
+  await page.goto("/zh-hans/contact");
+  const send = page.getByRole("button", { name: /提交要求/ });
   await expect(send).toBeEnabled();
-  await page.getByLabel(/work email/i).fill("someone@example.com");
+  await page.getByLabel(/工作邮件/).fill("someone@example.com");
   await send.click();
   expect(await events(page, "enquiry_failed")).toEqual([expect.objectContaining({ reason: "validation" })]);
   const all = JSON.stringify(await page.evaluate(() => (window as unknown as { dataLayer: unknown[] }).dataLayer));

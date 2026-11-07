@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
 import { href, t, type Locale, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
@@ -25,6 +26,7 @@ const copy = {
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
+  if (locale !== "zh-hans") return v52Metadata(locale, "contact");
   return pageMetadata({ locale, path: "/contact", title: t(copy.title, locale), description: t(copy.lead, locale) });
 }
 
@@ -50,7 +52,8 @@ function label(key: ContextKey, value: string, locale: Locale): { kind: string; 
 /** Static: the form reads ?intent and the page context in the browser (8.2.1). */
 export default async function ContactPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
-  const en = locale === "en";
+  if (locale !== "zh-hans") return <V52Screen locale={locale} id="contact" />;
+  const en = false;
   const contextOptions = Object.fromEntries(contextKeys.map((k) => [k, Object.fromEntries(knownIds(k).filter((id) => k !== "product" || isPromotedProduct(id as never)).map((id) => [id, label(k, id, locale)]))])) as ContextOptions;
   const s: ContactStrings = en
     ? {
@@ -76,9 +79,7 @@ export default async function ContactPage({ params }: LocaleParams) {
                 <li>{en ? "A meeting is confirmed only when we agree a time." : zh("只有在議定時間後，會面才算確認。", locale)}</li>
               </ol>
               <p className="small" style={{ marginTop: 12 }}>
-                {en ? "Prefer to pick a slot yourself? " : zh("想自行選擇時段？", locale)}
-                <a href="https://calendly.com/fimmick/30min" rel="noopener noreferrer" target="_blank">{en ? "FIMMICK’s Calendly page ↗" : zh("FIMMICK 的 Calendly 頁面 ↗", locale)}</a>
-                {en ? " — bookings there are confirmed by Calendly." : zh("——在該處的預約由 Calendly 確認。", locale)}
+                <a href="mailto:business@fimmick.com">{en ? "Book a 20-minute call" : zh("預約 20 分鐘諮詢", locale)}</a>
               </p>
             </div>
             <div className="office-list">
