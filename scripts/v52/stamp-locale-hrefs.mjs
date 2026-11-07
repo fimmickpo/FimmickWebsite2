@@ -1,0 +1,65 @@
+/**
+ * The shared chrome is one string, so its language links cannot know the page.
+ * Static HTML is stamped after `next build` so the links are correct without
+ * hydrating the header. JavaScript still adds the query and hash on click.
+ */
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const appDir = path.join(root, ".next/server/app");
+
+function nav(className, pathname) {
+  const codes = ["en", "zh-hant", "zh-hans"];
+  const short = { en: "EN", "zh-hant": "繁", "zh-hans": "简" };
+  const lang = { en: "en", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" };
+  const parts = pathname.split("/").filter(Boolean);
+  const locale = codes.includes(parts[0]) ? parts[0] : "en";
+  const rest = "/" + parts.slice(1).join("/");
+  const links = codes.map((code) => {
+    const href = `/${code}${rest === "/" ? "" : rest}`;
+    const current = code === locale ? ' aria-current="true"' : "";
+    return `<a href="${href}" lang="${lang[code]}" hreflang="${lang[code]}"${current}>${short[code]}</a>`;
+  }).join("");
+  return `<nav class="${className}" aria-label="Language">${links}</nav>`;
+}
+
+function pagePath(file) {
+  const rel = path.relative(appDir, file).replace(/\\/g, "/");
+  const without = rel.replace(/\.html$/, "");
+  if (without.endsWith("/index")) return "/" + without.slice(0, -"/index".length);
+  return "/" + without;
+}
+
+function stamp(html, pathname) {
+  let next = html;
+  if (html.includes('<nav class="lang"')) next = next.replace(/<nav class="lang"[\s\S]*?<\/nav>/, nav("lang", pathname));
+  if (html.includes('<nav class="mm-lang"')) next = next.replace(/<nav class="mm-lang"[\s\S]*?<\/nav>/, nav("mm-lang", pathname));
+  return next;
+}
+
+let files = 0;
+let changed = 0;
+function walk(dir) {
+  for (const name of fs.readdirSync(dir)) {
+    const full = path.join(dir, name);
+    if (fs.statSync(full).isDirectory()) walk(full);
+    else if (name.endsWith(".html")) {
+      files += 1;
+      const pathname = pagePath(full);
+      const html = fs.readFileSync(full, "utf8");
+      const stamped = stamp(html, pathname);
+      if (stamped !== html) {
+        fs.writeFileSync(full, stamped);
+        changed += 1;
+      }
+    }
+  }
+}
+
+if (!fs.existsSync(appDir)) {
+  console.error("no build output at .next/server/app");
+  process.exit(1);
+}
+walk(appDir);
+console.log(`stamped language links in ${changed} of ${files} html files`);
