@@ -174,10 +174,6 @@ function normText(text) {
   return decodeEntities(String(text || "")).replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
 }
 
-function plainInline(text) {
-  return normText(String(text || "").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1"));
-}
-
 /** Selector match texts. null means the selector is not enforceable, so the caller fails closed. */
 export function selectorTexts(html, selector) {
   const sel = String(selector || "").replace(/\s+/g, "").replace(/["']/g, "");
@@ -208,6 +204,27 @@ function titleHoldField(slug, field) {
   return KH_TITLE_HOLDS.includes(slug) && (field === "title" || String(field || "").endsWith("title"));
 }
 
+/**
+ * The selector has to name the public field. Document title is the title element.
+ * Description and social fields are that field's name or property meta, not a neighbour.
+ */
+const FIELD_SELECTORS = {
+  title: ["head>title", "title"],
+  meta_desc: ["meta[name=description]"],
+  "og:title": ["meta[property=og:title]"],
+  "og:description": ["meta[property=og:description]"],
+  "twitter:title": ["meta[name=twitter:title]", "meta[property=twitter:title]"],
+  "twitter:description": ["meta[name=twitter:description]", "meta[property=twitter:description]"],
+};
+
+function normalizeSelector(selector) {
+  return String(selector || "").replace(/\s+/g, "").replace(/["']/g, "").toLowerCase();
+}
+
+function selectorForField(field, selector) {
+  return (FIELD_SELECTORS[field] || []).includes(normalizeSelector(selector));
+}
+
 /** One authorized pin. Returns only the first target failure so a negative can name its reason. */
 export function overridePinFailures(entry, page, sourceValue) {
   const id = `${entry.route || "?"} ${entry.field || "?"}`;
@@ -221,6 +238,7 @@ export function overridePinFailures(entry, page, sourceValue) {
   const expectedCount = Number.isInteger(entry.expectedCount) ? entry.expectedCount : entry.count;
   if (!Number.isInteger(expectedCount) || expectedCount < 1) return [`missing expected count ${id}`];
   if (entry.count != null && entry.expectedCount != null && entry.count !== entry.expectedCount) return [`count ${entry.expectedCount} != ${entry.count} ${id}`];
+  if (!selectorForField(entry.field, entry.selector)) return [`selector field mismatch ${id}`];
   if (!page) return [`missing selector ${entry.route} ${entry.selector}`];
   const matches = selectorTexts(page.html, entry.selector);
   if (matches == null) return [`selector not enforceable ${entry.route} ${entry.selector}`];
@@ -229,6 +247,9 @@ export function overridePinFailures(entry, page, sourceValue) {
   if (matches.length !== expectedCount) return [`count ${expectedCount} != ${matches.length} ${id}`];
   if (typeof entry.literal !== "string" || entry.newHash !== sha256(entry.literal)) return [`literal candidate ${id}`];
   if (entry.newValue != null && entry.newValue !== entry.literal) return [`literal candidate != newValue ${id}`];
+  const named = extractPublicMeta(page.html)[entry.field] ?? "";
+  if (named !== entry.literal) return [`literal candidate != named field ${id}`];
+  if (sha256(named) !== entry.newHash) return [`newHash != named field ${id}`];
   if (matches.some((text) => text !== entry.literal)) return [`literal candidate != selector text ${id}`];
   return [];
 }
@@ -237,43 +258,171 @@ export function khBodySha256(blocks) {
   return sha256(JSON.stringify(blocks));
 }
 
-export function visibleBodyStrings(blocks) {
-  let body = Array.isArray(blocks) ? blocks.slice() : [];
-  const heading = (block, text) => block?.t === "h" && String(block.x || "").trim() === text;
-  if (body.length >= 4 && heading(body[body.length - 4], "About FIMMICK") && heading(body[body.length - 2], "Get Started")) body = body.slice(0, -4);
-  const strings = [];
-  for (let i = 0; i < body.length; i += 1) {
-    const block = body[i];
-    const next = body[i + 1];
-    if (block?.t === "p" && /^explore further\s*[:：]?\s*$/i.test(String(block.x || "").trim()) && next && next.t !== "ul") {
-      i += 1;
-      const after = body[i + 1];
-      if (after?.t === "p" && /^[?？]$/.test(String(after.x || "").trim())) i += 1;
-      continue;
-    }
-    if (block?.t === "ul") strings.push(...(block.items || []).map(plainInline).filter((item) => item.length >= 12));
-    else if (block?.x) {
-      const text = plainInline(block.x);
-      if (text.length >= 12) strings.push(text);
-    }
-  }
-  return strings;
-}
-
 function readArticleBodies(locale) {
   const file = path.join(repoRoot, "content/legacy", `articles-${locale}.json`);
   if (!fs.existsSync(file)) return null;
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
-function pagePlain(html) {
-  const prose = html.match(/<div\b[^>]*class="[^"]*\bprose\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
-  const source = prose ? prose[1] : html;
-  return normText(source.replace(/<[^>]+>/g, " "));
+function escapeHtmlText(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;");
+}
+
+let cachedMoves = null;
+function localeMoves() {
+  if (cachedMoves) return cachedMoves;
+  const text = fs.readFileSync(path.join(repoRoot, "lib/redirects.ts"), "utf8");
+  const start = text.indexOf("export const localeMoves");
+  const end = text.indexOf("];", start);
+  const body = text.slice(start, end);
+  const moves = [];
+  const re = /from:\s*"([^"]+)",\s*to:\s*"([^"]+)"/g;
+  let match;
+  while ((match = re.exec(body))) {
+    const window = body.slice(match.index, body.indexOf("}", match.index));
+    moves.push({ from: match[1], to: match[2], subpaths: /subpaths:\s*true/.test(window) });
+  }
+  cachedMoves = moves;
+  return moves;
+}
+
+function resolveMove(value) {
+  const clean = value.replace(/\/+$/, "") || "/";
+  const moves = localeMoves();
+  const exact = moves.find((item) => item.from === clean);
+  if (exact) return exact.to;
+  const nested = moves.find((item) => item.subpaths && clean.startsWith(`${item.from}/`));
+  return nested ? nested.to : clean;
+}
+
+/** Same single-hop rewrite as lib/redirects.ts resolveLegacyHref. */
+function resolveLegacyHref(raw, locale) {
+  let value = String(raw || "").trim();
+  const origin = value.match(/^https?:\/\/(www\.)?fimmick\.com(\/.*)?$/i);
+  if (origin) value = origin[2] || "/";
+  if (/^(https?:|mailto:|tel:)/i.test(value)) return value;
+  if (!value.startsWith("/")) return value;
+  const [pathOnly, hash = ""] = value.split("#");
+  const localeMatch = pathOnly.match(/^\/(en|zh-hant|zh-hans|zh-hk|zh-cn)(?=\/|$)(.*)$/);
+  let target = locale;
+  let rest = pathOnly;
+  if (localeMatch) {
+    const seg = localeMatch[1];
+    target = seg === "zh-hk" ? "zh-hant" : seg === "zh-cn" ? "zh-hans" : seg;
+    rest = localeMatch[2] || "/";
+  }
+  const moved = resolveMove(rest);
+  const suffix = moved === "/" ? "" : moved;
+  return `/${target}${suffix}${hash ? `#${hash}` : ""}`;
+}
+
+function renderRich(text, locale) {
+  const pattern = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  let out = "";
+  let match;
+  while ((match = pattern.exec(String(text || "")))) {
+    if (match.index > last) out += escapeHtmlText(text.slice(last, match.index));
+    if (match[1]) out += `<strong>${escapeHtmlText(match[1])}</strong>`;
+    else {
+      const target = resolveLegacyHref(match[3], locale);
+      const href = escapeHtmlText(target).replace(/"/g, "&quot;");
+      const label = escapeHtmlText(match[2]);
+      out += /^https?:/i.test(target)
+        ? `<a href="${href}" rel="noopener noreferrer" target="_blank">${label}</a>`
+        : `<a href="${href}">${label}</a>`;
+    }
+    last = pattern.lastIndex;
+  }
+  if (last < text.length) out += escapeHtmlText(text.slice(last));
+  return out;
+}
+
+function looseKey(value) {
+  return String(value || "").toLowerCase().replace(/&amp;|&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function relatedSlug(index, text, self) {
+  const keys = [];
+  for (const article of index || []) {
+    keys.push([looseKey(article.slug), article.slug]);
+    for (const meta of Object.values(article.locales || {})) {
+      if (meta?.title) keys.push([looseKey(meta.title), article.slug]);
+    }
+  }
+  const key = looseKey(text);
+  if (key.length < 4) return null;
+  const hit = keys.find(([item]) => item === key) ?? keys.find(([item]) => key.length > 12 && item.includes(key)) ?? keys.find(([item]) => item.length > 12 && key.includes(item));
+  return hit && hit[1] !== self ? hit[1] : null;
+}
+
+const HTML_LANG = { en: "en", "zh-hant": "zh-Hant-HK", "zh-hans": "zh-Hans" };
+const LANGUAGE_NAME = {
+  en: { en: "English", "zh-hant": "Traditional Chinese", "zh-hans": "Simplified Chinese" },
+  "zh-hant": { en: "英文", "zh-hant": "繁體中文", "zh-hans": "簡體中文" },
+  "zh-hans": { en: "英文", "zh-hant": "繁体中文", "zh-hans": "简体中文" },
+};
+
+/**
+ * The article body ArticleView emits inside div.prose, and nothing around it.
+ * Headings, paragraphs, lists, and related-reading cards keep source order.
+ */
+export function renderArticleBodyHtml(blocks, options = {}) {
+  const locale = options.locale || "zh-hans";
+  const source = options.source || locale;
+  const index = options.index || [];
+  let body = Array.isArray(blocks) ? blocks.slice() : [];
+  const heading = (block, text) => block?.t === "h" && String(block.x || "").trim() === text;
+  if (body.length >= 4 && heading(body[body.length - 4], "About FIMMICK") && heading(body[body.length - 2], "Get Started")) body = body.slice(0, -4);
+  let html = "";
+  for (let i = 0; i < body.length; i += 1) {
+    const block = body[i];
+    const next = body[i + 1];
+    if (block?.t === "p" && /^explore further\s*[:：]?\s*$/i.test(String(block.x || "").trim()) && next && next.t !== "ul") {
+      const target = relatedSlug(index, next.x, options.slug || "");
+      if (target) {
+        const entry = index.find((item) => item.slug === target);
+        const titleLocale = entry?.locales?.[source] ? source : entry?.locales?.en ? "en" : Object.keys(entry?.locales || {})[0];
+        const title = entry?.locales?.[titleLocale]?.title || "";
+        const label = source === "en" ? "Related reading" : source === "zh-hans" ? "延伸阅读" : "延伸閱讀";
+        const note = titleLocale && titleLocale !== source ? ` · ${LANGUAGE_NAME[source]?.[titleLocale] || ""}` : "";
+        const href = `/${locale}/knowledge-hub/${target}`;
+        html += `<p class="article-rel"><span>${escapeHtmlText(label)}${escapeHtmlText(note)}</span><a href="${href}" lang="${HTML_LANG[titleLocale] || "en"}">${escapeHtmlText(title)} <span aria-hidden="true">→</span></a></p>`;
+      }
+      i += 1;
+      const after = body[i + 1];
+      if (after?.t === "p" && /^[?？]$/.test(String(after.x || "").trim())) i += 1;
+      continue;
+    }
+    if (block?.t === "h") html += `<h2>${escapeHtmlText(block.x)}</h2>`;
+    else if (block?.t === "ul") html += `<ul>${(block.items || []).map((item) => `<li>${renderRich(item, locale)}</li>`).join("")}</ul>`;
+    else if (block?.t === "p") html += `<p>${renderRich(block.x, locale)}</p>`;
+  }
+  return html;
+}
+
+/** Inner HTML of the one article prose node. Missing or ambiguous prose fails closed. */
+export function extractProseHtml(html) {
+  const re = /<div\b[^>]*\bclass="([^"]*)"[^>]*>/gi;
+  const hits = [];
+  let match;
+  while ((match = re.exec(String(html || "")))) {
+    if (!match[1].split(/\s+/).includes("prose")) continue;
+    const start = re.lastIndex;
+    const end = String(html).indexOf("</div>", start);
+    if (end < 0) return null;
+    hits.push(String(html).slice(start, end));
+  }
+  return hits.length === 1 ? hits[0] : null;
 }
 
 /**
- * Body hash, notice, canonical, and the 152 shared targets.
+ * Body hash, rendered prose hash, notice, canonical, and the 152 shared targets.
  * Debt rows are not an input. Missing source provenance fails closed.
  */
 export function checkKhSourceProtection(pages, index, options = {}) {
@@ -319,12 +468,13 @@ export function checkKhSourceProtection(pages, index, options = {}) {
     const canonical = `${CANONICAL_ORIGIN}/${source}/knowledge-hub/${article.slug}`;
     if (meta.canonical !== canonical) failures.push(`canonical ${route} ${meta.canonical || "missing"} != ${canonical}`);
     if (Array.isArray(blocks)) {
-      const plain = pagePlain(page.html);
-      for (const text of visibleBodyStrings(blocks)) {
-        if (!plain.includes(text)) {
-          failures.push(`body text missing ${article.slug}`);
-          break;
-        }
+      if (!pin?.renderedBodySha256) failures.push(`rendered body pin unavailable ${article.slug}`);
+      else if (pin.renderedBodySha256 !== sha256(renderArticleBodyHtml(blocks, { slug: article.slug, source, locale: "zh-hans", index }))) {
+        failures.push(`rendered body pin ${article.slug}`);
+      } else {
+        const prose = extractProseHtml(page.html);
+        if (prose == null) failures.push(`rendered body unavailable ${article.slug}`);
+        else if (sha256(prose) !== pin.renderedBodySha256) failures.push(`rendered body ${article.slug}`);
       }
     }
     for (const field of KH_SHARED_FIELDS) {
@@ -353,6 +503,29 @@ export function checkKhSourceProtection(pages, index, options = {}) {
     }
   }
   if (shared !== 152) failures.push(`shared target count ${shared} != 152`);
+  failures.push(...heldDocumentTitleFailures(pages, index));
+  return failures;
+}
+
+/**
+ * Document titles of the three holds. og:title and twitter:title of the same
+ * slugs stay in KH_SHARED_FIELDS. No debt row and no override entry is required.
+ */
+export function heldDocumentTitleFailures(pages, index) {
+  const failures = [];
+  const byRoute = new Map(pages.map((page) => [page.route, page]));
+  for (const slug of KH_TITLE_HOLDS) {
+    const route = `/zh-hans/knowledge-hub/${slug}`;
+    const page = byRoute.get(route);
+    if (!page) continue;
+    const found = hansArticleSource(index, slug);
+    if (!found?.meta) {
+      failures.push(`old-value provenance unavailable ${slug} title`);
+      continue;
+    }
+    const expected = expectedEmittedValue(found.meta, "title");
+    if ((extractPublicMeta(page.html).title || "") !== expected) failures.push(`title hold ${slug} title`);
+  }
   return failures;
 }
 
@@ -464,6 +637,7 @@ export function checkPinnedMeta(pages, entries, index, overrides = null) {
       failures.push(`new zh-hans Traditional ${field} ${page.route}`);
     }
   }
+  failures.push(...heldDocumentTitleFailures(pages, index));
   return failures;
 }
 

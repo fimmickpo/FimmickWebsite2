@@ -36,6 +36,7 @@ import {
   baselineShapeFailures,
   CANONICAL_ORIGIN,
   KH_SHARED_FIELDS,
+  KH_TITLE_HOLDS,
   checkExpectedRoutes,
   checkKhSourceProtection,
   checkMarkerInventory,
@@ -47,8 +48,8 @@ import {
   loadArticleIndex,
   loadBaseline,
   loadMetaOverrides,
+  renderArticleBodyHtml,
   sha256,
-  visibleBodyStrings,
 } from "./cp1b-lib.mjs";
 import { spawnGroup } from "./server-group.mjs";
 
@@ -422,6 +423,40 @@ function proveOverrideEnforcement() {
   holdPin.newHash = sha256(holdPin.literal);
   const holdHtml = `<html><head><title>${expectedEmittedValue(holdFound.meta, "title")}</title><meta property="og:title" content="${holdPin.before}"/></head><body><main><p>此文章没有简体中文版本</p></main></body></html>`;
   mustFailOnly("title hold blocks an override", checkPinnedMeta([{ route: holdPin.route, html: holdHtml }], [], index, policy(holdPin)), "title hold instagram-ban og:title");
+  const h1Html = html(`<title>Unapproved document title</title><h1>${literal}</h1>`);
+  const h1Pin = { ...pin, selector: "h1" };
+  const namedHtml = html(`<title>Unapproved document title</title><h1>${literal}</h1>`);
+  mustFailOnly("named title differs with debt removed", checkPinnedMeta([{ route, html: namedHtml }], [], index, policy(pin)), `literal candidate != named field ${route} title`);
+  mustFailOnly("title selector h1 with debt removed", checkPinnedMeta([{ route, html: h1Html }], [], index, policy(h1Pin)), `selector field mismatch ${route} title`);
+  mustFailOnly("title selector h1 with debt row", checkPinnedMeta([{ route, html: h1Html }], debt, index, policy(h1Pin)), `selector field mismatch ${route} title`);
+  const desc = expectedEmittedValue(found.meta, "meta_desc");
+  const descLiteral = "Approved description literal";
+  const descPin = {
+    route,
+    field: "meta_desc",
+    selector: "meta[property=og:title]",
+    expectedCount: 1,
+    before: desc,
+    oldHash: sha256(desc),
+    literal: descLiteral,
+    newHash: sha256(descLiteral),
+  };
+  const descHtml = html(`<title>${literal}</title><meta property="og:title" content="${descLiteral}"/>`);
+  mustFailOnly("description selector is another social field", checkPinnedMeta([{ route, html: descHtml }], [], index, policy(descPin)), `selector field mismatch ${route} meta_desc`);
+  const socialLiteral = "Approved social literal";
+  const socialBefore = expectedEmittedValue(found.meta, "twitter:title");
+  const socialPin = {
+    route,
+    field: "twitter:title",
+    selector: "meta[name=description]",
+    expectedCount: 1,
+    before: socialBefore,
+    oldHash: sha256(socialBefore),
+    literal: socialLiteral,
+    newHash: sha256(socialLiteral),
+  };
+  const socialHtml = html(`<title>${literal}</title><meta name="description" content="${socialLiteral}"/>`);
+  mustFailOnly("social selector is the description field", checkPinnedMeta([{ route, html: socialHtml }], [], index, policy(socialPin)), `selector field mismatch ${route} twitter:title`);
   mustPass("authorized override restored", checkPinnedMeta([page], [], index, policy(pin)));
   const committed = loadMetaOverrides();
   if (committed.applyAuthorized !== false || committed.entries.length) fail("committed kh metadata override file is not an implementation hold");
@@ -442,7 +477,7 @@ function proveKhSourceProtection() {
     const route = `/zh-hans/knowledge-hub/${item.slug}`;
     const canonical = `${CANONICAL_ORIGIN}/${found.source}/knowledge-hub/${item.slug}`;
     const meta = KH_SHARED_FIELDS.map((field) => `<meta property="${field}" content="${String(expectedEmittedValue(found.meta, field)).replace(/"/g, "&quot;")}"/>`).join("");
-    const prose = visibleBodyStrings(blocks).map((text) => `<p>${text.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>`).join("");
+    const prose = renderArticleBodyHtml(blocks, { slug: item.slug, source: found.source, locale: "zh-hans", index });
     pages.push({
       route,
       html: `<html><head><title>${expectedEmittedValue(found.meta, "title")}</title>${meta}<link rel="canonical" href="${canonical}"/></head><body><main><p>此文章没有简体中文版本，以下以原文显示。</p><div class="prose">${prose}</div></main></body></html>`,
@@ -457,6 +492,43 @@ function proveKhSourceProtection() {
   mustFailOnly("shared target survives debt removal", checkKhSourceProtection(brokenShared, index), `shared target ${pages[2].route} og:title`);
   const unavailable = checkKhSourceProtection(pages, index, { readBodies: () => null });
   mustFailOnly("body provenance fail closed", unavailable, "body provenance unavailable");
+  const bodyPage = pages[0];
+  const bodySlug = bodyPage.route.split("/").pop();
+  const mutateProse = (html, change) => {
+    const match = html.match(/<div class="prose">([\s\S]*?)<\/div>/);
+    if (!match) fail("fixture prose missing");
+    return html.replace(match[0], `<div class="prose">${change(match[1])}</div>`);
+  };
+  const inserted = pages.map((page, index) => index === 0 ? { ...page, html: mutateProse(page.html, (inner) => `<p>Unapproved inserted article paragraph.</p>${inner}`) } : page);
+  mustFailOnly("inserted paragraph", checkKhSourceProtection(inserted, index), `rendered body ${bodySlug}`);
+  const reordered = pages.map((page, index) => index === 0 ? {
+    ...page,
+    html: mutateProse(page.html, (inner) => {
+      const tags = [...inner.matchAll(/<(p|h2|ul)\b[^>]*>[\s\S]*?<\/\1>/g)].map((item) => item[0]);
+      if (tags.length < 2) fail("fixture prose has fewer than two blocks");
+      return inner.replace(tags[0] + tags[1], tags[1] + tags[0]);
+    }),
+  } : page);
+  mustFailOnly("reordered prose", checkKhSourceProtection(reordered, index), `rendered body ${bodySlug}`);
+  const shortened = pages.map((page, index) => index === 0 ? { ...page, html: mutateProse(page.html, (inner) => inner.replace(/(<p>)(.)/, "$1X")) } : page);
+  mustFailOnly("short prose mutation", checkKhSourceProtection(shortened, index), `rendered body ${bodySlug}`);
+  const missingProse = pages.map((page, index) => index === 0 ? { ...page, html: page.html.replace(/<div class="prose">[\s\S]*?<\/div>/, "") } : page);
+  mustFailOnly("missing prose fails closed", checkKhSourceProtection(missingProse, index), `rendered body unavailable ${bodySlug}`);
+  mustPass("rendered body restored", checkKhSourceProtection(pages, index));
+  const emptyPolicy = { applyAuthorized: false, entries: [] };
+  const holdPages = KH_TITLE_HOLDS.map((slug) => {
+    const found = hansArticleSource(index, slug);
+    const title = expectedEmittedValue(found.meta, "title");
+    return { route: `/zh-hans/knowledge-hub/${slug}`, html: `<html><head><title>${title}</title></head><body><p>此文章没有简体中文版本</p></body></html>` };
+  });
+  mustPass("held document titles with empty policy", checkPinnedMeta(holdPages, [], index, emptyPolicy));
+  for (const slug of KH_TITLE_HOLDS) {
+    const drift = (list) => list.map((page) => page.route.endsWith(`/${slug}`) ? { ...page, html: page.html.replace(/<title>[^<]*<\/title>/, "<title>Unapproved English title</title>") } : page);
+    mustFailOnly(`${slug} document title drifts`, checkKhSourceProtection(drift(pages), index), `title hold ${slug} title`);
+    mustFailOnly(`${slug} document title drifts in pinned meta`, checkPinnedMeta(drift(holdPages), [], index, emptyPolicy), `title hold ${slug} title`);
+    mustPass(`${slug} document title restored`, checkKhSourceProtection(pages, index));
+    mustPass(`${slug} document title restored in pinned meta`, checkPinnedMeta(holdPages, [], index, emptyPolicy));
+  }
   log("PASS source protection does not depend on debt rows");
 }
 
