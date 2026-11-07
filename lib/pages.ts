@@ -1,5 +1,5 @@
 import { solutions } from "@/content/solutions";
-import { promotedProducts } from "@/content/products";
+import { products, promotedProducts } from "@/content/products";
 import { workstreams } from "@/content/transformation";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
@@ -9,8 +9,8 @@ import { aboutPages } from "@/content/company";
 import { businessFunctions } from "@/content/functions";
 import { capabilities } from "@/content/platform-pages";
 import { knowledgeCategories } from "@/app/[locale]/knowledge-hub/categories";
-import { articleIndex, articleLocales, legacyEvents } from "./resources";
-import type { LegacyLocale } from "./i18n";
+import { articleIndex, articleLocales, hasEnglish, knowledgePageCount, legacyEvents } from "./resources";
+import { locales, type LegacyLocale } from "./i18n";
 import { paths } from "./routes";
 
 /** Release date of the rebuilt pages (genuine modification date for sitemaps). */
@@ -84,4 +84,30 @@ export function publicPages(): PublicPage[] {
   // The legacy events exist in English only; their Chinese URLs point their canonical at English (8.1.6).
   for (const event of legacyEvents) list.push(page(`/events/${event.id}`, "event", REBUILD_DATE, ["en"]));
   return list;
+}
+
+/** Locale URLs the build emits. The raw 404 gate uses the same set, so a real page is not treated as unknown. */
+export function knownLocalePaths(): string[] {
+  const routes = new Set<string>();
+  for (const page of publicPages()) {
+    for (const locale of page.locales) {
+      const suffix = page.path === "/" ? "" : page.path;
+      routes.add(decodeURIComponent(`/${locale}${suffix}`));
+    }
+  }
+  for (const locale of locales) {
+    for (let n = 2; n <= knowledgePageCount(locale); n += 1) routes.add(`/${locale}/knowledge-hub/page/${n}`);
+  }
+  for (const event of legacyEvents) {
+    for (const locale of locales) routes.add(`/${locale}/events/${event.id}`);
+  }
+  for (const article of articleIndex) {
+    if (!article.locales["zh-hans"]) routes.add(`/zh-hans/knowledge-hub/${article.slug}`);
+    if (hasEnglish(article) && !article.locales["zh-hant"]) routes.add(`/zh-hant/knowledge-hub/${article.slug}`);
+  }
+  for (const product of products) {
+    if (product.promoted !== false) continue;
+    for (const locale of locales) routes.add(`/${locale}${paths.product(product.id)}`);
+  }
+  return [...routes].sort();
 }

@@ -2,37 +2,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { products } from "@/content/products";
 import { locales } from "@/lib/i18n";
-import { publicPages } from "@/lib/pages";
+import { knownLocalePaths, publicPages } from "@/lib/pages";
 import { articleIndex, hasEnglish, knowledgePageCount, legacyEvents } from "@/lib/resources";
 import { paths } from "@/lib/routes";
 
 /** Locale URLs the build must emit. This does not read .next. */
 export function expectedPublicRoutes(): string[] {
-  const routes = new Set<string>();
-  for (const page of publicPages()) {
-    for (const locale of page.locales) {
-      const suffix = page.path === "/" ? "" : page.path;
-      routes.add(decodeURIComponent(`/${locale}${suffix}`));
-    }
-  }
-  for (const locale of locales) {
-    for (let n = 2; n <= knowledgePageCount(locale); n += 1) routes.add(`/${locale}/knowledge-hub/page/${n}`);
-  }
-  for (const event of legacyEvents) {
-    for (const locale of locales) routes.add(`/${locale}/events/${event.id}`);
-  }
-  // knowledge-hub/[slug] emits zh-hans for every article. publicPages omits a
-  // locale when the article has no record in that locale.
-  for (const article of articleIndex) {
-    if (!article.locales["zh-hans"]) routes.add(`/zh-hans/knowledge-hub/${article.slug}`);
-    if (hasEnglish(article) && !article.locales["zh-hant"]) routes.add(`/zh-hant/knowledge-hub/${article.slug}`);
-  }
-  // products/[slug] emits every product. publicPages lists promoted products only.
-  for (const product of products) {
-    if (product.promoted !== false) continue;
-    for (const locale of locales) routes.add(`/${locale}${paths.product(product.id)}`);
-  }
-  return [...routes].sort();
+  return knownLocalePaths();
 }
 
 /** Routes that publicPages plus pagination and events do not already name. */
