@@ -43,7 +43,7 @@ test("switching language reports from and to", async ({ page }) => {
 
 test("links that leave the site report the host, email and phone links their kind", async ({ page }) => {
   await page.goto("/en/contact");
-  await expect(page.locator("main .io-card a[href='mailto:business@fimmick.com']")).toHaveAttribute("href", "mailto:business@fimmick.com");
+  await expect(page.locator("main a.btn-primary[href='mailto:business@fimmick.com']")).toHaveAttribute("href", "mailto:business@fimmick.com");
   await page.locator(".site-footer a[href^='mailto:']").first().click();
   await page.locator(".site-footer a[href^='tel:']").first().click();
   const out = await events(page, "outbound_clicked");

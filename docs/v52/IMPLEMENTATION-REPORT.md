@@ -146,7 +146,7 @@ Expectations changed only where the information architecture or the locked copy 
 
 - `tests/unit/v52.test.ts` — new. Nav, mailto, names, seminars, partners, no Calendly, no draft labels.
 - `tests/unit/ground-rules.test.ts` — home no longer imports the retired cinematic sheets.
-- `tests/e2e/analytics.spec.ts`, `behaviour.spec.ts`, `copy.spec.ts`, `craft.spec.ts`, `enquiry.spec.ts`, `hero-accent-contrast.spec.ts`, `hubs.spec.ts`, `i18n.spec.ts`, `pass3.spec.ts`, `perf.spec.ts`, `photo.spec.ts`, `shell.spec.ts`, `signature.spec.ts`, `site.spec.ts`, `smoke.spec.ts` — five-item nav, mailto contact, locked hero line break, preserved zh-Hans form and workbench, v5.2 product names, photograph checks pointed at pages that still have photographs, legacy accent count after v5.2 routes are excluded.
+- `tests/e2e/analytics.spec.ts`, `behaviour.spec.ts`, `copy.spec.ts`, `craft.spec.ts`, `enquiry.spec.ts`, `hero-accent-contrast.spec.ts`, `hubs.spec.ts`, `i18n.spec.ts`, `pass3.spec.ts`, `perf.spec.ts`, `photo.spec.ts`, `shell.spec.ts`, `signature.spec.ts`, `site.spec.ts`, `smoke.spec.ts` — five-item nav, mailto contact, locked hero line break, preserved zh-Hans form and workbench, v5.2 product names, photograph checks pointed at pages that still have photographs, legacy accent count after v5.2 routes are excluded. The English contact analytics check looks for the v5.2 consultation button (`main a.btn-primary[href='mailto:business@fimmick.com']`). The Simplified contact page still uses the preserved form and `.io-card`.
 
 `tests/e2e/axe.spec.ts` was not edited.
 
