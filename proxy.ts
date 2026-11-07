@@ -63,8 +63,16 @@ function notFoundHtml(pathname: string) {
   return `<!DOCTYPE html><html lang="${HTML_LANG[shell]}"><head><meta charset="utf-8"/><title>${title}</title><meta name="robots" content="noindex, nofollow"/></head><body>${header}<main id="main"><h1>${heading}</h1>${lead}</main>${chrome.footer}</body></html>`;
 }
 
+function decodePath(pathname: string) {
+  try {
+    return decodeURIComponent(pathname);
+  } catch {
+    return pathname;
+  }
+}
+
 export function proxy(request: NextRequest) {
-  const pathname = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
+  const pathname = decodePath(request.nextUrl.pathname).replace(/\/+$/, "") || "/";
   if (passesThrough(pathname)) return NextResponse.next();
   return new NextResponse(notFoundHtml(pathname), {
     status: 404,
