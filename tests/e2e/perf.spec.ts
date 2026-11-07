@@ -93,10 +93,11 @@ test.describe("8.2.1 static hubs", () => {
     expect(await visible.count()).toBeGreaterThan(1);
   });
 
-  test("contact reads ?intent and the page context in the browser", async ({ page }) => {
+  test("contact ignores ?intent and does not confirm a meeting", async ({ page }) => {
     await page.goto("/zh-hans/contact?intent=demo&solution=content-production");
-    await expect(page.locator("#f-intent")).toHaveValue("demo");
-    await expect(page.locator(".context-box")).toContainText(/内容创作/);
+    await expect(page.locator("main")).toContainText("发送邮件不代表已确认会面");
+    await expect(page.locator("#f-intent")).toHaveCount(0);
+    await expect(page.locator(".context-box")).toHaveCount(0);
   });
 });
 

@@ -1,0 +1,111 @@
+import { describe, expect, it } from "vitest";
+import { v52Chrome, v52Doc, v52Route } from "@/lib/v52/catalog";
+import { localeSwitchHref, localeSwitchNav } from "@/lib/v52/locale-switch";
+
+const locked = {
+  enSl: "A social listening platform we run for you. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections.",
+  enAds: "A copilot for paid-advertising workflows. Your team reviews recommendations and drafts; the tool does not automatically create, change or publish ads.",
+  hantSl: "由我們替您運作的社交聆聽平台。公開來源範圍按項目評估，並以許可、平台規則及已確認接駁為前提。",
+  hantAds: "協助付費廣告工作流程的 copilot。您的團隊審閱建議與草稿；工具不會自動建立、更改或發布廣告。",
+};
+
+const hansOnly = {
+  ads: "面向付费广告工作流程的助手。建议与草稿由您的团队审核；工具不会自动创建、修改或发布广告。",
+  sl: "由 FIMMICK 运营的社交聆听平台。公开来源的范围需逐个项目评估，并取决于相关许可、平台规则和已确认的接入情况。",
+};
+
+describe("t839s3994 public fields", () => {
+  it("keeps the four approved Home sentences byte-exact and puts 2E and 8B on Simplified only", () => {
+    const en = v52Doc("en", "home").main;
+    const hant = v52Doc("zh-hant", "home").main;
+    const hans = v52Doc("zh-hans", "home").main;
+    expect(en).toContain(locked.enSl);
+    expect(en).toContain(locked.enAds);
+    expect(hant).toContain(locked.hantSl);
+    expect(hant).toContain(locked.hantAds);
+    expect(hans).not.toContain(locked.enAds);
+    expect(hans).not.toContain(locked.hantAds);
+    expect(hans).toContain(hansOnly.ads);
+    expect(hans).toContain(hansOnly.sl);
+    expect(en).not.toContain(hansOnly.ads);
+    expect(hant).not.toContain(hansOnly.sl);
+  });
+
+  it("places the selected bodies and keeps Property tools separate from execution claims", () => {
+    expect(v52Doc("en", "products").main).toContain("Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace.");
+    expect(v52Doc("en", "products").main).toContain("A content workspace with day, week and month views");
+    expect(v52Doc("zh-hans", "products").main).toContain("用日、周、月视图、草稿看板及素材筛选");
+    const ads = v52Doc("en", "products").main;
+    const anchor = ads.slice(ads.indexOf('id="ai-ad-copilot"'), ads.indexOf('id="ai-content-calendar"'));
+    expect(anchor).toContain("Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace.");
+    expect(anchor).toContain("Explore analysis conversations, planning templates and account overview alerts.");
+    expect(ads.match(/Review advertising analysis, account snapshots/g)).toHaveLength(1);
+    expect(v52Doc("en", "products/aip").main).toContain("AI Content Studio is available.");
+    expect(v52Doc("zh-hans", "products/aip").main).toContain("AI Content Studio 已推出。");
+    expect(v52Doc("en", "products/customer-ops").main).toContain("messages, quotes and other sensitive actions need human confirmation");
+    expect(v52Doc("zh-hant", "products/customer-ops").main).toContain("同意與聯絡範圍");
+    expect(v52Doc("en", "products/customer-ops").main).not.toContain("What is live today");
+    const ops = v52Doc("en", "products/property-tools").main;
+    expect(v52Route("products/property-tools")).toBe("/products/property-tools");
+    expect(ops).toContain("the scope and delivery of property-related tools are agreed separately");
+    expect(ops).toContain(">Property tools<");
+    expect(ops).toContain("From listing to poster, ready for your review.");
+    expect(ops).not.toContain("Headshot");
+    expect(v52Doc("zh-hans", "products/property-tools").main).toContain("地产相关工具的范围与交付需另行商定");
+    expect(v52Doc("en", "products/geo").main).toContain("opens your browser’s print preview");
+    expect(v52Doc("zh-hans", "scan").main).toContain("另存为 PDF");
+    expect(v52Doc("en", "contact").main).toContain("An email enquiry does not confirm a meeting.");
+    expect(v52Doc("zh-hant", "contact").main).toContain("電郵查詢不代表會面已獲確認。");
+  });
+
+  it("marks the seven products Available and leaves Buyer, Creator, SME and seminars unchanged", () => {
+    for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
+      const home = v52Doc(locale, "home").main;
+      const word = locale === "en" ? ">Available<" : ">已推出<";
+      expect(home, locale).toContain(word);
+      expect(home, locale).toContain(">Concept<");
+    }
+    const products = v52Doc("en", "products").main;
+    expect(v52Doc("en", "home").main).toContain('>ADS</span><span class="tagwrap"><span class="tag tag-live">Available</span>');
+    expect(v52Doc("zh-hans", "home").main).toContain('>CAL</span><span class="tagwrap"><span class="tag tag-live">已推出</span>');
+    expect(v52Doc("en", "home").main).toContain('>BUY</span><span class="tagwrap"><span class="tag tag-concept">Concept</span>');
+    expect(v52Doc("en", "home").main).toContain('>WEB</span><span class="tagwrap"><span class="tag tag-live">Live</span>');
+    expect(products).toContain("AI Buyer OS");
+    expect(products).toContain("AI Creator Studio");
+    expect(products).not.toContain("Join waitlist");
+    const seminars = v52Doc("en", "seminars").main + v52Doc("zh-hant", "seminars").main + v52Doc("zh-hans", "seminars").main;
+    expect(seminars).toContain(">Coming soon<");
+    expect(seminars).toContain("即將公布");
+    expect(v52Chrome("en").header).not.toContain("Live public name");
+  });
+
+  it("gives the 34 Simplified fragments a real destination", () => {
+    const products = v52Doc("zh-hans", "products").main;
+    for (const id of ["ai-ad-copilot", "ai-buyer-os", "ai-content-calendar", "ai-creator-studio", "ai-sme-solution"]) {
+      expect(products, id).toContain(`id="${id}"`);
+    }
+    expect(v52Doc("zh-hans", "products/aip").main).toContain('id="creativemax"');
+    expect(v52Doc("zh-hans", "about").main).toContain('id="group"');
+    const services = v52Doc("zh-hans", "services").main;
+    for (const id of ["digital-marketing", "social-listening", "ai-training-and-enablement", "whatsapp-automation"]) {
+      expect(services, id).toContain(`id="${id}"`);
+    }
+    const solutions = v52Doc("zh-hans", "solutions").main;
+    for (const id of ["scenario-retail", "scenario-sme", "scenario-education", "scenario-performance"]) {
+      expect(solutions, id).toContain(`id="${id}"`);
+    }
+    expect(v52Doc("zh-hans", "products").main).not.toContain("Meta title");
+    expect(v52Doc("zh-hans", "about").main).not.toContain("H1：");
+  });
+
+  it("builds a real three-locale switch for the current path", () => {
+    expect(localeSwitchHref("/zh-hans/products/property-tools", "en")).toBe("/en/products/property-tools");
+    expect(localeSwitchHref("/en", "zh-hans")).toBe("/zh-hans");
+    const nav = localeSwitchNav("lang", "/zh-hant/contact");
+    expect(nav).toContain('href="/en/contact"');
+    expect(nav).toContain('href="/zh-hans/contact"');
+    expect(nav).toContain('lang="zh-Hans"');
+    expect(nav).toContain('aria-current="true"');
+    expect(nav.match(/aria-current/g)).toHaveLength(1);
+  });
+});

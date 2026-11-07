@@ -1,0 +1,24 @@
+import { stripLocale, type Locale } from "@/lib/i18n";
+
+const CODES = ["en", "zh-hant", "zh-hans"] as const;
+export type LocaleCode = (typeof CODES)[number];
+
+export const localeSwitchCodes = CODES;
+export const localeSwitchShort: Record<LocaleCode, string> = { en: "EN", "zh-hant": "繁", "zh-hans": "简" };
+export const localeSwitchLang: Record<LocaleCode, string> = { en: "en", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" };
+
+/** Same-page locale href. Public routes are generated under every locale prefix. */
+export function localeSwitchHref(pathname: string, code: LocaleCode) {
+  const { rest } = stripLocale(pathname || "/en");
+  return `/${code}${rest === "/" ? "" : rest}`;
+}
+
+export function localeSwitchNav(className: string, pathname: string) {
+  const { locale } = stripLocale(pathname || "/en");
+  const current = (locale ?? "en") as Locale;
+  const links = CODES.map((code) => {
+    const currentAttr = code === current ? ' aria-current="true"' : "";
+    return `<a href="${localeSwitchHref(pathname, code)}" lang="${localeSwitchLang[code]}" hreflang="${localeSwitchLang[code]}"${currentAttr}>${localeSwitchShort[code]}</a>`;
+  }).join("");
+  return `<nav class="${className}" aria-label="Language">${links}</nav>`;
+}

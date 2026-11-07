@@ -57,17 +57,13 @@ test("the services page offers the consultation link and does not claim an indep
   await expect(page.locator("body")).not.toContainText(/calendly/i);
 });
 
-test("contact is a mailto page in English and the preserved form still validates in Simplified Chinese", async ({ page }) => {
-  await page.goto("/en/contact");
-  await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first()).toBeVisible();
-  await expect(page.locator("form.form")).toHaveCount(0);
-  await page.goto("/zh-hans/contact?intent=demo");
-  const name = page.locator("#f-name");
-  await expect(name).toBeEnabled();
-  await expect(page.locator("#f-intent")).toHaveValue("demo");
-  await page.locator("form.form button[type='submit']").click();
-  await expect(name).toBeFocused();
-  await expect(name).toHaveAttribute("aria-invalid", "true");
+test("contact is a mailto page in English and Simplified Chinese, with no form success", async ({ page }) => {
+  for (const route of ["/en/contact", "/zh-hans/contact?intent=demo"]) {
+    await page.goto(route);
+    await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first(), route).toBeVisible();
+    await expect(page.locator("form"), route).toHaveCount(0);
+    await expect(page.locator("main"), route).toContainText(/does not confirm a meeting|不代表已确认会面/);
+  }
 });
 
 test("an unknown page is a localised 404 inside the site shell", async ({ page }) => {

@@ -100,31 +100,21 @@ test.describe("4.2 mega menu", () => {
 });
 
 test.describe("4.3 contact", () => {
-  test("the disclosure has the FAQ indicator and the prepared email is a card in the body face", async ({ page }) => {
+  test("Simplified contact is an email enquiry with no prepared-message success", async ({ page }) => {
     await page.goto("/zh-hans/contact");
-    const summary = page.locator("form summary").first();
-    expect(await summary.evaluate((el) => getComputedStyle(el, "::after").content)).not.toMatch(/^(none|normal)$/);
-    await expect(page.getByRole("button", { name: "改用邮件" })).toBeEnabled();
-    await page.getByLabel(/^姓名/).fill("Test Person");
-    await page.getByLabel(/^公司/).fill("Example Ltd");
-    await page.getByLabel(/^工作邮件/).fill("test@example.com");
-    await page.getByLabel(/你想改善哪项工作/).fill("Launch content approvals");
-    await page.getByRole("button", { name: "改用邮件" }).click();
-    const preview = page.locator(".email-preview");
-    await expect(preview).toBeVisible();
-    expect(await preview.evaluate((el) => getComputedStyle(el).fontFamily)).not.toMatch(/mono/i);
-    await expect(page.locator(".email-handoff").getByRole("button", { name: /复制/ })).toBeVisible();
+    await expect(page.locator("form")).toHaveCount(0);
+    await expect(page.locator(".email-preview")).toHaveCount(0);
+    const mail = page.locator("main a[href='mailto:business@fimmick.com']").first();
+    await expect(mail).toBeVisible();
+    await expect(mail).toContainText("预约 20 分钟咨询");
+    await expect(page.locator("main")).toContainText("发送邮件不代表已确认会面");
   });
 
-  test("an office without an address has no empty line", async ({ page }) => {
+  test("contact does not invent an office address", async ({ page }) => {
     await page.goto("/zh-hans/contact");
-    const office = page.locator(".office", { hasText: "新加坡" });
-    const gap = await office.evaluate((el) => {
-      const name = el.querySelector("strong")!.getBoundingClientRect();
-      const link = el.querySelector("a")!.getBoundingClientRect();
-      return Math.round(link.top - name.bottom);
-    });
-    expect(gap).toBeLessThan(8);
+    await expect(page.locator(".office")).toHaveCount(0);
+    await expect(page.locator("main")).toContainText("business@fimmick.com");
+    await expect(page.locator("main")).not.toContainText("新加坡");
   });
 });
 

@@ -55,15 +55,14 @@ test("links that leave the site report the host, email and phone links their kin
   expect(JSON.stringify(out)).not.toMatch(/@|\+852/);
 });
 
-test("an empty submit is reported as a validation failure, without any field content", async ({ page }) => {
+test("the mailto contact page does not emit a false enquiry or the address", async ({ page }) => {
   await page.goto("/zh-hans/contact");
-  const send = page.getByRole("button", { name: /提交要求/ });
-  await expect(send).toBeEnabled();
-  await page.getByLabel(/工作邮件/).fill("someone@example.com");
-  await send.click();
-  expect(await events(page, "enquiry_failed")).toEqual([expect.objectContaining({ reason: "validation" })]);
+  await expect(page.locator("form")).toHaveCount(0);
+  await expect(page.locator("main a[href='mailto:business@fimmick.com']").first()).toBeVisible();
+  expect(await events(page, "enquiry_failed")).toEqual([]);
   const all = JSON.stringify(await page.evaluate(() => (window as unknown as { dataLayer: unknown[] }).dataLayer));
   expect(all).not.toContain("example.com");
+  expect(all).not.toContain("business@fimmick.com");
 });
 
 test("a dead end reports its path and where the visitor came from", async ({ page }) => {

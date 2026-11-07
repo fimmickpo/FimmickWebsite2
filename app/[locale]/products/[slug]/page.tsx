@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   const locale = await resolveLocale(params);
   const slug = (await params).slug;
   const v52 = v52ProductIds[slug];
-  if (v52 && !(locale === "zh-hans" && slug === "creativemax")) {
+  if (v52) {
     // /products/creativemax renders the platform page (CreativeAIMax OS is a section). The title stays distinct.
     if (slug === "creativemax") {
       return pageMetadata({
@@ -50,7 +50,7 @@ export default async function ProductPage({ params }: SlugParams) {
   const locale = await resolveLocale(params);
   const slug = (await params).slug;
   const v52 = v52ProductIds[slug];
-  if (v52 && !(locale === "zh-hans" && slug === "creativemax")) return <V52Screen locale={locale} id={v52} />;
+  if (v52) return <V52Screen locale={locale} id={v52} />;
   const p = find(slug);
   if (!p) notFound();
   const en = locale === "en";
