@@ -1,0 +1,504 @@
+
+▶ typecheck: npm run typecheck
+
+> fimmick-website@0.1.0 typecheck
+> tsc --noEmit
+
+
+▶ lint: npm run lint
+
+> fimmick-website@0.1.0 lint
+> eslint .
+
+
+/workspace/lib/og.tsx
+  6:10  warning  't' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/public/hero-c2.js
+  76:61   warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  78:83   warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+  89:57   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  90:329  warning  'e' is defined but never used                                          @typescript-eslint/no-unused-vars
+
+✖ 5 problems (0 errors, 5 warnings)
+
+
+▶ unit + hans table: npm test
+
+> fimmick-website@0.1.0 test
+> vitest run && node scripts/i18n/build-hans-table.mjs --check
+
+
+ RUN  v3.2.7 /workspace
+
+ ✓ tests/unit/photography.test.ts (12 tests) 98ms
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > accepts when the forwarder answers 2xx
+{"event":"enquiry","requestId":"0973d019-30f8-439b-9b8e-1670dfb56bec","status":200,"durationMs":23,"keyPrefix":"test-key"}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > does not report acceptance when the forwarder redirects (302 → 200)
+{"event":"enquiry","requestId":"f4812189-ce61-4c21-9c52-d0f960c2c2d9","status":502,"durationMs":4,"keyPrefix":"test-key"}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > reports failure when the forwarder answers 500
+{"event":"enquiry","requestId":"49ee714e-3f8e-499e-82c1-fd510a10e02a","status":502,"durationMs":3,"keyPrefix":"test-key"}
+
+ ✓ tests/unit/seo.test.ts (7 tests) 55ms
+ ✓ tests/unit/article-tidy.test.ts (10 tests) 233ms
+ ✓ tests/unit/contracts.test.ts (25 tests) 57ms
+ ✓ tests/unit/hero-copy.test.ts (4 tests) 30ms
+ ✓ tests/unit/footer.test.ts (3 tests) 23ms
+ ✓ tests/unit/award-2.test.ts (11 tests) 11ms
+ ✓ tests/unit/caption-card.test.ts (3 tests) 28ms
+ ✓ tests/unit/ground-rules.test.ts (4 tests) 9ms
+ ✓ tests/unit/perf.test.ts (5 tests) 9ms
+ ✓ tests/unit/t839.test.ts (6 tests) 8ms
+ ✓ tests/unit/v52.test.ts (3 tests) 6ms
+ ✓ tests/unit/i18n.test.ts (20 tests) 4ms
+ ✓ tests/unit/llms.test.ts (1 test) 4ms
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > times out after 8 s with 504
+{"event":"enquiry","requestId":"b42e10f3-887c-469c-a6a0-9270aea5e0a6","status":504,"durationMs":8001,"keyPrefix":"test-key"}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > answers 400, not 500, to a JSON body that is not an object
+{"event":"enquiry","requestId":"c4972f9d-87c2-4311-966f-5ad20d5d0d5d","status":400,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > answers 400, not 500, to a JSON body that is not an object
+{"event":"enquiry","requestId":"7890011a-bec8-4373-b6bc-36de318ee224","status":400,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > answers 400, not 500, to a JSON body that is not an object
+{"event":"enquiry","requestId":"457333bc-ffcf-4a76-b7fd-6c7dbaae3ba9","status":400,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > answers 400, not 500, to a JSON body that is not an object
+{"event":"enquiry","requestId":"d07d479f-740d-4a16-be77-6f89f87152cc","status":400,"durationMs":1}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > forwards three concurrent requests with one key once
+{"event":"enquiry","requestId":"d6b49811-e892-4f8c-916c-af94196ed973","status":200,"durationMs":304,"keyPrefix":"test-key"}
+{"event":"enquiry","requestId":"bde8a6e6-ff9d-462a-8d27-642947f0e6ce","status":200,"durationMs":305,"keyPrefix":"test-key"}
+{"event":"enquiry","requestId":"a8524d3c-86a8-4074-b7cf-7557f49b8bd2","status":200,"durationMs":305,"keyPrefix":"test-key"}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > refuses a reused key with a different body (409)
+{"event":"enquiry","requestId":"5f73678f-359b-4a68-acfc-f2510c9e3bed","status":200,"durationMs":3,"keyPrefix":"test-key"}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > refuses a reused key with a different body (409)
+{"event":"enquiry","requestId":"99bf5aa9-576c-46b3-a254-f36f1f929f0d","status":409,"durationMs":0,"keyPrefix":"test-key"}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > lets a retry with the same key through after a failed attempt
+{"event":"enquiry","requestId":"91d4af1d-9f65-4bfc-8f04-f21873aaf877","status":502,"durationMs":2,"keyPrefix":"test-key"}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > lets a retry with the same key through after a failed attempt
+{"event":"enquiry","requestId":"fd01a6fb-7a84-473e-82df-dcd4dcbaadd1","status":200,"durationMs":2,"keyPrefix":"test-key"}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > answers a filled honeypot like a success and never forwards it
+{"event":"enquiry","requestId":"32b92bc9-4046-4f83-a92f-0fc362906e68","status":200,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > rate-limits by the platform's client IP, not a spoofable X-Forwarded-For
+{"event":"enquiry","requestId":"e0a27312-b5cb-4b87-9c72-d68638a3bf83","status":400,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > rate-limits by the platform's client IP, not a spoofable X-Forwarded-For
+{"event":"enquiry","requestId":"b218e34f-c662-4935-a8b4-ed0f45fef387","status":400,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > rate-limits by the platform's client IP, not a spoofable X-Forwarded-For
+{"event":"enquiry","requestId":"fe35e924-37f4-4fa3-a274-96b78136ae57","status":400,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > rate-limits by the platform's client IP, not a spoofable X-Forwarded-For
+{"event":"enquiry","requestId":"7310b8eb-20f5-4976-8161-90ac7913f1a2","status":400,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > rate-limits by the platform's client IP, not a spoofable X-Forwarded-For
+{"event":"enquiry","requestId":"58e9700d-6265-4c33-8c45-55ccf63cccf4","status":400,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > rate-limits by the platform's client IP, not a spoofable X-Forwarded-For
+{"event":"enquiry","requestId":"b883fb86-8c0a-4301-bb14-4e6828ffea0e","status":429,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > rate-limits by the platform's client IP, not a spoofable X-Forwarded-For
+{"event":"enquiry","requestId":"8a0699cc-726b-4d8e-aebe-39afe6df15a0","status":429,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > rate-limits by the platform's client IP, not a spoofable X-Forwarded-For
+{"event":"enquiry","requestId":"a5a26ae0-012a-472f-9050-825b92a7c1e4","status":429,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > requires a JSON content type and a same-site origin (403)
+{"event":"enquiry","requestId":"39905766-bd37-44d3-9451-3d4a3745f61d","status":403,"durationMs":0}
+
+stdout | tests/unit/enquiries.test.ts > /api/enquiries > requires a JSON content type and a same-site origin (403)
+{"event":"enquiry","requestId":"85a42b85-f984-41bc-9500-1907b8d0ebff","status":403,"durationMs":0}
+
+ ✓ tests/unit/enquiries.test.ts (12 tests) 8366ms
+   ✓ /api/enquiries > times out after 8 s with 504  8002ms
+   ✓ /api/enquiries > forwards three concurrent requests with one key once  305ms
+
+ Test Files  15 passed (15)
+      Tests  126 passed (126)
+   Start at  13:48:31
+   Duration  8.86s (transform 796ms, setup 0ms, collect 1.74s, tests 8.94s, environment 2ms, prepare 596ms)
+
+hans table up to date (423 characters); Simplified captions current
+
+▶ playwright: npx playwright test
+
+Running 259 tests using 4 workers
+
+(node:83479) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:83478) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:83486) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:83485) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓    2 [chromium] › tests/e2e/analytics.spec.ts:44:1 › links that leave the site report the host, email and phone links their kind (658ms)
+  ✓    1 [chromium] › tests/e2e/analytics.spec.ts:21:1 › a call to action that opens the form reports its intent and placement (813ms)
+  ✓    4 [chromium] › tests/e2e/analytics.spec.ts:37:1 › switching language reports from and to (780ms)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓    3 [chromium] › tests/e2e/analytics.spec.ts:29:1 › the header consultation link reports an email from the header (898ms)
+  ✓    5 [chromium] › tests/e2e/analytics.spec.ts:58:1 › the mailto contact page does not emit a false enquiry or the address (594ms)
+  ✓    6 [chromium] › tests/e2e/analytics.spec.ts:68:1 › a dead end reports its path and where the visitor came from (616ms)
+  ✓    7 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en has no violations (6.4s)
+  ✓    8 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /zh-hant has no violations (7.0s)
+  ✓    9 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /zh-hans has no violations (6.7s)
+  ✓   10 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/platform has no violations (7.0s)
+  ✓   11 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/services has no violations (4.9s)
+  ✓   13 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/industries has no violations (4.9s)
+  ✓   14 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/case-studies/real-estate-sales-follow-up has no violations (4.7s)
+  ✓   12 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/solutions/content-production has no violations (5.3s)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓   15 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/contact has no violations (4.0s)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓   17 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/about/team has no violations (4.4s)
+  ✓   18 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/nonexistent has no violations (4.4s)
+  ✓   16 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/knowledge-hub/4-types-of-crm-system has no violations (5.0s)
+  ✓   19 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /zh-hant/platform/nope has no violations (4.2s)
+  ✓   20 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/resources/videos has no violations (4.3s)
+  ✓   21 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /zh-hant/contact has no violations (4.3s)
+  ✓   22 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/case-studies has no violations (4.9s)
+  ✓   23 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/resources has no violations (4.7s)
+  ✓   25 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /zh-hant/services/digitalmarketing has no violations (4.4s)
+  ✓   24 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/fimmick-ecosystem has no violations (5.0s)
+  ✓   26 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/products has no violations (4.6s)
+  ✓   27 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/functions has no violations (4.6s)
+  ✓   28 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /zh-hant/services has no violations (4.8s)
+  ✓   30 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /zh-hant/knowledge-hub/creative-video-questions has no violations (4.4s)
+  ✓   29 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /zh-hant/knowledge-hub/category/Content%20Marketing has no violations (5.2s)
+  ✓   31 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/knowledge-hub has no violations (4.5s)
+  ✓   32 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/knowledge-hub/page/2 has no violations (4.5s)
+  ✓   33 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at desktop › /en/resources?format=guide&q=AI has no violations (4.3s)
+  ✓   34 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at desktop with reduced motion › /en has no violations (5.0s)
+  ✓   35 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at desktop with reduced motion › /zh-hant has no violations (5.1s)
+  ✓   36 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at desktop with reduced motion › /zh-hans has no violations (4.8s)
+  ✓   37 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at desktop with reduced motion › /en/platform has no violations (5.3s)
+  ✓   38 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at desktop with reduced motion › /en/services has no violations (4.7s)
+  ✓   39 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at desktop with reduced motion › /en/solutions/content-production has no violations (5.2s)
+  ✓   40 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at desktop with reduced motion › /en/industries has no violations (4.6s)
+  ✓   42 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at desktop with reduced motion › /en/contact has no violations (4.1s)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓   41 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at desktop with reduced motion › /en/case-studies/real-estate-sales-follow-up has no violations (4.5s)
+  ✓   43 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at desktop with reduced motion › /en/knowledge-hub/4-types-of-crm-system has no violations (4.7s)
+  ✓   44 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at desktop with reduced motion › /en/about/team has no violations (4.2s)
+  ✓   45 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at desktop with reduced motion › /en/nonexistent has no violations (4.1s)
+  ✓   46 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en has no violations (5.4s)
+  ✓   48 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /zh-hans has no violations (5.4s)
+  ✓   47 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /zh-hant has no violations (5.8s)
+  ✓   49 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/platform has no violations (6.0s)
+  ✓   50 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/services has no violations (5.1s)
+  ✓   52 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/industries has no violations (4.9s)
+  ✓   51 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/solutions/content-production has no violations (5.8s)
+  ✓   54 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/contact has no violations (4.1s)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓   53 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/case-studies/real-estate-sales-follow-up has no violations (4.8s)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓   56 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/about/team has no violations (4.4s)
+  ✓   57 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/nonexistent has no violations (4.3s)
+  ✓   55 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/knowledge-hub/4-types-of-crm-system has no violations (5.4s)
+  ✓   58 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /zh-hant/platform/nope has no violations (4.4s)
+  ✓   60 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /zh-hant/contact has no violations (4.2s)
+  ✓   59 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/resources/videos has no violations (4.4s)
+  ✓   62 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/resources has no violations (4.8s)
+  ✓   61 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/case-studies has no violations (5.2s)
+  ✓   64 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /zh-hant/services/digitalmarketing has no violations (4.2s)
+  ✓   63 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/fimmick-ecosystem has no violations (5.0s)
+  ✓   65 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/products has no violations (4.7s)
+  ✓   66 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/functions has no violations (4.6s)
+  ✓   67 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /zh-hant/services has no violations (5.1s)
+  ✓   69 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /zh-hant/knowledge-hub/creative-video-questions has no violations (4.3s)
+  ✓   68 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /zh-hant/knowledge-hub/category/Content%20Marketing has no violations (5.6s)
+  ✓   70 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/knowledge-hub has no violations (4.8s)
+  ✓   71 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/knowledge-hub/page/2 has no violations (4.8s)
+  ✓   72 [chromium] › tests/e2e/axe.spec.ts:80:31 › axe at mobile › /en/resources?format=guide&q=AI has no violations (4.4s)
+  ✓   73 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at mobile with reduced motion › /en has no violations (5.6s)
+  ✓   74 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at mobile with reduced motion › /zh-hant has no violations (5.6s)
+  ✓   75 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at mobile with reduced motion › /zh-hans has no violations (5.1s)
+  ✓   76 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at mobile with reduced motion › /en/platform has no violations (6.1s)
+  ✓   77 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at mobile with reduced motion › /en/services has no violations (5.0s)
+  ✓   78 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at mobile with reduced motion › /en/solutions/content-production has no violations (5.6s)
+  ✓   79 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at mobile with reduced motion › /en/industries has no violations (4.8s)
+  ✓   80 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at mobile with reduced motion › /en/case-studies/real-estate-sales-follow-up has no violations (4.6s)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓   81 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at mobile with reduced motion › /en/contact has no violations (4.0s)
+  ✓   85 [chromium] › tests/e2e/behaviour.spec.ts:9:3 › language switch › keeps the hash, with and without a query (675ms)
+  ✓   86 [chromium] › tests/e2e/behaviour.spec.ts:19:3 › language switch › modified clicks are left to the browser (new tab, window); a plain click navigates in place (318ms)
+  ✓   87 [chromium] › tests/e2e/behaviour.spec.ts:46:3 › locked hero › reduced motion does not play the film, and the consultation link stays (306ms)
+  ✓   82 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at mobile with reduced motion › /en/knowledge-hub/4-types-of-crm-system has no violations (5.0s)
+  ✓   88 [chromium] › tests/e2e/behaviour.spec.ts:58:3 › locked hero › the hero type is the locked face, not a webfont from Google (565ms)
+  ✓   89 [chromium] › tests/e2e/copy.spec.ts:5:1 › inner-page headlines carry the editorial accent (714ms)
+  ✓   90 [chromium] › tests/e2e/copy.spec.ts:14:1 › the hero states the idea in each language (795ms)
+  ✓   91 [chromium] › tests/e2e/copy.spec.ts:28:1 › case pages read job, what changed, who decided, now offered as (389ms)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓   93 [chromium] › tests/e2e/craft.spec.ts:34:5 › 1.1 locale 404 › /zh-hant/platform/nope renders the localised 404 inside the site shell (472ms)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓   83 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at mobile with reduced motion › /en/about/team has no violations (4.5s)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓   92 [chromium] › tests/e2e/copy.spec.ts:42:1 › legacy detail-page heroes say each thing once (711ms)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓   94 [chromium] › tests/e2e/craft.spec.ts:34:5 › 1.1 locale 404 › /zh-hant/knowledge-hub/nope renders the localised 404 inside the site shell (441ms)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓   96 [chromium] › tests/e2e/craft.spec.ts:34:5 › 1.1 locale 404 › /en/nope renders the localised 404 inside the site shell (326ms)
+  ✓   95 [chromium] › tests/e2e/craft.spec.ts:34:5 › 1.1 locale 404 › /zh-hans/nope renders the localised 404 inside the site shell (515ms)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓   99 [chromium] › tests/e2e/craft.spec.ts:54:3 › 1.1 locale 404 › a URL outside every locale still gets the global 404 (93ms)
+  ✓   97 [chromium] › tests/e2e/craft.spec.ts:34:5 › 1.1 locale 404 › /en/services/not-a-service renders the localised 404 inside the site shell (376ms)
+  ✓   84 [chromium] › tests/e2e/axe.spec.ts:84:35 › axe at mobile with reduced motion › /en/nonexistent has no violations (4.5s)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓  101 [chromium] › tests/e2e/craft.spec.ts:93:3 › 1.2 navigation from 1024 px; drawer as a sheet › below 1024 px the menu button shows (403ms)
+  ✓   98 [chromium] › tests/e2e/craft.spec.ts:47:3 › 1.1 locale 404 › the 404 title is localised (810ms)
+  ✓  102 [chromium] › tests/e2e/craft.spec.ts:100:3 › 1.2 navigation from 1024 px; drawer as a sheet › the menu is a full-screen dialog and the close button returns focus (671ms)
+  ✓  103 [chromium] › tests/e2e/craft.spec.ts:116:3 › 1.2 navigation from 1024 px; drawer as a sheet › on phones the drawer stays full-screen (528ms)
+  ✓  100 [chromium] › tests/e2e/craft.spec.ts:64:3 › 1.2 navigation from 1024 px; drawer as a sheet › primary navigation shows from 1024 px and fits on one line with the CTA (1.5s)
+  ✓  106 [chromium] › tests/e2e/craft.spec.ts:150:5 › 1.3 lazily rendered bands keep a stable document height › /en at 1440px drifts at most 160px on the first scroll (1.7s)
+  ✓  107 [chromium] › tests/e2e/craft.spec.ts:150:5 › 1.3 lazily rendered bands keep a stable document height › /zh-hant at 1440px drifts at most 150px on the first scroll (1.7s)
+  ✓  104 [chromium] › tests/e2e/craft.spec.ts:150:5 › 1.3 lazily rendered bands keep a stable document height › /en at 390px drifts at most 400px on the first scroll (2.8s)
+  ✓  105 [chromium] › tests/e2e/craft.spec.ts:150:5 › 1.3 lazily rendered bands keep a stable document height › /zh-hant at 390px drifts at most 400px on the first scroll (2.7s)
+  ✓  111 [chromium] › tests/e2e/craft.spec.ts:150:5 › 1.3 lazily rendered bands keep a stable document height › /en/services at 1440px drifts at most 0px on the first scroll (1.3s)
+  ✓  109 [chromium] › tests/e2e/craft.spec.ts:150:5 › 1.3 lazily rendered bands keep a stable document height › /en/platform at 1440px drifts at most 0px on the first scroll (2.1s)
+  ✓  110 [chromium] › tests/e2e/craft.spec.ts:150:5 › 1.3 lazily rendered bands keep a stable document height › /en/services at 390px drifts at most 0px on the first scroll (1.9s)
+  ✓  112 [chromium] › tests/e2e/craft.spec.ts:158:3 › 1.4 focus and contrast › the fixed header stays in view so its logo can take keyboard focus (361ms)
+  ✓  113 [chromium] › tests/e2e/craft.spec.ts:169:3 › 1.4 focus and contrast › keyboard focus stays visible in forced-colours mode (526ms)
+  ✓  114 [chromium] › tests/e2e/craft.spec.ts:186:3 › 1.4 focus and contrast › a focused product link keeps a visible focus ring while the pointer is over it (493ms)
+  ✓  115 [chromium] › tests/e2e/craft.spec.ts:196:3 › 1.4 focus and contrast › the consultation control and the industry-matrix dash reach 3:1 (768ms)
+  ✓  108 [chromium] › tests/e2e/craft.spec.ts:150:5 › 1.3 lazily rendered bands keep a stable document height › /en/platform at 390px drifts at most 0px on the first scroll (3.5s)
+  ✓  119 [chromium] › tests/e2e/craft.spec.ts:257:3 › 1.5 drawer and route-change coordination › the in-drawer close button is never hidden by the desktop rule (371ms)
+  ✓  116 [chromium] › tests/e2e/craft.spec.ts:215:3 › 1.4 touch targets › footer legal links and the small ghost button are 44 px tall on touch (989ms)
+  ✓  118 [chromium] › tests/e2e/craft.spec.ts:246:3 › 1.5 drawer and route-change coordination › resizing past the breakpoint closes the drawer and unlocks the page (640ms)
+  ✓  121 [chromium] › tests/e2e/craft.spec.ts:277:5 › 1.6 small visible breaks › the locked hero headline stays inside the viewport at 390px (456ms)
+  ✓  122 [chromium] › tests/e2e/craft.spec.ts:277:5 › 1.6 small visible breaks › the locked hero headline stays inside the viewport at 320px (469ms)
+  ✓  120 [chromium] › tests/e2e/craft.spec.ts:263:3 › 1.5 drawer and route-change coordination › after a route change the header is in place from the first frame (786ms)
+  ✓  123 [chromium] › tests/e2e/craft.spec.ts:288:5 › 1.6 small visible breaks › the consultation call stays in the hero (/en at 1440px) (498ms)
+  ✓  124 [chromium] › tests/e2e/craft.spec.ts:288:5 › 1.6 small visible breaks › the consultation call stays in the hero (/en at 390px) (481ms)
+  ✓  117 [chromium] › tests/e2e/craft.spec.ts:226:3 › 1.5 drawer and route-change coordination › the drawer opens at full height after the header has moved (2.1s)
+  ✓  128 [chromium] › tests/e2e/craft.spec.ts:320:3 › 1.7 icons, titles, archive banner, leadership › the full icon set and a manifest are served (120ms)
+  ✓  125 [chromium] › tests/e2e/craft.spec.ts:288:5 › 1.6 small visible breaks › the consultation call stays in the hero (/zh-hant at 1440px) (724ms)
+  ✓  127 [chromium] › tests/e2e/craft.spec.ts:313:3 › 1.6 small visible breaks › the poster offers a 640 w candidate (506ms)
+  ✓  129 [chromium] › tests/e2e/craft.spec.ts:335:3 › 1.7 icons, titles, archive banner, leadership › article titles show a decoded ampersand (506ms)
+  ✓  130 [chromium] › tests/e2e/craft.spec.ts:343:3 › 1.7 icons, titles, archive banner, leadership › the archive banner marks only pre-relaunch articles (779ms)
+  ✓  131 [chromium] › tests/e2e/craft.spec.ts:350:3 › 1.7 icons, titles, archive banner, leadership › the leadership page has no pending-approval note and shows a context photograph (810ms)
+  ✓  132 [chromium] › tests/e2e/enquiry.spec.ts:9:3 › contact mailto without JavaScript › every locale offers business@ and does not post a form (903ms)
+  ✓  134 [chromium] › tests/e2e/hero-accent-contrast.spec.ts:24:3 › hero headline contrast at /en 1280px (504ms)
+  ✓  133 [chromium] › tests/e2e/enquiry.spec.ts:21:3 › contact mailto › no locale can report a sent, booked or registered enquiry (1.0s)
+  ✓  136 [chromium] › tests/e2e/hero-accent-contrast.spec.ts:24:3 › hero headline contrast at /zh-hans 1600px (595ms)
+  ✓  135 [chromium] › tests/e2e/hero-accent-contrast.spec.ts:24:3 › hero headline contrast at /zh-hant 1280px (735ms)
+  ✓  137 [chromium] › tests/e2e/hubs.spec.ts:13:3 › /en/functions: editorial rows, no card grid, the row link is named by its headline (784ms)
+  ✓  139 [chromium] › tests/e2e/hubs.spec.ts:29:1 › products and functions name what the link opens (740ms)
+  ✓  126 [chromium] › tests/e2e/craft.spec.ts:298:3 › 1.6 small visible breaks › the explainer falls back to WebM when the MP4 source fails (3.6s)
+  ✓  140 [chromium] › tests/e2e/hubs.spec.ts:38:1 › the services hub names the specialist services and stays neutral on how they are bought (556ms)
+  ✓  141 [chromium] › tests/e2e/i18n.spec.ts:16:1 › the Simplified homepage uses Tess wording, and Traditional chips stay marked (675ms)
+  ✓  138 [chromium] › tests/e2e/hubs.spec.ts:13:3 › /en/platform: editorial rows, no card grid, the row link is named by its headline (1.6s)
+  ✓  143 [chromium] › tests/e2e/i18n.spec.ts:36:1 › Simplified pages use the mainland words (933ms)
+  ✓  145 [chromium] › tests/e2e/pass3.spec.ts:6:1 › services and the footer both offer the consultation without a second booking widget (523ms)
+  ✓  142 [chromium] › tests/e2e/i18n.spec.ts:27:1 › the explainer defaults to the page's own caption track (1.3s)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓  147 [chromium] › tests/e2e/pass3.spec.ts:24:1 › the English hero headline fits on the locked stage (658ms)
+  ✓  146 [chromium] › tests/e2e/pass3.spec.ts:13:1 › the home page names the four approved products (725ms)
+  ✓  148 [chromium] › tests/e2e/pass3.spec.ts:33:1 › the 404 returns the address as a request record (680ms)
+  ✓  149 [chromium] › tests/e2e/pass3.spec.ts:43:1 › the v5.2 home has no chapter rail (531ms)
+  ✓  150 [chromium] › tests/e2e/pass3.spec.ts:49:1 › the header is opaque, so scrolled headings never ghost through it (521ms)
+  ✓  152 [chromium] › tests/e2e/perf.spec.ts:37:5 › 8.2.1 static hubs › /en/services is prerendered and served from the cache (36ms)
+  ✓  153 [chromium] › tests/e2e/perf.spec.ts:37:5 › 8.2.1 static hubs › /en/resources is prerendered and served from the cache (36ms)
+  ✓  154 [chromium] › tests/e2e/perf.spec.ts:37:5 › 8.2.1 static hubs › /en/case-studies is prerendered and served from the cache (22ms)
+  ✓  156 [chromium] › tests/e2e/perf.spec.ts:37:5 › 8.2.1 static hubs › /en/contact is prerendered and served from the cache (18ms)
+  ✓  155 [chromium] › tests/e2e/perf.spec.ts:37:5 › 8.2.1 static hubs › /en/knowledge-hub is prerendered and served from the cache (19ms)
+  ✓  144 [chromium] › tests/e2e/i18n.spec.ts:44:1 › Simplified listings mark the Traditional originals they show (2.1s)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓  158 [chromium] › tests/e2e/perf.spec.ts:46:3 › 8.2.1 static hubs › knowledge-hub pages are static paths with self-canonicals; old ?page= links move there in one hop (502ms)
+  ✓  159 [chromium] › tests/e2e/perf.spec.ts:87:3 › 8.2.1 static hubs › case-study filters run in the browser (455ms)
+  ✓  157 [chromium] › tests/e2e/perf.spec.ts:65:3 › 8.2.1 static hubs › resource filters, search and paging run in the browser and keep the URL in step (842ms)
+  ✓  151 [chromium] › tests/e2e/pass3.spec.ts:56:1 › every display headline carries its accent phrase (legal pages and brand names excepted) (1.3s)
+  ✓  160 [chromium] › tests/e2e/perf.spec.ts:96:3 › 8.2.1 static hubs › contact ignores ?intent and does not confirm a meeting (462ms)
+  ✓  163 [chromium] › tests/e2e/perf.spec.ts:132:1 › 8.2.3 shared CSS stays bounded; neither home nor services loads the retired cinematic sheet (129ms)
+  ✓  165 [chromium] › tests/e2e/perf.spec.ts:187:1 › 8.2.5 the header logo is at most 248 px wide (460ms)
+  ✓  164 [chromium] › tests/e2e/perf.spec.ts:156:1 › 8.2.4 fonts are self-hosted; Roboto is the only preloaded face (1.0s)
+  ✓  166 [chromium] › tests/e2e/perf.spec.ts:196:1 › 8.2.6 Chinese pages lead with Roboto, then Noto Sans TC (632ms)
+  ✓  167 [chromium] › tests/e2e/perf.spec.ts:226:3 › 8.2.7 smaller items › no transition animates box-shadow (545ms)
+  ✓  168 [chromium] › tests/e2e/perf.spec.ts:234:3 › 8.2.7 smaller items › the retired signature progress bar is not part of the v5.2 home (401ms)
+  ✓  162 [chromium] › tests/e2e/perf.spec.ts:119:1 › 8.2.2 the header logo does not prefetch the page it is on; nav links prefetch on intent (1.9s)
+  ✓  170 [chromium] › tests/e2e/perf.spec.ts:263:3 › 8.2.7 smaller items › the header is a solid fill, not a backdrop blur (376ms)
+  ✓  171 [chromium] › tests/e2e/perf.spec.ts:270:3 › 8.2.7 smaller items › print hides the site chrome (305ms)
+  ✓  169 [chromium] › tests/e2e/perf.spec.ts:244:3 › 8.2.7 smaller items › with reduced motion nothing animates or transitions (609ms)
+  ✓  172 [chromium] › tests/e2e/photo.spec.ts:5:1 › legacy pages keep the illustrative pill policy (440ms)
+  ✓  173 [chromium] › tests/e2e/photo.spec.ts:12:1 › every photograph keeps its provenance in the title (419ms)
+  ✓  176 [chromium] › tests/e2e/photo.spec.ts:45:1 › brand files are cached for a day, photographs for a year (65ms)
+  ✓  177 [chromium] › tests/e2e/seo.spec.ts:15:3 › 8.1.1 Chinese articles › an article written in Chinese moves from /en to /zh-hant with a 308, in one hop from the old prefix-less URL (14ms)
+  ✓  174 [chromium] › tests/e2e/photo.spec.ts:18:1 › page heroes use the wide crop from 800 px; the closing photo uses the portrait crop on phones (557ms)
+  ✓  179 [chromium] › tests/e2e/seo.spec.ts:34:1 › English listings link no Chinese article (55ms)
+  ✓  180 [chromium] › tests/e2e/seo.spec.ts:42:3 › 8.1.3 structured data › the site graph has a WebSite node and an Organization with an @id (11ms)
+  -  175 [chromium] › tests/e2e/photo.spec.ts:29:1 › at 1440 and DPR 2 the page hero is sharp when a 2560 master exists
+  ✓  182 [chromium] › tests/e2e/seo.spec.ts:56:3 › 8.1.3 structured data › articles: image, ISO dates in Hong Kong time, canonical mainEntityOfPage (11ms)
+  ✓  181 [chromium] › tests/e2e/seo.spec.ts:48:3 › 8.1.3 structured data › pages with breadcrumbs carry a BreadcrumbList that matches them (31ms)
+  ✓  184 [chromium] › tests/e2e/seo.spec.ts:75:3 › 8.1.3 structured data › the explainer has a server-rendered <video> for its VideoObject (43ms)
+  ✓  183 [chromium] › tests/e2e/seo.spec.ts:63:3 › 8.1.3 structured data › events: status, end date, and a virtual location for webinars (53ms)
+  ✓  186 [chromium] › tests/e2e/seo.spec.ts:97:3 › 8.1.4–5 routes › the two retired case studies are gone (410) (45ms)
+  ✓  185 [chromium] › tests/e2e/seo.spec.ts:83:3 › 8.1.4–5 routes › old links reach their page in one hop (96ms)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓  178 [chromium] › tests/e2e/seo.spec.ts:24:3 › 8.1.1 Chinese articles › its zh-hant page is a real page: Chinese lang, its own canonical, no 'shown in English' note (472ms)
+  ✓  188 [chromium] › tests/e2e/seo.spec.ts:111:3 › 8.1.6 events in Chinese › the Chinese events hub does not list the English-only events (502ms)
+  ✓  187 [chromium] › tests/e2e/seo.spec.ts:103:3 › 8.1.4–5 routes › an unknown knowledge-hub category is a 404; a known one has a localised title (576ms)
+  ✓  191 [chromium] › tests/e2e/shell.spec.ts:21:3 › 4.1 footer › two footer groups sit side by side at 390 (410ms)
+  ✓  190 [chromium] › tests/e2e/shell.spec.ts:6:3 › 4.1 footer › the footer names the consultation email, phone and legal links (524ms)
+  ✓  192 [chromium] › tests/e2e/shell.spec.ts:29:3 › 4.1 footer › the footer does not publish partner logos (244ms)
+  ✓  194 [chromium] › tests/e2e/shell.spec.ts:65:3 › 4.2 mega menu › opens on click and Escape closes it (448ms)
+  ✓  189 [chromium] › tests/e2e/seo.spec.ts:118:3 › 8.1.2 titles and descriptions › English titles fit in 65 characters and are unique; descriptions are 70–160 (1.8s)
+  ✓  195 [chromium] › tests/e2e/shell.spec.ts:75:3 › 4.2 mega menu › an open panel shows the product names (442ms)
+  ✓  196 [chromium] › tests/e2e/shell.spec.ts:82:3 › 4.2 mega menu › Tab out of the nav closes the panel (478ms)
+  ✓  198 [chromium] › tests/e2e/shell.spec.ts:103:3 › 4.3 contact › Simplified contact is an email enquiry with no prepared-message success (270ms)
+  ✓  199 [chromium] › tests/e2e/shell.spec.ts:113:3 › 4.3 contact › contact does not invent an office address (220ms)
+  ✓  197 [chromium] › tests/e2e/shell.spec.ts:92:3 › 4.2 mega menu › a link to the current page closes the panel (737ms)
+  ✓  200 [chromium] › tests/e2e/shell.spec.ts:129:5 › 4.4 share images › /en/opengraph-image is a 1200×630 PNG (191ms)
+  ✓  201 [chromium] › tests/e2e/shell.spec.ts:129:5 › 4.4 share images › /zh-hant/case-studies/omni-channel-retail-intelligence/opengraph-image is a 1200×630 PNG (250ms)
+  ✓  203 [chromium] › tests/e2e/shell.spec.ts:144:3 › 4.4 share images › Open Graph names the alternate locales (311ms)
+  ✓  202 [chromium] › tests/e2e/shell.spec.ts:137:3 › 4.4 share images › an article shares its own image; other pages keep the fallback (500ms)
+  ✓  205 [chromium] › tests/e2e/signature.spec.ts:5:1 › the hero offers the consultation and the scan, with no booking widget (521ms)
+  ✓  206 [chromium] › tests/e2e/signature.spec.ts:14:1 › hero controls are keyboard buttons (570ms)
+  ✓  193 [chromium] › tests/e2e/shell.spec.ts:35:3 › 4.1 footer › footer links do not prefetch (3.8s)
+  ✓  208 [chromium] › tests/e2e/site.spec.ts:29:3 › routes, redirects and indexing › legacy URLs redirect to meaningful destinations without chains (220ms)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓  209 [chromium] › tests/e2e/site.spec.ts:58:3 › routes, redirects and indexing › unknown URLs are genuine 404s (98ms)
+  ✓  210 [chromium] › tests/e2e/site.spec.ts:64:3 › routes, redirects and indexing › review build blocks crawlers; sitemap lists canonical pages (36ms)
+  ✓  207 [chromium] › tests/e2e/site.spec.ts:17:3 › routes, redirects and indexing › key pages render with the right language and canonical (473ms)
+  ✓  211 [chromium] › tests/e2e/site.spec.ts:74:3 › routes, redirects and indexing › Simplified Chinese pages render converted copy with a zh-Hans hreflang (30ms)
+  ✓  204 [chromium] › tests/e2e/shell.spec.ts:151:3 › 4.5 hero at 1920 › the headline sits on at most two lines in a copy column at least 640 px wide (2.0s)
+  ✓  212 [chromium] › tests/e2e/site.spec.ts:92:3 › no horizontal overflow at 360px (1.8s)
+  ✓  213 [chromium] › tests/e2e/site.spec.ts:92:3 › no horizontal overflow at 390px (1.8s)
+  ✓  214 [chromium] › tests/e2e/site.spec.ts:92:3 › no horizontal overflow at 768px (1.7s)
+  ✓  161 [chromium] › tests/e2e/perf.spec.ts:104:1 › 8.2.2 a full scroll of /en prefetches at most 120 KB of RSC (gzip) (11.5s)
+  ✓  217 [chromium] › tests/e2e/site.spec.ts:101:3 › navigation › desktop menu opens by keyboard, Escape closes and returns focus (775ms)
+  ✓  218 [chromium] › tests/e2e/site.spec.ts:114:3 › navigation › all eight pillars are reachable in the mobile drawer (854ms)
+  ✓  215 [chromium] › tests/e2e/site.spec.ts:92:3 › no horizontal overflow at 1024px (2.1s)
+  ✓  216 [chromium] › tests/e2e/site.spec.ts:92:3 › no horizontal overflow at 1440px (2.2s)
+  ✓  222 [chromium] › tests/e2e/site.spec.ts:185:3 › enquiry journey › API rejects invalid input and never reports acceptance without a delivery backend (71ms)
+  ✓  220 [chromium] › tests/e2e/site.spec.ts:162:3 › interactive examples › AI CRM and AI website pages use the approved names and a mailto consultation (670ms)
+  ✓  219 [chromium] › tests/e2e/site.spec.ts:134:3 › interactive examples › content example: edits invalidate review, export needs review, reset restores (1.7s)
+  ✓  223 [chromium] › tests/e2e/site.spec.ts:197:3 › locale continuity and media › language switch keeps the equivalent page and safe context only (917ms)
+  ✓  221 [chromium] › tests/e2e/site.spec.ts:174:3 › enquiry journey › every contact locale is mailto only and does not report a false success (1.2s)
+  ✓  224 [chromium] › tests/e2e/site.spec.ts:206:3 › locale continuity and media › no video bytes before intent; captions attached after play (1.1s)
+  ✓  226 [chromium] › tests/e2e/site.spec.ts:233:3 › locale continuity and media › reduced motion keeps all content visible (472ms)
+  ✓  229 [chromium] › tests/e2e/site.spec.ts:260:3 › locale continuity and media › photographs are labelled as illustrative and described (523ms)
+  ✓  228 [chromium] › tests/e2e/site.spec.ts:251:3 › locale continuity and media › the locked hero stylesheet is the one the home page uses (740ms)
+  ✓  227 [chromium] › tests/e2e/site.spec.ts:243:3 › locale continuity and media › homepage hero shows the locked headline and the consultation link (1.3s)
+  ✓  230 [chromium] › tests/e2e/smoke.spec.ts:35:1 › home renders its hero and sample card, with working navigation (489ms)
+  ✓  231 [chromium] › tests/e2e/smoke.spec.ts:46:1 › platform lists its editorial rows (520ms)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓  232 [chromium] › tests/e2e/smoke.spec.ts:52:1 › the services page offers the consultation link and does not claim an independent commission (395ms)
+  ✓  233 [chromium] › tests/e2e/smoke.spec.ts:60:1 › contact is a mailto page in English and Simplified Chinese, with no form success (705ms)
+  ✓  234 [chromium] › tests/e2e/smoke.spec.ts:69:1 › an unknown page is a localised 404 inside the site shell (606ms)
+  ✓  235 [chromium] › tests/e2e/smoke.spec.ts:76:1 › the video either plays or offers its transcript, never a broken frame (584ms)
+(node:87985) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:87992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:88002) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  237 [firefox] › tests/e2e/smoke.spec.ts:46:1 › platform lists its editorial rows (1.8s)
+  ✓  225 [chromium] › tests/e2e/site.spec.ts:220:3 › locale continuity and media › key pages produce no console errors (5.5s)
+  ✓  238 [firefox] › tests/e2e/smoke.spec.ts:52:1 › the services page offers the consultation link and does not claim an independent commission (2.2s)
+(node:88624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  236 [firefox] › tests/e2e/smoke.spec.ts:35:1 › home renders its hero and sample card, with working navigation (2.0s)
+  ✓  239 [firefox] › tests/e2e/smoke.spec.ts:60:1 › contact is a mailto page in English and Simplified Chinese, with no form success (1.1s)
+  ✓  240 [firefox] › tests/e2e/smoke.spec.ts:76:1 › the video either plays or offers its transcript, never a broken frame (975ms)
+(node:88827) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:88902) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+(node:88990) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  241 [firefox] › tests/e2e/smoke.spec.ts:69:1 › an unknown page is a localised 404 inside the site shell (1.6s)
+  ✓  243 [webkit] › tests/e2e/smoke.spec.ts:46:1 › platform lists its editorial rows (969ms)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓  242 [webkit] › tests/e2e/smoke.spec.ts:35:1 › home renders its hero and sample card, with working navigation (1.3s)
+  ✓  244 [webkit] › tests/e2e/smoke.spec.ts:52:1 › the services page offers the consultation link and does not claim an independent commission (856ms)
+(node:89326) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:89343) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  245 [webkit] › tests/e2e/smoke.spec.ts:69:1 › an unknown page is a localised 404 inside the site shell (1.1s)
+(node:89454) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  246 [webkit] › tests/e2e/smoke.spec.ts:76:1 › the video either plays or offers its transcript, never a broken frame (1.6s)
+  ✓  247 [webkit] › tests/e2e/smoke.spec.ts:60:1 › contact is a mailto page in English and Simplified Chinese, with no form success (1.3s)
+  ✓  248 [Mobile Safari] › tests/e2e/smoke.spec.ts:35:1 › home renders its hero and sample card, with working navigation (1.2s)
+(node:89614) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+(node:89626) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  249 [Mobile Safari] › tests/e2e/smoke.spec.ts:46:1 › platform lists its editorial rows (1.1s)
+  ✓  251 [Mobile Safari] › tests/e2e/smoke.spec.ts:52:1 › the services page offers the consultation link and does not claim an independent commission (842ms)
+  ✓  250 [Mobile Safari] › tests/e2e/smoke.spec.ts:69:1 › an unknown page is a localised 404 inside the site shell (1.3s)
+  ✓  252 [Mobile Safari] › tests/e2e/smoke.spec.ts:76:1 › the video either plays or offers its transcript, never a broken frame (1.2s)
+(node:89916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:89922) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  253 [Mobile Safari] › tests/e2e/smoke.spec.ts:60:1 › contact is a mailto page in English and Simplified Chinese, with no form success (1.3s)
+(node:89945) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:89986) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  254 [iPad landscape] › tests/e2e/smoke.spec.ts:35:1 › home renders its hero and sample card, with working navigation (1.0s)
+  ✓  255 [iPad landscape] › tests/e2e/smoke.spec.ts:46:1 › platform lists its editorial rows (1.0s)
+  ✓  256 [iPad landscape] › tests/e2e/smoke.spec.ts:52:1 › the services page offers the consultation link and does not claim an independent commission (862ms)
+[WebServer] Error: Internal: NoFallbackError
+[WebServer]     at ignore-listed frames
+  ✓  257 [iPad landscape] › tests/e2e/smoke.spec.ts:60:1 › contact is a mailto page in English and Simplified Chinese, with no form success (1.2s)
+  ✓  258 [iPad landscape] › tests/e2e/smoke.spec.ts:69:1 › an unknown page is a localised 404 inside the site shell (1.1s)
+  ✓  259 [iPad landscape] › tests/e2e/smoke.spec.ts:76:1 › the video either plays or offers its transcript, never a broken frame (1.1s)
+
+  1 skipped
+  258 passed (2.4m)
+  run 1: 76
+  run 2: 76
+  run 3: 76
+  run 4: 76
+  run 5: 76
+
+✓ typecheck (2s)
+✓ lint (7s)
+✓ unit + hans table (9s)
+✓ playwright (144s)
+✓ lighthouse mobile /en (local) (59s) — median 76 of 5, baseline 76, floor 74
+EXIT:0

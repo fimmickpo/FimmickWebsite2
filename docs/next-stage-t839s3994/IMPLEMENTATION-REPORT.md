@@ -130,4 +130,8 @@ Internal message-id, via Fiona, policy-pending, and ledger annotations were remo
 
 `/zh-hans/solutions` again includes `需要专项支持？请参阅我们的服务。` as a link to `/zh-hans/services`, and `预约 20 分钟咨询` as a `mailto:business@fimmick.com` control. The sixteen English service cards stay English.
 
+The local quality gate on `79db71596a909e998a7727d089b3d006ae27decc` passed: typecheck, lint, unit tests plus the hans table, Playwright 258 passed and 1 skipped across every project, and Lighthouse mobile `/en` median 76 of 5 (baseline 76, floor 74). The log is `docs/redesign/award-2/after/t839s3994-notes/quality-gate.log`. The red unit failure before the catalog edit is `docs/redesign/award-2/before/t839s3994-notes/red.log`. A full historical red run of the suite on `main` was not repeated.
+
+Raw language-nav HTML from the production build of that commit is in `nojs-locale-html-79db71596a909e998a7727d089b3d006ae27decc`. That folder is local build HTML. It is not a deployed preview render. Preview auth was not bypassed, and the local HTML does not verify a preview.
+
 The draft pull request stays a draft. GitHub Actions is the CI record. A Vercel preview is not that record, and this batch does not merge or deploy.
