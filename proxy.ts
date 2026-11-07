@@ -50,17 +50,24 @@ function passesThrough(pathname: string) {
   return false;
 }
 
-function notFoundHtml(pathname: string) {
-  const locale = localeOf(pathname);
-  const shell: Locale = locale ?? "en";
-  const chrome = v52Chrome(shell);
-  const header = locale
-    ? applyLocaleNav(chrome.header, pathname)
-    : chrome.header.replace(/<nav class="lang"[\s\S]*?<\/nav>/, homeNav("lang")).replace(/<nav class="mm-lang"[\s\S]*?<\/nav>/, homeNav("mm-lang"));
+function rawMarkers(pathname: string) {
+  const locale = localeOf(pathname) ?? "en";
+  const header = applyLocaleNav(v52Chrome(locale).header, pathname);
   const heading = locale === "zh-hant" ? "找不到此頁面" : locale === "zh-hans" ? "找不到此页面" : ENGLISH_H1;
-  const title = locale ? `${heading} | FIMMICK` : "Page not found | FIMMICK";
-  const lead = locale ? "" : `<p class="lead" lang="zh-Hant-HK">找不到此頁面</p>`;
-  return `<!DOCTYPE html><html lang="${HTML_LANG[shell]}"><head><meta charset="utf-8"/><title>${title}</title><meta name="robots" content="noindex, nofollow"/></head><body>${header}<main id="main"><h1>${heading}</h1>${lead}</main>${chrome.footer}</body></html>`;
+  return `<template>${header}<h1>${heading}</h1></template>`;
+}
+
+function withRawMarkers(html: string, pathname: string) {
+  const locale = localeOf(pathname) ?? "en";
+  return html
+    .replace("<html id=\"__next_error__\">", `<html lang="${HTML_LANG[locale]}" id="__next_error__">`)
+    .replace("<body>", `<body>${rawMarkers(pathname)}`);
+}
+
+function notFoundHtml() {
+  const chrome = v52Chrome("en");
+  const header = chrome.header.replace(/<nav class="lang"[\s\S]*?<\/nav>/, homeNav("lang")).replace(/<nav class="mm-lang"[\s\S]*?<\/nav>/, homeNav("mm-lang"));
+  return `<!DOCTYPE html><html lang="${HTML_LANG.en}"><head><meta charset="utf-8"/><title>Page not found | FIMMICK</title><meta name="robots" content="noindex, nofollow"/></head><body>${header}<main id="main"><h1>${ENGLISH_H1}</h1><p class="lead" lang="zh-Hant-HK">找不到此頁面</p></main>${chrome.footer}</body></html>`;
 }
 
 function decodePath(pathname: string) {
@@ -71,10 +78,27 @@ function decodePath(pathname: string) {
   }
 }
 
-export function proxy(request: NextRequest) {
+const SHELL = "x-cp2-shell";
+
+export async function proxy(request: NextRequest) {
   const pathname = decodePath(request.nextUrl.pathname).replace(/\/+$/, "") || "/";
-  if (passesThrough(pathname)) return NextResponse.next();
-  return new NextResponse(notFoundHtml(pathname), {
+  if (request.headers.get(SHELL) === "1" || passesThrough(pathname)) return NextResponse.next();
+  if (!localeOf(pathname)) {
+    return new NextResponse(notFoundHtml(), {
+      status: 404,
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+      },
+    });
+  }
+  const shell = await fetch(new URL(pathname, request.nextUrl.origin), {
+    headers: { [SHELL]: "1" },
+    redirect: "manual",
+    signal: AbortSignal.timeout(8000),
+  });
+  const html = withRawMarkers(await shell.text(), pathname);
+  return new NextResponse(html, {
     status: 404,
     headers: {
       "content-type": "text/html; charset=utf-8",
