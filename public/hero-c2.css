@@ -1,5 +1,5 @@
 /* [FIMMICK] C2 One Circle v0.2.5.2; colors verbatim from approved system v0.3.4c. Hero scope only. */
-@font-face{font-family:C2Roboto;src:url("assets/hero/Roboto-VariableFont_wdth,wght.ttf");font-weight:100 900;font-display:block}
+@font-face{font-family:C2Roboto;src:url("assets/hero/Roboto-VariableFont_wdth,wght.woff2");font-weight:100 900;font-display:block}
 @font-face{font-family:C2TC;src:url("assets/hero/NotoSansTC-Regular-hero-v0.2.3.woff2");font-weight:400;font-display:block}
 @font-face{font-family:C2TC;src:url("assets/hero/NotoSansTC-Bold-hero-v0.2.3.woff2");font-weight:700 900;font-display:block}
 .c2-hero{--c2-offset:106px;--m:80px;--g:24px;--cd:min(600px,max(560px,calc(100vw - 766px)),calc(100vw - 596px));--cl:min(810px,calc(100vw + 44px - var(--cd)));--cx:calc(var(--cl) + var(--cd)/2);--ct:max(80px,calc((100vh - 10px + 80px - var(--cd) - 16px - 48px)/2));position:relative;isolation:isolate;background:#000;color:#CFCFCD;width:100%;height:calc(100vh - var(--c2-offset));min-height:440px;padding:0;overflow:hidden;font-family:C2Roboto,C2TC,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-kerning:normal}
