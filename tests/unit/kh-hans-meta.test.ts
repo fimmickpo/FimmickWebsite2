@@ -1,19 +1,26 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { articleIndex, articleListing } from "@/lib/resources";
+import articleIndex from "@/content/legacy/article-index.json";
 import { applyKhHansPins, sourceEmittedValue } from "@/lib/kh-hans-meta";
 import { pageMetadata } from "@/lib/seo";
 import { authorizedPinMap, manifestBindingFailures } from "@/scripts/v52/kh-manifest-binding.mjs";
 import pins from "@/scripts/v52/fixtures/kh-meta-overrides.json";
 
+type ArticleMeta = { title: string; summary: string; contentLanguage?: string };
+type Article = { slug: string; locales: { en?: ArticleMeta; "zh-hant"?: ArticleMeta; "zh-hans"?: ArticleMeta } };
+
 const reels = "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips";
 
 function sourceMeta(route: string) {
   const slug = route.split("/").pop() ?? "";
-  const article = articleIndex.find((item) => item.slug === slug);
+  const article = (articleIndex as Article[]).find((item) => item.slug === slug);
   if (!article) throw new Error(`missing ${slug}`);
-  return articleListing(article, "zh-hans").meta;
+  const own = Boolean(article.locales["zh-hans"]);
+  const source = own ? "zh-hans" : article.locales.en?.contentLanguage === "en" ? "en" : article.locales["zh-hant"] ? "zh-hant" : "en";
+  const meta = article.locales[source];
+  if (!meta) throw new Error(`missing meta ${slug}`);
+  return meta;
 }
 
 describe("zh-hans knowledge-hub metadata pins", () => {

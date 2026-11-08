@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
+import { assertKhPinPayload } from "@/scripts/v52/generate-kh-hans-pins.mjs";
 import { localeMoves } from "./lib/redirects";
+
+assertKhPinPayload();
 
 /** Knowledge-hub articles whose "en" record is Chinese text: they live under zh-hant (8.1.1). */
 const chineseArticles = (

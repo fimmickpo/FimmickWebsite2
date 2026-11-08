@@ -1,3 +1,12 @@
+declare module "@/scripts/v52/generate-kh-hans-pins.mjs" {
+  export function assertKhPinPayload(options?: {
+    manifestPath?: string;
+    pinsPath?: string;
+    payloadPath?: string;
+    articleIndexPath?: string;
+  }): void;
+}
+
 declare module "@/scripts/v52/kh-manifest-binding.mjs" {
   export const KH_MANIFEST_SHA256: string;
   export const KH_PIN_COUNT: number;
