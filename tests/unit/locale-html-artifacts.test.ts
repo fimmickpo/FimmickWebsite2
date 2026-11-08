@@ -63,10 +63,13 @@ function writePrerender(root: string, pathname: string, html: string): string {
   return file;
 }
 
+const FIXTURE_BUILD = "fixture-build";
+
 function writeAdapterFixture(root: string, pages: Map<string, string>, extra: { overrides?: Record<string, unknown>; staticFiles?: Record<string, string> } = {}): void {
+  writeFile(path.join(root, ".next/BUILD_ID"), FIXTURE_BUILD);
   writeFile(path.join(root, ".next/output/config.json"), JSON.stringify({
     version: 3,
-    routes: [{ handle: "filesystem" }],
+    routes: [{ handle: "filesystem" }, { src: `/_next/data/${FIXTURE_BUILD}/(.*).json` }],
     overrides: extra.overrides ?? {},
   }));
   writeFile(path.join(root, ".next/routes-manifest.json"), JSON.stringify({ basePath: "" }));
@@ -371,7 +374,7 @@ describe("locale html artifact scripts", () => {
     writeFile(path.join(fresh, ".next/BUILD_ID"), "currentbuildid");
     const freshConfigPath = path.join(fresh, ".next/output/config.json");
     const freshConfig = JSON.parse(fs.readFileSync(freshConfigPath, "utf8"));
-    freshConfig.routes.push({ src: "/_next/data/currentbuildid/(.*).json" });
+    freshConfig.routes = [{ handle: "filesystem" }, { src: "/_next/data/currentbuildid/(.*).json" }];
     writeFile(freshConfigPath, JSON.stringify(freshConfig));
     const freshResult = runScript(fresh, "scripts/v52/assert-unstamped-locale-nav.mjs");
     expect(freshResult.status).toBe(0);
@@ -419,5 +422,89 @@ describe("locale html artifact scripts", () => {
     const record = resolved.records.find((item) => item.pathname === "/en/my.slug");
     expect(record?.role).toBe("locale");
     expect(resolved.localeCount).toBe(13);
+  });
+
+  it("fails closed when adapter output has no concrete generation proof", () => {
+    const root = tempRoot();
+    writeAdapterFixture(root, twelve());
+    writeFile(path.join(root, ".next/BUILD_ID"), "NEW");
+    const configPath = path.join(root, ".next/output/config.json");
+    const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
+    config.routes = [{ handle: "filesystem" }];
+    writeFile(configPath, JSON.stringify(config));
+    const result = runScript(root, "scripts/v52/assert-unstamped-locale-nav.mjs");
+    expect(result.status).not.toBe(0);
+    expect(`${result.stderr}${result.stdout}`).toMatch(/generation proof/i);
+  });
+
+  it("does not use legacy HTML when adapter output is missing its config", () => {
+    const root = tempRoot();
+    writeAdapterFixture(root, twelve());
+    for (const [rel, pathname] of PAGES) writeFile(path.join(root, ".next/server/app", rel), pageHtml(pathname));
+    fs.unlinkSync(path.join(root, ".next/output/config.json"));
+    const result = runScript(root, "scripts/v52/assert-unstamped-locale-nav.mjs");
+    expect(result.status).not.toBe(0);
+    expect(`${result.stderr}${result.stdout}`).toMatch(/incomplete adapter output/i);
+  });
+
+  it("rejects a duplicate static override symlink before reading it", async () => {
+    const { assertUnstampedLocaleNav } = await import("../../scripts/v52/locale-html-artifacts.mjs");
+    const root = tempRoot();
+    writeAdapterFixture(root, twelve());
+    const outside = path.join(root, "benign-outside.html");
+    const first = path.join(root, ".next/output/static/first.html");
+    writeFile(outside, pageHtml("/en"));
+    fs.mkdirSync(path.dirname(first), { recursive: true });
+    fs.symlinkSync(outside, first);
+    writeFile(path.join(root, ".next/output/static/second.html"), pageHtml("/en"));
+    const configPath = path.join(root, ".next/output/config.json");
+    const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
+    config.overrides = {
+      "first.html": { path: "en", contentType: "text/html" },
+      "second.html": { path: "en", contentType: "text/html" },
+    };
+    writeFile(configPath, JSON.stringify(config));
+    const orig = fs.readFileSync;
+    let followed = 0;
+    fs.readFileSync = ((file: fs.PathOrFileDescriptor, ...args: unknown[]) => {
+      if (String(file) === first) followed += 1;
+      return orig.call(fs, file, ...(args as [BufferEncoding?]));
+    }) as typeof fs.readFileSync;
+    try {
+      expect(() => assertUnstampedLocaleNav(root)).toThrow(/symlink/i);
+      expect(followed).toBe(0);
+    } finally {
+      fs.readFileSync = orig;
+    }
+  });
+
+  it("repairs the fallback and every identical static copy of a non-sample page", () => {
+    const root = tempRoot();
+    const wrong = pageHtml("/en/about", ["/en", "/zh-hant", "/zh-hans"]);
+    const pages = twelve();
+    pages.set("/en/about", wrong);
+    writeAdapterFixture(root, pages, {
+      overrides: {
+        "first.html": { path: "en/about", contentType: "text/html" },
+        "second.html": { path: "en/about", contentType: "text/html" },
+      },
+      staticFiles: { "first.html": wrong, "second.html": wrong },
+    });
+    const asserted = runScript(root, "scripts/v52/assert-unstamped-locale-nav.mjs");
+    expect(asserted.status).toBe(0);
+    const stamp = runScript(root, "scripts/v52/stamp-locale-hrefs.mjs");
+    expect(stamp.status).toBe(0);
+    const copies = [
+      ".next/output/functions/en/about.prerender-fallback.html",
+      ".next/output/static/first.html",
+      ".next/output/static/second.html",
+    ];
+    for (const rel of copies) {
+      const html = fs.readFileSync(path.join(root, rel), "utf8");
+      expect(html).toContain('href="/en/about"');
+      expect(html).toContain('href="/zh-hant/about"');
+      expect(html).toContain('href="/zh-hans/about"');
+      expect(html).not.toBe(wrong);
+    }
   });
 });

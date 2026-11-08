@@ -211,10 +211,11 @@ function embeddedBuildIds(routes) {
 
 function assertCurrentBuild(nextDir, routes) {
   const ids = embeddedBuildIds(routes);
-  if (!ids.length) return;
   const buildFile = path.join(nextDir, "BUILD_ID");
   const stat = lstatOrNull(buildFile);
-  const current = stat && stat.isFile() && !stat.isSymbolicLink() ? fs.readFileSync(buildFile, "utf8").trim() : "";
+  if (stat && stat.isSymbolicLink()) throw new ArtifactError(`symlink artifact for ${buildFile}`);
+  const current = stat && stat.isFile() ? fs.readFileSync(buildFile, "utf8").trim() : "";
+  if (!ids.length) throw new ArtifactError(`missing concrete generation proof for build ${current || "missing"}`);
   if (!current || ids.some((id) => id !== current)) {
     throw new ArtifactError(`stale adapter output for build ${ids.join(", ")}; current build is ${current || "missing"}`);
   }
@@ -247,18 +248,26 @@ function walkFallbackHtml(functionsDir) {
 
 function staticOverrides(config, nextDir) {
   const staticDir = path.join(nextDir, "output/static");
-  const byPath = new Map();
+  const ordered = [];
   for (const [key, value] of Object.entries(config.overrides)) {
     const override = htmlOverride(key, value);
     if (!override) continue;
-    const file = path.join(staticDir, override.rel);
-    const existing = byPath.get(override.pathname);
-    if (existing && !fs.readFileSync(existing).equals(fs.readFileSync(file))) {
-      throw new ArtifactError(`ambiguous html artifacts for ${override.pathname}`);
-    }
-    byPath.set(override.pathname, file);
+    ordered.push({ pathname: override.pathname, file: path.join(staticDir, override.rel) });
   }
-  return byPath;
+  for (const item of ordered) requireRegular(item.file, item.pathname, nextDir);
+  const grouped = new Map();
+  for (const item of ordered) {
+    const files = grouped.get(item.pathname) ?? [];
+    files.push(item.file);
+    grouped.set(item.pathname, files);
+  }
+  for (const [pathname, files] of grouped) {
+    const first = fs.readFileSync(files[0]);
+    for (const file of files.slice(1)) {
+      if (!first.equals(fs.readFileSync(file))) throw new ArtifactError(`ambiguous html artifacts for ${pathname}`);
+    }
+  }
+  return grouped;
 }
 
 function resolveAdapter(nextDir, configFile) {
@@ -290,10 +299,9 @@ function resolveAdapter(nextDir, configFile) {
     const configPath = path.join(functionsDir, `${rel.slice(0, -".prerender-fallback.html".length)}.prerender-config.json`);
     const configStat = lstatOrNull(configPath);
     const fileStat = lstatOrNull(file);
-    const staticFile = overrides.get(pathname);
-    if (!configStat && !fileStat && staticFile) {
-      requireRegular(staticFile, pathname, nextDir);
-      byPath.set(pathname, { pathname, role: roleFor(pathname), file: staticFile, files: [staticFile] });
+    const staticFiles = overrides.get(pathname) ?? [];
+    if (!configStat && !fileStat && staticFiles.length) {
+      byPath.set(pathname, { pathname, role: roleFor(pathname), file: staticFiles[0], files: [...staticFiles] });
       overrides.delete(pathname);
       continue;
     }
@@ -312,20 +320,18 @@ function resolveAdapter(nextDir, configFile) {
     if (pointed !== path.resolve(file)) throw new ArtifactError(`ambiguous html artifacts for ${pathname}`);
     requireRegular(file, pathname, nextDir);
     const files = [file];
-    if (staticFile) {
-      requireRegular(staticFile, pathname, nextDir);
+    for (const staticFile of staticFiles) {
       if (!fs.readFileSync(file).equals(fs.readFileSync(staticFile))) {
         throw new ArtifactError(`ambiguous html artifacts for ${pathname}`);
       }
       files.push(staticFile);
-      overrides.delete(pathname);
     }
+    if (staticFiles.length) overrides.delete(pathname);
     byPath.set(pathname, { pathname, role: roleFor(pathname), file, files });
   }
-  for (const [pathname, file] of overrides) {
-    requireRegular(file, pathname, nextDir);
+  for (const [pathname, files] of overrides) {
     if (byPath.has(pathname)) throw new ArtifactError(`ambiguous html artifacts for ${pathname}`);
-    byPath.set(pathname, { pathname, role: roleFor(pathname), file, files: [file] });
+    byPath.set(pathname, { pathname, role: roleFor(pathname), file: files[0], files: [...files] });
   }
   for (const file of walkFallbackHtml(functionsDir)) {
     const rel = path.relative(functionsDir, file).split(path.sep).join("/");
@@ -340,9 +346,15 @@ export function resolveHtmlArtifacts(cwd) {
   const nextDir = path.join(cwd, ".next");
   const nextStat = lstatOrNull(nextDir);
   if (nextStat && nextStat.isSymbolicLink()) throw new ArtifactError(`symlink artifact for ${nextDir}`);
-  const configFile = path.join(nextDir, "output/config.json");
+  const outputDir = path.join(nextDir, "output");
+  const outputStat = lstatOrNull(outputDir);
+  if (outputStat && outputStat.isSymbolicLink()) throw new ArtifactError(`symlink artifact for ${outputDir}`);
+  const configFile = path.join(outputDir, "config.json");
   const configStat = lstatOrNull(configFile);
-  if (!configStat) return resolveLegacy(nextDir);
+  if (!configStat) {
+    if (outputStat) throw new ArtifactError("incomplete adapter output: .next/output/config.json is missing");
+    return resolveLegacy(nextDir);
+  }
   if (configStat.isSymbolicLink() || !configStat.isFile()) throw new ArtifactError("bad artifact path: .next/output/config.json");
   assertNoSymlinkAncestors(nextDir, configFile);
   return resolveAdapter(nextDir, configFile);
