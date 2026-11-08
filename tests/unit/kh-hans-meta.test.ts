@@ -1,7 +1,10 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { articleIndex, articleListing } from "@/lib/resources";
 import { applyKhHansPins, sourceEmittedValue } from "@/lib/kh-hans-meta";
 import { pageMetadata } from "@/lib/seo";
+import { authorizedPinMap, manifestBindingFailures } from "@/scripts/v52/kh-manifest-binding.mjs";
 import pins from "@/scripts/v52/fixtures/kh-meta-overrides.json";
 
 const reels = "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips";
@@ -43,5 +46,25 @@ describe("zh-hans knowledge-hub metadata pins", () => {
     expect(applied.description).toBe(pin.literal);
     expect(applied.title).toEqual(base.title);
     expect(applied.alternates).toEqual(base.alternates);
+  });
+
+  it("rejects a recomputed literal that still claims the authorized manifest hash", () => {
+    const bytes = readFileSync("scripts/v52/fixtures/kh-authorized-manifest.json");
+    const altered = structuredClone(pins);
+    const entry = altered.entries.find((item) => item.target_id === "KHT-001");
+    if (!entry) throw new Error("missing KHT-001");
+    entry.literal = `${entry.literal} unauthorized`;
+    entry.newValue = entry.literal;
+    entry.newHash = createHash("sha256").update(entry.literal).digest("hex");
+    expect(altered.manifestSha256).toBe("b77087c8517ed5d830b0826591e98ecde4e8488f499092872a579a2d76a677f1");
+    expect(manifestBindingFailures(altered, bytes)).toContain("unauthorized manifest literal KHT-001");
+    expect(() => authorizedPinMap(altered, bytes)).toThrow("unauthorized manifest literal KHT-001");
+    expect(manifestBindingFailures(pins, null)).toEqual(["kh authorized manifest missing"]);
+    const incomplete = structuredClone(pins);
+    const broken = incomplete.entries[0] as { literal?: string; newHash?: string };
+    delete broken.literal;
+    delete broken.newHash;
+    expect(manifestBindingFailures(incomplete, bytes).length).toBeGreaterThan(0);
+    expect(manifestBindingFailures(pins, bytes)).toEqual([]);
   });
 });

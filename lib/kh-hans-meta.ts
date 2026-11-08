@@ -1,7 +1,12 @@
 import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
-import pins from "@/scripts/v52/fixtures/kh-meta-overrides.json";
+import { authorizedPinMap } from "@/scripts/v52/kh-manifest-binding.mjs";
 import { fitDescription, fitTitle } from "@/lib/seo";
+
+const pinPath = path.join(process.cwd(), "scripts/v52/fixtures/kh-meta-overrides.json");
+const manifestPath = path.join(process.cwd(), "scripts/v52/fixtures/kh-authorized-manifest.json");
 
 type Pin = {
   route: string;
@@ -37,16 +42,25 @@ export function sourceEmittedValue(title: string, summary: string, field: string
   return fitDescription(summary.slice(0, 300));
 }
 
-const byKey = new Map<string, Pin>();
-for (const entry of pins.entries) byKey.set(`${entry.route}\t${entry.field}`, entry);
+let cachedPins: Map<string, Pin> | null = null;
+
+/** Disk pins are usable only when every tuple matches the authorized manifest bytes. */
+export function readAuthorizedPins() {
+  const manifestBytes = existsSync(manifestPath) ? readFileSync(manifestPath) : null;
+  const pinDoc = JSON.parse(readFileSync(pinPath, "utf8"));
+  if (pinDoc.applyAuthorized !== true) throw new Error("kh metadata override is not authorized");
+  return authorizedPinMap(pinDoc, manifestBytes) as Map<string, Pin>;
+}
 
 /**
  * Replace the 225 zh-hans fallback title and description fields. A pin applies
- * only when its before text and both hashes still match the source record.
- * Reels titles have no pin. Canonical, notice, and body stay on the base metadata.
+ * only when it matches the authorized manifest entry and the source text still
+ * matches that entry. Reels titles have no pin. Canonical, notice, and body stay
+ * on the base metadata.
  */
 export function applyKhHansPins(route: string, source: { title: string; summary: string }, base: Metadata): Metadata {
-  if (pins.applyAuthorized !== true) return base;
+  if (!cachedPins) cachedPins = readAuthorizedPins();
+  const byKey = cachedPins;
   const literals: Record<string, string> = {};
   for (const field of FIELDS) {
     const pin = byKey.get(`${route}\t${field}`);

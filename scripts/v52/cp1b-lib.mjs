@@ -16,10 +16,14 @@ import {
   repoRoot,
   tradChars,
 } from "./cp1-lib.mjs";
+import { KH_MANIFEST_SHA256, KH_PIN_COUNT, manifestBindingFailures } from "./kh-manifest-binding.mjs";
+
+export { KH_MANIFEST_SHA256, KH_PIN_COUNT, manifestBindingFailures };
 
 export const baselinePath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/known-baseline.json");
 export const expectedRoutesPath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/expected-routes.json");
 export const metaOverridePath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/kh-meta-overrides.json");
+export const authorizedManifestPath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/kh-authorized-manifest.json");
 export const khProvenancePath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/kh-fallback-provenance.json");
 export const articleIndexPath = path.join(repoRoot, "content/legacy/article-index.json");
 
@@ -35,8 +39,6 @@ export const KH_SHARED_FIELDS = ["og:title", "og:description", "twitter:title", 
  * It does not add or remove the 225 selected candidates.
  */
 export const KH_TITLE_HOLDS = ["instagram-2022-top-10-hashtags-reels-and-selection-tips"];
-export const KH_MANIFEST_SHA256 = "b77087c8517ed5d830b0826591e98ecde4e8488f499092872a579a2d76a677f1";
-export const KH_PIN_COUNT = 225;
 /**
  * Document titles with no Traditional-character debt row. They stay equal to the
  * article-index source until a complete authorized pin. A false or empty policy
@@ -154,7 +156,7 @@ export function loadBaseline(file = baselinePath) {
   return { doc, entries, failures: baselineShapeFailures(entries) };
 }
 
-export function metaOverrideDocumentFailures(doc) {
+export function metaOverrideDocumentFailures(doc, options = {}) {
   const entries = Array.isArray(doc?.entries) ? doc.entries : [];
   const failures = [];
   if (typeof doc?.applyAuthorized !== "boolean") failures.push("kh metadata override applyAuthorized must be boolean");
@@ -177,6 +179,11 @@ export function metaOverrideDocumentFailures(doc) {
       selectors.add(key);
       fields.add(fieldKey);
     }
+    const manifestFile = options.manifestPath || authorizedManifestPath;
+    const manifestBytes = Object.prototype.hasOwnProperty.call(options, "manifestBytes")
+      ? options.manifestBytes
+      : fs.existsSync(manifestFile) ? fs.readFileSync(manifestFile) : null;
+    failures.push(...manifestBindingFailures(doc, manifestBytes));
   }
   return { applyAuthorized: doc?.applyAuthorized === true, entries, failures };
 }
