@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import articleIndex from "@/content/legacy/article-index.json";
-import { applyKhHansPins, sourceEmittedValue } from "@/lib/kh-hans-meta";
+import { applyKhHansPins, authorizedPayloadEntries, sourceEmittedValue } from "@/lib/kh-hans-meta";
+import payload from "@/lib/kh-hans-pins.generated.json";
 import { pageMetadata } from "@/lib/seo";
 import { authorizedPinMap, manifestBindingFailures } from "@/scripts/v52/kh-manifest-binding.mjs";
 import pins from "@/scripts/v52/fixtures/kh-meta-overrides.json";
@@ -73,5 +74,20 @@ describe("zh-hans knowledge-hub metadata pins", () => {
     delete broken.newHash;
     expect(manifestBindingFailures(incomplete, bytes).length).toBeGreaterThan(0);
     expect(manifestBindingFailures(pins, bytes)).toEqual([]);
+  });
+
+  it("does not apply a complete 225-entry payload when authorization is false", () => {
+    const denied = { applyAuthorized: false, entries: pins.entries };
+    expect(pins.entries).toHaveLength(225);
+    expect(denied.entries).toHaveLength(225);
+    expect(() => authorizedPayloadEntries(denied)).toThrow("kh pin payload is not authorized");
+    expect(payload.applyAuthorized).toBe(true);
+    expect(authorizedPayloadEntries(payload)).toHaveLength(225);
+    const entry = pins.entries.find((item) => item.target_id === "KHT-001");
+    if (!entry) throw new Error("missing KHT-001");
+    const meta = sourceMeta(entry.route);
+    const base = pageMetadata({ locale: "en", path: "/knowledge-hub/x", title: meta.title, description: meta.summary.slice(0, 300), type: "article" });
+    const applied = applyKhHansPins(entry.route, meta, base);
+    expect(applied.title).toEqual({ absolute: entry.literal });
   });
 });

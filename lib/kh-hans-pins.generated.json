@@ -1,5 +1,6 @@
 {
   "manifestSha256": "b77087c8517ed5d830b0826591e98ecde4e8488f499092872a579a2d76a677f1",
+  "applyAuthorized": true,
   "entries": [
     {
       "target_id": "KHT-001",

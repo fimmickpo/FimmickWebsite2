@@ -37,8 +37,19 @@ export function sourceEmittedValue(title: string, summary: string, field: string
   return fitDescription(summary.slice(0, 300));
 }
 
+type AuthorizedPayload = {
+  applyAuthorized?: boolean;
+  entries: Pin[];
+};
+
+/** A payload applies only when it was emitted for an authorized pin document. */
+export function authorizedPayloadEntries(document: AuthorizedPayload) {
+  if (document.applyAuthorized !== true) throw new Error("kh pin payload is not authorized");
+  return document.entries;
+}
+
 const byKey = new Map<string, Pin>();
-for (const entry of payload.entries) byKey.set(`${entry.route}\t${entry.field}`, entry);
+for (const entry of authorizedPayloadEntries(payload)) byKey.set(`${entry.route}\t${entry.field}`, entry);
 
 /**
  * Replace the 225 zh-hans fallback title and description fields from the

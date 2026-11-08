@@ -89,6 +89,57 @@ expectFail("stale source", () => {
   article.locales.en.title = "Changed source title";
   fs.writeFileSync(files.index, JSON.stringify(index));
 }, "stale source KHT-001");
+expectFail("false policy with 225 complete pins", () => {
+  const doc = JSON.parse(fs.readFileSync(files.pins, "utf8"));
+  if (doc.applyAuthorized !== true || doc.entries.length !== 225) fail("temp pins are not the complete authorized set");
+  if (doc.entries.some((entry) => typeof entry.literal !== "string" || typeof entry.newHash !== "string" || typeof entry.selector !== "string")) fail("temp pins are incomplete");
+  doc.applyAuthorized = false;
+  fs.writeFileSync(files.pins, JSON.stringify(doc));
+}, "kh metadata override applyAuthorized is not true");
+
+restore();
+{
+  const doc = JSON.parse(fs.readFileSync(files.pins, "utf8"));
+  doc.applyAuthorized = false;
+  fs.writeFileSync(files.pins, JSON.stringify(doc));
+  const destination = path.join(dir, "false-payload.json");
+  const before = fs.readFileSync(files.payload);
+  const written = spawnSync(process.execPath, [script, "--write", `--manifest=${files.manifest}`, `--pins=${files.pins}`, `--payload=${destination}`, `--article-index=${files.index}`], { encoding: "utf8" });
+  const output = `${written.stdout}\n${written.stderr}`;
+  if (written.status === 0 || fs.existsSync(destination) || !output.includes("kh metadata override applyAuthorized is not true")) {
+    fail(`false policy write was accepted (${written.status}): ${output.trim()}`);
+  }
+  if (!fs.readFileSync(files.payload).equals(before)) fail("false policy write changed the existing payload");
+  console.log(`FAIL false policy with 225 complete pins write EXIT:${written.status}`);
+}
+restore();
+if (run().status !== 0) fail("false policy write did not restore the temp check");
+console.log("PASS false policy with 225 complete pins restored");
+
+const repoPinBytes = fs.readFileSync(originals.pins);
+const repoPayloadBytes = fs.readFileSync(originals.payload);
+const repoPinHash = createHash("sha256").update(repoPinBytes).digest("hex");
+const repoPayloadHash = createHash("sha256").update(repoPayloadBytes).digest("hex");
+const disabled = JSON.parse(repoPinBytes.toString("utf8"));
+if (disabled.applyAuthorized !== true || disabled.entries.length !== 225) fail("repository pins are not true+225");
+disabled.applyAuthorized = false;
+let build;
+try {
+  fs.writeFileSync(originals.pins, JSON.stringify(disabled));
+  build = spawnSync("npx", ["next", "build"], { cwd: repoRoot, encoding: "utf8" });
+  const output = `${build.stdout}\n${build.stderr}`;
+  if (build.status === 0 || !output.includes("kh metadata override applyAuthorized is not true")) {
+    fail(`false policy next build was accepted (${build.status}): ${output.trim()}`);
+  }
+  if (!fs.readFileSync(originals.payload).equals(repoPayloadBytes)) fail("false policy next build changed the payload");
+  const matched = output.split("\n").find((line) => line.includes("kh metadata override applyAuthorized is not true")) || "";
+  console.log(`FAIL false policy next build EXIT:${build.status} ${matched.trim()}`);
+} finally {
+  fs.writeFileSync(originals.pins, repoPinBytes);
+}
+if (createHash("sha256").update(fs.readFileSync(originals.pins)).digest("hex") !== repoPinHash) fail("repository pins were not restored");
+if (createHash("sha256").update(fs.readFileSync(originals.payload)).digest("hex") !== repoPayloadHash) fail("repository payload was not restored");
+console.log(`PASS false policy restored pins ${repoPinHash} payload ${repoPayloadHash}`);
 
 restore();
 const writeBypass = spawnSync(process.execPath, [script, "--write", `--manifest=${files.manifest}`, `--pins=${files.pins}`, `--payload=${path.join(dir, "should-not-change.json")}`, `--article-index=${files.index}`], { encoding: "utf8" });

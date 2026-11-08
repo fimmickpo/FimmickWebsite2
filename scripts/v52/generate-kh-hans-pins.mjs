@@ -7,8 +7,9 @@
  *
  * Hashes the authorized manifest file bytes, checks the 225 pin tuples, and
  * checks that those tuples still match the article index. --check fails when
- * the generated payload is missing, stale, or tampered. The runtime module
- * imports that payload and does not read either JSON file.
+ * the generated payload is missing, stale, or tampered. applyAuthorized must
+ * be true before a nonempty payload can be checked or written. The runtime
+ * module imports that payload and does not read either JSON file.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -29,6 +30,7 @@ function readBytes(file) {
 export function payloadDocument(manifest) {
   return {
     manifestSha256: KH_MANIFEST_SHA256,
+    applyAuthorized: true,
     entries: manifest.entries.map((entry) => ({
       target_id: entry.target_id,
       route: entry.route,
@@ -68,6 +70,7 @@ export function khPinPayloadFailures(options = {}) {
   } catch {
     return ["kh pin inputs are not JSON"];
   }
+  if (pinDoc.applyAuthorized !== true) return ["kh metadata override applyAuthorized is not true"];
   const failures = metaOverrideDocumentFailures(pinDoc, { manifestBytes, manifestPath }).failures;
   if (manifestBytes != null && !failures.some((line) => line.startsWith("kh authorized manifest"))) {
     failures.push(...manifestBindingFailures(pinDoc, manifestBytes).filter((line) => !failures.includes(line)));
