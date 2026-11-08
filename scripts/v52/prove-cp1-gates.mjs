@@ -35,6 +35,8 @@ import {
 import {
   baselineShapeFailures,
   CANONICAL_ORIGIN,
+  KH_MANIFEST_SHA256,
+  KH_PIN_COUNT,
   KH_SHARED_FIELDS,
   KH_SOURCE_TITLE_SLUGS,
   KH_TITLE_HOLDS,
@@ -49,6 +51,7 @@ import {
   loadArticleIndex,
   loadBaseline,
   loadMetaOverrides,
+  metaOverrideDocumentFailures,
   metaOverridePath,
   renderArticleBodyHtml,
   sha256,
@@ -56,6 +59,7 @@ import {
 import { spawnGroup } from "./server-group.mjs";
 
 const args = parseArgs(process.argv.slice(2));
+const FIXTURE_POLICY = { applyAuthorized: false, entries: [], failures: [] };
 const logs = [];
 const log = (line) => {
   logs.push(line);
@@ -234,15 +238,15 @@ function proveKhFallback() {
   ];
   for (const entry of entries) entry.valueSha256 = sha256(entry.value);
   const good = [page(html("此文章没有简体中文版本，以下以原文显示。", canonical, title))];
-  mustPass("kh fallback fixture", checkPinnedMeta(good, entries, index));
-  mustFail("kh fallback missing notice", checkPinnedMeta([page(html("存档", canonical, title))], entries, index));
-  mustFail("kh fallback canonical drift", checkPinnedMeta([page(html("此文章没有简体中文版本", "https://www.fimmick.com/zh-hans/knowledge-hub/example", title))], entries, index));
-  mustFail("kh fallback value drift", checkPinnedMeta([page(html("此文章没有简体中文版本", canonical, "為例標題改"))], entries, index));
+  mustPass("kh fallback fixture", checkPinnedMeta(good, entries, index, FIXTURE_POLICY));
+  mustFail("kh fallback missing notice", checkPinnedMeta([page(html("存档", canonical, title))], entries, index, FIXTURE_POLICY));
+  mustFail("kh fallback canonical drift", checkPinnedMeta([page(html("此文章没有简体中文版本", "https://www.fimmick.com/zh-hans/knowledge-hub/example", title))], entries, index, FIXTURE_POLICY));
+  mustFail("kh fallback value drift", checkPinnedMeta([page(html("此文章没有简体中文版本", canonical, "為例標題改"))], entries, index, FIXTURE_POLICY));
   const translated = [{ slug: "example", locales: { "zh-hant": index[0].locales["zh-hant"], "zh-hans": { title: "简体", summary: "简体说明", contentLanguage: "zh-hans" } } }];
-  mustFail("kh fallback stale translation", checkPinnedMeta(good, entries, translated));
+  mustFail("kh fallback stale translation", checkPinnedMeta(good, entries, translated, FIXTURE_POLICY));
   const stray = { route: "/zh-hans/other", html: `<html><head><title>簡體新頁</title><meta name="description" content="简体"/></head></html>` };
-  mustFail("kh fallback new traditional field", checkPinnedMeta([...good, stray], entries, index));
-  mustPass("kh fallback restored", checkPinnedMeta(good, entries, index));
+  mustFail("kh fallback new traditional field", checkPinnedMeta([...good, stray], entries, index, FIXTURE_POLICY));
+  mustPass("kh fallback restored", checkPinnedMeta(good, entries, index, FIXTURE_POLICY));
 }
 
 function proveRoutes() {
@@ -322,23 +326,23 @@ function proveDebtBurnDown() {
   const holdPage = page(hold, hold.value, socialTitles);
   const fixedPage = page(other, "简体已修标题");
   const stillDebt = page(other, other.value);
-  mustPass("KHM-041 hold and removed fixed field", checkPinnedMeta([holdPage, fixedPage], [hold, ...socialTitles], index));
-  const deleted = checkPinnedMeta([holdPage, stillDebt], [hold, ...socialTitles], index);
+  mustPass("KHM-041 hold and removed fixed field", checkPinnedMeta([holdPage, fixedPage], [hold, ...socialTitles], index, FIXTURE_POLICY));
+  const deleted = checkPinnedMeta([holdPage, stillDebt], [hold, ...socialTitles], index, FIXTURE_POLICY);
   mustFailOnly("deleted KHM row whose traditional title remains", deleted, `new zh-hans Traditional title ${other.route}`);
-  const staleHold = checkPinnedMeta([holdPage, fixedPage], [hold, other, ...socialTitles], index);
+  const staleHold = checkPinnedMeta([holdPage, fixedPage], [hold, other, ...socialTitles], index, FIXTURE_POLICY);
   const staleRelated = new Set([`${other.id} meta != source field`, `${other.id} value hash drifted`]);
   if (!staleHold.includes(`${other.id} meta != source field`)) fail(`resolved KHM row still listed did not fail for the remaining row: ${staleHold.join(" | ") || "no failures"}`);
   const staleUnrelated = staleHold.filter((line) => !staleRelated.has(line));
   if (staleUnrelated.length) fail(`resolved KHM row still listed also failed for an unrelated reason: ${staleUnrelated.join(" | ")}`);
   log(`FAIL resolved KHM row still listed: ${other.id} meta != source field`);
-  mustFail("social title hold removed while the value remains", checkPinnedMeta([holdPage], [hold], index));
+  mustFail("social title hold removed while the value remains", checkPinnedMeta([holdPage], [hold], index, FIXTURE_POLICY));
   const bareHold = holdPage.html.replace(/<meta property="[^"]+" content="[^"]*"\/>/g, "");
   const noNotice = { ...holdPage, html: bareHold.replace("此文章没有简体中文版本，以下以原文显示。", "正文") };
-  mustFailOnly("KHM-041 notice removed", checkPinnedMeta([noNotice], [hold], index), "KHM-041 missing notice 此文章没有简体中文版本");
+  mustFailOnly("KHM-041 notice removed", checkPinnedMeta([noNotice], [hold], index, FIXTURE_POLICY), "KHM-041 missing notice 此文章没有简体中文版本");
   const wrongCanonical = { ...holdPage, html: bareHold.replace(hold.canonical, "https://www.fimmick.com/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips") };
-  mustFailOnly("KHM-041 canonical mutated", checkPinnedMeta([wrongCanonical], [hold], index), "KHM-041 canonical");
+  mustFailOnly("KHM-041 canonical mutated", checkPinnedMeta([wrongCanonical], [hold], index, FIXTURE_POLICY), "KHM-041 canonical");
   const driftedTitle = page(hold, "另一标题");
-  const drifted = checkPinnedMeta([driftedTitle], [hold], index);
+  const drifted = checkPinnedMeta([driftedTitle], [hold], index, FIXTURE_POLICY);
   if (!drifted.includes("KHM-041 meta != source field")) fail(`KHM-041 source drift did not fail: ${drifted.join(" | ") || "no failures"}`);
   const titleVeto = `title hold ${hold.route.split("/").pop()} title`;
   if (drifted.some((line) => !line.startsWith("KHM-041 meta != source field") && !line.startsWith("KHM-041 value hash drifted") && line !== titleVeto)) fail(`KHM-041 source drift failed for an unrelated reason: ${drifted.join(" | ")}`);
@@ -350,8 +354,9 @@ function proveDebtBurnDown() {
   const authorized = { applyAuthorized: true, entries: [{ route: hold.route, field: "title", selector: "head > title", literal: hold.value, count: 1, oldHash: hold.valueSha256, newValue: "简体新标题" }], failures: [] };
   mustFail("authorized title override does not waive the description", checkPinnedMeta([page(hold, "简体新标题")], [{ ...hold, field: "meta_desc", value: hold.value, valueSha256: sha256(hold.value) }], index, authorized));
   const policy = loadMetaOverrides();
-  if (policy.applyAuthorized !== false || policy.entries.length) fail("committed kh metadata override file is not an implementation hold");
-  log("PASS metadata override stays unauthorized and pinned");
+  if (policy.applyAuthorized !== true || policy.entries.length !== KH_PIN_COUNT || policy.failures.length) fail(`committed kh metadata override file is not the ${KH_PIN_COUNT} manifest mapping`);
+  if (!metaOverrideDocumentFailures({ applyAuthorized: true, manifestSha256: KH_MANIFEST_SHA256, entries: [] }).failures.length) fail("true empty override was accepted");
+  log("PASS metadata override is the manifest mapping and a true empty file is refused");
   const markerRow = { id: "MK-01", kind: "marker", httpClass: "2xx", route: "/en/example", location: "main", marker: "Unwired", value: "Unwired", count: 1, owner: "Fiona", resolvingCp: "D5/C4 HOLD" };
   mustPass("marker debt removed after the marker is gone", checkMarkerInventory([], []));
   mustFail("marker debt still listed after the marker is gone", checkMarkerInventory([], [markerRow]));
@@ -480,8 +485,9 @@ function proveOverrideEnforcement() {
   mustFailOnly("social selector is the description field", checkPinnedMeta([{ route, html: socialHtml }], [], index, policy(socialPin)), `selector field mismatch ${route} twitter:title`);
   mustPass("authorized override restored", checkPinnedMeta([page], [], index, policy(pin)));
   const committed = loadMetaOverrides();
-  if (committed.applyAuthorized !== false || committed.entries.length) fail("committed kh metadata override file is not an implementation hold");
-  log("PASS override pins stay empty and title holds are not an apply list");
+  if (committed.applyAuthorized !== true || committed.entries.length !== KH_PIN_COUNT || committed.failures.length) fail("committed kh metadata override file is not the manifest mapping");
+  if (committed.entries.some((entry) => KH_TITLE_HOLDS.includes(String(entry.route).split("/").pop()) && String(entry.field).endsWith("title"))) fail("title hold is an override entry");
+  log("PASS override pins are the manifest mapping and title holds are not entries");
 }
 
 function proveKhSourceProtection() {
@@ -623,10 +629,12 @@ function proveTitleAlignment(index, pages) {
   const holdSlug = "instagram-2022-top-10-hashtags-reels-and-selection-tips";
   if (KH_TITLE_HOLDS.length !== 1 || KH_TITLE_HOLDS[0] !== holdSlug) fail("title hold list is not the Reels slug");
   if (KH_SOURCE_TITLE_SLUGS.length !== 3) fail("source-title slug count changed");
-  const overrideBytes = fs.readFileSync(metaOverridePath);
-  if (sha256(overrideBytes) !== "82ba6e6988bbfe2cc921fa5150a94e6be53efd9a008be36e11fc670a19a13c08") fail("runtime override file bytes changed");
+  const overrideBytes = fs.readFileSync(metaOverridePath, "utf8");
+  const overrideDoc = JSON.parse(overrideBytes);
+  if (overrideDoc.manifestSha256 !== KH_MANIFEST_SHA256 || overrideDoc.applyAuthorized !== true || overrideDoc.entries.length !== KH_PIN_COUNT) fail("runtime override file is not the manifest mapping");
+  if (overrideDoc.runtimeAlignment?.["KHM-041"]?.action !== "hold" || overrideDoc.runtimeAlignment?.["KHM-040"]?.action !== "pin") fail("KHM-041 hold and KHM-040 description pin are not explicit");
   const committed = loadMetaOverrides();
-  if (committed.applyAuthorized !== false || committed.entries.length) fail("runtime override file is not false/empty");
+  if (committed.failures.length) fail(`runtime override file failed the pin guard: ${committed.failures[0]}`);
 
   for (const [id, slug, field, selector, literal] of SELECTED_TITLE_FIXTURES) {
     const route = `/zh-hans/knowledge-hub/${slug}`;

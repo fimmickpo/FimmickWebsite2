@@ -35,6 +35,8 @@ export const KH_SHARED_FIELDS = ["og:title", "og:description", "twitter:title", 
  * It does not add or remove the 225 selected candidates.
  */
 export const KH_TITLE_HOLDS = ["instagram-2022-top-10-hashtags-reels-and-selection-tips"];
+export const KH_MANIFEST_SHA256 = "b77087c8517ed5d830b0826591e98ecde4e8488f499092872a579a2d76a677f1";
+export const KH_PIN_COUNT = 225;
 /**
  * Document titles with no Traditional-character debt row. They stay equal to the
  * article-index source until a complete authorized pin. A false or empty policy
@@ -152,29 +154,36 @@ export function loadBaseline(file = baselinePath) {
   return { doc, entries, failures: baselineShapeFailures(entries) };
 }
 
-export function loadMetaOverrides(file = metaOverridePath) {
-  if (!fs.existsSync(file)) return { applyAuthorized: false, entries: [], failures: ["kh metadata override file is missing"] };
-  const doc = JSON.parse(fs.readFileSync(file, "utf8"));
-  const entries = Array.isArray(doc.entries) ? doc.entries : [];
+export function metaOverrideDocumentFailures(doc) {
+  const entries = Array.isArray(doc?.entries) ? doc.entries : [];
   const failures = [];
-  if (typeof doc.applyAuthorized !== "boolean") failures.push("kh metadata override applyAuthorized must be boolean");
-  if (doc.applyAuthorized === true) {
+  if (typeof doc?.applyAuthorized !== "boolean") failures.push("kh metadata override applyAuthorized must be boolean");
+  if (doc?.applyAuthorized === true) {
+    if (doc.manifestSha256 !== KH_MANIFEST_SHA256) failures.push("kh metadata override manifest binding missing");
+    if (entries.length !== KH_PIN_COUNT) failures.push(`kh metadata override count ${entries.length} != ${KH_PIN_COUNT}`);
     const selectors = new Set();
     const fields = new Set();
     for (const entry of entries) {
       const expectedCount = Number.isInteger(entry.expectedCount) ? entry.expectedCount : entry.count;
       const countAgrees = entry.count == null || entry.expectedCount == null || entry.count === entry.expectedCount;
-      const pinned = entry.route && KH_OVERRIDE_FIELDS.includes(entry.field) && entry.selector && typeof entry.before === "string" && entry.oldHash && typeof entry.literal === "string" && entry.newHash && Number.isInteger(expectedCount) && expectedCount >= 1 && countAgrees;
+      const hashes = typeof entry.before === "string" && typeof entry.literal === "string" && entry.oldHash === sha256(entry.before) && entry.newHash === sha256(entry.literal) && (entry.newValue == null || entry.newValue === entry.literal);
+      const slug = String(entry.route || "").split("/").filter(Boolean).pop() || "";
+      const pinned = entry.route && KH_OVERRIDE_FIELDS.includes(entry.field) && entry.selector && hashes && Number.isInteger(expectedCount) && expectedCount >= 1 && countAgrees && selectorForField(entry.field, entry.selector);
       const key = `${entry.route}\t${entry.selector || ""}`;
       const fieldKey = `${entry.route}\t${entry.field || ""}`;
-      if (!pinned || entry.route === "*" || String(entry.route).includes("*") || selectors.has(key) || fields.has(fieldKey)) {
+      if (!pinned || entry.route === "*" || String(entry.route).includes("*") || selectors.has(key) || fields.has(fieldKey) || titleHoldField(slug, entry.field)) {
         failures.push(`kh metadata override ${entry.route || "?"} ${entry.field || "?"} is not a unique route/selector/expectedCount/before/oldHash/literal/newHash`);
       }
       selectors.add(key);
       fields.add(fieldKey);
     }
   }
-  return { applyAuthorized: doc.applyAuthorized === true, entries, failures };
+  return { applyAuthorized: doc?.applyAuthorized === true, entries, failures };
+}
+
+export function loadMetaOverrides(file = metaOverridePath) {
+  if (!fs.existsSync(file)) return { applyAuthorized: false, entries: [], failures: ["kh metadata override file is missing"] };
+  return metaOverrideDocumentFailures(JSON.parse(fs.readFileSync(file, "utf8")));
 }
 
 function normText(text) {
