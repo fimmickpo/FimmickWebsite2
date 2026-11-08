@@ -30,10 +30,17 @@ export const KH_OVERRIDE_FIELDS = ["title", "meta_desc", "og:title", "og:descrip
 /** Shared copies checked even after a debt row is removed. 38 articles × these four fields = 152. */
 export const KH_SHARED_FIELDS = ["og:title", "og:description", "twitter:title", "twitter:description"];
 /**
- * Fallback titles with no Traditional-character debt row. They stay source-pinned.
- * This list is not an apply set and it does not add the 225 candidates.
+ * Never-override title group: the Reels document title, og:title, and twitter:title.
+ * This is the editorial no-write set (KHT-201/204/208). It is not an apply set.
+ * It does not add or remove the 225 selected candidates.
  */
-export const KH_TITLE_HOLDS = ["instagram-ban", "instagram-likes-tips", "generate-instagram-lead"];
+export const KH_TITLE_HOLDS = ["instagram-2022-top-10-hashtags-reels-and-selection-tips"];
+/**
+ * Document titles with no Traditional-character debt row. They stay equal to the
+ * article-index source until a complete authorized pin. A false or empty policy
+ * does not loosen them. They are not title holds and they are not an apply set.
+ */
+export const KH_SOURCE_TITLE_SLUGS = ["instagram-ban", "instagram-likes-tips", "generate-instagram-lead"];
 const BRAND_SUFFIX = " | FIMMICK";
 
 const DATA_ISSUE_SLUGS = [
@@ -503,21 +510,31 @@ export function checkKhSourceProtection(pages, index, options = {}) {
     }
   }
   if (shared !== 152) failures.push(`shared target count ${shared} != 152`);
-  failures.push(...heldDocumentTitleFailures(pages, index));
+  failures.push(...heldDocumentTitleFailures(pages, index, { requirePage: true }));
+  failures.push(...sourceDocumentTitleFailures(pages, index, options.overrides || null, { requirePage: true }));
   return failures;
 }
 
+function authorizedTitleHit(policy, route, field) {
+  if (!policy || policy.applyAuthorized !== true) return null;
+  return (policy.entries || []).find((entry) => entry.route === route && entry.field === field) || null;
+}
+
 /**
- * Document titles of the three holds. og:title and twitter:title of the same
- * slugs stay in KH_SHARED_FIELDS. No debt row and no override entry is required.
+ * Document titles of the never-override holds. og:title and twitter:title of the
+ * same slug stay in KH_SHARED_FIELDS and are refused by titleHoldField.
+ * A pin does not waive the source title. The full fallback gate requires the page.
  */
-export function heldDocumentTitleFailures(pages, index) {
+export function heldDocumentTitleFailures(pages, index, options = {}) {
   const failures = [];
   const byRoute = new Map(pages.map((page) => [page.route, page]));
   for (const slug of KH_TITLE_HOLDS) {
     const route = `/zh-hans/knowledge-hub/${slug}`;
     const page = byRoute.get(route);
-    if (!page) continue;
+    if (!page) {
+      if (options.requirePage) failures.push(`title hold ${slug} page missing`);
+      continue;
+    }
     const found = hansArticleSource(index, slug);
     if (!found?.meta) {
       failures.push(`old-value provenance unavailable ${slug} title`);
@@ -525,6 +542,41 @@ export function heldDocumentTitleFailures(pages, index) {
     }
     const expected = expectedEmittedValue(found.meta, "title");
     if ((extractPublicMeta(page.html).title || "") !== expected) failures.push(`title hold ${slug} title`);
+  }
+  return failures;
+}
+
+/**
+ * Document titles that have no debt row. Source equality holds until a complete
+ * pin. False, empty, and absent policies ignore entries. Not a never-override list.
+ */
+export function sourceDocumentTitleFailures(pages, index, policy = null, options = {}) {
+  const failures = [];
+  const byRoute = new Map(pages.map((page) => [page.route, page]));
+  for (const slug of KH_SOURCE_TITLE_SLUGS) {
+    const route = `/zh-hans/knowledge-hub/${slug}`;
+    const page = byRoute.get(route);
+    if (!page) {
+      if (options.requirePage) failures.push(`source title missing ${slug}`);
+      continue;
+    }
+    const found = hansArticleSource(index, slug);
+    if (!found?.meta) {
+      failures.push(`old-value provenance unavailable ${slug} title`);
+      continue;
+    }
+    const expected = expectedEmittedValue(found.meta, "title");
+    const emitted = extractPublicMeta(page.html).title || "";
+    const hit = authorizedTitleHit(policy, route, "title");
+    if (hit) {
+      const pinFailures = overridePinFailures(hit, page, expected);
+      if (pinFailures.length) {
+        failures.push(...pinFailures);
+        if (emitted !== expected) failures.push(`source title ${route} title`);
+      } else if (emitted !== hit.literal) failures.push(`source title ${route} title`);
+      continue;
+    }
+    if (emitted !== expected) failures.push(`source title ${route} title`);
   }
   return failures;
 }
@@ -638,6 +690,7 @@ export function checkPinnedMeta(pages, entries, index, overrides = null) {
     }
   }
   failures.push(...heldDocumentTitleFailures(pages, index));
+  failures.push(...sourceDocumentTitleFailures(pages, index, policy));
   return failures;
 }
 

@@ -1,9 +1,7 @@
 {
-  "note": "Source provenance for the 38 zh-hans knowledge-hub fallbacks. bodySha256 is the article JSON. renderedBodySha256 is the exact rendered article prose HTML. This file is not an apply list and it does not authorize new metadata.",
+  "note": "Source provenance for the 38 zh-hans knowledge-hub fallbacks. bodySha256 is the article JSON. renderedBodySha256 is the exact rendered article prose HTML. titleHolds is the never-override Reels title group, not an apply list. This file does not authorize new metadata.",
   "titleHolds": [
-    "instagram-ban",
-    "instagram-likes-tips",
-    "generate-instagram-lead"
+    "instagram-2022-top-10-hashtags-reels-and-selection-tips"
   ],
   "bodies": {
     "influencer-marketing-challenges-in-finding-kols-blog": {

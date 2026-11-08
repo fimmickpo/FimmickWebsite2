@@ -1,0 +1,80 @@
+{
+  "schema": "kh-field-hash-reconciliation",
+  "status": "documentation-only",
+  "apply": false,
+  "autoBindByBaselineId": false,
+  "reconciledAgainstHead": "c444a121cf1665ad8f93e60143c0fcdace8c8b45",
+  "selectionSha256": "e115b33e1c2411d207187082809b59d05416ec26f8de1cffcad065534233bf1d",
+  "baselineSha256": "71ab64652b516151ba747124c45edcd6c09f1b8543acd4f0e60562c2f25b6ae4",
+  "rule": "Key is the runtime field plus the original emitted-text hash. Do not bind or apply by baseline id. Do not edit known-baseline.json or the original 225 selection to make these ids agree. The ten-versus-twenty Reels count stays unresolved.",
+  "rows": [
+    {
+      "field": "title",
+      "originalTextSha256": "5656c8bf322454f0c5d3beb0972389e6590b3f6e29c4015d220a50b54c6b1bcd",
+      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
+      "runtimeId": "KHM-041",
+      "runtimeField": "title",
+      "selectionTarget": {
+        "targetId": "KHT-201",
+        "field": "title",
+        "status": "hold",
+        "oldValueSha256": "5656c8bf322454f0c5d3beb0972389e6590b3f6e29c4015d220a50b54c6b1bcd"
+      },
+      "baselineBinding": {
+        "baselineId": "KHM-041",
+        "targetId": "KHT-202",
+        "status": "proposed"
+      },
+      "mismatch": "baseline_binding pairs KHM-041 with proposed description KHT-202. The runtime row is the document title, and its hash is hold KHT-201."
+    },
+    {
+      "field": "meta_desc",
+      "originalTextSha256": "c3b7582bf98a1cec973f59aecd480c682dbfafecbd351d3568f6e222b1aa8c95",
+      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
+      "runtimeId": "KHM-040",
+      "runtimeField": "meta_desc",
+      "selectionTarget": {
+        "targetId": "KHT-202",
+        "field": "description",
+        "status": "proposed",
+        "oldValueSha256": "c3b7582bf98a1cec973f59aecd480c682dbfafecbd351d3568f6e222b1aa8c95"
+      },
+      "baselineBinding": {
+        "baselineId": "KHM-040",
+        "targetId": "KHT-201",
+        "status": "hold"
+      },
+      "mismatch": "baseline_binding pairs KHM-040 with hold title KHT-201. The runtime row is meta_desc, and its hash is selected description KHT-202."
+    },
+    {
+      "field": "og:title",
+      "originalTextSha256": "b5c1ab3ea91366975980c5a28b64e25666a98e3750d18ac3b09246201004a395",
+      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
+      "runtimeId": "OG-080",
+      "runtimeField": "og:title",
+      "selectionTarget": {
+        "targetId": "KHT-204",
+        "field": "og:title",
+        "status": "hold",
+        "oldValueSha256": "b5c1ab3ea91366975980c5a28b64e25666a98e3750d18ac3b09246201004a395"
+      },
+      "baselineBinding": null,
+      "mismatch": "No KHM id swap. The runtime og:title hash is hold KHT-204. Do not treat KHM-041 as this field."
+    },
+    {
+      "field": "twitter:title",
+      "originalTextSha256": "b5c1ab3ea91366975980c5a28b64e25666a98e3750d18ac3b09246201004a395",
+      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
+      "runtimeId": "OG-082",
+      "runtimeField": "twitter:title",
+      "selectionTarget": {
+        "targetId": "KHT-208",
+        "field": "twitter:title",
+        "status": "hold",
+        "oldValueSha256": "b5c1ab3ea91366975980c5a28b64e25666a98e3750d18ac3b09246201004a395"
+      },
+      "baselineBinding": null,
+      "mismatch": "No KHM id swap. The runtime twitter:title hash is hold KHT-208. Do not treat KHM-041 as this field."
+    }
+  ]
+}
