@@ -164,8 +164,11 @@ test("8.2.4 fonts are self-hosted; Roboto is the only preloaded face", async ({ 
   const home = await preloads("/en");
   expect(inner).toHaveLength(1);
   expect(inner[0]).toMatch(/roboto/);
-  expect(home).toHaveLength(1);
-  expect(home[0]).toMatch(/roboto/);
+  // Home renders two self-hosted Roboto faces: the page face from next/font and
+  // the C2 hero face. Both are preloaded; no other face is.
+  expect(home).toHaveLength(2);
+  expect(home.filter((f) => /^\/_next\/static\/media\/roboto/i.test(f))).toHaveLength(1);
+  expect(home.filter((f) => /^\/assets\/hero\/Roboto-/i.test(f))).toHaveLength(1);
   expect(home.join(" ")).not.toMatch(/instrument-serif|manrope|noto-sans-tc/);
   // The preloaded file is the one the page uses: Roboto downloads once. Noto stays off English routes.
   const fonts: string[] = [];
@@ -181,7 +184,10 @@ test("8.2.4 fonts are self-hosted; Roboto is the only preloaded face", async ({ 
   const fontsTs = fs.readFileSync("app/fonts.ts", "utf8");
   expect(fontsTs).not.toContain("next/font/google");
   expect(fontsTs).toContain("next/font/local");
-  expect((await request.get(home[0]!)).headers()["cache-control"]).toContain("immutable");
+  const pageFace = home.find((f) => f.startsWith("/_next/static/media/"))!;
+  expect((await request.get(pageFace)).headers()["cache-control"]).toContain("immutable");
+  const heroFace = home.find((f) => f.startsWith("/assets/hero/"))!;
+  expect((await request.get(heroFace)).status()).toBe(200);
 });
 
 test("8.2.5 the header logo is at most 248 px wide", async ({ page }) => {
