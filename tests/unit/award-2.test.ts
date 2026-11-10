@@ -75,14 +75,15 @@ describe("award pass 2 — microcopy (3.2)", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("the demo call to action asks for a request, not a booking (申請, not 預約)", () => {
-    expect(ui.requestDemo.zh).not.toContain("預約");
-    expect(intentLabels.demo.zh).not.toContain("預約");
-    expect(ui.requestDemo.zh).toBe("申請產品示範");
+  it("the demo call to action is the booking CTA", () => {
+    expect(ui.requestDemo.en).toBe("Book a 20-minute call");
+    expect(ui.requestDemo.zh).toBe("預約 20 分鐘諮詢");
+    expect(intentLabels.demo.en).toBe("Book a 20-minute call");
+    expect(intentLabels.demo.zh).toBe("預約 20 分鐘諮詢");
   });
 
   it("buttons are in sentence case", () => {
-    expect(ui.requestDemo.en).toBe("Request a demo");
+    expect(ui.requestDemo.en).toBe("Book a 20-minute call");
     expect(ui.exploreSolutions.en).toBe("Explore solutions");
     expect(ui.discussConfiguration.en).toBe("Scope this product");
   });
