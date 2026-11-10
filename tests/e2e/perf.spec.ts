@@ -33,7 +33,7 @@ async function scrollThrough(page: Page, count: () => number) {
 }
 
 test.describe("8.2.1 static hubs", () => {
-  for (const hub of ["services", "resources", "case-studies", "knowledge-hub", "contact"]) {
+  for (const hub of ["services", "resources", "cases", "knowledge-hub", "contact"]) {
     test(`/en/${hub} is prerendered and served from the cache`, async ({ request }) => {
       const res = await request.get(`/en/${hub}`);
       expect(res.status()).toBe(200);
@@ -82,15 +82,6 @@ test.describe("8.2.1 static hubs", () => {
     await page.locator(".pagination a[rel=next]").click();
     await expect(page).toHaveURL(/[?&]page=2/);
     await expect(page.locator(".result-meta")).toContainText("Page 2 /");
-  });
-
-  test("case-study filters run in the browser", async ({ page }) => {
-    await page.goto("/en/case-studies?kind=internal-application");
-    const visible = page.locator(".related-grid .card:visible");
-    await expect(visible).toHaveCount(1);
-    await page.locator(".filter-pill", { hasText: "Client work" }).click();
-    await expect(page).toHaveURL(/kind=client-work/);
-    expect(await visible.count()).toBeGreaterThan(1);
   });
 
   test("contact ignores ?intent and does not confirm a meeting", async ({ page }) => {

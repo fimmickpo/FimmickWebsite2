@@ -75,7 +75,7 @@ test.describe("4.2 mega menu", () => {
   test("an open panel shows the product names", async ({ page }) => {
     await page.goto("/en");
     await page.locator(".nav-desktop .nav-link").first().click();
-    await expect(page.getByRole("link", { name: "FIMMICK GEOAIMax OS" }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "GEO / AI SEO" }).first()).toBeVisible();
     await expect(page.locator(".mega-scrim")).toHaveCount(0);
   });
 

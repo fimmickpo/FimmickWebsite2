@@ -10,15 +10,15 @@ test("services and the footer both offer the consultation without a second booki
   await expect(page.locator("body")).not.toContainText(/calendly/i);
 });
 
-test("the home page names the four approved products", async ({ page }) => {
+test("the home page names the approved product display names", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en");
   const main = page.locator("main");
-  await expect(main).toContainText("FIMMICK GEOAIMax OS");
+  await expect(main).toContainText("GEO / AI SEO");
   await expect(main).toContainText("FIMMICK AI Platform");
-  await expect(main).toContainText("FIMMICK CreativeAIMax OS");
-  await expect(main).toContainText("FIMMICK InsightAIMax OS");
-  await expect(main).not.toContainText("GEO / AI SEO");
+  await expect(main).toContainText("AI Content Studio");
+  await expect(main).toContainText("AI Social Listening / Insight Discovery");
+  await expect(main).not.toContainText("AIMax");
 });
 
 test("the English hero headline fits on the locked stage", async ({ page }) => {

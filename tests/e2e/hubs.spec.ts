@@ -29,8 +29,8 @@ for (const { path, rows } of [
 test("products and functions name what the link opens", async ({ page }) => {
   await page.goto("/en/products");
   await expect(page.locator("h1")).toBeVisible();
-  await expect(page.getByRole("link", { name: "FIMMICK GEOAIMax OS" }).first()).toBeVisible();
-  await expect(page.locator("body")).not.toContainText("GEO / AI SEO");
+  await expect(page.getByRole("link", { name: "GEO / AI SEO" }).first()).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("AIMax");
   await page.goto("/en/functions");
   await expect(page.locator(".editorial-row__cue").first()).toHaveText(/See the workflows/);
 });

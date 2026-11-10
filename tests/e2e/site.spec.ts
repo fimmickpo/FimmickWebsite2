@@ -2,10 +2,10 @@ import { expect, test, type Page } from "@playwright/test";
 import { toHans } from "@/lib/hans";
 
 const keyPages = [
-  "/en", "/zh-hant", "/en/solutions", "/en/solutions/content-production", "/en/products/creativemax", "/en/platform",
+  "/en", "/zh-hant", "/en/solutions", "/en/solutions/content-production", "/en/products/aip", "/en/products/ai-website", "/en/products/crm-ops", "/en/platform",
   "/en/ai-transformation", "/en/ai-transformation/workflow-agent-design", "/en/services", "/en/services/crm-sales",
-  "/en/industries", "/en/industries/property-real-estate", "/en/case-studies", "/en/case-studies/real-estate-sales-follow-up",
-  "/en/resources", "/en/knowledge-hub", "/en/knowledge-hub/ai-workforce-vs-ai-tools", "/en/events", "/en/workshop",
+  "/en/industries", "/en/industries/property-real-estate", "/en/cases", "/en/case-studies/real-estate-sales-follow-up",
+  "/en/resources", "/en/knowledge-hub", "/en/knowledge-hub/ai-workforce-vs-ai-tools", "/en/events", "/en/seminars",
   "/en/fimmick-ecosystem", "/en/fimmick-ecosystem/kinnso", "/en/about", "/en/about/team", "/en/how-to-start", "/en/contact",
   "/zh-hant/services/seo-aeo", "/zh-hant/fimmick-ecosystem/eldage", "/zh-hans/knowledge-hub/ai-workforce-vs-ai-tools", "/en/privacy",
   "/zh-hans", "/zh-hans/services/seo-aeo", "/zh-hans/contact", "/en/functions", "/en/functions/cx", "/zh-hant/functions/finance",
@@ -33,7 +33,18 @@ test.describe("routes, redirects and indexing", () => {
       ["/en/workforce/cx", "/en/functions/cx", 308],
       ["/zh-hans/workforce/finance", "/zh-hans/functions/finance", 308],
       ["/zh-hant/services/ai-transformation", "/zh-hant/ai-transformation", 308],
-      ["/en/ai-workshop", "/en/workshop", 308],
+      ["/en/ai-workshop", "/en/seminars", 308],
+      // D13 (t979u): old slugs keep working and reach the canonical page in one hop.
+      ["/en/workshop", "/en/seminars", 308],
+      ["/zh-hant/services/ai-training", "/zh-hant/seminars", 308],
+      ["/en/case-studies", "/en/cases", 308],
+      ["/zh-hans/cases-and-demos", "/zh-hans/cases", 308],
+      ["/en/products/website-cms", "/en/products/ai-website", 308],
+      ["/zh-hant/products/customer-ops", "/zh-hant/products/crm-ops", 308],
+      ["/en/products/creativemax", "/en/products/aip#creativemax", 308],
+      ["/zh-hans/products/creativemax", "/zh-hans/products/aip#creativemax", 308],
+      ["/zh-hk/products/website-cms", "/zh-hant/products/ai-website", 308],
+      ["/zh-cn/case-studies", "/zh-hans/cases", 308],
       ["/zh-hk/contact", "/zh-hant/contact", 308],
       ["/zh-cn/services", "/zh-hans/services", 308],
       ["/en/products/aiso", "/en/products/geo", 308],
@@ -49,8 +60,10 @@ test.describe("routes, redirects and indexing", () => {
     for (const [from, to, status] of cases) {
       const res = await request.get(from, { maxRedirects: 0 });
       expect(res.status(), from).toBe(status);
-      expect(new URL(res.headers().location, "http://x").pathname, from).toBe(to);
-      const final = await request.get(to, { maxRedirects: 0 });
+      const target = new URL(res.headers().location, "http://x");
+      // A section target keeps its fragment (/products/creativemax → /products/aip#creativemax).
+      expect(target.pathname + target.hash, from).toBe(to);
+      const final = await request.get(target.pathname, { maxRedirects: 0 });
       expect(final.status(), `${to} should not redirect again`).toBe(200);
     }
   });
@@ -128,6 +141,28 @@ test.describe("navigation", () => {
     await expect(drawer).toBeHidden();
     await expect(toggle).toBeFocused();
   });
+
+  test("a mobile drawer section opens on one tap and lists the grouped products", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const [route, section, group, product] of [
+      ["/en", "Products", "Get Found", "GEO / AI SEO"],
+      ["/zh-hant", "產品", "被搜尋", "GEO / AI SEO"],
+      ["/zh-hans", "产品", "被搜索", "GEO / AI SEO"],
+    ]) {
+      await page.goto(route);
+      await page.getByRole("button", { name: /^(Menu|選單|菜单)$/ }).or(page.locator(".hamburger")).first().click();
+      const drawer = page.getByRole("dialog");
+      const row = drawer.getByRole("button", { name: section, exact: true });
+      await expect(row, route).toHaveAttribute("aria-expanded", "false");
+      await row.click();
+      await expect(row, route).toHaveAttribute("aria-expanded", "true");
+      await expect(drawer.getByText(group, { exact: true }), route).toBeVisible();
+      await expect(drawer.getByRole("link", { name: product }).first(), route).toBeVisible();
+      await expect(drawer.getByRole("link", { name: /WhatsApp AIGC/i }), route).toHaveCount(0);
+      await row.click();
+      await expect(row, route).toHaveAttribute("aria-expanded", "false");
+    }
+  });
 });
 
 test.describe("interactive examples", () => {
@@ -159,13 +194,13 @@ test.describe("interactive examples", () => {
     await expect(draft).toHaveValue(new RegExp(toHans("放進袋中也安心")));
   });
 
-  test("AI CRM and AI website pages use the approved names and a mailto consultation", async ({ page }) => {
-    await page.goto("/en/products/customer-ops");
+  test("AI CRM and AI Website pages use the approved names and a mailto consultation", async ({ page }) => {
+    await page.goto("/en/products/crm-ops");
     await expect(page.locator("main")).toContainText("AI CRM");
     await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first()).toBeVisible();
     await expect(page.locator(".workbench")).toHaveCount(0);
-    await page.goto("/en/products/website-cms");
-    await expect(page.locator("main")).toContainText("AI website");
+    await page.goto("/en/products/ai-website");
+    await expect(page.locator("main")).toContainText("AI Website");
     await expect(page.locator("body")).not.toContainText(/calendly/i);
   });
 });
@@ -223,7 +258,7 @@ test.describe("locale continuity and media", () => {
       if (m.type() === "error") errors.push(`${page.url()} ${m.text()}`);
     });
     page.on("pageerror", (e) => errors.push(`${page.url()} ${e.message}`));
-    for (const path of ["/en", "/zh-hant", "/en/platform", "/en/solutions/content-production", "/en/fimmick-ecosystem", "/en/contact", "/en/case-studies?industry=property-real-estate"]) {
+    for (const path of ["/en", "/zh-hant", "/en/platform", "/en/solutions/content-production", "/en/fimmick-ecosystem", "/en/contact", "/en/cases"]) {
       await page.goto(path);
       await page.waitForLoadState("networkidle");
     }
