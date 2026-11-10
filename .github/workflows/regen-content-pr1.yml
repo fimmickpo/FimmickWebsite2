@@ -28,15 +28,49 @@ jobs:
         env:
           SITE_ENV: production
         run: npx next build && node scripts/v52/assert-unstamped-locale-nav.mjs && node scripts/v52/stamp-locale-hrefs.mjs && node scripts/v52/mark-cp1-build.mjs --kind=production
-      - name: KHM diagnostics
-        continue-on-error: true
+      - name: Regenerate marker rows, keep pinned metadata rows
         run: |
-          node --input-type=module -e "import fs from 'node:fs'; import * as cp1 from './scripts/v52/cp1-lib.mjs'; const pages=cp1.loadPages('.next/server/app').filter(p=>cp1.localeOf(p.route)); const zh=pages.filter(p=>p.route.startsWith('/zh-hans/')); console.log('pages',pages.length,'zh',zh.length); let tot=0,trad=0; const ex=[]; for(const p of zh){ const m=cp1.extractPublicMeta(p.html); for(const f of ['title','meta_desc','og:title','og:description','twitter:title','twitter:description']){ const v=m[f]||''; if(v) tot++; if(v && cp1.tradChars(v).length){ trad++; if(ex.length<8) ex.push([p.route,f,v.slice(0,40)]); } } } console.log('zh meta fields',tot,'withTrad',trad); console.log(JSON.stringify(ex)); const fixture=JSON.parse(fs.readFileSync('scripts/v52/fixtures/known-baseline.json','utf8')); const khm=fixture.entries.filter(e=>e.kind==='kh-fallback'); console.log('fixture KHM',khm.length); if(khm.length){ const route=khm[0].route; const p=pages.find(x=>x.route===route); const m=p?cp1.extractPublicMeta(p.html):{}; console.log('sample route',route,'pageFound',!!p,'emitted',JSON.stringify(m).slice(0,400),'fixtureValue',(khm[0].value||'').slice(0,80)); } const idx=JSON.parse(fs.readFileSync('content/legacy/article-index.json','utf8')); console.log('index',Array.isArray(idx)?idx.length:Object.keys(idx).length,'withZhHans',(Array.isArray(idx)?idx:[]).filter(e=>e.locales && e.locales['zh-hans']).length);"
-      - name: Regenerate exact CP1b baseline
-        run: |
-          set -o pipefail
+          set -euo pipefail
           mkdir -p cp1b-inventory
-          node scripts/v52/generate-cp1b-baseline.mjs 2>&1 | tee cp1b-inventory/regen.log
+          cat > scripts/v52/regen-markers.tmp.mjs <<'NODE'
+          import fs from "node:fs";
+          import path from "node:path";
+          import { loadPages, localeOf, checkPublicNotes, loadNotesAllowlist, repoRoot } from "./cp1-lib.mjs";
+          import { baselinePath, classifyMarker } from "./cp1b-lib.mjs";
+          const appDir = path.resolve(repoRoot, ".next/server/app");
+          const pages = loadPages(appDir).filter((page) => localeOf(page.route));
+          const notes = loadNotesAllowlist();
+          if (notes.failures.length) { console.error(notes.failures); process.exit(1); }
+          const observed = checkPublicNotes(pages, notes.entries).markers;
+          const unknown = [];
+          const fixed = [];
+          const open = [];
+          for (const row of observed) {
+            const classified = classifyMarker(row);
+            if (!classified) { unknown.push(row); continue; }
+            const base = { kind: "marker", httpClass: "2xx", route: row.route, location: row.location, marker: row.marker, value: row.value, count: row.count, owner: classified.owner, resolvingCp: classified.resolvingCp };
+            if (classified.assign === "fixed") fixed.push({ ...base, id: classified.id });
+            else open.push({ ...base, prefix: classified.prefix });
+          }
+          if (unknown.length) { console.error("Unclassified markers", unknown.length); console.error(unknown.slice(0, 20)); process.exit(1); }
+          const width = { CHR: 5, FTR: 5, OG: 3, M20: 3, INS: 3, TID: 3, NAP: 3, OCC: 3 };
+          const counters = {};
+          open.sort((a, b) => `${a.prefix}\t${a.route}\t${a.location}\t${a.marker}\t${a.value}`.localeCompare(`${b.prefix}\t${b.route}\t${b.location}\t${b.marker}\t${b.value}`));
+          for (const row of open) {
+            counters[row.prefix] = (counters[row.prefix] || 0) + 1;
+            row.id = `${row.prefix}-${String(counters[row.prefix]).padStart(width[row.prefix] || 3, "0")}`;
+            delete row.prefix;
+          }
+          const previous = JSON.parse(fs.readFileSync(baselinePath, "utf8"));
+          const kept = (previous.entries || []).filter((entry) => entry.kind !== "marker");
+          const entries = [...fixed, ...open, ...kept];
+          fs.writeFileSync(baselinePath, `${JSON.stringify({ provenance: previous.provenance, entries }, null, 2)}\n`);
+          const counts = {};
+          for (const entry of entries) counts[String(entry.kind || "marker")] = (counts[String(entry.kind || "marker")] || 0) + 1;
+          console.log("markers", observed.length, "fixed", fixed.length, "open", open.length, "kept", kept.length, "entries", entries.length);
+          console.log(JSON.stringify(counts));
+          NODE
+          node scripts/v52/regen-markers.tmp.mjs 2>&1 | tee cp1b-inventory/regen.log
       - name: Assert regenerated baseline
         run: node scripts/v52/assert-known-baseline.mjs --part=html --out=cp1b-inventory/production.json
       - name: Build-output gates
