@@ -71,7 +71,7 @@ export default async function DemosPage({ params }: LocaleParams) {
           </div>
         </div>
       </section>
-      <EnquirySection locale={locale} title={en ? "See it with your own workflow" : zh("以你的流程了解", locale)} primary={{ label: en ? "Request a demo" : zh("申請產品示範", locale), to: "/contact?intent=demo" }} secondary={{ label: en ? "Case library" : zh("案例庫", locale), to: "/case-studies" }} />
+      <EnquirySection locale={locale} title={en ? "See it with your own workflow" : zh("以你的流程了解", locale)} primary={{ label: en ? "Book a 20-minute call" : zh("預約 20 分鐘諮詢", locale), to: "/contact?intent=demo" }} secondary={{ label: en ? "Case library" : zh("案例庫", locale), to: "/case-studies" }} />
     </>
   );
 }

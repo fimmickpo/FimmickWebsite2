@@ -5,7 +5,7 @@ export const ui = {
   skip: { en: "Skip to main content", zh: "跳至主要內容" },
   menu: { en: "Menu", zh: "選單" },
   closeMenu: { en: "Close menu", zh: "關閉選單" },
-  requestDemo: { en: "Request a demo", zh: "申請產品示範" },
+  requestDemo: { en: "Book a 20-minute call", zh: "預約 20 分鐘諮詢" },
   exploreSolutions: { en: "Explore solutions", zh: "查看業務解決方案" },
   discussConfiguration: { en: "Scope this product", zh: "界定這個產品的範圍" },
   discussScope: { en: "Discuss a starting scope", zh: "討論起步範圍" },
