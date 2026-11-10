@@ -2,7 +2,7 @@ name: regen-content-pr1
 
 on:
   pull_request:
-    types: [opened, synchronize]
+    types: [opened, synchronize, reopened]
 
 permissions:
   contents: read
@@ -15,16 +15,27 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: content/content-pr1
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Prove checked-out content
+        run: |
+          git rev-parse HEAD
+          node -e "const fs=require('fs');const s=fs.readFileSync('content/v52/catalog.json','utf8');console.log('tag',s.split('tag qualifier').length-1,'console',s.split('Pending confirmation: platform console scope').length-1,'noteocc',s.split('待確認：平台控制台範圍尚未核實').length-1)"
       - run: npm ci
       - name: Production build
         env:
           SITE_ENV: production
         run: npx next build && node scripts/v52/assert-unstamped-locale-nav.mjs && node scripts/v52/stamp-locale-hrefs.mjs && node scripts/v52/mark-cp1-build.mjs --kind=production
+      - name: KHM diagnostics
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; import cp1 from './scripts/v52/cp1-lib.mjs'; const pages=cp1.loadPages('.next/server/app').filter(p=>cp1.localeOf(p.route)); const zh=pages.filter(p=>p.route.startsWith('/zh-hans/')); console.log('pages',pages.length,'zh',zh.length); let tot=0,trad=0; const ex=[]; for(const p of zh){ const m=cp1.extractPublicMeta(p.html); for(const f of ['title','meta_desc','og:title','og:description','twitter:title','twitter:description']){ const v=m[f]||''; if(v) tot++; if(v && cp1.tradChars(v).length){ trad++; if(ex.length<8) ex.push([p.route,f,v.slice(0,40)]); } } } console.log('zh meta fields',tot,'withTrad',trad); console.log(JSON.stringify(ex)); const idx=JSON.parse(fs.readFileSync('content/legacy/article-index.json','utf8')); console.log('index',Array.isArray(idx)?idx.length:Object.keys(idx).length,'withZhHans',(Array.isArray(idx)?idx:[]).filter(e=>e.locales && e.locales['zh-hans']).length);"
       - name: Regenerate exact CP1b baseline
-        run: mkdir -p cp1b-inventory && node scripts/v52/generate-cp1b-baseline.mjs | tee cp1b-inventory/regen.log
+        run: |
+          set -o pipefail
+          mkdir -p cp1b-inventory
+          node scripts/v52/generate-cp1b-baseline.mjs 2>&1 | tee cp1b-inventory/regen.log
       - name: Assert regenerated baseline
         run: node scripts/v52/assert-known-baseline.mjs --part=html --out=cp1b-inventory/production.json
       - name: Build-output gates
