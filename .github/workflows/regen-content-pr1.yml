@@ -1,0 +1,41 @@
+name: regen-content-pr1
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: content/content-pr1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - name: Production build
+        env:
+          SITE_ENV: production
+        run: npx next build && node scripts/v52/assert-unstamped-locale-nav.mjs && node scripts/v52/stamp-locale-hrefs.mjs && node scripts/v52/mark-cp1-build.mjs --kind=production
+      - name: Regenerate exact CP1b baseline
+        run: mkdir -p cp1b-inventory && node scripts/v52/generate-cp1b-baseline.mjs | tee cp1b-inventory/regen.log
+      - name: Assert regenerated baseline
+        run: node scripts/v52/assert-known-baseline.mjs --part=html --out=cp1b-inventory/production.json
+      - name: Build-output gates
+        run: node scripts/v52/assert-cp1-build-output.mjs --expect=production --checks=nav,notes,routes
+      - name: Upload fixture and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regen-content-pr1
+          path: |
+            scripts/v52/fixtures/known-baseline.json
+            cp1b-inventory/production.json
+            cp1b-inventory/regen.log
+          if-no-files-found: warn
