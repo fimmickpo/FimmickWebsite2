@@ -13,8 +13,10 @@ export const notesAllowlistPath = path.join(here, "fixtures/public-notes-allowli
 export const metadataAllowlistPath = path.join(here, "fixtures/zh-hans-metadata-allowlist.json");
 
 export const NOTE_OCCURRENCES = 169;
-export const HANS_META_PAGES = 20;
-export const HANS_META_FIELDS = 39;
+// t979u: /zh-hans/products/creativemax redirects to /zh-hans/products/aip#creativemax, so its one
+// allowlisted field left the list (20 pages / 39 fields before). Nothing was added.
+export const HANS_META_PAGES = 19;
+export const HANS_META_FIELDS = 38;
 
 const LOCALES = ["en", "zh-hant", "zh-hans"];
 const HTML_LANG = { en: "en", "zh-hant": "zh-Hant-HK", "zh-hans": "zh-Hans" };
@@ -476,8 +478,8 @@ export function loadMetadataAllowlist(file = metadataAllowlistPath) {
   const entries = Array.isArray(doc.entries) ? doc.entries : [];
   const paths = [...new Set(entries.map((entry) => entry.path))];
   const failures = [];
-  if (doc.provenance?.pages !== HANS_META_PAGES) failures.push("metadata allowlist provenance pages != 20");
-  if (doc.provenance?.fields !== HANS_META_FIELDS) failures.push("metadata allowlist provenance fields != 39");
+  if (doc.provenance?.pages !== HANS_META_PAGES) failures.push(`metadata allowlist provenance pages != ${HANS_META_PAGES}`);
+  if (doc.provenance?.fields !== HANS_META_FIELDS) failures.push(`metadata allowlist provenance fields != ${HANS_META_FIELDS}`);
   if (entries.length !== HANS_META_FIELDS) failures.push(`metadata allowlist has ${entries.length} fields != ${HANS_META_FIELDS}`);
   if (paths.length !== HANS_META_PAGES) failures.push(`metadata allowlist has ${paths.length} pages != ${HANS_META_PAGES}`);
   for (const entry of entries) {

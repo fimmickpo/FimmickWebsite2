@@ -5,6 +5,12 @@
  *
  *   node scripts/v52/generate-cp1b-baseline.mjs
  *   node scripts/v52/generate-cp1b-baseline.mjs --merge-404=docs/next-phase-3cd554d/cp1/404-observed.json
+ *   node scripts/v52/generate-cp1b-baseline.mjs --keep-kh-pins
+ *
+ * --keep-kh-pins: the Knowledge Hub title/description pins changed what the build emits, so the
+ * 73 KHM and 146 OG rows can no longer be rebuilt from .next. With this flag those rows are carried
+ * over from the existing fixture unchanged (assert-known-baseline still validates every one of
+ * them), and the marker rows and the M20 rows are rebuilt from the build.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -152,18 +158,31 @@ if (unclassifiedMeta.length) {
   for (const line of unclassifiedMeta) console.error(line);
   process.exit(1);
 }
+const keepKhPins = Boolean(args["keep-kh-pins"]);
+if (keepKhPins) {
+  const previous = JSON.parse(fs.readFileSync(baselinePath, "utf8")).entries || [];
+  const kept = (kind) => previous.filter((entry) => entry.kind === kind);
+  khm.splice(0, khm.length, ...kept("kh-fallback"));
+  social.splice(0, social.length, ...kept("kh-social"));
+  if (social.length !== 146) {
+    console.error(`kept OG rows ${social.length} != 146`);
+    process.exit(1);
+  }
+}
 khm.sort((a, b) => `${a.route}\t${a.field}`.localeCompare(`${b.route}\t${b.field}`));
 if (khm.length !== 73) {
   console.error(`KHM fields ${khm.length} != 73`);
   process.exit(1);
 }
-khm.forEach((row, index) => {
-  row.id = `KHM-${String(index + 1).padStart(3, "0")}`;
-});
-social.sort((a, b) => `${a.route}\t${a.field}`.localeCompare(`${b.route}\t${b.field}`));
-social.forEach((row, index) => {
-  row.id = `OG-${String(index + 1).padStart(3, "0")}`;
-});
+if (!keepKhPins) {
+  khm.forEach((row, index) => {
+    row.id = `KHM-${String(index + 1).padStart(3, "0")}`;
+  });
+  social.sort((a, b) => `${a.route}\t${a.field}`.localeCompare(`${b.route}\t${b.field}`));
+  social.forEach((row, index) => {
+    row.id = `OG-${String(index + 1).padStart(3, "0")}`;
+  });
+}
 m20.sort((a, b) => `${a.route}\t${a.field}`.localeCompare(`${b.route}\t${b.field}`));
 m20.forEach((row, index) => {
   row.id = `M20-${String(index + 1).padStart(3, "0")}`;
@@ -176,7 +195,8 @@ if (args["merge-404"]) {
   const previous = JSON.parse(fs.readFileSync(baselinePath, "utf8"));
   raw404 = (previous.entries || []).filter((entry) => entry.kind === "raw-404");
 }
-if (!raw404.length) {
+// With --keep-kh-pins the 404 rows are whatever the fixture already holds, including none.
+if (!raw404.length && !keepKhPins) {
   raw404 = LOCALE_404_CASES.map((item, index) => ({
     id: `404-${String(index + 1).padStart(2, "0")}`,
     kind: "raw-404",

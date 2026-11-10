@@ -5,7 +5,8 @@
     "occurrences": 169,
     "entries": 85,
     "region": "Visible text inside <main>, excluding nested nav, script, style, noscript, and svg. Counts are non-overlapping longest exact matches, so a short note inside a longer allowlisted note is not counted twice.",
-    "entriesSha256": "36ed0ed642c4e3253a5e18aa66d5e8b1d372e94f2f11ca344517a703eb804df8"
+    "entriesSha256": "71cc1656865673325a3728657bcf1e8a9947f9db9f16db9f7752b361fbbae55f",
+    "t979u": "Routes follow the D13 slugs (/products/ai-website, /products/crm-ops). No note was added or removed."
   },
   "entries": [
     {
@@ -93,7 +94,7 @@
       "count": 2
     },
     {
-      "route": "/en/products/customer-ops",
+      "route": "/en/products/crm-ops",
       "locale": "en",
       "text": "待確認：PDPO wording, legal check",
       "count": 1
@@ -105,13 +106,13 @@
       "count": 1
     },
     {
-      "route": "/en/products/website-cms",
+      "route": "/en/products/ai-website",
       "locale": "en",
       "text": "待確認",
       "count": 2
     },
     {
-      "route": "/en/products/website-cms",
+      "route": "/en/products/ai-website",
       "locale": "en",
       "text": "待確認：available sector modules",
       "count": 1
@@ -429,7 +430,7 @@
       "count": 2
     },
     {
-      "route": "/zh-hant/products/customer-ops",
+      "route": "/zh-hant/products/crm-ops",
       "locale": "zh-hant",
       "text": "待確認：私隱條例字眼須經法律審閱",
       "count": 1
@@ -441,13 +442,13 @@
       "count": 1
     },
     {
-      "route": "/zh-hant/products/website-cms",
+      "route": "/zh-hant/products/ai-website",
       "locale": "zh-hant",
       "text": "待確認",
       "count": 2
     },
     {
-      "route": "/zh-hant/products/website-cms",
+      "route": "/zh-hant/products/ai-website",
       "locale": "zh-hant",
       "text": "待確認：現有行業模組",
       "count": 1

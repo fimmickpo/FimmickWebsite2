@@ -2,10 +2,10 @@
   "provenance": {
     "baselineCommit": "3cd554d18868144861572f265aab0e5d02cc2857",
     "source": "Rendered <title> and meta name=description on the 20 zh-hans pages listed in crawl/meta-leak.tsv. Values are the crawled production HTML of that commit.",
-    "pages": 20,
-    "fields": 39,
+    "pages": 19,
+    "fields": 38,
     "detector": "OpenCC hk to cn. A character counts as Traditional only when conversion changes it. Ambiguous characters are excluded: 台群准秘伙床里吃岩佣才面干后发余松致云冲谷注周游志制系于御采丑卷.",
-    "entriesSha256": "1e386a38b8c8a6559f5789eba6510dcde1e7b88be8de1e51a857b84a9a35a2c4",
+    "entriesSha256": "318a71a7c681710eb1a9c0ea791b94c16edadb83cb034e8d5b8df184edd37a88",
     "paths": [
       "/zh-hans",
       "/zh-hans/about",
@@ -17,17 +17,17 @@
       "/zh-hans/cases/property",
       "/zh-hans/partners",
       "/zh-hans/products",
+      "/zh-hans/products/ai-website",
       "/zh-hans/products/aip",
-      "/zh-hans/products/creativemax",
-      "/zh-hans/products/customer-ops",
+      "/zh-hans/products/crm-ops",
       "/zh-hans/products/geo",
       "/zh-hans/products/property-tools",
       "/zh-hans/products/social-listening",
-      "/zh-hans/products/website-cms",
       "/zh-hans/scan",
       "/zh-hans/services",
       "/zh-hans/solutions/property"
-    ]
+    ],
+    "t979u": "Paths follow the D13 slugs and values follow the product display names. /zh-hans/products/creativemax now redirects to /zh-hans/products/aip#creativemax, so its two fields left the list. Nothing was added."
   },
   "entries": [
     {
@@ -141,29 +141,24 @@
       "value": "FIMMICK AI Platform——研究、起草、審批｜FIMMICK. 由资料研究到草稿，每个 post 都由您批准。 - FIMMICK AI Platform 将题材研究及撰写符合品牌的草稿集中于同一平台。AI 负责准备草稿，每一个 post 均由您的团队批准。 - 预约 20 分钟咨询 2."
     },
     {
-      "path": "/zh-hans/products/creativemax",
-      "field": "meta_desc",
-      "value": "FIMMICK AI Platform——研究、起草、審批｜FIMMICK. 由资料研究到草稿，每个 post 都由您批准。 - FIMMICK AI Platform 将题材研究及撰写符合品牌的草稿集中于同一平台。AI 负责准备草稿，每一个 post 均由您的团队批准。 - 预约 20 分钟咨询 2."
-    },
-    {
-      "path": "/zh-hans/products/customer-ops",
+      "path": "/zh-hans/products/crm-ops",
       "field": "title",
       "value": "AI CRM——檢視商機、客戶工作與下一步｜FIMMICK"
     },
     {
-      "path": "/zh-hans/products/customer-ops",
+      "path": "/zh-hans/products/crm-ops",
       "field": "meta_desc",
       "value": "AI CRM——檢視商機、客戶工作與下一步｜FIMMICK. 清楚掌握尚未处理的查询。 - 未获回复的查询，往往等同流失的客户。工作区展示商机阶段与客户关系，并设有任务看板、AI Review、审批队列及报表视图。具体接入与操作需按工作流程商定；消息、报价及其他敏感操作须经人工确认。"
     },
     {
       "path": "/zh-hans/products/geo",
       "field": "title",
-      "value": "FIMMICK GEOAIMax OS——準備就緒，能被 AI 搜尋找到並推薦｜FIMMICK"
+      "value": "GEO / AI SEO——準備就緒，能被 AI 搜尋找到並推薦｜FIMMICK"
     },
     {
       "path": "/zh-hans/products/geo",
       "field": "meta_desc",
-      "value": "FIMMICK GEOAIMax OS——準備就緒，能被 AI 搜尋找到並推薦｜FIMMICK. 先了解您对 AI 搜索的就绪程度，再逐项完善。 - AI 工具只能推荐它读得懂的内容。GEO（生成式引擎优化）协助您的网站准备就绪，让 AI 读得懂并作出推荐，我们亦会配合 SEO。"
+      "value": "GEO / AI SEO——準備就緒，能被 AI 搜尋找到並推薦｜FIMMICK. 先了解您对 AI 搜索的就绪程度，再逐项完善。 - AI 工具只能推荐它读得懂的内容。GEO（生成式引擎优化）协助您的网站准备就绪，让 AI 读得懂并作出推荐，我们亦会配合 SEO。"
     },
     {
       "path": "/zh-hans/products/property-tools",
@@ -178,22 +173,22 @@
     {
       "path": "/zh-hans/products/social-listening",
       "field": "title",
-      "value": "FIMMICK InsightAIMax OS——由我們替您運作的社交聆聽平台｜FIMMICK"
+      "value": "AI Social Listening / Insight Discovery——由我們替您運作的社交聆聽平台｜FIMMICK"
     },
     {
       "path": "/zh-hans/products/social-listening",
       "field": "meta_desc",
-      "value": "FIMMICK InsightAIMax OS——由我們替您運作的社交聆聽平台｜FIMMICK. 由网络公开讨论，到具体行动。 - FIMMICK 负责运营社交聆听平台，您的团队查看看板洞察并决定下一步。公开来源的范围需逐个项目评估，并取决于相关许可、平台规则和已确认的接入情况。"
+      "value": "AI Social Listening / Insight Discovery——由我們替您運作的社交聆聽平台｜FIMMICK. 由网络公开讨论，到具体行动。 - FIMMICK 负责运营社交聆听平台，您的团队查看看板洞察并决定下一步。"
     },
     {
-      "path": "/zh-hans/products/website-cms",
+      "path": "/zh-hans/products/ai-website",
       "field": "title",
-      "value": "AI website——為您的業務度身訂造｜FIMMICK"
+      "value": "AI Website——為您的業務度身訂造｜FIMMICK"
     },
     {
-      "path": "/zh-hans/products/website-cms",
+      "path": "/zh-hans/products/ai-website",
       "field": "meta_desc",
-      "value": "AI website——為您的業務度身訂造｜FIMMICK. 为您的业务量身定制的网站，在适当之处加入 AI。 - 我们与您确定范围、提交设计样稿，经您批准后方会上线。AI 模块只在对业务有实际作用时加入。 - 预约 20 分钟咨询 - 免费 AI 搜索就绪度体检 2."
+      "value": "AI Website——為您的業務度身訂造｜FIMMICK. 为您的业务量身定制的网站，在适当之处加入 AI。 - 我们与您确定范围、提交设计样稿，经您批准后方会上线。AI 模块只在对业务有实际作用时加入。 - 预约 20 分钟咨询 - 免费 AI 搜索就绪度体检 2."
     },
     {
       "path": "/zh-hans/scan",
