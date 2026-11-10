@@ -14,7 +14,9 @@
  *   - AI Ad Copilot and AI Content Calendar leave the Concept group (they are Available); their
  *     pending-scope chip stays;
  *   - links follow the D13 slugs (/products/ai-website, /products/crm-ops, /seminars for AI training);
- *   - the zh-Hans footer uses the tagline and brand line already published on the zh-Hans home hero.
+ *   - the zh-Hans footer uses the tagline and brand line already published on the zh-Hans home hero;
+ *   - page titles, meta descriptions and the Seminars H1 that differed from the 9 Nov Content File
+ *     take its wording verbatim (English and Traditional).
  * Legal bodies and the locked Home hero are asserted byte-identical. The run is idempotent.
  */
 import { createHash } from "node:crypto";
@@ -74,6 +76,47 @@ const HANS_FOOTER = [
   ["<p>FIMMICK. AI Solutions for the AI Age.</p>", "<p>FIMMICK。为 AI 时代而设的 AI 方案。</p>"],
   ['<p class="brandline">AI prepares the work, your people decide.</p>', '<p class="brandline">AI 负责准备，决定权在您的团队。</p>'],
 ];
+
+/**
+ * Content File (9 Nov 2026) metadata and one heading, verbatim. Each row replaces the exact current
+ * value; English and Traditional only (zh-Hans metadata is the held D6 item). Product names follow
+ * t981u, which supersedes the Content File's "AI website" / AIMax OS layer.
+ */
+const CONTENT_FILE = [
+  ["products", "en", "title", "Products — AI for the work that wins customers ｜ FIMMICK", "Products — Pick the job. We bring the AI product. ｜ FIMMICK"],
+  ["products", "en", "description", "Products — AI for the work that wins customers ｜ FIMMICK", "Products — Pick the job. We bring the AI product. ｜ FIMMICK"],
+  ["solutions", "en", "title", "Solutions — illustrative scenarios ｜ FIMMICK", "Solutions — Who this is for ｜ FIMMICK"],
+  ["solutions", "zh-hant", "title", "方案——示意情境｜FIMMICK", "方案——適用對象｜FIMMICK"],
+  ["solutions", "en", "description", "Solutions — illustrative scenarios ｜ FIMMICK", "Illustrative scenarios showing how FIMMICK products could fit industries and teams. Not client cases: no clients named, no figures given."],
+  ["solutions", "zh-hant", "description", "方案——示意情境｜FIMMICK", "以示意情境說明 FIMMICK 產品可如何配合不同行業與團隊。並非客戶案例：不具名，亦不列數字。"],
+  ["products/geo", "en", "description", "GEO / AI SEO — Ready to be found and recommended by AI search ｜ FIMMICK", "Our free GEO scan checks how ready your site is for AI search: 20 checks, a score out of 100 and a letter grade, plus your top 3 fixes. We pair GEO with SEO."],
+  ["products/geo", "zh-hant", "description", "GEO / AI SEO——準備就緒，能被 AI 搜尋找到並推薦｜FIMMICK", "我們的免費 GEO 體檢檢查網站對 AI 搜尋的就緒程度：20 項檢查、100 分評分及等級，並列出首三項修正。我們將 GEO 與 SEO 結合。"],
+  ["seminars", "zh-hant", "title", "免費講座——即將公布 ｜ FIMMICK", "免費講座——即將公布｜FIMMICK"],
+  ["seminars", "zh-hant", "description", "免費講座——即將公布 ｜ FIMMICK", "免費講座——即將公布｜FIMMICK"],
+  // Seminars H1. The Coming soon status tag and the "no sessions are open" sentence stay as they are.
+  ["seminars", "en", "main", '<h1 class="scan-h1">Coming soon</h1>', '<h1 class="scan-h1">Learn it live — free, practical AI-search seminars.</h1>'],
+  ["seminars", "zh-hant", "main", '<h1 class="scan-h1">即將公布</h1>', '<h1 class="scan-h1">現場學習：免費 AI 搜尋實務講座。</h1>'],
+];
+
+function contentFile(catalog) {
+  for (const [id, locale, field, from, to] of CONTENT_FILE) {
+    const doc = catalog.pages[id]?.[locale];
+    must(doc, `no page ${id} ${locale}`);
+    const value = doc[field];
+    if (field === "main") {
+      if (value.includes(to)) continue;
+      must(value.split(from).length === 2, `${id} ${locale}: expected one ${from}`);
+      doc.main = value.replace(from, to);
+    } else if (value !== to) {
+      must(value === from, `${id} ${locale} ${field} is neither the old nor the Content File value: ${value}`);
+      doc[field] = to;
+    }
+  }
+  for (const locale of ["en", "zh-hant"]) {
+    const main = catalog.pages.seminars[locale].main;
+    must(main.includes('<span class="tag tag-soon">') && !/<form|session-card/.test(main), `seminars ${locale} must stay Coming soon with no session or form`);
+  }
+}
 
 function rename(text) {
   let out = text;
@@ -217,6 +260,8 @@ function transform(source) {
   catalog.pages.products.en.main = overview(catalog.pages.products.en.main, "en");
   catalog.pages.products["zh-hant"].main = overview(catalog.pages.products["zh-hant"].main, "zh-hant");
   catalog.hans.products.main = overview(catalog.hans.products.main, "zh-hans");
+
+  contentFile(catalog);
 
   must(frozen(catalog) === before, "a legal body or the locked Home hero changed");
   const text = JSON.stringify(catalog);

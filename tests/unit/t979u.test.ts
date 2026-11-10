@@ -157,3 +157,28 @@ describe("t979u llms.txt", () => {
     expect(body).not.toMatch(/[$€£]\s?\d|HK\$|\/month/);
   });
 });
+
+describe("t979u Content File metadata (9 Nov 2026)", () => {
+  it("uses the Content File titles and descriptions, verbatim", () => {
+    expect(v52Doc("en", "products").title).toBe("Products — Pick the job. We bring the AI product. ｜ FIMMICK");
+    expect(v52Doc("en", "solutions").title).toBe("Solutions — Who this is for ｜ FIMMICK");
+    expect(v52Doc("zh-hant", "solutions").title).toBe("方案——適用對象｜FIMMICK");
+    expect(v52Doc("en", "solutions").description).toBe("Illustrative scenarios showing how FIMMICK products could fit industries and teams. Not client cases: no clients named, no figures given.");
+    expect(v52Doc("zh-hant", "solutions").description).toBe("以示意情境說明 FIMMICK 產品可如何配合不同行業與團隊。並非客戶案例：不具名，亦不列數字。");
+    expect(v52Doc("en", "products/geo").description).toBe("Our free GEO scan checks how ready your site is for AI search: 20 checks, a score out of 100 and a letter grade, plus your top 3 fixes. We pair GEO with SEO.");
+    expect(v52Doc("zh-hant", "products/geo").description).toBe("我們的免費 GEO 體檢檢查網站對 AI 搜尋的就緒程度：20 項檢查、100 分評分及等級，並列出首三項修正。我們將 GEO 與 SEO 結合。");
+    expect(v52Doc("en", "seminars").title).toBe("Free seminars — Coming soon ｜ FIMMICK");
+    expect(v52Doc("zh-hant", "seminars").title).toBe("免費講座——即將公布｜FIMMICK");
+  });
+
+  it("gives Seminars the Content File heading and keeps it Coming soon with nothing to register for", () => {
+    const en = v52Doc("en", "seminars").main;
+    const hant = v52Doc("zh-hant", "seminars").main;
+    expect(en).toContain("<h1 class=\"scan-h1\">Learn it live — free, practical AI-search seminars.</h1>");
+    expect(hant).toContain("<h1 class=\"scan-h1\">現場學習：免費 AI 搜尋實務講座。</h1>");
+    expect(en).toContain('<span class="tag tag-soon">Coming soon</span>');
+    expect(hant).toContain('<span class="tag tag-soon">即將公布</span>');
+    expect(en).toContain("No sessions are open for registration.");
+    for (const main of [en, hant]) expect(main).not.toMatch(/<form|FUJIFILM|calendly/i);
+  });
+});
