@@ -20,6 +20,7 @@ import {
   checkHansMetadata,
   checkPublicNotes,
   checkReviewIndexability,
+  mainPresenceFailures,
   checkRouteLocaleNav,
   loadMetadataAllowlist,
   loadNotesAllowlist,
@@ -71,6 +72,7 @@ let noteResult = { inventory: [], markers: [] };
 if (checks.has("notes")) {
   noteResult = checkPublicNotes(localePages, notes.entries);
   failures.push(...noteResult.inventory);
+  failures.push(...mainPresenceFailures(localePages));
 }
 let metaFailures = [];
 if (checks.has("metadata")) {
@@ -88,4 +90,4 @@ if (checks.has("nav")) parts.push(`${navChecked} locale pages have desktop and m
 if (checks.has("notes")) parts.push(`${notes.entries.reduce((sum, entry) => sum + entry.count, 0)} public-note occurrences match the allowlist`);
 if (checks.has("metadata")) parts.push(`zh-hans metadata Traditional text is limited to the ${new Set(metadata.entries.map((entry) => entry.path)).size} allowlisted pages`);
 console.log(`CP1 build-output gates passed: ${parts.join("; ")}.`);
-if (noteResult.markers.length) console.log(`Uncovered public-note markers on this build: ${noteResult.markers.length}. assert-public-note-markers.mjs reports them and fails.`);
+if (noteResult.markers.length) console.log(`Public-note markers on this build: ${noteResult.markers.length}. The exact baseline gate accepts only the inventoried rows.`);

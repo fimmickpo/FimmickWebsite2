@@ -70,7 +70,7 @@ if (unknown.length) {
   process.exit(1);
 }
 
-const width = { CHR: 5, FTR: 5, OG: 3, M20: 3, INS: 3, TID: 3 };
+const width = { CHR: 5, FTR: 5, OG: 3, M20: 3, INS: 3, TID: 3, NAP: 3, OCC: 3 };
 const counters = {};
 open.sort((a, b) => `${a.prefix}\t${a.route}\t${a.location}\t${a.marker}\t${a.value}`.localeCompare(`${b.prefix}\t${b.route}\t${b.location}\t${b.marker}\t${b.value}`));
 for (const row of open) {

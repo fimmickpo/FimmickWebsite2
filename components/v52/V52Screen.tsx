@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { JsonLd } from "@/components/JsonLd";
 import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -34,10 +35,29 @@ export function v52Metadata(locale: Locale, id: string): Metadata {
   return meta;
 }
 
+const HERO_WOFF2 = "/assets/hero/Roboto-VariableFont_wdth,wght.woff2";
+const HERO_DESKTOP_POSTER = ' poster="assets/hero/poster-desktop-en.png"';
+const HERO_RESPONSIVE_POSTER =
+  ' data-poster-desktop="assets/hero/poster-desktop-en.png" data-poster-mobile="assets/hero/poster-mobile-zh.png"';
+
+function homePosterDataAttributes(html: string): string {
+  const count = html.split(HERO_DESKTOP_POSTER).length - 1;
+  if (count !== 1) throw new Error(`home hero desktop poster attribute count ${count}`);
+  return html.replace(HERO_DESKTOP_POSTER, HERO_RESPONSIVE_POSTER);
+}
+
 /** Renders one locked v5.2 page body. The route shell supplies the nav and footer. */
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
+  const main = id === "home" ? homePosterDataAttributes(doc.main) : doc.main;
   const crumbs = v52Crumbs(locale, id, doc.title);
+  // A JSX preload is emitted twice on this Next/React SSR path: once as the
+  // floated resource hint and again inside the layout head. preload() is the
+  // single hint, the same call next/font uses. Traditional home keeps the
+  // existing :lang(zh-Hant) family override, so it does not request this face.
+  if (id === "home" && locale !== "zh-hant") {
+    preload(HERO_WOFF2, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
   return (
     <>
       {crumbs ? <JsonLd data={crumbs} /> : null}
@@ -50,7 +70,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
         // eslint-disable-next-line @next/next/no-css-tags
         <link rel="stylesheet" href="/v52/hans-hero.css" />
       ) : null}
-      <div dangerouslySetInnerHTML={{ __html: doc.main }} />
+      <div dangerouslySetInnerHTML={{ __html: main }} />
     </>
   );
 }

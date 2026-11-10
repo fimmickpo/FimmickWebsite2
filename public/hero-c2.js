@@ -69,7 +69,7 @@ const position=()=>{
 const r=hero.querySelector('.c2-circle').getBoundingClientRect(),h=hero.getBoundingClientRect();
 const s=mobile?1:r.width/600;
 Object.assign(video.style,{width:(mobile?390:1440*s)+'px',height:(mobile?844:900*s)+'px',left:(mobile?0:r.left-810*s)+'px',top:(mobile?-64:r.top-h.top-153*s)+'px'});
-video.poster='assets/hero/'+(mobile?'poster-mobile-zh.png':'poster-desktop-en.png');
+const poster=mobile?video.dataset.posterMobile:video.dataset.posterDesktop;if(poster)video.poster=poster;
 };position();
 const finish=()=>{if(done)return;done=true;video.pause();video.removeAttribute('src');video.load();cancelAnimationFrame(raf);if(ctl.contains(document.activeElement))hero.focus({preventScroll:true});ctl.hidden=true;scene.style.visibility='hidden';scene.textContent='';hero.dataset.motion='end-frame';};
 hero.dataset.motion='end-frame';

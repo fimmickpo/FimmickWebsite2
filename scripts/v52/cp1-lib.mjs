@@ -21,15 +21,20 @@ const HTML_LANG = { en: "en", "zh-hant": "zh-Hant-HK", "zh-hans": "zh-Hans" };
 const LINK_LANG = { en: "en", "zh-hant": "zh-Hant", "zh-hans": "zh-Hans" };
 const LINK_TEXT = { en: "EN", "zh-hant": "繁", "zh-hans": "简" };
 
+/** h1 of app/global-not-found.tsx and the English branch of LocaleNotFound. */
+export const GLOBAL_404_H1 = "We couldn’t find that page";
+
 /** Same paths as tests/e2e/craft.spec.ts "1.1 locale 404", plus the prefix-less /x probe. */
 export const LOCALE_404_CASES = [
   { path: "/zh-hant/platform/nope", lang: "zh-Hant-HK", heading: "找不到此頁面" },
   { path: "/zh-hant/knowledge-hub/nope", lang: "zh-Hant-HK", heading: "找不到此頁面" },
   { path: "/zh-hans/nope", lang: "zh-Hans", heading: "找不到此页面" },
-  { path: "/en/nope", lang: "en", heading: "couldn’t find that page" },
-  { path: "/en/services/not-a-service", lang: "en", heading: "couldn’t find that page" },
-  { path: "/totally-unknown", lang: "en", heading: "找不到此頁面" },
-  { path: "/x", lang: "en", heading: "" },
+  { path: "/en/nope", lang: "en", heading: GLOBAL_404_H1 },
+  { path: "/en/services/not-a-service", lang: "en", heading: GLOBAL_404_H1 },
+  // Prefix-less URLs render app/global-not-found.tsx. The h1 is the English sentence.
+  // 找不到此頁面 is the lead, not the h1. /x is the same global page.
+  { path: "/totally-unknown", lang: "en", heading: GLOBAL_404_H1 },
+  { path: "/x", lang: "en", heading: GLOBAL_404_H1 },
 ];
 
 const EXEMPT_HTML = /(^|[\\/])(_not-found|_global-error|404|500)\.html$/;
@@ -46,7 +51,20 @@ const convertHans = OpenCC.Converter({ from: "hk", to: "cn" });
  * Internal-instruction phrases are detected, not deleted.
  */
 const MARKER_I = /(?:\bt\d{3,4}(?:[us]\d*)?\b|via Fiona|\bTODO\b|\bFIXME\b|\bTBD\b|Unwired|Pending confirmation)/gi;
-const MARKER_S = /待確認(?!問題)|待确认(?!问题)|〔|\bDRAFT\b|legal check|未取得肖像授權不得使用真人照片|\bSophie\b|EN labels to match/g;
+const MARKER_S = /待確認(?!問題)|待确认(?!问题)|〔|\bDRAFT\b|legal check|未取得肖像授權不得使用真人照片|\bSophie\b|EN labels to match|未经批准|未經批准|\bOpenCC\b/g;
+
+/**
+ * What the marker scan covers. It is not a browser DOM and it is not unlimited.
+ * Text split across elements, and text in the skipped trees, is not a hit.
+ */
+export const DOM_SCAN_LIMITS = [
+  "text nodes in header, nav, the mobile menu, footer, main, and other visible body elements",
+  "id attributes outside script, style, noscript, and svg",
+  "a locale page with no <main> element fails on its own",
+  "not script, style, noscript, or svg text",
+  "not attributes other than id",
+  "not a marker split across elements",
+];
 
 const NAMED_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 
@@ -345,6 +363,15 @@ export function loadNotesAllowlist(file = notesAllowlistPath) {
   return { doc, entries, failures };
 }
 
+export function mainPresenceFailures(pages) {
+  const failures = [];
+  for (const page of pages) {
+    if (!localeOf(page.route)) continue;
+    if (!/<main\b/i.test(page.html)) failures.push(`${page.route} has no <main>`);
+  }
+  return failures;
+}
+
 export function checkPublicNotes(pages, entries) {
   const byRoute = new Map();
   for (const entry of entries) {
@@ -550,16 +577,24 @@ function h1Text(html) {
   return match ? decodeEntities(match[1].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim() : "";
 }
 
+/** Drop inert regions before a 404 probe. A header that exists only inside one of these is absent. */
+export function visible404Html(html) {
+  return String(html)
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
+    .replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, "");
+}
+
 export function assess404({ status, html, xRobots, expected }) {
   const failures = [];
+  html = visible404Html(html);
   if (status !== 404) failures.push(`status ${status} != 404`);
   const lang = html.match(/<html\b[^>]*\blang="([^"]*)"/)?.[1] ?? "";
   if (lang !== expected.lang) failures.push(`lang ${lang || "missing"} != ${expected.lang}`);
   const heading = h1Text(html);
   const prefixed = Boolean(localeOf(expected.path || ""));
   if (!heading) failures.push("heading missing");
-  else if (prefixed && expected.heading && !heading.includes(expected.heading)) failures.push(`heading != ${expected.heading}`);
-  else if (!prefixed && expected.heading && !html.includes(expected.heading)) failures.push(`heading != ${expected.heading}`);
+  else if (expected.heading && heading !== expected.heading) failures.push(`heading ${JSON.stringify(heading)} != ${JSON.stringify(expected.heading)}`);
   if (!html.includes('class="site-header"')) failures.push("raw HTML has no site-header");
   const navFailures = prefixed
     ? localeNavFailures(html, expected.path, sameRouteTargets(expected.path))

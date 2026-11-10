@@ -17,7 +17,7 @@ export function Shell({ locale, pathname, children }: { locale: Locale; pathname
   return (
     <>
       <LocaleChrome html={chrome.header} pathname={pathname} />
-      <V52Main>{children}</V52Main>
+      <V52Main pathname={pathname}>{children}</V52Main>
       <div className="v52-chrome" dangerouslySetInnerHTML={{ __html: chrome.footer }} />
       <ChromeBehavior />
       <RevealObserver />

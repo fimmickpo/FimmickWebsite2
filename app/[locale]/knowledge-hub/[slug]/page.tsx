@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@/app/styles/article.css";
 import { notFound } from "next/navigation";
 import { resolveLocale, type SlugParams } from "@/lib/page";
+import { applyKhHansPins } from "@/lib/kh-hans-meta";
 import { pageMetadata } from "@/lib/seo";
 import { articleIndex, articleLocales, hasEnglish } from "@/lib/resources";
 import { ArticleView, articleSource } from "@/components/ArticleView";
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
     publishedTime: entry.published,
     modifiedTime: entry.modified,
   });
+  if (locale === "zh-hans" && fallback) return applyKhHansPins(`/zh-hans/knowledge-hub/${entry.slug}`, meta, base);
   return base;
 }
 
