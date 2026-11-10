@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Full-DOM markers outside the 179 main-text allowlist.
+ * Full-DOM markers outside the 169 main-text allowlist.
  * Known rows pass only when they exactly match the baseline inventory.
  * A new row fails. A missing known row fails. Nothing is blanket-exempted.
  */
