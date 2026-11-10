@@ -258,7 +258,7 @@ export function BusinessOutputs({ locale }: P) {
         </div>
         <p className="cine-foot">
           <TextLink to={href(locale, "/solutions")}>{locale === "en" ? "Compare all four solutions" : zh("比較四項解決方案", locale)}</TextLink>
-          <TextLink to={href(locale, "/cases-and-demos")}>{locale === "en" ? "Try the working examples" : zh("試用互動示例", locale)}</TextLink>
+          <TextLink to={href(locale, "/cases")}>{locale === "en" ? "Try the working examples" : zh("試用互動示例", locale)}</TextLink>
         </p>
         <p className="micro muted photo-caption">{t(photoCaption, locale)}</p>
       </div>
@@ -281,7 +281,7 @@ export function CaseEvidence({ locale }: P) {
             <p className="eyebrow" data-chapter="02">{t(cinema.evidence.eyebrow, locale)}</p>
             <Headline id="cases" text={t(cinema.evidence.title, locale)} accent={accent("cases", locale)} />
           </div>
-          <LinkButton to={href(locale, "/case-studies")} variant="ghost" small>
+          <LinkButton to={href(locale, "/cases")} variant="ghost" small>
             {locale === "en" ? "Case library" : zh("案例庫", locale)}
           </LinkButton>
         </div>
@@ -682,7 +682,7 @@ export function ResourcePreviews({ locale }: P) {
               <strong>{meta.title}</strong>
             </Link>
             {/* Text only (award pass 3): its photograph already leads chapter 04. */}
-            <Link className="shelf__item shelf__item--workshop" href={href(locale, "/workshop")}>
+            <Link className="shelf__item shelf__item--workshop" href={href(locale, "/seminars")}>
               <span className="card-meta">
                 <span className="chip chip--magenta">{t(r.workshop, locale)}</span>
               </span>

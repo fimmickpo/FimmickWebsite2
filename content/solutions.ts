@@ -85,7 +85,7 @@ export const solutions: Solution[] = [
     example: "content",
     workflow: [
       { title: { en: "Brief and facts", zh: "簡報與資料" }, copy: { en: "Start from the brief and the approved facts, so claims come from a source rather than memory.", zh: "由簡報及已確認資料出發，令每項宣稱都有來源，而不是憑記憶撰寫。" } },
-      { title: { en: "Prepare variants", zh: "準備不同版本" }, copy: { en: "FIMMICK CreativeAIMax OS prepares copy and visual options for each requested format.", zh: "FIMMICK CreativeAIMax OS 按所需格式準備文案及視覺選項。" } },
+      { title: { en: "Prepare variants", zh: "準備不同版本" }, copy: { en: "AI Content Studio prepares copy and visual options for each requested format.", zh: "AI Content Studio 按所需格式準備文案及視覺選項。" } },
       { title: { en: "Edit and review", zh: "修改與審閱" }, copy: { en: "Your team edits, approves or returns each variant. Editing an approved item sends it back for review.", zh: "團隊可修改、批准或退回每個版本；已批准的內容一經修改，便需重新審閱。" } },
       { title: { en: "Export and record", zh: "匯出與記錄" }, copy: { en: "Selected items are exported with their review history for reuse.", zh: "選定的內容連同審閱紀錄一併匯出，方便日後重用。" } },
     ],

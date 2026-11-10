@@ -4,18 +4,27 @@ import type { IndustryId, MemberId, ProductId, ServiceId, SolutionId, Workstream
 import { contextQuery, type EnquiryContext } from "./intent";
 
 /**
- * Public URL slug. The product id stays `aiso` (enquiry context, relations);
- * the page itself is `/products/geo`.
+ * Public URL slug. Product ids stay as they are (enquiry context, relations); the page slug is the
+ * approved one: `aiso` → `/products/geo`, `website-cms` → `/products/ai-website`,
+ * `customer-ops` → `/products/crm-ops` (t979u, D13).
  */
+const productSlugs: Partial<Record<ProductId, string>> = {
+  aiso: "geo",
+  "website-cms": "ai-website",
+  "customer-ops": "crm-ops",
+};
 export function productSlug(id: ProductId): string {
-  return id === "aiso" ? "geo" : id;
+  return productSlugs[id] ?? id;
 }
+
+/** AI Content Studio has no page of its own: it is a section of the platform page (D13). */
+export const CONTENT_STUDIO_PATH = "/products/aip#creativemax";
 
 /** Locale-neutral canonical paths for each record type. */
 export const paths = {
   solution: (id: SolutionId) => `/solutions/${id}`,
-  product: (id: ProductId) => `/products/${productSlug(id)}`,
-  service: (id: ServiceId) => (id === "ai-transformation" ? "/ai-transformation" : `/services/${id}`),
+  product: (id: ProductId) => (id === "creativemax" ? CONTENT_STUDIO_PATH : `/products/${productSlug(id)}`),
+  service: (id: ServiceId) => (id === "ai-transformation" ? "/ai-transformation" : id === "ai-training" ? "/seminars" : `/services/${id}`),
   industry: (id: IndustryId) => `/industries/${id}`,
   workstream: (id: WorkstreamId) => `/ai-transformation/${id}`,
   member: (id: MemberId) => `/fimmick-ecosystem/${id}`,

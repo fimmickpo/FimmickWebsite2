@@ -42,7 +42,6 @@ export const pillars: NavPillar[] = [
       { heading: { en: "Explore", zh: "深入了解" }, links: [
         { label: { en: "All solutions", zh: "全部解決方案" }, href: "/solutions" },
         { label: { en: "Workflows by function", zh: "按職能劃分的流程" }, href: "/functions" },
-        { label: { en: "Examples & demos", zh: "示例與示範" }, href: "/cases-and-demos" },
       ] },
     ],
     featured: { label: { en: "Inspect a sample workflow", zh: "查看示例流程" }, href: "/platform#layers", note: { en: "Source, work, review and record in one scenario.", zh: "以一個情境展示來源、工作、審閱及記錄。" } },
@@ -55,7 +54,7 @@ export const pillars: NavPillar[] = [
     groups: [
       { heading: { en: "Decision pathways", zh: "決策路徑" }, links: workstreams.map((w) => ({ label: w.name, href: `/ai-transformation/${w.id}` })) },
       { heading: { en: "Get started", zh: "開始" }, links: [
-        { label: { en: "Leadership workshop", zh: "管理層工作坊" }, href: "/workshop" },
+        { label: { en: "Leadership workshop", zh: "管理層工作坊" }, href: "/seminars" },
         { label: { en: "AI readiness checklist", zh: "AI 準備度清單" }, href: "/resources/guides" },
         { label: { en: "How to start", zh: "如何開始" }, href: "/how-to-start" },
       ] },
@@ -83,12 +82,10 @@ export const pillars: NavPillar[] = [
     id: "cases",
     label: { en: "Case studies", zh: "客戶案例" },
     short: { en: "Cases", zh: "客戶案例" },
-    overview: { label: { en: "Case library", zh: "案例庫" }, href: "/case-studies" },
+    overview: { label: { en: "Case library", zh: "案例庫" }, href: "/cases" },
     groups: [
       { heading: { en: "Browse", zh: "瀏覽" }, links: [
-        { label: { en: "Client work", zh: "客戶項目" }, href: "/case-studies?kind=client-work" },
         { label: { en: "FIMMICK’s own transformation", zh: "FIMMICK 自身轉型" }, href: "/case-studies/fimmick-ai-native-operating-model" },
-        { label: { en: "Examples & demos", zh: "示例與示範" }, href: "/cases-and-demos" },
       ] },
     ],
   },
@@ -103,7 +100,7 @@ export const pillars: NavPillar[] = [
         { label: { en: "Guides & playbooks", zh: "指南與實務手冊" }, href: "/resources/guides" },
         { label: { en: "Videos & demos", zh: "影片與示範" }, href: "/resources/videos" },
         { label: { en: "Events", zh: "活動" }, href: "/events" },
-        { label: { en: "Workshops & training", zh: "工作坊與培訓" }, href: "/workshop" },
+        { label: { en: "Workshops & training", zh: "工作坊與培訓" }, href: "/seminars" },
       ] },
     ],
   },

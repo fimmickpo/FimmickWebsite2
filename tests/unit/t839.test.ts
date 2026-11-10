@@ -39,15 +39,15 @@ describe("t839s3994 public fields", () => {
     expect(v52Doc("en", "products").main).toContain("A content workspace with day, week and month views");
     expect(v52Doc("zh-hans", "products").main).toContain("用日、周、月视图、草稿看板及素材筛选");
     const ads = v52Doc("en", "products").main;
-    const anchor = ads.slice(ads.indexOf('id="ai-ad-copilot"'), ads.indexOf('id="ai-content-calendar"'));
+    const anchor = ads.slice(ads.indexOf('id="ai-ad-copilot"'), ads.indexOf("</article>", ads.indexOf('id="ai-ad-copilot"')));
     expect(anchor).toContain("Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace.");
     expect(anchor).toContain("Explore analysis conversations, planning templates and account overview alerts.");
     expect(ads.match(/Review advertising analysis, account snapshots/g)).toHaveLength(1);
     expect(v52Doc("en", "products/aip").main).toContain("AI Content Studio is available.");
     expect(v52Doc("zh-hans", "products/aip").main).toContain("AI Content Studio 已推出。");
-    expect(v52Doc("en", "products/customer-ops").main).toContain("messages, quotes and other sensitive actions need human confirmation");
-    expect(v52Doc("zh-hant", "products/customer-ops").main).toContain("同意與聯絡範圍");
-    expect(v52Doc("en", "products/customer-ops").main).not.toContain("What is live today");
+    expect(v52Doc("en", "products/crm-ops").main).toContain("messages, quotes and other sensitive actions need human confirmation");
+    expect(v52Doc("zh-hant", "products/crm-ops").main).toContain("同意與聯絡範圍");
+    expect(v52Doc("en", "products/crm-ops").main).not.toContain("What is live today");
     const ops = v52Doc("en", "products/property-tools").main;
     expect(v52Route("products/property-tools")).toBe("/products/property-tools");
     expect(ops).toContain("the scope and delivery of property-related tools are agreed separately");
@@ -105,7 +105,7 @@ describe("t839s3994 public fields", () => {
     expect(v52Doc("zh-hans", "about").main).toContain("因此，我们为 AI 时代开发 AI 方案。");
     expect(v52Doc("zh-hans", "about").main).not.toContain("When business moved online");
     const ads = v52Doc("zh-hans", "products").main;
-    const adsCard = ads.slice(ads.indexOf('id="ai-ad-copilot"'), ads.indexOf('id="ai-content-calendar"'));
+    const adsCard = ads.slice(ads.indexOf('id="ai-ad-copilot"'), ads.indexOf("</article>", ads.indexOf('id="ai-ad-copilot"')));
     expect(adsCard).toContain("在同一工作区查看广告分析");
     expect(v52Doc("zh-hans", "services").main).toContain("协助推出及展示您 AI 工作流程的专项服务。");
     expect(v52Doc("zh-hans", "services").main).not.toContain("Specialists for a defined job");
