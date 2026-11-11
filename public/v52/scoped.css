@@ -707,3 +707,5 @@ html[data-scroll] .v52-chrome > .site-header{transform:none !important}
   .v52-chrome .sticky-bar,
   .v52-chrome .mobile-menu{display:none !important}
 }
+/* Scan widget: the long English button label wraps on narrow phones instead of widening the page. */
+:is(.v52-page, .v52-chrome) .scan-widget .btn{white-space:normal;max-width:100%;text-align:center}

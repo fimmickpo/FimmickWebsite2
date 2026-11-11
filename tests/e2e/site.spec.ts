@@ -110,6 +110,21 @@ for (const width of [360, 390, 768, 1024, 1440]) {
   });
 }
 
+// The scan button label and the tilted 404 record used to widen the page on narrow phones.
+for (const width of [320, 360, 390]) {
+  test(`scan and 404 pages do not overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/en/scan", "/zh-hant/scan", "/zh-hans/scan", "/en/products/geo", "/en/nonexistent", "/zh-hant/nonexistent", "/zh-hans/nonexistent"]) {
+      await noOverflow(page, path);
+    }
+    await page.goto("/en/scan");
+    const button = page.locator(".scan-widget .btn").first();
+    await expect(button).toBeVisible();
+    const box = await button.boundingBox();
+    expect(box && box.x >= 0 && box.x + box.width <= width + 1, "scan button stays inside the viewport").toBe(true);
+  });
+}
+
 test.describe("navigation", () => {
   test("desktop menu opens by keyboard, Escape closes and returns focus", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
