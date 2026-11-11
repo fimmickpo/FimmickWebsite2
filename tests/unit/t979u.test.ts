@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/llms.txt/route";
 import { products } from "@/content/products";
@@ -74,6 +75,20 @@ describe("t979u product names, order and groups", () => {
     });
   }
 
+  for (const locale of locales) {
+    it(`${locale}: every Products menu entry shows the status its /products card shows`, () => {
+      const header = v52Chrome(locale).header;
+      const desktop = header.slice(header.indexOf('id="dd0"'), header.indexOf('<div class="dd-foot">'));
+      const menu = [...desktop.matchAll(/class="dd-title" lang="en">([^<]+)<\/span>(?:<span class="tag (?:tag-live|tag-concept)">([^<]+)<\/span>)?/g)].map((m) => [plain(m[1]), m[2] ?? "none"]);
+      const main = v52Doc(locale, "products").main;
+      const cards = [...main.matchAll(/<article[\s\S]*?<span class="tag (?:tag-live|tag-concept)">([^<]+)<\/span>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => [plain(m[2]), m[1]]);
+      expect(menu).toEqual(cards);
+      const mobile = header.slice(header.indexOf('id="mms0"'), header.indexOf("</ul>", header.indexOf('id="mms0"')));
+      expect(mobile.match(/<li><a href="[^"]+\/products[^"]*">/g)?.length).toBe(13);
+      expect(mobile.match(/class="tag (?:tag-live|tag-concept)"/g)).toHaveLength(12);
+    });
+  }
+
   it("keeps the AI Ad Copilot claim boundary", () => {
     const main = v52Doc("en", "products").main;
     const card = main.slice(main.indexOf('id="ai-ad-copilot"'), main.indexOf("</article>", main.indexOf('id="ai-ad-copilot"')));
@@ -146,6 +161,22 @@ describe("t979u D13 routes", () => {
   });
 });
 
+describe("t979u no links to retired paths", () => {
+  it("no page source links to a path that now redirects (D13)", () => {
+    const files = execFileSync("git", ["ls-files", "app", "components", "content", "lib"], { encoding: "utf8" }).split("\n").filter((f) => /\.(tsx?|json)$/.test(f) && f !== "lib/redirects.ts" && !f.startsWith("content/legacy/"));
+    const retired = localeMoves.filter((move) => !move.gone).map((move) => move.from);
+    const hits: string[] = [];
+    for (const file of files) {
+      const text = readFileSync(file, "utf8");
+      for (const from of retired) {
+        // A catalog "route" field records where a retired document used to live; it is not a link.
+        if (new RegExp(`(?<!"route":)["'\`]${from.replace(/[/-]/g, "\\$&")}["'\`#?]`).test(text)) hits.push(`${file} → ${from}`);
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+});
+
 describe("t979u llms.txt", () => {
   it("lists the products by display name, in order, on current paths", async () => {
     const body = await (await GET(new Request("https://www.fimmick.com/llms.txt", { headers: { host: "www.fimmick.com" } }))).text();
@@ -180,5 +211,19 @@ describe("t979u Content File metadata (9 Nov 2026)", () => {
     expect(hant).toContain('<span class="tag tag-soon">即將公布</span>');
     expect(en).toContain("No sessions are open for registration.");
     for (const main of [en, hant]) expect(main).not.toMatch(/<form|FUJIFILM|calendly/i);
+  });
+});
+
+describe("t979u metadata hygiene", () => {
+  it("keeps hold notes and image placeholders out of every v5.2 meta description, as served (155 characters)", async () => {
+    const { v52Description } = await import("@/lib/v52/catalog");
+    const { fitDescription } = await import("@/lib/seo");
+    const cat = v52Catalog();
+    const docs = [
+      ...Object.entries(cat.pages).flatMap(([id, page]) => [[`en ${id}`, page.en], [`zh-hant ${id}`, page["zh-hant"]]] as const),
+      ...Object.entries(cat.hans).map(([id, doc]) => [`zh-hans ${id}`, doc] as const),
+    ];
+    const leaks = docs.filter(([, doc]) => /待確認|待确认|Pending confirmation|image TBD/.test(fitDescription(v52Description(doc)))).map(([id]) => id);
+    expect(leaks).toEqual([]);
   });
 });

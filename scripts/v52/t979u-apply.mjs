@@ -13,6 +13,8 @@
  *     named groups, reusing every existing link and card as it is;
  *   - AI Ad Copilot and AI Content Calendar leave the Concept group (they are Available); their
  *     pending-scope chip stays;
+ *   - every Products menu entry carries the status tag of its /products card (Content File:
+ *     "name + status");
  *   - links follow the D13 slugs (/products/ai-website, /products/crm-ops, /seminars for AI training);
  *   - the zh-Hans footer uses the tagline and brand line already published on the zh-Hans home hero;
  *   - page titles, meta descriptions and the Seminars H1 that differed from the 9 Nov Content File
@@ -207,6 +209,51 @@ function overview(html, locale) {
   return html.slice(0, first) + groups + html.slice(final);
 }
 
+/**
+ * Content File "Products dropdown (name + status)": every menu entry carries the status tag its
+ * /products card shows. Tags are copied from the card, never written here. The pending-availability
+ * chip on the AI Ops card stays on the card only.
+ */
+function cardTags(overviewHtml, locale) {
+  const tags = new Map();
+  for (const block of blocks(overviewHtml, "<article", overviewHtml.length)) {
+    const card = block.slice(0, block.indexOf("</article>"));
+    const tag = card.match(/<span class="tag (tag-live|tag-concept)">([^<]+)<\/span>/);
+    must(tag, `${locale} card has no status tag: ${card.slice(0, 80)}`);
+    tags.set(iconOf(card), `<span class="tag ${tag[1]}">${tag[2]}</span>`);
+  }
+  must(ORDER.every((key) => tags.has(key)), `${locale} overview lacks a card tag`);
+  return tags;
+}
+
+function menuStatus(html, locale, tags) {
+  let out = html;
+  const desktopStart = out.indexOf('<div class="dropdown dd-products" id="dd0">');
+  const desktopEnd = out.indexOf('<div class="dd-foot">', desktopStart);
+  let desktop = out.slice(desktopStart, desktopEnd);
+  for (const link of blocks(desktop, '<a class="dd-link"', desktop.length)) {
+    const anchor = link.slice(0, link.indexOf("</a>") + 4);
+    if (anchor.includes('class="tag ')) continue;
+    const title = anchor.match(/<span class="dd-title" lang="en">[^<]+<\/span>/);
+    must(title, `${locale} menu link has no title`);
+    desktop = desktop.replace(anchor, anchor.replace(title[0], title[0] + tags.get(iconOf(anchor))));
+  }
+  out = out.slice(0, desktopStart) + desktop + out.slice(desktopEnd);
+  const mobileStart = out.indexOf('<ul class="mm-sub" id="mms0">');
+  const mobileEnd = out.indexOf("</ul>", mobileStart);
+  let mobile = out.slice(mobileStart, mobileEnd);
+  const hrefKey = { "/products/geo": "GEO", "/products/ai-website": "WEB", "/products/aip": "AP", "/products/property-tools": "OPS" };
+  for (const [href, key] of Object.entries(hrefKey)) {
+    const row = mobile.match(new RegExp(`<li><a href="/${locale}${href}">([\\s\\S]*?)</a></li>`));
+    must(row, `${locale} mobile menu has no ${href}`);
+    if (row[1].includes('class="tag ')) continue;
+    const inner = row[1].includes("<br>") ? row[1].replace("<br>", ` ${tags.get(key)}<br>`) : `${row[1]} ${tags.get(key)}`;
+    mobile = mobile.replace(row[0], `<li><a href="/${locale}${href}">${inner}</a></li>`);
+  }
+  out = out.slice(0, mobileStart) + mobile + out.slice(mobileEnd);
+  return out;
+}
+
 function heroOf(main) {
   const start = main.indexOf('<section class="hero c2-hero"');
   const end = main.indexOf("</section>", start);
@@ -260,6 +307,8 @@ function transform(source) {
   catalog.pages.products.en.main = overview(catalog.pages.products.en.main, "en");
   catalog.pages.products["zh-hant"].main = overview(catalog.pages.products["zh-hant"].main, "zh-hant");
   catalog.hans.products.main = overview(catalog.hans.products.main, "zh-hans");
+  const overviewOf = { en: catalog.pages.products.en.main, "zh-hant": catalog.pages.products["zh-hant"].main, "zh-hans": catalog.hans.products.main };
+  for (const locale of LOCALES) catalog.chrome[locale] = menuStatus(catalog.chrome[locale], locale, cardTags(overviewOf[locale], locale));
 
   contentFile(catalog);
 

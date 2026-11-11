@@ -36,7 +36,7 @@ export default async function EventsPage({ params }: LocaleParams) {
         actions={
           <>
             <LinkButton to={href(locale, "/contact?intent=event")} variant="accent">{en ? "Ask about upcoming events" : zh("查詢未來活動", locale)}</LinkButton>
-            <LinkButton to={href(locale, "/seminars")} variant="ghost">{en ? "Private leadership workshop" : zh("私人管理層工作坊", locale)}</LinkButton>
+            <LinkButton to={href(locale, "/seminars")} variant="ghost">{en ? "Join a seminar" : zh("報名講座", locale)}</LinkButton>
           </>
         }
       />

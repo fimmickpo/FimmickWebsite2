@@ -34,7 +34,15 @@ export function v52Doc(locale: Locale, id: string): V52Doc {
 /** Description sent to metadata. Short v5.2 title-lines are extended with the page's own body text. */
 export function v52Description(doc: V52Doc): string {
   if (doc.description.length >= 70) return doc.description;
-  const text = doc.main.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  // Hold chips (待確認) and image placeholders stay on the page but are not search-snippet text.
+  const text = doc.main
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<span class="tbc"[^>]*>[\s\S]*?<\/span>/g, " ")
+    .replace(/<div aria-label="Image slot"[^>]*>[\s\S]*?<\/div>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
   return `${doc.description}. ${text}`.replace(/\s+/g, " ").trim();
 }
 

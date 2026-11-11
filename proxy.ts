@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { articleIndex } from "@/lib/resources";
 import { knownLocalePaths } from "@/lib/pages";
+import { knowledgePageCount } from "@/lib/resources";
 import { localeMoves } from "@/lib/redirects";
 import { notFoundDocument } from "@/lib/v52/not-found-document";
 
@@ -26,10 +27,19 @@ function passesThrough(pathname: string) {
   }
   const article = pathname.match(/^\/en\/knowledge-hub\/([^/]+)$/);
   if (article) {
+    // Articles with no English page redirect to zh-hant (next.config.ts).
     const entry = articleIndex.find((item) => item.slug === article[1]);
-    if (entry?.locales.en && entry.locales.en.contentLanguage !== "en") return true;
+    if (entry?.locales["zh-hant"] && (!entry.locales.en || entry.locales.en.contentLanguage !== "en")) return true;
   }
+  const page = pathname.match(/^\/(?:en|zh-hant|zh-hans)\/knowledge-hub\/page\/(\d+)$/);
+  if (page && Number(page[1]) <= maxKnowledgePage()) return true;
   return false;
+}
+
+let maxPage = 0;
+function maxKnowledgePage() {
+  maxPage ||= Math.max(knowledgePageCount("en"), knowledgePageCount("zh-hant"), knowledgePageCount("zh-hans"));
+  return maxPage;
 }
 
 function decodePath(pathname: string) {

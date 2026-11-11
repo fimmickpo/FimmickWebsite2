@@ -69,7 +69,7 @@ export default async function ResourcesPage({ params }: LocaleParams) {
           />
         </div>
       </section>
-      <EnquirySection locale={locale} title={en ? "Want to talk it through?" : zh("想進一步傾談？", locale)} primary={{ label: en ? "Contact FIMMICK" : zh("聯絡 FIMMICK", locale), to: "/contact?intent=general" }} secondary={{ label: en ? "Leadership workshop" : zh("管理層工作坊", locale), to: "/workshop" }} />
+      <EnquirySection locale={locale} title={en ? "Want to talk it through?" : zh("想進一步傾談？", locale)} primary={{ label: en ? "Contact FIMMICK" : zh("聯絡 FIMMICK", locale), to: "/contact?intent=general" }} secondary={{ label: en ? "Join a seminar" : zh("報名講座", locale), to: "/seminars" }} />
     </>
     </Shell>
   );
