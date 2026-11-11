@@ -17,6 +17,7 @@ Pins, installed beside the repo rather than through package.json:
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import re
 import sys
@@ -195,7 +196,6 @@ def build(direct: list[int]) -> TTFont:
     options.recommended_glyphs = False
     options.recalc_bounds = False
     options.recalc_timestamp = False
-    options.flavor = "woff2"
     subsetter = Subsetter(options=options)
     subsetter.populate(unicodes=direct)
     subset = TTFont(SRC)
@@ -213,8 +213,23 @@ def build(direct: list[int]) -> TTFont:
             except Exception:
                 continue
             subset["name"].setName(text, rec.nameID, rec.platformID, rec.platEncID, rec.langID)
+    # Options.flavor only affects the pyftsubset command line. TTFont.save() writes whatever the
+    # font's own flavor is, so without this the file was plain TrueType under a .woff2 name.
+    subset.flavor = "woff2"
     subset.save(OUT)
+    if OUT.read_bytes()[:4] != b"wOF2":
+        fail(f"{OUT.name} is not WOFF2 after saving")
     return TTFont(OUT)
+
+
+def sfnt_bytes(font: TTFont) -> bytes:
+    """The uncompressed font. HarfBuzz reads sfnt data, not WOFF2."""
+    flavor = font.flavor
+    font.flavor = None
+    buf = io.BytesIO()
+    font.save(buf)
+    font.flavor = flavor
+    return buf.getvalue()
 
 
 def outlines(font: TTFont, location: dict, codepoints: list[int]) -> dict[int, tuple]:
@@ -230,8 +245,8 @@ def outlines(font: TTFont, location: dict, codepoints: list[int]) -> dict[int, t
     return drawn
 
 
-def shape(path: Path, font: TTFont, text: str, location: dict) -> list[tuple]:
-    face = hb.Face(path.read_bytes())
+def shape(data: bytes, font: TTFont, text: str, location: dict) -> list[tuple]:
+    face = hb.Face(data)
     hb_font = hb.Font(face)
     if location:
         hb_font.set_variations(location)
@@ -289,10 +304,12 @@ def main() -> None:
     if outline_bad:
         fail("outline or advance mismatch: " + ", ".join(outline_bad))
     shape_bad = []
+    source_bytes = SRC.read_bytes()
+    subset_bytes = sfnt_bytes(subset)
     for location in LOCATIONS:
         for locale, lines in strings.items():
             for text in lines:
-                if shape(SRC, source, text, location) != shape(OUT, subset, text, location):
+                if shape(source_bytes, source, text, location) != shape(subset_bytes, subset, text, location):
                     shape_bad.append(f"{locale} {location} {text!r}")
                     if len(shape_bad) >= 8:
                         break
@@ -309,6 +326,7 @@ def main() -> None:
         "sourceSha256": sha256(SRC),
         "outputSha256": sha256(OUT),
         "outputBytes": OUT.stat().st_size,
+        "outputFormat": "WOFF2" if OUT.read_bytes()[:4] == b"wOF2" else "not WOFF2",
         "oflNoticeSha256": sha256(OFL),
         "oflNameId13": name_text(subset, 13),
         "axes": axes(subset),

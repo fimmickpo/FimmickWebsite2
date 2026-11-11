@@ -7,8 +7,9 @@
   "source": "public/assets/hero/Roboto-VariableFont_wdth,wght.ttf",
   "output": "public/assets/hero/Roboto-VariableFont_wdth,wght.woff2",
   "sourceSha256": "0fe599aba604c33d7ac9bb5f642dd15198bf7fbf037b0bbb78b4dcb89d340fc5",
-  "outputSha256": "a90523847a86bab0c411dd5b230b0e31f206a8eedb6e50da1991db5635d6461f",
-  "outputBytes": 59440,
+  "outputSha256": "e172873135408aac7c5dbf4611696d8a5a3be8c0facdfdede8abd5efac6851f6",
+  "outputBytes": 32352,
+  "outputFormat": "WOFF2",
   "oflNoticeSha256": "84044c09058803d87a241bd28abb4ce30a433d7db9c27a04da3efad6a0ca539c",
   "oflNameId13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
   "axes": [
