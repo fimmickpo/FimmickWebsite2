@@ -3,12 +3,11 @@ import { stripLocale, type Locale } from "@/lib/i18n";
 /** Public slugs whose English and Traditional pages render the v5.2 document. */
 export const v52ProductIds: Record<string, string> = {
   geo: "products/geo",
-  "website-cms": "products/website-cms",
+  "ai-website": "products/ai-website",
   "social-listening": "products/social-listening",
   aip: "products/aip",
-  "customer-ops": "products/customer-ops",
+  "crm-ops": "products/crm-ops",
   "property-tools": "products/property-tools",
-  creativemax: "products/aip",
 };
 
 export const v52SolutionIds: Record<string, string> = {
@@ -31,7 +30,6 @@ export const v52ServiceIds: Record<string, string> = {
   "marketing-automation": "services/marketing-automation",
   "workflow-automation": "services/workflow-automation",
   "data-hub": "services/data-hub",
-  "ai-training": "services/ai-training",
 };
 
 const EXACT = new Set([
@@ -51,12 +49,11 @@ const EXACT = new Set([
   "/data-deletion",
   "/ai-transformation",
   "/products/geo",
-  "/products/website-cms",
+  "/products/ai-website",
   "/products/social-listening",
   "/products/aip",
-  "/products/customer-ops",
+  "/products/crm-ops",
   "/products/property-tools",
-  "/products/creativemax",
   "/solutions/property",
   "/solutions/management",
 ]);
@@ -64,7 +61,7 @@ const EXACT = new Set([
 /** zh-hans pages that keep the pre-v5.2 approved text (no Tess file for that page). */
 export function preservedHansPath(rest: string): boolean {
   if (rest === "/contact" || rest === "/privacy" || rest === "/terms" || rest === "/cookies") return true;
-  if (rest === "/products/creativemax" || rest === "/products/whatsapp-aigc") return true;
+  if (rest === "/products/whatsapp-aigc") return true;
   if (rest.startsWith("/services/")) return true;
   if (rest === "/ai-transformation" || rest.startsWith("/ai-transformation/")) return true;
   return false;

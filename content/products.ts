@@ -5,17 +5,17 @@ import type { Product, ProductId } from "./types";
  * redesign, so pages offer "Discuss Configuration" and a labelled illustrative
  * workflow. Update per product once confirmed.
  *
- * Public names (t713s3446). Chinese marketing translations of GEOAIMax OS,
- * CreativeAIMax OS and InsightAIMax OS are not in these files (待確認). All
- * locales use the English proper name. The menu may say GEO; the product page
- * uses FIMMICK GEOAIMax OS. WhatsApp AIGC stays as a page and an internal id,
- * and is omitted from public lists.
+ * Public names are the product display names (t981u, 2026-11-11): GEO / AI SEO,
+ * AI Website, AI Content Studio, AI Social Listening / Insight Discovery and
+ * AI CRM. All locales use the English name. The older "… AIMax OS" internal
+ * names are not shown publicly. WhatsApp AIGC stays as a page and an internal
+ * id, and is omitted from public lists.
  */
 export const products: Product[] = [
   {
     id: "social-listening",
     headlineAccent: { en: "conversation insight", zh: "社交討論洞察" },
-    name: "FIMMICK InsightAIMax OS (Social Listening)",
+    name: "AI Social Listening / Insight Discovery",
     descriptor: { en: "Source-linked conversation insight", zh: "附來源連結的社交討論洞察" },
     solution: "market-intelligence",
     availability: "discuss",
@@ -58,8 +58,7 @@ export const products: Product[] = [
   {
     id: "aiso",
     headlineAccent: { en: "and improvements", zh: "檢視與改善" },
-    name: "FIMMICK GEOAIMax OS",
-    menuLabel: "GEO",
+    name: "GEO / AI SEO",
     descriptor: { en: "Defined AI-search review and improvements", zh: "具明確範圍的 AI 搜尋檢視與改善" },
     solution: "market-intelligence",
     availability: "discuss",
@@ -101,7 +100,7 @@ export const products: Product[] = [
   {
     id: "creativemax",
     headlineAccent: { en: "and visual variants", zh: "文案及視覺版本" },
-    name: "FIMMICK CreativeAIMax OS",
+    name: "AI Content Studio",
     descriptor: { en: "Editable copy and visual variants", zh: "可編輯的文案及視覺版本" },
     solution: "content-production",
     availability: "discuss",
@@ -131,8 +130,8 @@ export const products: Product[] = [
       { title: { en: "Export", zh: "匯出" }, copy: { en: "Selected items exported with history.", zh: "選定內容連同記錄一併匯出。" } },
     ],
     distinction: {
-      en: "FIMMICK CreativeAIMax OS prepares and organises content for review. Publishing, scheduling and media buying stay with your team or the relevant service.",
-      zh: "FIMMICK CreativeAIMax OS 負責準備及整理內容供審閱；發布、排程及媒體採購仍由你的團隊或相關服務處理。",
+      en: "AI Content Studio prepares and organises content for review. Publishing, scheduling and media buying stay with your team or the relevant service.",
+      zh: "AI Content Studio 負責準備及整理內容供審閱；發布、排程及媒體採購仍由你的團隊或相關服務處理。",
     },
     example: "content",
     faqs: [
@@ -187,7 +186,7 @@ export const products: Product[] = [
   {
     id: "customer-ops",
     headlineAccent: { en: "and next tasks", zh: "下一步工作" },
-    name: "Customer Ops",
+    name: "AI CRM",
     descriptor: { en: "Enquiry records, owners and next tasks", zh: "查詢紀錄、負責人及下一步工作" },
     solution: "customer-engagement",
     availability: "discuss",
@@ -229,7 +228,7 @@ export const products: Product[] = [
   {
     id: "website-cms",
     headlineAccent: { en: "to reviewed page updates", zh: "經審閱的頁面更新" },
-    name: "Website / CMS",
+    name: "AI Website",
     descriptor: { en: "Structured records to reviewed page updates", zh: "由結構化紀錄到經審閱的頁面更新" },
     solution: "website-operations",
     availability: "discuss",

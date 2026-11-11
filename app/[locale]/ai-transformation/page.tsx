@@ -60,7 +60,7 @@ export default async function TransformationPage({ params }: LocaleParams) {
         actions={
           <>
             <LinkButton to={href(locale, paths.contact({ intent: "transformation" }))} variant="accent">{en ? "Discuss a transformation scope" : zh("討論轉型範圍", locale)}</LinkButton>
-            <LinkButton to={href(locale, "/workshop")} variant="ghost">{en ? "Leadership workshop" : zh("管理層工作坊", locale)}</LinkButton>
+            <LinkButton to={href(locale, "/seminars")} variant="ghost">{en ? "Leadership workshop" : zh("管理層工作坊", locale)}</LinkButton>
           </>
         }
       />

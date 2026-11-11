@@ -12,9 +12,11 @@ export const repoRoot = path.resolve(here, "..", "..");
 export const notesAllowlistPath = path.join(here, "fixtures/public-notes-allowlist.json");
 export const metadataAllowlistPath = path.join(here, "fixtures/zh-hans-metadata-allowlist.json");
 
-export const NOTE_OCCURRENCES = 179;
-export const HANS_META_PAGES = 20;
-export const HANS_META_FIELDS = 39;
+export const NOTE_OCCURRENCES = 169;
+// t979u: /zh-hans/products/creativemax redirects to /zh-hans/products/aip#creativemax, so its one
+// allowlisted field left the list (20 pages / 39 fields before). Nothing was added.
+export const HANS_META_PAGES = 19;
+export const HANS_META_FIELDS = 38;
 
 const LOCALES = ["en", "zh-hant", "zh-hans"];
 const HTML_LANG = { en: "en", "zh-hant": "zh-Hant-HK", "zh-hans": "zh-Hans" };
@@ -43,7 +45,7 @@ const AMBIGUOUS = new Set("台群准秘伙床里吃岩佣才面干后发余松�
 const convertHans = OpenCC.Converter({ from: "hk", to: "cn" });
 
 /**
- * Markers for a public internal note that is not already one of the 179
+ * Markers for a public internal note that is not already one of the 169
  * allowlisted strings. 待确认問題 / 待確認問題 is ordinary prose ("questions
  * still to be confirmed"), so it is not treated as a note.
  * DRAFT is case-sensitive so ordinary English "draft" stays prose.
@@ -199,7 +201,7 @@ export function prefixlessLocaleNavFailures(html, routeLabel) {
 
 /**
  * Visible text inside <main>, excluding nested nav / script / style / noscript / svg.
- * This is the region the 179 public-note rows were counted in.
+ * This is the region the 169 public-note rows were counted in.
  */
 export function mainText(html) {
   const parts = [];
@@ -353,7 +355,7 @@ export function loadNotesAllowlist(file = notesAllowlistPath) {
   const doc = readJson(file);
   const entries = Array.isArray(doc.entries) ? doc.entries : [];
   const failures = [];
-  if (doc.provenance?.occurrences !== NOTE_OCCURRENCES) failures.push("notes allowlist provenance occurrences != 179");
+  if (doc.provenance?.occurrences !== NOTE_OCCURRENCES) failures.push(`notes allowlist provenance occurrences != ${NOTE_OCCURRENCES}`);
   const total = entries.reduce((sum, entry) => sum + Number(entry.count || 0), 0);
   if (total !== NOTE_OCCURRENCES) failures.push(`notes allowlist sums to ${total} != ${NOTE_OCCURRENCES}`);
   for (const entry of entries) {
@@ -476,8 +478,8 @@ export function loadMetadataAllowlist(file = metadataAllowlistPath) {
   const entries = Array.isArray(doc.entries) ? doc.entries : [];
   const paths = [...new Set(entries.map((entry) => entry.path))];
   const failures = [];
-  if (doc.provenance?.pages !== HANS_META_PAGES) failures.push("metadata allowlist provenance pages != 20");
-  if (doc.provenance?.fields !== HANS_META_FIELDS) failures.push("metadata allowlist provenance fields != 39");
+  if (doc.provenance?.pages !== HANS_META_PAGES) failures.push(`metadata allowlist provenance pages != ${HANS_META_PAGES}`);
+  if (doc.provenance?.fields !== HANS_META_FIELDS) failures.push(`metadata allowlist provenance fields != ${HANS_META_FIELDS}`);
   if (entries.length !== HANS_META_FIELDS) failures.push(`metadata allowlist has ${entries.length} fields != ${HANS_META_FIELDS}`);
   if (paths.length !== HANS_META_PAGES) failures.push(`metadata allowlist has ${paths.length} pages != ${HANS_META_PAGES}`);
   for (const entry of entries) {

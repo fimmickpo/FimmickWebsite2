@@ -102,6 +102,10 @@ export function ChromeBehavior() {
     window.addEventListener("resize", onResize);
     cleanups.push(() => window.removeEventListener("resize", onResize));
     menu?.querySelectorAll<HTMLButtonElement>("button.mm-row").forEach((row) => {
+      // The catalog markup carries an inline toggle for the same click. Two toggles cancel out and
+      // the section never opens, so this listener is the only one once the page is hydrated.
+      row.removeAttribute("onclick");
+      row.onclick = null;
       const onClick = () => {
         const group = row.parentElement;
         if (!group) return;

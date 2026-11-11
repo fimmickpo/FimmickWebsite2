@@ -44,7 +44,7 @@ export default async function CasePage({ params }: SlugParams) {
       <PageHero
         locale={locale}
         photo={casePhotos[c.slug]}
-        crumbs={[{ label: en ? "Case studies" : zh("客戶案例", locale), path: "/case-studies" }, { label: t(c.title, locale) }]}
+        crumbs={[{ label: en ? "Case studies" : zh("客戶案例", locale), path: "/cases" }, { label: t(c.title, locale) }]}
         // With a headline as the H1 the case name moves to the eyebrow; the lead keeps sector and market.
         eyebrow={c.headline ? `${t(caseKindLabel[c.kind], locale)} · ${t(c.title, locale)}` : `${t(caseKindLabel[c.kind], locale)} · ${t(c.sector, locale)} · ${t(c.market, locale)}`}
         title={t(c.headline ?? c.title, locale)}
@@ -119,7 +119,7 @@ export default async function CasePage({ params }: SlugParams) {
       ) : null}
       <section className="section section--tight">
         <div className="container">
-          <Link className="text-link" href={href(locale, "/case-studies")}>← {en ? "Back to the case library" : zh("返回案例庫", locale)}</Link>
+          <Link className="text-link" href={href(locale, "/cases")}>← {en ? "Back to the case library" : zh("返回案例庫", locale)}</Link>
         </div>
       </section>
       <EnquirySection locale={locale} title={en ? "Discuss a similar piece of work" : zh("討論類似的工作", locale)} primary={{ label: t(ui.discussScope, locale), to: contact }} />

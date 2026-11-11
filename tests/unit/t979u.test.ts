@@ -1,0 +1,184 @@
+import { execFileSync } from "node:child_process";
+import { describe, expect, it } from "vitest";
+import { GET } from "@/app/llms.txt/route";
+import { products } from "@/content/products";
+import { knownLocalePaths, publicPages } from "@/lib/pages";
+import { localeMoves, resolveMove } from "@/lib/redirects";
+import { paths } from "@/lib/routes";
+import { v52Catalog, v52Chrome, v52Doc, v52Route } from "@/lib/v52/catalog";
+
+const locales = ["en", "zh-hant", "zh-hans"] as const;
+
+/** Product display names, in the approved order (t981u). */
+const ORDER = [
+  "GEO / AI SEO",
+  "AI Website",
+  "AI Content Studio",
+  "AI Content Calendar",
+  "AI Ad Copilot",
+  "AI Social Listening / Insight Discovery",
+  "AI CRM",
+  "AI Ops",
+  "FIMMICK AI Platform",
+  "AI Buyer OS",
+  "AI SME Solution",
+  "AI Creator Studio",
+];
+const GROUPS = {
+  en: ["Get Found", "Create Content", "Ads &amp; Insight", "Customers &amp; Operations", "Platform", "Concept"],
+  "zh-hant": ["被搜尋", "內容創作", "廣告及洞察", "客戶及營運", "平台", "概念產品"],
+  "zh-hans": ["被搜索", "内容创作", "广告及洞察", "客户及营运", "平台", "概念产品"],
+};
+const plain = (text: string) => text.replace(/ /g, " ").replace(/<[^>]+>/g, "").replace(/\s*→\s*$/, "").trim();
+
+describe("t979u product names, order and groups", () => {
+  it("has applied the catalog script", () => {
+    expect(() => execFileSync("node", ["scripts/v52/t979u-apply.mjs", "--check"], { stdio: "pipe" })).not.toThrow();
+  });
+
+  it("shows no internal AIMax OS name, AISO or Calendly anywhere in the catalog", () => {
+    const text = JSON.stringify(v52Catalog());
+    for (const banned of ["AIMax", "AISO", "aiso-kappa", "Request a demo"]) expect(text).not.toContain(banned);
+    expect(text.toLowerCase()).not.toContain("calendly");
+    expect(products.map((p) => p.name).join("\n")).not.toContain("AIMax");
+  });
+
+  for (const locale of locales) {
+    it(`${locale}: Products menu is grouped and ordered, desktop and mobile`, () => {
+      const header = v52Chrome(locale).header;
+      const desktop = header.slice(header.indexOf('id="dd0"'), header.indexOf('<div class="dd-foot">'));
+      expect([...desktop.matchAll(/class="dd-title" lang="en">([^<]+)</g)].map((m) => plain(m[1]))).toEqual(ORDER);
+      expect([...desktop.matchAll(/<p class="dd-ghead">([^<]+)<\/p>/g)].map((m) => m[1])).toEqual(GROUPS[locale]);
+      const mobile = header.slice(header.indexOf('id="mms0"'), header.indexOf("</ul>", header.indexOf('id="mms0"')));
+      expect([...mobile.matchAll(/<li class="mm-note">([^<]+)<\/li>/g)].map((m) => m[1])).toEqual(GROUPS[locale]);
+      const rows = [...mobile.matchAll(/<li><a href="[^"]+">([\s\S]*?)<\/a><\/li>/g)].map((m) => plain(m[1].split(/<span|<br/)[0]));
+      expect(rows.slice(0, ORDER.length)).toEqual(ORDER);
+      // Concept stays Concept; nothing launched is tagged Concept.
+      const concept = desktop.slice(desktop.lastIndexOf('<p class="dd-ghead">'));
+      expect(concept.match(/tag-concept/g)).toHaveLength(3);
+      expect(desktop.slice(0, desktop.lastIndexOf('<p class="dd-ghead">'))).not.toContain("tag-concept");
+      expect(header).not.toMatch(/whatsapp-aigc/i);
+      expect((header.match(/class="nav-link"/g) || []).length).toBe(5);
+    });
+
+    it(`${locale}: /products overview uses the same groups and order`, () => {
+      const main = v52Doc(locale, "products").main;
+      expect([...main.matchAll(/<h2 class="who-ghead">([^<]+)<\/h2>/g)].map((m) => m[1])).toEqual(GROUPS[locale]);
+      const names = [...main.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
+      expect(names).toEqual(ORDER);
+      const concept = main.slice(main.indexOf('id="concept"'));
+      expect(concept.match(/<article class="pcard pcard-concept"/g)).toHaveLength(3);
+      expect(main.slice(0, main.indexOf('id="concept"'))).not.toContain("pcard-concept");
+      // Overview anchors stay, so the menu links to Ad Copilot and Content Calendar still land.
+      for (const id of ["ai-ad-copilot", "ai-content-calendar", "ai-buyer-os", "ai-sme-solution", "ai-creator-studio"]) expect(main).toContain(`id="${id}"`);
+    });
+  }
+
+  it("keeps the AI Ad Copilot claim boundary", () => {
+    const main = v52Doc("en", "products").main;
+    const card = main.slice(main.indexOf('id="ai-ad-copilot"'), main.indexOf("</article>", main.indexOf('id="ai-ad-copilot"')));
+    expect(card).toContain("Google Ads weekly reports");
+    expect(card).toContain("the tool does not automatically create, change or publish ads");
+    expect(card).not.toMatch(/Meta|Facebook/);
+  });
+
+  it("zh-Hans footer carries the tagline and brand line the zh-Hans home hero publishes", () => {
+    const footer = v52Chrome("zh-hans").footer;
+    expect(footer).toContain("<p>FIMMICK。为 AI 时代而设的 AI 方案。</p>");
+    expect(footer).toContain('<p class="brandline">AI 负责准备，决定权在您的团队。</p>');
+    expect(v52Doc("zh-hans", "home").main.replace(/<[^>]+>/g, "")).toContain("AI 负责准备，决定权在您的团队。");
+  });
+});
+
+describe("t979u D13 routes", () => {
+  it("serves the canonical product slugs and lists them in the sitemap", () => {
+    expect(paths.product("website-cms")).toBe("/products/ai-website");
+    expect(paths.product("customer-ops")).toBe("/products/crm-ops");
+    expect(paths.product("aiso")).toBe("/products/geo");
+    expect(paths.product("creativemax")).toBe("/products/aip#creativemax");
+    expect(v52Route("products/ai-website")).toBe("/products/ai-website");
+    expect(v52Route("products/crm-ops")).toBe("/products/crm-ops");
+    const known = new Set(knownLocalePaths());
+    for (const locale of locales) {
+      for (const path of ["/products/geo", "/products/ai-website", "/products/social-listening", "/products/aip", "/products/crm-ops", "/products/property-tools", "/cases", "/seminars", "/events"]) {
+        expect(known.has(`/${locale}${path}`), `${locale}${path}`).toBe(true);
+      }
+    }
+    expect(publicPages().every((page) => !page.path.includes("#"))).toBe(true);
+  });
+
+  it("redirects every old slug in one hop and keeps none of them as a page", () => {
+    const map: [string, string][] = [
+      ["/products/aiso", "/products/geo"],
+      ["/products/website-cms", "/products/ai-website"],
+      ["/products/creativemax", "/products/aip#creativemax"],
+      ["/products/customer-ops", "/products/crm-ops"],
+      ["/case-studies", "/cases"],
+      ["/cases-and-demos", "/cases"],
+      ["/workshop", "/seminars"],
+      ["/ai-workshop", "/seminars"],
+      ["/services/ai-training", "/seminars"],
+    ];
+    const known = new Set(knownLocalePaths());
+    const targets = new Set(localeMoves.filter((move) => !move.gone).map((move) => move.from));
+    for (const [from, to] of map) {
+      expect(resolveMove(from), from).toBe(to);
+      expect(targets.has(to.split("#")[0]), `${to} must not redirect again`).toBe(false);
+      for (const locale of locales) expect(known.has(`/${locale}${from}`), `${locale}${from}`).toBe(false);
+    }
+  });
+
+  it("does not redirect the events archive, the platform pages or individual case studies", () => {
+    const moved = localeMoves.map((move) => move.from);
+    for (const path of ["/events", "/platform", "/platform/pricing", "/knowledge-hub", "/industries", "/functions", "/fimmick-ecosystem", "/resources"]) {
+      expect(moved, path).not.toContain(path);
+    }
+    expect(resolveMove("/case-studies/real-estate-sales-follow-up")).toBe("/case-studies/real-estate-sales-follow-up");
+  });
+
+  it("links nothing in the catalog to an old slug", () => {
+    const text = JSON.stringify(v52Catalog());
+    for (const locale of locales) {
+      for (const old of ["/products/website-cms", "/products/customer-ops", "/products/creativemax", "/services/ai-training", "/case-studies", "/cases-and-demos", "/workshop"]) {
+        expect(text).not.toContain(`\\"/${locale}${old}\\"`);
+      }
+    }
+  });
+});
+
+describe("t979u llms.txt", () => {
+  it("lists the products by display name, in order, on current paths", async () => {
+    const body = await (await GET(new Request("https://www.fimmick.com/llms.txt", { headers: { host: "www.fimmick.com" } }))).text();
+    const section = body.slice(body.indexOf("## Products"), body.indexOf("## Industries"));
+    expect([...section.matchAll(/^- \[([^\]]+)\]/gm)].map((m) => m[1]).slice(0, ORDER.length)).toEqual(ORDER);
+    expect(section.split("\n").filter((line) => line && !line.startsWith("-") && !line.startsWith("#"))).toEqual(["Get Found", "Create Content", "Ads & Insight", "Customers & Operations", "Platform", "Concept"]);
+    for (const banned of ["AIMax", "AISO", "/products/customer-ops", "/products/website-cms", "/fimmick-ecosystem/aip", "/case-studies", "/zh-hant/events", "alendly"]) expect(body).not.toContain(banned);
+    expect(body).toContain("AI Solutions for the AI Age");
+    expect(body).not.toMatch(/[$€£]\s?\d|HK\$|\/month/);
+  });
+});
+
+describe("t979u Content File metadata (9 Nov 2026)", () => {
+  it("uses the Content File titles and descriptions, verbatim", () => {
+    expect(v52Doc("en", "products").title).toBe("Products — Pick the job. We bring the AI product. ｜ FIMMICK");
+    expect(v52Doc("en", "solutions").title).toBe("Solutions — Who this is for ｜ FIMMICK");
+    expect(v52Doc("zh-hant", "solutions").title).toBe("方案——適用對象｜FIMMICK");
+    expect(v52Doc("en", "solutions").description).toBe("Illustrative scenarios showing how FIMMICK products could fit industries and teams. Not client cases: no clients named, no figures given.");
+    expect(v52Doc("zh-hant", "solutions").description).toBe("以示意情境說明 FIMMICK 產品可如何配合不同行業與團隊。並非客戶案例：不具名，亦不列數字。");
+    expect(v52Doc("en", "products/geo").description).toBe("Our free GEO scan checks how ready your site is for AI search: 20 checks, a score out of 100 and a letter grade, plus your top 3 fixes. We pair GEO with SEO.");
+    expect(v52Doc("zh-hant", "products/geo").description).toBe("我們的免費 GEO 體檢檢查網站對 AI 搜尋的就緒程度：20 項檢查、100 分評分及等級，並列出首三項修正。我們將 GEO 與 SEO 結合。");
+    expect(v52Doc("en", "seminars").title).toBe("Free seminars — Coming soon ｜ FIMMICK");
+    expect(v52Doc("zh-hant", "seminars").title).toBe("免費講座——即將公布｜FIMMICK");
+  });
+
+  it("gives Seminars the Content File heading and keeps it Coming soon with nothing to register for", () => {
+    const en = v52Doc("en", "seminars").main;
+    const hant = v52Doc("zh-hant", "seminars").main;
+    expect(en).toContain("<h1 class=\"scan-h1\">Learn it live — free, practical AI-search seminars.</h1>");
+    expect(hant).toContain("<h1 class=\"scan-h1\">現場學習：免費 AI 搜尋實務講座。</h1>");
+    expect(en).toContain('<span class="tag tag-soon">Coming soon</span>');
+    expect(hant).toContain('<span class="tag tag-soon">即將公布</span>');
+    expect(en).toContain("No sessions are open for registration.");
+    for (const main of [en, hant]) expect(main).not.toMatch(/<form|FUJIFILM|calendly/i);
+  });
+});

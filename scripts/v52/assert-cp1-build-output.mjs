@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build-output gates for CP1: locale nav on every emitted page, the 179 public
+ * Build-output gates for CP1: locale nav on every emitted page, the 169 public
  * notes, and the 20-page zh-hans metadata baseline.
  *
  *   node scripts/v52/assert-cp1-build-output.mjs --expect=production

@@ -60,10 +60,12 @@ describe("catalogue scope (master instruction §4, §8)", () => {
   });
 
   it("uses the approved public product names and keeps WhatsApp AIGC off public lists", () => {
-    expect(products.find((p) => p.id === "aiso")?.name).toBe("FIMMICK GEOAIMax OS");
-    expect(productMenuLabel("aiso")).toBe("GEO");
-    expect(products.find((p) => p.id === "social-listening")?.name).toBe("FIMMICK InsightAIMax OS (Social Listening)");
-    expect(products.find((p) => p.id === "creativemax")?.name).toBe("FIMMICK CreativeAIMax OS");
+    expect(products.find((p) => p.id === "aiso")?.name).toBe("GEO / AI SEO");
+    expect(productMenuLabel("aiso")).toBe("GEO / AI SEO");
+    expect(products.find((p) => p.id === "social-listening")?.name).toBe("AI Social Listening / Insight Discovery");
+    expect(products.find((p) => p.id === "creativemax")?.name).toBe("AI Content Studio");
+    expect(products.find((p) => p.id === "customer-ops")?.name).toBe("AI CRM");
+    expect(products.find((p) => p.id === "website-cms")?.name).toBe("AI Website");
     expect(isPromotedProduct("whatsapp-aigc")).toBe(false);
     expect(promotedProducts.map((p) => p.id)).toEqual(["social-listening", "aiso", "creativemax", "customer-ops", "website-cms"]);
     const visible = [
@@ -71,15 +73,16 @@ describe("catalogue scope (master instruction §4, §8)", () => {
       ...pillars.flatMap((p) => p.groups.flatMap((g) => g.links.map((l) => l.label.en))),
     ].join("\n");
     expect(visible).not.toMatch(/AISO/);
+    expect(visible).not.toContain("AIMax");
     expect(visible).not.toContain("WhatsApp AIGC");
     expect(visible).not.toContain("FIMMICK AIP");
     expect(visible).not.toContain("CreativeMax");
     expect(pillars.find((p) => p.id === "platform")?.groups.find((g) => g.heading.en === "Products")?.links.map((l) => l.label.en)).toEqual([
-      "FIMMICK InsightAIMax OS (Social Listening)",
-      "GEO",
-      "FIMMICK CreativeAIMax OS",
-      "Customer Ops",
-      "Website / CMS",
+      "AI Social Listening / Insight Discovery",
+      "GEO / AI SEO",
+      "AI Content Studio",
+      "AI CRM",
+      "AI Website",
       "All products",
     ]);
   });

@@ -27,15 +27,15 @@ describe("v5.2 public catalog", () => {
     expect(v52Chrome("zh-hans").header).toContain("预约 20 分钟咨询");
   });
 
-  it("shows t713s3446 product names and not the retired t721u labels", () => {
+  it("shows the product display names (t981u) and not the internal AIMax OS names", () => {
     const home = v52Doc("en", "home").main;
-    expect(home).toContain("FIMMICK GEOAIMax OS");
+    expect(home).toContain("GEO / AI SEO");
     expect(home).toContain("FIMMICK AI Platform");
-    expect(home).toContain("FIMMICK CreativeAIMax OS");
-    expect(home).toContain("FIMMICK InsightAIMax OS");
-    expect(home).not.toContain("GEO / AI SEO");
+    expect(home).toContain("AI Content Studio");
+    expect(home).toContain("AI Social Listening / Insight Discovery");
+    expect(home).toContain("AI Website");
+    expect(home).not.toContain("AIMax");
     expect(home).toContain("Email business@fimmick.com to discuss AI Content Studio and your project requirements.");
-    expect(home).not.toContain("AI Social Listening / Insight Discovery");
     expect(home).toContain("Public-source scope is assessed per project");
     expect(home).toContain("does not automatically create, change or publish ads");
   });

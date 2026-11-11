@@ -12,7 +12,7 @@ const pages = [
   "/en", "/zh-hant", "/zh-hans", "/en/platform", "/en/services", "/en/solutions/content-production", "/en/industries",
   "/en/case-studies/real-estate-sales-follow-up", "/en/contact", "/en/knowledge-hub/4-types-of-crm-system", "/en/about/team",
   "/en/nonexistent", "/zh-hant/platform/nope", "/en/resources/videos", "/zh-hant/contact",
-  "/en/case-studies", "/en/resources", "/en/fimmick-ecosystem", "/zh-hant/services/digitalmarketing",
+  "/en/cases", "/en/resources", "/en/fimmick-ecosystem", "/zh-hant/services/digitalmarketing",
   "/en/products", "/en/functions", "/zh-hant/services",
   "/zh-hant/knowledge-hub/category/Content%20Marketing", "/zh-hant/knowledge-hub/creative-video-questions",
   // Phase 8.2: the static hub pages and a filtered view rendered by the browser island.
