@@ -84,7 +84,19 @@ jobs:
           wait $SERVER || true
           pkill -f "next start" || true
           for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:3100/en || break; sleep 1; done
+      # 11 Nov 2026: azure.archive.ubuntu.com timed out on every package (20 s each), so
+      # `--with-deps` ran until the 40-minute job limit in three runs. Use the main Ubuntu
+      # archive, short apt timeouts with retries, and a step limit, so a mirror outage fails
+      # this step quickly instead of the whole job.
+      - name: Use the main Ubuntu archive for browser OS packages
+        run: |
+          for f in /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list; do
+            if [ -f "$f" ]; then sudo sed -i 's|http://azure.archive.ubuntu.com/ubuntu|http://archive.ubuntu.com/ubuntu|g' "$f"; fi
+          done
+          printf 'Acquire::Retries "3";\nAcquire::http::Timeout "15";\n' | sudo tee /etc/apt/apt.conf.d/99-ci-network
+          grep -rh "^URIs:\|^deb " /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null | sort -u
       - name: Install browsers
+        timeout-minutes: 15
         run: npx playwright install --with-deps chromium firefox webkit
       # Chromium runs every spec (axe, cascade, craft …); Firefox, WebKit, iPhone 14 and iPad landscape
       # run the smoke set (playwright.config.ts).
