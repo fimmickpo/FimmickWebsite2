@@ -3,6 +3,7 @@ import eventsJson from "@/content/legacy/events.json";
 import { explainerVideo, guides, workshopResource } from "@/content/resources";
 import type { ResourceFormat, ResourceTopic } from "@/content/types";
 import { t, type LegacyLocale, type Locale } from "./i18n";
+import { KNOWLEDGE_PAGE_SIZE, listedIn, pageCountFor } from "./knowledge-paging";
 import { filterRows, type ResourceFilter } from "./resource-filter";
 
 export { PAGE_SIZE, type ResourceFilter } from "./resource-filter";
@@ -72,12 +73,10 @@ export function contentLang(contentLanguage: string, locale: LegacyLocale): stri
   return tag && tag !== tags[locale] ? tag : undefined;
 }
 
-/** Knowledge Hub listing: articles per page, the list a locale shows, and its page count. */
-export const KNOWLEDGE_PAGE_SIZE = 18;
-export const knowledgeArticles = (locale: LegacyLocale) =>
-  // English lists only genuinely English articles (8.1.1); Chinese ones list under zh-hant.
-  articleIndex.filter((a) => (locale === "en" ? hasEnglish(a) : locale === "zh-hans" ? a.locales["zh-hans"] : a.locales[locale] || a.locales.en));
-export const knowledgePageCount = (locale: LegacyLocale) => Math.max(1, Math.ceil(knowledgeArticles(locale).length / KNOWLEDGE_PAGE_SIZE));
+/** Knowledge Hub listing: articles per page, the list a locale shows, and its page count (lib/knowledge-paging.ts). */
+export { KNOWLEDGE_PAGE_SIZE };
+export const knowledgeArticles = (locale: LegacyLocale) => articleIndex.filter((a) => listedIn(a, locale));
+export const knowledgePageCount = (locale: LegacyLocale) => pageCountFor(articleIndex, locale);
 
 export function eventIsoDate(display: string): string {
   const months = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];

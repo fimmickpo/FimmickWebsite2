@@ -104,7 +104,7 @@ export default async function EventPage({ params }: SlugParams) {
           </div>
         </div>
       </article>
-      <EnquirySection locale={locale} title={en ? "Interested in a similar session?" : zh("對類似活動有興趣？", locale)} primary={{ label: en ? "Ask about events" : zh("查詢活動", locale), to: "/contact?intent=event" }} secondary={{ label: en ? "Leadership workshop" : zh("管理層工作坊", locale), to: "/workshop" }} />
+      <EnquirySection locale={locale} title={en ? "Interested in a similar session?" : zh("對類似活動有興趣？", locale)} primary={{ label: en ? "Ask about events" : zh("查詢活動", locale), to: "/contact?intent=event" }} secondary={{ label: en ? "Join a seminar" : zh("報名講座", locale), to: "/seminars" }} />
     </>
   );
 }

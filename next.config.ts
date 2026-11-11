@@ -3,15 +3,36 @@ import { join } from "node:path";
 import type { NextConfig } from "next";
 import { assertKhPinPayload } from "@/scripts/v52/generate-kh-hans-pins.mjs";
 import { localeMoves } from "./lib/redirects";
+import { pageCountFor } from "./lib/knowledge-paging";
 
 assertKhPinPayload();
 
-/** Knowledge-hub articles whose "en" record is Chinese text: they live under zh-hant (8.1.1). */
-const chineseArticles = (
-  JSON.parse(readFileSync(join(process.cwd(), "content", "legacy", "article-index.json"), "utf8")) as { slug: string; locales: { en?: { contentLanguage: string } } }[]
-)
-  .filter((a) => a.locales.en && a.locales.en.contentLanguage !== "en")
+/**
+ * Knowledge-hub articles with no English page: their "en" record is Chinese text (8.1.1), or there is
+ * no "en" record at all. Either way they live under zh-hant, so /en/knowledge-hub/<slug> (which the
+ * language switch links to) goes there instead of answering 404.
+ */
+const articleIndex = JSON.parse(readFileSync(join(process.cwd(), "content", "legacy", "article-index.json"), "utf8")) as {
+  slug: string;
+  locales: { en?: { contentLanguage: string }; "zh-hant"?: unknown; "zh-hans"?: unknown };
+}[];
+const chineseArticles = articleIndex
+  .filter((a) => a.locales["zh-hant"] && (!a.locales.en || a.locales.en.contentLanguage !== "en"))
   .map((a) => a.slug);
+
+/**
+ * Knowledge Hub page numbers that exist in another locale but not this one (English has fewer
+ * pages). The language switch links to the same page number, so those go to the locale's hub.
+ */
+const knowledgeLocales = ["en", "zh-hant", "zh-hans"] as const;
+const maxKnowledgePage = Math.max(...knowledgeLocales.map((l) => pageCountFor(articleIndex, l)));
+const missingKnowledgePages = knowledgeLocales.flatMap((locale) => {
+  const pages: { source: string; destination: string; permanent: true }[] = [];
+  for (let n = pageCountFor(articleIndex, locale) + 1; n <= maxKnowledgePage; n += 1) {
+    pages.push({ source: `/${locale}/knowledge-hub/page/${n}`, destination: `/${locale}/knowledge-hub`, permanent: true });
+  }
+  return pages;
+});
 /** Moved pages; the two retired case studies answer 410 from their own route instead. */
 const moved = localeMoves.filter((move) => !move.gone);
 
@@ -89,6 +110,7 @@ const nextConfig: NextConfig = {
       { source: "/:locale(en|zh-hant|zh-hans)/knowledge-hub", has: [{ type: "query", key: "page", value: "(?<page>[2-9]|[1-9]\\d+)" }], destination: "/:locale/knowledge-hub/page/:page", permanent: true },
       { source: "/knowledge-hub", has: [{ type: "query", key: "page", value: "(?<page>[2-9]|[1-9]\\d+)" }], destination: "/en/knowledge-hub/page/:page", permanent: true },
       { source: "/:locale(en|zh-hant|zh-hans)/knowledge-hub/page/1", destination: "/:locale/knowledge-hub", permanent: true },
+      ...missingKnowledgePages,
       // Reference-site Traditional Chinese prefix → production convention.
       { source: "/zh-hk", destination: "/zh-hant", permanent: true },
       { source: "/zh-hk/:path*", destination: "/zh-hant/:path*", permanent: true },
