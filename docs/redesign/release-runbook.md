@@ -34,7 +34,7 @@ All on a local build of the branch head unless marked CI.
 | Metadata audit | every page has a title (≤ 70 characters on core pages), a description, an og:image, one `h1`; every `img` has `alt`; no meta description carries a 待確認 note or an image placeholder |
 | Brand and claims grep on built HTML | 0 pages with AIMax, AISO, aiso-kappa, Calendly, "Request a demo", "auto-publish"; no prices on `/platform/pricing`; WhatsApp AIGC not in header, mobile menu or footer |
 
-**CI note.** The `main` run after #28 ([43048357473](https://github.com/fimmickpo/FimmickWebsite2/actions/runs/43048357473)) was cancelled at the 40-minute job limit while installing Playwright browsers. Every code step before that passed. Re-run it, or rely on the next PR run, before go-live; Playwright and Lighthouse must be green on the commit that ships.
+**CI note.** On 11 Nov the "Install browsers" step hung on a dead Ubuntu mirror (the `main` run after #28, [43048357473](https://github.com/fimmickpo/FimmickWebsite2/actions/runs/43048357473), hit the 40-minute limit). Fixed in #29 (`eff84e4`): run [43064434621](https://github.com/fimmickpo/FimmickWebsite2/actions/runs/43064434621) passed every step, including Playwright on all five projects and the Lighthouse gate. Playwright and Lighthouse must be green on the commit that ships.
 
 ## Decisions before go-live (owner)
 

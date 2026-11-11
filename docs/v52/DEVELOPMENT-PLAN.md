@@ -14,7 +14,7 @@
 - 簡中全站審閱（G6）
 
 **工程方面可以即時做：**
-- 修復 CI 安裝瀏覽器時卡住的問題（E1，需要您同意修改 CI 設定）
+- 修復 CI 安裝瀏覽器時卡住的問題（E1，已獲您批准並完成）
 - 把分析的主要轉換事件由已移除的表格改為電郵點擊（E2）
 - 清理已不再使用的舊程式碼（E3）
 
@@ -98,7 +98,7 @@ Process: approved Tess files or t839 fragments go into the catalog through an ap
 
 | ID | Item | Why | Size |
 |---|---|---|---|
-| E1 | **CI: stop "Install browsers" hanging.** `npx playwright install --with-deps chromium firefox webkit` downloads about 100 Ubuntu packages; on 11 Nov every download from `azure.archive.ubuntu.com` timed out after 20 s, and three runs in a row stalled on this step (the `main` run after #28 hit the 40-minute job limit). Option 1: run the job in the Playwright image (`mcr.microsoft.com/playwright:v1.63.0-noble`, already holding the browsers and OS packages). Option 2: give the install step its own `timeout-minutes` and retry with `apt-get` mirror retries. **Needs Willy's OK: it edits `.github/workflows/ci.yml`.** | Without it no PR can show green Playwright and Lighthouse | S |
+| E1 | **Done (#29, `eff84e4`, approved by Willy 11 Nov).** "Install browsers" hung because every package from `azure.archive.ubuntu.com` timed out. CI now points apt at `archive.ubuntu.com` with retries and a 15 s timeout, and the install step has its own 15-minute limit. The first run after the change passed every step in about 12 minutes ([43064434621](https://github.com/fimmickpo/FimmickWebsite2/actions/runs/43064434621)). If the main archive ever fails too, move the job into the Playwright image (`mcr.microsoft.com/playwright:v1.63.0-noble`). | No PR could show green Playwright and Lighthouse | — |
 | E2 | **Analytics: the key event no longer exists.** `docs/analytics.md` names `enquiry_accepted` (the old form) as the conversion. Every CTA is now a mailto link, tracked as `outbound_clicked` with `kind: email`. Update the doc and the GTM setup so the email click is the key event, and add a `placement` check for the header, hero and sticky-bar CTAs. | Otherwise go-live has no conversion signal | S |
 | E3 | **Remove unused code.** Nothing renders `components/shell/SiteHeader.tsx`, `SiteFooter.tsx`, `components/forms/ContactForm.tsx` or `components/home/sections.tsx`; nothing posts to `app/api/enquiries`. `content/nav.ts` pillars are used only by the unused footer and a contract test. Remove them with their tests (`tests/unit/footer.test.ts`, `tests/unit/enquiries.test.ts`, the API case in `tests/e2e/site.spec.ts`) and the analytics rows that refer to the form. | Smaller surface; old names and links cannot resurface | M |
 | E4 | **One path for copy changes.** Public copy lives in `content/v52/catalog.json`, edited by scripts (`prepare.mjs`, `t839-apply.mjs`, `t979u-apply.mjs`). Keep that pattern: one idempotent apply script per approved batch, with a `--check` mode a unit test runs, asserting legal bodies and the hero are untouched. Longer term, map Content File slots to catalog locations in one table so a new Content File version can be diffed against the site automatically. | Copy changes stay verbatim and reviewable | M (the table) |
@@ -117,7 +117,7 @@ Process: approved Tess files or t839 fragments go into the catalog through an ap
 
 ## 4. Sequencing
 
-1. **Now:** review and merge #29 (Willy). Fix E1 so CI is trustworthy again.
+1. **Now:** review and merge #29 (Willy). E1 is done, so CI is trustworthy again.
 2. **Before go-live:** B1–B8 as approvals arrive; E2 and E5; then A1–A2 by the runbook.
 3. **Go-live:** runbook procedure and smoke tests.
 4. **After:** A3, F1–F3, C1–C6, D1–D4, E3, E4, E6–E8.
