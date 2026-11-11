@@ -5,7 +5,7 @@
     "pages": 19,
     "fields": 38,
     "detector": "OpenCC hk to cn. A character counts as Traditional only when conversion changes it. Ambiguous characters are excluded: 台群准秘伙床里吃岩佣才面干后发余松致云冲谷注周游志制系于御采丑卷.",
-    "entriesSha256": "318a71a7c681710eb1a9c0ea791b94c16edadb83cb034e8d5b8df184edd37a88",
+    "entriesSha256": "cadac34dec0994b33081061eb74b805c2c062d9a7e2b7e551dd2ffd8b689c6ac",
     "paths": [
       "/zh-hans",
       "/zh-hans/about",
@@ -168,7 +168,7 @@
     {
       "path": "/zh-hans/products/property-tools",
       "field": "meta_desc",
-      "value": "AI Ops——由盤源到海報｜FIMMICK. Products · AI Ops 已推出 待確認：new-client availability Property tools AI Ops 运营范围内的 Property tools——跟进工作，审核决策。"
+      "value": "AI Ops——由盤源到海報｜FIMMICK. Products · AI Ops 已推出 Property tools AI Ops 运营范围内的 Property tools——跟进工作，审核决策。 在 AI Ops 的运营服务范围内，梳理地产团队需要跟进的工作，以及必须由人员审核的决策。"
     },
     {
       "path": "/zh-hans/products/social-listening",
