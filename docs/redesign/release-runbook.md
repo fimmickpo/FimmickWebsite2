@@ -1,6 +1,6 @@
 # Release runbook: v5.2 site go-live
 
-**Status (11 Nov 2026): code ready for review; not released.** No DNS, domain, Vercel project or environment setting has been changed by this work. Go-live needs Willy's own approval (an agent or PM relay is not approval). The decisions that remain are in "Decisions before go-live" below; none of them is a code change that is waiting on engineering.
+**Status (11 Nov 2026): code ready for review; not released.** No DNS, domain, Vercel project or environment setting has been changed by this work. Go-live needs Willy's own approval (an agent or PM relay is not approval). The decisions that remain are in "Decisions before go-live" below; none of them is a code change that is waiting on engineering. The wider plan for further development is [`docs/v52/DEVELOPMENT-PLAN.md`](../v52/DEVELOPMENT-PLAN.md).
 
 Replaces the 8 Oct 2026 runbook, which described the pre-v5.2 site (Calendly booking, enquiry form, "Discuss" availability).
 
@@ -50,7 +50,7 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 | G6 | **zh-Hans review:** Solutions and Services menu labels, several page bodies (`/solutions/management`, `/seminars`, `/data-deletion`, service detail pages, legal) and Traditional document titles have no approved Simplified source | English or Traditional text, marked; listed in `docs/next-stage-t839s3994/COPY-GAPS.md` |
 | G7 | **Routes:** `/events` → `/seminars`, and `/platform`, `/platform/pricing` | kept: English events archive and the platform pages stay reachable, outside the five-item nav |
 | G8 | **Footer and contact:** group entity links; whether to keep the public phone number (+852 3622 5388) | group names without links; phone shown as before |
-| G9 | **Workshops:** the Resources page still lists "AI Transformation Workshop for leadership teams" (on request), which now opens Seminars ("Coming soon") because `/workshop` redirects there (D13) | card kept; buttons elsewhere say "Join a seminar" |
+| G9 | ~~**Workshops**~~ **Decided 11 Nov 2026 (Willy): keep the Seminars page** as the destination for workshops and training | `/workshop`, `/ai-workshop` and `/services/ai-training` redirect to Seminars; the Resources workshop card links there; buttons say "Join a seminar" |
 | G10 | **Hero secondary CTA:** `/scan` or `#scan` | `/scan` |
 
 ## Environment variables
