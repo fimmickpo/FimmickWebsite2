@@ -1,64 +1,89 @@
-# Release runbook and blockers
+# Release runbook: v5.2 site go-live
 
-**Status: ready for cutover on the code side (8 Oct 2026); not released.** No DNS, domain or production setting has been changed. The cutover needs the owner of the Vercel account that serves www.fimmick.com (B1).
+**Status (11 Nov 2026): code ready for review; not released.** No DNS, domain, Vercel project or environment setting has been changed by this work. Go-live needs Willy's own approval (an agent or PM relay is not approval). The decisions that remain are in "Decisions before go-live" below; none of them is a code change that is waiting on engineering.
 
-## Readiness check (8 Oct 2026, main@fcc2ac6)
+Replaces the 8 Oct 2026 runbook, which described the pre-v5.2 site (Calendly booking, enquiry form, "Discuss" availability).
+
+## Where things are
+
+| Item | State (11 Nov 2026) | Source |
+|---|---|---|
+| Repository | `fimmickpo/FimmickWebsite2`, default branch `main` | git remote |
+| `main` | `7d45188`, the merge of [#28](https://github.com/fimmickpo/FimmickWebsite2/pull/28) (product names and groups, D13 routes, Content File titles, mobile menu and overflow fixes) | git |
+| Open work | [#29](https://github.com/fimmickpo/FimmickWebsite2/pull/29): hero font as real WOFF2, `llms.txt` from published copy, this runbook and the rollout audit fixes | GitHub |
+| Preview | Vercel project `fimmick-website2` (team `fimmick`). Every push builds a branch preview; merges to `main` have auto-deployed to the orcin preview, `fimmick-website2-orcin.vercel.app`. Previews are `noindex`. | Vercel bot on #28 / #29; t979u brief |
+| www.fimmick.com | A different, older site (Calendly, no mailto CTA), on a Vercel project outside this repo's flow. | t979u brief, checked 11 Nov 2026; not re-probed from the build environment |
+| Canonical host | Every page, the sitemap and `llms.txt` already name `https://www.fimmick.com` (`NEXT_PUBLIC_CANONICAL_ORIGIN`, default). | `lib/env.ts` |
+
+## Readiness check (11 Nov 2026, branch of #29)
+
+All on a local build of the branch head unless marked CI.
 
 | Check | Result |
-| --- | --- |
-| Production-scope build (`SITE_ENV=production`, `NEXT_PUBLIC_GTM_ID` set) and `scripts/award-2/assert-production-build.mjs` | Pass: robots allows crawling with a sitemap, 1,361 prerendered pages without `noindex`, no `X-Robots-Tag` rule, self-canonicals on /en, /zh-hant and /zh-hans; the GTM container appears once. |
-| `scripts/migration/verify-routes.mjs` against that build (every production and reference URL) | 1,268 URLs: 1,015 direct 200, 251 one-hop 308, `/` → `/en` (307, language), `/en/launch-plan` retired (404); 0 redirect chains. |
-| Vercel production deployment of `fimmick-website2` | `dpl_6BmTrgDvyjwxtDBj8ujdrQoHBhp1` (fcc2ac6), READY. On Vercel, `/en/workforce/cx` serves `/en/functions/cx` with canonical `https://www.fimmick.com/en/functions/cx`; the review build answers `Disallow: /` and `noindex`, as it should. |
-| Environment of `fimmick-website2` | `ENQUIRY_FORWARD_URL` on Production only. `SITE_ENV` and `NEXT_PUBLIC_GTM_ID` are deliberately **not** set yet: set before cutover, they would make the `*.vercel.app` copy indexable beside the live site. They are set at release step 2, before the production build. |
-| Current production | www.fimmick.com is served by Vercel (`sin1`; A 216.150.1.129 and 216.150.16.129); `fimmick.com` answers 308 → `https://www.fimmick.com/`. Neither the domain nor its project is in team `ynwaforevers-projects`. |
+|---|---|
+| `npm run typecheck`, `npm run lint`, `npm test` | pass (lint: 0 errors, the 5 existing warnings) |
+| Production build (`SITE_ENV=production`) + `scripts/award-2/assert-production-build.mjs` | pass: 1,385 prerendered pages without `noindex`, robots allows crawling, no `X-Robots-Tag` rule, self-canonicals in all three locales |
+| Review build + `scripts/v52/assert-review-build.mjs` | pass: robots disallow, `X-Robots-Tag` set, every page `noindex` |
+| `assert-cp1-build-output.mjs` (both builds) | pass: same-route EN/繁/简 nav on every locale page, 169 public notes match the allowlist, expected routes exact |
+| `assert-known-baseline.mjs --part=html` and `run-locale-404.mjs` | pass: 845 inventory rows, 7 raw 404 probes |
+| `scripts/i18n/check-hans.mjs` | pass: no unmarked Traditional text on zh-Hans pages |
+| Playwright, Chromium (every spec incl. axe) | pass. Firefox, WebKit, iPhone 14 and iPad run in CI |
+| Lighthouse mobile `/en` | median 93 of 5 locally (CI baseline 76, floor 74) |
+| `scripts/migration/verify-routes.mjs` (every production and reference URL) | 1,268 URLs: 1,000 direct 200, 266 one-hop 308, `/` → `/en` 307, one retired 404; **0 redirect chains** |
+| Link audit (every internal link, canonical, hreflang alternate and sitemap entry on every built page) | 0 links to a 404; 0 canonical, alternate or sitemap entries that fail. Remaining 308s are one-hop: the language switch on Chinese-only Knowledge Hub articles (by design, 8.1.1) |
+| Metadata audit | every page has a title (≤ 70 characters on core pages), a description, an og:image, one `h1`; every `img` has `alt`; no meta description carries a 待確認 note or an image placeholder |
+| Brand and claims grep on built HTML | 0 pages with AIMax, AISO, aiso-kappa, Calendly, "Request a demo", "auto-publish"; no prices on `/platform/pricing`; WhatsApp AIGC not in header, mobile menu or footer |
 
-## Blockers (must be resolved before cutover)
+**CI note.** The `main` run after #28 ([43048357473](https://github.com/fimmickpo/FimmickWebsite2/actions/runs/43048357473)) was cancelled at the 40-minute job limit while installing Playwright browsers. Every code step before that passed. Re-run it, or rely on the next PR run, before go-live; Playwright and Lighthouse must be green on the commit that ships.
 
-| # | Missing | Why it matters | Ready now | Action needed |
-|---|---|---|---|---|
-| B1 | **Production project mapping.** Production is served by Vercel from an account outside `ynwaforevers-projects` (checked 8 Oct 2026: `fimmick.com` is not among this team's domains or projects). This repo deploys to `fimmick-website2` in `ynwaforevers-projects` (previews on every push; production deployments from `main` on its own `*.vercel.app` URL). | A GitHub push does not update the domain; cutover needs the right project. | The Next.js 16 app builds, and all routes and redirects are verified locally. | The owner of the production Vercel account chooses one: (a) remove `www.fimmick.com` and `fimmick.com` from the current project and add them to `fimmick-website2` (Vercel asks for a TXT verification record when a domain moves between accounts; DNS already points at Vercel, so the A records stay), or (b) connect the current production project to `YNWAforever/FimmickWebsite2` and copy the environment variables below into it. Either way, record the current production deployment ID first. Rollback for (a) is re-adding the domains to the old project; for (b) it is an instant rollback in that project. Note: merging to `main` will produce a production deployment of `fimmick-website2`, but only on its own URL until the domain is moved. |
-| B2 | **Enquiry delivery — partly resolved.** | Enquiries are now forwarded, but only as an email notification through the existing endpoint; this site stores nothing, so Q09's durability criterion still isn't met. | On 28 Sep 2026, at the owner's request, `ENQUIRY_FORWARD_URL=https://www.fimmick.com/api/contact` was set on Vercel project `fimmick-website2` for Production and Preview. The endpoint's contract was confirmed with a deliberately empty request, which returned 400 "Missing required fields: name, company, email". | 1. Send one test enquiry from the preview and confirm it reaches business@fimmick.com. 2. Decide whether a persistence store is also needed. **Note:** on 28 Sep 2026 the variable was removed from Preview, so previews never forward; it remains on Production. To run the end-to-end test from a preview, temporarily re-add it to Preview and redeploy. |
-| B3 | **Simplified Chinese review.** | Every page is now served at `/zh-hans/*` (production parity), machine-converted from the Traditional (HK) copy. The script is fully Simplified (checked by `scripts/i18n/check-hans.mjs`, now in CI), and since award pass 2 (8.3) a glossary replaces the twelve most frequent Hong Kong words (電郵 → 邮件, 搜尋 → 搜索, 存取 → 访问, 資訊 → 信息, …); other Hong Kong usage remains (e.g. 倾谈). | Conversion is automatic and regenerated with `npm run i18n:hans` (table and the explainer's Simplified captions); `npm test` fails if either is stale; the archive keeps its native Simplified articles. | **Open (Decision #7, default: glossary only).** A native Simplified reviewer checks the zh-Hans home, platform, services and the top 20 articles. Their corrections go into the glossary in `scripts/i18n/build-hans-table.mjs`, never into generated strings; then `npm run i18n:hans` and `npm run test:i18n` against a build. |
-| B4 | **Approvals for public claims.** | The site deliberately withholds unverified figures. | Qualitative cases; product availability shown as "Discuss". | Confirm (a) product availability per product, (b) ecosystem relationship wording and legal structure, (c) whether any case metrics can be published with scope and dates, (d) additional leadership bios, (e) a vector master logo. |
-| B5 | **Legal review.** | The policies are reproduced verbatim; the new enquiry flow and analytics behave as before. | The text is unchanged from production. | The release owner confirms no policy update is needed, particularly on enquiry forwarding and Calendly. |
-| B6 | **Production indexing check.** | Review builds are `noindex`. | Code switches on `SITE_ENV=production`. | Set `SITE_ENV=production` and `NEXT_PUBLIC_GTM_ID=GTM-55RBW4F` in production only, then verify there's no `X-Robots-Tag` and that robots allows crawling. |
+## Decisions before go-live (owner)
+
+Engineering cannot settle these. Each is a 待確認 item from the t979u brief or the Content File; the site currently shows the conservative option.
+
+| # | Decision | What the site does now |
+|---|---|---|
+| G1 | **Go-live itself:** move `www.fimmick.com` (and `fimmick.com`) from the old site's project to `fimmick-website2`, or connect the old project to this repo | www serves the old site; this site is preview-only |
+| G2 | **Indexing:** set `SITE_ENV=production` (and the GTM ID) for the production scope only, at go-live | every build is `noindex`; no analytics |
+| G3 | **Product images:** 47 page views show an "image TBD" placeholder box (scenario cards on `/solutions` and `/solutions/{property,management}`, service cards on `/services`, all three locales) | placeholder box with a caption; no approved image yet |
+| G4 | **Held copy:** MK-03 scan "Unwired · static" (F02 sentence), D8 PDPO wording on AI CRM, D6 metadata translations, F01 services-vs-subscription (neutral sentence used), platform console scope, AI Website "Live" qualifier, AI Ops new-client availability, C15 partner delivery wording, Concept product scope, scan 45/30/25 allocation | each shows its 待確認 chip or the neutral approved wording |
+| G5 | **Legal:** official Traditional Chinese Cookies body; Privacy / Data Deletion EN↔ZH consistency | zh-Hant Cookies shows the official English body with a 待確認 note; bodies unchanged |
+| G6 | **zh-Hans review:** Solutions and Services menu labels, several page bodies (`/solutions/management`, `/seminars`, `/data-deletion`, service detail pages, legal) and Traditional document titles have no approved Simplified source | English or Traditional text, marked; listed in `docs/next-stage-t839s3994/COPY-GAPS.md` |
+| G7 | **Routes:** `/events` → `/seminars`, and `/platform`, `/platform/pricing` | kept: English events archive and the platform pages stay reachable, outside the five-item nav |
+| G8 | **Footer and contact:** group entity links; whether to keep the public phone number (+852 3622 5388) | group names without links; phone shown as before |
+| G9 | **Workshops:** the Resources page still lists "AI Transformation Workshop for leadership teams" (on request), which now opens Seminars ("Coming soon") because `/workshop` redirects there (D13) | card kept; buttons elsewhere say "Join a seminar" |
+| G10 | **Hero secondary CTA:** `/scan` or `#scan` | `/scan` |
 
 ## Environment variables
 
-| Variable | Review | Production |
+| Variable | Review / preview | Production (set only at go-live, production scope) |
 |---|---|---|
-| `SITE_ENV` | unset → `review` (noindex, robots disallow, no GTM) | `production` |
-| `NEXT_PUBLIC_GTM_ID` | unset | `GTM-55RBW4F` |
+| `SITE_ENV` | unset → `review`: `noindex` meta, `X-Robots-Tag`, robots disallow, no GTM | `production` |
+| `NEXT_PUBLIC_GTM_ID` | unset | the GTM container the owner confirms (the 8 Oct runbook recorded `GTM-55RBW4F` from the old site) |
 | `NEXT_PUBLIC_CANONICAL_ORIGIN` | default `https://www.fimmick.com` | same |
-| `ENQUIRY_FORWARD_URL` | unset on Vercel Preview (removed 28 Sep 2026 so shared previews cannot send real enquiries) and locally/CI → 503 and email handoff | `https://www.fimmick.com/api/contact` (set). Must be `https:` in production (otherwise the endpoint answers 503 and logs a config error). Since award pass 2 the forwarder's redirects are not followed: only a direct 2xx counts as delivered, so the URL must be the endpoint's final address (re-run B2's test enquiry after any change). |
+| `ENQUIRY_FORWARD_URL` | not needed | not needed: every contact path on the v5.2 site is `mailto:business@fimmick.com`; nothing posts to `/api/enquiries` any more |
 
-## Release procedure (after separate launch authorisation)
+**Indexability is decided when the site is built, not when it is served.** A preview build ships `noindex` and `Disallow: /`. Never promote a preview deployment to production; production is always a fresh build with `SITE_ENV=production` set for that scope.
 
-**Indexability is baked in at build time.** `SITE_ENV` decides robots.txt, the robots meta on every prerendered page and the `X-Robots-Tag` header rule when the site is *built*, not when it is served. A preview deployment is built without `SITE_ENV=production`, so **promoting a preview deployment to production is forbidden**: it would ship `noindex` and `Disallow: /` to www.fimmick.com. Production is always a fresh build in the production scope (a production-branch deployment, or `vercel --prod`), with `SITE_ENV=production` set for that scope.
+## Release procedure (only after Willy approves go-live)
 
-1. Merge the reviewed PR into `main` of `YNWAforever/FimmickWebsite2`, or deploy the reviewed commit directly. CI (`.github/workflows/ci.yml`) must be green: it builds with `SITE_ENV=production` and runs `scripts/award-2/assert-production-build.mjs` on that output.
-2. In the production host project, set the environment variables above (production scope) and a build command of `npm ci && npm run build` (Node ≥ 22.13). Record the current production deployment as the rollback target.
-3. Check the reviewed commit on its preview URL: `BASE_URL=<preview> node scripts/migration/verify-routes.mjs` and the Playwright suite (`E2E_PORT`/`baseURL` pointed at the preview). The preview is for review only; do not promote it.
-4. Deploy the same commit as a **production build** (production branch or `vercel --prod`), then attach `www.fimmick.com`. Locally, the same check is `SITE_ENV=production npx next build && node scripts/award-2/assert-production-build.mjs`.
-5. Smoke test immediately:
-   - `/`, `/en`, `/zh-hant`, a service, an industry, an article, `/zh-hans/knowledge-hub/<slug>` and `/en/contact` all return 200.
-   - Legacy redirects work (`/en/workforce/cx`, `/zh-hk/`).
-   - The film plays with captions.
-   - One enquiry reaches the authorised test destination.
-   - `robots.txt` allows crawling and `sitemap.xml` loads.
-   - GTM fires exactly once.
-6. Within 24 hours: submit `sitemap.xml` in Search Console, then watch 404s and redirect errors.
+1. Confirm CI is green on the commit that ships: every step, including Playwright on all projects and the Lighthouse gate.
+2. Record the current production deployment of `www.fimmick.com` as the rollback target.
+3. In the project that will serve `www.fimmick.com`, set the production variables above and the build command `npm ci && npm run build` (Node ≥ 22.13).
+4. Check the commit on its preview URL: `BASE_URL=<preview> node scripts/migration/verify-routes.mjs` (expect 0 chains), and the Playwright suite against the preview. Do not promote the preview.
+5. Deploy the same commit as a **production build**, then attach `www.fimmick.com` and `fimmick.com`.
+6. Smoke test at once:
+   - `/` → `/en` (307); `/en`, `/zh-hant`, `/zh-hans` return 200 with the hero film.
+   - Products menu shows twelve products in six groups, each with its status tag; WhatsApp AIGC is not in the menu.
+   - Old slugs redirect in one hop: `/en/products/aiso` → `/en/products/geo`, `/en/products/website-cms` → `/en/products/ai-website`, `/en/products/customer-ops` → `/en/products/crm-ops`, `/en/case-studies` → `/en/cases`, `/en/workshop` → `/en/seminars`, `/zh-hk/contact` → `/zh-hant/contact`.
+   - "Book a 20-minute call" opens `mailto:business@fimmick.com` in all three locales; no Calendly anywhere.
+   - `robots.txt` allows crawling and lists the sitemap; `sitemap.xml` loads; no `X-Robots-Tag` on HTML; `llms.txt` loads.
+   - GTM fires exactly once per page view.
+7. Within 24 hours: submit `sitemap.xml` in Search Console; watch 404s and redirect errors.
 
 ## Rollback
 
-Triggers:
-- widespread 5xx or 404 on key routes
-- the contact journey is unavailable
-- a production `noindex`, or wrong canonicals
-- a serious rendering regression on mobile
-- analytics firing twice
+Triggers: widespread 5xx or 404 on key routes; the mailto CTA missing; a production `noindex` or wrong canonicals; a serious mobile rendering regression; analytics firing twice.
 
-Procedure:
-1. In the hosting project, promote the recorded previous deployment. On Vercel this is an instant rollback, and domains and redirects revert with it.
-2. Enquiries already accepted by the downstream endpoint are unaffected. Nothing is stored in this application, so no data is lost.
-3. Record the reason, then fix it on the branch.
+1. Promote the recorded previous deployment in the hosting project (instant on Vercel; domains and redirects revert with it). If the domain was moved between projects, move it back.
+2. Nothing is stored by this application, so no data is lost.
+3. Record the reason, then fix it on a branch through a pull request.
