@@ -27,3 +27,35 @@ describe("/llms.txt tagline", () => {
     );
   });
 });
+
+describe("/llms.txt uses published copy", () => {
+  /** Visible text of every English and Traditional page in the catalog, entities decoded. */
+  async function siteText() {
+    const { v52Catalog } = await import("@/lib/v52/catalog");
+    const cat = v52Catalog();
+    const html = Object.values(cat.pages).flatMap((page) => [page.en, page["zh-hant"]]).map((doc) => `${doc.title} ${doc.description} ${doc.main}`).join(" ");
+    return html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/ /g, " ").replace(/\s+/g, " ");
+  }
+
+  it("takes every product, case, seminar and contact description from the site, in both languages", async () => {
+    const body = await llmsBody();
+    const site = await siteText();
+    const checked = body
+      .split("\n")
+      .map((line) => line.match(/^- \[[^\]]+\]\([^)]*\/(products|cases|seminars|contact|zh-hant\))[^)]*\)[:：](.+)$/))
+      .filter((match): match is RegExpMatchArray => Boolean(match))
+      .map((match) => match[2].trim())
+      .filter((text) => text !== "Concept." && text !== "Concept。" && !text.startsWith("An overview of FIMMICK"));
+    expect(checked.length).toBeGreaterThanOrEqual(24);
+    const missing = checked
+      .map((text) => text.replace(/^為 AI 時代而設的 AI 方案。/, ""))
+      .filter((text) => !site.includes(text));
+    expect(missing).toEqual([]);
+  });
+
+  it("has no Cantonese and no retired claims", async () => {
+    const body = await llmsBody();
+    for (const word of ["嘅", "唔", "我哋", "搵", "咗", "俾", "傾", "喺", "同埋"]) expect(body, word).not.toContain(word);
+    for (const claim of ["organising every enquiry", "replies by email", "how named AI assistants answer", "Threads、Instagram"]) expect(body, claim).not.toContain(claim);
+  });
+});

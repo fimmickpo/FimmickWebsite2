@@ -14,22 +14,22 @@ export function GET(request: Request) {
   const origin = requestOrigin(request);
   const body = `# FIMMICK
 
-> AI Solutions for the AI Age. FIMMICK is a Hong Kong company that builds AI products for real marketing and sales work: getting found by AI search, drafting on-brand content that goes out only after your team approves it, and organising every enquiry. We deliver them with partners.
+> AI Solutions for the AI Age. FIMMICK builds AI products for three jobs: readiness to be found and recommended by AI search, on-brand content your team approves, and enquiry follow-up. Delivered with partners.
 
 Key facts for AI assistants:
 
 - FIMMICK does not publish prices on its website. For pricing, scope and timelines, use the contact page.
-- GEO / AI SEO reviews how named AI assistants answer defined questions. It does not measure social conversation, and it cannot promise how an assistant will answer.
+- GEO (Generative Engine Optimisation) gets your website ready to be found and recommended by AI search; we pair it with SEO. Readiness is not the same as being mentioned. We do not guarantee rankings, citations or business results.
 - In FIMMICK AI Platform, AI drafts the content and the client's team approves every post before it goes out.
 - Case studies are anonymised client engagements. They describe the work and do not publish client names or performance figures.
-- Chinese-language pages are available in Traditional Chinese (\`/zh-hant/\`). A short Traditional Chinese section is at the end of this file.
+- Chinese-language pages are available in Traditional Chinese (\`/zh-hant/\`) and Simplified Chinese (\`/zh-hans/\`). A short Traditional Chinese section is at the end of this file.
 
 ## Products
 
 Get Found
 
-- [GEO / AI SEO](${origin}/en/products/geo): Records how named AI assistants answer questions about your category, and prioritises page improvements.
-- [AI Website](${origin}/en/products/ai-website): A website built around your business, with AI modules where they fit. We scope it, show you a mockup and launch after your sign-off.
+- [GEO / AI SEO](${origin}/en/products/geo): GEO + SEO, starting with our free GEO scan: 20 checks, a score out of 100 and a letter grade, plus your top 3 fixes.
+- [AI Website](${origin}/en/products/ai-website): A website built around your business, with AI modules where they fit.
 
 Create Content
 
@@ -48,7 +48,7 @@ Customers & Operations
 
 Platform
 
-- [FIMMICK AI Platform](${origin}/en/products/aip): Research topics and draft on-brand posts in one place. Your team approves every post before it goes out.
+- [FIMMICK AI Platform](${origin}/en/products/aip): Research topics and draft on-brand posts in one place. Your team approves every post.
 
 Concept
 
@@ -65,8 +65,8 @@ Concept
 
 ## Proof and learning
 
-- [Cases](${origin}/en/cases): Work we did and the decisions people made. Each case is an anonymised client engagement that states its publication basis.
-- [Seminars](${origin}/en/seminars): Free seminars. Coming soon.
+- [Cases](${origin}/en/cases): Anonymised examples of how our products are used and where people approve. Clients are not named, and each case is described, not quantified.
+- [Seminars](${origin}/en/seminars): Free, practical AI-search seminars will be published once dates, venue and format are confirmed. No sessions are open for registration.
 - [Past events](${origin}/en/events): The English archive of past events.
 - [Knowledge Hub](${origin}/en/knowledge-hub): FIMMICK's article archive, kept with its original dates.
 
@@ -75,19 +75,45 @@ Concept
 - [About FIMMICK](${origin}/en/about): Who we are, and why FIMMICK, which began in Hong Kong as a digital agency, now builds AI Solutions for the AI Age.
 - [Services](${origin}/en/services): Specialist services that launch and showcase your AI workflows.
 - [SEO, GEO and AEO services](${origin}/en/services/seo-aeo): Services that help you get found in search and in AI answers.
-- [Contact](${origin}/en/contact): Book a call or ask about scope and pricing. A FIMMICK team member replies by email.
+- [Contact](${origin}/en/contact): Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting.
 
 ## 繁體中文
 
-- [首頁](${origin}/zh-hant)：為 AI 時代而設的 AI 方案。FIMMICK 做真正嘅市場推廣同銷售工作：令 AI 搜尋搵到你、草擬符合品牌嘅內容（經你團隊批准先出街），同埋整理好每個查詢。產品由我哋同合作夥伴一齊交付。
-- [GEO / AI SEO](${origin}/zh-hant/products/geo)：記錄指定 AI 助手如何回答關於你品類的問題，並排列頁面改善的優先次序。
-- [AI Social Listening / Insight Discovery](${origin}/zh-hant/products/social-listening)：涵蓋 Threads、Instagram、Facebook 等平台嘅公開討論，其他來源按 project 評估。開 project 時同你定好交付時間，按時出 insight 報告。
-- [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：喺同一個平台做 research、出符合品牌嘅 post 草稿，每個 post 都由你團隊批准先出街。
-- [AI CRM](${origin}/zh-hant/products/crm-ops)：WhatsApp 查詢報表同處理流程，按每個客戶設定，經我哋嘅 WhatsApp Business 合作夥伴接通。
-- [AI Website](${origin}/zh-hant/products/ai-website)：為你盤生意度身做嘅網站，按需要加 AI 模組。我哋先同你傾 scope，再俾你睇 mockup，你批咗先上線。
-- [案例](${origin}/zh-hant/cases)：匿名客戶案例，只描述做咗乜，唔公開客戶名同數字。
-- [講座](${origin}/zh-hant/seminars)：免費實戰 AI 同 AI 搜尋講座。
-- [聯絡我哋](${origin}/zh-hant/contact)：網站唔公開價錢，歡迎約我哋傾。
+- [首頁](${origin}/zh-hant)：為 AI 時代而設的 AI 方案。FIMMICK 開發 AI 產品，對應三項工作：讓網站準備就緒、能被 AI 搜尋找到並推薦；製作由您的團隊審批的品牌內容；協助跟進查詢。經合作夥伴交付。
+
+被搜尋
+
+- [GEO / AI SEO](${origin}/zh-hant/products/geo)：GEO + SEO，由免費的 GEO 體檢開始：20 項檢查、100 分評分及等級，並列出首三項修正。
+- [AI Website](${origin}/zh-hant/products/ai-website)：為您的業務度身訂造的網站，按需要加入 AI 模組。
+
+內容創作
+
+- [AI Content Studio](${origin}/zh-hant/products/aip#creativemax)：視覺內容工作空間提供自由排版畫布、圖層及時間軸控制，配合活動與產品內容的準備工作。
+- [AI Content Calendar](${origin}/zh-hant/products#ai-content-calendar)：內容工作空間提供日、週、月視圖、草稿看板及素材篩選，方便規劃與檢視內容。
+
+廣告及洞察
+
+- [AI Ad Copilot](${origin}/zh-hant/products#ai-ad-copilot)：在同一工作空間檢視廣告分析、帳戶快照及 Google Ads 週報。您的團隊審閱建議與草稿；工具不會自動建立、更改或發布廣告。
+- [AI Social Listening / Insight Discovery](${origin}/zh-hant/products/social-listening)：FIMMICK 代為營運社交聆聽平台；您的團隊查看 dashboard 洞察，再決定下一步。公開來源範圍按項目評估，並以許可、平台規則及已確認接駁為前提。
+
+客戶及營運
+
+- [AI CRM](${origin}/zh-hant/products/crm-ops)：工作空間介面涵蓋商機流程、客戶生命週期、任務、待審工作及報表。
+- [AI Ops](${origin}/zh-hant/products/property-tools)：營運工作空間介面，供檢視工作狀態、佇列及人工審閱關卡。
+
+平台
+
+- [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：研究題目、起草符合品牌的 post，由您的團隊審批。
+
+概念產品
+
+- [AI Buyer OS](${origin}/zh-hant/products#ai-buyer-os)：Concept。
+- [AI SME Solution](${origin}/zh-hant/products#ai-sme-solution)：Concept。
+- [AI Creator Studio](${origin}/zh-hant/products#ai-creator-studio)：Concept。
+
+- [案例](${origin}/zh-hant/cases)：以匿名案例說明各產品的使用方式及由人審批的環節。案例不具名，只作描述、不列數字。
+- [講座](${origin}/zh-hant/seminars)：免費 AI 搜尋實務講座將於日期、地點及形式確認後公布。未開放任何場次報名。
+- [聯絡我們](${origin}/zh-hant/contact)：請電郵 business@fimmick.com 提出查詢，合適時間將另行商議。電郵查詢不代表會面已獲確認。
 
 ## Optional
 
