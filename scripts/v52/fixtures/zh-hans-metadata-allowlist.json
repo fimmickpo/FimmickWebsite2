@@ -2,10 +2,10 @@
   "provenance": {
     "baselineCommit": "3cd554d18868144861572f265aab0e5d02cc2857",
     "source": "Rendered <title> and meta name=description on the 20 zh-hans pages listed in crawl/meta-leak.tsv. Values are the crawled production HTML of that commit.",
-    "pages": 19,
-    "fields": 38,
+    "pages": 18,
+    "fields": 36,
     "detector": "OpenCC hk to cn. A character counts as Traditional only when conversion changes it. Ambiguous characters are excluded: 台群准秘伙床里吃岩佣才面干后发余松致云冲谷注周游志制系于御采丑卷.",
-    "entriesSha256": "eb1f9d4ca6703853b2b147ffb8c8db9a5c191f7eb77c86f7e0738b50ea76ba02",
+    "entriesSha256": "1b87aa8e7e4bb54f7e910799dde546fe880144733a1870701dedc79d17affcc7",
     "paths": [
       "/zh-hans",
       "/zh-hans/about",
@@ -15,7 +15,6 @@
       "/zh-hans/cases/food-and-beverage",
       "/zh-hans/cases/hospitality",
       "/zh-hans/cases/property",
-      "/zh-hans/partners",
       "/zh-hans/products",
       "/zh-hans/products/ai-website",
       "/zh-hans/products/aip",
@@ -27,7 +26,8 @@
       "/zh-hans/services",
       "/zh-hans/solutions/property"
     ],
-    "t979u": "Paths follow the D13 slugs and values follow the product display names. /zh-hans/products/creativemax now redirects to /zh-hans/products/aip#creativemax, so its two fields left the list. Nothing was added."
+    "t979u": "Paths follow the D13 slugs and values follow the product display names. /zh-hans/products/creativemax now redirects to /zh-hans/products/aip#creativemax, so its two fields left the list. Nothing was added.",
+    "t1113": "Partners title and description are Simplified (steer 12), so that page left the Traditional-metadata allowlist."
   },
   "entries": [
     {
@@ -111,16 +111,6 @@
       "value": "地產團隊如何運用 FIMMICK｜案例｜FIMMICK. 案例 01：地产团队如何运用 FIMMICK 客户 两个来自香港地产业的匿名例子，分属两个独立客户。例子一：一家香港地产代理（推行初期）。例子二：一个香港物业管理团队。・行业：地产・市场：香港 匿名客户项目，以匿名方式刊登，不列数据。"
     },
     {
-      "path": "/zh-hans/partners",
-      "field": "title",
-      "value": "合作夥伴——將 AI 產品帶給您的客戶｜FIMMICK"
-    },
-    {
-      "path": "/zh-hans/partners",
-      "field": "meta_desc",
-      "value": "合作夥伴——將 AI 產品帶給您的客戶｜FIMMICK. 将 AI 产品带给您的客户。 与我们合作，将 FIMMICK 产品带给您的客户，合作方式可以详谈。 2. 合作方式 - 转售。 您按议定的合作安排，向客户提供 FIMMICK 产品。 - 联合销售。 我们与您的团队携手跟进您客户的商机。"
-    },
-    {
       "path": "/zh-hans/products",
       "field": "title",
       "value": "產品——為贏得客戶的工作而設的 AI｜FIMMICK"
@@ -153,12 +143,12 @@
     {
       "path": "/zh-hans/products/geo",
       "field": "title",
-      "value": "GEO / AI SEO——準備就緒，能被 AI 搜尋找到並推薦｜FIMMICK"
+      "value": "FIMMICK GEOAIMax OS——準備就緒，能被 AI 搜尋找到並推薦｜FIMMICK"
     },
     {
       "path": "/zh-hans/products/geo",
       "field": "meta_desc",
-      "value": "GEO / AI SEO——準備就緒，能被 AI 搜尋找到並推薦｜FIMMICK. 先了解您对 AI 搜索的就绪程度，再逐项完善。 - AI 工具只能推荐它读得懂的内容。GEO（生成式引擎优化）协助您的网站准备就绪，让 AI 读得懂并作出推荐，我们亦会配合 SEO。"
+      "value": "FIMMICK GEOAIMax OS——準備就緒，能被 AI 搜尋找到並推薦｜FIMMICK. 先了解您对 AI 搜索的就绪程度，再逐项完善。 GEO / AI SEO - AI 工具只能推荐它读得懂的内容。GEO（生成式引擎优化）协助您的网站准备就绪，让 AI 读得懂并作出推荐，我们亦会配合 SEO。"
     },
     {
       "path": "/zh-hans/products/property-tools",

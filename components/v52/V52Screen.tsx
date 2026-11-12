@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { v52Description, v52Doc, v52Route } from "@/lib/v52/catalog";
+import { presentPublicHtml } from "@/lib/v52/public-surface";
 
 const sectionZh: Record<string, string> = {
   products: "產品",
@@ -49,7 +50,8 @@ function homePosterDataAttributes(html: string): string {
 /** Renders one locked v5.2 page body. The route shell supplies the nav and footer. */
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
-  const main = id === "home" ? homePosterDataAttributes(doc.main) : doc.main;
+  const body = presentPublicHtml(doc.main, locale);
+  const main = id === "home" ? homePosterDataAttributes(body) : body;
   const crumbs = v52Crumbs(locale, id, doc.title);
   // A JSX preload is emitted twice on this Next/React SSR path: once as the
   // floated resource hint and again inside the layout head. preload() is the
@@ -70,7 +72,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
         // eslint-disable-next-line @next/next/no-css-tags
         <link rel="stylesheet" href="/v52/hans-hero.css" />
       ) : null}
-      <div dangerouslySetInnerHTML={{ __html: main }} />
+      <div className={id === "products" ? "v52-products" : id.startsWith("products/") ? "v52-product" : undefined} dangerouslySetInnerHTML={{ __html: main }} />
     </>
   );
 }

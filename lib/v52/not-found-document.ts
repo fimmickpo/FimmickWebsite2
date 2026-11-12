@@ -1,6 +1,7 @@
 import { zh, type Locale } from "@/lib/i18n";
 import { notFoundCss } from "@/components/shell/not-found-css";
 import { notFoundChrome } from "@/lib/v52/not-found-chrome";
+import { presentPublicHtml } from "@/lib/v52/public-surface";
 import { applyLocaleNav, localeSwitchNav } from "@/lib/v52/locale-switch";
 import { localeSheetsCss, prefixlessSheetsCss } from "@/lib/v52/not-found-styles";
 
@@ -84,6 +85,8 @@ export function notFoundDocument(pathname: string) {
   const locale = localeOfPath(pathname);
   const shell: Locale = locale ?? "en";
   const chrome = notFoundChrome(shell);
+  chrome.header = presentPublicHtml(chrome.header, shell);
+  chrome.footer = presentPublicHtml(chrome.footer, shell);
   const header = locale
     ? applyLocaleNav(chrome.header, pathname)
     : chrome.header.replace(/<nav class="lang"[\s\S]*?<\/nav>/, homeNav("lang")).replace(/<nav class="mm-lang"[\s\S]*?<\/nav>/, homeNav("mm-lang"));

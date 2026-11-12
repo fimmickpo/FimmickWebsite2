@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { v52Chrome, v52Doc } from "@/lib/v52/catalog";
+import { presentPublicHtml } from "@/lib/v52/public-surface";
 
 const locales = ["en", "zh-hant", "zh-hans"] as const;
 
@@ -36,15 +37,22 @@ describe("13 Nov product features and R1 copy", () => {
       const calendar = block(products, "product-features-calendar", "</ul>");
       const ads = block(products, "product-features-ads", "</ul>");
 
-      expect(geo).toContain("AI Pulse");
+      expect(geo).toMatch(/Pro plans are available on some products\.|部分產品設有 Pro 方案。|部分产品设有 Pro 方案。/);
+      expect(geo).toMatch(/client reports|客戶報告|客户报告/);
+      expect(geo).not.toMatch(/Share-of-Voice|history over time|一段時間內的歷史|一段时间内的历史/);
       expect(geo).not.toMatch(/\$|HK\$|USD|trial/);
       expect(crm).toContain("CSV");
+      expect(crm.match(/AI Review/g)?.length).toBe(1);
       expect(calendar).toContain("Inspiration");
+      expect(calendar).not.toMatch(/before it is scheduled|排程前|定时发布前/);
       expect(ads).not.toMatch(/Meta|Facebook/);
       expect(ads).toMatch(/Google Ads/);
-      expect(studio).toMatch(/not claimed|不聲稱|不声称/);
+      expect(ads).not.toMatch(/keyword-plan template|Keyword plan 模板|完整的對話模板|完整的对话模板|alerts|Alerts/);
+      expect(ads).toMatch(/Performance Max/);
+      expect(studio).not.toMatch(/not claimed|不聲稱|不声称|successfully generated|export succeeded|已成功生成|已成功匯出|已成功导出/);
       expect(listening).not.toMatch(/WhatsApp|whatsapp|私人群|private group|私人訊息|私人消息/i);
       expect(ops).toMatch(/portal/);
+      expect(ops).toMatch(/Operational reports|營運報告|运营报告/);
     });
   }
 
@@ -54,5 +62,23 @@ describe("13 Nov product features and R1 copy", () => {
     expect(v52Doc("en", "products/crm-ops").main).toContain("待確認：PDPO wording, legal check");
     expect(v52Doc("en", "about").main).toContain("待確認：地點公開描述；法律地位待確認");
     expect(v52Doc("en", "home").main).toContain("AI prepares the work, your people decide.");
+  });
+
+  it("does not render status badges, hold chips or sample sections", () => {
+    const pages = ["products", "products/geo", "products/crm-ops", "products/property-tools", "products/ai-website", "products/aip", "about", "home", "solutions"] as const;
+    for (const locale of locales) {
+      for (const id of pages) {
+        const html = presentPublicHtml(v52Doc(locale, id).main, locale);
+        expect(html, `${locale} ${id}`).not.toMatch(/class="tag tag-(?:live|soon|concept)"/);
+        expect(html, `${locale} ${id}`).not.toMatch(/class="tbc"/);
+        expect(html, `${locale} ${id}`).not.toMatch(/<h2>[^<]*(?:Sample|示例 Sample|示意方案)/);
+        expect(html, `${locale} ${id}`).not.toMatch(/Illustrative solution · Proposed work|示意方案 · 擬議工作|示意方案 · 拟议工作/);
+      }
+      const chrome = presentPublicHtml(v52Chrome(locale).header, locale);
+      expect(chrome).not.toMatch(/class="tag tag-/);
+      expect(chrome).not.toContain("connects the products through MCP");
+      expect(chrome).not.toContain("連接各產品");
+      expect(chrome).not.toContain("连接各产品");
+    }
   });
 });

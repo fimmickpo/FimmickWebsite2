@@ -709,3 +709,23 @@ html[data-scroll] .v52-chrome > .site-header{transform:none !important}
 }
 /* Scan widget: the long English button label wraps on narrow phones instead of widening the page. */
 :is(.v52-page, .v52-chrome) .scan-widget .btn{white-space:normal;max-width:100%;text-align:center}
+
+/* Steers 11–13: one product per row, feature cards, no concept treatment, 16px body. */
+.v52-products{overflow-x:hidden}
+.v52-products .container{max-width:1200px}
+:is(.v52-page) .v52-products .cards,
+:is(.v52-page) .v52-products .cards.c3,
+:is(.v52-page) .v52-products .product-job-grid{grid-template-columns:1fr}
+.v52-products .pcard,.v52-products .pcard-concept,.v52-products .pcard-hub{background:#fff;border:1px solid var(--c-line);border-style:solid;padding:24px 32px}
+.v52-products .pcard p,.v52-products .who-ghead,.v52-products .pcard .job-label,.v52-products .pcard .dd-icon{font-size:16px;line-height:1.6;color:#2A2A29}
+.v52-products .pcard .job-label,.v52-products .who-ghead{font-size:14px;line-height:1.5;font-weight:700}
+@media (max-width:700px){.v52-products .pcard,.v52-products .pcard-concept,.v52-products .pcard-hub{padding:24px 20px}}
+.v52-product{overflow-x:hidden}
+.v52-product .sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.v52-product .eyebrow{display:flex;margin:0;font-size:14px;line-height:1.5}
+.v52-product .note{font-size:16px;line-height:1.6;color:#2A2A29}
+.v52-product .prod-sec p,.v52-product .faq-item,.v52-product li{font-size:16px;line-height:1.6;color:#2A2A29}
+.v52-product [id^="product-features-"] .bul{display:grid;grid-template-columns:1fr;gap:16px;list-style:none;padding:0;margin:16px 0 0}
+.v52-product [id^="product-features-"] .bul li{background:#fff;border:1px solid var(--c-line);border-radius:16px;padding:24px 32px;font-size:16px;font-weight:400;line-height:1.6;color:#2A2A29}
+@media (min-width:768px){.v52-product [id^="product-features-"] .bul{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.v52-product [id^="product-features-"] .bul li{padding:24px 20px}}

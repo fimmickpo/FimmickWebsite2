@@ -37,11 +37,20 @@ describe("t979u product names, order and groups", () => {
     expect(() => execFileSync("node", ["scripts/v52/t979u-apply.mjs", "--check"], { stdio: "pipe" })).not.toThrow();
   });
 
-  it("shows no internal AIMax OS name, AISO or Calendly anywhere in the catalog", () => {
-    const text = JSON.stringify(v52Catalog());
+  it("keeps FIMMICK GEOAIMax OS on the GEO page only, and no other AIMax name", () => {
+    const catalog = v52Catalog();
+    for (const doc of [catalog.pages["products/geo"].en, catalog.pages["products/geo"]["zh-hant"], catalog.hans["products/geo"]]) {
+      expect(doc.main).toContain("FIMMICK GEOAIMax OS");
+      expect(doc.main).toContain(">GEO / AI SEO<");
+    }
+    const rest = structuredClone(catalog);
+    delete rest.pages["products/geo"];
+    delete rest.hans["products/geo"];
+    const text = JSON.stringify(rest);
     for (const banned of ["AIMax", "AISO", "aiso-kappa", "Request a demo"]) expect(text).not.toContain(banned);
     expect(text.toLowerCase()).not.toContain("calendly");
     expect(products.map((p) => p.name).join("\n")).not.toContain("AIMax");
+    for (const locale of locales) expect(v52Chrome(locale).header + v52Doc(locale, "products").main).not.toContain("AIMax");
   });
 
   for (const locale of locales) {

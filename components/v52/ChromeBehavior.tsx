@@ -39,8 +39,13 @@ export function ChromeBehavior() {
         refresh();
         const onClick = (event: MouseEvent) => {
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+          const href = live();
+          // A fragment has to survive the locale change. The App Router history
+          // write drops it on an unprefetched navigation, so the browser follows
+          // the anchor, which already carries the query and the hash.
+          if (href.includes("#")) return;
           event.preventDefault();
-          router.push(live());
+          router.push(href);
         };
         link.addEventListener("pointerdown", refresh);
         link.addEventListener("focus", refresh);
