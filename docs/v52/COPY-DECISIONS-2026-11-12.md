@@ -2,6 +2,29 @@
 
 Source: 9 Nov 2026 Content File, checked against main (132e6da). The shared decision sheet is the page linked in the PR; this file is the same content for the repo. Record decisions on the page (or as a PR comment). Decided rows go into one apply script and a pull request; nothing here changes the site.
 
+## Decided on 12 Nov 2026 (shared decision sheet, Willy)
+
+All 24 rows were decided. Applied by `scripts/v52/t1112-decisions-apply.mjs` (idempotent, `--check` runs in `tests/unit/t1112-decisions.test.ts`):
+
+| Row | Decision | Applied |
+|---|---|---|
+| /zh-hant/products title | Keep site | no change |
+| /products heading | Content File | H1 "Products built for each job." / 為每項工作而設的產品。 |
+| /products/geo readiness disclaimer | Content File | **not applied:** the sheet paired it with the SEO note instead of the "What GEO / AI SEO measures" paragraph; asked again |
+| /products/geo Fix Pack | Content File | FAQ answer replaced (EN). The 繁中 answer is unchanged: the Content File gives no 繁中 |
+| /products/social-listening H1 | Content File | EN and 繁中 (the zh-Hans override already had it) |
+| /solutions/management F01 | Content File | the F01 sentence added (EN, 繁中), as already published on /services |
+| /seminars status | Content File | "No sessions are open for registration yet." / 現時未有可報名場次。 (also in `llms.txt`) |
+| /seminars meta description | Content File | **not applied:** the Content File text is truncated (…) at source; the full text is needed |
+| /zh-hant/scan label | Content File | 您如何得知我們？ |
+| /scan partner checkbox | Keep site | no change |
+| Footer services line | Content File | "(16 specialist services)" / （16 項專門服務） |
+| /products/crm-ops WhatsApp (C11b) | Content File | sentence added (EN). No 繁中 in the Content File |
+| /en/about typo | Fix | "partners, and" |
+| 11 held items | Keep note for now | no change |
+
+Still open after this: a 繁中 line for the Fix Pack answer and the C11b sentence; the full Seminars description; the readiness disclaimer placement; zh-Hans for the /products heading (the override keeps its own approved line 先选定工作，我们提供合适的 AI 产品。) and the F01 sentence on the zh-Hans Management page (G6).
+
 ## Wording to decide（待決定的字眼）
 
 The Content File and the site say different things. Pick one per row. A choice here changes nothing yet: decided rows go into one apply script and a pull request.

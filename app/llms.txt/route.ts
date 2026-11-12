@@ -66,7 +66,7 @@ Concept
 ## Proof and learning
 
 - [Cases](${origin}/en/cases): Anonymised examples of how our products are used and where people approve. Clients are not named, and each case is described, not quantified.
-- [Seminars](${origin}/en/seminars): Free, practical AI-search seminars will be published once dates, venue and format are confirmed. No sessions are open for registration.
+- [Seminars](${origin}/en/seminars): Free, practical AI-search seminars will be published once dates, venue and format are confirmed. No sessions are open for registration yet.
 - [Past events](${origin}/en/events): The English archive of past events.
 - [Knowledge Hub](${origin}/en/knowledge-hub): FIMMICK's article archive, kept with its original dates.
 
@@ -112,7 +112,7 @@ Concept
 - [AI Creator Studio](${origin}/zh-hant/products#ai-creator-studio)：Concept。
 
 - [案例](${origin}/zh-hant/cases)：以匿名案例說明各產品的使用方式及由人審批的環節。案例不具名，只作描述、不列數字。
-- [講座](${origin}/zh-hant/seminars)：免費 AI 搜尋實務講座將於日期、地點及形式確認後公布。未開放任何場次報名。
+- [講座](${origin}/zh-hant/seminars)：免費 AI 搜尋實務講座將於日期、地點及形式確認後公布。現時未有可報名場次。
 - [聯絡我們](${origin}/zh-hant/contact)：請電郵 business@fimmick.com 提出查詢，合適時間將另行商議。電郵查詢不代表會面已獲確認。
 
 ## Optional
