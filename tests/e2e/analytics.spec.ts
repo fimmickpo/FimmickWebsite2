@@ -34,6 +34,29 @@ test("the header consultation link reports an email from the header", async ({ p
   expect(await events(page, "cta_clicked")).toEqual([]);
 });
 
+test("every email call to action reports where it sits, and only an email", async ({ page }) => {
+  // The conversion (docs/analytics.md): outbound_clicked with kind "email", by placement. Some of
+  // these buttons only show at one width (the sticky bar on phones, the header button on desktop),
+  // so the click is dispatched on the element itself.
+  const cases: [string, string, string][] = [
+    ["/en", ".site-header a.header-cta[href^='mailto:']", "header"],
+    ["/en", ".mobile-menu .mm-pinned a[href^='mailto:']", "header"],
+    ["/en", "#hero-cta[href^='mailto:']", "hero"],
+    ["/en/products/geo", "#hero-cta[href^='mailto:']", "hero"],
+    ["/en", ".sticky-bar a[href^='mailto:']", "sticky_bar"],
+    ["/zh-hant", "section.final a[href^='mailto:']", "closing_band"],
+    ["/zh-hans/products/geo", "section.final a[href^='mailto:']", "closing_band"],
+    ["/en/scan", ".site-footer a[href^='mailto:']", "footer"],
+  ];
+  for (const [route, selector, placement] of cases) {
+    await page.goto(route);
+    await page.evaluate(() => ((window as unknown as { dataLayer: unknown[] }).dataLayer.length = 0));
+    await page.locator(selector).first().evaluate((a) => (a as HTMLAnchorElement).click());
+    const out = await events(page, "outbound_clicked");
+    expect(out, `${route} ${selector}`).toEqual([{ event: "outbound_clicked", kind: "email", placement }]);
+  }
+});
+
 test("switching language reports from and to", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en/services");

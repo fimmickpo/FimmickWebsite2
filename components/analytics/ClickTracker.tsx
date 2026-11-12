@@ -7,11 +7,16 @@ const LOCALE_PATH = /^\/(en|zh-hant|zh-hans)(\/|$)/;
 const CONTACT_PATH = /^\/(en|zh-hant|zh-hans)\/contact\/?$/;
 const SAFE_ID = /^[a-z0-9-]{1,40}$/;
 
-/** Where on the page a link sits, as a short ID: the header, the footer, or the section's heading id. */
+/**
+ * Where on the page a link sits, as a short ID (docs/analytics.md): the header (including the
+ * mobile menu), the hero, the sticky bar, the closing band, the footer, or the section's heading id.
+ */
 function placement(link: Element): string {
-  if (link.closest(".site-header, .drawer")) return "header";
+  if (link.closest(".site-header, .drawer, .mobile-menu")) return "header";
+  if (link.closest(".sticky-bar")) return "sticky_bar";
   if (link.closest(".site-footer")) return "footer";
-  if (link.closest(".cta-band")) return "closing_band";
+  if (link.id === "hero-cta" || link.closest(".hero, .hero-ctas")) return "hero";
+  if (link.closest(".cta-band, .final")) return "closing_band";
   const section = link.closest("section[aria-labelledby]");
   const id = section?.getAttribute("aria-labelledby") ?? "";
   return SAFE_ID.test(id) ? id : "page";
