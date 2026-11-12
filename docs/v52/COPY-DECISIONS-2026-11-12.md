@@ -23,7 +23,9 @@ All 24 rows were decided. Applied by `scripts/v52/t1112-decisions-apply.mjs` (id
 | /en/about typo | Fix | "partners, and" |
 | 11 held items | Keep note for now | no change |
 
-Still open after this: a 繁中 line for the Fix Pack answer and the C11b sentence; the full Seminars description; the readiness disclaimer placement; zh-Hans for the /products heading (the override keeps its own approved line 先选定工作，我们提供合适的 AI 产品。) and the F01 sentence on the zh-Hans Management page (G6).
+Second round (Willy, 12 Nov): **GEO readiness: keep the site's "What GEO / AI SEO measures" paragraph** (no change). **Seminars meta description: the page's own body sentences**, "Free, practical AI-search seminars will be published once dates, venue and format are confirmed. No sessions are open for registration yet." / 免費 AI 搜尋實務講座將於日期、地點及形式確認後公布。現時未有可報名場次。 (the zh-Hans page reuses the EN body, so its description and status line follow the EN wording).
+
+Still open after this: a 繁中 line for the Fix Pack answer and the C11b sentence; zh-Hans for the /products heading (the override keeps its own approved line 先选定工作，我们提供合适的 AI 产品。) and the F01 sentence on the zh-Hans Management page (G6).
 
 ## Wording to decide（待決定的字眼）
 

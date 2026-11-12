@@ -53,7 +53,7 @@ A dry run of steps 4 and 6 below on a local production build (`SITE_ENV=producti
 Found:
 
 - **R1. Add the Sitemap line at cutover.** `app/robots.ts` leaves `Sitemap:` out on purpose until the domain moves ("the sitemap lists another host's URLs"). Step 6 expects it, so adding `sitemap: "https://www.fimmick.com/sitemap.xml"` is a one-line code change that must ship in the go-live build (step 3a below).
-- **R2. Two switches decide indexability.** Pages are `noindex` unless `SITE_ENV=production` (`lib/env.ts`); `robots.txt` also allows crawling when `VERCEL_ENV=production` (`app/robots.ts`, from #2). If the orcin deployment is the project's production target, its `robots.txt` allows crawling while every page still says `noindex`: no page is indexed, but it does not match "A preview build ships `noindex` and `Disallow: /`" under Environment variables. Confirm on Vercel which target orcin is; decide whether `robots.txt` should follow `SITE_ENV` only (owner decision, with G1/G2).
+- **R2. Two switches decided indexability: fixed.** `robots.txt` also allowed crawling when `VERCEL_ENV=production`, while pages are `noindex` unless `SITE_ENV=production`. **Decided 12 Nov 2026 (Willy): `robots.txt` follows `SITE_ENV` only** (`app/robots.ts`, `tests/unit/robots.test.ts`). A Vercel production-target deployment without `SITE_ENV` now serves `Disallow: /`; go-live is unchanged because step 3 sets `SITE_ENV=production`.
 
 ## Decisions before go-live (owner)
 

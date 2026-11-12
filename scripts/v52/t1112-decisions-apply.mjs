@@ -18,9 +18,12 @@
  *   - footer services line → "(16 specialist services)" / （16 項專門服務） (zh-Hans footer uses the EN line)
  *   - /products/crm-ops: the optional C11b WhatsApp sentence (EN; no 繁中 given)
  *   - /en/about: the stray space in "partners , and"
- * Not applied: "Keep site" rows, the held 〔待確認〕 items, the Seminars meta description (truncated at
- * source) and the GEO readiness disclaimer (the sheet paired it with the wrong sentence; asked again).
- * zh-Hans overrides with their own approved text are left for the zh-Hans review.
+ * Second round (Willy, 12 Nov):
+ *   - /seminars meta description → the page's own body sentences (EN, 繁中; the zh-Hans page reuses the EN
+ *     body, so its description and status line follow the EN wording)
+ *   - GEO readiness: keep the site's "What GEO / AI SEO measures" paragraph (no change)
+ * Not applied: "Keep site" rows and the held 〔待確認〕 items.
+ * Other zh-Hans overrides with their own approved text are left for the zh-Hans review.
  * Legal bodies and the locked Home hero are asserted byte-identical. The run is idempotent.
  */
 import { createHash } from "node:crypto";
@@ -35,9 +38,11 @@ const sha = (text) => createHash("sha256").update(text).digest("hex");
 const F01_EN = "Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding.";
 const F01_ZH = "與我們的團隊商討工作、所需資料及審閱責任。開展前會先確認起步範圍與相關產品要求。";
 const FIX_PACK = "Create a free GEO account to save your result and get a Fix Pack: llms.txt, a robots.txt patch and FAQ JSON-LD for your web team to review. Nothing changed without your web team applying it.";
+const SEMINARS_EN = "Free, practical AI-search seminars will be published once dates, venue and format are confirmed. No sessions are open for registration yet.";
+const SEMINARS_ZH = "免費 AI 搜尋實務講座將於日期、地點及形式確認後公布。現時未有可報名場次。";
 const C11B = "WhatsApp inbox reporting and enquiry workflows, set up per client with our WhatsApp Business partner, so your team can see which enquiries remain open.";
 
-/** [target, from, to]; target is "page:<id>:<locale>" or "chrome:<locale>". Each `from` must occur exactly once. */
+/** [target, from, to]; see locate() for the target forms. Each `from` must occur exactly once. */
 export const EDITS = [
   ["page:products:en", '<h1 class="scan-h1">Pick the job. Choose the product.</h1>', '<h1 class="scan-h1">Products built for each job.</h1>'],
   ["page:products:zh-hant", '<h1 class="scan-h1">先選定工作，再選擇產品。</h1>', '<h1 class="scan-h1">為每項工作而設的產品。</h1>'],
@@ -70,17 +75,26 @@ export const EDITS = [
     `</p><p id="crm-whatsapp-c11b">${C11B}</p><p id="crm-workspace-review">`,
   ],
   ["page:about:en", "deliver them with partners , and keep", "deliver them with partners, and keep"],
+  ["page:seminars:en:description", "Free seminars — Coming soon ｜ FIMMICK", SEMINARS_EN],
+  ["page:seminars:zh-hant:description", "免費講座——即將公布｜FIMMICK", SEMINARS_ZH],
+  ["hans:seminars:description", "Free seminars — Coming soon ｜ FIMMICK", SEMINARS_EN],
+  ["hans:seminars:main", "No sessions are open for registration.", "No sessions are open for registration yet."],
 ];
 
+/** "page:<id>:<locale>[:<field>]", "hans:<id>:<field>" or "chrome:<locale>"; the field defaults to main. */
+function locate(catalog, target) {
+  const [kind, a, b, c] = target.split(":");
+  if (kind === "chrome") return [catalog.chrome, a];
+  if (kind === "hans") return [catalog.hans[a], b];
+  return [catalog.pages[a][b], c || "main"];
+}
 function read(catalog, target) {
-  const [kind, a, b] = target.split(":");
-  if (kind === "chrome") return catalog.chrome[a];
-  return catalog.pages[a][b].main;
+  const [obj, key] = locate(catalog, target);
+  return obj[key];
 }
 function write(catalog, target, value) {
-  const [kind, a, b] = target.split(":");
-  if (kind === "chrome") catalog.chrome[a] = value;
-  else catalog.pages[a][b].main = value;
+  const [obj, key] = locate(catalog, target);
+  obj[key] = value;
 }
 const count = (s, sub) => s.split(sub).length - 1;
 

@@ -5,11 +5,14 @@ import { EDITS } from "@/scripts/v52/t1112-decisions-apply.mjs";
 
 // 12 Nov 2026 copy decisions (docs/v52/COPY-DECISIONS-2026-11-12.md), applied by
 // scripts/v52/t1112-decisions-apply.mjs. Every new string is the 9 Nov Content File's own wording.
-type Catalog = { pages: Record<string, Record<string, { main: string }>>; chrome: Record<string, string> };
+type Doc = Record<string, string>;
+type Catalog = { pages: Record<string, Record<string, Doc>>; hans: Record<string, Doc>; chrome: Record<string, string> };
 const c = catalog as unknown as Catalog;
 const read = (target: string) => {
-  const [kind, a, b] = target.split(":");
-  return kind === "chrome" ? c.chrome[a] : c.pages[a][b].main;
+  const [kind, a, b, field] = target.split(":");
+  if (kind === "chrome") return c.chrome[a];
+  if (kind === "hans") return c.hans[a][b];
+  return c.pages[a][b][field || "main"];
 };
 
 describe("12 Nov copy decisions", () => {
@@ -34,5 +37,9 @@ describe("12 Nov copy decisions", () => {
       "Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding.",
     );
     expect(c.pages.about.en.main).not.toContain("partners , and");
+    expect(c.pages.seminars.en.description).toBe(
+      "Free, practical AI-search seminars will be published once dates, venue and format are confirmed. No sessions are open for registration yet.",
+    );
+    expect(c.pages.seminars["zh-hant"].description).toBe("免費 AI 搜尋實務講座將於日期、地點及形式確認後公布。現時未有可報名場次。");
   });
 });
