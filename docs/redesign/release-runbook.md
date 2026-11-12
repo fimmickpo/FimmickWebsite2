@@ -60,7 +60,7 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 | `SITE_ENV` | unset → `review`: `noindex` meta, `X-Robots-Tag`, robots disallow, no GTM | `production` |
 | `NEXT_PUBLIC_GTM_ID` | unset | the GTM container the owner confirms (the 8 Oct runbook recorded `GTM-55RBW4F` from the old site) |
 | `NEXT_PUBLIC_CANONICAL_ORIGIN` | default `https://www.fimmick.com` | same |
-| `ENQUIRY_FORWARD_URL` | not needed | not needed: every contact path on the v5.2 site is `mailto:business@fimmick.com`; nothing posts to `/api/enquiries` any more |
+| `ENQUIRY_FORWARD_URL` | not used | not used: every contact path is `mailto:business@fimmick.com`, and the old `/api/enquiries` endpoint was removed (plan E3) |
 
 **Indexability is decided when the site is built, not when it is served.** A preview build ships `noindex` and `Disallow: /`. Never promote a preview deployment to production; production is always a fresh build with `SITE_ENV=production` set for that scope.
 

@@ -4,17 +4,12 @@
  * such so it is never counted as a lead.
  */
 export type AnalyticsEvent =
-  | "solution_selected"
   | "example_opened"
   | "example_exported"
   | "video_started"
   | "video_completed"
-  | "enquiry_started"
-  | "enquiry_accepted"
-  | "enquiry_email_prepared"
-  // Post-launch measurement (docs/analytics.md): why a send did not go through, which call to action
-  // led to the form and from where, language changes, links that leave the site, dead ends.
-  | "enquiry_failed"
+  // Post-launch measurement (docs/analytics.md): links that leave the site (the email click is the
+  // conversion), calls to action that open the contact page, language changes, dead ends.
   | "cta_clicked"
   | "locale_switched"
   | "outbound_clicked"
