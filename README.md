@@ -37,6 +37,7 @@ node scripts/v52/assert-review-build.mjs   # after a review build: exact X-Robot
 node scripts/v52/assert-known-baseline.mjs --part=html  # exact full-DOM marker, KH fallback, and og/twitter inventory
 node scripts/v52/run-locale-404.mjs        # raw 404 status, heading, lang, and locale nav; stops only its own server
 node scripts/v52/prove-cp1-gates.mjs --fixtures  # negative proofs: mutate → fail, restore → pass
+node scripts/v52/content-file-check.mjs <content-file.md> [--against=<older.md>]  # which Content File strings the site carries; what a new version changes
 ```
 
 ## Changing copy, routes or chrome: regenerate fixtures in this order
