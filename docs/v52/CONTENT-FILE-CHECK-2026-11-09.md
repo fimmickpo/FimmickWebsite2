@@ -1,10 +1,10 @@
 # Content File check: 9 Nov 2026 Content File against `main` (12 Nov 2026)
 
-Plan E4. Produced with `node scripts/v52/content-file-check.mjs <content-file.md> --out=<file>` against `content/v52/catalog.json` at `f47301a` (no copy change since `main` at `215023d`). The Content File itself is not in the repo.
+Plan E4. Produced with `node scripts/v52/content-file-check.mjs <content-file.md> --out=<file>` against `content/v52/catalog.json` on `main` at `132e6da`. The Content File itself is not in the repo.
 
 ## Reading this report
 
-Most non-matching strings have a known cause; the rest are copy questions for the owners. Nothing here was changed on the site.
+Most non-matching strings have a known cause; the rest are copy questions for the owners, collected with suggestions in `docs/v52/COPY-DECISIONS-2026-11-12.md`. Nothing here was changed on the site.
 
 | Content File lines | Why the site differs | Status |
 |---|---|---|
@@ -73,7 +73,7 @@ Pages: products/geo, scan, products, home. 21 strings: 16 on the site, 3 partly 
 | 224 | en | partly on the site | AI tools can only recommend what they can read. GEO (Generative Engine Optimisation) gets your website ready to be found and recommended by AI search; we pair it with SEO. FIMMICK GEOAIMax OS, our free GEO scan, shows how ready your site is and what to fix first. |
 | 224 | zh-hant | partly on the site | AI 工具只能推薦它讀得懂的內容。GEO（生成式引擎優化）協助您的網站準備就緒，能被 AI 搜尋找到並推薦；我們亦配合 SEO。FIMMICK GEOAIMax OS（GEO 體檢）顯示網站就緒程度，以及應優先修正的項目。 |
 | 228 | en | not on the site | letter grade A+ to F |
-| 233 | en | partly on the site | llms.txt, a robots.txt patch and FAQ JSON-LD for your web team to review. Nothing changed without your web team applying it. |
+| 233 | en | partly on the site | Create a free GEO account to save your result and get a Fix Pack: llms.txt, a robots.txt patch and FAQ JSON-LD for your web team to review. Nothing changed without your web team applying it. |
 | 242 | en | not on the site | Readiness is not the same as being mentioned. We do not guarantee rankings, citations or business results. |
 
 ## products-ai-website
