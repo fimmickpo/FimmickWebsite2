@@ -28,7 +28,7 @@ All on a local build of the branch head unless marked CI.
 | `assert-known-baseline.mjs --part=html` and `run-locale-404.mjs` | pass: 845 inventory rows, 7 raw 404 probes |
 | `scripts/i18n/check-hans.mjs` | pass: no unmarked Traditional text on zh-Hans pages |
 | Playwright, Chromium (every spec incl. axe) | pass. Firefox, WebKit, iPhone 14 and iPad run in CI |
-| Lighthouse mobile `/en` | median 93 of 5 locally (CI baseline 76, floor 74) |
+| Lighthouse mobile `/en` | median 93 of 5 locally; CI medians 94–95 on four runs, CI baseline 94, floor 92 (plan E6) |
 | `scripts/migration/verify-routes.mjs` (every production and reference URL) | 1,268 URLs: 1,000 direct 200, 266 one-hop 308, `/` → `/en` 307, one retired 404; **0 redirect chains** |
 | Link audit (every internal link, canonical, hreflang alternate and sitemap entry on every built page) | 0 links to a 404; 0 canonical, alternate or sitemap entries that fail. Remaining 308s are one-hop: the language switch on Chinese-only Knowledge Hub articles (by design, 8.1.1) |
 | Metadata audit | every page has a title (≤ 70 characters on core pages), a description, an og:image, one `h1`; every `img` has `alt`; no meta description carries a 待確認 note or an image placeholder |
@@ -60,7 +60,7 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 | `SITE_ENV` | unset → `review`: `noindex` meta, `X-Robots-Tag`, robots disallow, no GTM | `production` |
 | `NEXT_PUBLIC_GTM_ID` | unset | the GTM container the owner confirms (the 8 Oct runbook recorded `GTM-55RBW4F` from the old site) |
 | `NEXT_PUBLIC_CANONICAL_ORIGIN` | default `https://www.fimmick.com` | same |
-| `ENQUIRY_FORWARD_URL` | not needed | not needed: every contact path on the v5.2 site is `mailto:business@fimmick.com`; nothing posts to `/api/enquiries` any more |
+| `ENQUIRY_FORWARD_URL` | not used | not used: every contact path is `mailto:business@fimmick.com`, and the old `/api/enquiries` endpoint was removed (plan E3) |
 
 **Indexability is decided when the site is built, not when it is served.** A preview build ships `noindex` and `Disallow: /`. Never promote a preview deployment to production; production is always a fresh build with `SITE_ENV=production` set for that scope.
 

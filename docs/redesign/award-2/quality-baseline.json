@@ -1,8 +1,8 @@
 {
-  "note": "Lighthouse mobile performance baselines for scripts/award-2/quality-gate.mjs. A run fails when the median drops more than `tolerance` points below its environment's baseline. v5.2 (t812u): the locked hero film is byte-exact (hero-c2.js starts the 727KB mobile MP4 after LCP, and always within 4s, then plays for about 10s). On this environment the mobile /en median of 10 runs was 76 (71, 72, 72, 75, 76, 76, 76, 76, 76, 76). Tolerance stays 2. The previous baselines were the pre-film page (local 89; CI run 37299169714 on ca2d4cc, runs 93, 93, 93, 93, 94).",
+  "note": "Lighthouse mobile performance baselines for scripts/award-2/quality-gate.mjs. A run fails when the median drops more than `tolerance` points below its environment's baseline. v5.2 (t812u): the locked hero film is byte-exact (hero-c2.js starts the 727KB mobile MP4 after LCP, and always within 4s, then plays for about 10s). On this environment the mobile /en median of 10 runs was 76 (71, 72, 72, 75, 76, 76, 76, 76, 76, 76). Tolerance stays 2. The previous baselines were the pre-film page (local 89; CI run 37299169714 on ca2d4cc, runs 93, 93, 93, 93, 94). 12 Nov 2026 (plan E6): the CI baseline is raised to the CI median after the browser-install fix. Four green CI runs, 20 Lighthouse runs: 43064434621 (94, 97, 94, 97, 94), 43067440741 (94, 97, 94, 94, 94), 43074476891 on main (93, 97, 93, 94, 94) and 43133760371 (95, 96, 92, 92, 96); medians 94, 94, 94, 95, median of all 20 runs 94. The local baseline is unchanged: it is set on the machine that runs the gate locally.",
   "tolerance": 2,
   "lighthouse": {
     "local": { "/en": { "mobile": 76 } },
-    "ci": { "/en": { "mobile": 76 } }
+    "ci": { "/en": { "mobile": 94 } }
   }
 }

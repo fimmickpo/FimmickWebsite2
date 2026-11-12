@@ -6,7 +6,6 @@ import { industries } from "@/content/industries";
 import { workstreams, programme } from "@/content/transformation";
 import { members } from "@/content/ecosystem";
 import { cases } from "@/content/cases";
-import { pillars } from "@/content/nav";
 import { explainerScenes, explainerMedia } from "@/content/media";
 import { cinema, hero, homeFaqs } from "@/content/home";
 import { contextQuery, parseContext } from "@/lib/intent";
@@ -45,7 +44,6 @@ describe("catalogue scope (master instruction §4, §8)", () => {
     expect(workstreams).toHaveLength(4);
     expect(programme).toHaveLength(6);
     expect(members).toHaveLength(6);
-    expect(pillars).toHaveLength(8);
   });
 
   it("preserves the production service slugs, including digital-experience", () => {
@@ -68,23 +66,12 @@ describe("catalogue scope (master instruction §4, §8)", () => {
     expect(products.find((p) => p.id === "website-cms")?.name).toBe("AI Website");
     expect(isPromotedProduct("whatsapp-aigc")).toBe(false);
     expect(promotedProducts.map((p) => p.id)).toEqual(["social-listening", "aiso", "creativemax", "customer-ops", "website-cms"]);
-    const visible = [
-      ...promotedProducts.map((p) => p.name),
-      ...pillars.flatMap((p) => p.groups.flatMap((g) => g.links.map((l) => l.label.en))),
-    ].join("\n");
+    const visible = promotedProducts.map((p) => p.name).join("\n");
     expect(visible).not.toMatch(/AISO/);
     expect(visible).not.toContain("AIMax");
     expect(visible).not.toContain("WhatsApp AIGC");
     expect(visible).not.toContain("FIMMICK AIP");
     expect(visible).not.toContain("CreativeMax");
-    expect(pillars.find((p) => p.id === "platform")?.groups.find((g) => g.heading.en === "Products")?.links.map((l) => l.label.en)).toEqual([
-      "AI Social Listening / Insight Discovery",
-      "GEO / AI SEO",
-      "AI Content Studio",
-      "AI CRM",
-      "AI Website",
-      "All products",
-    ]);
   });
 
   it("preserves the six ecosystem slugs", () => {
@@ -92,14 +79,14 @@ describe("catalogue scope (master instruction §4, §8)", () => {
   });
 
   it("has every bilingual string filled in both locales", () => {
-    const all = bilingualPairs([solutions, products, services, industries, workstreams, programme, members, cases, pillars, businessFunctions, capabilities, workflowTemplates, agentAnatomy, taskPatterns, cinema, hero, homeFaqs]);
+    const all = bilingualPairs([solutions, products, services, industries, workstreams, programme, members, cases, businessFunctions, capabilities, workflowTemplates, agentAnatomy, taskPatterns, cinema, hero, homeFaqs]);
     expect(all.length).toBeGreaterThan(500);
     const empty = (x: unknown): boolean => (Array.isArray(x) ? x.length === 0 || x.some((i) => (Array.isArray(i) ? i.some((j) => !j) : !i)) : !x);
     for (const pair of all) expect(empty(pair.en) || empty(pair.zh), JSON.stringify(pair).slice(0, 120)).toBe(false);
   });
 
   it("does not reintroduce retired employment metaphors in customer-facing copy", () => {
-    const text = JSON.stringify([solutions, products, services, industries, workstreams, members, pillars, businessFunctions, capabilities, workflowTemplates, agentAnatomy, taskPatterns, cinema, hero, homeFaqs]).toLowerCase();
+    const text = JSON.stringify([solutions, products, services, industries, workstreams, members, businessFunctions, capabilities, workflowTemplates, agentAnatomy, taskPatterns, cinema, hero, homeFaqs]).toLowerCase();
     for (const phrase of ["ai workforce", "digital employee", "hire ai", "ai staff", "ai teammate"]) expect(text).not.toContain(phrase);
   });
 
@@ -269,7 +256,7 @@ describe("Simplified Chinese rendering", () => {
   it("covers every Traditional character used in the content (table is not stale)", () => {
     const convert = OpenCC.Converter({ from: "hk", to: "cn" });
     const keys = new Set([...hansPairs].filter((_, i) => i % 2 === 0));
-    const zhText = JSON.stringify(bilingualPairs([solutions, products, services, industries, workstreams, programme, members, cases, pillars, businessFunctions, capabilities, workflowTemplates, cinema, hero, homeFaqs]).map((p) => p.zh));
+    const zhText = JSON.stringify(bilingualPairs([solutions, products, services, industries, workstreams, programme, members, cases, businessFunctions, capabilities, workflowTemplates, cinema, hero, homeFaqs]).map((p) => p.zh));
     const missing = [...new Set(zhText.match(/[㐀-鿿]/g) ?? [])].filter((c) => convert(c) !== c && !keys.has(c));
     expect(missing, "run npm run i18n:hans").toEqual([]);
   });

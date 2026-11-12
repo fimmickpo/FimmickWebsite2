@@ -1,0 +1,188 @@
+{
+  "note": "Where each Content File section is published (plan E4). Keys are the section slugs of the Content File's top-level headings (`# products-geo — /products/geo`). `pages` are content/v52/catalog.json page ids; `chrome` means the header, menus and footer. Product sections also list `products` and `home`, where their cards appear. `check` is `present` (each public string must appear on one of the pages), `absent` (banned strings: none may appear anywhere) or `skip` (process notes only). scripts/v52/content-file-check.mjs reads this file; tests/unit/content-file-check.test.ts fails when a catalog page is not mapped.",
+  "sections": {
+    "brand": {
+      "check": "present",
+      "pages": [
+        "home",
+        "contact"
+      ],
+      "chrome": true
+    },
+    "global-nav-footer": {
+      "check": "present",
+      "pages": [],
+      "chrome": true
+    },
+    "home": {
+      "check": "present",
+      "pages": [
+        "home"
+      ]
+    },
+    "products-overview": {
+      "check": "present",
+      "pages": [
+        "products"
+      ]
+    },
+    "products-geo": {
+      "check": "present",
+      "pages": [
+        "products/geo",
+        "scan",
+        "products",
+        "home"
+      ]
+    },
+    "products-ai-website": {
+      "check": "present",
+      "pages": [
+        "products/ai-website",
+        "products",
+        "home"
+      ]
+    },
+    "products-social-listening": {
+      "check": "present",
+      "pages": [
+        "products/social-listening",
+        "products",
+        "home"
+      ]
+    },
+    "products-aip": {
+      "check": "present",
+      "pages": [
+        "products/aip",
+        "products",
+        "home"
+      ]
+    },
+    "products-crm": {
+      "check": "present",
+      "pages": [
+        "products/crm-ops",
+        "products",
+        "home"
+      ]
+    },
+    "products-property-tools": {
+      "check": "present",
+      "pages": [
+        "products/property-tools",
+        "products",
+        "home"
+      ]
+    },
+    "products-ads": {
+      "check": "present",
+      "pages": [
+        "products"
+      ]
+    },
+    "products-calendar": {
+      "check": "present",
+      "pages": [
+        "products"
+      ]
+    },
+    "solutions": {
+      "check": "present",
+      "pages": [
+        "solutions",
+        "solutions/property",
+        "solutions/management"
+      ]
+    },
+    "services": {
+      "check": "present",
+      "pages": [
+        "services",
+        "services/digitalmarketing",
+        "services/seo-aeo",
+        "services/koc-community",
+        "services/content-creative",
+        "services/crm-sales",
+        "services/ecommerce-growth",
+        "services/digital-experience",
+        "services/customer-experience",
+        "services/whatsapp-automation",
+        "services/social-listening",
+        "services/business-intelligence",
+        "services/marketing-automation",
+        "services/workflow-automation",
+        "services/data-hub",
+        "services/ai-training",
+        "ai-transformation"
+      ]
+    },
+    "cases": {
+      "check": "present",
+      "pages": [
+        "cases",
+        "cases/property",
+        "cases/b2b-exporter",
+        "cases/food-and-beverage",
+        "cases/hospitality",
+        "cases/cross-border-ecommerce",
+        "cases/education"
+      ]
+    },
+    "about": {
+      "check": "present",
+      "pages": [
+        "about"
+      ]
+    },
+    "scan": {
+      "check": "present",
+      "pages": [
+        "scan"
+      ]
+    },
+    "seminars": {
+      "check": "present",
+      "pages": [
+        "seminars"
+      ]
+    },
+    "partners": {
+      "check": "present",
+      "pages": [
+        "partners"
+      ]
+    },
+    "contact": {
+      "check": "present",
+      "pages": [
+        "contact"
+      ]
+    },
+    "legal": {
+      "check": "present",
+      "pages": [
+        "privacy",
+        "terms",
+        "cookies",
+        "data-deletion"
+      ]
+    },
+    "forms": {
+      "check": "present",
+      "pages": [
+        "scan",
+        "contact"
+      ]
+    },
+    "banned-claims": {
+      "check": "absent",
+      "pages": [],
+      "chrome": true
+    },
+    "pending": {
+      "check": "skip",
+      "pages": []
+    }
+  }
+}
