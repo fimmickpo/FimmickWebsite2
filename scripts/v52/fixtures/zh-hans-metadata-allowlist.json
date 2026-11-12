@@ -5,7 +5,7 @@
     "pages": 19,
     "fields": 38,
     "detector": "OpenCC hk to cn. A character counts as Traditional only when conversion changes it. Ambiguous characters are excluded: 台群准秘伙床里吃岩佣才面干后发余松致云冲谷注周游志制系于御采丑卷.",
-    "entriesSha256": "cadac34dec0994b33081061eb74b805c2c062d9a7e2b7e551dd2ffd8b689c6ac",
+    "entriesSha256": "eb1f9d4ca6703853b2b147ffb8c8db9a5c191f7eb77c86f7e0738b50ea76ba02",
     "paths": [
       "/zh-hans",
       "/zh-hans/about",
@@ -118,7 +118,7 @@
     {
       "path": "/zh-hans/partners",
       "field": "meta_desc",
-      "value": "合作夥伴——將 AI 產品帶給您的客戶｜FIMMICK. 将 AI 产品带给您的客户。 与我们合作，将 FIMMICK 产品带给您的客户，合作方式可以详谈。 2. How partnership works - 转售。 您按议定的合作安排，向客户提供 FIMMICK 产品。 - 联合销售。"
+      "value": "合作夥伴——將 AI 產品帶給您的客戶｜FIMMICK. 将 AI 产品带给您的客户。 与我们合作，将 FIMMICK 产品带给您的客户，合作方式可以详谈。 2. 合作方式 - 转售。 您按议定的合作安排，向客户提供 FIMMICK 产品。 - 联合销售。 我们与您的团队携手跟进您客户的商机。"
     },
     {
       "path": "/zh-hans/products",

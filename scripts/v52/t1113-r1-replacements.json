@@ -1,0 +1,1930 @@
+[
+  {
+    "id": "F0891",
+    "locale": "zh-hans",
+    "page": "products/property-tools",
+    "field": "main",
+    "current": "Proposed work for a property business could begin by reviewing the listing information and marketing-material checks its people need. Evaluate the processes and connections needed for listing-data preparation and enquiry follow-up per project; actual delivery is agreed separately. The team approves the source information and actions. This illustration does not establish automated synchronisation, CRM, AI generation or a verified deployment at a client site.",
+    "candidate": "地产团队的拟议工作可从房源资料与宣传素材检查需要开始。房源信息整理、咨询跟进所需流程及连接按项目评估，交付另行商定。来源与操作由团队批准。此示意不代表自动同步、CRM、AI 生成或已验证的客户部署。"
+  },
+  {
+    "id": "F0806",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "A readiness heatmap and a prioritised roadmap for leaders to agree, and a training plan by role with hands-on workshops for the teams. Leaders and their teams decide what changes and what to approve. No figures are given because this is an illustrative scenario.",
+    "candidate": "管理层可讨论准备度概览和优先路线图，团队可讨论按角色制定的培训计划与实作工作坊。改变什么、批准什么由管理层及团队决定。这是示意情境，不是客户成果，也不列数据。"
+  },
+  {
+    "id": "F0804",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Leaders need a clear way to pivot to AI: where to start, what the team should approve, and how people learn to run the new work. Without a shared plan, AI is tried in pockets, and it is unclear who decides.",
+    "candidate": "管理层需要清楚决定 AI 转型从哪里开始、哪些环节需要批准，以及同事如何学习负责新的工作。缺乏共同计划时，尝试容易零散开展，决策责任也不明确。"
+  },
+  {
+    "id": "F1810",
+    "locale": "en",
+    "page": "solutions",
+    "field": "main",
+    "current": "Your team approves product statements, offers and publication. AI CRM remains partial; its presence in the scenario does not establish automated replies, routing or tracking. No sales uplift is promised.",
+    "candidate": "Your team approves product statements, offers and publication. AI CRM is available; its workspace interface does not establish automated replies, routing or tracking. No sales uplift is promised."
+  },
+  {
+    "id": "F0890",
+    "locale": "zh-hans",
+    "page": "products/property-tools",
+    "field": "main",
+    "current": "When customers ask AI where to find an agent, your agency needs to be ready to be found and recommended by AI search. Start with a free GEO scan.",
+    "candidate": "可先进行免费 GEO 扫描，了解网站信息的 AI 搜索准备度及优先修正方向。准备度不保证实际推荐、引用或排名。"
+  },
+  {
+    "id": "F0040",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Websites, landing pages and journeys, designed and built with structured content and accessible interfaces.",
+    "candidate": "以結構化內容及無障礙介面考慮為基礎，設計與建置網站、落地頁及瀏覽旅程。"
+  },
+  {
+    "id": "F0136",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Websites, landing pages and journeys, designed and built with structured content and accessible interfaces.",
+    "candidate": "以结构化内容和无障碍界面考虑为基础，设计与建设网站、落地页及访问旅程。"
+  },
+  {
+    "id": "F0004",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Campaign strategy, paid and organic delivery, creative and reporting within an agreed operating scope.",
+    "candidate": "在議定營運範圍內，規劃推廣策略、付費及自然渠道執行、創意製作與報告。"
+  },
+  {
+    "id": "F0100",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Campaign strategy, paid and organic delivery, creative and reporting within an agreed operating scope.",
+    "candidate": "在商定的运营范围内，规划推广策略、付费与自然渠道执行、创意制作及报告。"
+  },
+  {
+    "id": "F0082",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Readiness, roadmap, workflow design and governance — delivered as a leadership programme.",
+    "candidate": "以管理層計劃形式，探討準備度、路線圖、流程設計及管治。"
+  },
+  {
+    "id": "F0088",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Source mapping, data quality, permitted identity/event handling and integration handover.",
+    "candidate": "梳理來源、數據品質、獲准的身份及事件資料處理，以及串接交接。"
+  },
+  {
+    "id": "F0178",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Readiness, roadmap, workflow design and governance — delivered as a leadership programme.",
+    "candidate": "以管理层计划形式，探讨准备度、路线图、流程设计及治理。"
+  },
+  {
+    "id": "F0184",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Source mapping, data quality, permitted identity/event handling and integration handover.",
+    "candidate": "梳理来源、数据质量、获准的身份与事件数据处理，以及集成交接。"
+  },
+  {
+    "id": "F0817",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Readiness, roadmap, workflow design and governance — delivered as a leadership programme.",
+    "candidate": "以管理层计划形式，探讨准备度、路线图、流程设计及治理。"
+  },
+  {
+    "id": "F0070",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Journey and trigger design, permitted channels, lifecycle content, testing and handover.",
+    "candidate": "設計旅程與觸發條件，訂明獲准渠道、各關係階段的內容、測試及交接。"
+  },
+  {
+    "id": "F0166",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Journey and trigger design, permitted channels, lifecycle content, testing and handover.",
+    "candidate": "设计旅程与触发条件，明确获准渠道、各关系阶段的内容、测试及交接。"
+  },
+  {
+    "id": "F0034",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Catalogue content, customer journeys, conversion and measurement within agreed systems.",
+    "candidate": "在議定系統範圍內，檢視目錄內容、顧客旅程、轉化及評估安排。"
+  },
+  {
+    "id": "F0130",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Catalogue content, customer journeys, conversion and measurement within agreed systems.",
+    "candidate": "在商定系统范围内，审查目录内容、客户旅程、转化与评估安排。"
+  },
+  {
+    "id": "F0076",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Process mapping, human decisions, system actions, exceptions and operating ownership.",
+    "candidate": "梳理流程、人工決策、系統操作、例外情況及營運責任。"
+  },
+  {
+    "id": "F0172",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Process mapping, human decisions, system actions, exceptions and operating ownership.",
+    "candidate": "梳理流程、人工决策、系统操作、例外情况及运营责任。"
+  },
+  {
+    "id": "F0046",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Journey design, knowledge, service routing, escalation and experience measurement.",
+    "candidate": "統籌旅程設計、知識資料、服務分配、升級處理及體驗評估。"
+  },
+  {
+    "id": "F0142",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Journey design, knowledge, service routing, escalation and experience measurement.",
+    "candidate": "统筹旅程设计、知识资料、服务分配、升级处理及体验评估。"
+  },
+  {
+    "id": "F0807",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Existing consultation and training services, described as on our Services page.",
+    "candidate": "以下为现有咨询与培训服务，具体内容可参阅服务页。请先与团队商讨工作、所需资料和审核责任；起步范围与相关产品要求将在开展前确认。"
+  },
+  {
+    "id": "F0058",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Monitoring scope, source permissions, interpretation, reporting and follow-up.",
+    "candidate": "議定觀察範圍及來源許可，安排解讀、報告與後續跟進。"
+  },
+  {
+    "id": "F0094",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Audience, learning objectives, format, practical outputs and adoption support.",
+    "candidate": "按參與對象議定學習目標、形式、實務產出及應用支援。"
+  },
+  {
+    "id": "F0154",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Monitoring scope, source permissions, interpretation, reporting and follow-up.",
+    "candidate": "商定观察范围与来源许可，安排解读、报告及后续跟进。"
+  },
+  {
+    "id": "F0190",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Audience, learning objectives, format, practical outputs and adoption support.",
+    "candidate": "按参与对象商定学习目标、形式、实务产出及应用支持。"
+  },
+  {
+    "id": "F0823",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Audience, learning objectives, format, practical outputs and adoption support.",
+    "candidate": "按参与对象商定学习目标、形式、实务产出及应用支持。"
+  },
+  {
+    "id": "F0028",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Record structure, ownership, routing, follow-up and supported integrations.",
+    "candidate": "梳理紀錄結構、負責人、分配與跟進規則，以及可支援的系統串接。"
+  },
+  {
+    "id": "F0124",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Record structure, ownership, routing, follow-up and supported integrations.",
+    "candidate": "梳理记录结构、负责人、分配与跟进规则，以及可支持的系统集成。"
+  },
+  {
+    "id": "F0010",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Search and content improvements plus defined AI-answer visibility checks.",
+    "candidate": "改善搜尋相關內容，並議定 AI 答案可見性檢查的具體範圍。"
+  },
+  {
+    "id": "F0106",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Search and content improvements plus defined AI-answer visibility checks.",
+    "candidate": "改善搜索相关内容，并商定 AI 答案可见性检查的具体范围。"
+  },
+  {
+    "id": "F0591",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "Buying and merchandising teams／採購及商品團隊 — illustrative, no real people",
+    "candidate": "採購及商品團隊——示意圖，無真實人物"
+  },
+  {
+    "id": "F0064",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Data definitions, dashboards, reporting cadence and decision briefs.",
+    "candidate": "定義數據口徑、看板、報告頻率及決策簡報。"
+  },
+  {
+    "id": "F0160",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Data definitions, dashboards, reporting cadence and decision briefs.",
+    "candidate": "定义数据口径、看板、报告频率及决策简报。"
+  },
+  {
+    "id": "F0829",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Data definitions, dashboards, reporting cadence and decision briefs.",
+    "candidate": "定义数据口径、看板、报告频率及决策简报。"
+  },
+  {
+    "id": "F0813",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Optional supporting service, if leaders need reports people act on.",
+    "candidate": "如管理层需要支持决策的报告，可商讨选配 Business Intelligence。"
+  },
+  {
+    "id": "F0022",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Strategy, brand inputs, production, variants, review and delivery.",
+    "candidate": "圍繞策略及品牌資料，安排製作、版本調整、審閱與交付。"
+  },
+  {
+    "id": "F0052",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Messaging, enquiry and notification journeys on WhatsApp Business.",
+    "candidate": "規劃 WhatsApp Business 上的訊息、查詢及通知旅程。"
+  },
+  {
+    "id": "F0118",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Strategy, brand inputs, production, variants, review and delivery.",
+    "candidate": "围绕策略与品牌资料，安排制作、版本调整、审核及交付。"
+  },
+  {
+    "id": "F0148",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Messaging, enquiry and notification journeys on WhatsApp Business.",
+    "candidate": "规划 WhatsApp Business 上的消息、咨询与通知旅程。"
+  },
+  {
+    "id": "F0016",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Selection, briefing, review, programme delivery and measurement.",
+    "candidate": "統籌人選篩選、工作簡報、內容審閱、計劃執行及評估。"
+  },
+  {
+    "id": "F0112",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Selection, briefing, review, programme delivery and measurement.",
+    "candidate": "统筹人选筛选、工作简报、内容审核、计划执行及评估。"
+  },
+  {
+    "id": "F0658",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "Buying and merchandising teams — illustrative, no real people",
+    "candidate": "采购与商品团队——示意图，无真实人物"
+  },
+  {
+    "id": "F0587",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "In-house content teams／內部內容團隊 — illustrative, no real people",
+    "candidate": "內部內容團隊——示意圖，無真實人物"
+  },
+  {
+    "id": "F1811",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "產品陳述、優惠及發布由您的團隊批准。AI CRM 仍為部分功能；列入情境不代表已有自動回覆、分配或追蹤。不承諾銷售增長。",
+    "candidate": "產品陳述、優惠及發布由您的團隊批准。AI CRM 已推出；工作空間介面不代表已有自動回覆、分配或追蹤。不承諾銷售增長。"
+  },
+  {
+    "id": "F0583",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "Performance marketers／成效營銷團隊 — illustrative, no real people",
+    "candidate": "成效營銷團隊——示意圖，無真實人物"
+  },
+  {
+    "id": "chrome:zh-hans:59:Core platform: connects ",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Core platform: connects the products through MCP and skills",
+    "candidate": "核心平台：通过 MCP 和 skills 连接各产品"
+  },
+  {
+    "id": "F0653",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "In-house content teams — illustrative, no real people",
+    "candidate": "内部内容团队——示意图，无真实人物"
+  },
+  {
+    "id": "F0613",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "Professional services — illustrative, no real people",
+    "candidate": "专业服务——示意图，无真实人物"
+  },
+  {
+    "id": "F0648",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "Performance marketers — illustrative, no real people",
+    "candidate": "效果营销团队——示意图，无真实人物"
+  },
+  {
+    "id": "F0579",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "Creator teams／創作者團隊 — illustrative, no real people",
+    "candidate": "創作者團隊——示意圖，無真實人物"
+  },
+  {
+    "id": "F0638",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "Management teams — illustrative, no real people",
+    "candidate": "管理层团队——示意图，无真实人物"
+  },
+  {
+    "id": "F0803",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Talk through your AI pivot on a 20-minute call.",
+    "candidate": "通过 20 分钟咨询，讨论您的 AI 转型。"
+  },
+  {
+    "id": "F0643",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "Creator teams — illustrative, no real people",
+    "candidate": "创作者团队——示意图，无真实人物"
+  },
+  {
+    "id": "chrome:zh-hans:44:© 2026 Fimmick Limited. ",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "© 2026 Fimmick Limited. All rights reserved.",
+    "candidate": "© 2026 Fimmick Limited。版权所有。"
+  },
+  {
+    "id": "F0618",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "Education — illustrative, no real people",
+    "candidate": "教育——示意图，无真实人物"
+  },
+  {
+    "id": "F0889",
+    "locale": "zh-hans",
+    "page": "products/property-tools",
+    "field": "main",
+    "current": "Talk through AI Ops on a 20-minute call.",
+    "candidate": "通过 20 分钟咨询，讨论 AI Ops 工作范围。"
+  },
+  {
+    "id": "F0598",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "Property — illustrative, no real people",
+    "candidate": "地产——示意图，无真实人物"
+  },
+  {
+    "id": "F0800",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "The package: consultation and training",
+    "candidate": "组合内容：咨询与培训"
+  },
+  {
+    "id": "F1711",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Turn interest into sales conversations",
+    "candidate": "将兴趣转化为销售对话"
+  },
+  {
+    "id": "F1714",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Take repeated work off people’s plates",
+    "candidate": "减轻团队的重复工作"
+  },
+  {
+    "id": "chrome:zh-hant:38:Buying and merchandising",
+    "locale": "zh-hant",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Buying and merchandising teams／採購及商品團隊",
+    "candidate": "採購及商品團隊"
+  },
+  {
+    "id": "chrome:zh-hans:38:Turn interest into sales",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Turn interest into sales conversations",
+    "candidate": "将兴趣转化为销售对话"
+  },
+  {
+    "id": "chrome:zh-hans:38:Take repeated work off p",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Take repeated work off people’s plates",
+    "candidate": "减轻团队的重复工作"
+  },
+  {
+    "id": "F0623",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "Retail — illustrative, no real people",
+    "candidate": "零售——示意图，无真实人物"
+  },
+  {
+    "id": "F0892",
+    "locale": "zh-hans",
+    "page": "products/property-tools",
+    "field": "main",
+    "current": "Illustrative solution · Proposed work",
+    "candidate": "示意方案 · 拟议工作"
+  },
+  {
+    "id": "F0015",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Creator programmes run as a workflow",
+    "candidate": "讓創作者計劃按清晰流程推進"
+  },
+  {
+    "id": "F0069",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Lifecycle journeys that keep running",
+    "candidate": "為顧客關係旅程訂明運作條件"
+  },
+  {
+    "id": "F0111",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Creator programmes run as a workflow",
+    "candidate": "让创作者计划按清晰流程推进"
+  },
+  {
+    "id": "F0165",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Lifecycle journeys that keep running",
+    "candidate": "为客户关系旅程明确运行条件"
+  },
+  {
+    "id": "F0556",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "非政府組織 — illustrative, no real people",
+    "candidate": "非政府組織——示意圖，無真實人物"
+  },
+  {
+    "id": "F0574",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "管理層團隊 — illustrative, no real people",
+    "candidate": "管理層團隊——示意圖，無真實人物"
+  },
+  {
+    "id": "F0053",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Conversation and notification flows",
+    "candidate": "對話及通知流程"
+  },
+  {
+    "id": "F0060",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Insight briefs with linked evidence",
+    "candidate": "附實據連結的洞察簡報"
+  },
+  {
+    "id": "F0149",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Conversation and notification flows",
+    "candidate": "对话与通知流程"
+  },
+  {
+    "id": "F0156",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Insight briefs with linked evidence",
+    "candidate": "附证据链接的洞察简报"
+  },
+  {
+    "id": "F0559",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "專業服務 — illustrative, no real people",
+    "candidate": "專業服務——示意圖，無真實人物"
+  },
+  {
+    "id": "F0568",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "酒店旅遊 — illustrative, no real people",
+    "candidate": "酒店旅遊——示意圖，無真實人物"
+  },
+  {
+    "id": "F0039",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Websites and journeys that convert",
+    "candidate": "以清晰體驗支援網站轉化"
+  },
+  {
+    "id": "F0135",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Websites and journeys that convert",
+    "candidate": "以清晰体验支持网站转化"
+  },
+  {
+    "id": "F0553",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "中小企 — illustrative, no real people",
+    "candidate": "中小企——示意圖，無真實人物"
+  },
+  {
+    "id": "F0603",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "SME — illustrative, no real people",
+    "candidate": "中小企业——示意图，无真实人物"
+  },
+  {
+    "id": "F0608",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "NGO — illustrative, no real people",
+    "candidate": "非政府组织——示意图，无真实人物"
+  },
+  {
+    "id": "F1710",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Reach and attract the right people",
+    "candidate": "吸引合适的受众"
+  },
+  {
+    "id": "chrome:zh-hans:34:Reach and attract the ri",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Reach and attract the right people",
+    "candidate": "吸引合适的受众"
+  },
+  {
+    "id": "F0057",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Evidence from public conversation",
+    "candidate": "以公開討論作為分析依據"
+  },
+  {
+    "id": "F0153",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Evidence from public conversation",
+    "candidate": "以公开讨论作为分析依据"
+  },
+  {
+    "id": "F0549",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "地產 — illustrative, no real people",
+    "candidate": "地產——示意圖，無真實人物"
+  },
+  {
+    "id": "F0562",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "教育 — illustrative, no real people",
+    "candidate": "教育——示意圖，無真實人物"
+  },
+  {
+    "id": "F0565",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "零售 — illustrative, no real people",
+    "candidate": "零售——示意圖，無真實人物"
+  },
+  {
+    "id": "F0571",
+    "locale": "zh-hant",
+    "page": "solutions",
+    "field": "main",
+    "current": "餐飲 — illustrative, no real people",
+    "candidate": "餐飲——示意圖，無真實人物"
+  },
+  {
+    "id": "F0873",
+    "locale": "zh-hans",
+    "page": "products/social-listening",
+    "field": "main",
+    "current": "4. Sources and consent principles",
+    "candidate": "4. 公开来源与使用边界"
+  },
+  {
+    "id": "F0003",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Campaigns that run as one system",
+    "candidate": "統籌各渠道推廣"
+  },
+  {
+    "id": "F0017",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Creator shortlist with fit notes",
+    "candidate": "附配合說明的創作者候選名單"
+  },
+  {
+    "id": "F0045",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Service journeys that route well",
+    "candidate": "讓服務旅程有清楚分工"
+  },
+  {
+    "id": "F0099",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Campaigns that run as one system",
+    "candidate": "统一规划各渠道的推广"
+  },
+  {
+    "id": "F0113",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Creator shortlist with fit notes",
+    "candidate": "附匹配说明的创作者候选名单"
+  },
+  {
+    "id": "F0141",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Service journeys that route well",
+    "candidate": "让服务旅程有清楚的分工"
+  },
+  {
+    "id": "F0029",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "CRM record structure and stages",
+    "candidate": "CRM 紀錄結構及階段"
+  },
+  {
+    "id": "F0051",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Messaging journeys with control",
+    "candidate": "以明確規則管理訊息旅程"
+  },
+  {
+    "id": "F0087",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Trusted data for every workflow",
+    "candidate": "讓工作流程有可靠數據依據"
+  },
+  {
+    "id": "F0125",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "CRM record structure and stages",
+    "candidate": "CRM 记录结构与阶段"
+  },
+  {
+    "id": "F0147",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Messaging journeys with control",
+    "candidate": "以明确规则管理消息旅程"
+  },
+  {
+    "id": "F0183",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Trusted data for every workflow",
+    "candidate": "让工作流程有可靠的数据依据"
+  },
+  {
+    "id": "F0872",
+    "locale": "zh-hans",
+    "page": "products/social-listening",
+    "field": "main",
+    "current": "3. Sample dashboard — 示例 Sample",
+    "candidate": "3. 示意面板，不是实时看板"
+  },
+  {
+    "id": "F0009",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Found in search and AI answers",
+    "candidate": "為搜尋及 AI 答案做好準備"
+  },
+  {
+    "id": "F0041",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Journey map and page structure",
+    "candidate": "旅程圖及頁面結構"
+  },
+  {
+    "id": "F0078",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Automated steps with approvals",
+    "candidate": "附批准安排的自動化步驟"
+  },
+  {
+    "id": "F0105",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Found in search and AI answers",
+    "candidate": "为搜索与 AI 答案做好准备"
+  },
+  {
+    "id": "F0137",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Journey map and page structure",
+    "candidate": "旅程图与页面结构"
+  },
+  {
+    "id": "F0174",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Automated steps with approvals",
+    "candidate": "附审批安排的自动化步骤"
+  },
+  {
+    "id": "F0801",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Where FIMMICK AI Platform fits",
+    "candidate": "FIMMICK AI Platform 的角色"
+  },
+  {
+    "id": "F0887",
+    "locale": "zh-hans",
+    "page": "products/property-tools",
+    "field": "main",
+    "current": "Next step: AI-search readiness",
+    "candidate": "下一步：了解 AI 搜索准备度"
+  },
+  {
+    "id": "chrome:zh-hans:30:Buying and merchandising",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Buying and merchandising teams",
+    "candidate": "采购与商品团队"
+  },
+  {
+    "id": "F0005",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Campaign plan and channel mix",
+    "candidate": "推廣計劃及渠道組合"
+  },
+  {
+    "id": "F0023",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Content strategy and calendar",
+    "candidate": "內容策略及日程"
+  },
+  {
+    "id": "F0042",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Page and landing page designs",
+    "candidate": "網站及落地頁設計"
+  },
+  {
+    "id": "F0101",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Campaign plan and channel mix",
+    "candidate": "推广计划与渠道组合"
+  },
+  {
+    "id": "F0119",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Content strategy and calendar",
+    "candidate": "内容策略与日程"
+  },
+  {
+    "id": "F0138",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Page and landing page designs",
+    "candidate": "网站与落地页设计"
+  },
+  {
+    "id": "F1713",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "See what is happening and why",
+    "candidate": "了解情况及其原因"
+  },
+  {
+    "id": "chrome:zh-hant:29:In-house content teams／內",
+    "locale": "zh-hant",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "In-house content teams／內部內容團隊",
+    "candidate": "內部內容團隊"
+  },
+  {
+    "id": "chrome:zh-hans:29:See what is happening an",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "See what is happening and why",
+    "candidate": "了解情况及其原因"
+  },
+  {
+    "id": "F0090",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Data model and quality rules",
+    "candidate": "數據模型及品質規則"
+  },
+  {
+    "id": "F0186",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Data model and quality rules",
+    "candidate": "数据模型与质量规则"
+  },
+  {
+    "id": "chrome:zh-hant:28:Performance marketers／成效",
+    "locale": "zh-hant",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Performance marketers／成效營銷團隊",
+    "candidate": "成效營銷團隊"
+  },
+  {
+    "id": "F0011",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Technical and content audit",
+    "candidate": "技術與內容檢視"
+  },
+  {
+    "id": "F0018",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Brief and content checklist",
+    "candidate": "工作簡報及內容檢查清單"
+  },
+  {
+    "id": "F0021",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Creative with brand control",
+    "candidate": "創意工作，品牌由您把關"
+  },
+  {
+    "id": "F0030",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Routing and ownership rules",
+    "candidate": "分配及負責規則"
+  },
+  {
+    "id": "F0107",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Technical and content audit",
+    "candidate": "技术与内容审查"
+  },
+  {
+    "id": "F0114",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Brief and content checklist",
+    "candidate": "工作简报与内容检查清单"
+  },
+  {
+    "id": "F0117",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Creative with brand control",
+    "candidate": "创意工作，品牌由您把关"
+  },
+  {
+    "id": "F0126",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Routing and ownership rules",
+    "candidate": "分配与负责规则"
+  },
+  {
+    "id": "F0006",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Paid and organic execution",
+    "candidate": "付費及自然渠道執行"
+  },
+  {
+    "id": "F0024",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Copy and visual production",
+    "candidate": "文案及視覺製作"
+  },
+  {
+    "id": "F0093",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Teams ready to run AI work",
+    "candidate": "讓團隊準備好負責 AI 工作"
+  },
+  {
+    "id": "F0102",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Paid and organic execution",
+    "candidate": "付费与自然渠道执行"
+  },
+  {
+    "id": "F0120",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Copy and visual production",
+    "candidate": "文案与视觉制作"
+  },
+  {
+    "id": "F0189",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Teams ready to run AI work",
+    "candidate": "让团队准备好负责 AI 工作"
+  },
+  {
+    "id": "F0798",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "What this package includes",
+    "candidate": "起步组合包括什么"
+  },
+  {
+    "id": "F0822",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Teams ready to run AI work",
+    "candidate": "让团队准备好负责 AI 工作"
+  },
+  {
+    "id": "F0036",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Product page improvements",
+    "candidate": "產品頁改善"
+  },
+  {
+    "id": "F0065",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Agreed metric definitions",
+    "candidate": "議定的指標定義"
+  },
+  {
+    "id": "F0071",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Journey map with triggers",
+    "candidate": "附觸發條件的旅程圖"
+  },
+  {
+    "id": "F0075",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Repeated work, redesigned",
+    "candidate": "重新梳理重複工作"
+  },
+  {
+    "id": "F0132",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Product page improvements",
+    "candidate": "商品页面改善"
+  },
+  {
+    "id": "F0161",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Agreed metric definitions",
+    "candidate": "商定的指标定义"
+  },
+  {
+    "id": "F0167",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Journey map with triggers",
+    "candidate": "附触发条件的旅程图"
+  },
+  {
+    "id": "F0171",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Repeated work, redesigned",
+    "candidate": "重新梳理重复工作"
+  },
+  {
+    "id": "F0640",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "Services in this scenario",
+    "candidate": "此情境涉及的服务"
+  },
+  {
+    "id": "F0830",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Agreed metric definitions",
+    "candidate": "商定的指标定义"
+  },
+  {
+    "id": "F0875",
+    "locale": "zh-hans",
+    "page": "products/social-listening",
+    "field": "main",
+    "current": "6. Closing call to action",
+    "candidate": "6. 与我们讨论所需信息"
+  },
+  {
+    "id": "F0072",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Message content per step",
+    "candidate": "各步驟的訊息內容"
+  },
+  {
+    "id": "F0081",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Plan and lead the change",
+    "candidate": "規劃並帶領轉型"
+  },
+  {
+    "id": "F0168",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Message content per step",
+    "candidate": "各步骤的消息内容"
+  },
+  {
+    "id": "F0177",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Plan and lead the change",
+    "candidate": "规划并带领转型"
+  },
+  {
+    "id": "F0816",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Plan and lead the change",
+    "candidate": "规划并带领转型"
+  },
+  {
+    "id": "F0903",
+    "locale": "zh-hans",
+    "page": "partners",
+    "field": "main",
+    "current": "2. How partnership works",
+    "candidate": "2. 合作方式"
+  },
+  {
+    "id": "F1712",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Serve and keep customers",
+    "candidate": "服务并留住客户"
+  },
+  {
+    "id": "F1715",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Build lasting capability",
+    "candidate": "建立长期能力"
+  },
+  {
+    "id": "chrome:zh-hans:24:Serve and keep customers",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Serve and keep customers",
+    "candidate": "服务并留住客户"
+  },
+  {
+    "id": "chrome:zh-hans:24:Build lasting capability",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Build lasting capability",
+    "candidate": "建立长期能力"
+  },
+  {
+    "id": "F0027",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Every lead has an owner",
+    "candidate": "為每項商機訂明負責人"
+  },
+  {
+    "id": "F0035",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Catalogue content audit",
+    "candidate": "目錄內容檢視"
+  },
+  {
+    "id": "F0048",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Approved answer library",
+    "candidate": "經批准的答覆資料庫"
+  },
+  {
+    "id": "F0123",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Every lead has an owner",
+    "candidate": "为每条商机明确负责人"
+  },
+  {
+    "id": "F0131",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Catalogue content audit",
+    "candidate": "目录内容审查"
+  },
+  {
+    "id": "F0144",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Approved answer library",
+    "candidate": "经批准的答复资料库"
+  },
+  {
+    "id": "F0862",
+    "locale": "zh-hans",
+    "page": "products/geo",
+    "field": "main",
+    "current": "5. Readiness statement",
+    "candidate": "5. 准备度评估的边界"
+  },
+  {
+    "id": "chrome:zh-hans:22:In-house content teams",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "In-house content teams",
+    "candidate": "内部内容团队"
+  },
+  {
+    "id": "F0033",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Catalogue to checkout",
+    "candidate": "由產品目錄至結帳的旅程"
+  },
+  {
+    "id": "F0063",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Reports people act on",
+    "candidate": "讓報告支援實際決策"
+  },
+  {
+    "id": "F0095",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Training plan by role",
+    "candidate": "按角色制定的培訓計劃"
+  },
+  {
+    "id": "F0129",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Catalogue to checkout",
+    "candidate": "从商品目录到结账的旅程"
+  },
+  {
+    "id": "F0159",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Reports people act on",
+    "candidate": "让报告支持实际决策"
+  },
+  {
+    "id": "F0191",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Training plan by role",
+    "candidate": "按角色制定的培训计划"
+  },
+  {
+    "id": "F0824",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Training plan by role",
+    "candidate": "按角色制定的培训计划"
+  },
+  {
+    "id": "F0828",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Reports people act on",
+    "candidate": "让报告支持实际决策"
+  },
+  {
+    "id": "chrome:zh-hans:21:Professional services",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Professional services",
+    "candidate": "专业服务"
+  },
+  {
+    "id": "chrome:zh-hans:21:Hospitality & tourism",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Hospitality & tourism",
+    "candidate": "酒店与旅游"
+  },
+  {
+    "id": "chrome:zh-hans:21:Performance marketers",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Performance marketers",
+    "candidate": "效果营销团队"
+  },
+  {
+    "id": "F0012",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Prioritised fix list",
+    "candidate": "修正優先清單"
+  },
+  {
+    "id": "F0108",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Prioritised fix list",
+    "candidate": "按优先级排列的修正清单"
+  },
+  {
+    "id": "F0799",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Illustrative outputs",
+    "candidate": "示意产出"
+  },
+  {
+    "id": "F0833",
+    "locale": "zh-hans",
+    "page": "solutions/property",
+    "field": "main",
+    "current": "2. Sector challenges",
+    "candidate": "2. 行业挑战"
+  },
+  {
+    "id": "F0047",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Service journey map",
+    "candidate": "服務旅程圖"
+  },
+  {
+    "id": "F0084",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Prioritised roadmap",
+    "candidate": "優先路線圖"
+  },
+  {
+    "id": "F0143",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Service journey map",
+    "candidate": "服务旅程图"
+  },
+  {
+    "id": "F0180",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Prioritised roadmap",
+    "candidate": "按优先级排列的路线图"
+  },
+  {
+    "id": "F0819",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Prioritised roadmap",
+    "candidate": "按优先级排列的路线图"
+  },
+  {
+    "id": "F0835",
+    "locale": "zh-hans",
+    "page": "solutions/property",
+    "field": "main",
+    "current": "4. Case — 示例 Sample",
+    "candidate": "4. 示意方案"
+  },
+  {
+    "id": "F0904",
+    "locale": "zh-hans",
+    "page": "partners",
+    "field": "main",
+    "current": "3. Partner benefits",
+    "candidate": "3. 合作支持"
+  },
+  {
+    "id": "chrome:zh-hant:19:Creator teams／創作者團隊",
+    "locale": "zh-hant",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Creator teams／創作者團隊",
+    "candidate": "創作者團隊"
+  },
+  {
+    "id": "F0054",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Approved templates",
+    "candidate": "經批准的訊息範本"
+  },
+  {
+    "id": "F0096",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Hands-on workshops",
+    "candidate": "實作工作坊"
+  },
+  {
+    "id": "F0150",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Approved templates",
+    "candidate": "经批准的消息模板"
+  },
+  {
+    "id": "F0192",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Hands-on workshops",
+    "candidate": "实作工作坊"
+  },
+  {
+    "id": "F0825",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Hands-on workshops",
+    "candidate": "实作工作坊"
+  },
+  {
+    "id": "F0834",
+    "locale": "zh-hans",
+    "page": "solutions/property",
+    "field": "main",
+    "current": "3. The combination",
+    "candidate": "3. 示意组合与人工检查"
+  },
+  {
+    "id": "F0059",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Monitoring set-up",
+    "candidate": "觀察設定"
+  },
+  {
+    "id": "F0083",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Readiness heatmap",
+    "candidate": "準備度概覽"
+  },
+  {
+    "id": "F0155",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Monitoring set-up",
+    "candidate": "观察设置"
+  },
+  {
+    "id": "F0179",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Readiness heatmap",
+    "candidate": "准备度概览"
+  },
+  {
+    "id": "F0818",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Readiness heatmap",
+    "candidate": "准备度概览"
+  },
+  {
+    "id": "F0802",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Related services",
+    "candidate": "相关服务"
+  },
+  {
+    "id": "chrome:zh-hans:16:Management teams",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Management teams",
+    "candidate": "管理层团队"
+  },
+  {
+    "id": "F0850",
+    "locale": "zh-hans",
+    "page": "products/aip",
+    "field": "main",
+    "current": "2. How it works",
+    "candidate": "2. 研究、起草与审核"
+  },
+  {
+    "id": "F0851",
+    "locale": "zh-hans",
+    "page": "products/aip",
+    "field": "main",
+    "current": "3. Who approves",
+    "candidate": "3. 由您的团队把关"
+  },
+  {
+    "id": "F0871",
+    "locale": "zh-hans",
+    "page": "products/social-listening",
+    "field": "main",
+    "current": "2. How it works",
+    "candidate": "2. 先商定依据，再解读讨论"
+  },
+  {
+    "id": "F0874",
+    "locale": "zh-hans",
+    "page": "products/social-listening",
+    "field": "main",
+    "current": "5. Who it suits",
+    "candidate": "5. 适用团队"
+  },
+  {
+    "id": "chrome:zh-hant:15:Skip to content",
+    "locale": "zh-hant",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Skip to content",
+    "candidate": "跳至正文"
+  },
+  {
+    "id": "chrome:zh-hans:15:Skip to content",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Skip to content",
+    "candidate": "跳转到正文"
+  },
+  {
+    "id": "F0896",
+    "locale": "zh-hans",
+    "page": "about",
+    "field": "main",
+    "current": "2. How we work",
+    "candidate": "2. 我们的工作方式"
+  },
+  {
+    "id": "F0809",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Core platform",
+    "candidate": "核心平台"
+  },
+  {
+    "id": "chrome:zh-hans:13:Creator teams",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Creator teams",
+    "candidate": "创作者团队"
+  },
+  {
+    "id": "F0662",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "By industry",
+    "candidate": "按行业"
+  },
+  {
+    "id": "F0814",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "← Solutions",
+    "candidate": "← 解决方案"
+  },
+  {
+    "id": "F0858",
+    "locale": "zh-hans",
+    "page": "products/geo",
+    "field": "main",
+    "current": "3. Fix Pack",
+    "candidate": "3. 修正材料与人工审核"
+  },
+  {
+    "id": "chrome:zh-hans:11:By industry",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "By industry",
+    "candidate": "按行业"
+  },
+  {
+    "id": "F0066",
+    "locale": "zh-hant",
+    "page": "services",
+    "field": "main",
+    "current": "Dashboards",
+    "candidate": "數據看板"
+  },
+  {
+    "id": "F0162",
+    "locale": "zh-hans",
+    "page": "services",
+    "field": "main",
+    "current": "Dashboards",
+    "candidate": "数据看板"
+  },
+  {
+    "id": "F0831",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Dashboards",
+    "candidate": "数据看板"
+  },
+  {
+    "id": "F0836",
+    "locale": "zh-hans",
+    "page": "solutions/property",
+    "field": "main",
+    "current": "5. Seminar",
+    "candidate": "5. 讲座安排"
+  },
+  {
+    "id": "F0895",
+    "locale": "zh-hans",
+    "page": "products/property-tools",
+    "field": "main",
+    "current": "← Products",
+    "candidate": "← 产品"
+  },
+  {
+    "id": "F0899",
+    "locale": "zh-hans",
+    "page": "about",
+    "field": "main",
+    "current": "5. Contact",
+    "candidate": "5. 联系我们"
+  },
+  {
+    "id": "F0900",
+    "locale": "zh-hans",
+    "page": "cases",
+    "field": "main",
+    "current": "2. Filters",
+    "candidate": "2. 筛选条件"
+  },
+  {
+    "id": "F0797",
+    "locale": "zh-hans",
+    "page": "solutions/management",
+    "field": "main",
+    "current": "Challenge",
+    "candidate": "挑战"
+  },
+  {
+    "id": "F0852",
+    "locale": "zh-hans",
+    "page": "products/aip",
+    "field": "main",
+    "current": "5. Sample",
+    "candidate": "5. 示意情境"
+  },
+  {
+    "id": "chrome:zh-hans:9:Education",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Education",
+    "candidate": "教育"
+  },
+  {
+    "id": "F0905",
+    "locale": "zh-hans",
+    "page": "partners",
+    "field": "main",
+    "current": "4. Apply",
+    "candidate": "4. 洽谈合作"
+  },
+  {
+    "id": "chrome:zh-hans:8:Property",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Property",
+    "candidate": "地产"
+  },
+  {
+    "id": "F0663",
+    "locale": "zh-hans",
+    "page": "solutions",
+    "field": "main",
+    "current": "By team",
+    "candidate": "按团队"
+  },
+  {
+    "id": "F0897",
+    "locale": "zh-hans",
+    "page": "about",
+    "field": "main",
+    "current": "3. Team",
+    "candidate": "3. 团队"
+  },
+  {
+    "id": "chrome:zh-hans:7:By team",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "By team",
+    "candidate": "按团队"
+  },
+  {
+    "id": "F0863",
+    "locale": "zh-hans",
+    "page": "products/geo",
+    "field": "main",
+    "current": "6. FAQ",
+    "candidate": "6. 常见问题"
+  },
+  {
+    "id": "F0888",
+    "locale": "zh-hans",
+    "page": "products/property-tools",
+    "field": "main",
+    "current": "Sample",
+    "candidate": "示意方案与拟议工作"
+  },
+  {
+    "id": "chrome:zh-hans:6:Retail",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "Retail",
+    "candidate": "零售"
+  },
+  {
+    "id": "chrome:zh-hans:3:NGO",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "NGO",
+    "candidate": "非政府组织"
+  },
+  {
+    "id": "chrome:zh-hans:3:F&B",
+    "locale": "zh-hans",
+    "page": "chrome",
+    "field": "chrome",
+    "current": "F&B",
+    "candidate": "餐饮"
+  }
+]
