@@ -28,7 +28,7 @@ All on a local build of the branch head unless marked CI.
 | `assert-known-baseline.mjs --part=html` and `run-locale-404.mjs` | pass: 845 inventory rows, 7 raw 404 probes |
 | `scripts/i18n/check-hans.mjs` | pass: no unmarked Traditional text on zh-Hans pages |
 | Playwright, Chromium (every spec incl. axe) | pass. Firefox, WebKit, iPhone 14 and iPad run in CI |
-| Lighthouse mobile `/en` | median 93 of 5 locally (CI baseline 76, floor 74) |
+| Lighthouse mobile `/en` | median 93 of 5 locally; CI medians 94–95 on four runs, CI baseline 94, floor 92 (plan E6) |
 | `scripts/migration/verify-routes.mjs` (every production and reference URL) | 1,268 URLs: 1,000 direct 200, 266 one-hop 308, `/` → `/en` 307, one retired 404; **0 redirect chains** |
 | Link audit (every internal link, canonical, hreflang alternate and sitemap entry on every built page) | 0 links to a 404; 0 canonical, alternate or sitemap entries that fail. Remaining 308s are one-hop: the language switch on Chinese-only Knowledge Hub articles (by design, 8.1.1) |
 | Metadata audit | every page has a title (≤ 70 characters on core pages), a description, an og:image, one `h1`; every `img` has `alt`; no meta description carries a 待確認 note or an image placeholder |
