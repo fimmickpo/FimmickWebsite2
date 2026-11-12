@@ -36,6 +36,25 @@ All on a local build of the branch head unless marked CI.
 
 **CI note.** On 11 Nov the "Install browsers" step hung on a dead Ubuntu mirror (the `main` run after #28, [43048357473](https://github.com/fimmickpo/FimmickWebsite2/actions/runs/43048357473), hit the 40-minute limit). Fixed in #29 (`eff84e4`): run [43064434621](https://github.com/fimmickpo/FimmickWebsite2/actions/runs/43064434621) passed every step, including Playwright on all five projects and the Lighthouse gate. Playwright and Lighthouse must be green on the commit that ships.
 
+## Go-live rehearsal (12 Nov 2026, `main` at `132e6da`)
+
+A dry run of steps 4 and 6 below on a local production build (`SITE_ENV=production`) of `main`. The deployed preview could not be checked from the build environment: its network policy denies `*.vercel.app`, and the Vercel connector had not been granted access to the `fimmick` team.
+
+| Check | Result |
+|---|---|
+| `assert-production-build`, `assert-cp1-build-output`, `assert-known-baseline --part=html` | pass: 1,385 pages without `noindex`, self-canonicals, 845 inventory rows |
+| `verify-routes.mjs` (1,268 production and reference URLs) | 1,000 direct 200, 266 one-hop 308, `/` → `/en` 307, one retired 404; **0 redirect chains** |
+| `/en`, `/zh-hant`, `/zh-hans` | 200 with the hero film; mailto:business@fimmick.com; no Calendly; no WhatsApp AIGC in header, menus or footer; no `X-Robots-Tag` |
+| Old slugs (`aiso`, `website-cms`, `customer-ops`, `case-studies`, `workshop`, `/zh-hk/contact`) | one 308 hop to a 200 |
+| `sitemap.xml`, `llms.txt` | load (1,249 sitemap URLs) |
+| `robots.txt` | allows crawling, but **has no `Sitemap:` line** (see R1) |
+| GTM fires once per page view | not testable: no container ID is set (G2) |
+
+Found:
+
+- **R1. Add the Sitemap line at cutover.** `app/robots.ts` leaves `Sitemap:` out on purpose until the domain moves ("the sitemap lists another host's URLs"). Step 6 expects it, so adding `sitemap: "https://www.fimmick.com/sitemap.xml"` is a one-line code change that must ship in the go-live build (step 3a below).
+- **R2. Two switches decide indexability.** Pages are `noindex` unless `SITE_ENV=production` (`lib/env.ts`); `robots.txt` also allows crawling when `VERCEL_ENV=production` (`app/robots.ts`, from #2). If the orcin deployment is the project's production target, its `robots.txt` allows crawling while every page still says `noindex`: no page is indexed, but it does not match "A preview build ships `noindex` and `Disallow: /`" under Environment variables. Confirm on Vercel which target orcin is; decide whether `robots.txt` should follow `SITE_ENV` only (owner decision, with G1/G2).
+
 ## Decisions before go-live (owner)
 
 Engineering cannot settle these. Each is a 待確認 item from the t979u brief or the Content File; the site currently shows the conservative option.
@@ -69,6 +88,7 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 1. Confirm CI is green on the commit that ships: every step, including Playwright on all projects and the Lighthouse gate.
 2. Record the current production deployment of `www.fimmick.com` as the rollback target.
 3. In the project that will serve `www.fimmick.com`, set the production variables above and the build command `npm ci && npm run build` (Node ≥ 22.13).
+   3a. Before the production build, merge the R1 change (the `Sitemap:` line in `app/robots.ts`) through a pull request.
 4. Check the commit on its preview URL: `BASE_URL=<preview> node scripts/migration/verify-routes.mjs` (expect 0 chains), and the Playwright suite against the preview. Do not promote the preview.
 5. Deploy the same commit as a **production build**, then attach `www.fimmick.com` and `fimmick.com`.
 6. Smoke test at once:
