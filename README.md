@@ -32,23 +32,35 @@ node scripts/migration/verify-routes.mjs  # verify legacy URLs (server on :3100)
 node scripts/qa-sweep.mjs                 # overflow, console and link sweep (server on :3100)
 npm run i18n:hans                         # regenerate the Traditional → Simplified table after changing Chinese copy
 node scripts/i18n/check-hans.mjs          # scan built zh-Hans pages for leftover Traditional text (server on :3100)
-node scripts/v52/assert-cp1-build-output.mjs --expect=production --checks=nav,notes,routes  # locale nav, 179 public notes, expected routes
+node scripts/v52/assert-cp1-build-output.mjs --expect=production --checks=nav,notes,routes  # locale nav, 169 public notes, expected routes
 node scripts/v52/assert-review-build.mjs   # after a review build: exact X-Robots-Tag noindex, separate from the production indexability check
 node scripts/v52/assert-known-baseline.mjs --part=html  # exact full-DOM marker, KH fallback, and og/twitter inventory
 node scripts/v52/run-locale-404.mjs        # raw 404 status, heading, lang, and locale nav; stops only its own server
 node scripts/v52/prove-cp1-gates.mjs --fixtures  # negative proofs: mutate → fail, restore → pass
 ```
 
+## Changing copy, routes or chrome: regenerate fixtures in this order
+
+Public copy lives in `content/v52/catalog.json` and is changed only by an idempotent apply script (for example `scripts/v52/t979u-apply.mjs`, with `--check`). The CP1/CP1b gates compare the build with committed fixtures, so after a change regenerate only what the change touches, in this order, with the repo's scripts (never by hand, and never by relaxing a gate):
+
+1. `npm run i18n:hans` when Chinese source text changed (Traditional → Simplified table, `lib/hans-table.ts`).
+2. `node scripts/v52/emit-not-found-chrome.mjs` when the header, menus or footer changed (`lib/v52/not-found-chrome.json`, the 404 document's chrome). `node scripts/v52/emit-not-found-styles.mjs` when `app/styles` changed.
+3. `SITE_ENV=production npm run build`.
+4. `node scripts/v52/t979u-apply.mjs --meta-from-build` when a zh-Hans title or description changed (refreshes `zh-hans-metadata-allowlist.json` from the build).
+5. `node scripts/v52/generate-cp1b-baseline.mjs --keep-kh-pins` when page HTML changed (`known-baseline.json`; keeps the Knowledge Hub pins and the 404 rows).
+6. `CP1B_WRITE_ROUTES=1 npx vitest run tests/unit/cp1b-expected-routes.test.ts` when routes were added, removed or redirected (`scripts/v52/fixtures/expected-routes.json`).
+7. Run the gates above (`assert-cp1-build-output`, `assert-known-baseline --part=html`, `run-locale-404`), `npm test`, and the Playwright suite. Review every fixture diff in the PR: a fixture change must be explained by the copy or route change.
+
 ## Structure
 
 ```text
 app/[locale]/        EN (/en), Traditional (/zh-hant) and Simplified Chinese (/zh-hans) pages, one route tree
-app/api/enquiries/   Enquiry endpoint (validation, idempotency, optional forwarding)
 content/             Typed bilingual records: solutions, products, services, industries,
-                     cases, ecosystem, transformation, resources, media, navigation
+                     cases, ecosystem, transformation, resources, media
+content/v52/          catalog.json: the public v5.2 copy (pages, Simplified overrides, chrome)
 content/legacy/      Migrated Knowledge Hub articles and events
-components/          Shell, cinematic homepage sections (home/), diagrams, interactive examples,
-                     photographs and media player, forms
+components/          v5.2 page and chrome renderers (v52/), shell and locale 404, diagrams,
+                     interactive examples, photographs and media player, analytics
 assets-src/          Photography scene briefs (prompts, alt text, focus points) and masters
 lib/                 i18n (incl. Simplified conversion), routes, intent parsing, redirects, SEO, resources
 video/               Editable film composition and renderer

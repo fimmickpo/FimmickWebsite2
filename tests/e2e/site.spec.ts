@@ -110,6 +110,25 @@ for (const width of [360, 390, 768, 1024, 1440]) {
   });
 }
 
+// Every v5.2 template at the narrowest phone width (plan E7): the core pages, every product,
+// solution and service page, and the legal pages, in all three locales. Mirrors lib/v52/routes.ts.
+const CORE_ROUTES = [
+  "", "/products", "/solutions", "/services", "/cases", "/about", "/contact", "/partners", "/seminars", "/scan",
+  "/ai-transformation", "/privacy", "/terms", "/cookies", "/data-deletion",
+  "/products/geo", "/products/ai-website", "/products/social-listening", "/products/aip", "/products/crm-ops", "/products/property-tools",
+  "/solutions/property", "/solutions/management",
+  ...["digitalmarketing", "seo-aeo", "koc-community", "content-creative", "crm-sales", "ecommerce-growth", "digital-experience",
+    "customer-experience", "whatsapp-automation", "social-listening", "business-intelligence", "marketing-automation",
+    "workflow-automation", "data-hub"].map((id) => `/services/${id}`),
+];
+for (const locale of ["en", "zh-hant", "zh-hans"]) {
+  test(`every core ${locale} page fits a 320px screen`, async ({ page }) => {
+    test.setTimeout(180_000);
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const rest of CORE_ROUTES) await noOverflow(page, `/${locale}${rest}`);
+  });
+}
+
 // The scan button label and the tilted 404 record used to widen the page on narrow phones.
 for (const width of [320, 360, 390]) {
   test(`scan and 404 pages do not overflow at ${width}px`, async ({ page }) => {
@@ -232,15 +251,6 @@ test.describe("enquiry journey", () => {
     }
   });
 
-  test("API rejects invalid input and never reports acceptance without a delivery backend", async ({ request, baseURL }) => {
-    // The endpoint only answers same-site JSON requests, as a browser on the site sends them.
-    const headers = { origin: baseURL! };
-    const bad = await request.post("/api/enquiries", { headers, data: { idempotencyKey: "test-key-0001", name: "", email: "nope" } });
-    expect(bad.status()).toBe(422);
-    const ok = await request.post("/api/enquiries", { headers, data: { idempotencyKey: "test-key-0002", name: "A", email: "a@example.com", company: "B", work: "C", context: { intent: "demo" } } });
-    expect(ok.status()).toBe(503);
-    expect((await ok.json()).status).toBe("unavailable");
-  });
 });
 
 test.describe("locale continuity and media", () => {
