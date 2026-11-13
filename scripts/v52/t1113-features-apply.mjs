@@ -86,7 +86,7 @@ const FEATURES = {
       "Role and invitation management.",
     ],
     calendar: [
-      "Day, week and month calendar views, a board, and an Instagram grid preview.",
+      "Day, week and month calendar views, a board, and a Social grid preview.",
       "Filter by platform.",
       "Plan a period, and open a brief for one post.",
       "Drafts in Inspiration, Draft and Published.",
@@ -186,7 +186,7 @@ const FEATURES = {
       "角色與邀請管理。",
     ],
     calendar: [
-      "日、週、月 Calendar 視圖、Board 視圖，以及 IG Grid 預覽。",
+      "日、週、月 Calendar 視圖、Board 視圖，以及社交網格預覽。",
       "按平台篩選。",
       "期間內容規劃，以及單篇 brief。",
       "草稿狀態：Inspiration、Draft、Published。",
@@ -286,7 +286,7 @@ const FEATURES = {
       "角色与邀请管理。",
     ],
     calendar: [
-      "日、周、月 Calendar 视图、Board 视图，以及 IG Grid 预览。",
+      "日、周、月 Calendar 视图、Board 视图，以及社交网格预览。",
       "按平台筛选。",
       "期间内容规划，以及单篇 brief。",
       "草稿状态：Inspiration、Draft、Published。",
