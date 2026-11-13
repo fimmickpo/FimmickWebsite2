@@ -358,19 +358,19 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
     }
   });
 
-  it("records approved A004–A006 scan scoring lines and has no per-group check counts on scan pages", () => {
+  it("drops the A004–A006 scan scoring lines (deck-v2 R2.4 SCAN-06) and has no per-group check counts on scan pages", () => {
     const en = v52Doc("en", "scan").main;
-    expect(en).toContain("Core 45 points: Can AI reach and read your site?");
-    expect(en).toContain("Extended 30 points: Is your site easy to understand?");
-    expect(en).toContain("GEO 25 points: Is your content worth quoting?");
-    expect(en).toContain("20 checks");
+    expect(en).not.toContain("Core 45 points");
+    expect(en).not.toContain("Extended 30 points");
+    expect(en).not.toContain("GEO 25 points");
+    expect(en).not.toContain("20 checks");
     const hant = v52Doc("zh-hant", "scan").main;
-    expect(hant).toContain("核心 45 分 · 延伸 30 分 · GEO 25 分");
-    expect(hant).toContain("20 項檢查");
+    expect(hant).not.toContain("核心 45 分");
+    expect(hant).not.toContain("20 項檢查");
     const hans = v52Doc("zh-hans", "scan").main;
-    expect(hans).toContain("核心 45 分：AI 能否进入并读取您的网站？");
-    expect(hans).toContain("延伸 30 分：您的网站是否容易理解？");
-    expect(hans).toContain("20 项检查");
+    expect(hans).not.toContain("核心 45 分");
+    expect(hans).not.toContain("延伸 30 分");
+    expect(hans).not.toContain("20 项检查");
     for (const [locale, main] of [["en", en], ["zh-hant", hant], ["zh-hans", hans]] as const) {
       expect(main, locale).not.toMatch(/\(\d+\s*checks\)/);
       expect(main, locale).not.toMatch(/（\d+\s*項檢查）/);
@@ -378,10 +378,10 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
     }
   });
 
-  it("records approved GEO A007–A009 scoring lines and has no per-group check counts", () => {
-    expect(v52Doc("en", "products/geo").main).toContain("Core 45 points · Extended 30 points · GEO 25 points. 20 checks, 100 points in total");
-    expect(v52Doc("zh-hant", "products/geo").main).toContain("核心 45 分 · 延伸 30 分 · GEO 25 分，合共 20 項");
-    expect(v52Doc("zh-hans", "products/geo").main).toContain("核心 45 分 · 延伸 30 分 · GEO 25 分，合共 20 项检查");
+  it("drops the GEO A007–A009 scoring lines (deck-v2 R2.4 GEO-03) and has no per-group check counts", () => {
+    expect(v52Doc("en", "products/geo").main).not.toContain("Core 45 points · Extended 30 points · GEO 25 points");
+    expect(v52Doc("zh-hant", "products/geo").main).not.toContain("核心 45 分 · 延伸 30 分 · GEO 25 分");
+    expect(v52Doc("zh-hans", "products/geo").main).not.toContain("核心 45 分 · 延伸 30 分 · GEO 25 分");
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
       const geo = v52Doc(locale, "products/geo").main;
       expect(geo, locale).not.toMatch(/\(\d+\s*checks\)/);
