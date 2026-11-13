@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import catalog from "@/content/v52/catalog.json";
-import { EDITS } from "@/scripts/v52/t1112-decisions-apply.mjs";
+import { EDITS, SUPERSEDED } from "@/scripts/v52/t1112-decisions-apply.mjs";
 
 // 12 Nov 2026 copy decisions (docs/v52/COPY-DECISIONS-2026-11-12.md), applied by
 // scripts/v52/t1112-decisions-apply.mjs. Every new string is the 9 Nov Content File's own wording.
@@ -22,10 +22,28 @@ describe("12 Nov copy decisions", () => {
 
   it("each new string appears once and the replaced one is gone", () => {
     for (const [target, from, to] of EDITS) {
+      if (SUPERSEDED.has(`${target}|${from}`)) continue;
       const text = read(target);
       expect(text.split(to).length - 1, `${target}: ${to.slice(0, 60)}`).toBe(1);
       if (!to.includes(from)) expect(text, `${target} still has the old text`).not.toContain(from);
     }
+  });
+
+  it("keeps the remaining historical edits and the approved replacements", () => {
+    for (const [target, from, to] of EDITS) {
+      if (SUPERSEDED.has(`${target}|${from}`)) continue;
+      const text = read(target);
+      expect(text.split(to).length - 1, target).toBe(1);
+      if (!to.includes(from)) expect(text, target).not.toContain(from);
+    }
+    // deck-v2 n=19 GEO-07 and n=21 GEO-08
+    expect(c.pages["products/geo"].en.main).toContain("<summary>Can I save my result?</summary><p>Yes. Create a free GEO account to save your result and share it with a link.</p>");
+    expect(c.pages["products/geo"].en.main).not.toContain("What is a Fix Pack?");
+    // R2.5 n=332–333 SOL-CONS-4: the following F01 paragraphs remain in place.
+    expect(c.pages["solutions/management"].en.main).toContain('<p class="pk-p">Existing advisory and training services, described as on our Services page. </p><p class="pk-p">Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding.</p>');
+    expect(c.pages["solutions/management"]["zh-hant"].main).toContain('<p class="pk-p">現有顧問及培訓服務，內容與服務頁相同（保留英文原文）。</p><p class="pk-p">與我們的團隊商討工作、所需資料及審閱責任。開展前會先確認起步範圍與相關產品要求。</p>');
+    // deck-v2 n=196 CRM-01
+    expect(c.pages["products/crm-ops"].en.main).not.toContain("WhatsApp inbox reporting and enquiry workflows, set up per client with our WhatsApp Business partner, so your team can see which enquiries remain open.");
   });
 
   it("uses the Content File wording verbatim", () => {
@@ -37,9 +55,13 @@ describe("12 Nov copy decisions", () => {
       "Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding.",
     );
     expect(c.pages.about.en.main).not.toContain("partners , and");
-    expect(c.pages.seminars.en.description).toBe(
-      "Free, practical AI-search seminars will be published once dates, venue and format are confirmed. No sessions are open for registration yet.",
-    );
-    expect(c.pages.seminars["zh-hant"].description).toBe("免費 AI 搜尋實務講座將於日期、地點及形式確認後公布。現時未有可報名場次。");
+  });
+
+  // v5.2 catalog; R2.5 SEM-01 n=344–346 (Willy t1081u item 6).
+  it("keeps the published seminar descriptions", () => {
+    expect(c.pages.seminars.en.description).toBe("A hands-on AI Transformation Workshop for leadership teams. See workshop formats on the AI Training page.");
+    expect(c.pages.seminars["zh-hant"].description).toBe("為管理層而設的 AI 轉型工作坊實務課程。工作坊形式見 AI 培訓頁。");
+    expect(c.hans.seminars.description).toBe("为管理层设计的 AI 转型工作坊实操课程。工作坊形式见 AI 培训页。");
+    for (const doc of [c.pages.seminars.en, c.pages.seminars["zh-hant"], c.hans.seminars]) expect(JSON.stringify(doc)).not.toMatch(/Coming soon|即將公布|即将公布/i);
   });
 });

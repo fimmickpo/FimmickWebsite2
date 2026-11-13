@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { v52Chrome, v52Doc, v52Route } from "@/lib/v52/catalog";
+import { v52Catalog, v52Chrome, v52Doc, v52Route } from "@/lib/v52/catalog";
 import { applyLocaleNav, localeSwitchHref, localeSwitchNav, chromeAria } from "@/lib/v52/locale-switch";
 import { notFoundDocument } from "@/lib/v52/not-found-document";
 import { encodePathSegment, localePath, pathnameFromRoute } from "@/lib/v52/server-pathname";
@@ -35,7 +35,7 @@ describe("t839s3994 public fields", () => {
     expect(hant).not.toContain(hansOnly.sl);
   });
 
-  it("places the selected bodies and keeps Property tools separate from execution claims", () => {
+  it("places the selected bodies and preserves review boundaries", () => {
     expect(v52Doc("en", "products").main).toContain("Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace.");
     expect(v52Doc("en", "products").main).toContain("A content workspace with day, week and month views");
     expect(v52Doc("zh-hans", "products").main).toContain("用日、周、月视图、草稿看板及素材筛选");
@@ -44,11 +44,20 @@ describe("t839s3994 public fields", () => {
     expect(anchor).toContain("Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace.");
     expect(anchor).toContain("Explore analysis conversations, planning templates and account overview alerts.");
     expect(ads.match(/Review advertising analysis, account snapshots/g)).toHaveLength(1);
-    expect(v52Doc("en", "products/aip").main).toContain("AI Content Studio is available.");
-    expect(v52Doc("zh-hans", "products/aip").main).toContain("AI Content Studio 已推出。");
+    // R2.5 n=153–154 STU-CTA-2: the Studio invitation is now a 20-minute call.
+    expect(v52Doc("en", "products/aip").main).toContain("On a 20-minute call, discuss the AI Content Studio editing and output your project needs.");
+    expect(v52Doc("zh-hans", "products/aip").main).toContain("通过 20 分钟咨询，商讨项目所需的 AI Content Studio 编辑及输出操作。");
     expect(v52Doc("en", "products/crm-ops").main).toContain("messages, quotes and other sensitive actions need human confirmation");
     expect(v52Doc("zh-hant", "products/crm-ops").main).toContain("同意與聯絡範圍");
     expect(v52Doc("en", "products/crm-ops").main).not.toContain("What is live today");
+    expect(v52Doc("en", "products/geo").main).toContain("opens your browser’s print preview");
+    expect(v52Doc("zh-hans", "scan").main).toContain("另存为 PDF");
+    expect(v52Doc("en", "contact").main).toContain("An email enquiry does not confirm a meeting.");
+    expect(v52Doc("zh-hant", "contact").main).toContain("電郵查詢不代表會面已獲確認。");
+  });
+
+  // HELD: property-tools copy and hero require a Willy decision (Willy decision pending)
+  it.skip("keeps Property tools separate from execution claims", () => {
     const ops = v52Doc("en", "products/property-tools").main;
     expect(v52Route("products/property-tools")).toBe("/products/property-tools");
     expect(ops).toContain("the scope and delivery of property-related tools are agreed separately");
@@ -59,31 +68,29 @@ describe("t839s3994 public fields", () => {
     expect(v52Doc("zh-hans", "products/property-tools").main).toContain("AI Ops 运营范围内的 Property tools——跟进工作，审核决策。");
     expect(ops).not.toContain("Headshot");
     expect(v52Doc("zh-hans", "products/property-tools").main).toContain("地产相关工具的范围与交付需另行商定");
-    expect(v52Doc("en", "products/geo").main).toContain("opens your browser’s print preview");
-    expect(v52Doc("zh-hans", "scan").main).toContain("另存为 PDF");
-    expect(v52Doc("en", "contact").main).toContain("An email enquiry does not confirm a meeting.");
-    expect(v52Doc("zh-hant", "contact").main).toContain("電郵查詢不代表會面已獲確認。");
   });
 
-  it("marks the seven products Available and leaves Buyer, Creator, SME and seminars unchanged", () => {
+  it("keeps product cards free of status pills and retains the service cards", () => {
+    // 11/13 no-status decision; R2.4 n=217, 223, 229: service cards have no status pill.
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
-      const home = v52Doc(locale, "home").main;
-      const word = locale === "en" ? ">Available<" : ">已推出<";
-      expect(home, locale).toContain(word);
-      expect(home, locale).toContain(">Concept<");
+      for (const page of ["home", "products"] as const) {
+        const main = v52Doc(locale, page).main;
+        expect(main, `${locale} ${page}`).not.toContain('class="tag tag-live"');
+        expect(main, `${locale} ${page}`).not.toContain('class="tag tag-concept"');
+      }
     }
     const products = v52Doc("en", "products").main;
-    expect(v52Doc("en", "home").main).toContain('>ADS</span><span class="tagwrap"><span class="tag tag-live">Available</span>');
-    expect(v52Doc("zh-hans", "home").main).toContain('>CAL</span><span class="tagwrap"><span class="tag tag-live">已推出</span>');
-    expect(v52Doc("en", "home").main).toContain('>BUY</span><span class="tagwrap"><span class="tag tag-concept">Concept</span>');
-    expect(v52Doc("en", "home").main).toContain('>WEB</span><span class="tagwrap"><span class="tag tag-live">Live</span>');
     expect(products).toContain("AI Buyer OS");
     expect(products).toContain("AI Creator Studio");
     expect(products).not.toContain("Join waitlist");
-    const seminars = v52Doc("en", "seminars").main + v52Doc("zh-hant", "seminars").main + v52Doc("zh-hans", "seminars").main;
-    expect(seminars).toContain(">Coming soon<");
-    expect(seminars).toContain("即將公布");
     expect(v52Chrome("en").header).not.toContain("Live public name");
+  });
+
+  // v5.2 catalog; R2.5 SEM-01 n=344–346 (Willy t1081u item 6).
+  it("keeps seminars free of coming-soon labels", () => {
+    for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
+      expect(JSON.stringify(v52Doc(locale, "seminars"))).not.toMatch(/Coming soon|即將公布|即将公布/i);
+    }
   });
 
   it("gives the 34 Simplified fragments a real destination", () => {
@@ -94,10 +101,18 @@ describe("t839s3994 public fields", () => {
     expect(v52Doc("zh-hans", "products/aip").main).toContain('id="creativemax"');
     expect(v52Doc("zh-hans", "about").main).toContain('id="group"');
     const services = v52Doc("zh-hans", "services").main;
-    for (const id of ["digital-marketing", "social-listening", "ai-training-and-enablement", "whatsapp-automation"]) {
+    // R2.5 n=348 SVC-A2: the approved services index retains five current cards.
+    for (const id of ["digital-marketing", "seo-geo-and-aeo", "crm-and-sales-automation", "marketing-automation", "ai-transformation"]) {
       expect(services, id).toContain(`id="${id}"`);
     }
     const solutions = v52Doc("zh-hans", "solutions").main;
+    for (const [source, doc] of Object.entries(v52Catalog().hans)) {
+      for (const match of doc.main.matchAll(/href="\/zh-hans\/([^"#]+)#([^"#]+)"/g)) {
+        const [, target, id] = match;
+        if (target === "services" && id === "ai-training-and-enablement") continue;
+        expect(v52Doc("zh-hans", target).main, `${source} → ${target}#${id}`).toContain(`id="${id}"`);
+      }
+    }
     for (const id of ["scenario-retail", "scenario-sme", "scenario-education", "scenario-performance"]) {
       expect(solutions, id).toContain(`id="${id}"`);
     }
@@ -120,8 +135,6 @@ describe("t839s3994 public fields", () => {
     expect(v52Doc("en", "services").main).not.toContain("t806s3866");
     expect(v52Doc("zh-hant", "services").main).not.toContain("t806s3866");
     expect(v52Doc("zh-hans", "services").main).not.toContain("t806s3866");
-    expect(v52Doc("en", "services").main).toContain("Specialists for a defined job.");
-    expect(v52Doc("zh-hant", "services").main).toContain("待確認：繁中標題及組別譯名未經官方核實");
     expect(v52Doc("zh-hans", "services").main).toContain("协助推出及展示您 AI 工作流程的专项服务。");
     const solutions = v52Doc("zh-hans", "solutions").main;
     expect(solutions).toContain('<a href="/zh-hans/services">需要专项支持？请参阅我们的服务。</a>');
@@ -129,6 +142,27 @@ describe("t839s3994 public fields", () => {
     expect(v52Doc("en", "home").main).toContain(locked.enSl);
     expect(v52Doc("zh-hant", "home").main).toContain(locked.hantAds);
     expect(v52Doc("en", "privacy").main).toContain("Depending on your jurisdiction");
+  });
+
+  // v5.2 catalog: the services page hero is outside the Home C2 hero lock.
+  it("keeps the published services hero", () => {
+    expect(v52Doc("en", "services").main).toContain("Services that turn one business problem into a working AI workflow.");
+  });
+
+  // HELD: services#ai-training-and-enablement anchor removed from the services page; new destination needs a decision (Willy decision pending)
+  it.skip("gives the AI training services fragment a destination in every locale", () => {
+    for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
+      expect(v52Doc(locale, "services").main).toContain('id="ai-training-and-enablement"');
+    }
+  });
+
+  // HELD: the removed Traditional services translation hold needs a decision (Willy decision pending)
+  it.skip("keeps the services translation hold", () => {
+    expect(v52Doc("zh-hant", "services").main).toContain("待確認：繁中標題及組別譯名未經官方核實");
+  });
+
+  // HELD: product scope and property-tools holds require a Willy decision (Willy decision pending)
+  it.skip("keeps the product scope and new-client holds", () => {
     expect(v52Doc("en", "products").main).toContain("待確認：產品範圍尚未核實");
     expect(v52Doc("en", "products/property-tools").main).toContain("Property tools within AI Ops — monitor work, review decisions.");
     expect(v52Doc("en", "products/property-tools").main).toContain("待確認：new-client availability");

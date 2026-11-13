@@ -39,10 +39,11 @@ const MENU_ORDER = [
   "AI SME Solution",
   "AI Creator Studio",
 ];
+// 11/13 product-card decision: no status labels; the concept group has no heading.
 const GROUPS = {
-  en: ["Get Found", "Create Content", "Ads &amp; Insight", "Customers &amp; Operations", "Platform", "Concept"],
-  "zh-hant": ["被搜尋", "內容創作", "廣告及洞察", "客戶及營運", "平台", "概念產品"],
-  "zh-hans": ["被搜索", "内容创作", "广告及洞察", "客户及营运", "平台", "概念产品"],
+  en: ["Get Found", "Create Content", "Ads &amp; Insight", "Customers &amp; Operations", "Platform"],
+  "zh-hant": ["被搜尋", "內容創作", "廣告及洞察", "客戶及營運", "平台"],
+  "zh-hans": ["被搜索", "内容创作", "广告及洞察", "客户及营运", "平台"],
 };
 const plain = (text: string) => text.replace(/ /g, " ").replace(/<[^>]+>/g, "").replace(/\s*→\s*$/, "").trim();
 
@@ -77,10 +78,8 @@ describe("t979u product names, order and groups", () => {
       expect([...mobile.matchAll(/<li class="mm-note">([^<]+)<\/li>/g)].map((m) => m[1])).toEqual(GROUPS[locale]);
       const rows = [...mobile.matchAll(/<li><a href="[^"]+">([\s\S]*?)<\/a><\/li>/g)].map((m) => plain(m[1].split(/<span|<br/)[0]));
       expect(rows.slice(0, MENU_ORDER.length)).toEqual(MENU_ORDER);
-      // Concept stays Concept; nothing launched is tagged Concept.
-      const concept = desktop.slice(desktop.lastIndexOf('<p class="dd-ghead">'));
-      expect(concept.match(/tag-concept/g)).toHaveLength(3);
-      expect(desktop.slice(0, desktop.lastIndexOf('<p class="dd-ghead">'))).not.toContain("tag-concept");
+      // 11/13 decision: no status pills in the menu.
+      expect(desktop).not.toMatch(/class="tag (?:tag-live|tag-concept)"/);
       expect(header).not.toMatch(/whatsapp-aigc/i);
       expect((header.match(/class="nav-link"/g) || []).length).toBe(5);
     });
@@ -89,7 +88,8 @@ describe("t979u product names, order and groups", () => {
       const main = v52Doc(locale, "products").main;
       expect([...main.matchAll(/<h2 class="who-ghead">([^<]+)<\/h2>/g)].map((m) => m[1])).toEqual(GROUPS[locale]);
       const names = [...main.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
-      expect(names).toEqual(ORDER);
+      // deck-v2 WEB-CARD-NAME-products n=102–104.
+      expect(names).toEqual(MENU_ORDER);
       const concept = main.slice(main.indexOf('id="concept"'));
       expect(concept.match(/<article class="pcard pcard-concept"/g)).toHaveLength(3);
       expect(main.slice(0, main.indexOf('id="concept"'))).not.toContain("pcard-concept");
@@ -102,13 +102,18 @@ describe("t979u product names, order and groups", () => {
     it(`${locale}: every Products menu entry shows the status its /products card shows`, () => {
       const header = v52Chrome(locale).header;
       const desktop = header.slice(header.indexOf('id="dd0"'), header.indexOf('<div class="dd-foot">'));
-      const menu = [...desktop.matchAll(/class="dd-title" lang="en">([^<]+)<\/span>(?:<span class="tag (?:tag-live|tag-concept)">([^<]+)<\/span>)?/g)].map((m) => [plain(m[1]), m[2] ?? "none"]);
+      // 11/13 decision: neither cards nor menu display status pills.
+      const menu = [...desktop.matchAll(/class="dd-title" lang="en">([^<]+)</g)].map((m) => plain(m[1]));
       const main = v52Doc(locale, "products").main;
-      const cards = [...main.matchAll(/<article[\s\S]*?<span class="tag (?:tag-live|tag-concept)">([^<]+)<\/span>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => [plain(m[2]), m[1]]);
-      expect(menu).toEqual(cards);
+      const cards = [...main.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
+      expect(menu).toEqual(MENU_ORDER);
+      // deck-v2 WEB-CARD-NAME-products n=102–104.
+      expect(cards).toEqual(MENU_ORDER);
+      expect(desktop).not.toMatch(/class="tag (?:tag-live|tag-concept)"/);
+      expect(main).not.toMatch(/class="tag (?:tag-live|tag-concept)"/);
       const mobile = header.slice(header.indexOf('id="mms0"'), header.indexOf("</ul>", header.indexOf('id="mms0"')));
       expect(mobile.match(/<li><a href="[^"]+\/products[^"]*">/g)?.length).toBe(13);
-      expect(mobile.match(/class="tag (?:tag-live|tag-concept)"/g)).toHaveLength(12);
+      expect(mobile).not.toMatch(/class="tag (?:tag-live|tag-concept)"/);
     });
   }
 
@@ -217,24 +222,31 @@ describe("t979u Content File metadata (9 Nov 2026)", () => {
     expect(v52Doc("en", "products").title).toBe("Products — Pick the job. We bring the AI product. ｜ FIMMICK");
     expect(v52Doc("en", "solutions").title).toBe("Solutions — Who this is for ｜ FIMMICK");
     expect(v52Doc("zh-hant", "solutions").title).toBe("方案——適用對象｜FIMMICK");
-    expect(v52Doc("en", "solutions").description).toBe("Illustrative scenarios showing how FIMMICK products could fit industries and teams. Not client cases: no clients named, no figures given.");
-    expect(v52Doc("zh-hant", "solutions").description).toBe("以示意情境說明 FIMMICK 產品可如何配合不同行業與團隊。並非客戶案例：不具名，亦不列數字。");
-    expect(v52Doc("en", "products/geo").description).toBe("Our free GEO scan checks how ready your site is for AI search: 20 checks, a score out of 100 and a letter grade, plus your top 3 fixes. We pair GEO with SEO.");
-    expect(v52Doc("zh-hant", "products/geo").description).toBe("我們的免費 GEO 體檢檢查網站對 AI 搜尋的就緒程度：20 項檢查、100 分評分及等級，並列出首三項修正。我們將 GEO 與 SEO 結合。");
-    expect(v52Doc("en", "seminars").title).toBe("Free seminars — Coming soon ｜ FIMMICK");
-    expect(v52Doc("zh-hant", "seminars").title).toBe("免費講座——即將公布｜FIMMICK");
   });
 
-  it("gives Seminars the Content File heading and keeps it Coming soon with nothing to register for", () => {
-    const en = v52Doc("en", "seminars").main;
-    const hant = v52Doc("zh-hant", "seminars").main;
-    expect(en).toContain("<h1 class=\"scan-h1\">Learn it live — free, practical AI-search seminars.</h1>");
-    expect(hant).toContain("<h1 class=\"scan-h1\">現場學習：免費 AI 搜尋實務講座。</h1>");
-    expect(en).toContain('<span class="tag tag-soon">Coming soon</span>');
-    expect(hant).toContain('<span class="tag tag-soon">即將公布</span>');
-    expect(en).toContain("No sessions are open for registration yet.");
-    expect(hant).toContain("現時未有可報名場次。");
-    for (const main of [en, hant]) expect(main).not.toMatch(/<form|FUJIFILM|calendly/i);
+  it("uses the approved GEO descriptions", () => {
+    // deck-v2 GEO-01 n=3 and n=1.
+    expect(v52Doc("en", "products/geo").description).toBe("Our free GEO scan checks how ready your site is for AI search, with your top 3 fixes. We pair GEO with SEO.");
+    expect(v52Doc("zh-hant", "products/geo").description).toBe("我們的免費 GEO 體檢檢查網站對 AI 搜尋的就緒程度，並列出首三項修正。我們將 GEO 與 SEO 結合。");
+  });
+
+  // v5.2 catalog; R2.5 SEM-01 n=344–346 (Willy t1081u item 6).
+  it("keeps the published solutions descriptions and seminar titles", () => {
+    expect(v52Doc("en", "solutions").description).toBe("How FIMMICK products support different industries and teams.");
+    expect(v52Doc("zh-hant", "solutions").description).toBe("FIMMICK 產品如何配合地產、中小企、非政府組織、專業服務、教育、零售、酒店旅遊及餐飲等行業，以及管理層、創作者、成效營銷、內部內容及採購團隊。");
+    expect(v52Doc("en", "seminars").title).toBe("Seminars | FIMMICK");
+    expect(v52Doc("zh-hant", "seminars").title).toBe("講座｜FIMMICK");
+  });
+
+  // v5.2 catalog; R2.5 SEM-01 n=344–346 (Willy t1081u item 6).
+  it("keeps the workshop heading and has no registration form or button", () => {
+    const headings = { en: "AI Transformation Workshop", "zh-hant": "AI 轉型工作坊", "zh-hans": "AI 转型工作坊" };
+    for (const locale of locales) {
+      const doc = v52Doc(locale, "seminars");
+      expect(doc.main).toContain(`<h1 class="scan-h1">${headings[locale]}</h1>`);
+      expect(JSON.stringify(doc)).not.toMatch(/Coming soon|即將公布|即将公布/i);
+      expect(doc.main).not.toMatch(/<form|FUJIFILM|calendly|session-card|>\s*(?:register|sign up|報名|报名)\s*</i);
+    }
   });
 });
 
