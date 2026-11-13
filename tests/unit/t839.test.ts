@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { v52Chrome, v52Doc, v52Route } from "@/lib/v52/catalog";
-import { applyLocaleNav, localeSwitchHref, localeSwitchNav } from "@/lib/v52/locale-switch";
+import { applyLocaleNav, localeSwitchHref, localeSwitchNav, chromeAria } from "@/lib/v52/locale-switch";
+import { notFoundDocument } from "@/lib/v52/not-found-document";
 import { encodePathSegment, localePath, pathnameFromRoute } from "@/lib/v52/server-pathname";
 
 const locked = {
@@ -199,5 +200,206 @@ describe("t839s3994 public fields", () => {
       expect(nav, cls).toContain('lang="zh-Hans"');
       expect(nav, cls).not.toContain('href="/zh-hans"');
     }
+  });
+});
+
+describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
+  it("gives each locale option its own label, lang, hreflang, and aria-current only on the active locale", () => {
+    for (const pathname of ["/zh-hans/products", "/zh-hant/products", "/en/products"]) {
+      const html = applyLocaleNav(
+        `<nav class="lang" aria-label="Language"><a href="/zh-hans" lang="en" aria-current="true">EN</a><a href="/zh-hans" lang="zh-Hant" aria-current="false">繁</a></nav>`,
+        pathname,
+      );
+      const nav = html.slice(html.indexOf("<nav"), html.indexOf("</nav>") + 6);
+      expect(nav).toContain('href="/en/products"');
+      expect(nav).toContain('href="/zh-hant/products"');
+      expect(nav).toContain('href="/zh-hans/products"');
+      expect(nav).toContain('lang="en" hreflang="en"');
+      expect(nav).toContain('lang="zh-Hant" hreflang="zh-Hant"');
+      expect(nav).toContain('lang="zh-Hans" hreflang="zh-Hans"');
+      expect(nav).toContain(">EN<");
+      expect(nav).toContain(">繁<");
+      expect(nav).toContain(">简<");
+      expect(nav.match(/aria-current="true"/g)).toHaveLength(1);
+      const current = pathname.startsWith("/zh-hans") ? "简" : pathname.startsWith("/zh-hant") ? "繁" : "EN";
+      expect(nav).toMatch(new RegExp(`aria-current="true">${current}<`));
+      expect(nav).not.toMatch(/href="\/zh-hans[^"]*"[^>]*>繁</);
+    }
+  });
+
+  it("localises header aria-labels for each locale, keeps EN labels, and keeps zh-hant 選單 / 關閉選單", () => {
+    const src = `<a class="logo" href="/en" aria-label="FIMMICK home"></a><nav class="nav-desktop" aria-label="Main"></nav><button class="hamburger" aria-label="Menu"></button><button class="mm-close" aria-label="Close menu"></button><nav class="lang" aria-label="Language"></nav>`;
+    const hans = applyLocaleNav(src, "/zh-hans");
+    expect(hans).toContain('aria-label="语言"');
+    expect(hans).toContain('aria-label="主菜单"');
+    expect(hans).toContain('aria-label="FIMMICK 首页"');
+    expect(hans).toContain('aria-label="菜单"');
+    expect(hans).toContain('aria-label="关闭菜单"');
+    const hant = applyLocaleNav(src, "/zh-hant");
+    expect(hant).toContain('aria-label="語言"');
+    expect(hant).toContain('aria-label="主選單"');
+    expect(hant).toContain('aria-label="FIMMICK 首頁"');
+    expect(hant).toContain('aria-label="選單"');
+    expect(hant).toContain('aria-label="關閉選單"');
+    const en = applyLocaleNav(src, "/en");
+    expect(en).toContain('aria-label="Language"');
+    expect(en).toContain('aria-label="Main"');
+    expect(en).toContain('aria-label="FIMMICK home"');
+    expect(en).toContain('aria-label="Menu"');
+    expect(en).toContain('aria-label="Close menu"');
+    expect(chromeAria.en.language).toBe("Language");
+  });
+
+  it("keeps a mandatory three-locale switcher in v52Chrome for every locale, including zh-hans", () => {
+    for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
+      const header = v52Chrome(locale).header;
+      expect(header, locale).toContain(">EN<");
+      expect(header, locale).toContain(">繁<");
+      expect(header, locale).toContain(">简<");
+      expect(header, locale).toContain('href="/en"');
+      expect(header, locale).toContain('href="/zh-hant"');
+      expect(header, locale).toContain('href="/zh-hans"');
+    }
+    const hans = v52Chrome("zh-hans").header;
+    expect(hans).toMatch(/href="\/zh-hant"[^>]*>繁</);
+    expect(hans).toMatch(/href="\/zh-hans"[^>]*aria-current="true"[^>]*>简<|aria-current="true"[^>]*href="\/zh-hans"[^>]*>简</);
+    expect(hans).not.toContain('href="/zh-hans" lang="en" aria-current="true">EN');
+    expect(v52Chrome("zh-hant").header).toContain('aria-label="主選單"');
+    expect(v52Chrome("zh-hant").header).toContain('aria-label="FIMMICK 首頁"');
+    expect(v52Chrome("zh-hant").header).toContain("選單");
+    expect(v52Chrome("zh-hant").header).toContain("關閉選單");
+    expect(v52Chrome("en").header).toContain('aria-label="Main"');
+    expect(v52Chrome("en").header).toContain('aria-label="FIMMICK home"');
+  });
+
+  it("localises notFoundDocument language nav labels on zh-hans", () => {
+    const html = notFoundDocument("/zh-hans/missing");
+    expect(html).toContain('aria-label="语言"');
+    expect(html).toContain(">简<");
+    expect(html).toContain('href="/zh-hant/missing"');
+  });
+
+  it("keeps .hans.solutions.main tag-balanced after the missing container close is restored", () => {
+    const html = v52Doc("zh-hans", "solutions").main;
+    expect(html).toContain('</article></div></div></div></section><section class="sec"><div class="container"><p><a href="/zh-hans/services">');
+    expect(html).not.toContain('</article></div></div></section><section class="sec"><div class="container"><p><a href="/zh-hans/services">');
+    const opens = (html.match(/<div[\s>]/g) ?? []).length;
+    const closes = (html.match(/<\/div>/g) ?? []).length;
+    expect(opens).toBe(closes);
+    const secOpen = (html.match(/<section[\s>]/g) ?? []).length;
+    const secClose = (html.match(/<\/section>/g) ?? []).length;
+    expect(secOpen).toBe(secClose);
+  });
+
+  it("removes empty concept-chip, tagwrap, sec-head and note shells from the catalog", () => {
+    const pages = ["home", "products", "services", "scan", "seminars", "solutions", "products/geo", "products/aip", "products/crm-ops", "about", "partners", "cases"];
+    let chips = 0, wraps = 0, heads = 0, notes = 0;
+    for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
+      for (const id of pages) {
+        let main = "";
+        try { main = v52Doc(locale, id).main; } catch { continue; }
+        chips += (main.match(/<p class="concept-chip">\s*<\/p>/g) ?? []).length;
+        wraps += (main.match(/<span class="tagwrap">\s*<\/span>/g) ?? []).length;
+        heads += (main.match(/<div class="sec-head">\s*<\/div>/g) ?? []).length;
+        notes += (main.match(/<p class="note"[^>]*>\s*<\/p>/g) ?? []).length;
+      }
+    }
+    expect({ chips, wraps, heads, notes }).toEqual({ chips: 0, wraps: 0, heads: 0, notes: 0 });
+  });
+
+  it("renders .ph slots as empty brand-colour blocks with no placeholder copy", () => {
+    const pages = [
+      ["en", "services"], ["zh-hant", "services"], ["zh-hans", "services"],
+      ["en", "solutions"], ["zh-hant", "solutions"], ["zh-hans", "solutions"],
+      ["en", "solutions/management"], ["zh-hant", "solutions/management"], ["zh-hans", "solutions/management"],
+      ["en", "solutions/property"], ["zh-hant", "solutions/property"],
+    ] as const;
+    let slots = 0;
+    for (const [locale, id] of pages) {
+      const html = v52Doc(locale, id).main;
+      const blocks = html.match(/<div[^>]*class="[^"]*\bph\b[^"]*"[^>]*>[\s\S]*?<\/div>/g) ?? [];
+      slots += blocks.length;
+      for (const block of blocks) {
+        const inner = block.replace(/^<div[^>]*>/, "").replace(/<\/div>$/, "").trim();
+        expect(inner, `${locale} ${id}`).toBe("");
+        expect(block).not.toContain("image TBD");
+        expect(block).not.toContain("示意圖");
+        expect(block).not.toContain("示意图");
+        expect(block).not.toContain("示意相片");
+        expect(block).not.toMatch(/class="sample"/);
+      }
+    }
+    expect(slots).toBeGreaterThanOrEqual(46);
+  });
+
+  it("lists the five kept service links in each locale footer, with locale hrefs and no Knowledge Hub", () => {
+    const kept = [
+      ["/services/digitalmarketing", "01", "Digital Marketing"],
+      ["/services/seo-aeo", "02", "SEO, GEO &amp; AEO"],
+      ["/services/crm-sales", "03", "CRM &amp; Sales Automation"],
+      ["/services/marketing-automation", "04", "Marketing Automation"],
+      ["/ai-transformation", "05", "AI Transformation"],
+    ] as const;
+    for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
+      const footer = v52Chrome(locale).footer;
+      const opens = (footer.match(/<div[\s>]/g) ?? []).length;
+      const closes = (footer.match(/<\/div>/g) ?? []).length;
+      expect(opens, locale).toBe(closes);
+      expect(footer, locale).not.toContain('class="fsv"');
+      expect(footer, locale).not.toMatch(/Knowledge Hub|知識庫|知识库/);
+      for (const [path, num, name] of kept) {
+        const href = `/${locale}${path}`;
+        if (locale === "en") {
+          expect(footer, locale).toContain(`<li><a href="${href}">${num} ${name}</a></li>`);
+        } else {
+          expect(footer, locale).toContain(`<li><a href="${href}"><span lang="en">${num} ${name}</span></a></li>`);
+        }
+      }
+    }
+  });
+
+  it("records approved A004–A006 scan scoring lines and has no per-group check counts on scan pages", () => {
+    const en = v52Doc("en", "scan").main;
+    expect(en).toContain("Core 45 points: Can AI reach and read your site?");
+    expect(en).toContain("Extended 30 points: Is your site easy to understand?");
+    expect(en).toContain("GEO 25 points: Is your content worth quoting?");
+    expect(en).toContain("20 checks");
+    const hant = v52Doc("zh-hant", "scan").main;
+    expect(hant).toContain("核心 45 分 · 延伸 30 分 · GEO 25 分");
+    expect(hant).toContain("20 項檢查");
+    const hans = v52Doc("zh-hans", "scan").main;
+    expect(hans).toContain("核心 45 分：AI 能否进入并读取您的网站？");
+    expect(hans).toContain("延伸 30 分：您的网站是否容易理解？");
+    expect(hans).toContain("20 项检查");
+    for (const [locale, main] of [["en", en], ["zh-hant", hant], ["zh-hans", hans]] as const) {
+      expect(main, locale).not.toMatch(/\(\d+\s*checks\)/);
+      expect(main, locale).not.toMatch(/（\d+\s*項檢查）/);
+      expect(main, locale).not.toMatch(/（\d+\s*项检查）/);
+    }
+  });
+
+  it("records approved GEO A007–A009 scoring lines and has no per-group check counts", () => {
+    expect(v52Doc("en", "products/geo").main).toContain("Core 45 points · Extended 30 points · GEO 25 points. 20 checks, 100 points in total");
+    expect(v52Doc("zh-hant", "products/geo").main).toContain("核心 45 分 · 延伸 30 分 · GEO 25 分，合共 20 項");
+    expect(v52Doc("zh-hans", "products/geo").main).toContain("核心 45 分 · 延伸 30 分 · GEO 25 分，合共 20 项检查");
+    for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
+      const geo = v52Doc(locale, "products/geo").main;
+      expect(geo, locale).not.toMatch(/\(\d+\s*checks\)/);
+      expect(geo, locale).not.toMatch(/（\d+\s*項檢查）/);
+      expect(geo, locale).not.toMatch(/（\d+\s*项检查）/);
+      expect(geo, locale).not.toMatch(/（\d+\s*項）/);
+      expect(geo, locale).not.toMatch(/（\d+\s*项）/);
+    }
+  });
+
+  it("localises .ph.cp-visual aria-labels: EN Image slot, 繁 圖片位, 简 图片位", () => {
+    expect(v52Doc("en", "solutions/management").main).toContain('aria-label="Image slot"');
+    expect(v52Doc("en", "solutions/property").main).toContain('aria-label="Image slot"');
+    expect(v52Doc("zh-hant", "solutions/management").main).toContain('aria-label="圖片位"');
+    expect(v52Doc("zh-hant", "solutions/property").main).toContain('aria-label="圖片位"');
+    expect(v52Doc("zh-hans", "solutions/management").main).toContain('aria-label="图片位"');
+    expect(v52Doc("zh-hant", "solutions/management").main).not.toContain('aria-label="Image slot"');
+    expect(v52Doc("zh-hant", "solutions/property").main).not.toContain('aria-label="Image slot"');
+    expect(v52Doc("zh-hans", "solutions/management").main).not.toContain('aria-label="Image slot"');
   });
 });

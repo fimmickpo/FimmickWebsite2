@@ -167,8 +167,8 @@ export const contentScenarios: {
         id: "description",
         label: { en: "Product description", zh: "產品描述" },
         draft: {
-          en: "A 750 ml reusable bottle in double-wall stainless steel, with a locking lid for bags and commutes. Choose Harbour Blue, Stone or Lime. Care instructions: to be confirmed.",
-          zh: "750 毫升雙層不銹鋼可重用水樽，杯蓋附鎖扣，適合放入手袋及通勤使用。可選海港藍、岩石灰或青檸。保養說明：有待確認。",
+          en: "A 750 ml reusable bottle in double-wall stainless steel, with a locking lid for bags and commutes. Choose Harbour Blue, Stone or Lime. Care instructions: not yet supplied.",
+          zh: "750 毫升雙層不銹鋼可重用水樽，杯蓋附鎖扣，適合放入手袋及通勤使用。可選海港藍、岩石灰或青檸。保養說明：尚未提供。",
         },
       },
       {

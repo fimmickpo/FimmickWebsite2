@@ -4,7 +4,7 @@
   --c-pink:#F8A6D7; --c-pink-50:#FDE6F3; --c-green:#8BC540; --c-green-50:#EAF5DC;
   --c-g1:#7FB53A; --c-g2:#8DC63F; --c-g3:#A6CE3A; --c-g4:#BFD732; --c-g5:#D7DF26; --c-g6:#EEE81A;
   --c-text:#343434; --c-title:#000000; --c-muted:#6B6B6A; --c-line:#E6E6E4; --c-surface:#F5F5F4;
-  --c-white:#FFFFFF; --c-footer:#2A2A29; --c-footer-text:#CFCFCD; --c-placeholder:#D9D9D7;
+  --c-white:#FFFFFF; --c-footer:#2A2A29; --c-footer-text:#CFCFCD;
   --font-en:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --font-zh:"Roboto","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
   --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;
@@ -130,8 +130,7 @@
 :is(.v52-page, .v52-chrome) .hero .lede{font-size:17px;line-height:28px;font-weight:300;margin-top:var(--s-4);max-width:560px}
 :is(.v52-page, .v52-chrome) .hero-ctas{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-5)}
 :is(.v52-page, .v52-chrome) .hero-note{margin-top:var(--s-4);font-size:13px;line-height:20px;color:var(--c-muted);max-width:520px}
-:is(.v52-page, .v52-chrome) .ph{background:var(--c-placeholder);border-radius:var(--r-lg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--c-text);font-size:14px;font-weight:700;text-align:center;padding:16px;position:relative;background-image:linear-gradient(135deg,rgba(255,255,255,.25) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.25) 50%,rgba(255,255,255,.25) 75%,transparent 75%);background-size:24px 24px}
-:is(.v52-page, .v52-chrome) .ph small{display:block;font-weight:400;font-size:12px;color:var(--c-text)}
+:is(.v52-page, .v52-chrome) .ph{background:var(--c-pink-50);border-radius:var(--r-lg);position:relative}
 :is(.v52-page, .v52-chrome) .hero-visual{aspect-ratio:4/3}
 @media (min-width:1024px){
   :is(.v52-page, .v52-chrome) .hero{padding:var(--s-9) 0}
@@ -234,6 +233,12 @@
 :is(.v52-page, .v52-chrome) .footer-bottom .copy{margin-left:auto}
 @media (min-width:1024px){:is(.v52-page, .v52-chrome) .footer-grid{grid-template-columns:1.6fr repeat(3,1fr)}:is(.v52-page, .v52-chrome) .footer-brand{grid-column:auto}}
 @media (max-width:1023px){:is(.v52-page, .v52-chrome) .site-footer{padding-bottom:calc(var(--s-6) + 110px)}}
+/* v4.1: 390 service list — 8px block gap so wrapped 03/04 don't read as one item; hanging indent after the number (2.6ch). Sticky bar is 119px vs 142px pad (© clear by ~23px); pad unchanged. */
+@media (max-width:1023px){
+  :is(.v52-page, .v52-chrome) .footer-grid > div:nth-child(2) ul li{margin-block:8px}
+  :is(.v52-page, .v52-chrome) .footer-grid > div:nth-child(2) ul li a{display:block;padding-left:2.6ch;text-indent:-2.6ch}
+}
+
 
 :is(.v52-page, .v52-chrome) .note .link-arrow{font-size:16px}
 :is(.v52-page, .v52-chrome) .mm-group.is-collapsed .mm-sub{display:none}
