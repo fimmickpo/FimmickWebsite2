@@ -25,6 +25,20 @@ const ORDER = [
   "AI SME Solution",
   "AI Creator Studio",
 ];
+const MENU_ORDER = [
+  "GEO / AI SEO",
+  "AI Website / AI eCommerce Site",
+  "AI Content Studio",
+  "AI Content Calendar",
+  "AI Ad Copilot",
+  "AI Social Listening / Insight Discovery",
+  "AI CRM",
+  "AI Ops",
+  "FIMMICK AI Platform",
+  "AI Buyer OS",
+  "AI SME Solution",
+  "AI Creator Studio",
+];
 const GROUPS = {
   en: ["Get Found", "Create Content", "Ads &amp; Insight", "Customers &amp; Operations", "Platform", "Concept"],
   "zh-hant": ["被搜尋", "內容創作", "廣告及洞察", "客戶及營運", "平台", "概念產品"],
@@ -57,12 +71,12 @@ describe("t979u product names, order and groups", () => {
     it(`${locale}: Products menu is grouped and ordered, desktop and mobile`, () => {
       const header = v52Chrome(locale).header;
       const desktop = header.slice(header.indexOf('id="dd0"'), header.indexOf('<div class="dd-foot">'));
-      expect([...desktop.matchAll(/class="dd-title" lang="en">([^<]+)</g)].map((m) => plain(m[1]))).toEqual(ORDER);
+      expect([...desktop.matchAll(/class="dd-title" lang="en">([^<]+)</g)].map((m) => plain(m[1]))).toEqual(MENU_ORDER);
       expect([...desktop.matchAll(/<p class="dd-ghead">([^<]+)<\/p>/g)].map((m) => m[1])).toEqual(GROUPS[locale]);
       const mobile = header.slice(header.indexOf('id="mms0"'), header.indexOf("</ul>", header.indexOf('id="mms0"')));
       expect([...mobile.matchAll(/<li class="mm-note">([^<]+)<\/li>/g)].map((m) => m[1])).toEqual(GROUPS[locale]);
       const rows = [...mobile.matchAll(/<li><a href="[^"]+">([\s\S]*?)<\/a><\/li>/g)].map((m) => plain(m[1].split(/<span|<br/)[0]));
-      expect(rows.slice(0, ORDER.length)).toEqual(ORDER);
+      expect(rows.slice(0, MENU_ORDER.length)).toEqual(MENU_ORDER);
       // Concept stays Concept; nothing launched is tagged Concept.
       const concept = desktop.slice(desktop.lastIndexOf('<p class="dd-ghead">'));
       expect(concept.match(/tag-concept/g)).toHaveLength(3);

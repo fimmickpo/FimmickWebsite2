@@ -8,13 +8,13 @@ import { encodePathSegment, localePath, pathnameFromRoute } from "@/lib/v52/serv
 
 const locked = {
   enSl: "A social listening platform we run for you. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections.",
-  enAds: "A copilot for paid-advertising workflows. Your team reviews recommendations and drafts; the tool does not automatically create, change or publish ads.",
+  enAds: "A copilot for paid-advertising workflows. Your team reviews each suggestion, then decides whether to use it; the tool does not automatically create, change or publish ads.",
   hantSl: "由我們替您運作的社交聆聽平台。公開來源範圍按項目評估，並以許可、平台規則及已確認接駁為前提。",
-  hantAds: "協助付費廣告工作流程的 copilot。您的團隊審閱建議與草稿；工具不會自動建立、更改或發布廣告。",
+  hantAds: "協助付費廣告工作流程的 copilot。建議由您的團隊審閱，再決定是否採用；工具不會自動建立、更改或發布廣告。",
 };
 
 const hansOnly = {
-  ads: "面向付费广告工作流程的助手。建议与草稿由您的团队审核；工具不会自动创建、修改或发布广告。",
+  ads: "面向付费广告工作流程的助手。建议由您的团队审阅，再决定是否采用；工具不会自动创建、修改或发布广告。",
   sl: "由 FIMMICK 运营的社交聆听平台。公开来源的范围需逐个项目评估，并取决于相关许可、平台规则和已确认的接入情况。",
 };
 

@@ -35,7 +35,7 @@ describe("v5.2 public catalog", () => {
     expect(home).toContain("AI Social Listening / Insight Discovery");
     expect(home).toContain("AI Website");
     expect(home).not.toContain("AIMax");
-    expect(home).toContain("Email business@fimmick.com to discuss AI Content Studio and your project requirements.");
+    expect(home).toContain("On a 20-minute call, discuss the AI Content Studio editing and output your project needs.");
     expect(home).toContain("Public-source scope is assessed per project");
     expect(home).toContain("does not automatically create, change or publish ads");
   });
