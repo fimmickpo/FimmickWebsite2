@@ -5,7 +5,7 @@
     "pages": 18,
     "fields": 36,
     "detector": "OpenCC hk to cn. A character counts as Traditional only when conversion changes it. Ambiguous characters are excluded: 台群准秘伙床里吃岩佣才面干后发余松致云冲谷注周游志制系于御采丑卷.",
-    "entriesSha256": "1b87aa8e7e4bb54f7e910799dde546fe880144733a1870701dedc79d17affcc7",
+    "entriesSha256": "e2c1a8fc23915da8ef419f4bc49fb79374696839b19a5c806f0e1a25109f7131",
     "paths": [
       "/zh-hans",
       "/zh-hans/about",
@@ -27,7 +27,8 @@
       "/zh-hans/solutions/property"
     ],
     "t979u": "Paths follow the D13 slugs and values follow the product display names. /zh-hans/products/creativemax now redirects to /zh-hans/products/aip#creativemax, so its two fields left the list. Nothing was added.",
-    "t1113": "Partners title and description are Simplified (steer 12), so that page left the Traditional-metadata allowlist."
+    "t1113": "Partners title and description are Simplified (steer 12), so that page left the Traditional-metadata allowlist.",
+    "r2_8": "Updated the two property metadata values to match emitted HTML; other entries remain unchanged."
   },
   "entries": [
     {
@@ -203,12 +204,12 @@
     {
       "path": "/zh-hans/solutions/property",
       "field": "title",
-      "value": "地產——示意情境｜FIMMICK"
+      "value": "地產｜FIMMICK"
     },
     {
       "path": "/zh-hans/solutions/property",
       "field": "meta_desc",
-      "value": "地產——示意情境｜FIMMICK. 被找到、形象专业、查询有人跟进——专为地产团队而设。 地产业务讲求速度与形象。我们为代理团队提供 AI 工具，处理三个关键时刻：被客户找到、妥善展示每个房源，以及跟进每一个查询。 2."
+      "value": "地產｜FIMMICK. 被找到、形象专业、查询有人跟进——专为地产团队而设。 地产业务讲求速度与形象。我们为代理团队提供 AI 工具，处理三个关键时刻：被客户找到、妥善展示每个房源，以及跟进每一个查询。 2. 行业挑战 - 当客人向 AI 查询某一地区应找哪间代理，您的房源及网站应准备就绪，能被找到。"
     }
   ]
 }
