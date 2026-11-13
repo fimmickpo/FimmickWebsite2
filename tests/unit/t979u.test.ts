@@ -210,7 +210,7 @@ describe("t979u llms.txt", () => {
     const body = await (await GET(new Request("https://www.fimmick.com/llms.txt", { headers: { host: "www.fimmick.com" } }))).text();
     const section = body.slice(body.indexOf("## Products"), body.indexOf("## Industries"));
     expect([...section.matchAll(/^- \[([^\]]+)\]/gm)].map((m) => m[1]).slice(0, ORDER.length)).toEqual(ORDER);
-    expect(section.split("\n").filter((line) => line && !line.startsWith("-") && !line.startsWith("#"))).toEqual(["Get Found", "Create Content", "Ads & Insight", "Customers & Operations", "Platform", "Concept"]);
+    expect(section.split("\n").filter((line) => line && !line.startsWith("-") && !line.startsWith("#"))).toEqual(["Get Found", "Create Content", "Ads & Insight", "Customers & Operations", "Platform"]);
     for (const banned of ["AIMax", "AISO", "/products/customer-ops", "/products/website-cms", "/fimmick-ecosystem/aip", "/case-studies", "/zh-hant/events", "alendly"]) expect(body).not.toContain(banned);
     expect(body).toContain("AI Solutions for the AI Age");
     expect(body).not.toMatch(/[$€£]\s?\d|HK\$|\/month/);

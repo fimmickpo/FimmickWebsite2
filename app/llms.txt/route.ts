@@ -50,11 +50,9 @@ Platform
 
 - [FIMMICK AI Platform](${origin}/en/products/aip): Research topics and draft on-brand posts in one place. Your team approves every post.
 
-Concept
-
-- [AI Buyer OS](${origin}/en/products#ai-buyer-os): Concept.
-- [AI SME Solution](${origin}/en/products#ai-sme-solution): Concept.
-- [AI Creator Studio](${origin}/en/products#ai-creator-studio): Concept.
+- [AI Buyer OS](${origin}/en/products#ai-buyer-os): For buying and merchandising teams. We propose starting with a Discovery Workshop, then prepare working documents with you: a decision brief, an information-needs outline and a review responsibility map. Your team decides what to do next.
+- [AI SME Solution](${origin}/en/products#ai-sme-solution): For small and medium-sized businesses. We propose starting with a Discovery Workshop on one task you can describe clearly, then prepare working documents: a working brief, proposed steps and review criteria. These are not built-in modules, and nothing is assumed to be already connected.
+- [AI Creator Studio](${origin}/en/products#ai-creator-studio): For creator and KOC programme work. We propose starting with a Discovery Workshop, then prepare working documents so every reviewer works from the same plan: a plan brief, a proposed review checklist and a responsibility outline. This is a service, separate from AI Content Studio.
 - [All products](${origin}/en/products): An overview of FIMMICK's AI products and the job each one does.
 
 ## Industries
@@ -105,11 +103,9 @@ Concept
 
 - [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：研究題目、起草符合品牌的 post，由您的團隊審批。
 
-概念產品
-
-- [AI Buyer OS](${origin}/zh-hant/products#ai-buyer-os)：Concept。
-- [AI SME Solution](${origin}/zh-hant/products#ai-sme-solution)：Concept。
-- [AI Creator Studio](${origin}/zh-hant/products#ai-creator-studio)：Concept。
+- [AI Buyer OS](${origin}/zh-hant/products#ai-buyer-os)：為採購及商品團隊而設。我們建議先進行 Discovery Workshop，再與您一同準備工作文件：決策簡報、資訊需要大綱及審閱責任圖。下一步由您的團隊決定。
+- [AI SME Solution](${origin}/zh-hant/products#ai-sme-solution)：為中小企而設。我們建議先就一項您能清楚描述的工作進行 Discovery Workshop，再準備工作文件：工作簡報、擬議步驟及審閱準則。這並非內置模組，亦不假設已有任何接駁。
+- [AI Creator Studio](${origin}/zh-hant/products#ai-creator-studio)：處理創作者及 KOC 計劃工作。我們建議先進行 Discovery Workshop，再準備工作文件，讓每位審閱者按同一份計劃工作：計劃簡報、擬議審閱清單及責任大綱。此為服務，有別於 AI Content Studio。
 
 - [案例](${origin}/zh-hant/cases)：以匿名案例說明各產品的使用方式及由人審批的環節。案例不具名，只作描述、不列數字。
 - [講座](${origin}/zh-hant/seminars)：為管理層而設的 AI 轉型工作坊實務課程。工作坊形式見 AI 培訓頁。
