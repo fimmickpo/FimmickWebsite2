@@ -90,7 +90,8 @@ test.describe("routes, redirects and indexing", () => {
     expect(html).not.toContain("申請產品示範");
     expect(html).toContain('hrefLang="zh-Hans"');
     const services = await (await request.get("/zh-hans/services")).text();
-    expect(services).toContain('id="social-listening"');
+    expect(services).toContain("预约 20 分钟咨询");
+    expect(services).not.toContain('id="social-listening"');
     expect(services).not.toContain("Meta title");
   });
 });

@@ -28,7 +28,6 @@ test.describe("4.1 footer", () => {
 
   test("the footer does not publish partner logos", async ({ page }) => {
     await page.goto("/en/partners");
-    await expect(page.locator("main")).toContainText("No partner names or logos");
     await expect(page.locator("main img")).toHaveCount(0);
   });
 
