@@ -58,7 +58,7 @@ describe("13 Nov product features and R1 copy", () => {
   it("keeps the AI Ops member portal and operational report features", () => {
     for (const locale of locales) {
       const ops = block(v52Doc(locale, "products/property-tools").main, "product-features-ops", "</section>");
-      expect(ops).toContain({ en: "A member portal and member tools.", "zh-hant": "會員入口網站及會員工具。", "zh-hans": "会员门户及会员工具。" }[locale]);
+      expect(ops).toContain({ en: "A member entry point and member tools.", "zh-hant": "會員入口及會員工具。", "zh-hans": "会员入口及会员工具。" }[locale]);
       expect(ops).toMatch(/Operational reports|營運報告|运营报告/);
     }
   });
