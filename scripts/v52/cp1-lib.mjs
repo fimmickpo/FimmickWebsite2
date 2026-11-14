@@ -13,10 +13,9 @@ export const notesAllowlistPath = path.join(here, "fixtures/public-notes-allowli
 export const metadataAllowlistPath = path.join(here, "fixtures/zh-hans-metadata-allowlist.json");
 
 export const NOTE_OCCURRENCES = 16;
-// r2_9: 10 fully Simplified pages (20 fields) left the list; /zh-hans/solutions/property
-// remains because 產 in 地產 is still present.
-export const HANS_META_PAGES = 8;
-export const HANS_META_FIELDS = 16;
+// wave_a: the remaining 8 pages now emit fully Simplified metadata.
+export const HANS_META_PAGES = 0;
+export const HANS_META_FIELDS = 0;
 
 const LOCALES = ["en", "zh-hant", "zh-hans"];
 const HTML_LANG = { en: "en", "zh-hant": "zh-Hant-HK", "zh-hans": "zh-Hans" };

@@ -5,10 +5,11 @@
     "occurrences": 16,
     "entries": 16,
     "region": "Visible text inside <main>, excluding nested nav, script, style, noscript, and svg. Counts are non-overlapping longest exact matches, so a short note inside a longer allowlisted note is not counted twice.",
-    "entriesSha256": "f2aceab78462d44a8e6bc03cac14fa78376884455898899900e5bc44f5b0ebf4",
+    "entriesSha256": "0aad4f3268e337676b78563ac10aa03b7ef35ee1b067fe7a62eea2ea4fa9a556",
     "t979u": "Routes follow the D13 slugs (/products/ai-website, /products/crm-ops). No note was added or removed.",
     "t1113": "Public hold chips and status notes are no longer rendered. Legal-body 待確認 sentences that remain on the page stay allowlisted.",
-    "r2_9": "Removed 12 stale rows because emitted public HTML and the catalog no longer contain their text; NOTE_OCCURRENCES was updated to 16 in the same change."
+    "r2_9": "Removed 12 stale rows because emitted public HTML and the catalog no longer contain their text; NOTE_OCCURRENCES was updated to 16 in the same change.",
+    "wave_a": "WA-04-023 updated the emitted solutions note wording."
   },
   "entries": [
     {
@@ -32,7 +33,7 @@
     {
       "route": "/en/solutions",
       "locale": "en",
-      "text": "Your team validates the evidence, approves any recommendation and controls implementation through authorised processes. Current connections and availability require confirmation. No automatic ad creation, change, publication, autonomous spend, verified Meta access, stable keyword estimates or performance guarantee is promised.",
+      "text": "Your team validates the evidence, decides on any recommendation and controls implementation through authorised processes. Current connections and availability require confirmation. No automatic ad creation, change, publication, autonomous spend, verified Meta access, stable keyword estimates or performance guarantee is promised.",
       "count": 1
     },
     {

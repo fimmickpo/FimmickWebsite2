@@ -48,7 +48,7 @@ Customers & Operations
 
 Platform
 
-- [FIMMICK AI Platform](${origin}/en/products/aip): Research topics and draft on-brand posts in one place. Your team approves every post.
+- [FIMMICK AI Platform](${origin}/en/products/aip): Research topics and draft on-brand posts in one place. Your team decides whether every post goes out.
 
 - [AI Buyer OS](${origin}/en/products#ai-buyer-os): For buying and merchandising teams. We propose starting with a Discovery Workshop, then prepare working documents with you: a decision brief, an information-needs outline and a review responsibility map. Your team decides what to do next.
 - [AI SME Solution](${origin}/en/products#ai-sme-solution): For small and medium-sized businesses. We propose starting with a Discovery Workshop on one task you can describe clearly, then prepare working documents: a working brief, proposed steps and review criteria. These are not built-in modules, and nothing is assumed to be already connected.
@@ -63,7 +63,7 @@ Platform
 
 ## Proof and learning
 
-- [Cases](${origin}/en/cases): Anonymised examples of how our products are used and where people approve. Clients are not named, and each case is described, not quantified.
+- [Cases](${origin}/en/cases): Anonymised examples of how our products are used and where people review. Clients are not named, and each case is described, not quantified.
 - [Seminars](${origin}/en/seminars): A hands-on AI Transformation Workshop for leadership teams. See workshop formats on the AI Training page.
 - [Past events](${origin}/en/events): The English archive of past events.
 - [Knowledge Hub](${origin}/en/knowledge-hub): FIMMICK's article archive, kept with its original dates.
@@ -101,13 +101,13 @@ Platform
 
 平台
 
-- [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：研究題目、起草符合品牌的 post，由您的團隊審批。
+- [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：研究題目、起草符合品牌的 post，由您的團隊決定。
 
 - [AI Buyer OS](${origin}/zh-hant/products#ai-buyer-os)：為採購及商品團隊而設。我們建議先進行 Discovery Workshop，再與您一同準備工作文件：決策簡報、資訊需要大綱及審閱責任圖。下一步由您的團隊決定。
 - [AI SME Solution](${origin}/zh-hant/products#ai-sme-solution)：為中小企而設。我們建議先就一項您能清楚描述的工作進行 Discovery Workshop，再準備工作文件：工作簡報、擬議步驟及審閱準則。這並非內置模組，亦不假設已有任何接駁。
 - [AI Creator Studio](${origin}/zh-hant/products#ai-creator-studio)：處理創作者及 KOC 計劃工作。我們建議先進行 Discovery Workshop，再準備工作文件，讓每位審閱者按同一份計劃工作：計劃簡報、擬議審閱清單及責任大綱。此為服務，有別於 AI Content Studio。
 
-- [案例](${origin}/zh-hant/cases)：以匿名案例說明各產品的使用方式及由人審批的環節。案例不具名，只作描述、不列數字。
+- [案例](${origin}/zh-hant/cases)：以匿名案例說明各產品的使用方式及由人審閱的環節。案例不具名，只作描述、不列數字。
 - [講座](${origin}/zh-hant/seminars)：為管理層而設的 AI 轉型工作坊實務課程。工作坊形式見 AI 培訓頁。
 - [聯絡我們](${origin}/zh-hant/contact)：請電郵 business@fimmick.com 提出查詢，合適時間將另行商議。電郵查詢不代表會面已獲確認。
 
