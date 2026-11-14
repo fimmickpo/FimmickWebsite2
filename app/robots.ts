@@ -1,15 +1,15 @@
 import type { MetadataRoute } from "next";
+import { isProduction } from "@/lib/env";
 
 /**
  * Crawl policy.
  *
- * The live production deployment does not set SITE_ENV, so that variable cannot
- * be the only gate. A Vercel production deployment sets VERCEL_ENV=production;
- * preview sets VERCEL_ENV=preview, and a local build sets neither, so both
- * still disallow everything.
- *
- * SITE_ENV=production is still honoured. CI builds with it. The Sitemap line
- * is omitted until domain cutover: the sitemap lists another host's URLs.
+ * One switch decides indexability: SITE_ENV=production (lib/env.ts), the same one
+ * that drops the pages' noindex and X-Robots-Tag. Every other build, including a
+ * Vercel production-target deployment without SITE_ENV, serves "Disallow: /"
+ * (decided 12 Nov 2026, release runbook R2). The release runbook sets SITE_ENV for
+ * the production scope at go-live. The Sitemap line is omitted until domain
+ * cutover (runbook R1, step 3a): the sitemap lists another host's URLs.
  *
  * Allowed builds crawl the public site and disallow `/api/` — the only private
  * route. There is no admin, draft, or preview path.
@@ -42,12 +42,8 @@ const AI_AND_SEARCH_CRAWLERS = [
   "FacebookBot",
 ];
 
-function allowCrawling(): boolean {
-  return process.env.VERCEL_ENV === "production" || process.env.SITE_ENV === "production";
-}
-
 export default function robots(): MetadataRoute.Robots {
-  if (!allowCrawling()) return { rules: { userAgent: "*", disallow: "/" } };
+  if (!isProduction()) return { rules: { userAgent: "*", disallow: "/" } };
   const rule = { allow: "/", disallow: ["/api/"] };
   return {
     rules: [

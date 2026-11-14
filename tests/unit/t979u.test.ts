@@ -209,7 +209,8 @@ describe("t979u Content File metadata (9 Nov 2026)", () => {
     expect(hant).toContain("<h1 class=\"scan-h1\">現場學習：免費 AI 搜尋實務講座。</h1>");
     expect(en).toContain('<span class="tag tag-soon">Coming soon</span>');
     expect(hant).toContain('<span class="tag tag-soon">即將公布</span>');
-    expect(en).toContain("No sessions are open for registration.");
+    expect(en).toContain("No sessions are open for registration yet.");
+    expect(hant).toContain("現時未有可報名場次。");
     for (const main of [en, hant]) expect(main).not.toMatch(/<form|FUJIFILM|calendly/i);
   });
 });

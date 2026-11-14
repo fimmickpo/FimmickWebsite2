@@ -174,7 +174,8 @@ export function parseContentFile(md) {
     }
     // `- Label: English／中文` and `H1: English／中文`
     const labelled = /^\s*(?:[-*]\s+)?([A-Za-z][A-Za-z0-9 ()#.'’\-]*?)\s*(?:（[^）]*）)?\s*[:：]\s+(.+)$/.exec(line);
-    if (labelled) {
+    // A label is a few words ("Title", "PDF helper (t839 6A)"); a sentence that ends in a colon is copy.
+    if (labelled && labelled[1].replace(/\s*\(.*\)$/, "").trim().split(/\s+/).length <= 4) {
       const label = labelled[1].replace(/\s*\(.*\)$/, "").trim().toLowerCase();
       if (NOTE_LABELS.has(label)) return;
       for (const half of halves(labelled[2])) push(null, half, n);

@@ -40,6 +40,7 @@ const SAMPLE = `# FIMMICK — Content File (sample)
 ## Final CTA
 - H2: Book a 20-minute call, or join a seminar.／預約 20 分鐘諮詢，或報名講座。
 - Body: A sentence that is not on the site.
+Create a free GEO account to save your result and get a Fix Pack: llms.txt, a robots.txt patch and FAQ JSON-LD.
 Banned: something the writer must not say
 1. **ai prepares the work, your people decide.** 〔待確認〕 → /scan
 
@@ -96,6 +97,7 @@ describe("content-file parser", () => {
       ["en", "Book a 20-minute call, or join a seminar."],
       ["zh-hant", "預約 20 分鐘諮詢，或報名講座。"],
       ["en", "A sentence that is not on the site."],
+      ["en", "Create a free GEO account to save your result and get a Fix Pack: llms.txt, a robots.txt patch and FAQ JSON-LD."],
       ["en", "ai prepares the work, your people decide."],
     ]);
     const banned = sections.find((s) => s.slug === "banned-claims")!;
@@ -109,7 +111,7 @@ describe("content-file check against the catalog", () => {
 
   it("finds the hero and CTA strings, flags a capitalisation difference and a missing string", () => {
     expect(rows("brand").every((r) => r.status === "exact")).toBe(true);
-    expect(rows("home").map((r) => r.status)).toEqual(["exact", "exact", "missing", "case"]);
+    expect(rows("home").map((r) => r.status)).toEqual(["exact", "exact", "missing", "missing", "case"]);
   });
 
   it("finds no banned term on the site", () => {

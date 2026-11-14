@@ -24,6 +24,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { EDITS as T1112_EDITS } from "./t1112-decisions-apply.mjs";
 
 const root = join(import.meta.dirname, "../..");
 const catalogPath = join(root, "content/v52/catalog.json");
@@ -100,8 +101,12 @@ const CONTENT_FILE = [
   ["seminars", "zh-hant", "main", '<h1 class="scan-h1">即將公布</h1>', '<h1 class="scan-h1">現場學習：免費 AI 搜尋實務講座。</h1>'],
 ];
 
+/** Values a later decided batch (scripts/v52/t1112-decisions-apply.mjs) set in place of a row above. */
+const SUPERSEDED = new Map(T1112_EDITS.filter(([target]) => target.split(":").length === 4).map(([target, , to]) => [target, to]));
+
 function contentFile(catalog) {
   for (const [id, locale, field, from, to] of CONTENT_FILE) {
+    if (field !== "main" && catalog.pages[id]?.[locale]?.[field] === SUPERSEDED.get(`page:${id}:${locale}:${field}`)) continue;
     const doc = catalog.pages[id]?.[locale];
     must(doc, `no page ${id} ${locale}`);
     const value = doc[field];
