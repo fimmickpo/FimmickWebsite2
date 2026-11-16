@@ -15,8 +15,8 @@
  * (45/30/25 allocation text stays), AI Website page (no feature list in the 13 Nov sheet),
  * WhatsApp / private-group monitoring, prices, client names.
  * AI Ad Copilot stays Google Ads only: no Meta, no automatic create/change/publish, no spend.
- * /products/geo names the product FIMMICK GEOAIMax OS; GEO / AI SEO stays a descriptor on that
- * page only. Nav, the products overview and the other six products keep their display names.
+ * /products/geo is named GEO / AI SEO. Do not rewrite that name to FIMMICK GEOAIMax OS.
+ * Nav, the products overview and the other products keep their display names.
  */
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -506,23 +506,14 @@ for (const locale of ["en", "zh-hant", "zh-hans"]) {
 }
 
 function nameGeo(doc, anchor) {
-  for (const field of ["title", "description"]) {
-    if (typeof doc[field] === "string" && doc[field].includes("GEO / AI SEO") && !doc[field].includes("FIMMICK GEOAIMax OS")) {
-      doc[field] = doc[field].replaceAll("GEO / AI SEO", "FIMMICK GEOAIMax OS");
-    }
-  }
-  if (!doc.main.includes("FIMMICK GEOAIMax OS")) {
-    must(doc.main.includes("GEO / AI SEO"), "geo page has neither product name");
-    doc.main = doc.main.replaceAll("GEO / AI SEO", "FIMMICK GEOAIMax OS");
-  }
-  if (!doc.main.includes(">GEO / AI SEO<")) {
-    must(doc.main.includes(anchor), `geo descriptor anchor missing: ${anchor}`);
-    doc.main = doc.main.replace(anchor, `${anchor}<p class="note">GEO / AI SEO</p>`);
-  }
+  // 2026-11-16: GEO / AI SEO is the page name. Do not turn it into FIMMICK GEOAIMax OS.
+  must(doc.main.includes(anchor), `geo anchor missing: ${anchor}`);
+  must(!JSON.stringify(doc).includes("GEOAIMax"), "geo page still contains GEOAIMax");
+  must(doc.main.includes("GEO / AI SEO"), "geo page is missing GEO / AI SEO");
 }
 
-nameGeo(catalog.pages["products/geo"].en, '<span class="eyebrow">Products · FIMMICK GEOAIMax OS</span>');
-nameGeo(catalog.pages["products/geo"]["zh-hant"], '<span class="eyebrow">產品 · FIMMICK GEOAIMax OS</span>');
+nameGeo(catalog.pages["products/geo"].en, '<span class="eyebrow">Products · GEO / AI SEO</span>');
+nameGeo(catalog.pages["products/geo"]["zh-hant"], '<span class="eyebrow">產品 · GEO / AI SEO</span>');
 nameGeo(catalog.hans["products/geo"], "</h1>");
 
 function dropPhrase(doc, phrase) {

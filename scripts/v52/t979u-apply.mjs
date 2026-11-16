@@ -305,7 +305,7 @@ function transform(source) {
     if (!doc) return;
     for (const field of ["title", "description", "main"]) {
       if (typeof doc[field] !== "string") continue;
-      // Willy 2026-11-13: /products/geo keeps "FIMMICK GEOAIMax OS". GEO / AI SEO is the descriptor.
+      // Willy decided on 2026-11-16 that the name is no longer used and the page is "GEO / AI SEO".
       doc[field] = relink(id === "products/geo" ? doc[field] : rename(doc[field]));
     }
   };
@@ -340,7 +340,7 @@ function transform(source) {
   delete rest.hans["products/geo"];
   must(!JSON.stringify(rest).includes("AIMax"), "catalog still contains AIMax outside /products/geo");
   for (const doc of [catalog.pages["products/geo"].en, catalog.pages["products/geo"]["zh-hant"], catalog.hans["products/geo"]]) {
-    must(doc.main.includes("FIMMICK GEOAIMax OS") && doc.main.includes(">GEO / AI SEO<"), "geo page is missing the approved name or the GEO / AI SEO descriptor");
+    must(!doc.main.includes("GEOAIMax") && doc.main.includes("GEO / AI SEO"), "geo page must have 0 GEOAIMax and GEO / AI SEO");
     must(!/InsightAIMax|CreativeAIMax/.test(doc.main), "geo page carries another AIMax name");
   }
   const text = JSON.stringify(catalog);

@@ -52,11 +52,11 @@ describe("t979u product names, order and groups", () => {
     expect(() => execFileSync("node", ["scripts/v52/t979u-apply.mjs", "--check"], { stdio: "pipe" })).not.toThrow();
   });
 
-  it("keeps FIMMICK GEOAIMax OS on the GEO page only, and no other AIMax name", () => {
+  it("uses GEO / AI SEO on the GEO page, and no other AIMax name", () => {
     const catalog = v52Catalog();
     for (const doc of [catalog.pages["products/geo"].en, catalog.pages["products/geo"]["zh-hant"], catalog.hans["products/geo"]]) {
-      expect(doc.main).toContain("FIMMICK GEOAIMax OS");
-      expect(doc.main).toContain(">GEO / AI SEO<");
+      expect(doc.main).not.toContain("GEOAIMax");
+      expect(doc.main).toContain("GEO / AI SEO");
     }
     const rest = structuredClone(catalog);
     delete rest.pages["products/geo"];

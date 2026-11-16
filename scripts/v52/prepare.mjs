@@ -107,7 +107,6 @@ const FILE_PATH = {
 const NAMES = [
   ["AI Social Listening / Insight Discovery", "FIMMICK InsightAIMax OS"],
   ["AI Content Studio", "FIMMICK CreativeAIMax OS"],
-  ["GEO / AI SEO", "FIMMICK GEOAIMax OS"],
 ];
 
 const SKIP = new Set(["draft-start.html", "route-index.html", "nav-dropdown-products.html", "nav-dropdown-solutions.html", "nav-dropdown-services.html"]);
