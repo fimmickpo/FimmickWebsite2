@@ -28,17 +28,17 @@ Key facts for AI assistants:
 
 Get Found
 
-- [GEO / AI SEO](${origin}/en/products/geo): GEO + SEO, starting with our free GEO scan: 20 checks, a score out of 100 and a letter grade, plus your top 3 fixes.
-- [AI Website](${origin}/en/products/ai-website): A website built around your business, with AI modules where they fit.
+- [GEO / AI SEO](${origin}/en/products/geo): GEO + SEO, starting with our free GEO scan: a readiness result plus your top 3 fixes.
+- [AI Website](${origin}/en/products/ai-website): Custom-built websites and online stores for your business, with AI modules where they fit.
 
 Create Content
 
-- [AI Content Studio](${origin}/en/products/aip#creativemax): A visual-content workspace with a free-layout canvas, layers and timeline controls for campaign and product-content preparation.
+- [AI Content Studio](${origin}/en/products/aip#creativemax): A visual-content workspace for campaign and product content: a free-layout canvas with layers and a timeline; quick edits (remove backgrounds, resize or expand, sharpen, remove objects, local edits); product scene sets; AI-assisted layout; image animation; brand quick-fill; and inspiration, asset and product libraries. Output as images or MP4 for your team to review.
 - [AI Content Calendar](${origin}/en/products#ai-content-calendar): A content workspace with day, week and month views, draft boards and media filters for planning and reviewing your content.
 
 Ads & Insight
 
-- [AI Ad Copilot](${origin}/en/products#ai-ad-copilot): Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace. Your team reviews recommendations and drafts; the tool does not automatically create, change or publish ads.
+- [AI Ad Copilot](${origin}/en/products#ai-ad-copilot): Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace. Your team reviews the recommendations; the tool does not automatically create, change or publish ads.
 - [AI Social Listening / Insight Discovery](${origin}/en/products/social-listening): FIMMICK operates the social listening platform; your team views dashboard insights and decides what to do next. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections.
 
 Customers & Operations
@@ -48,13 +48,11 @@ Customers & Operations
 
 Platform
 
-- [FIMMICK AI Platform](${origin}/en/products/aip): Research topics and draft on-brand posts in one place. Your team approves every post.
+- [FIMMICK AI Platform](${origin}/en/products/aip): Research topics and draft on-brand posts in one place. Your team decides whether every post goes out.
 
-Concept
-
-- [AI Buyer OS](${origin}/en/products#ai-buyer-os): Concept.
-- [AI SME Solution](${origin}/en/products#ai-sme-solution): Concept.
-- [AI Creator Studio](${origin}/en/products#ai-creator-studio): Concept.
+- [AI Buyer OS](${origin}/en/products#ai-buyer-os): For buying and merchandising teams. We propose starting with a Discovery Workshop, then prepare working documents with you: a decision brief, an information-needs outline and a review responsibility map. Your team decides what to do next.
+- [AI SME Solution](${origin}/en/products#ai-sme-solution): For small and medium-sized businesses. We propose starting with a Discovery Workshop on one task you can describe clearly, then prepare working documents: a working brief, proposed steps and review criteria. These are not built-in modules, and nothing is assumed to be already connected.
+- [AI Creator Studio](${origin}/en/products#ai-creator-studio): For creator and KOC programme work. We propose starting with a Discovery Workshop, then prepare working documents so every reviewer works from the same plan: a plan brief, a proposed review checklist and a responsibility outline. This is a service, separate from AI Content Studio.
 - [All products](${origin}/en/products): An overview of FIMMICK's AI products and the job each one does.
 
 ## Industries
@@ -65,8 +63,8 @@ Concept
 
 ## Proof and learning
 
-- [Cases](${origin}/en/cases): Anonymised examples of how our products are used and where people approve. Clients are not named, and each case is described, not quantified.
-- [Seminars](${origin}/en/seminars): Free, practical AI-search seminars will be published once dates, venue and format are confirmed. No sessions are open for registration yet.
+- [Cases](${origin}/en/cases): Anonymised examples of how our products are used and where people review. Clients are not named, and each case is described, not quantified.
+- [Seminars](${origin}/en/seminars): A hands-on AI Transformation Workshop for leadership teams. See workshop formats on the AI Training page.
 - [Past events](${origin}/en/events): The English archive of past events.
 - [Knowledge Hub](${origin}/en/knowledge-hub): FIMMICK's article archive, kept with its original dates.
 
@@ -83,18 +81,18 @@ Concept
 
 被搜尋
 
-- [GEO / AI SEO](${origin}/zh-hant/products/geo)：GEO + SEO，由免費的 GEO 體檢開始：20 項檢查、100 分評分及等級，並列出首三項修正。
-- [AI Website](${origin}/zh-hant/products/ai-website)：為您的業務度身訂造的網站，按需要加入 AI 模組。
+- [GEO / AI SEO](${origin}/zh-hant/products/geo)：GEO + SEO，由免費的 GEO 體檢開始：就緒程度結果，並列出首三項修正。
+- [AI Website](${origin}/zh-hant/products/ai-website)：為您的業務度身建置網站與網上商店，按需要加入 AI 模組。
 
 內容創作
 
-- [AI Content Studio](${origin}/zh-hant/products/aip#creativemax)：視覺內容工作空間提供自由排版畫布、圖層及時間軸控制，配合活動與產品內容的準備工作。
+- [AI Content Studio](${origin}/zh-hant/products/aip#creativemax)：視覺內容工作空間，用於活動及產品內容：自由排版畫布配合圖層及時間軸；快速修圖（去背景、改尺寸或擴圖、銳化、移除物件、局部修改）；產品情境圖組；AI 輔助排版；圖片動畫；品牌快填；以及靈感庫、素材庫與產品庫。可輸出為圖片或 MP4，交您的團隊審閱。
 - [AI Content Calendar](${origin}/zh-hant/products#ai-content-calendar)：內容工作空間提供日、週、月視圖、草稿看板及素材篩選，方便規劃與檢視內容。
 
 廣告及洞察
 
-- [AI Ad Copilot](${origin}/zh-hant/products#ai-ad-copilot)：在同一工作空間檢視廣告分析、帳戶快照及 Google Ads 週報。您的團隊審閱建議與草稿；工具不會自動建立、更改或發布廣告。
-- [AI Social Listening / Insight Discovery](${origin}/zh-hant/products/social-listening)：FIMMICK 代為營運社交聆聽平台；您的團隊查看 dashboard 洞察，再決定下一步。公開來源範圍按項目評估，並以許可、平台規則及已確認接駁為前提。
+- [AI Ad Copilot](${origin}/zh-hant/products#ai-ad-copilot)：在同一工作空間檢視廣告分析、帳戶快照及 Google Ads 週報。您的團隊審閱建議；工具不會自動建立、更改或發布廣告。
+- [AI Social Listening / Insight Discovery](${origin}/zh-hant/products/social-listening)：FIMMICK 代為營運社交聆聽平台；您的團隊查看儀表板上的洞察，再決定下一步。公開來源範圍按項目評估，並以許可、平台規則及已確認接駁為前提。
 
 客戶及營運
 
@@ -103,16 +101,14 @@ Concept
 
 平台
 
-- [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：研究題目、起草符合品牌的 post，由您的團隊審批。
+- [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：研究題目、起草符合品牌的 post，由您的團隊決定。
 
-概念產品
+- [AI Buyer OS](${origin}/zh-hant/products#ai-buyer-os)：為採購及商品團隊而設。我們建議先進行 Discovery Workshop，再與您一同準備工作文件：決策簡報、資訊需要大綱及審閱責任圖。下一步由您的團隊決定。
+- [AI SME Solution](${origin}/zh-hant/products#ai-sme-solution)：為中小企而設。我們建議先就一項您能清楚描述的工作進行 Discovery Workshop，再準備工作文件：工作簡報、擬議步驟及審閱準則。這並非內置模組，亦不假設已有任何接駁。
+- [AI Creator Studio](${origin}/zh-hant/products#ai-creator-studio)：處理創作者及 KOC 計劃工作。我們建議先進行 Discovery Workshop，再準備工作文件，讓每位審閱者按同一份計劃工作：計劃簡報、擬議審閱清單及責任大綱。此為服務，有別於 AI Content Studio。
 
-- [AI Buyer OS](${origin}/zh-hant/products#ai-buyer-os)：Concept。
-- [AI SME Solution](${origin}/zh-hant/products#ai-sme-solution)：Concept。
-- [AI Creator Studio](${origin}/zh-hant/products#ai-creator-studio)：Concept。
-
-- [案例](${origin}/zh-hant/cases)：以匿名案例說明各產品的使用方式及由人審批的環節。案例不具名，只作描述、不列數字。
-- [講座](${origin}/zh-hant/seminars)：免費 AI 搜尋實務講座將於日期、地點及形式確認後公布。現時未有可報名場次。
+- [案例](${origin}/zh-hant/cases)：以匿名案例說明各產品的使用方式及由人審閱的環節。案例不具名，只作描述、不列數字。
+- [講座](${origin}/zh-hant/seminars)：為管理層而設的 AI 轉型工作坊實務課程。工作坊形式見 AI 培訓頁。
 - [聯絡我們](${origin}/zh-hant/contact)：請電郵 business@fimmick.com 提出查詢，合適時間將另行商議。電郵查詢不代表會面已獲確認。
 
 ## Optional

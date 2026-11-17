@@ -145,7 +145,7 @@ export function baselineShapeFailures(entries) {
   }
   const allow = loadMetadataAllowlist();
   if (allow.entries.length !== HANS_META_FIELDS || new Set(allow.entries.map((entry) => entry.path)).size !== HANS_META_PAGES) {
-    failures.push("the 20-page 39-field allowlist was expanded or shrunk");
+    failures.push("the Traditional-metadata allowlist was expanded or shrunk");
   }
   return failures;
 }

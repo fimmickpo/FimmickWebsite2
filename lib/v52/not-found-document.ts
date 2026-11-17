@@ -2,7 +2,7 @@ import { zh, type Locale } from "@/lib/i18n";
 import { notFoundCss } from "@/components/shell/not-found-css";
 import { notFoundChrome } from "@/lib/v52/not-found-chrome";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
-import { applyLocaleNav, localeSwitchNav } from "@/lib/v52/locale-switch";
+import { applyLocaleNav, localeSwitchNav, chromeAria } from "@/lib/v52/locale-switch";
 import { localeSheetsCss, prefixlessSheetsCss } from "@/lib/v52/not-found-styles";
 
 const LOCALES = ["en", "zh-hant", "zh-hans"] as const;
@@ -35,7 +35,7 @@ function escapeText(value: string) {
 
 function homeNav(className: string) {
   const links = LOCALES.map((code) => `<a href="/${code}" lang="${LINK_LANG[code]}" hreflang="${LINK_LANG[code]}">${LINK_TEXT[code]}</a>`).join("");
-  return `<nav class="${className}" aria-label="Language">${links}</nav>`;
+  return `<nav class="${className}" aria-label="${chromeAria.en.language}">${links}</nav>`;
 }
 
 export function headingFor(pathname: string, locale = localeOfPath(pathname)) {

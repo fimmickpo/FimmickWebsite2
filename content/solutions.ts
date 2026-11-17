@@ -25,7 +25,7 @@ export const solutions: Solution[] = [
     },
     outputs: {
       en: ["Insight brief with linked evidence", "Themes, sentiment notes and open questions", "AI-search answer review for the defined questions", "Prioritised content and page improvements"],
-      zh: ["附證據連結的洞察簡報", "主題、情緒觀察及待確認問題", "針對已界定問題的 AI 搜尋答案檢視", "按優先次序排列的內容及頁面改善建議"],
+      zh: ["附證據連結的洞察簡報", "主題、情緒觀察及待釐清問題", "針對已界定問題的 AI 搜尋答案檢視", "按優先次序排列的內容及頁面改善建議"],
     },
     products: ["social-listening", "aiso"],
     example: "intelligence",
