@@ -81,6 +81,15 @@ export const EDITS = [
   ["hans:seminars:main", "No sessions are open for registration.", "No sessions are open for registration yet."],
 ];
 
+// Later FIRST-PR decisions supersede these specific historical edits in check mode.
+export const SUPERSEDED = new Set([
+  ...[4].map((i) => `${EDITS[i][0]}|${EDITS[i][1]}`), // deck-v2 n=19 GEO-07, n=21 GEO-08
+  ...[5, 6].map((i) => `${EDITS[i][0]}|${EDITS[i][1]}`), // R2.5 n=332–333 SOL-CONS-4
+  ...[13].map((i) => `${EDITS[i][0]}|${EDITS[i][1]}`), // deck-v2 n=196 CRM-01
+  ...[7, 8, 15, 16, 17, 18].map((i) => `${EDITS[i][0]}|${EDITS[i][1]}`), // v5.2 catalog; R2.5 SEM-01 n=344–346 (Willy t1081u item 6)
+  ...[10, 11, 12].map((i) => `${EDITS[i][0]}|${EDITS[i][1]}`), // v5.2 catalog footer has no service-count line
+]);
+
 /** "page:<id>:<locale>[:<field>]", "hans:<id>:<field>" or "chrome:<locale>"; the field defaults to main. */
 function locate(catalog, target) {
   const [kind, a, b, c] = target.split(":");
@@ -102,6 +111,7 @@ const count = (s, sub) => s.split(sub).length - 1;
 export function applyEdits(catalog, { dryRun = false } = {}) {
   const missing = [];
   for (const [target, from, to] of EDITS) {
+    if (dryRun && SUPERSEDED.has(`${target}|${from}`)) continue;
     const text = read(catalog, target);
     const done = count(text, to) === 1 && (to.includes(from) ? count(text, from) === 1 : count(text, from) === 0);
     if (done) continue;

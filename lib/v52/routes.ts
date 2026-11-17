@@ -58,11 +58,19 @@ const EXACT = new Set([
   "/solutions/management",
 ]);
 
+// Only these Wave A service documents have Simplified Chinese catalog entries.
+// Other service slugs remain legacy to avoid falling back to English.
+export const waveAHansServiceSlugs = new Set([
+  "business-intelligence", "content-creative", "customer-experience", "data-hub",
+  "digital-experience", "ecommerce-growth", "koc-community", "social-listening",
+  "whatsapp-automation", "workflow-automation",
+]);
+
 /** zh-hans pages that keep the pre-v5.2 approved text (no Tess file for that page). */
 export function preservedHansPath(rest: string): boolean {
   if (rest === "/contact" || rest === "/privacy" || rest === "/terms" || rest === "/cookies") return true;
   if (rest === "/products/whatsapp-aigc") return true;
-  if (rest.startsWith("/services/")) return true;
+  if (rest.startsWith("/services/")) return !waveAHansServiceSlugs.has(rest.slice("/services/".length));
   if (rest === "/ai-transformation" || rest.startsWith("/ai-transformation/")) return true;
   return false;
 }

@@ -37,7 +37,7 @@ export const products: Product[] = [
       en: ["Source coverage available through the licensed listening provider", "Agreed keyword and competitor set", "Analyst time for review"],
       zh: ["授權社交聆聽供應商可提供的來源覆蓋", "已確認的關鍵字及競爭對手組合", "分析師審閱時間"],
     },
-    output: { en: "Insight brief with themes, evidence links, priority list and open questions.", zh: "包含主題、證據連結、優先清單及待確認問題的洞察簡報。" },
+    output: { en: "Insight brief with themes, evidence links, priority list and open questions.", zh: "包含主題、證據連結、優先清單及待釐清問題的洞察簡報。" },
     workflow: [
       { title: { en: "Topic set", zh: "話題組合" }, copy: { en: "Brands, competitors, products and exclusions are agreed.", zh: "確認品牌、競爭對手、產品及排除字詞。" } },
       { title: { en: "Collection", zh: "收集" }, copy: { en: "Mentions are gathered from permitted sources for the period.", zh: "於指定期間從獲准來源收集提及內容。" } },

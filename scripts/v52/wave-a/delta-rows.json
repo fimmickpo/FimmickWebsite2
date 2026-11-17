@@ -1,0 +1,1451 @@
+{
+  "count": 180,
+  "by_item": {
+    "1": 20,
+    "2": 40,
+    "3": 9,
+    "4": 111
+  },
+  "rows": [
+    {
+      "id": "WA-01-001",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/cases/b2b-exporter title",
+      "find": "B2B 出口商的 AI 搜尋就緒度｜案例｜FIMMICK",
+      "replace": "B2B 出口商的 AI 搜索就绪度｜案例｜FIMMICK"
+    },
+    {
+      "id": "WA-01-002",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/cases/b2b-exporter meta_desc",
+      "find": "B2B 出口商的 AI 搜尋就緒度｜案例｜FIMMICK. 案例 02：让 B2B 出口商准备就绪，能被 AI 搜索找到并推荐 客户 一家 B2B 工业产品出口商・行业：B2B／出口・市场：区域 匿名客户项目，以匿名方式刊登，不列数据。",
+      "replace": "B2B 出口商的 AI 搜索就绪度｜案例｜FIMMICK. 案例 02：让 B2B 出口商准备就绪，能被 AI 搜索找到并推荐 客户 一家 B2B 工业产品出口商・行业：B2B／出口・市场：区域 匿名客户项目，以匿名方式刊登，不列数据。"
+    },
+    {
+      "id": "WA-01-003",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/cases/cross-border-ecommerce title",
+      "find": "跨境市場情報支援｜案例｜FIMMICK",
+      "replace": "跨境市场情报支援｜案例｜FIMMICK"
+    },
+    {
+      "id": "WA-01-004",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/cases/cross-border-ecommerce meta_desc",
+      "find": "跨境市場情報支援｜案例｜FIMMICK. 案例 23：定期市场简报，让策略团队作出决定 客户 一家跨境电商企业・行业：电子商务・市场：跨境 匿名客户项目，以匿名方式刊登，不列数据。 挑战 拓展新市场需要持续掌握当地竞争对手、平台、搜索需求及本地化风险的情报，而过往的研究均按个别市场临时进行。",
+      "replace": "跨境市场情报支援｜案例｜FIMMICK. 案例 23：定期市场简报，让策略团队作出决定 客户 一家跨境电商企业・行业：电子商务・市场：跨境 匿名客户项目，以匿名方式刊登，不列数据。 挑战 拓展新市场需要持续掌握当地竞争对手、平台、搜索需求及本地化风险的情报，而过往的研究均按个别市场临时进行。"
+    },
+    {
+      "id": "WA-01-005",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/cases/education title",
+      "find": "課程查詢處理｜案例｜FIMMICK",
+      "replace": "课程查询处理｜案例｜FIMMICK"
+    },
+    {
+      "id": "WA-01-006",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/cases/education meta_desc",
+      "find": "課程查詢處理｜案例｜FIMMICK. 案例 15：以已审批资料回复课程查询，敏感个案交由职员处理 客户 一家香港教育机构・行业：教育・市场：香港 匿名客户项目，以匿名方式刊登，不列数据。 挑战 有关课程、时间表及入学的重复查询带来沉重的人手工作，回复内容亦不一致。",
+      "replace": "课程查询处理｜案例｜FIMMICK. 案例 15：以已确认的资料回复课程查询，敏感个案交由职员处理 客户 一家香港教育机构・行业：教育・市场：香港 匿名客户项目，以匿名方式刊登，不列数据。 挑战 有关课程、时间表及入学的重复查询带来沉重的人手工作，回复内容亦不一致。"
+    },
+    {
+      "id": "WA-01-007",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/cases/food-and-beverage title",
+      "find": "餐飲集團分店內容及評論回覆｜案例｜FIMMICK",
+      "replace": "餐饮集团分店内容及评论回复｜案例｜FIMMICK"
+    },
+    {
+      "id": "WA-01-008",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/cases/food-and-beverage meta_desc",
+      "find": "餐飲集團分店內容及評論回覆｜案例｜FIMMICK. 案例 20：每间分店有各自的草稿，由分店经理批准每则回复 客户 一家香港餐饮集团・行业：餐饮・市场：香港 匿名客户项目，以匿名方式刊登，不列数据。 挑战 各分店以各自的方式处理社交及评论内容；分店独立发文，评论亦未有定期回复。",
+      "replace": "餐饮集团分店内容及评论回复｜案例｜FIMMICK. 案例 20：每间分店有各自的草稿，每则回复均由分店经理审阅后才发出 客户 一家香港餐饮集团・行业：餐饮・市场：香港 匿名客户项目，以匿名方式刊登，不列数据。 挑战 各分店以各自的方式处理社交及评论内容；分店独立发文，评论亦未有定期回复。"
+    },
+    {
+      "id": "WA-01-009",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/cases/hospitality title",
+      "find": "酒店賓客體驗補救｜案例｜FIMMICK",
+      "replace": "酒店宾客体验补救｜案例｜FIMMICK"
+    },
+    {
+      "id": "WA-01-010",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/cases/hospitality meta_desc",
+      "find": "酒店賓客體驗補救｜案例｜FIMMICK. 案例 13：宾客补救回复须经经理批准方会发出 客户 一家日本酒店运营商・行业：酒店及款待・市场：日本 匿名客户项目，以匿名方式刊登，不列数据。 挑战 宾客意见分散于评论网站、问卷、电子邮件及前台纪录，过往须逐一来源阅读，补救工作亦逐宗个别处理。",
+      "replace": "酒店宾客体验补救｜案例｜FIMMICK. 案例 13：宾客补救回复须经经理审阅后方会发出 客户 一家日本酒店运营商・行业：酒店及款待・市场：日本 匿名客户项目，以匿名方式刊登，不列数据。 挑战 宾客意见分散于评论网站、问卷、电子邮件及前台纪录，过往须逐一来源阅读，补救工作亦逐宗个别处理。"
+    },
+    {
+      "id": "WA-01-011",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/cases/property title",
+      "find": "地產團隊如何運用 FIMMICK｜案例｜FIMMICK",
+      "replace": "地产团队如何运用 FIMMICK｜案例｜FIMMICK"
+    },
+    {
+      "id": "WA-01-012",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/cases/property meta_desc",
+      "find": "地產團隊如何運用 FIMMICK｜案例｜FIMMICK. 案例 01：地产团队如何运用 FIMMICK 客户 两个来自香港地产业的匿名例子，分属两个独立客户。例子一：一家香港地产代理（推行初期）。例子二：一个香港物业管理团队。・行业：地产・市场：香港 匿名客户项目，以匿名方式刊登，不列数据。",
+      "replace": "地产团队如何运用 FIMMICK｜案例｜FIMMICK. 案例 01：地产团队如何运用 FIMMICK 客户 两个来自香港地产业的匿名例子，分属两个独立客户。例子一：一家香港地产代理（推行初期）。例子二：一个香港物业管理团队。・行业：地产・市场：香港 匿名客户项目，以匿名方式刊登，不列数据。"
+    },
+    {
+      "id": "WA-01-013",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/services title",
+      "find": "服務——為特定工作而設的專門服務｜FIMMICK",
+      "replace": "服务——为特定工作而设的专门服务｜FIMMICK"
+    },
+    {
+      "id": "WA-01-014",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/services meta_desc",
+      "find": "服務——為特定工作而設的專門服務｜FIMMICK. 服务 协助推出及展示您 AI 工作流程的专项服务。 当产品需要专业支持方能顺利推出时，我们的团队会提供协助。服务范围与您共同确定，并由您的团队审批。",
+      "replace": "服务——为特定工作而设的专门服务｜FIMMICK. 服务 协助推出及展示您 AI 工作流程的专项服务。 当产品需要专业支持方能顺利推出时，我们的团队会提供协助。服务范围与您共同确定，并由您的团队决定。"
+    },
+    {
+      "id": "WA-01-015",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/solutions/property title",
+      "find": "地產｜FIMMICK",
+      "replace": "地产｜FIMMICK"
+    },
+    {
+      "id": "WA-01-016",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/solutions/property meta_desc",
+      "find": "地產｜FIMMICK. 被找到、形象专业、查询有人跟进——专为地产团队而设。 地产业务讲求速度与形象。我们为代理团队提供 AI 工具，处理三个关键时刻：被客户找到、妥善展示每个房源，以及跟进每一个查询。 2. 行业挑战 - 当客人向 AI 查询某一地区应找哪间代理，您的房源及网站应准备就绪，能被找到。",
+      "replace": "地产｜FIMMICK. 被找到、形象专业、查询有人跟进——专为地产团队而设。 地产业务讲求速度与形象。我们为代理团队提供 AI 工具，处理三个关键时刻：被客户找到、妥善展示每个房源，以及跟进每一个查询。 2. 行业挑战 当客人向 AI 查询某一地区应找哪间代理，您的房源及网站应准备就绪，能被找到。"
+    },
+    {
+      "id": "WA-01-017",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/solutions/property og:title (M20-066)",
+      "find": "地產｜FIMMICK",
+      "replace": "地产｜FIMMICK"
+    },
+    {
+      "id": "WA-01-018",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/solutions/property og:description (M20-065)",
+      "find": "地產｜FIMMICK. 被找到、形象专业、查询有人跟进——专为地产团队而设。 地产业务讲求速度与形象。我们为代理团队提供 AI 工具，处理三个关键时刻：被客户找到、妥善展示每个房源，以及跟进每一个查询。 2. 行业挑战 - 当客人向 AI 查询某一地区应找哪间代理，您的房源及网站应准备就绪，能被找到。",
+      "replace": "地产｜FIMMICK. 被找到、形象专业、查询有人跟进——专为地产团队而设。 地产业务讲求速度与形象。我们为代理团队提供 AI 工具，处理三个关键时刻：被客户找到、妥善展示每个房源，以及跟进每一个查询。 2. 行业挑战 当客人向 AI 查询某一地区应找哪间代理，您的房源及网站应准备就绪，能被找到。"
+    },
+    {
+      "id": "WA-01-019",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/solutions/property twitter:title (M20-068)",
+      "find": "地產｜FIMMICK",
+      "replace": "地产｜FIMMICK"
+    },
+    {
+      "id": "WA-01-020",
+      "item": 1,
+      "locale": "zh-hans",
+      "key": "/zh-hans/solutions/property twitter:description (M20-067)",
+      "find": "地產｜FIMMICK. 被找到、形象专业、查询有人跟进——专为地产团队而设。 地产业务讲求速度与形象。我们为代理团队提供 AI 工具，处理三个关键时刻：被客户找到、妥善展示每个房源，以及跟进每一个查询。 2. 行业挑战 - 当客人向 AI 查询某一地区应找哪间代理，您的房源及网站应准备就绪，能被找到。",
+      "replace": "地产｜FIMMICK. 被找到、形象专业、查询有人跟进——专为地产团队而设。 地产业务讲求速度与形象。我们为代理团队提供 AI 工具，处理三个关键时刻：被客户找到、妥善展示每个房源，以及跟进每一个查询。 2. 行业挑战 当客人向 AI 查询某一地区应找哪间代理，您的房源及网站应准备就绪，能被找到。"
+    },
+    {
+      "id": "WA-02-001",
+      "item": 2,
+      "locale": "en",
+      "key": "services/business-intelligence en main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/business-intelligence/en.html; 2534 chars)"
+    },
+    {
+      "id": "WA-02-002",
+      "item": 2,
+      "locale": "zh-hant",
+      "key": "services/business-intelligence zh-hant main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/business-intelligence/zh-hant.html; 1081 chars)"
+    },
+    {
+      "id": "WA-02-003",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/business-intelligence zh-hans main",
+      "find": "(no hans catalog key on head 23cb144; main does not exist)",
+      "replace": "(see 02-service-detail-mains/business-intelligence/zh-hans.html; 1081 chars)"
+    },
+    {
+      "id": "WA-02-004",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/business-intelligence zh-hans title+description (NEW)",
+      "find": "(no hans key)",
+      "replace": "see 02-service-detail-mains/titles.md"
+    },
+    {
+      "id": "WA-02-005",
+      "item": 2,
+      "locale": "en",
+      "key": "services/content-creative en main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/content-creative/en.html; 2513 chars)"
+    },
+    {
+      "id": "WA-02-006",
+      "item": 2,
+      "locale": "zh-hant",
+      "key": "services/content-creative zh-hant main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/content-creative/zh-hant.html; 1042 chars)"
+    },
+    {
+      "id": "WA-02-007",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/content-creative zh-hans main",
+      "find": "(no hans catalog key on head 23cb144; main does not exist)",
+      "replace": "(see 02-service-detail-mains/content-creative/zh-hans.html; 1042 chars)"
+    },
+    {
+      "id": "WA-02-008",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/content-creative zh-hans title+description (NEW)",
+      "find": "(no hans key)",
+      "replace": "see 02-service-detail-mains/titles.md"
+    },
+    {
+      "id": "WA-02-009",
+      "item": 2,
+      "locale": "en",
+      "key": "services/customer-experience en main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/customer-experience/en.html; 2613 chars)"
+    },
+    {
+      "id": "WA-02-010",
+      "item": 2,
+      "locale": "zh-hant",
+      "key": "services/customer-experience zh-hant main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/customer-experience/zh-hant.html; 1077 chars)"
+    },
+    {
+      "id": "WA-02-011",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/customer-experience zh-hans main",
+      "find": "(no hans catalog key on head 23cb144; main does not exist)",
+      "replace": "(see 02-service-detail-mains/customer-experience/zh-hans.html; 1077 chars)"
+    },
+    {
+      "id": "WA-02-012",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/customer-experience zh-hans title+description (NEW)",
+      "find": "(no hans key)",
+      "replace": "see 02-service-detail-mains/titles.md"
+    },
+    {
+      "id": "WA-02-013",
+      "item": 2,
+      "locale": "en",
+      "key": "services/data-hub en main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/data-hub/en.html; 2492 chars)"
+    },
+    {
+      "id": "WA-02-014",
+      "item": 2,
+      "locale": "zh-hant",
+      "key": "services/data-hub zh-hant main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/data-hub/zh-hant.html; 1057 chars)"
+    },
+    {
+      "id": "WA-02-015",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/data-hub zh-hans main",
+      "find": "(no hans catalog key on head 23cb144; main does not exist)",
+      "replace": "(see 02-service-detail-mains/data-hub/zh-hans.html; 1057 chars)"
+    },
+    {
+      "id": "WA-02-016",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/data-hub zh-hans title+description (NEW)",
+      "find": "(no hans key)",
+      "replace": "see 02-service-detail-mains/titles.md"
+    },
+    {
+      "id": "WA-02-017",
+      "item": 2,
+      "locale": "en",
+      "key": "services/digital-experience en main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/digital-experience/en.html; 2765 chars)"
+    },
+    {
+      "id": "WA-02-018",
+      "item": 2,
+      "locale": "zh-hant",
+      "key": "services/digital-experience zh-hant main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/digital-experience/zh-hant.html; 1126 chars)"
+    },
+    {
+      "id": "WA-02-019",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/digital-experience zh-hans main",
+      "find": "(no hans catalog key on head 23cb144; main does not exist)",
+      "replace": "(see 02-service-detail-mains/digital-experience/zh-hans.html; 1126 chars)"
+    },
+    {
+      "id": "WA-02-020",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/digital-experience zh-hans title+description (NEW)",
+      "find": "(no hans key)",
+      "replace": "see 02-service-detail-mains/titles.md"
+    },
+    {
+      "id": "WA-02-021",
+      "item": 2,
+      "locale": "en",
+      "key": "services/ecommerce-growth en main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/ecommerce-growth/en.html; 2673 chars)"
+    },
+    {
+      "id": "WA-02-022",
+      "item": 2,
+      "locale": "zh-hant",
+      "key": "services/ecommerce-growth zh-hant main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/ecommerce-growth/zh-hant.html; 1091 chars)"
+    },
+    {
+      "id": "WA-02-023",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/ecommerce-growth zh-hans main",
+      "find": "(no hans catalog key on head 23cb144; main does not exist)",
+      "replace": "(see 02-service-detail-mains/ecommerce-growth/zh-hans.html; 1093 chars)"
+    },
+    {
+      "id": "WA-02-024",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/ecommerce-growth zh-hans title+description (NEW)",
+      "find": "(no hans key)",
+      "replace": "see 02-service-detail-mains/titles.md"
+    },
+    {
+      "id": "WA-02-025",
+      "item": 2,
+      "locale": "en",
+      "key": "services/koc-community en main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/koc-community/en.html; 2631 chars)"
+    },
+    {
+      "id": "WA-02-026",
+      "item": 2,
+      "locale": "zh-hant",
+      "key": "services/koc-community zh-hant main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/koc-community/zh-hant.html; 1068 chars)"
+    },
+    {
+      "id": "WA-02-027",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/koc-community zh-hans main",
+      "find": "(no hans catalog key on head 23cb144; main does not exist)",
+      "replace": "(see 02-service-detail-mains/koc-community/zh-hans.html; 1068 chars)"
+    },
+    {
+      "id": "WA-02-028",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/koc-community zh-hans title+description (NEW)",
+      "find": "(no hans key)",
+      "replace": "see 02-service-detail-mains/titles.md"
+    },
+    {
+      "id": "WA-02-029",
+      "item": 2,
+      "locale": "en",
+      "key": "services/social-listening en main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/social-listening/en.html; 2679 chars)"
+    },
+    {
+      "id": "WA-02-030",
+      "item": 2,
+      "locale": "zh-hant",
+      "key": "services/social-listening zh-hant main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/social-listening/zh-hant.html; 1086 chars)"
+    },
+    {
+      "id": "WA-02-031",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/social-listening zh-hans main",
+      "find": "(no hans catalog key on head 23cb144; main does not exist)",
+      "replace": "(see 02-service-detail-mains/social-listening/zh-hans.html; 1086 chars)"
+    },
+    {
+      "id": "WA-02-032",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/social-listening zh-hans title+description (NEW)",
+      "find": "(no hans key)",
+      "replace": "see 02-service-detail-mains/titles.md"
+    },
+    {
+      "id": "WA-02-033",
+      "item": 2,
+      "locale": "en",
+      "key": "services/whatsapp-automation en main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/whatsapp-automation/en.html; 2728 chars)"
+    },
+    {
+      "id": "WA-02-034",
+      "item": 2,
+      "locale": "zh-hant",
+      "key": "services/whatsapp-automation zh-hant main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/whatsapp-automation/zh-hant.html; 1148 chars)"
+    },
+    {
+      "id": "WA-02-035",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/whatsapp-automation zh-hans main",
+      "find": "(no hans catalog key on head 23cb144; main does not exist)",
+      "replace": "(see 02-service-detail-mains/whatsapp-automation/zh-hans.html; 1148 chars)"
+    },
+    {
+      "id": "WA-02-036",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/whatsapp-automation zh-hans title+description (NEW)",
+      "find": "(no hans key)",
+      "replace": "see 02-service-detail-mains/titles.md"
+    },
+    {
+      "id": "WA-02-037",
+      "item": 2,
+      "locale": "en",
+      "key": "services/workflow-automation en main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/workflow-automation/en.html; 2698 chars)"
+    },
+    {
+      "id": "WA-02-038",
+      "item": 2,
+      "locale": "zh-hant",
+      "key": "services/workflow-automation zh-hant main",
+      "find": "(empty string: catalog main length 0)",
+      "replace": "(see 02-service-detail-mains/workflow-automation/zh-hant.html; 1146 chars)"
+    },
+    {
+      "id": "WA-02-039",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/workflow-automation zh-hans main",
+      "find": "(no hans catalog key on head 23cb144; main does not exist)",
+      "replace": "(see 02-service-detail-mains/workflow-automation/zh-hans.html; 1146 chars)"
+    },
+    {
+      "id": "WA-02-040",
+      "item": 2,
+      "locale": "zh-hans",
+      "key": "services/workflow-automation zh-hans title+description (NEW)",
+      "find": "(no hans key)",
+      "replace": "see 02-service-detail-mains/titles.md"
+    },
+    {
+      "id": "WA-03-001",
+      "item": 3,
+      "locale": "zh-hans",
+      "key": "hans.about.main",
+      "find": "(entire current main, 1498 chars, 5 <br>- ; see 03-zh-hans-br-markup/about/current.html)",
+      "replace": "(entire proposed main, 1600 chars, 0 <br>- ; see 03-zh-hans-br-markup/about/proposed.html)"
+    },
+    {
+      "id": "WA-03-002",
+      "item": 3,
+      "locale": "zh-hans",
+      "key": "hans.partners.main",
+      "find": "(entire current main, 1035 chars, 8 <br>- ; see 03-zh-hans-br-markup/partners/current.html)",
+      "replace": "(entire proposed main, 1081 chars, 0 <br>- ; see 03-zh-hans-br-markup/partners/proposed.html)"
+    },
+    {
+      "id": "WA-03-003",
+      "item": 3,
+      "locale": "zh-hans",
+      "key": "hans.solutions/property.main",
+      "find": "(entire current main, 892 chars, 3 <br>- ; see 03-zh-hans-br-markup/solutions__property/current.html)",
+      "replace": "(entire proposed main, 914 chars, 0 <br>- ; see 03-zh-hans-br-markup/solutions__property/proposed.html)"
+    },
+    {
+      "id": "WA-03-004",
+      "item": 3,
+      "locale": "zh-hans",
+      "key": "hans.products/crm-ops.main",
+      "find": "(entire current main, 1171 chars, 2 <br>- ; see 03-zh-hans-br-markup/products__crm-ops/current.html)",
+      "replace": "(entire proposed main, 1294 chars, 0 <br>- ; see 03-zh-hans-br-markup/products__crm-ops/proposed.html)"
+    },
+    {
+      "id": "WA-03-005",
+      "item": 3,
+      "locale": "zh-hans",
+      "key": "hans.products/aip.main",
+      "find": "(entire current main, 1860 chars, 2 <br>- ; see 03-zh-hans-br-markup/products__aip/current.html)",
+      "replace": "(entire proposed main, 1852 chars, 0 <br>- ; see 03-zh-hans-br-markup/products__aip/proposed.html)"
+    },
+    {
+      "id": "WA-03-006",
+      "item": 3,
+      "locale": "zh-hans",
+      "key": "hans.products/ai-website.main",
+      "find": "(entire current main, 1382 chars, 3 <br>- ; see 03-zh-hans-br-markup/products__ai-website/current.html)",
+      "replace": "(entire proposed main, 1633 chars, 0 <br>- ; see 03-zh-hans-br-markup/products__ai-website/proposed.html)"
+    },
+    {
+      "id": "WA-03-007",
+      "item": 3,
+      "locale": "zh-hans",
+      "key": "hans.products/social-listening.main",
+      "find": "(entire current main, 1662 chars, 3 <br>- ; see 03-zh-hans-br-markup/products__social-listening/current.html)",
+      "replace": "(entire proposed main, 1932 chars, 0 <br>- ; see 03-zh-hans-br-markup/products__social-listening/proposed.html)"
+    },
+    {
+      "id": "WA-03-008",
+      "item": 3,
+      "locale": "zh-hans",
+      "key": "hans.products/geo.main",
+      "find": "(entire current main, 2774 chars, 24 <br>- ; see 03-zh-hans-br-markup/products__geo/current.html)",
+      "replace": "(entire proposed main, 3103 chars, 0 <br>- ; see 03-zh-hans-br-markup/products__geo/proposed.html)"
+    },
+    {
+      "id": "WA-03-009",
+      "item": 3,
+      "locale": "zh-hans",
+      "key": "hans.scan.main",
+      "find": "(entire current main, 2287 chars, 22 <br>- ; see 03-zh-hans-br-markup/scan/current.html)",
+      "replace": "(entire proposed main, 3770 chars, 0 <br>- ; see 03-zh-hans-br-markup/scan/proposed.html)"
+    },
+    {
+      "id": "WA-04-001",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.services.main",
+      "find": "并由您的团队审批。",
+      "replace": "并由您的团队决定。"
+    },
+    {
+      "id": "WA-04-002",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.services.zh-hant.main",
+      "find": "訂明由人審批的環節",
+      "replace": "訂明由人審閱的環節"
+    },
+    {
+      "id": "WA-04-003",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.services.en.main",
+      "find": "sets where people approve",
+      "replace": "sets where people review"
+    },
+    {
+      "id": "WA-04-004",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.seminars.main",
+      "find": "由人审批的环节",
+      "replace": "由人审阅的环节"
+    },
+    {
+      "id": "WA-04-005",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.seminars.zh-hant.main",
+      "find": "由人審批的環節",
+      "replace": "由人審閱的環節"
+    },
+    {
+      "id": "WA-04-006",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.seminars.en.main",
+      "find": "where people approve and what data to connect",
+      "replace": "where people review and what data to connect"
+    },
+    {
+      "id": "WA-04-007",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases.main",
+      "find": "及由人审批的环节",
+      "replace": "及由人审阅的环节"
+    },
+    {
+      "id": "WA-04-008",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases.zh-hant.main",
+      "find": "及由人審批的環節",
+      "replace": "及由人審閱的環節"
+    },
+    {
+      "id": "WA-04-009",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases.en.main",
+      "find": "and where people approve",
+      "replace": "and where people review"
+    },
+    {
+      "id": "WA-04-010",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.solutions/management.main",
+      "find": "由您的团队审批。",
+      "replace": "由您的团队决定。"
+    },
+    {
+      "id": "WA-04-011",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.solutions/management.zh-hant.main",
+      "find": "由您的團隊審批。",
+      "replace": "由您的團隊決定。"
+    },
+    {
+      "id": "WA-04-012",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions/management.en.main",
+      "find": "Your team approves every post.",
+      "replace": "Your team decides whether every post goes out."
+    },
+    {
+      "id": "WA-04-013",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.solutions/management.zh-hant.main",
+      "find": "團隊應審批哪些環節",
+      "replace": "團隊應審閱哪些環節"
+    },
+    {
+      "id": "WA-04-014",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.solutions/management.zh-hant.main",
+      "find": "審批哪些環節，均由管理層及您的團隊決定。",
+      "replace": "須由人審閱哪些環節，均由管理層及您的團隊決定。"
+    },
+    {
+      "id": "WA-04-015",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions/management.en.main",
+      "find": "what the team should approve",
+      "replace": "what the team should review"
+    },
+    {
+      "id": "WA-04-016",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions/management.en.main",
+      "find": "what changes and what to approve",
+      "replace": "what changes and what to review"
+    },
+    {
+      "id": "WA-04-017",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.solutions.zh-hant.main",
+      "find": "團隊應審批哪些環節",
+      "replace": "團隊應審閱哪些環節"
+    },
+    {
+      "id": "WA-04-018",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "what the team should approve",
+      "replace": "what the team should review"
+    },
+    {
+      "id": "WA-04-019",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Your team chooses the task, approves source material and decides whether to proceed.",
+      "replace": "Your team chooses the task, reviews source material and decides whether to proceed."
+    },
+    {
+      "id": "WA-04-020",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Connect planning, source material and editorial approval.",
+      "replace": "Connect planning, source material and editorial review."
+    },
+    {
+      "id": "WA-04-021",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Your team approves product statements, offers and publication.",
+      "replace": "Your team decides on product statements, offers and publication."
+    },
+    {
+      "id": "WA-04-022",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Your team approves selection criteria, content and usage permissions.",
+      "replace": "Your team decides selection criteria, content and usage permissions."
+    },
+    {
+      "id": "WA-04-023",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Your team validates the evidence, approves any recommendation and controls implementation through authorised processes.",
+      "replace": "Your team validates the evidence, decides on any recommendation and controls implementation through authorised processes."
+    },
+    {
+      "id": "WA-04-024",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Your team selects topics, validates sources and approves final content.",
+      "replace": "Your team selects topics, validates sources and decides on final content."
+    },
+    {
+      "id": "WA-04-025",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "the person who approves the outcome",
+      "replace": "the person who decides the outcome"
+    },
+    {
+      "id": "WA-04-026",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "the decisions that delay its approval",
+      "replace": "the decisions that delay its review"
+    },
+    {
+      "id": "WA-04-027",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "a non-sensitive description of the current approval process",
+      "replace": "a non-sensitive description of the current review process"
+    },
+    {
+      "id": "WA-04-028",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.solutions.zh-hant.main",
+      "find": "現有審批流程說明",
+      "replace": "現有審閱流程說明"
+    },
+    {
+      "id": "WA-04-031",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions/property.en.main",
+      "find": "People approve the information, permissions and follow-up responsibilities.",
+      "replace": "People decide the information, permissions and follow-up responsibilities."
+    },
+    {
+      "id": "WA-04-032",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.solutions/property.zh-hant.main",
+      "find": "資訊、許可及跟進責任由人員批准。",
+      "replace": "資訊、許可及跟進責任由人員決定。"
+    },
+    {
+      "id": "WA-04-033",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.ai-transformation.en.main",
+      "find": "Explore workflow design, human approval and governance responsibilities for the selected priorities.",
+      "replace": "Explore workflow design, human review and governance responsibilities for the selected priorities."
+    },
+    {
+      "id": "WA-04-034",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.services/digitalmarketing.en.main",
+      "find": "who approves it and what reporting should explain",
+      "replace": "who reviews it and what reporting should explain"
+    },
+    {
+      "id": "WA-04-035",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.services/digitalmarketing.en.main",
+      "find": "Identify who can approve campaign decisions and channel access.",
+      "replace": "Identify who can make campaign decisions and grant channel access."
+    },
+    {
+      "id": "WA-04-036",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.services/digitalmarketing.en.main",
+      "find": "Your team approves the objectives, channel choices, creative and any spend decisions before the relevant activity proceeds.",
+      "replace": "Your team decides the objectives, channel choices, creative and any spend decisions before the relevant activity proceeds."
+    },
+    {
+      "id": "WA-04-037",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.services/digitalmarketing.zh-hant.main",
+      "find": "確認付費及自然渠道的工作、審批責任，以及報告需要解答的問題。",
+      "replace": "確認付費及自然渠道的工作、審閱責任，以及報告需要解答的問題。"
+    },
+    {
+      "id": "WA-04-038",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.services/digitalmarketing.zh-hant.main",
+      "find": "同時確認誰可批准推廣決定及渠道存取權限。",
+      "replace": "同時確認誰可作出推廣決定及渠道存取權限。"
+    },
+    {
+      "id": "WA-04-039",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.services/digitalmarketing.zh-hant.main",
+      "find": "均須由您的團隊在相關活動開展前批准。",
+      "replace": "均須由您的團隊在相關活動開展前決定。"
+    },
+    {
+      "id": "WA-04-040",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.services/marketing-automation.en.main",
+      "find": "Make approval points and exceptions explicit",
+      "replace": "Make review points and exceptions explicit"
+    },
+    {
+      "id": "WA-04-041",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.services/marketing-automation.en.main",
+      "find": "permissions and your approval",
+      "replace": "permissions and your decision"
+    },
+    {
+      "id": "WA-04-042",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.services/marketing-automation.en.main",
+      "find": "Identify who owns approval and ongoing operation.",
+      "replace": "Identify who owns review and ongoing operation."
+    },
+    {
+      "id": "WA-04-043",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.services/marketing-automation.en.main",
+      "find": "Your team approves recipients, triggers, content, stopping conditions and activation.",
+      "replace": "Your team decides recipients, triggers, content, stopping conditions and activation."
+    },
+    {
+      "id": "WA-04-044",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.services/seo-aeo.en.main",
+      "find": "the approval owner and how completion will be checked",
+      "replace": "the review owner and how completion will be checked"
+    },
+    {
+      "id": "WA-04-045",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.services/seo-aeo.en.main",
+      "find": "Confirm who has authority to approve website changes.",
+      "replace": "Confirm who has authority to decide website changes."
+    },
+    {
+      "id": "WA-04-046",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.services/seo-aeo.en.main",
+      "find": "Your team approves the priority order, factual content and any changes to the site.",
+      "replace": "Your team decides the priority order, factual content and any changes to the site."
+    },
+    {
+      "id": "WA-04-047",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.services/crm-sales.en.main",
+      "find": "Your team approves record definitions, ownership, follow-up policy, access and any proposed system changes.",
+      "replace": "Your team decides record definitions, ownership, follow-up policy, access and any proposed system changes."
+    },
+    {
+      "id": "WA-04-048",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.products/geo.en.main",
+      "find": "your team approves every change before it goes live",
+      "replace": "your team decides on every change before it goes live"
+    },
+    {
+      "id": "WA-04-110",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.products/geo.zh-hant.main",
+      "find": "每項修改均須經您的團隊批准，方會上線。",
+      "replace": "每項修改均須經您的團隊決定，方會上線。"
+    },
+    {
+      "id": "WA-04-111",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.products/geo.main",
+      "find": "每项修改均须经您的团队批准，方会上线。",
+      "replace": "每项修改均须经您的团队决定，方会上线。"
+    },
+    {
+      "id": "WA-04-112",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.products/geo.zh-hant.main",
+      "find": "每篇內容均經您的團隊審閱及批准，方會刊登。",
+      "replace": "每篇內容均經您的團隊審閱，方會刊登。"
+    },
+    {
+      "id": "WA-04-113",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.products/geo.main",
+      "find": "每篇内容均经您的团队审阅及批准，方会刊登。",
+      "replace": "每篇内容均经您的团队审阅，方会刊登。"
+    },
+    {
+      "id": "WA-04-049",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.products/geo.en.main",
+      "find": "Your team reviews and approves every piece before it is published.",
+      "replace": "Your team reviews every piece and decides whether it is published."
+    },
+    {
+      "id": "WA-04-050",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.products/ai-website.zh-hant.main",
+      "find": "上線前由誰審批？",
+      "replace": "上線前由誰決定？"
+    },
+    {
+      "id": "WA-04-051",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.products/ai-website.zh-hant.main",
+      "find": "由您審批。未經您批准，網站不會上線。",
+      "replace": "由您的團隊決定。未經您批准，網站不會上線。"
+    },
+    {
+      "id": "WA-04-052",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.products/ai-website.en.main",
+      "find": "Who approves the site before launch?",
+      "replace": "Who decides before the site goes live?"
+    },
+    {
+      "id": "WA-04-053",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases/education.en.main",
+      "find": "Course enquiries answered from approved facts, with sensitive cases left to staff",
+      "replace": "Course enquiries answered from confirmed facts, with sensitive cases left to staff"
+    },
+    {
+      "id": "WA-04-054",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases/education.en.main",
+      "find": "a course knowledge base built from approved information",
+      "replace": "a course knowledge base built from confirmed information"
+    },
+    {
+      "id": "WA-04-055",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases/education.en.main",
+      "find": "Replies are drafted from approved course information and templates",
+      "replace": "Replies are drafted from confirmed course information and templates"
+    },
+    {
+      "id": "WA-04-056",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases/education.en.main",
+      "find": "Enquiries are answered consistently from approved facts",
+      "replace": "Enquiries are answered consistently from confirmed facts"
+    },
+    {
+      "id": "WA-04-057",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases/education.zh-hant.main",
+      "find": "以已審批資料回覆課程查詢",
+      "replace": "以已確認的資料回覆課程查詢"
+    },
+    {
+      "id": "WA-04-058",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases/education.zh-hant.main",
+      "find": "以已審批的資料建立課程知識庫",
+      "replace": "以已確認的資料建立課程知識庫"
+    },
+    {
+      "id": "WA-04-059",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases/education.zh-hant.main",
+      "find": "回覆以已審批的課程資料及範本起草",
+      "replace": "回覆以已確認的課程資料及範本起草"
+    },
+    {
+      "id": "WA-04-060",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases/education.zh-hant.main",
+      "find": "查詢以已審批的資料一致回覆",
+      "replace": "查詢以已確認的資料一致回覆"
+    },
+    {
+      "id": "WA-04-061",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases/education.main",
+      "find": "以已审批资料回复课程查询",
+      "replace": "以已确认的资料回复课程查询"
+    },
+    {
+      "id": "WA-04-062",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases/education.main",
+      "find": "以已审批的资料建立课程知识库",
+      "replace": "以已确认的资料建立课程知识库"
+    },
+    {
+      "id": "WA-04-063",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases/education.main",
+      "find": "回复以已审批的课程资料及范本起草",
+      "replace": "回复以已确认的课程资料及范本起草"
+    },
+    {
+      "id": "WA-04-064",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases/education.main",
+      "find": "查询以已审批的资料一致回复",
+      "replace": "查询以已确认的资料一致回复"
+    },
+    {
+      "id": "WA-04-065",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases.zh-hant.main",
+      "find": "以已審批資料起草回覆",
+      "replace": "以已確認的資料起草回覆"
+    },
+    {
+      "id": "WA-04-066",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases.main",
+      "find": "以已审批资料起草回复",
+      "replace": "以已确认的资料起草回复"
+    },
+    {
+      "id": "WA-04-067",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases.en.main",
+      "find": "drafts replies from approved information",
+      "replace": "drafts replies from confirmed information"
+    },
+    {
+      "id": "WA-04-068",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases/property.en.main",
+      "find": "from listing to approved marketing image",
+      "replace": "from listing to a confirmed marketing image"
+    },
+    {
+      "id": "WA-04-069",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases/property.zh-hant.main",
+      "find": "由盤源到已審批宣傳圖片",
+      "replace": "由盤源到已確認的宣傳圖片"
+    },
+    {
+      "id": "WA-04-070",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases/property.main",
+      "find": "由房源到已审批宣传图片",
+      "replace": "由房源到已确认的宣传图片"
+    },
+    {
+      "id": "WA-04-071",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "information the organisation has approved for publication",
+      "replace": "information the organisation has confirmed for publication"
+    },
+    {
+      "id": "WA-04-072",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "approved, non-sensitive material",
+      "replace": "confirmed, non-sensitive material"
+    },
+    {
+      "id": "WA-04-073",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "identify approved sources",
+      "replace": "identify confirmed sources"
+    },
+    {
+      "id": "WA-04-074",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Identify the approved programme description",
+      "replace": "Identify the confirmed programme description"
+    },
+    {
+      "id": "WA-04-075",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Bring an approved public programme page",
+      "replace": "Bring a confirmed public programme page"
+    },
+    {
+      "id": "WA-04-076",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Start with approved product facts",
+      "replace": "Start with confirmed product facts"
+    },
+    {
+      "id": "WA-04-077",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Bring approved product information",
+      "replace": "Bring confirmed product information"
+    },
+    {
+      "id": "WA-04-078",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Assemble approved experience information",
+      "replace": "Assemble confirmed experience information"
+    },
+    {
+      "id": "WA-04-079",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Bring approved public information",
+      "replace": "Bring confirmed public information"
+    },
+    {
+      "id": "WA-04-080",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Begin with approved menu information",
+      "replace": "Begin with confirmed menu information"
+    },
+    {
+      "id": "WA-04-081",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Bring approved menu information",
+      "replace": "Bring confirmed menu information"
+    },
+    {
+      "id": "WA-04-082",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Staff approve public facts, information collection and the proposed process.",
+      "replace": "Staff confirm public facts, information collection and the proposed process."
+    },
+    {
+      "id": "WA-04-083",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "The appropriate professional approves accuracy, caveats and use.",
+      "replace": "The appropriate professional confirms accuracy, caveats and use."
+    },
+    {
+      "id": "WA-04-084",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Staff approve programme facts, requirements and public wording.",
+      "replace": "Staff confirm programme facts, requirements and public wording."
+    },
+    {
+      "id": "WA-04-085",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.solutions.en.main",
+      "find": "Staff approve practical details and customer-facing commitments before use.",
+      "replace": "Staff confirm practical details and customer-facing commitments before use."
+    },
+    {
+      "id": "WA-04-086",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.home.en.main",
+      "find": "each branch manager approves every reply",
+      "replace": "each branch manager reviews every reply before it is sent"
+    },
+    {
+      "id": "WA-04-087",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.home.zh-hant.main",
+      "find": "每則回覆均由分店經理批准。",
+      "replace": "每則回覆均由分店經理審閱後才發出。"
+    },
+    {
+      "id": "WA-04-088",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.home.main",
+      "find": "每则回复均由分店经理批准。",
+      "replace": "每则回复均由分店经理审阅后才发出。"
+    },
+    {
+      "id": "WA-04-089",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases/food-and-beverage.en.main",
+      "find": "and its manager approves every reply",
+      "replace": "and its manager reviews every reply before it is sent"
+    },
+    {
+      "id": "WA-04-090",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases/food-and-beverage.en.main",
+      "find": "only after the branch manager approves it",
+      "replace": "only after the branch manager reviews it"
+    },
+    {
+      "id": "WA-04-091",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases/food-and-beverage.en.main",
+      "find": "and approved by its manager",
+      "replace": "and reviewed by its manager before it is sent"
+    },
+    {
+      "id": "WA-04-092",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases/food-and-beverage.zh-hant.main",
+      "find": "由分店經理批准每則回覆",
+      "replace": "每則回覆均由分店經理審閱後才發出"
+    },
+    {
+      "id": "WA-04-093",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases/food-and-beverage.zh-hant.main",
+      "find": "均須經分店經理批准方會發出",
+      "replace": "均須經分店經理審閱後方會發出"
+    },
+    {
+      "id": "WA-04-094",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases/food-and-beverage.zh-hant.main",
+      "find": "並經該分店經理批准的回覆",
+      "replace": "並經該分店經理審閱後發出的回覆"
+    },
+    {
+      "id": "WA-04-095",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases/food-and-beverage.main",
+      "find": "由分店经理批准每则回复",
+      "replace": "每则回复均由分店经理审阅后才发出"
+    },
+    {
+      "id": "WA-04-096",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases/food-and-beverage.main",
+      "find": "均须经分店经理批准方会发出",
+      "replace": "均须经分店经理审阅后方会发出"
+    },
+    {
+      "id": "WA-04-097",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases/food-and-beverage.main",
+      "find": "并经该分店经理批准的回复",
+      "replace": "并经该分店经理审阅后发出的回复"
+    },
+    {
+      "id": "WA-04-098",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases.en.main",
+      "find": "each branch manager approves every reply",
+      "replace": "each branch manager reviews every reply before it is sent"
+    },
+    {
+      "id": "WA-04-099",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases/hospitality.en.main",
+      "find": "only after a manager approves them",
+      "replace": "only after a manager reviews them"
+    },
+    {
+      "id": "WA-04-100",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases/hospitality.en.main",
+      "find": "and approve every reply before it is sent",
+      "replace": "and review every reply before it is sent"
+    },
+    {
+      "id": "WA-04-101",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases/hospitality.en.main",
+      "find": "and every recovery reply carries a manager's approval",
+      "replace": "and every recovery reply is sent only after a manager has reviewed it"
+    },
+    {
+      "id": "WA-04-102",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases/hospitality.zh-hant.main",
+      "find": "賓客補救回覆須經經理批准方會發出",
+      "replace": "賓客補救回覆須經經理審閱後方會發出"
+    },
+    {
+      "id": "WA-04-103",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases/hospitality.zh-hant.main",
+      "find": "並在發出前批准每則回覆",
+      "replace": "並在發出前審閱每則回覆，確認後才發出"
+    },
+    {
+      "id": "WA-04-104",
+      "item": 4,
+      "locale": "zh-hant",
+      "key": "pages.cases/hospitality.zh-hant.main",
+      "find": "每則補救回覆亦經經理批准",
+      "replace": "每則補救回覆亦經經理審閱後發出"
+    },
+    {
+      "id": "WA-04-105",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases/hospitality.main",
+      "find": "宾客补救回复须经经理批准方会发出",
+      "replace": "宾客补救回复须经经理审阅后方会发出"
+    },
+    {
+      "id": "WA-04-106",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases/hospitality.main",
+      "find": "并在发出前批准每则回复",
+      "replace": "并在发出前审阅每则回复，确认后才发出"
+    },
+    {
+      "id": "WA-04-107",
+      "item": 4,
+      "locale": "zh-hans",
+      "key": "hans.cases/hospitality.main",
+      "find": "每则补救回复亦经经理批准",
+      "replace": "每则补救回复亦经经理审阅后发出"
+    },
+    {
+      "id": "WA-04-108",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases.en.main",
+      "find": "going out only after a manager approves them",
+      "replace": "going out only after a manager reviews them"
+    },
+    {
+      "id": "WA-04-109",
+      "item": 4,
+      "locale": "en",
+      "key": "pages.cases.en.main",
+      "find": "once each client has approved publication",
+      "replace": "once each client has confirmed publication"
+    }
+  ]
+}

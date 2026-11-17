@@ -12,11 +12,10 @@ export const repoRoot = path.resolve(here, "..", "..");
 export const notesAllowlistPath = path.join(here, "fixtures/public-notes-allowlist.json");
 export const metadataAllowlistPath = path.join(here, "fixtures/zh-hans-metadata-allowlist.json");
 
-export const NOTE_OCCURRENCES = 74;
-// t979u: /zh-hans/products/creativemax redirects to /zh-hans/products/aip#creativemax, so its one
-// allowlisted field left the list (20 pages / 39 fields before). Nothing was added.
-export const HANS_META_PAGES = 18;
-export const HANS_META_FIELDS = 36;
+export const NOTE_OCCURRENCES = 16;
+// wave_a: the remaining 8 pages now emit fully Simplified metadata.
+export const HANS_META_PAGES = 0;
+export const HANS_META_FIELDS = 0;
 
 const LOCALES = ["en", "zh-hant", "zh-hans"];
 const HTML_LANG = { en: "en", "zh-hant": "zh-Hant-HK", "zh-hans": "zh-Hans" };
@@ -505,7 +504,7 @@ export function checkHansMetadata(pages, entries, options = {}) {
       if (entry) {
         handled.add(key);
         if (entry.value !== value) failures.push(`allowlisted zh-hans metadata changed ${page.route} ${field}`);
-        else if (!trad.length) failures.push(`allowlisted Traditional metadata is no longer present at ${page.route} ${field}; shrink the 20-page allowlist in the same change`);
+        else if (!trad.length) failures.push(`allowlisted Traditional metadata is no longer present at ${page.route} ${field}; shrink the Traditional-metadata allowlist in the same change`);
       } else if (trad.length && !skipKeys.has(key)) failures.push(`new zh-hans Traditional metadata ${page.route} ${field}: ${trad.join("")}`);
     }
   }

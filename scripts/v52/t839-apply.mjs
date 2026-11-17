@@ -27,9 +27,9 @@ const FIELDS = {
     "zh-hans": "用日、周、月视图、草稿看板及素材筛选，梳理内容计划与待审稿件。",
   },
   "2D": {
-    en: "Move between calendar, board and Instagram grid views, review existing drafts and open planning briefs. Publishing arrangements and supported actions are agreed separately; drafts need human checks.",
-    "zh-hant": "切換日曆、看板及 Instagram 網格視圖，檢視既有草稿及開啟規劃簡報。發布安排與可支援操作另行議定；草稿須經人工檢查。",
-    "zh-hans": "在日历、看板与 Instagram 网格视图之间切换，查看已有草稿及规划需求表。发布安排和可执行操作需另行确认，草稿仍须人工检查。",
+    en: "Move between calendar, board and Social grid preview, review existing drafts and open planning briefs. Publishing arrangements and supported actions are agreed separately; drafts need human checks.",
+    "zh-hant": "切換日曆、看板及社交網格預覽，檢視既有草稿及開啟規劃簡報。發布安排與可支援操作另行議定；草稿須經人工檢查。",
+    "zh-hans": "在日历、看板与社交网格预览之间切换，查看已有草稿及规划需求表。发布安排和可执行操作需另行确认，草稿仍须人工检查。",
   },
   "2E": {
     "zh-hans": "面向付费广告工作流程的助手。建议与草稿由您的团队审核；工具不会自动创建、修改或发布广告。",

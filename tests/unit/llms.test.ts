@@ -45,7 +45,7 @@ describe("/llms.txt uses published copy", () => {
       .map((line) => line.match(/^- \[[^\]]+\]\([^)]*\/(products|cases|seminars|contact|zh-hant\))[^)]*\)[:：](.+)$/))
       .filter((match): match is RegExpMatchArray => Boolean(match))
       .map((match) => match[2].trim())
-      .filter((text) => text !== "Concept." && text !== "Concept。" && !text.startsWith("An overview of FIMMICK"));
+      .filter((text) => !text.startsWith("An overview of FIMMICK"));
     expect(checked.length).toBeGreaterThanOrEqual(24);
     const missing = checked
       .map((text) => text.replace(/^為 AI 時代而設的 AI 方案。/, ""))

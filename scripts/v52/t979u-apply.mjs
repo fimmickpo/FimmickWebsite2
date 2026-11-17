@@ -104,8 +104,16 @@ const CONTENT_FILE = [
 /** Values a later decided batch (scripts/v52/t1112-decisions-apply.mjs) set in place of a row above. */
 const SUPERSEDED = new Map(T1112_EDITS.filter(([target]) => target.split(":").length === 4).map(([target, , to]) => [target, to]));
 
+// Exact Content File entries superseded in check mode by published decisions.
+const CHECK_SUPERSEDED = new Set([
+  "solutions|en|description", "solutions|zh-hant|description", // v5.2 catalog
+  "products/geo|en|description", "products/geo|zh-hant|description", // deck-v2 GEO-01 n=1–3
+  "seminars|zh-hant|title", "seminars|zh-hant|description", "seminars|en|main", "seminars|zh-hant|main", // v5.2 catalog; R2.5 SEM-01 n=344–346 (Willy t1081u item 6)
+]);
+
 function contentFile(catalog) {
   for (const [id, locale, field, from, to] of CONTENT_FILE) {
+    if (check && CHECK_SUPERSEDED.has(`${id}|${locale}|${field}`)) continue;
     if (field !== "main" && catalog.pages[id]?.[locale]?.[field] === SUPERSEDED.get(`page:${id}:${locale}:${field}`)) continue;
     const doc = catalog.pages[id]?.[locale];
     must(doc, `no page ${id} ${locale}`);
@@ -121,7 +129,8 @@ function contentFile(catalog) {
   }
   for (const locale of ["en", "zh-hant"]) {
     const main = catalog.pages.seminars[locale].main;
-    must(main.includes('<span class="tag tag-soon">') && !/<form|session-card/.test(main), `seminars ${locale} must stay Coming soon with no session or form`);
+    if (check) must(!/<form|session-card|calendly/i.test(main) && !/Coming soon|即將公布|即将公布/i.test(main), `seminars ${locale} must have no status label or registration form`);
+    else must(main.includes('<span class="tag tag-soon">') && !/<form|session-card/.test(main), `seminars ${locale} must stay Coming soon with no session or form`);
   }
 }
 
@@ -202,14 +211,17 @@ function overview(html, locale) {
     // Available products are not presented as Concept cards. The pending-scope chip is kept.
     const card = cards.get(key).replace('<article class="pcard pcard-concept" id=', '<article class="pcard" id=');
     must(card.startsWith('<article class="pcard" id="ai-'), `${locale} ${key} card lost its anchor`);
-    must(card.includes('<span class="tag tag-live">') && !card.includes("tag-concept"), `${locale} ${key} card is not marked available`);
+    // 11/13 no-pills decision supersedes status badges in check mode.
+    must(check ? !/tag-live|tag-concept/.test(card) : card.includes('<span class="tag tag-live">') && !card.includes("tag-concept"), `${locale} ${key} card status differs`);
     cards.set(key, card);
   }
-  for (const key of ["BUY", "SME", "CR"]) must(cards.get(key).includes("pcard-concept") && cards.get(key).includes('<span class="tag tag-concept">Concept</span>'), `${locale} ${key} must stay Concept`);
+  for (const key of ["BUY", "SME", "CR"]) must(cards.get(key).includes("pcard-concept") && (check ? !cards.get(key).includes("tag-concept") : cards.get(key).includes('<span class="tag tag-concept">Concept</span>')), `${locale} ${key} must stay Concept`);
   const groups = GROUPS.map((group) => {
     const head = group.concept ? '<div class="prod-group" id="concept">' : '<div class="prod-group">';
     const grid = group.concept ? "cards c3" : "cards c3 product-job-grid";
-    return `${head}<h2 class="who-ghead">${escapeHtml(group[locale])}</h2><div class="${grid}">${group.items.map((key) => cards.get(key)).join("")}</div></div>`;
+    // 11/13 no-pills decision also removed the public Concept heading.
+    const heading = check && group.concept ? "" : `<h2 class="who-ghead">${escapeHtml(group[locale])}</h2>`;
+    return `${head}${heading}<div class="${grid}">${group.items.map((key) => cards.get(key)).join("")}</div></div>`;
   }).join("");
   return html.slice(0, first) + groups + html.slice(final);
 }
@@ -293,7 +305,7 @@ function transform(source) {
     if (!doc) return;
     for (const field of ["title", "description", "main"]) {
       if (typeof doc[field] !== "string") continue;
-      // Willy 2026-11-13: /products/geo keeps "FIMMICK GEOAIMax OS". GEO / AI SEO is the descriptor.
+      // Willy decided on 2026-11-16 that the name is no longer used and the page is "GEO / AI SEO".
       doc[field] = relink(id === "products/geo" ? doc[field] : rename(doc[field]));
     }
   };
@@ -314,7 +326,11 @@ function transform(source) {
   catalog.pages.products["zh-hant"].main = overview(catalog.pages.products["zh-hant"].main, "zh-hant");
   catalog.hans.products.main = overview(catalog.hans.products.main, "zh-hans");
   const overviewOf = { en: catalog.pages.products.en.main, "zh-hant": catalog.pages.products["zh-hant"].main, "zh-hans": catalog.hans.products.main };
-  for (const locale of LOCALES) catalog.chrome[locale] = menuStatus(catalog.chrome[locale], locale, cardTags(overviewOf[locale], locale));
+  for (const locale of LOCALES) {
+    if (check) { // 11/13 no-pills decision
+      must(!/class="tag tag-(?:live|concept)"/.test(catalog.chrome[locale]), `${locale} menu has status pills`);
+    } else catalog.chrome[locale] = menuStatus(catalog.chrome[locale], locale, cardTags(overviewOf[locale], locale));
+  }
 
   contentFile(catalog);
 
@@ -324,7 +340,7 @@ function transform(source) {
   delete rest.hans["products/geo"];
   must(!JSON.stringify(rest).includes("AIMax"), "catalog still contains AIMax outside /products/geo");
   for (const doc of [catalog.pages["products/geo"].en, catalog.pages["products/geo"]["zh-hant"], catalog.hans["products/geo"]]) {
-    must(doc.main.includes("FIMMICK GEOAIMax OS") && doc.main.includes(">GEO / AI SEO<"), "geo page is missing the approved name or the GEO / AI SEO descriptor");
+    must(!doc.main.includes("GEOAIMax") && doc.main.includes("GEO / AI SEO"), "geo page must have 0 GEOAIMax and GEO / AI SEO");
     must(!/InsightAIMax|CreativeAIMax/.test(doc.main), "geo page carries another AIMax name");
   }
   const text = JSON.stringify(catalog);
@@ -335,8 +351,9 @@ function transform(source) {
     const chrome = catalog.chrome[locale];
     must(!/whatsapp-aigc/i.test(chrome), `${locale} chrome links WhatsApp AIGC`);
     must((chrome.match(/class="nav-link"/g) || []).length === 5, `${locale} chrome is not a five-item nav`);
+    // R2.5 WEB-CHROME n=108–110 updates the website product name.
     const titles = [...chrome.slice(chrome.indexOf('id="dd0"'), chrome.indexOf('<div class="dd-foot">')).matchAll(/class="dd-title" lang="en">([^<]+)</g)].map((m) => m[1].replace(/\u00a0/g, " "));
-    must(JSON.stringify(titles) === JSON.stringify(["GEO / AI SEO", "AI Website", "AI Content Studio", "AI Content Calendar", "AI Ad Copilot", "AI Social Listening / Insight Discovery", "AI CRM", "AI Ops", "FIMMICK AI Platform", "AI Buyer OS", "AI SME Solution", "AI Creator Studio"]), `${locale} products menu order is ${JSON.stringify(titles)}`);
+    must(JSON.stringify(titles) === JSON.stringify(["GEO / AI SEO", check ? "AI Website / AI eCommerce Site" : "AI Website", "AI Content Studio", "AI Content Calendar", "AI Ad Copilot", "AI Social Listening / Insight Discovery", "AI CRM", "AI Ops", "FIMMICK AI Platform", "AI Buyer OS", "AI SME Solution", "AI Creator Studio"]), `${locale} products menu order is ${JSON.stringify(titles)}`);
   }
   return `${JSON.stringify(catalog)}\n`.replace(/\n$/, source.endsWith("\n") ? "\n" : "");
 }
