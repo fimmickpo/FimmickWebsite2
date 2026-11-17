@@ -289,15 +289,16 @@ function transform(source) {
     catalog.pages[to].route = `/${to}`;
   }
 
-  const eachDoc = (fn) => {
-    for (const page of Object.values(catalog.pages)) for (const locale of ["en", "zh-hant"]) fn(page[locale]);
-    for (const doc of Object.values(catalog.hans)) fn(doc);
-  };
-  eachDoc((doc) => {
+  const applyDoc = (id, doc) => {
+    if (!doc) return;
     for (const field of ["title", "description", "main"]) {
-      if (typeof doc[field] === "string") doc[field] = relink(rename(doc[field]));
+      if (typeof doc[field] !== "string") continue;
+      // Willy 2026-11-13: /products/geo keeps "FIMMICK GEOAIMax OS". GEO / AI SEO is the descriptor.
+      doc[field] = relink(id === "products/geo" ? doc[field] : rename(doc[field]));
     }
-  });
+  };
+  for (const [id, page] of Object.entries(catalog.pages)) for (const locale of ["en", "zh-hant"]) applyDoc(id, page[locale]);
+  for (const [id, doc] of Object.entries(catalog.hans)) applyDoc(id, doc);
   for (const locale of LOCALES) catalog.chrome[locale] = menuMobile(menuDesktop(relink(rename(catalog.chrome[locale])), locale), locale);
   for (const [from, to] of HANS_FOOTER) {
     const chrome = catalog.chrome["zh-hans"];
@@ -318,8 +319,16 @@ function transform(source) {
   contentFile(catalog);
 
   must(frozen(catalog) === before, "a legal body or the locked Home hero changed");
+  const rest = JSON.parse(JSON.stringify(catalog));
+  delete rest.pages["products/geo"];
+  delete rest.hans["products/geo"];
+  must(!JSON.stringify(rest).includes("AIMax"), "catalog still contains AIMax outside /products/geo");
+  for (const doc of [catalog.pages["products/geo"].en, catalog.pages["products/geo"]["zh-hant"], catalog.hans["products/geo"]]) {
+    must(doc.main.includes("FIMMICK GEOAIMax OS") && doc.main.includes(">GEO / AI SEO<"), "geo page is missing the approved name or the GEO / AI SEO descriptor");
+    must(!/InsightAIMax|CreativeAIMax/.test(doc.main), "geo page carries another AIMax name");
+  }
   const text = JSON.stringify(catalog);
-  for (const banned of ["AIMax", "AISO", "aiso-kappa", "alendly", "Request a demo", "/products/website-cms", "/products/customer-ops", "/products/creativemax\"", "/en/services/ai-training", "/zh-hant/services/ai-training", "/zh-hans/services/ai-training"]) {
+  for (const banned of ["AISO", "aiso-kappa", "alendly", "Request a demo", "/products/website-cms", "/products/customer-ops", "/products/creativemax\"", "/en/services/ai-training", "/zh-hant/services/ai-training", "/zh-hans/services/ai-training"]) {
     must(!text.includes(banned), `catalog still contains ${banned}`);
   }
   for (const locale of LOCALES) {
@@ -346,7 +355,7 @@ function metaFixture(source) {
   doc.entries = doc.entries.filter((entry) => entry.path !== gone);
   for (const entry of doc.entries) {
     for (const [from, to] of HREFS.slice(0, 2)) if (entry.path.endsWith(from)) entry.path = entry.path.slice(0, -from.length) + to;
-    entry.value = rename(entry.value);
+    entry.value = /\/products\/geo$/.test(entry.path) ? entry.value : rename(entry.value);
   }
   doc.provenance.paths = doc.provenance.paths.filter((p) => p !== gone).map((p) => {
     for (const [from, to] of HREFS.slice(0, 2)) if (p.endsWith(from)) return p.slice(0, -from.length) + to;

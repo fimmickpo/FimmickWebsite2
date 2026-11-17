@@ -2,55 +2,14 @@
   "provenance": {
     "baselineCommit": "3cd554d18868144861572f265aab0e5d02cc2857",
     "source": "public-notes-recheck-3cd554d.tsv rows with present_on_prod_3cd554d=True",
-    "occurrences": 169,
-    "entries": 85,
+    "occurrences": 74,
+    "entries": 28,
     "region": "Visible text inside <main>, excluding nested nav, script, style, noscript, and svg. Counts are non-overlapping longest exact matches, so a short note inside a longer allowlisted note is not counted twice.",
-    "entriesSha256": "71cc1656865673325a3728657bcf1e8a9947f9db9f16db9f7752b361fbbae55f",
-    "t979u": "Routes follow the D13 slugs (/products/ai-website, /products/crm-ops). No note was added or removed."
+    "entriesSha256": "6fbc95bc15fa68e4606895525644e782b068724e72c19def2e734f167ec971fc",
+    "t979u": "Routes follow the D13 slugs (/products/ai-website, /products/crm-ops). No note was added or removed.",
+    "t1113": "Public hold chips and status notes are no longer rendered. Legal-body 待確認 sentences that remain on the page stay allowlisted."
   },
   "entries": [
-    {
-      "route": "/en",
-      "locale": "en",
-      "text": "Pending confirmation: platform console scope has not been verified. 待確認：平台控制台範圍尚未核實",
-      "count": 1
-    },
-    {
-      "route": "/en",
-      "locale": "en",
-      "text": "待確認：new-client availability",
-      "count": 1
-    },
-    {
-      "route": "/en",
-      "locale": "en",
-      "text": "待確認：下一場講座日期、地點及形式",
-      "count": 1
-    },
-    {
-      "route": "/en",
-      "locale": "en",
-      "text": "待確認：產品範圍尚未核實",
-      "count": 5
-    },
-    {
-      "route": "/en",
-      "locale": "en",
-      "text": "講座日期、地點及形式 待確認",
-      "count": 1
-    },
-    {
-      "route": "/en/about",
-      "locale": "en",
-      "text": "待確認：地點公開描述；法律地位待確認",
-      "count": 1
-    },
-    {
-      "route": "/en/about",
-      "locale": "en",
-      "text": "待確認：展示哪些團隊成員；未取得肖像授權不得使用真人照片",
-      "count": 1
-    },
     {
       "route": "/en/privacy",
       "locale": "en",
@@ -61,72 +20,6 @@
       "route": "/en/privacy",
       "locale": "en",
       "text": "Depending on your jurisdiction, you may have the right to access, correct, delete, or restrict the processing of your personal data. You may also have the right to data portability and to withdraw consent. To exercise any of these rights, contact us at",
-      "count": 1
-    },
-    {
-      "route": "/en/products",
-      "locale": "en",
-      "text": "Concept · 待確認：產品範圍尚未核實",
-      "count": 3
-    },
-    {
-      "route": "/en/products",
-      "locale": "en",
-      "text": "Pending confirmation: platform console scope has not been verified. 待確認：平台控制台範圍尚未核實",
-      "count": 1
-    },
-    {
-      "route": "/en/products",
-      "locale": "en",
-      "text": "待確認",
-      "count": 1
-    },
-    {
-      "route": "/en/products",
-      "locale": "en",
-      "text": "待確認：new-client availability",
-      "count": 1
-    },
-    {
-      "route": "/en/products",
-      "locale": "en",
-      "text": "待確認：產品範圍尚未核實",
-      "count": 2
-    },
-    {
-      "route": "/en/products/crm-ops",
-      "locale": "en",
-      "text": "待確認：PDPO wording, legal check",
-      "count": 1
-    },
-    {
-      "route": "/en/products/property-tools",
-      "locale": "en",
-      "text": "待確認：new-client availability",
-      "count": 1
-    },
-    {
-      "route": "/en/products/ai-website",
-      "locale": "en",
-      "text": "待確認",
-      "count": 2
-    },
-    {
-      "route": "/en/products/ai-website",
-      "locale": "en",
-      "text": "待確認：available sector modules",
-      "count": 1
-    },
-    {
-      "route": "/en/scan",
-      "locale": "en",
-      "text": "待確認",
-      "count": 1
-    },
-    {
-      "route": "/en/scan",
-      "locale": "en",
-      "text": "待確認：45/30/25 分拆未見於 app 文字；免費結果會否顯示每項分數",
       "count": 1
     },
     {
@@ -160,18 +53,6 @@
       "count": 13
     },
     {
-      "route": "/en/solutions",
-      "locale": "en",
-      "text": "待確認：產品範圍尚未核實",
-      "count": 5
-    },
-    {
-      "route": "/en/solutions/management",
-      "locale": "en",
-      "text": "Pending confirmation: platform console scope has not been verified. 待確認：平台控制台範圍尚未核實",
-      "count": 1
-    },
-    {
       "route": "/en/solutions/management",
       "locale": "en",
       "text": "image TBD",
@@ -180,79 +61,13 @@
     {
       "route": "/en/solutions/property",
       "locale": "en",
-      "text": "AI Ops new-client availability",
-      "count": 1
-    },
-    {
-      "route": "/en/solutions/property",
-      "locale": "en",
       "text": "image TBD",
-      "count": 1
-    },
-    {
-      "route": "/en/solutions/property",
-      "locale": "en",
-      "text": "待確認",
-      "count": 1
-    },
-    {
-      "route": "/zh-hans",
-      "locale": "zh-hans",
-      "text": "待確認：new-client availability",
-      "count": 1
-    },
-    {
-      "route": "/zh-hans",
-      "locale": "zh-hans",
-      "text": "待確認：下一場講座日期、地點及形式",
-      "count": 1
-    },
-    {
-      "route": "/zh-hans",
-      "locale": "zh-hans",
-      "text": "待確認：產品範圍尚未核實",
-      "count": 5
-    },
-    {
-      "route": "/zh-hans",
-      "locale": "zh-hans",
-      "text": "講座日期、地點及形式 待確認",
       "count": 1
     },
     {
       "route": "/zh-hans/privacy",
       "locale": "zh-hans",
       "text": "Depending on your jurisdiction, you may have the right to access, correct, delete, or restrict the processing of your personal data. You may also have the right to data portability and to withdraw consent. To exercise any of these rights, contact us at",
-      "count": 1
-    },
-    {
-      "route": "/zh-hans/products",
-      "locale": "zh-hans",
-      "text": "Concept · 待確認：產品範圍尚未核實",
-      "count": 3
-    },
-    {
-      "route": "/zh-hans/products",
-      "locale": "zh-hans",
-      "text": "待確認",
-      "count": 1
-    },
-    {
-      "route": "/zh-hans/products",
-      "locale": "zh-hans",
-      "text": "待確認：new-client availability",
-      "count": 1
-    },
-    {
-      "route": "/zh-hans/products",
-      "locale": "zh-hans",
-      "text": "待確認：產品範圍尚未核實",
-      "count": 2
-    },
-    {
-      "route": "/zh-hans/products/property-tools",
-      "locale": "zh-hans",
-      "text": "待確認：new-client availability",
       "count": 1
     },
     {
@@ -268,69 +83,9 @@
       "count": 13
     },
     {
-      "route": "/zh-hans/solutions",
-      "locale": "zh-hans",
-      "text": "待確認：產品範圍尚未核實",
-      "count": 5
-    },
-    {
-      "route": "/zh-hans/solutions/management",
-      "locale": "zh-hans",
-      "text": "Pending confirmation: platform console scope has not been verified. 待確認：平台控制台範圍尚未核實",
-      "count": 1
-    },
-    {
       "route": "/zh-hans/solutions/management",
       "locale": "zh-hans",
       "text": "image TBD",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant",
-      "locale": "zh-hant",
-      "text": "待確認：下一場講座日期、地點及形式",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant",
-      "locale": "zh-hant",
-      "text": "待確認：平台控制台範圍尚未核實",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant",
-      "locale": "zh-hant",
-      "text": "待確認：新客戶安排",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant",
-      "locale": "zh-hant",
-      "text": "待確認：產品範圍尚未核實",
-      "count": 5
-    },
-    {
-      "route": "/zh-hant",
-      "locale": "zh-hant",
-      "text": "待確認：除「管理層團隊」外，團隊繁中標籤為工作譯名，尚未核實。",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant",
-      "locale": "zh-hant",
-      "text": "講座日期、地點及形式 待確認",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/about",
-      "locale": "zh-hant",
-      "text": "待確認：展示哪些團隊成員；未取得肖像授權不得使用真人照片",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/about",
-      "locale": "zh-hant",
-      "text": "待確認：按公開資料描述，法律地位待確認",
       "count": 1
     },
     {
@@ -400,75 +155,9 @@
       "count": 1
     },
     {
-      "route": "/zh-hant/products",
-      "locale": "zh-hant",
-      "text": "Concept · 待確認：產品範圍尚未核實",
-      "count": 3
-    },
-    {
-      "route": "/zh-hant/products",
-      "locale": "zh-hant",
-      "text": "待確認",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/products",
-      "locale": "zh-hant",
-      "text": "待確認：平台控制台範圍尚未核實",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/products",
-      "locale": "zh-hant",
-      "text": "待確認：新客戶安排",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/products",
-      "locale": "zh-hant",
-      "text": "待確認：產品範圍尚未核實",
-      "count": 2
-    },
-    {
-      "route": "/zh-hant/products/crm-ops",
-      "locale": "zh-hant",
-      "text": "待確認：私隱條例字眼須經法律審閱",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/products/property-tools",
-      "locale": "zh-hant",
-      "text": "待確認：新客戶安排",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/products/ai-website",
-      "locale": "zh-hant",
-      "text": "待確認",
-      "count": 2
-    },
-    {
-      "route": "/zh-hant/products/ai-website",
-      "locale": "zh-hant",
-      "text": "待確認：現有行業模組",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/scan",
-      "locale": "zh-hant",
-      "text": "待確認",
-      "count": 1
-    },
-    {
       "route": "/zh-hant/services",
       "locale": "zh-hant",
       "text": "image TBD",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/services",
-      "locale": "zh-hant",
-      "text": "待確認：繁中標題及組別譯名未經官方核實；服務名稱、副題及交付項目保留英文原文（live EN 頁）",
       "count": 1
     },
     {
@@ -478,45 +167,15 @@
       "count": 13
     },
     {
-      "route": "/zh-hant/solutions",
-      "locale": "zh-hant",
-      "text": "待確認：產品範圍尚未核實",
-      "count": 5
-    },
-    {
-      "route": "/zh-hant/solutions",
-      "locale": "zh-hant",
-      "text": "待確認：除「管理層團隊」外，團隊繁中標籤為工作譯名，尚未核實。",
-      "count": 4
-    },
-    {
       "route": "/zh-hant/solutions/management",
       "locale": "zh-hant",
       "text": "image TBD",
       "count": 1
     },
     {
-      "route": "/zh-hant/solutions/management",
-      "locale": "zh-hant",
-      "text": "待確認：平台控制台範圍尚未核實",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/solutions/property",
-      "locale": "zh-hant",
-      "text": "AI Ops 新客戶供應",
-      "count": 1
-    },
-    {
       "route": "/zh-hant/solutions/property",
       "locale": "zh-hant",
       "text": "image TBD",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/solutions/property",
-      "locale": "zh-hant",
-      "text": "待確認",
       "count": 1
     }
   ]

@@ -12,11 +12,11 @@ export const repoRoot = path.resolve(here, "..", "..");
 export const notesAllowlistPath = path.join(here, "fixtures/public-notes-allowlist.json");
 export const metadataAllowlistPath = path.join(here, "fixtures/zh-hans-metadata-allowlist.json");
 
-export const NOTE_OCCURRENCES = 169;
+export const NOTE_OCCURRENCES = 74;
 // t979u: /zh-hans/products/creativemax redirects to /zh-hans/products/aip#creativemax, so its one
 // allowlisted field left the list (20 pages / 39 fields before). Nothing was added.
-export const HANS_META_PAGES = 19;
-export const HANS_META_FIELDS = 38;
+export const HANS_META_PAGES = 18;
+export const HANS_META_FIELDS = 36;
 
 const LOCALES = ["en", "zh-hant", "zh-hans"];
 const HTML_LANG = { en: "en", "zh-hant": "zh-Hant-HK", "zh-hans": "zh-Hans" };
@@ -45,7 +45,7 @@ const AMBIGUOUS = new Set("台群准秘伙床里吃岩佣才面干后发余松�
 const convertHans = OpenCC.Converter({ from: "hk", to: "cn" });
 
 /**
- * Markers for a public internal note that is not already one of the 169
+ * Markers for a public internal note that is not already one of the allowlisted
  * allowlisted strings. 待确认問題 / 待確認問題 is ordinary prose ("questions
  * still to be confirmed"), so it is not treated as a note.
  * DRAFT is case-sensitive so ordinary English "draft" stays prose.
