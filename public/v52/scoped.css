@@ -350,6 +350,8 @@
 @media (max-width:699px){:is(.v52-page, .v52-chrome) .cta-row .btn{width:100%}}
 /* form */
 :is(.v52-page, .v52-chrome) .lead{margin-top:var(--s-6);border:2px solid var(--c-text);border-radius:var(--r-lg);padding:var(--s-6) var(--s-5);background:#fff}
+/* Partners apply button. The English label is one nowrap line and widens a 320px page by 12px. */
+:is(.v52-page, .v52-chrome) .lead > .btn{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:center}
 @media (min-width:1024px){:is(.v52-page, .v52-chrome) .lead{padding:var(--s-7) var(--s-7)}}
 :is(.v52-page, .v52-chrome) .lead h2{font-size:24px;line-height:32px;font-weight:900}
 :is(.v52-page, .v52-chrome) .fgrid{display:grid;gap:var(--s-5);margin-top:var(--s-6)}
