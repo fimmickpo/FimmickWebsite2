@@ -65,6 +65,7 @@ body_css = write_face(master, 'noto-tc-home-body.woff2', body, 'Noto Sans TC', '
 css = write_face(master, 'noto-tc-home-hero.woff2', critical, 'Noto Sans TC', '100 900')
 (ASSETS / 'home-hant.css').write_text(css, encoding='utf-8', newline='\n')
 css = write_face(master, 'noto-sc-home-body.woff2', Text(hans['main'] + CATALOG['chrome']['zh-hans']).characters, 'Noto Sans TC', '100 900')
+css += write_face(ASSETS / 'Roboto-VariableFont_wdth,wght.woff2', 'roboto-hans-hero.woff2', hero_chars(hans), 'C2Roboto', '100 900')
 for style, weight in [('Regular', '400'), ('Bold', '700 900')]:
     css += write_face(ASSETS / f'NotoSansTC-{style}-hero-v0.2.3.woff2', f'c2-hans-{style.lower()}.woff2', hero_chars(hans), 'C2TC', weight)
 (ASSETS / 'home-hans.css').write_text(css, encoding='utf-8', newline='\n')
