@@ -54,45 +54,45 @@
     "url": "http://127.0.0.1:3118/en",
     "preset": "Lighthouse 13.5 mobile simulated, cold navigation, 3 runs",
     "median": {
-      "perf": 90,
+      "perf": 91,
       "a11y": 100,
       "bp": 100,
       "seo": 100,
-      "lcp_ms": 3197,
+      "lcp_ms": 3260,
       "cls": 0,
-      "tbt_ms": 174,
-      "bytes": 1264516
+      "tbt_ms": 138,
+      "bytes": 1264523
     },
     "samples": [
+      {
+        "perf": 88,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3339,
+        "cls": 0,
+        "tbt_ms": 214,
+        "bytes": 1264523
+      },
       {
         "perf": 92,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3155,
+        "lcp_ms": 3169,
         "cls": 0,
-        "tbt_ms": 113,
-        "bytes": 1264516
+        "tbt_ms": 114,
+        "bytes": 1264523
       },
       {
-        "perf": 90,
+        "perf": 91,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3197,
+        "lcp_ms": 3260,
         "cls": 0,
-        "tbt_ms": 174,
-        "bytes": 1264516
-      },
-      {
-        "perf": 90,
-        "a11y": 100,
-        "bp": 100,
-        "seo": 100,
-        "lcp_ms": 3300,
-        "cls": 0,
-        "tbt_ms": 179,
-        "bytes": 1264516
+        "tbt_ms": 138,
+        "bytes": 1264523
       }
     ],
     "nonPerfectAudits": [
