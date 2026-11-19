@@ -7,41 +7,41 @@
       "a11y": 100,
       "bp": 100,
       "seo": 100,
-      "lcp_ms": 3179,
+      "lcp_ms": 3098,
       "cls": 0,
-      "tbt_ms": 95,
-      "bytes": 1263658
+      "tbt_ms": 97,
+      "bytes": 1263669
     },
     "samples": [
       {
-        "perf": 92,
+        "perf": 93,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3218,
+        "lcp_ms": 3139,
         "cls": 0,
-        "tbt_ms": 107,
-        "bytes": 1263658
+        "tbt_ms": 97,
+        "bytes": 1263669
+      },
+      {
+        "perf": 94,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3098,
+        "cls": 0,
+        "tbt_ms": 34,
+        "bytes": 1263669
       },
       {
         "perf": 93,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3137,
+        "lcp_ms": 3082,
         "cls": 0,
-        "tbt_ms": 95,
-        "bytes": 1263658
-      },
-      {
-        "perf": 93,
-        "a11y": 100,
-        "bp": 100,
-        "seo": 100,
-        "lcp_ms": 3179,
-        "cls": 0,
-        "tbt_ms": 67,
-        "bytes": 1263658
+        "tbt_ms": 110,
+        "bytes": 1263669
       }
     ],
     "nonPerfectAudits": [
@@ -58,10 +58,10 @@
       "a11y": 100,
       "bp": 100,
       "seo": 100,
-      "lcp_ms": 3241,
+      "lcp_ms": 3161,
       "cls": 0,
-      "tbt_ms": 116,
-      "bytes": 1264182
+      "tbt_ms": 127,
+      "bytes": 1264195
     },
     "samples": [
       {
@@ -69,30 +69,30 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3241,
+        "lcp_ms": 3142,
         "cls": 0,
-        "tbt_ms": 116,
-        "bytes": 1264182
+        "tbt_ms": 112,
+        "bytes": 1264195
       },
       {
-        "perf": 93,
+        "perf": 92,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3170,
+        "lcp_ms": 3161,
         "cls": 0,
-        "tbt_ms": 58,
-        "bytes": 1264182
+        "tbt_ms": 127,
+        "bytes": 1264195
       },
       {
-        "perf": 87,
+        "perf": 88,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3380,
+        "lcp_ms": 3340,
         "cls": 0,
-        "tbt_ms": 250,
-        "bytes": 1264182
+        "tbt_ms": 219,
+        "bytes": 1264195
       }
     ],
     "nonPerfectAudits": [
