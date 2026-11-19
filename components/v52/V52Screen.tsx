@@ -76,7 +76,8 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   // single hint, the same call next/font uses. Traditional home keeps the
   // existing :lang(zh-Hant) family override, so it does not request this face.
   if (id === "home" && locale !== "zh-hant") {
-    preload(HERO_WOFF2, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+    const latinFace = locale === "zh-hans" ? "/assets/hero/roboto-hans-hero.woff2" : HERO_WOFF2;
+    preload(latinFace, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   }
   if (id === "home" && locale !== "en") {
     const headlineFace = locale === "zh-hant" ? "noto-tc-home-hero" : "c2-hans-bold";

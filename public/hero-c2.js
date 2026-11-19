@@ -31,8 +31,20 @@ document.fonts.ready.then(function(){
     if(e.matches('.c2-call,.c2-scan,.c2-scroll,.site-header a,.site-header button,.c2-copy .c2-rule'))zones.push(e.getBoundingClientRect());
     const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.textContent.trim()||!n.parentElement.getClientRects().length)continue;
       const rg=document.createRange();rg.selectNodeContents(n);for(const q of rg.getClientRects())if(q.width>0)zones.push(q)}}
-  const rd=(x,y,q)=>Math.hypot(Math.max(q.left-x,0,x-q.right),Math.max(q.top-hr.top-y,0,y-(q.bottom-hr.top)));
-  const edge=(x,y,sz)=>Math.min(...zones.map(q=>rd(x,y,q)))-sz*Math.SQRT1_2;
+  const bounds = zones.map(q => ({ left:q.left, right:q.right, top:q.top-hr.top, bottom:q.bottom-hr.top }));
+  function edge(x, y, size) {
+    const radius = size * Math.SQRT1_2;
+    const blocked = (HARD + radius) ** 2;
+    let nearest = (HARD + FADE + radius) ** 2;
+    for (const zone of bounds) {
+      const dx = Math.max(zone.left - x, 0, x - zone.right);
+      const dy = Math.max(zone.top - y, 0, y - zone.bottom);
+      const distance = dx * dx + dy * dy;
+      if (distance < blocked) return 0;
+      if (distance < nearest) nearest = distance;
+    }
+    return Math.sqrt(nearest) - radius;
+  }
   const hash=(i,j)=>{const v=Math.sin(i*12.9898+j*78.233)*43758.5453;return v-Math.floor(v)};
   const smooth=t=>t*t*(3-2*t);
   const st={hard:0,fade:0,drawn:0};const drawn=[];window.__p={zones:zones.map(q=>[q.left,q.top,q.right,q.bottom]),drawn,st};
@@ -83,7 +95,13 @@ if (!localized) return;
 const captions = JSON.parse(localized);
 const pauseLabel = pause.textContent;
 const lines = [captions.opening.join(mobile ? '\n' : hero.dataset.lang === 'en' ? ' ' : ''), captions.preparation, captions.decision];
-const frame=()=>{const t=video.currentTime;const i=t<.75?-1:t<3.25?0:t<6.25?1:t<9.85?2:-1;scene.textContent=i<0?'':lines[i];scene.style.visibility=i<0?'hidden':'visible';
+let shownScene = -2;
+const frame=()=>{const t=video.currentTime;const i=t<.75?-1:t<3.25?0:t<6.25?1:t<9.85?2:-1;
+if (shownScene !== i) {
+  scene.textContent = i < 0 ? '' : lines[i];
+  scene.style.visibility = i < 0 ? 'hidden' : 'visible';
+  shownScene = i;
+}
 if(i>=0){const start=[.75,3.25,6.25][i],end=[3.25,6.25,9.25][i];const enter=Math.min(1,(t-start)/.35),a=1-Math.pow(1-enter,4);let opacity=a,y=10*(1-a),scale=1;if(i<2&&t>end-.3){const e=Math.pow((t-end+.3)/.3,3);opacity=1-e;y=-8*e;}if(i===2&&t>=9.25){const e=Math.pow(Math.min(1,(t-9.25)/.6),3);opacity=1-e;y=(mobile?150:-150)*e;scale=1-.55*e;}scene.style.opacity=opacity;scene.style.transform='translateY('+y+'px) scale('+scale+')';}
 if(t>=10.3){if(ctl.contains(document.activeElement))hero.focus({preventScroll:true});ctl.style.opacity=1-Math.pow(Math.min(1,(t-10.3)/.25),3);if(t>=10.55)ctl.hidden=true;}if(!done&&!video.paused)raf=requestAnimationFrame(frame);};
 const resume=()=>{if(!started||done)return;if(document.hidden||off||userPaused){video.pause();cancelAnimationFrame(raf);return;}video.play().then(()=>{hero.dataset.motion='playing';cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}).catch(finish);};
