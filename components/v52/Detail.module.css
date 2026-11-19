@@ -44,8 +44,8 @@
     column-gap: var(--column-gap);
     align-content: start;
   }
-  .caseFile :global(.prod-sec) > *,
-  .caseFile :global(.tess-body > .sec:not(:first-child) > .container) > * { grid-column: 2; }
+  .caseFile :global(.prod-sec) > :not(h2),
+  .caseFile :global(.tess-body > .sec:not(:first-child) > .container) > :not(:global(.sec-head)) { grid-column: 2; }
   .caseFile :global(.prod-sec) > h2,
   .caseFile :global(.tess-body > .sec:not(:first-child) > .container > .sec-head) {
     grid-column: 1;
