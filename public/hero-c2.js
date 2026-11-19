@@ -75,6 +75,8 @@ const finish=()=>{if(done)return;done=true;video.pause();video.removeAttribute('
 hero.dataset.motion='end-frame';
 if(mq.matches){try{localStorage.setItem(KEY,'played')}catch(e){}return;}
 if(matchMedia(SHORT_MQ).matches)return;
+const connection = navigator.connection;
+if (connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType)) return;
 try{if(localStorage.getItem(KEY))return;localStorage.setItem(KEY,'played');}catch(e){return;}
 const localized = hero.closest('[data-hero-captions]')?.dataset.heroCaptions;
 if (!localized) return;

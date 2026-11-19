@@ -50,7 +50,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
     globalNotFound: true,
-    inlineCss: true,
   },
   images: {
     formats: ["image/avif", "image/webp"],

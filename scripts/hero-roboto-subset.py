@@ -37,20 +37,6 @@ SRC = ROOT / "public/assets/hero/Roboto-VariableFont_wdth,wght.ttf"
 OUT = ROOT / "public/assets/hero/Roboto-VariableFont_wdth,wght.woff2"
 PROOF = ROOT / "scripts/hero-roboto-subset-proof.json"
 OFL = ROOT / "app/fonts/OFL-Roboto.txt"
-JS_LITERALS = [
-    "Pause animation",
-    "Play animation",
-    "Data, requests, deadlines,",
-    "everywhere.",
-    "AI prepares the work.",
-    "Your people decide.",
-    "暫停動畫",
-    "播放動畫",
-    "資料、需求、限期，",
-    "散落各處。",
-    "AI 負責準備。",
-    "決定權在您的團隊。",
-]
 # Eight distinct samples. The default instance is wght 400 / wdth 100, so an
 # empty location is not another point. These samples do not cover the
 # continuous design space between them.
@@ -87,11 +73,7 @@ def sha256(path: Path) -> str:
 
 
 def hero_strings() -> dict[str, list[str]]:
-    catalog = json.loads((ROOT / "content/v52/catalog.json").read_text())
-    js = (ROOT / "public/hero-c2.js").read_text()
-    for literal in JS_LITERALS:
-        if literal not in js:
-            fail(f"hero-c2.js no longer contains {literal!r}")
+    catalog = json.loads((ROOT / "content/v52/catalog.json").read_text(encoding="utf-8"))
 
     def section(main: str) -> str:
         match = re.search(r'<section class="hero c2-hero"[\s\S]*?</section>', main)
@@ -99,41 +81,20 @@ def hero_strings() -> dict[str, list[str]]:
             fail("hero section missing")
         return match.group(0)
 
-    pages = {
-        "en": section(catalog["pages"]["home"]["en"]["main"]),
-        "zh-hant": section(catalog["pages"]["home"]["zh-hant"]["main"]),
-        "zh-hans": section(catalog["hans"]["home"]["main"]),
-    }
-    dynamic = {
-        "en": [
-            "Play animation",
-            "Pause animation",
-            "Data, requests, deadlines, everywhere.",
-            "Data, requests, deadlines,\neverywhere.",
-            "AI prepares the work.",
-            "Your people decide.",
-        ],
-        "zh-hant": [
-            "播放動畫",
-            "暫停動畫",
-            "資料、需求、限期，散落各處。",
-            "資料、需求、限期，\n散落各處。",
-            "AI 負責準備。",
-            "決定權在您的團隊。",
-        ],
-        "zh-hans": [
-            "Play animation",
-            "Pause animation",
-            "Data, requests, deadlines, everywhere.",
-            "Data, requests, deadlines,\neverywhere.",
-            "AI prepares the work.",
-            "Your people decide.",
-        ],
+    docs = {
+        "en": catalog["pages"]["home"]["en"],
+        "zh-hant": catalog["pages"]["home"]["zh-hant"],
+        "zh-hans": catalog["hans"]["home"],
     }
     out = {}
-    for locale, html in pages.items():
+    for locale, doc in docs.items():
+        html = section(doc["main"])
         nodes = [part for part in re.findall(r">([^<]+)<", html) if part.strip()]
-        out[locale] = nodes + dynamic[locale]
+        captions = doc["heroCaptions"]
+        opening = captions["opening"]
+        joiner = " " if locale == "en" else ""
+        out[locale] = nodes + [captions["play"], joiner.join(opening), "\n".join(opening),
+                               captions["preparation"], captions["decision"]]
     return out
 
 

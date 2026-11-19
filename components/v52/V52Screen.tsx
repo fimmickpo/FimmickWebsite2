@@ -77,11 +77,11 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
       {id === "home" ? (
         // The locked hero sheet must stay a root URL so its relative font and mask paths resolve.
         // eslint-disable-next-line @next/next/no-css-tags
-        <link rel="stylesheet" href="/hero-c2.css" />
+        <link rel="stylesheet" href="/hero-c2.css" precedence="hero" />
       ) : null}
       {id === "home" && locale === "zh-hans" ? (
         // eslint-disable-next-line @next/next/no-css-tags
-        <link rel="stylesheet" href="/v52/hans-hero.css" />
+        <link rel="stylesheet" href="/v52/hans-hero.css" precedence="hero" />
       ) : null}
       <div data-hero-captions={doc.heroCaptions && JSON.stringify(doc.heroCaptions)} className={pageClass} dangerouslySetInnerHTML={{ __html: main }} />
     </>
