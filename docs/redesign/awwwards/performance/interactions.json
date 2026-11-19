@@ -1,0 +1,107 @@
+{
+  "method": "Chromium mobile 390×844, fresh context, hero pause/skip and menu open/close; Event Timing >=16 ms. Lab sample, not field p75 INP.",
+  "interaction": {
+    "en": {
+      "pausedLabel": "Play animation",
+      "events": [
+        {
+          "id": 6209,
+          "ms": 16
+        },
+        {
+          "id": 6209,
+          "ms": 16
+        },
+        {
+          "id": 6209,
+          "ms": 16
+        },
+        {
+          "id": 6223,
+          "ms": 40
+        },
+        {
+          "id": 6223,
+          "ms": 40
+        },
+        {
+          "id": 6223,
+          "ms": 40
+        }
+      ],
+      "slowestObservedMs": 40
+    },
+    "zh-hant": {
+      "pausedLabel": "播放動畫",
+      "events": [
+        {
+          "id": 8508,
+          "ms": 16
+        },
+        {
+          "id": 8508,
+          "ms": 16
+        },
+        {
+          "id": 8508,
+          "ms": 16
+        },
+        {
+          "id": 8522,
+          "ms": 24
+        },
+        {
+          "id": 8522,
+          "ms": 24
+        },
+        {
+          "id": 8522,
+          "ms": 24
+        },
+        {
+          "id": 8529,
+          "ms": 16
+        },
+        {
+          "id": 8529,
+          "ms": 16
+        },
+        {
+          "id": 8529,
+          "ms": 16
+        }
+      ],
+      "slowestObservedMs": 24
+    },
+    "zh-hans": {
+      "pausedLabel": "播放动画",
+      "events": [
+        {
+          "id": 4949,
+          "ms": 16
+        },
+        {
+          "id": 4949,
+          "ms": 16
+        },
+        {
+          "id": 4949,
+          "ms": 16
+        },
+        {
+          "id": 4963,
+          "ms": 24
+        },
+        {
+          "id": 4963,
+          "ms": 24
+        },
+        {
+          "id": 4963,
+          "ms": 24
+        }
+      ],
+      "slowestObservedMs": 24
+    }
+  }
+}
