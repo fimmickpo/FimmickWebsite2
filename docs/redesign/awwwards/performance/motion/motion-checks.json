@@ -1,0 +1,17 @@
+{
+  "base": "http://127.0.0.1:3117",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "checks": {
+    "pauseHolds": true,
+    "afterSkip": "end-frame",
+    "stageLabels": [
+      "Research.",
+      "Draft.",
+      "Decide."
+    ],
+    "reducedMotionLine": "none"
+  }
+}
