@@ -1,0 +1,104 @@
+{
+  "before": {
+    "url": "http://127.0.0.1:3118/en",
+    "preset": "Lighthouse 13.5 mobile simulated, cold navigation, 3 runs",
+    "median": {
+      "perf": 93,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "lcp_ms": 3179,
+      "cls": 0,
+      "tbt_ms": 95,
+      "bytes": 1263658
+    },
+    "samples": [
+      {
+        "perf": 92,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3218,
+        "cls": 0,
+        "tbt_ms": 107,
+        "bytes": 1263658
+      },
+      {
+        "perf": 93,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3137,
+        "cls": 0,
+        "tbt_ms": 95,
+        "bytes": 1263658
+      },
+      {
+        "perf": 93,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3179,
+        "cls": 0,
+        "tbt_ms": 67,
+        "bytes": 1263658
+      }
+    ],
+    "nonPerfectAudits": [
+      "first-contentful-paint",
+      "largest-contentful-paint",
+      "total-blocking-time"
+    ]
+  },
+  "after": {
+    "url": "http://127.0.0.1:3118/en",
+    "preset": "Lighthouse 13.5 mobile simulated, cold navigation, 3 runs",
+    "median": {
+      "perf": 92,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "lcp_ms": 3241,
+      "cls": 0,
+      "tbt_ms": 116,
+      "bytes": 1264182
+    },
+    "samples": [
+      {
+        "perf": 92,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3241,
+        "cls": 0,
+        "tbt_ms": 116,
+        "bytes": 1264182
+      },
+      {
+        "perf": 93,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3170,
+        "cls": 0,
+        "tbt_ms": 58,
+        "bytes": 1264182
+      },
+      {
+        "perf": 87,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3380,
+        "cls": 0,
+        "tbt_ms": 250,
+        "bytes": 1264182
+      }
+    ],
+    "nonPerfectAudits": [
+      "first-contentful-paint",
+      "largest-contentful-paint",
+      "total-blocking-time"
+    ]
+  }
+}
