@@ -1,4 +1,4 @@
-.story :global(.workflow-steps) {
+:global(.v52-page) .story :global(.workflow-steps) {
   --rail-inset: clamp(1.25rem, 4vw, 3.5rem);
   display: block;
   position: relative;
@@ -12,8 +12,8 @@
   list-style: none;
 }
 
-.story :global(.workflow-steps)::before,
-.story :global(.workflow-steps)::after {
+:global(.v52-page) .story :global(.workflow-steps)::before,
+:global(.v52-page) .story :global(.workflow-steps)::after {
   content: "";
   position: absolute;
   inset: 0 auto 0 calc(var(--rail-inset) + .625rem);
@@ -21,12 +21,12 @@
   background: #777774;
 }
 
-.story :global(.workflow-steps)::after {
+:global(.v52-page) .story :global(.workflow-steps)::after {
   background: var(--green-500, #8bc540);
   transform-origin: top;
 }
 
-.story :global(.workflow-steps) > li {
+:global(.v52-page) .story :global(.workflow-steps) > li {
   display: block;
   position: relative;
   z-index: 1;
@@ -42,7 +42,7 @@
   line-height: var(--lh-body);
 }
 
-.story :global(.workflow-steps) > li::before {
+:global(.v52-page) .story :global(.workflow-steps) > li::before {
   content: "";
   position: absolute;
   inset: calc(clamp(2rem, 4vw, 4rem) + .42em) auto auto 0;
@@ -54,13 +54,13 @@
   background: #161615;
 }
 
-.story :global(.workflow-steps) > li:last-child::before {
+:global(.v52-page) .story :global(.workflow-steps) > li:last-child::before {
   border-color: #8bc540;
   background: #8bc540;
   border-radius: .2rem;
 }
 
-.story :global(.workflow-steps) > li > strong {
+:global(.v52-page) .story :global(.workflow-steps) > li > strong {
   display: block;
   color: #fff;
   margin-block-end: .55rem;
@@ -71,8 +71,8 @@
 @keyframes read-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .story :global(.workflow-steps) { view-timeline-name: --workflow; }
-    .story :global(.workflow-steps)::after {
+    :global(.v52-page) .story :global(.workflow-steps) { view-timeline-name: --workflow; }
+    :global(.v52-page) .story :global(.workflow-steps)::after {
       animation: read-line linear both;
       animation-timeline: --workflow;
       animation-range: entry 35% exit 25%;
