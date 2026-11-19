@@ -1,0 +1,53 @@
+{
+  "method": "Original and optimized renderers on the same settled DOM. SHA-256 covers every [x,y,size,angle] in draw order.",
+  "rows": {
+    "en390": {
+      "sha256": "8d081f92b0bfa2ca5dee2b11f45888f54c6553b5d1ea9033b81dc6acc5d33956",
+      "stats": {
+        "hard": 45,
+        "fade": 23,
+        "drawn": 363
+      }
+    },
+    "en1440": {
+      "sha256": "843efb8e9e6726c11e737f5d0b17656a88327be56a54dab897c27187cf1e6faf",
+      "stats": {
+        "hard": 113,
+        "fade": 89,
+        "drawn": 1753
+      }
+    },
+    "zh-hant390": {
+      "sha256": "b3996eb138a38547a44a38f6dcaf5b7776738c6b275f811b693b64df45a2cb7c",
+      "stats": {
+        "hard": 58,
+        "fade": 22,
+        "drawn": 351
+      }
+    },
+    "zh-hant1440": {
+      "sha256": "15e54a5cbd134883625ed8e0bd6b7f1efbcea4612582dd6d60cf11d9d27ab0cd",
+      "stats": {
+        "hard": 107,
+        "fade": 76,
+        "drawn": 1772
+      }
+    },
+    "zh-hans390": {
+      "sha256": "b3996eb138a38547a44a38f6dcaf5b7776738c6b275f811b693b64df45a2cb7c",
+      "stats": {
+        "hard": 58,
+        "fade": 22,
+        "drawn": 351
+      }
+    },
+    "zh-hans1440": {
+      "sha256": "15e54a5cbd134883625ed8e0bd6b7f1efbcea4612582dd6d60cf11d9d27ab0cd",
+      "stats": {
+        "hard": 107,
+        "fade": 76,
+        "drawn": 1772
+      }
+    }
+  }
+}
