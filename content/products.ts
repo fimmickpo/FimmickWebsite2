@@ -1,7 +1,7 @@
 import type { Product, ProductId } from "./types";
 
 /**
- * Availability is "discuss": public release status was not verified for this
+ * Except for the verified GEO scan, availability is "discuss" for this
  * redesign, so pages offer "Discuss Configuration" and a labelled illustrative
  * workflow. Update per product once confirmed.
  *
@@ -57,39 +57,39 @@ export const products: Product[] = [
   },
   {
     id: "aiso",
-    headlineAccent: { en: "and improvements", zh: "檢視與改善" },
+    headlineAccent: { en: "AI search readiness", zh: "AI 搜尋就緒程度" },
     name: "GEO / AI SEO",
-    descriptor: { en: "Defined AI-search review and improvements", zh: "具明確範圍的 AI 搜尋檢視與改善" },
+    descriptor: { en: "Check your website’s AI search readiness", zh: "檢查網站的 AI 搜尋就緒程度" },
     solution: "market-intelligence",
-    availability: "discuss",
+    availability: "available",
     exampleMode: "illustrative-sample",
     summary: {
-      en: "Records how named AI assistants answer questions about your category, and prioritises page improvements.",
-      zh: "記錄指定 AI 助手如何回答關於你品類的問題，並排列頁面改善的優先次序。",
+      en: "Scan a website to see what AI search tools can read, inspect the evidence and choose the first fixes.",
+      zh: "掃描網站，了解 AI 搜尋工具可讀取哪些內容，查看證據並選定首批修正項目。",
     },
-    whoFor: { en: "Marketing, SEO and web teams who want to know how their brand appears when people ask AI for recommendations.", zh: "想知道顧客向 AI 查詢推薦時品牌如何出現的市場推廣、SEO 及網站團隊。" },
+    whoFor: { en: "Marketing, SEO and web teams deciding which pages and site files to improve first.", zh: "需要決定優先改善哪些網頁和網站檔案的市場推廣、SEO 及網站團隊。" },
     supportedActions: {
-      en: ["Maintain a defined question set", "Record answers from named assistants on a date", "Compare mentions and cited sources", "Prioritise page and content improvements"],
-      zh: ["維護一組既定問題", "按日期記錄指定 AI 助手的答案", "比較品牌被提及情況及引用來源", "排列頁面及內容改善的優先次序"],
+      en: ["Scan a public URL", "Inspect individual checks and evidence coverage", "Review proposed fixes", "Compare scans collected with the same method"],
+      zh: ["掃描公開網址", "查看逐項檢查及證據覆蓋範圍", "審閱修正建議", "比較以相同方式採集的掃描結果"],
     },
     exclusions: {
       en: ["Guaranteed rankings or placements", "Changing third-party AI systems", "Social conversation analysis (that is Social Listening)"],
       zh: ["保證排名或位置", "更改第三方 AI 系統", "社交討論分析（屬社交聆聽範圍）"],
     },
     dependencies: {
-      en: ["Access to the AI assistants in scope", "An agreed question set and markets", "Ability to update your own web pages"],
-      zh: ["可使用範圍內的 AI 助手", "已確認的問題組合及市場", "可更新自家網頁"],
+      en: ["A public website URL", "A free account to save a scan", "A web team to review and apply changes"],
+      zh: ["公開的網站網址", "用於儲存掃描的免費帳戶", "負責審閱及套用修正的網站團隊"],
     },
-    output: { en: "A dated AI-search review and a prioritised improvement list.", zh: "註明日期的 AI 搜尋檢視及優先改善清單。" },
+    output: { en: "A readiness report with evidence coverage and your top three fixes.", zh: "列明證據覆蓋範圍及首三項修正的就緒度報告。" },
     workflow: [
-      { title: { en: "Question set", zh: "問題組合" }, copy: { en: "Define the questions buyers actually ask.", zh: "界定買家真正會問的問題。" } },
-      { title: { en: "Answer capture", zh: "記錄答案" }, copy: { en: "Record answers from named assistants on a date.", zh: "按日期記錄指定 AI 助手的答案。" } },
-      { title: { en: "Gap analysis", zh: "差距分析" }, copy: { en: "AI compares answers with your approved facts and pages.", zh: "AI 比較答案與你的已確認資料及頁面。" } },
-      { title: { en: "Prioritise", zh: "排序" }, copy: { en: "A specialist decides which improvements to make first.", zh: "由專家決定先處理哪些改善。" } },
+      { title: { en: "Scan", zh: "掃描" }, copy: { en: "Enter the public URL to check.", zh: "輸入要檢查的公開網址。" } },
+      { title: { en: "Read the evidence", zh: "查看證據" }, copy: { en: "Open the individual findings and check what the scan could verify.", zh: "查看逐項結果，了解掃描能核實哪些內容。" } },
+      { title: { en: "Review fixes", zh: "審閱建議" }, copy: { en: "Your team decides which proposals to apply.", zh: "由你的團隊決定採用哪些修正建議。" } },
+      { title: { en: "Re-scan", zh: "再次掃描" }, copy: { en: "Compare the next report with a scan collected the same way.", zh: "將下一份報告與採集方式相同的掃描比較。" } },
     ],
     distinction: {
-      en: "GEO reviews AI-assistant answers for defined questions. It does not measure social conversation, and it cannot promise how an assistant will answer.",
-      zh: "GEO 檢視 AI 助手就既定問題的答案，不量度社交討論，亦不能保證 AI 助手的回答方式。",
+      en: "The free scan checks website readiness. In the paid workspace, Pulse samples answers to selected prompts. Each observation depends on the prompt, platform and date.",
+      zh: "免費體檢檢查網站就緒程度。付費工作區的 Pulse 會就選定問題抽樣記錄答案。每次觀察均取決於問題、平台及日期。",
     },
     example: "intelligence",
     faqs: [

@@ -33,6 +33,21 @@
   font-size: .9375rem;
 }
 
+.productAccess {
+  display: grid;
+  gap: var(--column-gap);
+  padding-block: clamp(2rem, 5vw, 5rem);
+  border-block-start: 1px solid var(--line-strong);
+}
+.productAccess h2 { margin-block: 1rem; }
+.productAccess ul { margin-block: 1rem; }
+.productAccess figure { margin: 0; min-inline-size: 0; }
+.productAccess figure img { display: block; width: 100%; height: auto; }
+.productAccess figcaption { margin-block: .75rem; }
+@media (min-width: 54rem) {
+  .productAccess { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+
 .caseFile :global(.prod-sec) p + p { margin-block-start: 1em; }
 .caseFile :global(.tess-body) > :global(.sec:not(:first-child)) { padding-block: 0; }
 

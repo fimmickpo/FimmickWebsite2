@@ -8,6 +8,8 @@ import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { v52Description, v52Doc, v52Route } from "@/lib/v52/catalog";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
+import { geoApplicationSchema, geoPublicFeatures, geoReportImage } from "@/lib/v52/geo-product";
+import { GeoProductDetails } from "./GeoProductDetails";
 
 const sectionZh: Record<string, string> = {
   products: "產品",
@@ -34,7 +36,9 @@ function v52Crumbs(locale: Locale, id: string, title: string) {
 
 export function v52Metadata(locale: Locale, id: string): Metadata {
   const doc = v52Doc(locale, id);
-  const meta = pageMetadata({ locale, path: v52Route(id), title: doc.title, description: v52Description(doc) });
+  const meta = pageMetadata({ locale, path: v52Route(id), title: doc.title, description: v52Description(doc),
+    ...(doc.geoDetails && { image: geoReportImage(locale), imageAlt: doc.geoDetails.imageAlt }),
+  });
   if (id === "home") return { ...meta, title: { absolute: doc.title.length <= 65 ? doc.title : doc.title.slice(0, 64) + "…" } };
   return meta;
 }
@@ -56,7 +60,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   // The report guide precedes the existing consultation CTA in all three catalog layouts.
   const html = doc.reportGuide ? doc.main.replace('<section class="final">', `${doc.reportGuide}$&`) : doc.main;
   const body = presentPublicHtml(html, locale);
-  let main = body;
+  let main = doc.geoDetails ? geoPublicFeatures(body, locale, doc.geoDetails.brandedReports) : body;
   if (id === "home") main = homePosterDataAttributes(body);
   if (id === "products/aip") {
     // Both catalog formats have exactly one three-step workflow with bold lead-ins.
@@ -86,6 +90,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   return (
     <>
       {crumbs ? <JsonLd data={crumbs} /> : null}
+      {doc.geoDetails && <JsonLd data={geoApplicationSchema(locale, doc.description)} />}
       {id === "home" ? (
         // The locked hero sheet must stay a root URL so its relative font and mask paths resolve.
         // eslint-disable-next-line @next/next/no-css-tags
@@ -103,6 +108,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
         </noscript>
       ) : null}
       <div data-hero-captions={doc.heroCaptions && JSON.stringify(doc.heroCaptions)} className={pageClass} dangerouslySetInnerHTML={{ __html: main }} />
+      {doc.geoDetails && <GeoProductDetails locale={locale} copy={doc.geoDetails} />}
     </>
   );
 }
