@@ -54,7 +54,12 @@ function homePosterDataAttributes(html: string): string {
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
   const body = presentPublicHtml(doc.main, locale);
-  const main = id === "home" ? homePosterDataAttributes(body) : body;
+  let main = body;
+  if (id === "home") main = homePosterDataAttributes(body);
+  if (id === "products/aip") {
+    // Both catalog formats have exactly one three-step workflow with bold lead-ins.
+    main = body.replace(/<(ol class="steps|ul class="bul)">(?=<li(?: class="step")?><strong>(?:Research\.|資料研究。|资料研究。)<\/strong>)/, '<$1 workflow-steps">');
+  }
   const crumbs = v52Crumbs(locale, id, doc.title);
   const pageClass = [
     id === "home" && styles.screen,
