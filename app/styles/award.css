@@ -22,6 +22,16 @@
 
 ::selection { background: var(--magenta-700); color: #fff; }
 
+/* The green rule introduces the home while its heading and controls are already readable. */
+@keyframes rule-entry { from { transform: scaleX(.25); } }
+@media (prefers-reduced-motion: no-preference) {
+  .c2-hero .c2-rule { transform-origin: left; animation: rule-entry 360ms var(--ease-out) both; }
+  @view-transition { navigation: auto; }
+  html { view-transition-name: none; }
+  .site-header .logo { view-transition-name: fimmick-logo; }
+  ::view-transition-group(fimmick-logo) { animation-duration: 180ms; }
+}
+
 /* The accent face itself lives in editorial.css (shared with the global 404). This file loads on
    every route; the homepage-only rules are in award-home.css, which loads after cinematic.css (see
    the e2e cascade test). */
