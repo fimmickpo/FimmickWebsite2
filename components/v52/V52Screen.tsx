@@ -100,10 +100,6 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
           <link rel="stylesheet" href="/assets/hero/home-hant-body.css" />
         </noscript>
       ) : null}
-      {id === "home" && locale === "zh-hans" ? (
-        // eslint-disable-next-line @next/next/no-css-tags
-        <link rel="stylesheet" href="/v52/hans-hero.css" precedence="hero" />
-      ) : null}
       <div data-hero-captions={doc.heroCaptions && JSON.stringify(doc.heroCaptions)} className={pageClass} dangerouslySetInnerHTML={{ __html: main }} />
     </>
   );

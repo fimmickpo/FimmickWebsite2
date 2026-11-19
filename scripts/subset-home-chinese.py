@@ -7,6 +7,7 @@ import hashlib
 import json
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import sys
 
 from fontTools import subset
@@ -65,7 +66,17 @@ body_css = write_face(master, 'noto-tc-home-body.woff2', body, 'Noto Sans TC', '
 css = write_face(master, 'noto-tc-home-hero.woff2', critical, 'Noto Sans TC', '100 900')
 (ASSETS / 'home-hant.css').write_text(css, encoding='utf-8', newline='\n')
 css = write_face(master, 'noto-sc-home-body.woff2', Text(hans['main'] + CATALOG['chrome']['zh-hans']).characters, 'Noto Sans TC', '100 900')
-css += write_face(ASSETS / 'Roboto-VariableFont_wdth,wght.woff2', 'roboto-hans-hero.woff2', hero_chars(hans), 'C2Roboto', '100 900')
-for style, weight in [('Regular', '400'), ('Bold', '700 900')]:
-    css += write_face(ASSETS / f'NotoSansTC-{style}-hero-v0.2.3.woff2', f'c2-hans-{style.lower()}.woff2', hero_chars(hans), 'C2TC', weight)
+css += write_face(ASSETS / 'Roboto-VariableFont_wdth,wght.woff2', 'roboto-hans-hero.woff2', hero_chars(hans), 'C2HansRoboto', '100 900')
+hero = hans['main'].split('</section>', 1)[0]
+regular = r'<p class="c2-(?:sub|disc)">.*?</p>'
+paragraphs = re.findall(regular, hero, flags=re.S)
+if len(paragraphs) != 2:
+    raise ValueError('Expected the two regular-weight Simplified hero paragraphs')
+bold = {**hans, 'main': re.sub(regular, '', hero, flags=re.S)}
+for style, weight, points in [('Regular', '400', Text(''.join(paragraphs) + '↓').characters),
+                              ('Bold', '700 900', hero_chars(bold))]:
+    css += write_face(ASSETS / f'NotoSansTC-{style}-hero-v0.2.3.woff2', f'c2-hans-{style.lower()}.woff2', points, 'C2HansTC', weight)
+# Separate family names prevent the unbounded Latin face from fetching again to test for CJK glyphs.
+css += '.c2-hero[data-lang="zh-hans"],.c2-hero[data-lang="zh-hans"] .c2-controls button{font-family:C2HansRoboto,C2HansTC,sans-serif}\n'
+css += (ROOT / 'public/v52/hans-hero.css').read_text(encoding='utf-8')
 (ASSETS / 'home-hans.css').write_text(css, encoding='utf-8', newline='\n')
