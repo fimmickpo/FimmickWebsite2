@@ -3,45 +3,45 @@
     "url": "http://127.0.0.1:3118/en",
     "preset": "Lighthouse 13.5 mobile simulated, cold navigation, 3 runs",
     "median": {
-      "perf": 90,
+      "perf": 91,
       "a11y": 100,
       "bp": 100,
       "seo": 100,
-      "lcp_ms": 3197,
+      "lcp_ms": 3260,
       "cls": 0,
-      "tbt_ms": 174,
-      "bytes": 1264516
+      "tbt_ms": 138,
+      "bytes": 1264523
     },
     "samples": [
+      {
+        "perf": 88,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3339,
+        "cls": 0,
+        "tbt_ms": 214,
+        "bytes": 1264523
+      },
       {
         "perf": 92,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3155,
+        "lcp_ms": 3169,
         "cls": 0,
-        "tbt_ms": 113,
-        "bytes": 1264516
+        "tbt_ms": 114,
+        "bytes": 1264523
       },
       {
-        "perf": 90,
+        "perf": 91,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3197,
+        "lcp_ms": 3260,
         "cls": 0,
-        "tbt_ms": 174,
-        "bytes": 1264516
-      },
-      {
-        "perf": 90,
-        "a11y": 100,
-        "bp": 100,
-        "seo": 100,
-        "lcp_ms": 3300,
-        "cls": 0,
-        "tbt_ms": 179,
-        "bytes": 1264516
+        "tbt_ms": 138,
+        "bytes": 1264523
       }
     ],
     "nonPerfectAudits": [
@@ -54,51 +54,50 @@
     "url": "http://127.0.0.1:3118/en",
     "preset": "Lighthouse 13.5 mobile simulated, cold navigation, 3 runs",
     "median": {
-      "perf": 91,
+      "perf": 93,
       "a11y": 100,
       "bp": 100,
       "seo": 100,
-      "lcp_ms": 3253,
+      "lcp_ms": 3178,
       "cls": 0,
-      "tbt_ms": 136,
-      "bytes": 1264772
+      "tbt_ms": 67,
+      "bytes": 1264773
     },
     "samples": [
       {
-        "perf": 91,
+        "perf": 88,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3281,
+        "lcp_ms": 3359,
         "cls": 0,
-        "tbt_ms": 148,
-        "bytes": 1264772
-      },
-      {
-        "perf": 91,
-        "a11y": 100,
-        "bp": 100,
-        "seo": 100,
-        "lcp_ms": 3253,
-        "cls": 0,
-        "tbt_ms": 136,
-        "bytes": 1264772
+        "tbt_ms": 227,
+        "bytes": 1264773
       },
       {
         "perf": 93,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3179,
+        "lcp_ms": 3178,
         "cls": 0,
-        "tbt_ms": 69,
-        "bytes": 1264772
+        "tbt_ms": 67,
+        "bytes": 1264773
+      },
+      {
+        "perf": 93,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3176,
+        "cls": 0,
+        "tbt_ms": 60,
+        "bytes": 1264773
       }
     ],
     "nonPerfectAudits": [
       "first-contentful-paint",
-      "largest-contentful-paint",
-      "total-blocking-time"
+      "largest-contentful-paint"
     ]
   }
 }
