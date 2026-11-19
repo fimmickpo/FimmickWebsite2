@@ -76,6 +76,10 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   if (id === "home" && locale !== "zh-hant") {
     preload(HERO_WOFF2, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   }
+  if (id === "home" && locale !== "en") {
+    const headlineFace = locale === "zh-hant" ? "noto-tc-home-hero" : "c2-hans-bold";
+    preload(`/assets/hero/${headlineFace}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
   return (
     <>
       {crumbs ? <JsonLd data={crumbs} /> : null}
@@ -83,6 +87,11 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
         // The locked hero sheet must stay a root URL so its relative font and mask paths resolve.
         // eslint-disable-next-line @next/next/no-css-tags
         <link rel="stylesheet" href="/hero-c2.css" precedence="hero" />
+      ) : null}
+      {id === "home" && locale !== "en" ? (
+        // These faces cover the home copy with smaller slices of the same licensed fonts.
+        // eslint-disable-next-line @next/next/no-css-tags
+        <link rel="stylesheet" href={`/assets/hero/home-${locale.slice(3)}.css`} precedence="hero" />
       ) : null}
       {id === "home" && locale === "zh-hans" ? (
         // eslint-disable-next-line @next/next/no-css-tags

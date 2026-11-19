@@ -17,6 +17,11 @@ export function Shell({ locale, pathname, children }: { locale: Locale; pathname
   const chrome = v52Chrome(locale);
   return (
     <>
+      {locale !== "en" && pathname !== `/${locale}` ? (
+        // Home serves its own smaller font slices for the catalog and chrome.
+        // eslint-disable-next-line @next/next/no-css-tags
+        <link rel="stylesheet" href="/fonts/noto-sans-tc.css" precedence="shell" />
+      ) : null}
       <LocaleChrome html={chrome.header} pathname={pathname} locale={locale} />
       <V52Main pathname={pathname}>{children}</V52Main>
       <div className="v52-chrome" dangerouslySetInnerHTML={{ __html: presentPublicHtml(chrome.footer, locale) }} />

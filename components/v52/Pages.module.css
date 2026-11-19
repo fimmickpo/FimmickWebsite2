@@ -50,6 +50,25 @@
   line-height: var(--lh-body);
 }
 
+/* These long catalog sections follow the jobs list. Keep their place in the
+   scroll track while the browser skips their cards until they approach view. */
+@media screen {
+  .screen > section:nth-of-type(3),
+  .screen > section:nth-of-type(5) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 75rem;
+  }
+
+  .screen > section:nth-of-type(3) {
+    contain-intrinsic-block-size: auto 200rem;
+  }
+}
+
+@media screen and (min-width: 58rem) {
+  .screen > section:nth-of-type(3) { contain-intrinsic-block-size: auto 90rem; }
+  .screen > section:nth-of-type(5) { contain-intrinsic-block-size: auto 38rem; }
+}
+
 @media (min-width: 58rem) {
   .screen :global(.jobs > .container) {
     display: grid;
