@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import styles from "./Pages.module.css";
+import workflow from "./Workflow.module.css";
+import detail from "./Detail.module.css";
 import { preload } from "react-dom";
 import { JsonLd } from "@/components/JsonLd";
 import { zh, type Locale } from "@/lib/i18n";
@@ -39,7 +42,7 @@ export function v52Metadata(locale: Locale, id: string): Metadata {
 const HERO_WOFF2 = "/assets/hero/Roboto-VariableFont_wdth,wght.woff2";
 const HERO_DESKTOP_POSTER = ' poster="assets/hero/poster-desktop-en.png"';
 const HERO_RESPONSIVE_POSTER =
-  ' data-poster-desktop="assets/hero/poster-desktop-en.png" data-poster-mobile="assets/hero/poster-mobile-zh.png"';
+  ' data-poster-desktop="/assets/hero/poster-desktop-en.webp" data-poster-mobile="/assets/hero/poster-mobile-zh.webp"';
 
 function homePosterDataAttributes(html: string): string {
   const count = html.split(HERO_DESKTOP_POSTER).length - 1;
@@ -53,8 +56,21 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   // The report guide precedes the existing consultation CTA in all three catalog layouts.
   const html = doc.reportGuide ? doc.main.replace('<section class="final">', `${doc.reportGuide}$&`) : doc.main;
   const body = presentPublicHtml(html, locale);
-  const main = id === "home" ? homePosterDataAttributes(body) : body;
+  let main = body;
+  if (id === "home") main = homePosterDataAttributes(body);
+  if (id === "products/aip") {
+    // Both catalog formats have exactly one three-step workflow with bold lead-ins.
+    main = body.replace(/<(ol class="steps|ul class="bul)">(?=<li(?: class="step")?><strong>(?:Research\.|資料研究。|资料研究。)<\/strong>)/, '<$1 workflow-steps">');
+  }
   const crumbs = v52Crumbs(locale, id, doc.title);
+  const pageClass = [
+    id === "home" && styles.screen,
+    id === "products" && "v52-products",
+    id.startsWith("products/") && "v52-product",
+    id === "products/aip" && workflow.story,
+    (id.startsWith("products/") || id.startsWith("cases/")) && detail.detail,
+    id.startsWith("cases/") && detail.caseFile,
+  ].filter(Boolean).join(" ") || undefined;
   // A JSX preload is emitted twice on this Next/React SSR path: once as the
   // floated resource hint and again inside the layout head. preload() is the
   // single hint, the same call next/font uses. Traditional home keeps the
@@ -68,13 +84,13 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
       {id === "home" ? (
         // The locked hero sheet must stay a root URL so its relative font and mask paths resolve.
         // eslint-disable-next-line @next/next/no-css-tags
-        <link rel="stylesheet" href="/hero-c2.css" />
+        <link rel="stylesheet" href="/hero-c2.css" precedence="hero" />
       ) : null}
       {id === "home" && locale === "zh-hans" ? (
         // eslint-disable-next-line @next/next/no-css-tags
-        <link rel="stylesheet" href="/v52/hans-hero.css" />
+        <link rel="stylesheet" href="/v52/hans-hero.css" precedence="hero" />
       ) : null}
-      <div className={id === "products" ? "v52-products" : id.startsWith("products/") ? "v52-product" : undefined} dangerouslySetInnerHTML={{ __html: main }} />
+      <div data-hero-captions={doc.heroCaptions && JSON.stringify(doc.heroCaptions)} className={pageClass} dangerouslySetInnerHTML={{ __html: main }} />
     </>
   );
 }

@@ -22,6 +22,30 @@
 
 ::selection { background: var(--magenta-700); color: #fff; }
 
+/* A desktop pointer moves only the arrow inside the original link target. */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .v52-page .pcard .card-title > [aria-hidden] {
+    display: inline-block;
+    transition: transform 180ms var(--ease-out);
+  }
+  .v52-page .pcard .card-title:is(:hover, :focus-visible) > [aria-hidden] { transform: translateX(.4em); }
+}
+.v52-page .pcard .card-title:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  text-decoration: underline;
+}
+
+/* The green rule introduces the home while its heading and controls are already readable. */
+@keyframes rule-entry { from { transform: scaleX(.25); } }
+@media (prefers-reduced-motion: no-preference) {
+  .c2-hero .c2-rule { transform-origin: left; animation: rule-entry 360ms var(--ease-out) both; }
+  @view-transition { navigation: auto; }
+  html { view-transition-name: none; }
+  .site-header .logo { view-transition-name: fimmick-logo; }
+  ::view-transition-group(fimmick-logo) { animation-duration: 180ms; }
+}
+
 /* The accent face itself lives in editorial.css (shared with the global 404). This file loads on
    every route; the homepage-only rules are in award-home.css, which loads after cinematic.css (see
    the e2e cascade test). */

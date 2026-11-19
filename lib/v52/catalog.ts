@@ -2,7 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Locale } from "@/lib/i18n";
 
-export type V52Doc = { title: string; description: string; main: string; file?: string; source?: string; hero?: boolean; reportGuide?: string };
+export type V52Doc = {
+  title: string;
+  description: string;
+  main: string;
+  file?: string;
+  source?: string;
+  hero?: boolean;
+  reportGuide?: string;
+  heroCaptions?: { play: string; opening: [string, string]; preparation: string; decision: string };
+};
 type PageRecord = { route: string; en: V52Doc; "zh-hant": V52Doc };
 type Catalog = {
   pages: Record<string, PageRecord>;
