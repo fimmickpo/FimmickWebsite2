@@ -282,8 +282,8 @@ def main() -> None:
         fail("shaping mismatch: " + " | ".join(shape_bad))
     proof = {
         "pins": PINS,
-        "source": str(SRC.relative_to(ROOT)),
-        "output": str(OUT.relative_to(ROOT)),
+        "source": SRC.relative_to(ROOT).as_posix(),
+        "output": OUT.relative_to(ROOT).as_posix(),
         "sourceSha256": sha256(SRC),
         "outputSha256": sha256(OUT),
         "outputBytes": OUT.stat().st_size,
