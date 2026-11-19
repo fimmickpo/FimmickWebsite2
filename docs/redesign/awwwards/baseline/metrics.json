@@ -1,0 +1,180 @@
+{
+  "base": "http://127.0.0.1:3117",
+  "capturedAt": "2026-11-19T17:23:16.601Z",
+  "metrics": {
+    "desktop-home": {
+      "totals": {
+        "all": {
+          "cjk": 0,
+          "latin": 928
+        },
+        "prose": {
+          "cjk": 0,
+          "latin": 644
+        },
+        "headings": {
+          "cjk": 0,
+          "latin": 96
+        },
+        "artefact": {
+          "cjk": 0,
+          "latin": 0
+        },
+        "explanatory": {
+          "cjk": 0,
+          "latin": 928
+        }
+      },
+      "sections": 0,
+      "photographs": 0,
+      "svgs": 0,
+      "videos": 1,
+      "height": 6412
+    },
+    "desktop-home-zh-hant": {
+      "totals": {
+        "all": {
+          "cjk": 1259,
+          "latin": 220
+        },
+        "prose": {
+          "cjk": 1033,
+          "latin": 54
+        },
+        "headings": {
+          "cjk": 84,
+          "latin": 42
+        },
+        "artefact": {
+          "cjk": 0,
+          "latin": 0
+        },
+        "explanatory": {
+          "cjk": 1259,
+          "latin": 220
+        }
+      },
+      "sections": 0,
+      "photographs": 0,
+      "svgs": 0,
+      "videos": 1,
+      "height": 6121
+    },
+    "desktop-home-zh-hans": {
+      "totals": {
+        "all": {
+          "cjk": 1284,
+          "latin": 114
+        },
+        "prose": {
+          "cjk": 1111,
+          "latin": 57
+        },
+        "headings": {
+          "cjk": 76,
+          "latin": 41
+        },
+        "artefact": {
+          "cjk": 0,
+          "latin": 0
+        },
+        "explanatory": {
+          "cjk": 1284,
+          "latin": 114
+        }
+      },
+      "sections": 0,
+      "photographs": 0,
+      "svgs": 0,
+      "videos": 1,
+      "height": 5534
+    },
+    "mobile-home": {
+      "totals": {
+        "all": {
+          "cjk": 0,
+          "latin": 928
+        },
+        "prose": {
+          "cjk": 0,
+          "latin": 644
+        },
+        "headings": {
+          "cjk": 0,
+          "latin": 96
+        },
+        "artefact": {
+          "cjk": 0,
+          "latin": 0
+        },
+        "explanatory": {
+          "cjk": 0,
+          "latin": 928
+        }
+      },
+      "sections": 0,
+      "photographs": 0,
+      "svgs": 0,
+      "videos": 1,
+      "height": 10906
+    },
+    "mobile-home-zh-hant": {
+      "totals": {
+        "all": {
+          "cjk": 1259,
+          "latin": 220
+        },
+        "prose": {
+          "cjk": 1033,
+          "latin": 54
+        },
+        "headings": {
+          "cjk": 84,
+          "latin": 42
+        },
+        "artefact": {
+          "cjk": 0,
+          "latin": 0
+        },
+        "explanatory": {
+          "cjk": 1259,
+          "latin": 220
+        }
+      },
+      "sections": 0,
+      "photographs": 0,
+      "svgs": 0,
+      "videos": 1,
+      "height": 10299
+    },
+    "mobile-home-zh-hans": {
+      "totals": {
+        "all": {
+          "cjk": 1284,
+          "latin": 114
+        },
+        "prose": {
+          "cjk": 1111,
+          "latin": 57
+        },
+        "headings": {
+          "cjk": 76,
+          "latin": 41
+        },
+        "artefact": {
+          "cjk": 0,
+          "latin": 0
+        },
+        "explanatory": {
+          "cjk": 1284,
+          "latin": 114
+        }
+      },
+      "sections": 0,
+      "photographs": 0,
+      "svgs": 0,
+      "videos": 1,
+      "height": 8810
+    }
+  }
+}

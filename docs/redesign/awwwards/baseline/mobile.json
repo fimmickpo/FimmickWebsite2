@@ -1,0 +1,52 @@
+{
+  "url": "http://127.0.0.1:3117/en",
+  "preset": "Lighthouse 13.5 mobile simulated, cold navigation, 3 runs",
+  "median": {
+    "perf": 93,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 69,
+    "lcp_ms": 3061,
+    "cls": 0,
+    "tbt_ms": 97,
+    "bytes": 1263168
+  },
+  "samples": [
+    {
+      "perf": 93,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 69,
+      "lcp_ms": 3061,
+      "cls": 0,
+      "tbt_ms": 92,
+      "bytes": 1263168
+    },
+    {
+      "perf": 93,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 69,
+      "lcp_ms": 3059,
+      "cls": 0,
+      "tbt_ms": 97,
+      "bytes": 1263168
+    },
+    {
+      "perf": 87,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 69,
+      "lcp_ms": 3290,
+      "cls": 0,
+      "tbt_ms": 269,
+      "bytes": 1263168
+    }
+  ],
+  "nonPerfectAudits": [
+    "first-contentful-paint",
+    "largest-contentful-paint",
+    "total-blocking-time",
+    "is-crawlable"
+  ]
+}
