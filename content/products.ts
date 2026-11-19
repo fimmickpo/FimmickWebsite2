@@ -64,7 +64,7 @@ export const products: Product[] = [
     availability: "available",
     exampleMode: "illustrative-sample",
     summary: {
-      en: "Scan a website to see what AI search tools can read, inspect the evidence and choose the first fixes.",
+      en: "Scan your website for AI search readiness and review the top three fixes.",
       zh: "掃描網站，了解 AI 搜尋工具可讀取哪些內容，查看證據並選定首批修正項目。",
     },
     whoFor: { en: "Marketing, SEO and web teams deciding which pages and site files to improve first.", zh: "需要決定優先改善哪些網頁和網站檔案的市場推廣、SEO 及網站團隊。" },
