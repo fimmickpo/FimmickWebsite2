@@ -10,7 +10,8 @@ hero.style.setProperty('--c2-offset',offset+'px');
    (#FFFFFF → #F8A6D7). Solid fills only — no alpha, no glow, no gradient (Cleo decision 4 keeps the circle itself flat). */
 /* v0.2.5: drawn after the web fonts are ready, so the keep-clear zones use the real line boxes (not fallback-font metrics) */
 document.fonts.ready.then(function(){
-  const hero=document.querySelector('.c2-hero'), hr=hero.getBoundingClientRect(); const cv=document.getElementById('c2-field'),W=innerWidth,H=hero.clientHeight,dpr=devicePixelRatio||1;
+  if (!hero.isConnected) return;
+  const hr=hero.getBoundingClientRect(); const cv=document.getElementById('c2-field'),W=innerWidth,H=hero.clientHeight,dpr=devicePixelRatio||1;
   cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);
   const r=document.getElementById('c2-circle').getBoundingClientRect();
   const cx=r.left+r.width/2,cy=r.top-hr.top+r.height/2,R=r.width/2,mobile=W<600;
@@ -69,8 +70,7 @@ const position=()=>{
 const r=hero.querySelector('.c2-circle').getBoundingClientRect(),h=hero.getBoundingClientRect();
 const s=mobile?1:r.width/600;
 Object.assign(video.style,{width:(mobile?390:1440*s)+'px',height:(mobile?844:900*s)+'px',left:(mobile?0:r.left-810*s)+'px',top:(mobile?-64:r.top-h.top-153*s)+'px'});
-const poster=mobile?video.dataset.posterMobile:video.dataset.posterDesktop;if(poster)video.poster=poster;
-};position();
+};
 const finish=()=>{if(done)return;done=true;video.pause();video.removeAttribute('src');video.load();cancelAnimationFrame(raf);if(ctl.contains(document.activeElement))hero.focus({preventScroll:true});ctl.hidden=true;scene.style.visibility='hidden';scene.textContent='';hero.dataset.motion='end-frame';};
 hero.dataset.motion='end-frame';
 if(mq.matches){try{localStorage.setItem(KEY,'played')}catch(e){}return;}
@@ -89,7 +89,16 @@ pause.addEventListener('click',()=>{userPaused=!userPaused;pause.textContent=use
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=performance.now();else if(hiddenAt!==null&&performance.now()-hiddenAt>30000){finish();return;}resume();});
 new IntersectionObserver(e=>{off=e[e.length-1].intersectionRatio<.25;resume();},{threshold:[0,.25]}).observe(hero);
 const width=innerWidth,orientation=screen.orientation?.type;let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==width||screen.orientation?.type!==orientation)finish();},150)});mq.addEventListener('change',e=>{if(e.matches)finish();});
-const start=()=>{if(started||done)return;started=true;video.src=mobile?video.dataset.mobile:video.dataset.desktop;ctl.hidden=false;resume();};
+const start = () => {
+  if (started || done || !hero.isConnected) return;
+  started = true;
+  position();
+  const poster = mobile ? video.dataset.posterMobile : video.dataset.posterDesktop;
+  if (poster) video.poster = poster;
+  video.src = mobile ? video.dataset.mobile : video.dataset.desktop;
+  ctl.hidden = false;
+  resume();
+};
 let gate=false;const idle=()=>{if(gate)return;gate=true;'requestIdleCallback'in window?requestIdleCallback(start,{timeout:1000}):setTimeout(start,200)};
 try{if(PerformanceObserver.supportedEntryTypes.includes('largest-contentful-paint')){const observer=new PerformanceObserver(()=>{observer.disconnect();idle()});observer.observe({type:'largest-contentful-paint',buffered:true})}else if(document.readyState==='complete')idle();else addEventListener('load',idle,{once:true});}catch(e){idle();}setTimeout(start,Math.max(0,4000-performance.now()));
 })();

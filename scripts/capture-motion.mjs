@@ -1,106 +1,71 @@
 #!/usr/bin/env node
-/**
- * Motion evidence for the cinematic homepage (requires a running server).
- *   BASE_URL=http://localhost:3100 node scripts/capture-motion.mjs
- *
- * Writes to docs/redesign/cinematic/motion:
- *   - hero-entrance.webm, signature-sequence.webm (Playwright recordings)
- *   - signature-step-{1..4}.webp and signature-static.webp (reduced motion)
- *   - motion-checks.json: behaviour assertions (autoplay once, pause, step
- *     selection by keyboard, static storyboard, reduced motion, headline and
- *     CTA visible without waiting for animation).
- */
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { chromium } from "@playwright/test";
-import sharp from "sharp";
+/** Capture the current v52 hero and the product workflow, including their static states. */
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { chromium } from '@playwright/test';
+import sharp from 'sharp';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const out = path.join(root, "docs", "redesign", "cinematic", "motion");
-fs.mkdirSync(out, { recursive: true });
-const base = process.env.BASE_URL || "http://localhost:3100";
-const checks = {};
-const webp = async (buf, name) => sharp(buf).webp({ quality: 76 }).toFile(path.join(out, name));
-
+const out = path.resolve(process.env.MOTION_OUT || 'docs/redesign/awwwards/motion');
+const base = process.env.BASE_URL || 'http://localhost:3100';
+const viewport = { width: 1440, height: 900 };
+await fs.mkdir(out, { recursive: true });
 const browser = await chromium.launch();
+const checks = {};
+
+async function record(name, capture) {
+  const context = await browser.newContext({ viewport, reducedMotion: 'no-preference', recordVideo: { dir: out, size: viewport } });
+  const page = await context.newPage();
+  const video = page.video();
+  try { await capture(page); } finally { await context.close(); }
+  await video.saveAs(path.join(out, `${name}.webm`));
+  await video.delete();
+}
+
 try {
-  // 1. Hero entrance, motion allowed. Headline and CTA must be visible immediately.
-  {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: out, size: { width: 1440, height: 900 } }, reducedMotion: "no-preference" });
-    const page = await context.newPage();
-    await page.goto(base + "/en", { waitUntil: "commit" });
-    await page.waitForSelector("h1");
-    checks.headlineOpacityAtLoad = await page.evaluate(() => getComputedStyle(document.querySelector(".cine-hero__title")).opacity);
-    checks.ctaAnimationAtLoad = await page.evaluate(() => getComputedStyle(document.querySelector(".cine-hero .btn")).animationName);
-    await page.waitForTimeout(2600);
-    const video = page.video();
-    await context.close();
-    fs.renameSync(await video.path(), path.join(out, "hero-entrance.webm"));
-  }
+  await record('hero-entrance', async (page) => {
+    await page.goto(`${base}/en`, { waitUntil: 'domcontentloaded' });
+    const hero = page.locator('.c2-hero');
+    assert(await hero.locator('h1').isVisible());
+    assert(await hero.locator('.c2-call').isVisible());
+    const pause = hero.locator('.c2-pause');
+    await pause.waitFor();
+    await page.waitForFunction(() => document.querySelector('.c2-video')?.currentTime > 1.2);
+    await pause.focus();
+    await pause.press('Enter');
+    checks.pauseHolds = await hero.locator('video').evaluate(video => video.paused);
+    assert(checks.pauseHolds);
+    await pause.press('Enter');
+    await page.waitForFunction(() => !document.querySelector('.c2-video')?.paused);
+    await hero.locator('.c2-skip').click();
+    checks.afterSkip = await hero.getAttribute('data-motion');
+    assert.equal(checks.afterSkip, 'end-frame');
+    await page.reload({ waitUntil: 'networkidle' });
+    assert(await hero.locator('.c2-controls').isHidden());
+  });
 
-  // 2. Signature sequence with motion allowed.
-  {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: out, size: { width: 1440, height: 900 } }, reducedMotion: "no-preference" });
-    const page = await context.newPage();
-    await page.goto(base + "/en", { waitUntil: "networkidle" });
-    const sig = page.locator(".sig");
-    checks.stageModeWithMotion = await sig.evaluate((el) => el.classList.contains("sig--stage"));
-    await page.locator("#signature").scrollIntoViewIfNeeded();
-    await page.evaluate(() => window.scrollBy(0, -40));
-    const activeIndex = () => page.locator(".sig__step").evaluateAll((els) => els.findIndex((e) => e.getAttribute("aria-current") === "step"));
-    const seen = [];
-    for (let i = 0; i < 4; i++) {
-      await page.waitForTimeout(i === 0 ? 1600 : 5000);
-      seen.push(await activeIndex());
-      await webp(await sig.screenshot(), `signature-step-${i + 1}.webp`);
+  await record('product-workflow', async (page) => {
+    await page.goto(`${base}/en/products/aip`);
+    const steps = page.locator('.workflow-steps > li');
+    assert.equal(await steps.count(), 3);
+    for (const step of await steps.all()) {
+      await step.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+      await page.waitForTimeout(800);
     }
-    checks.autoplayVisitedSteps = seen;
-    await page.waitForTimeout(5600);
-    checks.stopsAfterLastStep = { active: await activeIndex(), playing: await page.locator(".sig__btn").first().getAttribute("aria-pressed") };
-    const video = page.video();
-    await context.close();
-    fs.renameSync(await video.path(), path.join(out, "signature-sequence.webm"));
-  }
+    checks.stageLabels = await steps.locator('strong').allTextContents();
+  });
 
-  // 3. Controls: pause, keyboard step selection, show-all storyboard.
-  {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
-    await page.goto(base + "/en", { waitUntil: "networkidle" });
-    await page.locator("#signature").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(1200);
-    const play = page.locator(".sig__btn").first();
-    checks.playingWhenVisible = await play.getAttribute("aria-pressed");
-    await play.click();
-    const pausedAt = await page.locator(".sig__step[aria-current='step']").textContent();
-    await page.waitForTimeout(6000);
-    checks.pauseHolds = pausedAt === (await page.locator(".sig__step[aria-current='step']").textContent());
-    await page.locator(".sig__step").nth(2).focus();
-    await page.keyboard.press("Enter");
-    checks.keyboardSelectsStep3 = (await page.locator(".sig__step").nth(2).getAttribute("aria-current")) === "step";
-    checks.onlyActiveFrameExposed = await page.locator(".sig__frame:not([hidden])").count();
-    await page.getByRole("button", { name: "Show all four" }).click();
-    checks.showAllExposesFrames = await page.locator(".sig__frame:not([hidden])").count();
-    await page.close();
-  }
-
-  // 4. Reduced motion: static storyboard, no autoplay, no hero animation.
-  {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
-    await page.goto(base + "/en", { waitUntil: "networkidle" });
-    await page.locator("#signature").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(6000);
-    checks.reducedMotion = {
-      storyboard: await page.locator(".sig").evaluate((el) => el.classList.contains("sig--all")),
-      framesVisible: await page.locator(".sig__frame:not([hidden])").count(),
-      playing: await page.locator(".sig__btn").first().getAttribute("aria-pressed"),
-      heroCardAnimation: await page.evaluate(() => getComputedStyle(document.querySelector(".hero-card")).animationName),
-    };
-    await webp(await page.locator(".sig").screenshot(), "signature-static.webp");
-    await page.close();
-  }
+  const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+  await page.goto(`${base}/zh-hans`, { waitUntil: 'networkidle' });
+  assert(await page.locator('.c2-controls').isHidden());
+  assert.equal(await page.locator('.c2-video').getAttribute('src'), null);
+  await page.goto(`${base}/zh-hans/products/aip`);
+  const list = page.locator('.workflow-steps');
+  assert.equal(await list.locator('li:visible').count(), 3);
+  checks.reducedMotionLine = await list.evaluate(el => getComputedStyle(el, '::after').animationName);
+  assert.equal(checks.reducedMotionLine, 'none');
+  await sharp(await list.screenshot()).webp({ quality: 84 }).toFile(path.join(out, 'static-workflow.webp'));
+  await fs.writeFile(path.join(out, 'motion-checks.json'), JSON.stringify({ base, viewport, checks }, null, 2) + '\n');
 } finally {
   await browser.close();
 }
-fs.writeFileSync(path.join(out, "motion-checks.json"), JSON.stringify({ base, capturedAt: new Date().toISOString(), checks }, null, 2));
-console.log(JSON.stringify(checks, null, 2));
