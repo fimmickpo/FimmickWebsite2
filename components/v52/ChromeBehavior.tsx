@@ -193,6 +193,30 @@ export function ChromeBehavior() {
       cleanups.push(() => link.removeEventListener("click", onClick));
     });
 
+    // The hero has its own font slice. Load the other glyphs when the visitor
+    // reaches a catalog section, opens navigation, or tabs into the page.
+    if (pathname === "/zh-hant") {
+      const bodyFont = document.createElement("link");
+      bodyFont.rel = "stylesheet";
+      bodyFont.href = "/assets/hero/home-hant-body.css";
+      const loadBodyFont = () => {
+        if (!bodyFont.isConnected) document.head.appendChild(bodyFont);
+        sections.disconnect();
+      };
+      const sections = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.intersectionRatio >= 0.01)) loadBodyFont();
+      }, { threshold: 0.01 });
+      document.querySelectorAll(".c2-hero ~ section, footer").forEach((section) => sections.observe(section));
+      document.addEventListener("focusin", loadBodyFont, { once: true });
+      document.addEventListener("pointerdown", loadBodyFont, { once: true });
+      cleanups.push(() => {
+        sections.disconnect();
+        document.removeEventListener("focusin", loadBodyFont);
+        document.removeEventListener("pointerdown", loadBodyFont);
+        bodyFont.remove();
+      });
+    }
+
     let heroScript: HTMLScriptElement | undefined;
     let blobUrl = "";
     if (document.querySelector(".c2-hero")) {

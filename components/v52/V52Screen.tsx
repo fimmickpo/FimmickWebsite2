@@ -93,6 +93,12 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
         // eslint-disable-next-line @next/next/no-css-tags
         <link rel="stylesheet" href={`/assets/hero/home-${locale.slice(3)}.css`} precedence="hero" />
       ) : null}
+      {id === "home" && locale === "zh-hant" ? (
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-css-tags */}
+          <link rel="stylesheet" href="/assets/hero/home-hant-body.css" />
+        </noscript>
+      ) : null}
       {id === "home" && locale === "zh-hans" ? (
         // eslint-disable-next-line @next/next/no-css-tags
         <link rel="stylesheet" href="/v52/hans-hero.css" precedence="hero" />

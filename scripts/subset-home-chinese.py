@@ -40,7 +40,8 @@ def write_face(source, filename, characters, family, weights):
     if not points:
         raise ValueError(f'Empty font coverage for {filename}')
     options = subset.Options()
-    options.layout_features = ['*']
+    # Homepage type is horizontal. Keep shaping, kerning and locale forms.
+    options.layout_features = [feature for feature in options.layout_features if feature not in ('vert', 'vrt2')]
     options.name_IDs = ['*']
     options.name_languages = ['*']
     cut = subset.Subsetter(options=options)
@@ -59,8 +60,9 @@ hant = CATALOG['pages']['home']['zh-hant']
 hans = CATALOG['hans']['home']
 critical = hero_chars(hant)
 body = Text(hant['main'] + CATALOG['chrome']['zh-hant']).characters - critical
-css = write_face(master, 'noto-tc-home-body.woff2', body, 'Noto Sans TC', '100 900')
-css += write_face(master, 'noto-tc-home-hero.woff2', critical, 'Noto Sans TC', '100 900')
+body_css = write_face(master, 'noto-tc-home-body.woff2', body, 'Noto Sans TC', '100 900')
+(ASSETS / 'home-hant-body.css').write_text(body_css, encoding='utf-8', newline='\n')
+css = write_face(master, 'noto-tc-home-hero.woff2', critical, 'Noto Sans TC', '100 900')
 (ASSETS / 'home-hant.css').write_text(css, encoding='utf-8', newline='\n')
 css = write_face(master, 'noto-sc-home-body.woff2', Text(hans['main'] + CATALOG['chrome']['zh-hans']).characters, 'Noto Sans TC', '100 900')
 for style, weight in [('Regular', '400'), ('Bold', '700 900')]:
