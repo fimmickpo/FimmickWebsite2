@@ -1,104 +1,409 @@
 {
-  "before": {
-    "url": "http://127.0.0.1:3118/en",
-    "preset": "Lighthouse 13.5 mobile simulated, cold navigation, 3 runs",
-    "median": {
-      "perf": 93,
-      "a11y": 100,
-      "bp": 100,
-      "seo": 100,
-      "lcp_ms": 3178,
-      "cls": 0,
-      "tbt_ms": 67,
-      "bytes": 1264773
-    },
-    "samples": [
-      {
-        "perf": 88,
-        "a11y": 100,
-        "bp": 100,
-        "seo": 100,
-        "lcp_ms": 3359,
-        "cls": 0,
-        "tbt_ms": 227,
-        "bytes": 1264773
-      },
-      {
-        "perf": 93,
-        "a11y": 100,
-        "bp": 100,
-        "seo": 100,
-        "lcp_ms": 3178,
-        "cls": 0,
-        "tbt_ms": 67,
-        "bytes": 1264773
-      },
-      {
-        "perf": 93,
-        "a11y": 100,
-        "bp": 100,
-        "seo": 100,
-        "lcp_ms": 3176,
-        "cls": 0,
-        "tbt_ms": 60,
-        "bytes": 1264773
-      }
-    ],
-    "nonPerfectAudits": [
-      "first-contentful-paint",
-      "largest-contentful-paint"
-    ]
+  "code": {
+    "before": "5cd917f41906967fc4b4b1581fd747d442275d18",
+    "after": "ee2f0d45ac85b233dcee93687f893e0d199f2d6b"
   },
-  "after": {
-    "url": "http://127.0.0.1:3118/en",
-    "preset": "Lighthouse 13.5 mobile simulated, cold navigation, 3 runs",
-    "median": {
-      "perf": 90,
-      "a11y": 100,
-      "bp": 100,
-      "seo": 100,
-      "lcp_ms": 3289,
-      "cls": 0,
-      "tbt_ms": 163,
-      "bytes": 1150735
+  "method": "Lighthouse 13.5.0 default mobile simulated throttling. Three cold navigations to each locale per transport. Median of each metric. Indexable local production builds. HTTP/2 loopback with Brotli 6. HTTP/1.1 direct Next origin with gzip.",
+  "parentHttp2": {
+    "simulate-en": {
+      "median": {
+        "perf": 90,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 2311,
+        "cls": 0,
+        "tbt_ms": 358,
+        "bytes": 1235999
+      },
+      "samples": [
+        {
+          "perf": 94,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 2321,
+          "cls": 0,
+          "tbt_ms": 231,
+          "bytes": 1235999
+        },
+        {
+          "perf": 88,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 2236,
+          "cls": 0,
+          "tbt_ms": 435,
+          "bytes": 1235999
+        },
+        {
+          "perf": 90,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 2311,
+          "cls": 0,
+          "tbt_ms": 358,
+          "bytes": 1235999
+        }
+      ]
     },
-    "samples": [
-      {
+    "simulate-zh-hant": {
+      "median": {
+        "perf": 39,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 7820,
+        "cls": 0,
+        "tbt_ms": 918,
+        "bytes": 2357508
+      },
+      "samples": [
+        {
+          "perf": 39,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 7820,
+          "cls": 0,
+          "tbt_ms": 878,
+          "bytes": 2357508
+        },
+        {
+          "perf": 39,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 7816,
+          "cls": 0,
+          "tbt_ms": 925,
+          "bytes": 2357508
+        },
+        {
+          "perf": 39,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 7864,
+          "cls": 0,
+          "tbt_ms": 918,
+          "bytes": 2357508
+        }
+      ]
+    },
+    "simulate-zh-hans": {
+      "median": {
+        "perf": 84,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3523,
+        "cls": 0,
+        "tbt_ms": 209,
+        "bytes": 1454676
+      },
+      "samples": [
+        {
+          "perf": 84,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 3523,
+          "cls": 0,
+          "tbt_ms": 243,
+          "bytes": 1454676
+        },
+        {
+          "perf": 82,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 4035,
+          "cls": 0,
+          "tbt_ms": 209,
+          "bytes": 1454676
+        },
+        {
+          "perf": 90,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 3318,
+          "cls": 0,
+          "tbt_ms": 93,
+          "bytes": 1454676
+        }
+      ]
+    }
+  },
+  "finalHttp2": {
+    "simulate-zh-hans": {
+      "median": {
         "perf": 92,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3139,
+        "lcp_ms": 2356,
         "cls": 0,
-        "tbt_ms": 126,
-        "bytes": 1150735
+        "tbt_ms": 300,
+        "bytes": 1126428
       },
-      {
+      "samples": [
+        {
+          "perf": 92,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 2270,
+          "cls": 0,
+          "tbt_ms": 300,
+          "bytes": 1126428
+        },
+        {
+          "perf": 92,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 2390,
+          "cls": 0,
+          "tbt_ms": 274,
+          "bytes": 1126428
+        },
+        {
+          "perf": 87,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 2356,
+          "cls": 0,
+          "tbt_ms": 436,
+          "bytes": 1126428
+        }
+      ]
+    },
+    "simulate-en": {
+      "median": {
+        "perf": 97,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 2256,
+        "cls": 0,
+        "tbt_ms": 138,
+        "bytes": 1122259
+      },
+      "samples": [
+        {
+          "perf": 97,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 2376,
+          "cls": 0,
+          "tbt_ms": 138,
+          "bytes": 1122259
+        },
+        {
+          "perf": 85,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 2256,
+          "cls": 0,
+          "tbt_ms": 541,
+          "bytes": 1122259
+        },
+        {
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 2192,
+          "cls": 0,
+          "tbt_ms": 59,
+          "bytes": 1122233
+        }
+      ]
+    },
+    "simulate-zh-hant": {
+      "median": {
         "perf": 90,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3289,
+        "lcp_ms": 2231,
         "cls": 0,
-        "tbt_ms": 163,
-        "bytes": 1150735
+        "tbt_ms": 360,
+        "bytes": 1117305
       },
-      {
+      "samples": [
+        {
+          "perf": 90,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 2231,
+          "cls": 0,
+          "tbt_ms": 360,
+          "bytes": 1117305
+        },
+        {
+          "perf": 89,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 2211,
+          "cls": 0,
+          "tbt_ms": 390,
+          "bytes": 1117305
+        },
+        {
+          "perf": 92,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 2251,
+          "cls": 0,
+          "tbt_ms": 310,
+          "bytes": 1117307
+        }
+      ]
+    }
+  },
+  "finalHttp1": {
+    "simulate-zh-hans": {
+      "median": {
+        "perf": 89,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3218,
+        "cls": 0,
+        "tbt_ms": 219,
+        "bytes": 1158138
+      },
+      "samples": [
+        {
+          "perf": 89,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 3218,
+          "cls": 0,
+          "tbt_ms": 219,
+          "bytes": 1158138
+        },
+        {
+          "perf": 89,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 3225,
+          "cls": 0,
+          "tbt_ms": 232,
+          "bytes": 1158138
+        },
+        {
+          "perf": 93,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 3033,
+          "cls": 0,
+          "tbt_ms": 103,
+          "bytes": 1158138
+        }
+      ]
+    },
+    "simulate-en": {
+      "median": {
         "perf": 90,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcp_ms": 3341,
+        "lcp_ms": 3261,
         "cls": 0,
-        "tbt_ms": 163,
-        "bytes": 1150735
-      }
-    ],
-    "nonPerfectAudits": [
-      "first-contentful-paint",
-      "largest-contentful-paint",
-      "total-blocking-time",
-      "speed-index"
-    ]
+        "tbt_ms": 196,
+        "bytes": 1151170
+      },
+      "samples": [
+        {
+          "perf": 88,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 3364,
+          "cls": 0,
+          "tbt_ms": 231,
+          "bytes": 1151170
+        },
+        {
+          "perf": 90,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 3202,
+          "cls": 0,
+          "tbt_ms": 196,
+          "bytes": 1151170
+        },
+        {
+          "perf": 91,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 3261,
+          "cls": 0,
+          "tbt_ms": 134,
+          "bytes": 1151170
+        }
+      ]
+    },
+    "simulate-zh-hant": {
+      "median": {
+        "perf": 93,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcp_ms": 3018,
+        "cls": 0,
+        "tbt_ms": 119,
+        "bytes": 1148317
+      },
+      "samples": [
+        {
+          "perf": 93,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 3013,
+          "cls": 0,
+          "tbt_ms": 119,
+          "bytes": 1148317
+        },
+        {
+          "perf": 93,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 3018,
+          "cls": 0,
+          "tbt_ms": 100,
+          "bytes": 1148317
+        },
+        {
+          "perf": 92,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcp_ms": 3027,
+          "cls": 0,
+          "tbt_ms": 153,
+          "bytes": 1148317
+        }
+      ]
+    }
   }
 }
