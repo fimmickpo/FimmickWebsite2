@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import styles from "./Pages.module.css";
 import workflow from "./Workflow.module.css";
+import detail from "./Detail.module.css";
 import { preload } from "react-dom";
 import { JsonLd } from "@/components/JsonLd";
 import { zh, type Locale } from "@/lib/i18n";
@@ -65,6 +66,8 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
     id === "products" && "v52-products",
     id.startsWith("products/") && "v52-product",
     id === "products/aip" && workflow.story,
+    (id.startsWith("products/") || id.startsWith("cases/")) && detail.detail,
+    id.startsWith("cases/") && detail.caseFile,
   ].filter(Boolean).join(" ") || undefined;
   // A JSX preload is emitted twice on this Next/React SSR path: once as the
   // floated resource hint and again inside the layout head. preload() is the
