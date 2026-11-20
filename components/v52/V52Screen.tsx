@@ -53,7 +53,9 @@ function homePosterDataAttributes(html: string): string {
 /** Renders one locked v5.2 page body. The route shell supplies the nav and footer. */
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
-  const body = presentPublicHtml(doc.main, locale);
+  // The report guide precedes the existing consultation CTA in all three catalog layouts.
+  const html = doc.reportGuide ? doc.main.replace('<section class="final">', `${doc.reportGuide}$&`) : doc.main;
+  const body = presentPublicHtml(html, locale);
   let main = body;
   if (id === "home") main = homePosterDataAttributes(body);
   if (id === "products/aip") {
