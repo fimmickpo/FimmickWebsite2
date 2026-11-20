@@ -8,6 +8,7 @@ import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { v52Description, v52Doc, v52Route } from "@/lib/v52/catalog";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
+import { fillHansProductFaq } from "@/lib/v52/product-faq";
 import { geoApplicationSchema, geoPublicFeatures, geoReportImage, geoScanActions } from "@/lib/v52/geo-product";
 import { GeoProductDetails } from "./GeoProductDetails";
 import { ScanOverview } from "./ScanOverview";
@@ -62,6 +63,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const html = doc.reportGuide ? doc.main.replace('<section class="final">', `${doc.reportGuide}$&`) : doc.main;
   const body = geoScanActions(presentPublicHtml(html, locale), locale);
   let main = doc.geoDetails ? geoPublicFeatures(body, locale, doc.geoDetails.brandedReports) : body;
+  if (locale === "zh-hans") main = fillHansProductFaq(main, id);
   if (id === "home") main = homePosterDataAttributes(body);
   if (id === "products/aip") {
     // Both catalog formats have exactly one three-step workflow with bold lead-ins.
