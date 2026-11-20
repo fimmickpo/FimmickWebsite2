@@ -1,0 +1,560 @@
+{
+  "productId": "geo",
+  "retrievedAt": "2026-11-19T19:29:00.643Z",
+  "sourceSite": "https://aiso-kappa.vercel.app",
+  "route": "/products/geo",
+  "locales": {
+    "en": "en",
+    "zh-hant": "zh-HK",
+    "zh-hans": "zh-HK"
+  },
+  "translation": "EN and Traditional Chinese checked against the two public product locales. Simplified Chinese is a FIMMICK translation. Its links and screenshots use the original Hong Kong Chinese edition.",
+  "identity": {
+    "siteName": "Fimmick AISO",
+    "corporateName": "GEO / AI SEO",
+    "tagline": "See if ChatGPT, Perplexity and Google AI can read and quote your site.",
+    "headline": "Can AI recommend your business?",
+    "sources": [
+      "https://aiso-kappa.vercel.app/en"
+    ]
+  },
+  "features": {
+    "readiness": {
+      "input": "Public website URL",
+      "checks": 20,
+      "maxScore": 100,
+      "groups": {
+        "Core": 45,
+        "Extended": 30,
+        "GEO": 25
+      },
+      "result": "Readiness grade, individual assessments, evidence coverage and top three fixes. A point-in-time result with collection limits.",
+      "fixPack": [
+        "llms.txt",
+        "robots.txt patch",
+        "FAQ JSON-LD"
+      ],
+      "sources": [
+        "https://aiso-kappa.vercel.app/en",
+        "https://aiso-kappa.vercel.app/en/scan",
+        "https://aiso-kappa.vercel.app/en/methodology",
+        "https://aiso-kappa.vercel.app/en/pricing"
+      ]
+    },
+    "pulse": {
+      "description": "Sample responses to selected prompts on platforms available under the plan. A mention is an observation for that run.",
+      "platforms": [
+        "ChatGPT",
+        "Google AI",
+        "Perplexity",
+        "Claude",
+        "Gemini"
+      ],
+      "sources": [
+        "https://aiso-kappa.vercel.app/en/platform/ai-visibility",
+        "https://aiso-kappa.vercel.app/en/pricing"
+      ]
+    },
+    "platform": [
+      {
+        "capability": "search-intelligence",
+        "scope": "Current scans assess readiness signals on the evaluated site. They can support a technical review alongside your own search analytics.",
+        "boundary": "Live search rankings, Search Console data and search-volume measurements are not provided by this page. A check result does not establish ranking impact.",
+        "source": "https://aiso-kappa.vercel.app/en/platform/search-intelligence"
+      },
+      {
+        "capability": "site-health",
+        "scope": "The headline score has a maximum of 100 points. It summarises the current checks; individual findings explain the assessment.",
+        "boundary": "Input URLs are normalised to their origin. This is not a crawl of every page, a security audit or proof that an AI provider will use your content.",
+        "source": "https://aiso-kappa.vercel.app/en/platform/site-health"
+      },
+      {
+        "capability": "demand-intelligence",
+        "scope": "Question-bank entries describe the prompts your team chooses to investigate. They help make an observation repeatable and explainable.",
+        "boundary": "Suggested questions are not measured search demand. They do not establish market size, popularity or a complete picture of customer needs.",
+        "source": "https://aiso-kappa.vercel.app/en/platform/demand-intelligence"
+      },
+      {
+        "capability": "brand-product-discovery",
+        "scope": "This page describes a proposed direction. It does not display a live entity record, discovery result or verified product catalogue.",
+        "boundary": "There is no live discovery backend or publishing action here. You can use the existing website scan to review current site readiness.",
+        "source": "https://aiso-kappa.vercel.app/en/platform/brand-product-discovery"
+      },
+      {
+        "capability": "ai-visibility",
+        "scope": "A Pulse result belongs to a particular set of questions and collection conditions. Use the sample context when explaining mentions or omissions.",
+        "boundary": "Samples are not global AI rankings or exhaustive provider coverage. Answers can vary, and a brand mention does not demonstrate a sale or causal uplift.",
+        "source": "https://aiso-kappa.vercel.app/en/platform/ai-visibility"
+      },
+      {
+        "capability": "action-studio",
+        "scope": "An output is a proposed change based on available inputs. Keep the finding and the edited version together during review.",
+        "boundary": "Generated text can be wrong or incomplete. Fimmick AISO does not autonomously publish these fixes, and generating an output does not prove it was deployed or improved performance.",
+        "source": "https://aiso-kappa.vercel.app/en/platform/action-studio"
+      },
+      {
+        "capability": "governed-agents",
+        "scope": "These are design principles for a future capability. Existing workspace assistance is not a live policy or approval engine.",
+        "boundary": "No governed-agent execution, approval queue or autonomous publication is offered here. Existing scans remain available independently.",
+        "source": "https://aiso-kappa.vercel.app/en/platform/governed-agents"
+      },
+      {
+        "capability": "proof",
+        "scope": "A report communicates the records available to it. Dates, scope and missing observations matter when a reader evaluates the conclusion.",
+        "boundary": "A report is not independent certification. A delivery-to-outcome ledger and proven causal uplift are not established by the current report workflow.",
+        "source": "https://aiso-kappa.vercel.app/en/platform/proof"
+      }
+    ]
+  },
+  "pricing": {
+    "sources": [
+      "https://aiso-kappa.vercel.app/en/pricing",
+      "https://aiso-kappa.vercel.app/zh-HK/pricing",
+      "https://aiso-kappa.vercel.app/en"
+    ],
+    "currency": null,
+    "currencyDisplayed": "$",
+    "billingPeriod": "monthly",
+    "firstScan": "Free, no sign-up or credit card. Create a free account to save the scan and continue to the owned report.",
+    "plans": [
+      {
+        "name": "Basic",
+        "amountShown": "$199/mo",
+        "brands": 1,
+        "scans": "3 per month",
+        "history": "4 weeks",
+        "features": [
+          "20 checks",
+          "Core Fix Pack"
+        ]
+      },
+      {
+        "name": "Pro",
+        "amountShown": "$599/mo",
+        "brands": 3,
+        "scans": "on demand subject to fair use",
+        "history": "26 weeks",
+        "features": [
+          "Advanced Fix Packs",
+          "Custom prompt bank",
+          "Share-of-Voice alerts",
+          "Agency-branded online report"
+        ],
+        "comingSoon": [
+          "Automated weekly monitoring",
+          "Competitor citation benchmarking"
+        ]
+      },
+      {
+        "name": "Enterprise",
+        "amountShown": "$999/month starting price",
+        "brands": 10,
+        "scans": "on demand subject to fair use",
+        "history": "Account lifetime while subscribed",
+        "features": [
+          "Agency-branded online report",
+          "Competitor citation benchmarking",
+          "CSV export",
+          "Priority product support"
+        ],
+        "comingSoon": [
+          "Automated weekly monitoring"
+        ]
+      },
+      {
+        "name": "Enterprise Custom",
+        "amountShown": null,
+        "features": [
+          "SSO",
+          "Scoped API access",
+          "Custom AI platforms",
+          "Contractual SLA",
+          "Custom quotas",
+          "Dedicated customer success"
+        ],
+        "contact": "mailto:aeo@fimmick.com"
+      }
+    ]
+  },
+  "integrations": {
+    "dependencies": {
+      "Neon": "Authentication and database access",
+      "OpenRouter": "AI calls",
+      "Stripe": "Billing",
+      "Resend": "Email"
+    },
+    "userConnectors": [],
+    "scope": "Public integrations page names application dependencies. It does not offer a connector dashboard or a user-connected Search Console integration.",
+    "sources": [
+      "https://aiso-kappa.vercel.app/en/integrations"
+    ]
+  },
+  "proof": {
+    "publicEvidence": [
+      "Interactive public scan entry",
+      "Documented scoring method and incomplete-evidence handling",
+      "Static illustrative client report"
+    ],
+    "sample": {
+      "brand": "Example Brand",
+      "domain": "example.invalid",
+      "status": "Invented data and history. The sample page states that no website was scanned."
+    },
+    "customerOutcomeMetrics": [],
+    "sources": [
+      "https://aiso-kappa.vercel.app/en/scan",
+      "https://aiso-kappa.vercel.app/en/methodology",
+      "https://aiso-kappa.vercel.app/en/sample-report",
+      "https://aiso-kappa.vercel.app/en/platform/proof",
+      "https://aiso-kappa.vercel.app/en/trust"
+    ]
+  },
+  "ctas": {
+    "scan": "https://aiso-kappa.vercel.app/en/scan",
+    "pricing": "https://aiso-kappa.vercel.app/en/pricing",
+    "report": "https://aiso-kappa.vercel.app/en/sample-report",
+    "chinese": [
+      "https://aiso-kappa.vercel.app/zh-HK/scan",
+      "https://aiso-kappa.vercel.app/zh-HK/pricing",
+      "https://aiso-kappa.vercel.app/zh-HK/sample-report"
+    ],
+    "homeAnchor": "https://aiso-kappa.vercel.app/en#scan",
+    "sales": "mailto:aeo@fimmick.com",
+    "consultation": "mailto:business@fimmick.com",
+    "campaign": {
+      "utm_source": "fimmick",
+      "utm_medium": "referral",
+      "utm_campaign": "geo-product"
+    }
+  },
+  "legal": {
+    "copyright": "© 2026 Fimmick.",
+    "policyUrls": [],
+    "discovery": "No legal-policy link in the 50 public sitemap pages or public sign-in page. /en/terms and /en/privacy returned 404. No legal entity name, currency, asset licence or certification inferred.",
+    "sources": [
+      "https://aiso-kappa.vercel.app/sitemap.xml",
+      "https://aiso-kappa.vercel.app/en/auth/login",
+      "https://aiso-kappa.vercel.app/en/security",
+      "https://aiso-kappa.vercel.app/en/trust",
+      "https://aiso-kappa.vercel.app/en/terms",
+      "https://aiso-kappa.vercel.app/en/privacy"
+    ]
+  },
+  "conflicts": [
+    {
+      "field": "Display name",
+      "current": "Approved corporate product name GEO / AI SEO",
+      "source": "Fimmick AISO",
+      "resolution": "Keep the corporate page and menu label. Identify the linked application by its official name on its wordmark and in SoftwareApplication data."
+    },
+    {
+      "field": "Price and trial",
+      "current": "Generic paid-plan copy",
+      "source": "Both pricing locales show a dollar symbol without currency. The Basic button says Start Free Trial. The page describes paid subscriptions and a free first scan.",
+      "resolution": "Link to current localized pricing. Publish verified entitlements, withhold currency-specific offers and trial duration."
+    },
+    {
+      "field": "Client reports",
+      "current": "The paid plan includes client reports.",
+      "source": "Agency-branded online reports are included on Pro and Enterprise only.",
+      "resolution": "Correct visible feature copy and name the applicable tiers."
+    },
+    {
+      "field": "Scan vs. sampled answers",
+      "current": "Typed product summary starts with recorded assistant answers. A public GEO scan CTA leads to the corporate scan page.",
+      "source": "Free website-readiness scan and distinct plan-dependent Pulse answer sampling.",
+      "resolution": "Correct typed product and solution scope. Add tracked direct scan and product links."
+    },
+    {
+      "field": "Scoring",
+      "current": "Approved corporate copy omits numerical scoring breakdown.",
+      "source": "20 checks, 100 points, Core 45 / Extended 30 / GEO 25.",
+      "resolution": "Inventory exact figures. Keep the approved public description and refer readers to the source report."
+    },
+    {
+      "field": "Legal",
+      "current": "Corporate legal routes",
+      "source": "Product security and trust pages describe limitations. No linked product terms or privacy policy found.",
+      "resolution": "Leave corporate legal intact. Product policy URLs and reuse licence require owner confirmation."
+    }
+  ],
+  "assets": [
+    {
+      "master": "assets-src/products/geo/share-en.png",
+      "delivery": "/media/products/geo/share-en.webp",
+      "source": "https://aiso-kappa.vercel.app/en/sample-report",
+      "capture": "Top 1200 × 630 pixels of the public sample report at 1×",
+      "sha256": "0b5eb98cc3bab8aff092c0f91010ec79f782fde599c43d8341bcca43b9719497"
+    },
+    {
+      "master": "assets-src/products/geo/share-zh-HK.png",
+      "delivery": "/media/products/geo/share-zh-HK.webp",
+      "source": "https://aiso-kappa.vercel.app/zh-HK/sample-report",
+      "capture": "Top 1200 × 630 pixels of the public sample report at 1×",
+      "sha256": "d17a00c287ffbe7df956789342689e0dbaf09b286c93446f37a43d7104731c91"
+    },
+    {
+      "master": "assets-src/products/geo/wordmark.png",
+      "delivery": "/media/products/geo/wordmark.webp",
+      "source": "https://aiso-kappa.vercel.app/en/sample-report",
+      "capture": "Header home-link wordmark at 2×",
+      "sha256": "d0ce09046605c5647bc4838765ca11b25021390f52c9c261cf902c11f779adaa"
+    }
+  ],
+  "crawl": {
+    "sitemap": "https://aiso-kappa.vercel.app/sitemap.xml",
+    "machineReadableOverview": "https://aiso-kappa.vercel.app/llms.txt",
+    "pages": [
+      {
+        "url": "https://aiso-kappa.vercel.app/en",
+        "status": 200,
+        "title": "Fimmick AISO | Website Readiness for AI Search"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/pricing",
+        "status": 200,
+        "title": "Plans and Pricing | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/scan",
+        "status": 200,
+        "title": "Scan your website for AI search readiness | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/sample-report",
+        "status": 200,
+        "title": "Sample AI search report | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/platform",
+        "status": 200,
+        "title": "Understand your website. Choose what to improve. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/platform/search-intelligence",
+        "status": 200,
+        "title": "Build a clearer foundation for search. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/platform/site-health",
+        "status": 200,
+        "title": "Find the website issues you can act on. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/platform/demand-intelligence",
+        "status": 200,
+        "title": "Organise the questions your customers ask. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/platform/brand-product-discovery",
+        "status": 200,
+        "title": "A clearer picture of your brand and products. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/platform/ai-visibility",
+        "status": 200,
+        "title": "Inspect AI answers one sample at a time. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/platform/action-studio",
+        "status": 200,
+        "title": "Turn a finding into an editable fix. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/platform/governed-agents",
+        "status": 200,
+        "title": "Keep people responsible for agent work. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/platform/proof",
+        "status": 200,
+        "title": "Make reports easier to scrutinise. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/solutions",
+        "status": 200,
+        "title": "A review workflow for the way your team works. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/solutions/sme",
+        "status": 200,
+        "title": "Give a small team a focused starting point. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/solutions/agencies",
+        "status": 200,
+        "title": "Bring a clearer review trail to client work. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/solutions/enterprise",
+        "status": 200,
+        "title": "Bring website evidence into your existing review process. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/solutions/regulated-industries",
+        "status": 200,
+        "title": "Keep evidence and approval in the same conversation. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/how-it-works",
+        "status": 200,
+        "title": "Scan, review, change, check. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/methodology",
+        "status": 200,
+        "title": "How to read your scan evidence | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/integrations",
+        "status": 200,
+        "title": "Understand where services support the product. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/resources",
+        "status": 200,
+        "title": "Guides to the capabilities available today. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/security",
+        "status": 200,
+        "title": "Understand the controls behind the workflow. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/trust",
+        "status": 200,
+        "title": "Know what a result can support. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/en/contact",
+        "status": 200,
+        "title": "Prepare a useful product conversation. | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK",
+        "status": 200,
+        "title": "Fimmick AISO｜AI 搜尋網站就緒檢查"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/pricing",
+        "status": 200,
+        "title": "方案及收費｜Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/scan",
+        "status": 200,
+        "title": "掃描網站的 AI 搜尋就緒程度 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/sample-report",
+        "status": 200,
+        "title": "AI 搜尋報告示範 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/platform",
+        "status": 200,
+        "title": "了解網站，選擇值得改善的地方。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/platform/search-intelligence",
+        "status": 200,
+        "title": "為搜尋建立更清晰的基礎。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/platform/site-health",
+        "status": 200,
+        "title": "找出可以着手處理的網站問題。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/platform/demand-intelligence",
+        "status": 200,
+        "title": "整理客戶真正想問的問題。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/platform/brand-product-discovery",
+        "status": 200,
+        "title": "更清楚地整理品牌及產品資訊。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/platform/ai-visibility",
+        "status": 200,
+        "title": "逐個樣本理解 AI 答案。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/platform/action-studio",
+        "status": 200,
+        "title": "把發現轉成可編輯的修復建議。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/platform/governed-agents",
+        "status": 200,
+        "title": "讓人對代理工作負責。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/platform/proof",
+        "status": 200,
+        "title": "讓報告更容易核對。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/solutions",
+        "status": 200,
+        "title": "配合團隊工作的審閱流程。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/solutions/sme",
+        "status": 200,
+        "title": "讓小型團隊有清晰的起點。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/solutions/agencies",
+        "status": 200,
+        "title": "為客戶工作留下更清晰的審閱脈絡。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/solutions/enterprise",
+        "status": 200,
+        "title": "把網站證據帶進現有審閱制度。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/solutions/regulated-industries",
+        "status": 200,
+        "title": "把證據與審批放在同一場討論。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/how-it-works",
+        "status": 200,
+        "title": "掃描、審閱、修改、再檢查。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/methodology",
+        "status": 200,
+        "title": "如何解讀掃描證據 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/integrations",
+        "status": 200,
+        "title": "了解哪些服務支援產品。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/resources",
+        "status": 200,
+        "title": "了解目前可用功能的指南。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/security",
+        "status": 200,
+        "title": "了解流程背後的控制。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/trust",
+        "status": 200,
+        "title": "知道結果能支持哪些結論。 | Fimmick AISO"
+      },
+      {
+        "url": "https://aiso-kappa.vercel.app/zh-HK/contact",
+        "status": 200,
+        "title": "為產品討論準備具體資料。 | Fimmick AISO"
+      }
+    ]
+  }
+}

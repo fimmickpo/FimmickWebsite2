@@ -62,8 +62,8 @@ export const capabilities: Capability[] = [
       zh: ["更早察覺品類及競爭對手動向", "列明來源的簡報", "各市場共用的證據基礎", "減少整理監察報告的時間"],
     },
     boundaries: {
-      en: ["Uses licensed or permitted sources only", "Does not respond publicly on your behalf", "Confidence is stated; conclusions are validated by people"],
-      zh: ["只使用已授權或獲准的來源", "不會代你公開回應", "列明可信程度，結論由人核實"],
+      en: ["Uses licensed or permitted sources only", "Does not respond publicly on your behalf", "Readiness findings and sampled AI answers are reported separately", "People validate conclusions"],
+      zh: ["只使用已授權或獲准的來源", "不會代你公開回應", "分開報告就緒度結果與抽樣記錄的 AI 答案", "由人核實結論"],
     },
     solution: "market-intelligence",
     services: ["social-listening", "seo-aeo", "business-intelligence"],

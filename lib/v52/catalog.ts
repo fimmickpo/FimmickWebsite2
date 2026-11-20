@@ -10,6 +10,10 @@ export type V52Doc = {
   source?: string;
   hero?: boolean;
   reportGuide?: string;
+  geoDetails?: {
+    heading: string; intro: string; plans: string[]; report: string; pricing: string;
+    caption: string; logoAlt: string; imageAlt: string; brandedReports: string;
+  };
   heroCaptions?: { play: string; opening: [string, string]; preparation: string; decision: string };
 };
 type PageRecord = { route: string; en: V52Doc; "zh-hant": V52Doc };

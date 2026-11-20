@@ -13,6 +13,7 @@ type Input = {
   /** Locales that have an equivalent of this page. Defaults to all three. */
   alternates?: LegacyLocale[];
   image?: string;
+  imageAlt?: string;
   /**
    * The route draws its own share image (an opengraph-image.tsx beside the page). Next applies a file
    * image only when the page's metadata sets no openGraph.images, so the fallback is left out.
@@ -62,7 +63,7 @@ export function fitDescription(text: string) {
   return out.trim().length >= 70 ? out.trim() : clip(clean, 155);
 }
 
-export function pageMetadata({ locale, path, title: rawTitle, description: rawDescription, type = "website", alternates = ["en", "zh-hant", "zh-hans"], image = "/og.png", generatedImage = false, publishedTime, modifiedTime }: Input): Metadata {
+export function pageMetadata({ locale, path, title: rawTitle, description: rawDescription, type = "website", alternates = ["en", "zh-hant", "zh-hans"], image = "/og.png", imageAlt = "AI Solutions for the AI Age", generatedImage = false, publishedTime, modifiedTime }: Input): Metadata {
   const languages: Record<string, string> = {};
   for (const alt of alternates) languages[localeMeta[alt].hreflang] = localeUrl(alt, path);
   if (alternates.includes("en")) languages["x-default"] = localeUrl("en", path);
@@ -81,7 +82,7 @@ export function pageMetadata({ locale, path, title: rawTitle, description: rawDe
       url: localeUrl(locale, path),
       locale: localeMeta[locale].ogLocale,
       alternateLocale: alternates.filter((alt) => alt !== locale).map((alt) => localeMeta[alt].ogLocale),
-      ...(generatedImage ? {} : { images: [{ url: image, width: 1200, height: 630, alt: "AI Solutions for the AI Age" }] }),
+      ...(generatedImage ? {} : { images: [{ url: image, width: 1200, height: 630, alt: imageAlt }] }),
       ...(type === "article" ? { publishedTime, modifiedTime } : {}),
     },
     // No twitter:image: X falls back to og:image, so a template's own share image reaches X too.

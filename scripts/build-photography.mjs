@@ -24,6 +24,15 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// Product screenshots and the source wordmark retain their original colours and proportions.
+const geoMedia = path.join(root, "public/media/products/geo");
+fs.mkdirSync(geoMedia, { recursive: true });
+for (const name of ["wordmark", "share-en", "share-zh-HK"]) {
+  await sharp(path.join(root, "assets-src/products/geo", `${name}.png`))
+    .webp({ lossless: true }).toFile(path.join(geoMedia, `${name}.webp`));
+}
+if (process.argv.includes("--products-only")) process.exit(0);
+
 const spec = JSON.parse(fs.readFileSync(path.join(root, "assets-src/photography/scenes.json"), "utf8"));
 const masters = path.join(root, "assets-src/photography/masters");
 const out = path.join(root, "public/media/photography");
