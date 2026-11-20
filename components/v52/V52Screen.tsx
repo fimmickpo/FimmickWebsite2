@@ -63,7 +63,15 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const html = doc.reportGuide ? doc.main.replace('<section class="final">', `${doc.reportGuide}$&`) : doc.main;
   const body = geoScanActions(presentPublicHtml(html, locale), locale);
   let main = doc.geoDetails ? geoPublicFeatures(body, locale, doc.geoDetails.brandedReports) : body;
-  if (locale === "zh-hans") main = fillHansProductFaq(main, id);
+  if (locale === "zh-hans") {
+    main = fillHansProductFaq(main, id);
+    if (id === "cases/property") {
+      main = main.replace(/(<p>\s*)\*(例子[一二]：[^*<>]+。)\*/g, "$1<em>$2</em>");
+    }
+    if (id === "about") {
+      main = main.replace(/<h2>\d+\. (我们的工作方式|团队|联系我们)<\/h2>/g, "<h2>$1</h2>");
+    }
+  }
   if (id === "home") main = homePosterDataAttributes(body);
   if (id === "products/aip") {
     // Both catalog formats have exactly one three-step workflow with bold lead-ins.

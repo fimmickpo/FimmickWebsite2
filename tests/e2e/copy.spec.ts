@@ -39,6 +39,24 @@ test("case pages read job, what changed, who decided, now offered as", async ({ 
   await expect(offeredBlock.locator('a[href^="/en/products/"]').first()).toBeVisible();
 });
 
+test("the Simplified Property case emphasizes both example labels, including early rollout", async ({ page }) => {
+  await page.goto("/zh-hans/cases/property");
+  const agency = "例子一：地产代理。";
+  const management = "例子二：物业管理团队。";
+  await expect(page.locator("main p > em")).toHaveText([
+    agency, management, agency, management, "例子一：地产代理（推行初期）。", management,
+  ]);
+  await expect(page.locator("main")).not.toContainText("*例子");
+});
+
+test("the Simplified About page has unnumbered section headings", async ({ page }) => {
+  await page.goto("/zh-hans/about#group");
+  await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toHaveText([
+    "我们的工作方式", "团队", "集团", "联系我们",
+  ]);
+  await expect(page.locator("h2#group")).toHaveText("集团");
+});
+
 test("legacy detail-page heroes say each thing once", async ({ page }) => {
   for (const path of ["/en/solutions/market-intelligence", "/en/industries/retail-ecommerce", "/en/platform"]) {
     await page.goto(path);
