@@ -73,7 +73,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
         // eslint-disable-next-line @next/next/no-css-tags
         <link rel="stylesheet" href="/v52/hans-hero.css" />
       ) : null}
-      <div className={id === "home" ? styles.screen : id === "products" ? "v52-products" : id.startsWith("products/") ? "v52-product" : undefined} dangerouslySetInnerHTML={{ __html: main }} />
+      <div data-hero-captions={doc.heroCaptions && JSON.stringify(doc.heroCaptions)} className={id === "home" ? styles.screen : id === "products" ? "v52-products" : id.startsWith("products/") ? "v52-product" : undefined} dangerouslySetInnerHTML={{ __html: main }} />
     </>
   );
 }

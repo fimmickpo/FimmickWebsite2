@@ -62,7 +62,7 @@ document.fonts.ready.then(function(){
 (function(){
 const hero=document.querySelector('.c2-hero');if(!hero)return;
 const video=hero.querySelector('video'),ctl=hero.querySelector('.c2-controls'),pause=hero.querySelector('.c2-pause'),skip=hero.querySelector('.c2-skip'),scene=hero.querySelector('.c2-scene');
-const zh=hero.dataset.lang==='zh', mobile=innerWidth<=600;
+const mobile=innerWidth<=600;
 const mq=matchMedia('(prefers-reduced-motion: reduce)'), SHORT_MQ='(max-height: 743.98px), (min-width: 601px) and (max-width: 1259.98px)',KEY='fimmick:hero-film:v1';
 let done=false,userPaused=false,off=false,started=false,raf=0,hiddenAt=null;
 const position=()=>{
@@ -76,12 +76,16 @@ hero.dataset.motion='end-frame';
 if(mq.matches){try{localStorage.setItem(KEY,'played')}catch(e){}return;}
 if(matchMedia(SHORT_MQ).matches)return;
 try{if(localStorage.getItem(KEY))return;localStorage.setItem(KEY,'played');}catch(e){return;}
-const lines=zh?['資料、需求、限期，'+(mobile?'\n':'')+'散落各處。','AI 負責準備。','決定權在您的團隊。']:['Data, requests, deadlines,'+(mobile?'\n':' ')+'everywhere.','AI prepares the work.','Your people decide.'];
+const localized = hero.closest('[data-hero-captions]')?.dataset.heroCaptions;
+if (!localized) return;
+const captions = JSON.parse(localized);
+const pauseLabel = pause.textContent;
+const lines = [captions.opening.join(mobile ? '\n' : hero.dataset.lang === 'en' ? ' ' : ''), captions.preparation, captions.decision];
 const frame=()=>{const t=video.currentTime;const i=t<.75?-1:t<3.25?0:t<6.25?1:t<9.85?2:-1;scene.textContent=i<0?'':lines[i];scene.style.visibility=i<0?'hidden':'visible';
 if(i>=0){const start=[.75,3.25,6.25][i],end=[3.25,6.25,9.25][i];const enter=Math.min(1,(t-start)/.35),a=1-Math.pow(1-enter,4);let opacity=a,y=10*(1-a),scale=1;if(i<2&&t>end-.3){const e=Math.pow((t-end+.3)/.3,3);opacity=1-e;y=-8*e;}if(i===2&&t>=9.25){const e=Math.pow(Math.min(1,(t-9.25)/.6),3);opacity=1-e;y=(mobile?150:-150)*e;scale=1-.55*e;}scene.style.opacity=opacity;scene.style.transform='translateY('+y+'px) scale('+scale+')';}
 if(t>=10.3){if(ctl.contains(document.activeElement))hero.focus({preventScroll:true});ctl.style.opacity=1-Math.pow(Math.min(1,(t-10.3)/.25),3);if(t>=10.55)ctl.hidden=true;}if(!done&&!video.paused)raf=requestAnimationFrame(frame);};
 const resume=()=>{if(!started||done)return;if(document.hidden||off||userPaused){video.pause();cancelAnimationFrame(raf);return;}video.play().then(()=>{hero.dataset.motion='playing';cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}).catch(finish);};
-pause.addEventListener('click',()=>{userPaused=!userPaused;pause.textContent=zh?(userPaused?'播放動畫':'暫停動畫'):(userPaused?'Play animation':'Pause animation');hero.dataset.motion=userPaused?'paused':'playing';resume();});skip.addEventListener('click',finish);video.addEventListener('ended',finish);video.addEventListener('error',finish);
+pause.addEventListener('click',()=>{userPaused=!userPaused;pause.textContent=userPaused ? captions.play : pauseLabel;hero.dataset.motion=userPaused?'paused':'playing';resume();});skip.addEventListener('click',finish);video.addEventListener('ended',finish);video.addEventListener('error',finish);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=performance.now();else if(hiddenAt!==null&&performance.now()-hiddenAt>30000){finish();return;}resume();});
 new IntersectionObserver(e=>{off=e[e.length-1].intersectionRatio<.25;resume();},{threshold:[0,.25]}).observe(hero);
 const width=innerWidth,orientation=screen.orientation?.type;let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==width||screen.orientation?.type!==orientation)finish();},150)});mq.addEventListener('change',e=>{if(e.matches)finish();});
