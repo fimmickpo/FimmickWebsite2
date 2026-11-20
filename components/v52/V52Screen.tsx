@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import styles from "./Pages.module.css";
+import workflow from "./Workflow.module.css";
 import { preload } from "react-dom";
 import { JsonLd } from "@/components/JsonLd";
 import { zh, type Locale } from "@/lib/i18n";
@@ -52,8 +53,19 @@ function homePosterDataAttributes(html: string): string {
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
   const body = presentPublicHtml(doc.main, locale);
-  const main = id === "home" ? homePosterDataAttributes(body) : body;
+  let main = body;
+  if (id === "home") main = homePosterDataAttributes(body);
+  if (id === "products/aip") {
+    // Both catalog formats have exactly one three-step workflow with bold lead-ins.
+    main = body.replace(/<(ol class="steps|ul class="bul)">(?=<li(?: class="step")?><strong>(?:Research\.|資料研究。|资料研究。)<\/strong>)/, '<$1 workflow-steps">');
+  }
   const crumbs = v52Crumbs(locale, id, doc.title);
+  const pageClass = [
+    id === "home" && styles.screen,
+    id === "products" && "v52-products",
+    id.startsWith("products/") && "v52-product",
+    id === "products/aip" && workflow.story,
+  ].filter(Boolean).join(" ") || undefined;
   // A JSX preload is emitted twice on this Next/React SSR path: once as the
   // floated resource hint and again inside the layout head. preload() is the
   // single hint, the same call next/font uses. Traditional home keeps the
@@ -73,7 +85,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
         // eslint-disable-next-line @next/next/no-css-tags
         <link rel="stylesheet" href="/v52/hans-hero.css" />
       ) : null}
-      <div data-hero-captions={doc.heroCaptions && JSON.stringify(doc.heroCaptions)} className={id === "home" ? styles.screen : id === "products" ? "v52-products" : id.startsWith("products/") ? "v52-product" : undefined} dangerouslySetInnerHTML={{ __html: main }} />
+      <div data-hero-captions={doc.heroCaptions && JSON.stringify(doc.heroCaptions)} className={pageClass} dangerouslySetInnerHTML={{ __html: main }} />
     </>
   );
 }
