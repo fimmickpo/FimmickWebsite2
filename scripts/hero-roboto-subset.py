@@ -86,6 +86,7 @@ def hero_strings() -> dict[str, list[str]]:
         "zh-hant": catalog["pages"]["home"]["zh-hant"],
         "zh-hans": catalog["hans"]["home"],
     }
+    email_labels = json.loads((ROOT / "content/v52/consultation-email.json").read_text(encoding="utf-8"))
     out = {}
     for locale, doc in docs.items():
         html = section(doc["main"])
@@ -93,7 +94,7 @@ def hero_strings() -> dict[str, list[str]]:
         captions = doc["heroCaptions"]
         opening = captions["opening"]
         joiner = " " if locale == "en" else ""
-        out[locale] = nodes + [captions["play"], joiner.join(opening), "\n".join(opening),
+        out[locale] = nodes + [email_labels[locale], captions["play"], joiner.join(opening), "\n".join(opening),
                                captions["preparation"], captions["decision"]]
     return out
 

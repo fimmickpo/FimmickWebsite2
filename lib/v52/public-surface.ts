@@ -1,3 +1,4 @@
+import consultationEmailLabel from "@/content/v52/consultation-email.json";
 import type { Locale } from "@/lib/i18n";
 
 /**
@@ -30,8 +31,12 @@ const DROP_REPLACED = [
   ["Explore analysis conversations, planning templates and account overview alerts.", "Explore analysis conversations, planning templates and an account overview."],
 ];
 
+// Match the email action and its text together. Home adds an arrow SVG after the label.
+const CONSULTATION_EMAIL = /(<a\b[^>]*\shref="mailto:business@fimmick\.com"[^>]*>)(?:Book a 20-minute call|預約 20 分鐘諮詢|预约 20 分钟咨询)(?=<\/a>|<svg\b)/g;
+
 export function presentPublicHtml(html: string, locale: Locale = "en"): string {
   let next = html
+    .replace(CONSULTATION_EMAIL, `$1${consultationEmailLabel[locale]}`)
     .replace(STATUS_TAG, "")
     .replace(TBC, "")
     .replace(SAMPLE_SECTION, "")

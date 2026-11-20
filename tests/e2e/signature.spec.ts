@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 test("the hero offers the consultation and the scan, with no booking widget", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en");
-  await expect(page.locator(".c2-hero a[href^='mailto:business@fimmick.com']")).toContainText("Book a 20-minute call");
+  await expect(page.locator(".c2-hero a[href^='mailto:business@fimmick.com']")).toContainText("Request a 20-minute call");
   await expect(page.locator("main")).toContainText("does not automatically create, change or publish ads");
   await expect(page.locator("body")).not.toContainText(/calendly/i);
   await expect(page.locator(".hero-card")).toHaveCount(0);
