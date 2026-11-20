@@ -95,7 +95,10 @@ export function ChromeBehavior() {
     };
     setMenu(false);
     const closer = menu?.querySelector<HTMLButtonElement>(".mm-close");
-    const openMenu = () => setMenu(true);
+    const openMenu = () => {
+      setMenu(true);
+      closer?.focus({ preventScroll: true });
+    };
     const closeMenu = () => setMenu(false, true);
     ham?.addEventListener("click", openMenu);
     closer?.addEventListener("click", closeMenu);
@@ -122,6 +125,18 @@ export function ChromeBehavior() {
     });
 
     const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Tab" && menu?.classList.contains("is-open")) {
+        const stops = Array.from(menu.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)'))
+          .filter((element) => element.tabIndex >= 0 && element.getClientRects().length > 0);
+        const first = stops.at(0);
+        const last = stops.at(-1);
+        const boundary = event.shiftKey ? first : last;
+        if (document.activeElement === boundary || !menu.contains(document.activeElement)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first)?.focus();
+        }
+        return;
+      }
       if (event.key !== "Escape") return;
       if (menu?.classList.contains("is-open")) {
         setMenu(false, true);
