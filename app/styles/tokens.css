@@ -86,6 +86,10 @@
   --fs-body: 1.0625rem;
   --fs-small: 0.9375rem;
   --fs-micro: 0.8125rem;
+  --section-display: clamp(2rem, 1.25rem + 3vw, 4rem);
+  --section-title: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  --reading-width: 65ch;
+  --column-gap: clamp(1.5rem, 4vw, 4rem);
   --lh-body: 1.65;
   --lh-tight: 1.08;
 
@@ -111,6 +115,7 @@
 
 :root:lang(zh-Hant-HK),
 :root:lang(zh-Hans) {
+  --reading-width: 36em;
   --lh-body: 1.85;
   --lh-tight: 1.22;
 }

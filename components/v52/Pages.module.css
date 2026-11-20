@@ -1,0 +1,60 @@
+.screen :global(.jobs) {
+  background: var(--surface);
+  padding-block: var(--section);
+}
+
+.screen :global(.jobs) :global(.sec-head) h2 {
+  max-inline-size: 15ch;
+  font-size: var(--section-display);
+  font-weight: 750;
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+
+.screen :global(.jobs .jobs-grid) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-block-end: 1px solid var(--line-strong);
+}
+
+.screen :global(.jobs-grid .job) {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: .65rem 1rem;
+  align-content: start;
+  padding: clamp(1.4rem, 3vw, 2.5rem) 0;
+  background: transparent;
+  border: 0;
+  border-block-start: 1px solid var(--line-strong);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.screen :global(.job .num) {
+  grid-row: span 2;
+  color: var(--magenta-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.screen :global(.job) h3 {
+  margin: 0;
+  font-size: var(--section-title);
+  line-height: var(--lh-tight);
+}
+
+.screen :global(.job) p {
+  grid-column: 2;
+  max-inline-size: var(--reading-width);
+  margin: 0;
+  font-weight: 400;
+  line-height: var(--lh-body);
+}
+
+@media (min-width: 58rem) {
+  .screen :global(.jobs > .container) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: var(--column-gap);
+  }
+}
