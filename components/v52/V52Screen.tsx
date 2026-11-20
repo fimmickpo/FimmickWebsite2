@@ -42,7 +42,7 @@ export function v52Metadata(locale: Locale, id: string): Metadata {
 const HERO_WOFF2 = "/assets/hero/Roboto-VariableFont_wdth,wght.woff2";
 const HERO_DESKTOP_POSTER = ' poster="assets/hero/poster-desktop-en.png"';
 const HERO_RESPONSIVE_POSTER =
-  ' data-poster-desktop="assets/hero/poster-desktop-en.png" data-poster-mobile="assets/hero/poster-mobile-zh.png"';
+  ' data-poster-desktop="/assets/hero/poster-desktop-en.webp" data-poster-mobile="/assets/hero/poster-mobile-zh.webp"';
 
 function homePosterDataAttributes(html: string): string {
   const count = html.split(HERO_DESKTOP_POSTER).length - 1;
@@ -53,7 +53,9 @@ function homePosterDataAttributes(html: string): string {
 /** Renders one locked v5.2 page body. The route shell supplies the nav and footer. */
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
-  const body = presentPublicHtml(doc.main, locale);
+  // The report guide precedes the existing consultation CTA in all three catalog layouts.
+  const html = doc.reportGuide ? doc.main.replace('<section class="final">', `${doc.reportGuide}$&`) : doc.main;
+  const body = presentPublicHtml(html, locale);
   let main = body;
   if (id === "home") main = homePosterDataAttributes(body);
   if (id === "products/aip") {
@@ -74,7 +76,12 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   // single hint, the same call next/font uses. Traditional home keeps the
   // existing :lang(zh-Hant) family override, so it does not request this face.
   if (id === "home" && locale !== "zh-hant") {
-    preload(HERO_WOFF2, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+    const latinFace = locale === "zh-hans" ? "/assets/hero/roboto-hans-hero.woff2" : HERO_WOFF2;
+    preload(latinFace, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
+  if (id === "home" && locale !== "en") {
+    const headlineFace = locale === "zh-hant" ? "noto-tc-home-hero" : "c2-hans-bold";
+    preload(`/assets/hero/${headlineFace}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   }
   return (
     <>
@@ -82,11 +89,18 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
       {id === "home" ? (
         // The locked hero sheet must stay a root URL so its relative font and mask paths resolve.
         // eslint-disable-next-line @next/next/no-css-tags
-        <link rel="stylesheet" href="/hero-c2.css" />
+        <link rel="stylesheet" href="/hero-c2.css" precedence="hero" />
       ) : null}
-      {id === "home" && locale === "zh-hans" ? (
+      {id === "home" && locale !== "en" ? (
+        // These faces cover the home copy with smaller slices of the same licensed fonts.
         // eslint-disable-next-line @next/next/no-css-tags
-        <link rel="stylesheet" href="/v52/hans-hero.css" />
+        <link rel="stylesheet" href={`/assets/hero/home-${locale.slice(3)}.css`} precedence="hero" />
+      ) : null}
+      {id === "home" && locale === "zh-hant" ? (
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-css-tags */}
+          <link rel="stylesheet" href="/assets/hero/home-hant-body.css" />
+        </noscript>
       ) : null}
       <div data-hero-captions={doc.heroCaptions && JSON.stringify(doc.heroCaptions)} className={pageClass} dangerouslySetInnerHTML={{ __html: main }} />
     </>
