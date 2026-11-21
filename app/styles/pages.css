@@ -188,3 +188,10 @@ form[data-lead-form] .field input:not([type="checkbox"]):not([type="hidden"]), f
 form[data-lead-form] .consents { display: grid; gap: 10px; }
 form[data-lead-form] .chk { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; }
 form[data-lead-form] .chk input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+
+/* Legal pages: the v5.2 padding rule is scoped to .legal-page .legal-wrap, but these bodies have no
+   .legal-page wrapper, so the text ran to the screen edges and a long zh-Hant heading ("7. Meta
+   平台資料（Facebook 與 Instagram）", keep-all) overflowed a 320 px screen. */
+.v52-page .legal-wrap { padding: 52px 24px 64px; }
+@media (max-width: 600px) { .v52-page .legal-wrap { padding: 32px 20px 48px; } }
+.legal-wrap :is(h1, h2, h3) { word-break: normal; overflow-wrap: anywhere; }
