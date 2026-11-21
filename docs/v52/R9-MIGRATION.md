@@ -22,8 +22,8 @@ Started 21 Nov 2026. This is the audit roadmap's R9 (audit fix 15): move the v5.
 | Family | Pages × locales | Layouts (en + zh-Hant) | Status |
 |---|---|---|---|
 | **Service detail** (`services/*`) | 15 × 2, plus 10 zh-Hans | 1 (whitespace variants only) | ✅ **Migrated (pilot).** `scripts/v52/extract-services.mjs`, `content/v52/pages/services.json`, `components/v52/pages/ServiceDetail.tsx`, `tests/unit/r9-services.test.ts` (40 page/locale equivalence cases) |
-| Case detail (`cases/*`) | 6 × 2 (+ zh-Hans) | 10 | Next. Small pages (1.4 KB average); a shared case component with optional blocks |
-| Product detail (`products/*`) | 6 × 2 (+ zh-Hans) | 8 | After cases. Shares hero/section patterns; FAQ items become data, so FAQPage JSON-LD comes from data rather than HTML |
+| **Case detail** (`cases/*`) | 6 × 2, plus 6 zh-Hans | 2 structural (en/zh-Hant "source", zh-Hans "tess") with optional blocks | ✅ **Migrated.** `scripts/v52/extract-cases.mjs`, `content/v52/pages/cases.json`, `components/v52/pages/CaseDetail.tsx`, `tests/unit/r9-cases.test.ts` (18 page/locale equivalence cases). Optional parts: `<em>` paragraph leads, product list, the note under the CTA. Booking CTAs are stored as `book: true` |
+| Product detail (`products/*`) | 6 × 2 (+ zh-Hans) | 8 | Next. Shares hero/section patterns; FAQ items become data, so FAQPage JSON-LD comes from data rather than HTML |
 | Solution detail (`solutions/*`) | 2 × 2 (+ zh-Hans) | 4 | With products |
 | Legal (`privacy`, `terms`, `cookies`, `data-deletion`) | 4 × 2 | 8 | Long documents: headings, paragraphs and lists, a natural fit for one `LegalDocument` component |
 | Hubs (`products`, `services`, `cases`, `solutions`, `about`, `partners`, `seminars`, `ai-transformation`, `scan`, `contact`) | 10 × 2 (+ zh-Hans) | 13 | Each hub is its own component. `scan` and `contact` absorb `wireScanForm` and `wireContactForm`, which then retire |
@@ -43,11 +43,15 @@ When all families are retired, `scoped.css`, `presentPublicHtml` and the string 
 
 ```bash
 # 1. Write the strict extractor and run it
-node scripts/v52/extract-cases.mjs
-# 2. Write lib/v52/pages/cases.ts (types + loader) and components/v52/pages/CaseDetail.tsx
-# 3. Add tests/unit/r9-cases.test.ts (copy r9-services.test.ts: coverage, equivalence per page/locale, --check)
-npx vitest run tests/unit/r9-cases.test.ts
+node scripts/v52/extract-products.mjs
+# 2. Write lib/v52/pages/products.ts (types + loader) and components/v52/pages/ProductDetail.tsx
+# 3. Add tests/unit/r9-products.test.ts (copy r9-cases.test.ts: coverage, equivalence per page/locale, --check)
+npx vitest run tests/unit/r9-products.test.ts
 # 4. Switch V52Screen for the family; then the full gates
 npm test && SITE_ENV=production npm run build && node scripts/v52/assert-cp1-build-output.mjs --expect=production --checks=nav,notes,routes && node scripts/v52/assert-known-baseline.mjs --part=html
 npm run build && npx playwright test --project=chromium --trace off
 ```
+
+## Copy flagged during migration (not changed: rule 1)
+
+- `cases/{property,education,food-and-beverage,hospitality}` (en): the note under the booking CTA still reads "Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting." The CTA now opens the on-site booking form (audit fix 2), so this note needs an approved rewrite (in `content/v52/pages/cases.json` once the family is retired).
