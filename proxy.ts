@@ -4,6 +4,7 @@ import { knownLocalePaths } from "@/lib/pages";
 import { knowledgePageCount } from "@/lib/resources";
 import { localeMoves } from "@/lib/redirects";
 import { notFoundDocument } from "@/lib/v52/not-found-document";
+import { negotiateLocale } from "@/lib/negotiate-locale";
 
 let known: Set<string> | null = null;
 function knownPaths() {
@@ -52,6 +53,16 @@ function decodePath(pathname: string) {
 
 export function proxy(request: NextRequest) {
   const pathname = decodePath(request.nextUrl.pathname).replace(/\/+$/, "") || "/";
+  if (pathname === "/") {
+    // The root goes to the visitor's language (Accept-Language), English by default. Temporary (307)
+    // and varied on the header, so neither browsers nor the CDN keep one visitor's choice for another.
+    const url = request.nextUrl.clone();
+    url.pathname = `/${negotiateLocale(request.headers.get("accept-language"))}`;
+    const response = NextResponse.redirect(url, 307);
+    response.headers.set("vary", "Accept-Language");
+    response.headers.set("cache-control", "private, no-cache");
+    return response;
+  }
   if (passesThrough(pathname)) return NextResponse.next();
   return new NextResponse(notFoundDocument(pathname), {
     status: 404,

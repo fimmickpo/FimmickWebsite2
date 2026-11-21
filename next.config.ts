@@ -142,9 +142,8 @@ const nextConfig: NextConfig = {
     // Rules run in order and the first match wins, so the specific single-hop rules come first and
     // no old link takes two redirects to reach its page (8.1.5).
     return [
-      // Root follows production behaviour (language home). Temporary so a
-      // future language-negotiation decision is not cached by clients.
-      { source: "/", destination: "/en", permanent: false },
+      // "/" is redirected in proxy.ts, by Accept-Language (audit S6); next.config redirects run first,
+      // so it cannot live here.
       // An old locale prefix on a moved path goes straight to the final URL.
       // /zh-hk/products/aiso and /zh-cn/products/aiso (and their subpaths) are
       // in this list, ahead of the /zh-hk/:path* and /zh-cn/:path* catch-alls.
