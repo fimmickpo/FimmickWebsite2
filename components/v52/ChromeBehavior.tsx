@@ -87,11 +87,34 @@ export function ChromeBehavior() {
 
     const menu = document.getElementById("mm");
     const ham = document.querySelector<HTMLButtonElement>(".hamburger");
+    // The menu is a modal dialog (role="dialog" aria-modal="true"). While it is open, everything
+    // outside it is inert, so Tab stays inside and assistive technology does not read the page
+    // behind (WCAG 2.4.3 and 2.1.2; audit fix 13). Focus moves into the dialog when it opens.
+    let inerted: HTMLElement[] = [];
+    const setOutsideInert = (on: boolean) => {
+      inerted.forEach((el) => (el.inert = false));
+      inerted = [];
+      if (!on || !menu) return;
+      for (let node: HTMLElement | null = menu; node && node !== document.body; node = node.parentElement) {
+        const parent: HTMLElement | null = node.parentElement;
+        if (!parent) break;
+        for (const sibling of Array.from(parent.children)) {
+          if (sibling !== node && sibling instanceof HTMLElement && !sibling.inert && sibling.tagName !== "SCRIPT") {
+            sibling.inert = true;
+            inerted.push(sibling);
+          }
+        }
+      }
+    };
     const setMenu = (open: boolean, focusOpener = false) => {
+      // The catalog's inline onclick adds is-open before this runs, so the state is read from aria-expanded.
+      const wasOpen = ham?.getAttribute("aria-expanded") === "true";
       menu?.classList.toggle("is-open", open);
       ham?.setAttribute("aria-expanded", String(open));
       document.body.dataset.menuOpen = open ? "true" : "false";
       document.body.style.overflow = open ? "hidden" : "";
+      setOutsideInert(open);
+      if (open && !wasOpen) requestAnimationFrame(() => (menu?.querySelector<HTMLElement>(".mm-close") ?? menu?.querySelector<HTMLElement>("a[href], button"))?.focus());
       if (!open && focusOpener) ham?.focus();
     };
     setMenu(false);
@@ -150,6 +173,7 @@ export function ChromeBehavior() {
       document.removeEventListener("focusin", onFocus);
       document.body.style.overflow = "";
       delete document.body.dataset.menuOpen;
+      setOutsideInert(false);
     });
 
     const bar = document.getElementById("stickybar");
