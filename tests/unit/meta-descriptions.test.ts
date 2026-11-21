@@ -9,7 +9,7 @@ describe("weakDescription", () => {
   });
   it("rejects empty and too-short text, with a lower bar for CJK", () => {
     expect(weakDescription("Page", "")).toBe("empty");
-    expect(weakDescription("Page", "Too short to be a snippet.")).toBe("shorter than 50 characters");
+    expect(weakDescription("Page", "Too short to be a snippet.")).toBe("shorter than 70 characters");
     expect(weakDescription("Page", "當準客戶搜尋您的業務，或向 AI 工具提問時，網站需要提供清晰、可用的資訊。")).toBeNull();
   });
   it("throws from v52Description instead of padding with body text", () => {
@@ -45,7 +45,7 @@ const sentences = (text: string) => text.split(/(?<=[.!?]["”’)]?)\s+|(?<=[�
 
 describe("content/v52/meta-descriptions.json", () => {
   const table = Object.entries(v52DescriptionTable()).flatMap(([id, byLocale]) => Object.entries(byLocale).map(([locale, text]) => ({ id, locale, text: text as string })));
-  it("only replaces descriptions that were the page title", () => {
+  it("only replaces descriptions that are weak (the page title, or too short)", () => {
     const cat = v52Catalog();
     const notTitle = table.filter(({ id, locale }) => {
       const doc = v52Doc(locale as (typeof locales)[number], id);
@@ -54,9 +54,10 @@ describe("content/v52/meta-descriptions.json", () => {
     });
     expect(notTitle.map(({ id, locale }) => `${id} ${locale}`)).toEqual([]);
   });
-  it("writes no new copy: every sentence appears verbatim in the page body", () => {
+  it("writes no new copy: every sentence appears verbatim in the page body or its approved description", () => {
     const missing = table.flatMap(({ id, locale, text }) => {
-      const body = visible(v52Doc(locale as (typeof locales)[number], id).main);
+      const doc = v52Doc(locale as (typeof locales)[number], id);
+      const body = `${visible(doc.main)} ${doc.description}`;
       return sentences(text).filter((s) => !body.includes(s)).map((s) => `${id} ${locale}: ${s}`);
     });
     expect(missing).toEqual([]);

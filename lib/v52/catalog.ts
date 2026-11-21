@@ -31,8 +31,8 @@ export function v52Doc(locale: Locale, id: string): V52Doc {
   return { ...doc, title: decode(doc.title), description: decode(doc.description) };
 }
 
-/** Shortest description accepted: CJK text carries more per character than Latin text. */
-const MIN_DESCRIPTION = { latin: 50, cjk: 25 };
+/** Shortest description accepted (Latin matches tests/e2e/seo.spec.ts, 70–160): CJK text carries more per character. */
+const MIN_DESCRIPTION = { latin: 70, cjk: 25 };
 
 /**
  * Why a description cannot be a search snippet, or null when it can. A description that repeats

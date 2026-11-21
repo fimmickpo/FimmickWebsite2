@@ -144,7 +144,7 @@
     "zh-hans": "当简报不清楚、名单又难以比较，创作者计划便难以推行。起步时，先确认工作目的、简报必须包含的内容，以及团队将如何审阅名单及内容。"
   },
   "services/marketing-automation": {
-    "en": "A lifecycle journey needs rules for when to begin, continue and stop.",
+    "en": "A journey map with proposed triggers, content for each agreed step, and a testing and handover plan.",
     "zh-hant": "顧客關係旅程需要開始、繼續及停止的規則。欠缺這些規則，文案即使寫得合適，也可能在不恰當的階段發送給顧客。"
   },
   "services/seo-aeo": {
@@ -182,7 +182,8 @@
     "zh-hans": "地产业务讲求速度与形象。我们为代理团队提供 AI 工具，处理三个关键时刻：被客户找到、妥善展示每个房源，以及跟进每一个查询。"
   },
   "solutions": {
-    "zh-hans": "我们专注于熟悉其工作模式及规范的行业，并一律以免费 AI 搜索就绪度体检作为起点。"
+    "zh-hans": "我们专注于熟悉其工作模式及规范的行业，并一律以免费 AI 搜索就绪度体检作为起点。",
+    "en": "How FIMMICK products support different industries and teams. Each card shows how our products can support a type of industry or team."
   },
   "terms": {
     "en": "These Terms & Conditions are issued by Fimmick Limited (FIMMICK). You do not need an account, and you do not need to log in, to read them.",
