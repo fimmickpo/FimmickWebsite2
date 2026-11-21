@@ -47,7 +47,7 @@ const indexable = process.env.SITE_ENV === "production";
  * Report-only: the full policy. The locked catalog markup still uses inline event handlers
  * (onclick on the menu buttons), Next.js streams inline scripts, ChromeBehavior runs the hero
  * script from a blob: URL and GTM can load further tags in production, so script-src needs
- * 'unsafe-inline' and blob: today. Browsers log violations to the console; once a production week is
+ * 'unsafe-inline' and blob: today. Violations go to /api/csp-report (one log line each); once a production week is
  * clean, move these into the enforced header (release runbook).
  */
 const GOOGLE = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
@@ -64,6 +64,9 @@ const reportOnlyCsp = [
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   enforcedCsp,
+  // A report-only policy needs a destination: WebKit ignores one without it and logs an error.
+  "report-uri /api/csp-report",
+  "report-to csp",
 ].join("; ");
 
 const securityHeaders = [
@@ -76,6 +79,7 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
   { key: "Content-Security-Policy", value: enforcedCsp },
   { key: "Content-Security-Policy-Report-Only", value: reportOnlyCsp },
+  { key: "Reporting-Endpoints", value: 'csp="/api/csp-report"' },
 ];
 
 const nextConfig: NextConfig = {

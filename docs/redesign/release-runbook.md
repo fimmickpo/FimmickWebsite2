@@ -83,7 +83,7 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 | `NEXT_PUBLIC_CANONICAL_ORIGIN` | default `https://www.fimmick.com` | same |
 | `ENQUIRY_FORWARD_URL` | not used | not used: every contact path is `mailto:business@fimmick.com`, and the old `/api/enquiries` endpoint was removed (plan E3) |
 
-**Content Security Policy (21 Nov 2026).** `next.config.ts` enforces `frame-ancestors`, `base-uri`, `object-src` and `form-action`, and sends the full policy as `Content-Security-Policy-Report-Only`. After a production week with the live GTM container, check the browser console on key pages for report-only violations; when there are none, move the full policy into the enforced header. HSTS is one year for www only; `includeSubDomains` and `preload` need every fimmick.com subdomain on HTTPS first.
+**Content Security Policy (21 Nov 2026).** `next.config.ts` enforces `frame-ancestors`, `base-uri`, `object-src` and `form-action`, and sends the full policy as `Content-Security-Policy-Report-Only`. After a production week with the live GTM container, read the `csp-report` lines in the server logs (from `/api/csp-report`); when there are none, move the full policy into the enforced header. HSTS is one year for www only; `includeSubDomains` and `preload` need every fimmick.com subdomain on HTTPS first.
 
 **Indexability is decided when the site is built, not when it is served.** A preview build ships `noindex` and `Disallow: /`. Never promote a preview deployment to production; production is always a fresh build with `SITE_ENV=production` set for that scope.
 
