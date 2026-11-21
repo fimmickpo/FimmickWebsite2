@@ -171,3 +171,20 @@
 .lead-status:target, .lead-status.is-shown { display: block; }
 .lead-status:focus { outline: 2px solid currentColor; outline-offset: 2px; }
 form[data-lead-form][aria-busy="true"] { opacity: 0.7; }
+
+/* Contact (audit fix 2 and U4): the booking form spans the row, and the email and phone links get a
+   gap instead of running together. */
+.wl-form .field-wide { grid-column: 1 / -1; }
+.wl-form textarea { width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid var(--c-line, #cfcfcd); border-radius: 10px; font: inherit; resize: vertical; }
+.contact-intents { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* Lead form fields in any shell. /zh-hans/contact is a preserved zh-Hans page (legacy-main), where
+   the v5.2 .field rules (scoped to .v52-page) do not reach; these give it the same layout. */
+form[data-lead-form] { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+@media (max-width: 700px) { form[data-lead-form] { grid-template-columns: 1fr; } }
+form[data-lead-form] .field label:not(.chk) { display: block; font-size: 14px; line-height: 20px; font-weight: 700; margin-bottom: 6px; }
+form[data-lead-form] .field input:not([type="checkbox"]):not([type="hidden"]), form[data-lead-form] .field select { width: 100%; min-height: 48px; padding: 12px 14px; font: inherit; font-size: 16px; color: inherit; background: #fff; border: 1px solid #767675; border-radius: 10px; }
+form[data-lead-form] .consents { display: grid; gap: 10px; }
+form[data-lead-form] .chk { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; }
+form[data-lead-form] .chk input { width: 20px; height: 20px; margin-top: 2px; flex: none; }

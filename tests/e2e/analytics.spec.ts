@@ -26,35 +26,41 @@ test("a call to action that opens the form reports its intent and placement", as
   expect(String(hit.intent)).toMatch(/^[a-z0-9-]+$/);
 });
 
-test("the header consultation link reports an email from the header", async ({ page }) => {
+test("the header consultation link reports a booking click from the header", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en/platform");
-  await page.locator(".site-header a[href^='mailto:business@fimmick.com']").first().click();
-  expect(await events(page, "outbound_clicked")).toEqual([expect.objectContaining({ kind: "email", placement: "header" })]);
-  expect(await events(page, "cta_clicked")).toEqual([]);
+  await page.locator(".site-header a[href$='/contact#book']").first().click();
+  expect(await events(page, "cta_clicked")).toEqual([expect.objectContaining({ cta: "book", placement: "header" })]);
+  expect(await events(page, "outbound_clicked")).toEqual([]);
 });
 
-test("every email call to action reports where it sits, and only an email", async ({ page }) => {
-  // The conversion (docs/analytics.md): outbound_clicked with kind "email", by placement. Some of
-  // these buttons only show at one width (the sticky bar on phones, the header button on desktop),
-  // so the click is dispatched on the element itself.
+test("every booking call to action reports where it sits", async ({ page }) => {
+  // Booking buttons open the request form on /contact#book (docs/analytics.md): cta_clicked with
+  // cta "book", by placement; the request itself is lead_submitted. Some of these buttons only show at
+  // one width (the sticky bar on phones, the header button on desktop), so the click is dispatched on
+  // the element itself.
+  const BOOK = "[href$='/contact#book']";
   const cases: [string, string, string][] = [
-    ["/en", ".site-header a.header-cta[href^='mailto:']", "header"],
-    ["/en", ".mobile-menu .mm-pinned a[href^='mailto:']", "header"],
-    ["/en", "#hero-cta[href^='mailto:']", "hero"],
-    ["/en/products/geo", "#hero-cta[href^='mailto:']", "hero"],
-    ["/en", ".sticky-bar a[href^='mailto:']", "sticky_bar"],
-    ["/zh-hant", "section.final a[href^='mailto:']", "closing_band"],
-    ["/zh-hans/products/geo", "section.final a[href^='mailto:']", "closing_band"],
-    ["/en/scan", ".site-footer a[href^='mailto:']", "footer"],
+    ["/en", `.site-header a.header-cta${BOOK}`, "header"],
+    ["/en", `.mobile-menu .mm-pinned a${BOOK}`, "header"],
+    ["/en", `#hero-cta${BOOK}`, "hero"],
+    ["/en/products/geo", `#hero-cta${BOOK}`, "hero"],
+    ["/en", `.sticky-bar a${BOOK}`, "sticky_bar"],
+    ["/zh-hant", `section.final a${BOOK}`, "closing_band"],
+    ["/zh-hans/products/geo", `section.final a${BOOK}`, "closing_band"],
   ];
   for (const [route, selector, placement] of cases) {
     await page.goto(route);
     await page.evaluate(() => ((window as unknown as { dataLayer: unknown[] }).dataLayer.length = 0));
     await page.locator(selector).first().evaluate((a) => (a as HTMLAnchorElement).click());
-    const out = await events(page, "outbound_clicked");
-    expect(out, `${route} ${selector}`).toEqual([{ event: "outbound_clicked", kind: "email", placement }]);
+    expect(await events(page, "cta_clicked"), `${route} ${selector}`).toEqual([{ event: "cta_clicked", cta: "book", intent: "general", placement }]);
+    expect(await events(page, "outbound_clicked"), `${route} ${selector}`).toEqual([]);
   }
+  // The footer address is still an email link.
+  await page.goto("/en/scan");
+  await page.evaluate(() => ((window as unknown as { dataLayer: unknown[] }).dataLayer.length = 0));
+  await page.locator(".site-footer a[href^='mailto:']").first().evaluate((a) => (a as HTMLAnchorElement).click());
+  expect(await events(page, "outbound_clicked")).toEqual([{ event: "outbound_clicked", kind: "email", placement: "footer" }]);
 });
 
 test("switching language reports from and to", async ({ page }) => {
@@ -66,7 +72,7 @@ test("switching language reports from and to", async ({ page }) => {
 
 test("links that leave the site report the host, email and phone links their kind", async ({ page }) => {
   await page.goto("/en/contact");
-  await expect(page.locator("main a.btn-primary[href='mailto:business@fimmick.com']")).toHaveAttribute("href", "mailto:business@fimmick.com");
+  await expect(page.locator("form#book")).toBeVisible();
   await page.locator(".site-footer a[href^='mailto:']").first().click();
   await page.locator(".site-footer a[href^='tel:']").first().click();
   const out = await events(page, "outbound_clicked");
@@ -78,11 +84,12 @@ test("links that leave the site report the host, email and phone links their kin
   expect(JSON.stringify(out)).not.toMatch(/@|\+852/);
 });
 
-test("the mailto contact page does not emit a false enquiry or the address", async ({ page }) => {
+test("the contact page emits no enquiry on load and never the address", async ({ page }) => {
   await page.goto("/zh-hans/contact");
-  await expect(page.locator("form")).toHaveCount(0);
-  await expect(page.locator("main a[href='mailto:business@fimmick.com']").first()).toBeVisible();
-  expect(await events(page, "enquiry_failed")).toEqual([]);
+  await expect(page.locator("form#book")).toBeVisible();
+  await expect(page.locator(".contact-intents a[href='mailto:business@fimmick.com']")).toBeVisible();
+  expect(await events(page, "lead_submitted")).toEqual([]);
+  expect(await events(page, "lead_failed")).toEqual([]);
   const all = JSON.stringify(await page.evaluate(() => (window as unknown as { dataLayer: unknown[] }).dataLayer));
   expect(all).not.toContain("example.com");
   expect(all).not.toContain("business@fimmick.com");

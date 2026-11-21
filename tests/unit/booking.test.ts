@@ -1,0 +1,84 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { approvedCallSection, rewriteBookingLinks, wireContactForm } from "@/lib/v52/booking";
+import { parseCallLead } from "@/lib/lead";
+import { presentPublicHtml } from "@/lib/v52/public-surface";
+import { v52Catalog, v52Chrome, v52Doc } from "@/lib/v52/catalog";
+import { locales } from "@/lib/i18n";
+
+describe("booking links (fix 2)", () => {
+  it("points only the booking label at the form; email links stay mailto", () => {
+    const html =
+      '<a class="btn btn-primary" href="mailto:business@fimmick.com">Book a 20-minute call<svg aria-hidden="true"></svg></a>' +
+      '<a class="link-arrow" href="mailto:business@fimmick.com">business@fimmick.com</a>' +
+      '<a class="btn" href="mailto:business@fimmick.com">Email us about partnerships</a>';
+    const out = rewriteBookingLinks(html, "zh-hant");
+    expect(out).toContain('href="/zh-hant/contact#book">Book a 20-minute call<svg');
+    expect(out.match(/mailto:/g)?.length).toBe(2);
+  });
+
+  it.each(locales)("no %s page or chrome keeps a mailto: booking button", (locale) => {
+    const cat = v52Catalog();
+    const sources = [v52Chrome(locale).header, v52Chrome(locale).footer, ...Object.keys(cat.pages).map((id) => v52Doc(locale, id).main)];
+    const left = sources.flatMap((html) => [...presentPublicHtml(html, locale).matchAll(/<a\b[^>]*href="mailto:[^"]*"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim()));
+    expect(left.filter((text) => /Book a 20-minute call|預約 20 分鐘諮詢|预约 20 分钟咨询/.test(text))).toEqual([]);
+  });
+});
+
+describe("contact booking form", () => {
+  it.each(locales)("%s replaces the approved button pair with a form posting to /api/contact", (locale) => {
+    const body = presentPublicHtml(v52Doc(locale, "contact").main, locale);
+    expect(body).toContain(approvedCallSection(locale));
+    const wired = wireContactForm(body, locale);
+    expect(wired).toContain('id="book" action="/api/contact" method="post" data-lead-form="call" data-status="book"');
+    for (const token of ['name="name" autocomplete="name"', 'autocomplete="email"', 'autocomplete="organization"', 'autocomplete="tel"', 'name="consent_contact" required=""']) expect(wired).toContain(token);
+    expect(wired).toContain('id="book-sent"');
+    expect(wired).toContain('href="tel:+85236225388"');
+    expect(wired).toContain('<a class="link-arrow" href="mailto:business@fimmick.com">business@fimmick.com</a>');
+  });
+  it("fails loudly if the approved markup changes", () => {
+    expect(() => wireContactForm("<p>changed</p>", "en")).toThrow(/expected the approved call section once/);
+  });
+});
+
+describe("parseCallLead", () => {
+  const valid = { locale: "en", name: "A B", email: "a@example.com", company: "X", consent_contact: "on" };
+  it("accepts the required fields only", () => {
+    const r = parseCallLead(valid);
+    expect(r.ok && r.lead).toMatchObject({ preferredTime: "", message: "", phone: "", consentContact: true });
+  });
+  it("names invalid fields", () => {
+    expect(parseCallLead({ locale: "en", email: "x", preferred_time: "midnight", phone: "abc" })).toEqual({ ok: false, errors: ["name", "email", "company", "phone", "preferredTime", "consentContact"] });
+  });
+});
+
+describe("POST /api/contact", () => {
+  const fetchMock = vi.fn();
+  beforeEach(() => {
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubEnv("LEAD_WEBHOOK_URL", "https://hooks.example.test/lead");
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    fetchMock.mockReset();
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+  const post = async (body: Record<string, string>, accept: string, ip: string) => {
+    const { POST } = await import("@/app/api/contact/route");
+    return POST(new Request("https://www.fimmick.com/api/contact", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", accept, "x-real-ip": ip }, body: new URLSearchParams(body).toString() }));
+  };
+  const valid = { locale: "zh-hans", name: "A B", email: "a@example.com", company: "X", preferred_time: "any", message: "Hello", consent_contact: "on" };
+
+  it("forwards a call request as call_request", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));
+    const res = await post(valid, "application/json", "10.1.0.1");
+    expect(res.status).toBe(200);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ type: "call_request", page: "/zh-hans/contact", preferredTime: "any", message: "Hello" });
+  });
+  it("redirects a no-JavaScript post to #book-sent or #book-error", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));
+    expect((await post(valid, "text/html", "10.1.0.2")).headers.get("location")).toBe("/zh-hans/contact#book-sent");
+    expect((await post({ ...valid, email: "" }, "text/html", "10.1.0.3")).headers.get("location")).toBe("/zh-hans/contact#book-error");
+  });
+});

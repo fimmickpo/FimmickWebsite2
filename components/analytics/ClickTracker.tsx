@@ -55,7 +55,9 @@ export function ClickTracker() {
       }
       if (CONTACT_PATH.test(url.pathname)) {
         const intent = url.searchParams.get("intent") ?? "general";
-        track("cta_clicked", { cta: "contact", intent: SAFE_ID.test(intent) ? intent : "other", placement: placement(link) });
+        // "Book a 20-minute call" buttons open the request form at /contact#book (audit fix 2).
+        const cta = url.hash === "#book" ? "book" : "contact";
+        track("cta_clicked", { cta, intent: SAFE_ID.test(intent) ? intent : "other", placement: placement(link) });
       }
     };
     document.addEventListener("click", onClick, { capture: true });

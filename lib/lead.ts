@@ -1,5 +1,5 @@
 /**
- * Scan-call request (the "Go through your result with us" form on /scan): field rules shared by
+ * Lead forms. Scan-call request (the "Go through your result with us" form on /scan): field rules shared by
  * the API route and its tests. The working form's markup is lib/v52/scan-form.ts; its field names and
  * option values must match these (that module checks the option values when it loads).
  */
@@ -97,6 +97,63 @@ export function parseScanLead(input: Input): LeadResult {
       source: source as ScanLead["source"],
       referredByPartner: checked(input, "referred"),
       phone,
+      consentContact: true,
+      consentUpdates: checked(input, "consent_updates"),
+    },
+  };
+}
+
+/**
+ * Call request (the "Book a 20-minute call" form on /contact#book, lib/v52/booking.ts): name, work
+ * email, company, optional phone, optional preferred time, optional message, contact consent.
+ */
+export const PREFERRED_TIMES = ["weekday-morning", "weekday-afternoon", "any"] as const;
+
+export type CallLead = {
+  locale: Locale;
+  name: string;
+  email: string;
+  company: string;
+  phone: string;
+  preferredTime: (typeof PREFERRED_TIMES)[number] | "";
+  message: string;
+  consentContact: true;
+  consentUpdates: boolean;
+};
+
+export type CallField = "name" | "email" | "company" | "phone" | "preferredTime" | "message" | "consentContact" | "locale";
+
+export function parseCallLead(input: Input): { ok: true; lead: CallLead; spam: boolean } | { ok: false; errors: CallField[] } {
+  const errors: CallField[] = [];
+  const locale = text(input, "locale", 10);
+  const name = text(input, "name", 100);
+  const email = text(input, "email", 200).toLowerCase();
+  const company = text(input, "company", 150);
+  const phone = text(input, "phone", 30);
+  const preferredTime = text(input, "preferred_time", 40);
+  const message = text(input, "message", 2000);
+
+  if (!(locales as readonly string[]).includes(locale)) errors.push("locale");
+  if (!name || name.length > 100) errors.push("name");
+  if (!EMAIL.test(email) || email.length > 200) errors.push("email");
+  if (!company || company.length > 150) errors.push("company");
+  if (phone && !PHONE.test(phone)) errors.push("phone");
+  if (preferredTime && !(PREFERRED_TIMES as readonly string[]).includes(preferredTime)) errors.push("preferredTime");
+  if (message.length > 2000) errors.push("message");
+  if (!checked(input, "consent_contact")) errors.push("consentContact");
+  if (errors.length) return { ok: false, errors };
+
+  return {
+    ok: true,
+    spam: text(input, HONEYPOT, 300).length > 0,
+    lead: {
+      locale: locale as Locale,
+      name,
+      email,
+      company,
+      phone,
+      preferredTime: preferredTime as CallLead["preferredTime"],
+      message,
       consentContact: true,
       consentUpdates: checked(input, "consent_updates"),
     },

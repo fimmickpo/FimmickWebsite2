@@ -194,11 +194,13 @@ export function ChromeBehavior() {
       form.addEventListener("submit", onSubmit, true);
       cleanups.push(() => form.removeEventListener("submit", onSubmit, true));
     });
-    // Lead forms post to their action without JavaScript (303 back to #lead-sent / #lead-error).
+    // Lead forms post to their action without JavaScript (303 back to #<status>-sent / #<status>-error;
+    // the scan form uses "lead", the contact booking form "book" via data-status).
     // With JavaScript the same request goes through fetch and the same message is shown in place.
     document.querySelectorAll<HTMLFormElement>("form[data-lead-form]").forEach((form) => {
-      const sent = document.getElementById("lead-sent");
-      const failed = document.getElementById("lead-error");
+      const status = form.dataset.status || "lead";
+      const sent = document.getElementById(`${status}-sent`);
+      const failed = document.getElementById(`${status}-error`);
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       const show = (target: HTMLElement | null) => {
         for (const el of [sent, failed]) el?.classList.toggle("is-shown", el === target);

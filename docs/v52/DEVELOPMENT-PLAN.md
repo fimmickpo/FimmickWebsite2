@@ -37,7 +37,7 @@ A string marked 〔待確認〕 stays marked, or is left out. Nobody fills it in
 |---|---|
 | Information architecture | Five-item nav; twelve products in six groups with status tags; D13 routes live (old slugs 308 in one hop); `/events` archive and `/platform` pages kept outside the nav |
 | Copy | Matches the Content File's explicit strings in EN and 繁中, except the items listed in G4, G6 and §4.2 |
-| Contact | Every CTA is `mailto:business@fimmick.com`; no form posts anywhere; no Calendly |
+| Contact | **Changed 21 Nov 2026 (audit fix 2):** every "Book a 20-minute call" button goes to the on-site request form at `/<locale>/contact#book` (`lib/v52/booking.ts`, `POST /api/contact`, same `LEAD_WEBHOOK_URL` as the scan form). The address stays as a mailto link on the contact page and in the footer. Still no Calendly or other third-party widget |
 | Quality gates | CI runs typecheck, lint, unit tests, production and review builds with exact baselines, zh-Hans check, Playwright (5 projects incl. axe), Lighthouse floor, locale 404 |
 | Link health | 0 internal links to a 404; canonicals, hreflang and sitemap all resolve (#29 audit) |
 | Not done | Go-live (www / DNS / indexing), images, held copy, Simplified review, legal ZH; listed below |

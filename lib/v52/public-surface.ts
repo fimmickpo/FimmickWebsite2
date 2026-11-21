@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { rewriteBookingLinks } from "@/lib/v52/booking";
 
 /**
  * Public render pass for steers 11–13. Catalog JSON stays intact for the
@@ -57,5 +58,6 @@ export function presentPublicHtml(html: string, locale: Locale = "en"): string {
     next = next.replaceAll('<span class="note">CRM ops</span>', '<span class="note">客户运营</span>');
     next = next.replaceAll("Property tools", "物业工具");
   }
-  return next;
+  // "Book a 20-minute call" goes to the on-site request form, not mailto: (lib/v52/booking.ts).
+  return rewriteBookingLinks(next, locale);
 }

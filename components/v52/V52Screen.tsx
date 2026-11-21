@@ -6,6 +6,7 @@ import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
 import { wireScanForm } from "@/lib/v52/scan-form";
+import { wireContactForm } from "@/lib/v52/booking";
 import { faqJsonLd, serviceJsonLd } from "@/lib/v52/structured-data";
 import { hasV52ShareImage } from "@/lib/og-v52";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
@@ -58,7 +59,7 @@ function homePosterDataAttributes(html: string): string {
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
   const body = presentPublicHtml(doc.main, locale);
-  const main = id === "home" ? homePosterDataAttributes(body) : id === "scan" ? wireScanForm(body, locale) : body;
+  const main = id === "home" ? homePosterDataAttributes(body) : id === "scan" ? wireScanForm(body, locale) : id === "contact" ? wireContactForm(body, locale) : body;
   const crumbs = v52Crumbs(locale, id, doc.title);
   const meta = v52MetaDoc(locale, id);
   const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);
