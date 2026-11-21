@@ -1,0 +1,45 @@
+/**
+ * Content trees for the R9 page families too varied for one fixed schema (products, solutions). Built
+ * by scripts/v52/content-tree.mjs over a closed per-family vocabulary; rendered by
+ * components/v52/pages/ContentTree.tsx. FAQ blocks and booking links are typed data.
+ */
+export type TreeElement = "section" | "div" | "article" | "h1" | "h2" | "h3" | "p" | "span" | "ul" | "ol" | "li" | "a" | "b" | "strong" | "em";
+
+export type TreeFaq = { faq: { q: string; a: string }[] };
+
+export type TreeElementNode = {
+  el: TreeElement;
+  cls?: string;
+  id?: string;
+  role?: string;
+  /** aria-label */
+  label?: string;
+  /** aria-labelledby */
+  labelledby?: string;
+  lang?: string;
+  /** Inline style declarations, as in the approved HTML (e.g. "margin-left:12px"). */
+  style?: string;
+  /** On-site path or mailto (links only). */
+  href?: string;
+  /** The booking form, /<locale>/contact#book (links only). */
+  book?: true;
+  c?: TreeNode[];
+};
+
+export type TreeNode = string | TreeFaq | TreeElementNode;
+
+export const isFaq = (node: TreeNode): node is TreeFaq => typeof node === "object" && "faq" in node;
+
+/** Every visible FAQ item in the tree, in order (the source of the page's FAQPage JSON-LD). */
+export function treeFaqItems(nodes: TreeNode[]): { question: string; answer: string }[] {
+  const out: { question: string; answer: string }[] = [];
+  const walk = (list: TreeNode[]) => {
+    for (const node of list) {
+      if (typeof node === "string") continue;
+      if (isFaq(node)) for (const { q, a } of node.faq) out.push({ question: q.replace(/\s+/g, " ").trim(), answer: a.replace(/\s+/g, " ").trim() });
+      else if (node.c) walk(node.c);
+    }
+  };
+  walk(nodes);
+  return out.filter(({ question, answer }) => question && answer);
+}

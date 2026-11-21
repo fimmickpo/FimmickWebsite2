@@ -11,7 +11,10 @@ import { serviceDetail } from "@/lib/v52/pages/services";
 import { ServiceDetail } from "@/components/v52/pages/ServiceDetail";
 import { caseDetail } from "@/lib/v52/pages/cases";
 import { CaseDetail } from "@/components/v52/pages/CaseDetail";
-import { productDetail, productFaqItems } from "@/lib/v52/pages/products";
+import { productDetail } from "@/lib/v52/pages/products";
+import { solutionDetail } from "@/lib/v52/pages/solutions";
+import { treeFaqItems } from "@/lib/v52/pages/tree";
+import { ContentTree } from "@/components/v52/pages/ContentTree";
 import { ProductDetail } from "@/components/v52/pages/ProductDetail";
 import { faqJsonLd, faqJsonLdFromItems, serviceJsonLd } from "@/lib/v52/structured-data";
 import { hasV52ShareImage } from "@/lib/og-v52";
@@ -70,9 +73,11 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const serviceContent = serviceDetail(id, locale);
   const caseContent = caseDetail(id, locale);
   const productContent = productDetail(id, locale);
+  const solutionContent = solutionDetail(id, locale);
+  const tree = productContent ?? solutionContent;
   const meta = v52MetaDoc(locale, id);
   const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);
-  const faq = productContent ? faqJsonLdFromItems(locale, v52Route(id), productFaqItems(productContent)) : faqJsonLd(locale, v52Route(id), main);
+  const faq = tree ? faqJsonLdFromItems(locale, v52Route(id), treeFaqItems(tree)) : faqJsonLd(locale, v52Route(id), main);
   // A JSX preload is emitted twice on this Next/React SSR path: once as the
   // floated resource hint and again inside the layout head. preload() is the
   // single hint, the same call next/font uses. Traditional home keeps the
@@ -106,6 +111,10 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
       ) : productContent ? (
         <div className="v52-product">
           <ProductDetail content={productContent} locale={locale} />
+        </div>
+      ) : solutionContent ? (
+        <div>
+          <ContentTree content={solutionContent} locale={locale} />
         </div>
       ) : (
         <div className={id === "home" ? styles.screen : id === "products" ? "v52-products" : id.startsWith("products/") ? "v52-product" : undefined} dangerouslySetInnerHTML={{ __html: main }} />
