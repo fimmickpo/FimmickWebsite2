@@ -7,6 +7,8 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
 import { wireScanForm } from "@/lib/v52/scan-form";
 import { wireContactForm } from "@/lib/v52/booking";
+import { serviceDetail } from "@/lib/v52/pages/services";
+import { ServiceDetail } from "@/components/v52/pages/ServiceDetail";
 import { faqJsonLd, serviceJsonLd } from "@/lib/v52/structured-data";
 import { hasV52ShareImage } from "@/lib/og-v52";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
@@ -61,6 +63,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const body = presentPublicHtml(doc.main, locale);
   const main = id === "home" ? homePosterDataAttributes(body) : id === "scan" ? wireScanForm(body, locale) : id === "contact" ? wireContactForm(body, locale) : body;
   const crumbs = v52Crumbs(locale, id, doc.title);
+  const serviceContent = serviceDetail(id, locale);
   const meta = v52MetaDoc(locale, id);
   const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);
   const faq = faqJsonLd(locale, v52Route(id), main);
@@ -85,7 +88,14 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
         // eslint-disable-next-line @next/next/no-css-tags
         <link rel="stylesheet" href="/v52/hans-hero.css" />
       ) : null}
-      <div className={id === "home" ? styles.screen : id === "products" ? "v52-products" : id.startsWith("products/") ? "v52-product" : undefined} dangerouslySetInnerHTML={{ __html: main }} />
+      {serviceContent ? (
+        // R9: migrated families render as components from typed content (docs/v52/R9-MIGRATION.md).
+        <div>
+          <ServiceDetail content={serviceContent} locale={locale} />
+        </div>
+      ) : (
+        <div className={id === "home" ? styles.screen : id === "products" ? "v52-products" : id.startsWith("products/") ? "v52-product" : undefined} dangerouslySetInnerHTML={{ __html: main }} />
+      )}
     </>
   );
 }

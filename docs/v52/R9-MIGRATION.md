@@ -1,0 +1,53 @@
+# R9: catalog → components migration
+
+Started 21 Nov 2026. This is the audit roadmap's R9 (audit fix 15): move the v5.2 pages from locked HTML strings in `content/v52/catalog.json`, rendered with `dangerouslySetInnerHTML`, to typed content rendered by React components.
+
+## Why
+
+- **Copy edits are expensive.** Every change goes through an apply script and fixture regeneration (README).
+- **Structure is invisible to the code.** Behaviour is bolted on with string rewrites at render time (`presentPublicHtml`, `wireScanForm`, `wireContactForm`, `rewriteBookingLinks`).
+- **Performance.** The legacy `public/v52/scoped.css` (73 KB, render-blocking, unhashed) can only be retired once pages are components.
+- **Security.** The inline `onclick` handlers in the chrome block an enforced CSP (R10).
+
+## Rules for every family
+
+1. **No copy changes during migration.** A strict extractor (`scripts/v52/extract-<family>.mjs`) turns each approved body into typed JSON in `content/v52/pages/<family>.json`. It fails on any element it does not expect, rather than guessing.
+2. **Proven equivalence.** A unit test renders the component for every page and locale and compares it, as a token stream (tags, sorted attributes, decoded text), with `presentPublicHtml(catalog main)`. Migration only switches the route once every case is equal.
+3. **Same classes, same styles.** Components emit the existing class names, so the v5.2 styles apply unchanged. Visual changes are a separate, later step.
+4. **The catalog stays until a family is retired.** While both exist, `extract-<family>.mjs --check` (run by the tests) keeps the JSON in step with the catalog. The earlier apply-script checks (`wave-a`, `t979u`, …) keep passing untouched.
+5. **Gates stay green.** For each family: `npm test`, CP1/CP1b gates, the full Playwright suite.
+
+## Status
+
+| Family | Pages × locales | Layouts (en + zh-Hant) | Status |
+|---|---|---|---|
+| **Service detail** (`services/*`) | 15 × 2, plus 10 zh-Hans | 1 (whitespace variants only) | ✅ **Migrated (pilot).** `scripts/v52/extract-services.mjs`, `content/v52/pages/services.json`, `components/v52/pages/ServiceDetail.tsx`, `tests/unit/r9-services.test.ts` (40 page/locale equivalence cases) |
+| Case detail (`cases/*`) | 6 × 2 (+ zh-Hans) | 10 | Next. Small pages (1.4 KB average); a shared case component with optional blocks |
+| Product detail (`products/*`) | 6 × 2 (+ zh-Hans) | 8 | After cases. Shares hero/section patterns; FAQ items become data, so FAQPage JSON-LD comes from data rather than HTML |
+| Solution detail (`solutions/*`) | 2 × 2 (+ zh-Hans) | 4 | With products |
+| Legal (`privacy`, `terms`, `cookies`, `data-deletion`) | 4 × 2 | 8 | Long documents: headings, paragraphs and lists, a natural fit for one `LegalDocument` component |
+| Hubs (`products`, `services`, `cases`, `solutions`, `about`, `partners`, `seminars`, `ai-transformation`, `scan`, `contact`) | 10 × 2 (+ zh-Hans) | 13 | Each hub is its own component. `scan` and `contact` absorb `wireScanForm` and `wireContactForm`, which then retire |
+| Home | 1 × 2 (+ zh-Hans) | 2 | Last page family. The locked hero (`hero-c2.*`) stays a contained island |
+| Chrome (header, mobile menu, footer) | 3 locales | — | Absorbs `ChromeBehavior`'s DOM wiring and the 5 inline `onclick` handlers (unblocks R10), plus `rewriteBookingLinks` |
+
+## Retiring a family (after its route has rendered the component through one release)
+
+1. Make the JSON the source of truth: copy edits go to `content/v52/pages/<family>.json`, not the catalog.
+2. Remove that family's `main` from `catalog.json` in an apply-script-style commit, updating the apply scripts' `--check` expectations for the removed bodies (their provenance stays in git history and in the JSON).
+3. Delete the extractor's `--check` from the tests (there is no catalog to compare with). Keep the component tests.
+4. Move the family's rules out of `scoped.css` into a component stylesheet.
+
+When all families are retired, `scoped.css`, `presentPublicHtml` and the string rewrites are deleted. CSP `script-src 'unsafe-inline'` can then go (R10), and the remaining render-blocking CSS is just the bundled sheets (R12).
+
+## Doing the next family
+
+```bash
+# 1. Write the strict extractor and run it
+node scripts/v52/extract-cases.mjs
+# 2. Write lib/v52/pages/cases.ts (types + loader) and components/v52/pages/CaseDetail.tsx
+# 3. Add tests/unit/r9-cases.test.ts (copy r9-services.test.ts: coverage, equivalence per page/locale, --check)
+npx vitest run tests/unit/r9-cases.test.ts
+# 4. Switch V52Screen for the family; then the full gates
+npm test && SITE_ENV=production npm run build && node scripts/v52/assert-cp1-build-output.mjs --expect=production --checks=nav,notes,routes && node scripts/v52/assert-known-baseline.mjs --part=html
+npm run build && npx playwright test --project=chromium --trace off
+```
