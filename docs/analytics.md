@@ -19,6 +19,8 @@ Every "Book a 20-minute call" button on the v5.2 site is a `mailto:business@fimm
 
 A mail client opening is not a sent email, so this measures intent to write, not enquiries received. Count enquiries received from the `business@fimmick.com` inbox.
 
+The one exception is the scan-call request form on `/scan` (`POST /api/scan`, decided 21 Nov 2026). An accepted request pushes `lead_submitted` with `form: scan`; a refused or failed one pushes `lead_failed` with its HTTP `status`. Count `lead_submitted` as a received enquiry: the event fires only after the webhook accepted the request. A visitor without JavaScript posts the form directly and fires no event.
+
 ## Events
 
 | Event | Fired when | Properties | Source |
@@ -26,6 +28,8 @@ A mail client opening is not a sent email, so this measures intent to write, not
 | `outbound_clicked` | a link leaves the site | `kind` (`email`, `phone`, `link`), `host` (for `link` only), `placement` (table above) | `ClickTracker.tsx` |
 | `cta_clicked` | a link to the contact page is clicked | `cta` (`contact`), `intent` (`general`, `event`, `configuration`, … or `other`), `placement` | `ClickTracker.tsx` |
 | `locale_switched` | the language switch is used | `from`, `to` (`en`, `zh-hant`, `zh-hans`) | `ClickTracker.tsx` |
+| `lead_submitted` | the /scan call-request form was accepted by `/api/scan` | `form` (`scan`), `locale` | `ChromeBehavior.tsx` |
+| `lead_failed` | the form was refused or could not be sent | `form` (`scan`), `status` (HTTP status, `0` for a network error) | `ChromeBehavior.tsx` |
 | `page_not_found` | the locale 404 renders | `path` (no query or hash, ≤ 80 characters), `referrer` (host, or `direct`) | `LocaleNotFound.tsx` |
 | `example_opened` | an interactive example opens | `example`, `sample: true` | `ExampleViewer.tsx` |
 | `example_exported` | a sample example is exported | `example`, `scenario`, `sample: true` | `Examples.tsx` |

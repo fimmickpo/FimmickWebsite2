@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { track } from "@/lib/analytics";
 import { stripLocale } from "@/lib/i18n";
 import { safeQueryForLocaleSwitch } from "@/lib/safe-query";
 import { encodePathSegment } from "@/lib/v52/server-pathname";
@@ -168,6 +169,50 @@ export function ChromeBehavior() {
       };
       form.addEventListener("submit", onSubmit, true);
       cleanups.push(() => form.removeEventListener("submit", onSubmit, true));
+    });
+    // Lead forms post to their action without JavaScript (303 back to #lead-sent / #lead-error).
+    // With JavaScript the same request goes through fetch and the same message is shown in place.
+    document.querySelectorAll<HTMLFormElement>("form[data-lead-form]").forEach((form) => {
+      const sent = document.getElementById("lead-sent");
+      const failed = document.getElementById("lead-error");
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const show = (target: HTMLElement | null) => {
+        for (const el of [sent, failed]) el?.classList.toggle("is-shown", el === target);
+        target?.focus();
+      };
+      const onSubmit = async (event: SubmitEvent) => {
+        event.preventDefault();
+        if (form.dataset.busy) return;
+        form.dataset.busy = "true";
+        if (button) button.disabled = true;
+        form.setAttribute("aria-busy", "true");
+        try {
+          const res = await fetch(form.action, {
+            method: "POST",
+            headers: { accept: "application/json", "content-type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString(),
+          });
+          const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
+          if (res.ok && data.ok) {
+            form.reset();
+            form.style.display = "none";
+            show(sent);
+            track("lead_submitted", { form: form.dataset.leadForm, locale: document.documentElement.lang });
+          } else {
+            show(failed);
+            track("lead_failed", { form: form.dataset.leadForm, status: res.status });
+          }
+        } catch {
+          show(failed);
+          track("lead_failed", { form: form.dataset.leadForm, status: 0 });
+        } finally {
+          delete form.dataset.busy;
+          form.removeAttribute("aria-busy");
+          if (button) button.disabled = false;
+        }
+      };
+      form.addEventListener("submit", onSubmit);
+      cleanups.push(() => form.removeEventListener("submit", onSubmit));
     });
     document.querySelectorAll<HTMLElement>("[data-unwired]").forEach((link) => {
       const onClick = (event: Event) => {

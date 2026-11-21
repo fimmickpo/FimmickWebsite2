@@ -31,19 +31,54 @@ export function v52Doc(locale: Locale, id: string): V52Doc {
   return { ...doc, title: decode(doc.title), description: decode(doc.description) };
 }
 
-/** Description sent to metadata. Short v5.2 title-lines are extended with the page's own body text. */
+/** Shortest description accepted: CJK text carries more per character than Latin text. */
+const MIN_DESCRIPTION = { latin: 50, cjk: 25 };
+
+/**
+ * Why a description cannot be a search snippet, or null when it can. A description that repeats
+ * the title, starts with it, or is too short to say anything is rejected.
+ */
+export function weakDescription(title: string, description: string): string | null {
+  const text = description.trim();
+  if (!text) return "empty";
+  if (text === title.trim()) return "equals the title";
+  if (text.startsWith(title.trim())) return "starts with the title";
+  const min = /[㐀-鿿]/.test(text) ? MIN_DESCRIPTION.cjk : MIN_DESCRIPTION.latin;
+  if (text.length < min) return `shorter than ${min} characters`;
+  return null;
+}
+
+type DescriptionTable = Record<string, Partial<Record<Locale, string>>>;
+let descriptions: DescriptionTable | null = null;
+
+/**
+ * Meta descriptions for catalog pages whose stored description is only the page title
+ * (content/v52/meta-descriptions.json). Each is made of whole sentences taken verbatim from that
+ * page's published body (tests/unit/meta-descriptions.test.ts checks this), so no new copy is
+ * written. The catalog itself is left as approved; this layer sits on top of it.
+ */
+export function v52DescriptionTable(): DescriptionTable {
+  if (!descriptions) {
+    const file = path.join(process.cwd(), "content/v52/meta-descriptions.json");
+    descriptions = JSON.parse(fs.readFileSync(file, "utf8")) as DescriptionTable;
+  }
+  return descriptions;
+}
+
+/** The document a locale renders for a page, with its meta description from the table when present. */
+export function v52MetaDoc(locale: Locale, id: string): V52Doc {
+  const doc = v52Doc(locale, id);
+  // zh-hans pages without a Simplified override render the English document.
+  const key: Locale = locale === "zh-hans" && !v52Catalog().hans[id] ? "en" : locale;
+  const description = v52DescriptionTable()[id]?.[key];
+  return description ? { ...doc, description } : doc;
+}
+
+/** Description sent to metadata. A weak one fails the build instead of being padded with body text. */
 export function v52Description(doc: V52Doc): string {
-  if (doc.description.length >= 70) return doc.description;
-  // Hold chips (待確認) and image placeholders stay on the page but are not search-snippet text.
-  const text = doc.main
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<span class="tbc"[^>]*>[\s\S]*?<\/span>/g, " ")
-    .replace(/<div aria-label="Image slot"[^>]*>[\s\S]*?<\/div>/g, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/\s+/g, " ")
-    .trim();
-  return `${doc.description}. ${text}`.replace(/\s+/g, " ").trim();
+  const reason = weakDescription(doc.title, doc.description);
+  if (reason) throw new Error(`v5.2 page "${doc.title}": meta description ${reason}. Add one to content/v52/meta-descriptions.json, taken from the page's own copy.`);
+  return doc.description;
 }
 
 export function v52Chrome(locale: Locale): { header: string; footer: string } {

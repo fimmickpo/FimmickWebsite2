@@ -4,7 +4,8 @@ import { preload } from "react-dom";
 import { JsonLd } from "@/components/JsonLd";
 import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import { v52Description, v52Doc, v52Route } from "@/lib/v52/catalog";
+import { v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
+import { wireScanForm } from "@/lib/v52/scan-form";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
 
 const sectionZh: Record<string, string> = {
@@ -31,7 +32,7 @@ function v52Crumbs(locale: Locale, id: string, title: string) {
 }
 
 export function v52Metadata(locale: Locale, id: string): Metadata {
-  const doc = v52Doc(locale, id);
+  const doc = v52MetaDoc(locale, id);
   const meta = pageMetadata({ locale, path: v52Route(id), title: doc.title, description: v52Description(doc) });
   if (id === "home") return { ...meta, title: { absolute: doc.title.length <= 65 ? doc.title : doc.title.slice(0, 64) + "…" } };
   return meta;
@@ -52,7 +53,7 @@ function homePosterDataAttributes(html: string): string {
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
   const body = presentPublicHtml(doc.main, locale);
-  const main = id === "home" ? homePosterDataAttributes(body) : body;
+  const main = id === "home" ? homePosterDataAttributes(body) : id === "scan" ? wireScanForm(body, locale) : body;
   const crumbs = v52Crumbs(locale, id, doc.title);
   // A JSX preload is emitted twice on this Next/React SSR path: once as the
   // floated resource hint and again inside the layout head. preload() is the

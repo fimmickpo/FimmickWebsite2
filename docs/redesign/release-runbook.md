@@ -78,6 +78,8 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 |---|---|---|
 | `SITE_ENV` | unset → `review`: `noindex` meta, `X-Robots-Tag`, robots disallow, no GTM | `production` |
 | `NEXT_PUBLIC_GTM_ID` | unset | the GTM container the owner confirms (the 8 Oct runbook recorded `GTM-55RBW4F` from the old site) |
+| `LEAD_WEBHOOK_URL` | unset → `/api/scan` answers 503 and the /scan form shows its "email business@fimmick.com" message; nothing is sent | the CRM or automation endpoint that receives scan-call requests as JSON (`type: scan_call_request`); set it for every scope where the form should work |
+| `LEAD_WEBHOOK_TOKEN` | unset → no `Authorization` header | optional; sent as `Authorization: Bearer <token>` to `LEAD_WEBHOOK_URL` |
 | `NEXT_PUBLIC_CANONICAL_ORIGIN` | default `https://www.fimmick.com` | same |
 | `ENQUIRY_FORWARD_URL` | not used | not used: every contact path is `mailto:business@fimmick.com`, and the old `/api/enquiries` endpoint was removed (plan E3) |
 

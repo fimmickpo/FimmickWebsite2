@@ -252,12 +252,13 @@ describe("t979u Content File metadata (9 Nov 2026)", () => {
 
 describe("t979u metadata hygiene", () => {
   it("keeps hold notes and image placeholders out of every v5.2 meta description, as served (155 characters)", async () => {
-    const { v52Description } = await import("@/lib/v52/catalog");
+    const { v52Description, v52MetaDoc } = await import("@/lib/v52/catalog");
     const { fitDescription } = await import("@/lib/seo");
     const cat = v52Catalog();
+    // As served: the catalog document plus its meta-description layer (content/v52/meta-descriptions.json).
     const docs = [
-      ...Object.entries(cat.pages).flatMap(([id, page]) => [[`en ${id}`, page.en], [`zh-hant ${id}`, page["zh-hant"]]] as const),
-      ...Object.entries(cat.hans).map(([id, doc]) => [`zh-hans ${id}`, doc] as const),
+      ...Object.keys(cat.pages).flatMap((id) => [[`en ${id}`, v52MetaDoc("en", id)], [`zh-hant ${id}`, v52MetaDoc("zh-hant", id)]] as const),
+      ...Object.keys(cat.hans).map((id) => [`zh-hans ${id}`, v52MetaDoc("zh-hans", id)] as const),
     ];
     const leaks = docs.filter(([, doc]) => /待確認|待确认|Pending confirmation|image TBD/.test(fitDescription(v52Description(doc)))).map(([id]) => id);
     expect(leaks).toEqual([]);
