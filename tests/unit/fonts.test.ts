@@ -40,3 +40,10 @@ describe("web font files", () => {
     expect(proof.shapeMismatches).toBe(0);
   });
 });
+
+describe("Noto Sans TC site subsets (scripts/build-noto-subset.mjs)", () => {
+  it("cover every CJK character the site publishes", async () => {
+    const { execFileSync } = await import("node:child_process");
+    expect(() => execFileSync("node", ["scripts/build-noto-subset.mjs", "--check"], { stdio: "pipe" })).not.toThrow();
+  });
+});
