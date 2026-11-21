@@ -122,6 +122,12 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
       {
+        // The Noto stylesheet keeps a stable name while its contents change (scripts/build-noto-subset.mjs),
+        // so it must not take the immutable rule above; this later rule replaces that header.
+        source: "/fonts/noto-sans-tc.css",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
+      },
+      {
         // Brand files keep stable names, so they are cached for a day and revalidated in the background.
         source: "/brand/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],

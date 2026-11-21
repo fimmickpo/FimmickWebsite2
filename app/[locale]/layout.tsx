@@ -47,6 +47,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 /** Runs before paint: marks JS availability so reveal styles never hide content without JS. */
 const bootScript = `document.documentElement.classList.add('js');`;
 
+/** Switches the non-blocking Noto stylesheet on once it has loaded (or at once, if it already has). */
+const notoScript = `(function(l){if(!l)return;var on=function(){l.media='all'};if(l.sheet)on();else l.addEventListener('load',on)})(document.getElementById('noto-css'));`;
+
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -57,9 +60,18 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <link rel="stylesheet" href="/v52/scoped.css" />
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         {locale !== "en" ? (
-          // Noto's unicode-range sheet stays off the English bundle (the 50 KB services budget).
-          // eslint-disable-next-line @next/next/no-css-tags
-          <link rel="stylesheet" href="/fonts/noto-sans-tc.css" />
+          // Noto's unicode-range sheet stays off the English bundle (the 50 KB services budget). It only
+          // declares @font-face rules (font-display: swap), so it is not needed for the first paint: it
+          // loads as media="print" and is switched to all once loaded, off the render-blocking path.
+          <>
+            {/* eslint-disable-next-line @next/next/no-css-tags */}
+            <link rel="stylesheet" href="/fonts/noto-sans-tc.css" media="print" id="noto-css" />
+            <script dangerouslySetInnerHTML={{ __html: notoScript }} />
+            <noscript>
+              {/* eslint-disable-next-line @next/next/no-css-tags */}
+              <link rel="stylesheet" href="/fonts/noto-sans-tc.css" />
+            </noscript>
+          </>
         ) : null}
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd(locale)} />

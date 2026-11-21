@@ -11,11 +11,10 @@
  * 100–900, SIL OFL 1.1) subset to exactly those characters, in a few files, and writes them to
  * public/fonts/noto-site/ under content-hashed names.
  *
- * The @font-face rules go after the 101 slices in public/fonts/noto-sans-tc.css. Where unicode
- * ranges overlap, the last rule defined is the first one checked (CSS Fonts 4, unicode-range), so a
- * character in a site subset loads from it, and any character added to the content later still
- * renders from the original slices until this script is re-run (the --check mode, run by the unit
- * tests, fails until then).
+ * The @font-face rules are the whole of public/fonts/noto-sans-tc.css. The 101 unicode-range slices
+ * it used to list (≈100 KB of render-blocking CSS, 4.2 MB of files) were removed once the subsets
+ * covered every published character. A character added to the content later fails the --check mode
+ * (run by the unit tests) until this script is re-run.
  *
  * Groups: "pages" is every character on the catalog pages, the chrome, code and stylesheets, plus
  * ASCII, Latin-1, punctuation, arrows and common symbols; "archive" is
@@ -130,7 +129,10 @@ for (const [group, chars] of Object.entries(groups)) {
     }
   }
 }
-const css = readFileSync(cssPath, "utf8");
-const head = css.includes(START) ? css.slice(0, css.indexOf(START)).trimEnd() : css.trimEnd();
-writeFileSync(cssPath, `${head}\n${START}\n${rules.join("\n")}\n${END}\n`);
+// The site subsets are the whole stylesheet: the 101 unicode-range slices it used to list are gone
+// (they were a fallback; the unit tests run --check, so a new character fails CI instead).
+const HEAD = `/* Self-hosted Noto Sans TC (SIL OFL 1.1, see app/fonts/OFL-NotoSansTC.txt), subset to the characters the
+   site publishes by scripts/build-noto-subset.mjs. Linked from the locale layout on Chinese routes only.
+   No runtime font CDN. */`;
+writeFileSync(cssPath, `${HEAD}\n${START}\n${rules.join("\n")}\n${END}\n`);
 console.log(`noto subsets: ${rules.length} files, ${(total / 1024).toFixed(0)} KB, ${groups.pages.length} page + ${groups.archive.length} archive characters`);

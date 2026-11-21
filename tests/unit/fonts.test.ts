@@ -20,7 +20,7 @@ describe("web font files", () => {
 
   it("finds the fonts it checks", () => {
     expect(files).toContain(HERO_ROBOTO);
-    expect(files.length).toBeGreaterThan(100);
+    expect(files.length).toBeGreaterThan(10);
   });
 
   it("are the format their extension and preload type say", () => {
