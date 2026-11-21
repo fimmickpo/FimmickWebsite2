@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { canonicalOrigin, isProduction } from "./env";
 import { localeMeta, type LegacyLocale } from "./i18n";
-import { company } from "@/content/company";
+import { company, offices } from "@/content/company";
 
 type Input = {
   locale: LegacyLocale;
@@ -115,12 +115,25 @@ export function organizationJsonLd() {
     "@id": organizationId,
     name: company.name,
     url: canonicalOrigin,
-    logo: `${canonicalOrigin}/logo.png`,
+    logo: { "@type": "ImageObject", url: `${canonicalOrigin}/logo.png` },
+    image: `${canonicalOrigin}/og.png`,
     ...(founded == null ? {} : { foundingDate: String(founded) }),
     email: company.generalEmail,
+    telephone: "+852-3622-5388",
     sameAs: company.social.map((s) => s.url),
-    contactPoint: { "@type": "ContactPoint", telephone: "+852-3622-5388", contactType: "sales", email: company.email },
-    address: { "@type": "PostalAddress", streetAddress: "1/F, Hung To Centre, 94-96 How Ming Street, Kwun Tong", addressLocality: "Hong Kong", addressCountry: "HK" },
+    // Published offices (content/company.ts): one contact point per office email.
+    contactPoint: offices.map((office) => ({
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: office.email,
+      ...(office.phone ? { telephone: office.phone.replace(/\s+/g, "-") } : {}),
+      areaServed: office.name.en.replace(/\s*\(HQ\)$/, ""),
+      availableLanguage: ["English", "Chinese"],
+    })),
+    address: { "@type": "PostalAddress", streetAddress: "1/F, Hung To Centre, 94-96 How Ming Street, Kwun Tong", addressLocality: "Hong Kong", addressRegion: "Kowloon", addressCountry: "HK" },
+    areaServed: offices.map((office) => office.name.en.replace(/\s*\(HQ\)$/, "")),
+    // The topics the site's own product and service pages cover.
+    knowsAbout: ["Generative Engine Optimisation (GEO)", "Search engine optimisation", "AI content workflows", "Social listening", "CRM and marketing automation", "AI transformation"],
   };
 }
 

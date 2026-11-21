@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   if (v52) return v52Metadata(locale, v52);
   const p = find(slug);
   if (!p) return {};
-  return pageMetadata({ locale, path: paths.product(p.id), title: p.seoTitle ? t(p.seoTitle, locale) : `${p.name} — ${t(p.descriptor, locale)}`, description: t(p.seoDescription ?? p.summary, locale) });
+  return pageMetadata({ locale, path: paths.product(p.id), title: p.seoTitle ? t(p.seoTitle, locale) : `${p.name} — ${t(p.descriptor, locale)}`, description: t(p.seoDescription ?? p.summary, locale), generatedImage: true });
 }
 
 export default async function ProductPage({ params }: SlugParams) {

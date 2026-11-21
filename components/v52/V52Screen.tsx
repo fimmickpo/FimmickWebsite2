@@ -6,6 +6,8 @@ import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
 import { wireScanForm } from "@/lib/v52/scan-form";
+import { faqJsonLd, serviceJsonLd } from "@/lib/v52/structured-data";
+import { hasV52ShareImage } from "@/lib/og-v52";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
 
 const sectionZh: Record<string, string> = {
@@ -33,7 +35,8 @@ function v52Crumbs(locale: Locale, id: string, title: string) {
 
 export function v52Metadata(locale: Locale, id: string): Metadata {
   const doc = v52MetaDoc(locale, id);
-  const meta = pageMetadata({ locale, path: v52Route(id), title: doc.title, description: v52Description(doc) });
+  // Pages whose route draws its own share card (lib/og-v52.ts) leave og:image to that file.
+  const meta = pageMetadata({ locale, path: v52Route(id), title: doc.title, description: v52Description(doc), generatedImage: hasV52ShareImage(id) });
   if (id === "home") return { ...meta, title: { absolute: doc.title.length <= 65 ? doc.title : doc.title.slice(0, 64) + "…" } };
   return meta;
 }
@@ -55,6 +58,9 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const body = presentPublicHtml(doc.main, locale);
   const main = id === "home" ? homePosterDataAttributes(body) : id === "scan" ? wireScanForm(body, locale) : body;
   const crumbs = v52Crumbs(locale, id, doc.title);
+  const meta = v52MetaDoc(locale, id);
+  const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);
+  const faq = faqJsonLd(locale, v52Route(id), main);
   // A JSX preload is emitted twice on this Next/React SSR path: once as the
   // floated resource hint and again inside the layout head. preload() is the
   // single hint, the same call next/font uses. Traditional home keeps the
@@ -65,6 +71,8 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   return (
     <>
       {crumbs ? <JsonLd data={crumbs} /> : null}
+      {service ? <JsonLd data={service} /> : null}
+      {faq ? <JsonLd data={faq} /> : null}
       {id === "home" ? (
         // The locked hero sheet must stay a root URL so its relative font and mask paths resolve.
         // eslint-disable-next-line @next/next/no-css-tags
