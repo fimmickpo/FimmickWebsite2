@@ -38,11 +38,44 @@ const moved = localeMoves.filter((move) => !move.gone);
 
 const indexable = process.env.SITE_ENV === "production";
 
+/**
+ * Content Security Policy, in two parts.
+ *
+ * Enforced now: the directives nothing on the site relies on breaking (framing, <base>, plugins,
+ * form targets). The scan form posts to /api/scan on this origin, so form-action 'self' holds.
+ *
+ * Report-only: the full policy. The locked catalog markup still uses inline event handlers
+ * (onclick on the menu buttons), Next.js streams inline scripts, ChromeBehavior runs the hero
+ * script from a blob: URL and GTM can load further tags in production, so script-src needs
+ * 'unsafe-inline' and blob: today. Browsers log violations to the console; once a production week is
+ * clean, move these into the enforced header (release runbook).
+ */
+const GOOGLE = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
+const enforcedCsp = ["frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'", "form-action 'self'"].join("; ");
+const reportOnlyCsp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' blob: ${GOOGLE}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${GOOGLE}`,
+  "font-src 'self' data:",
+  "media-src 'self' blob:",
+  `connect-src 'self' ${GOOGLE}`,
+  "frame-src https://www.googletagmanager.com",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  enforcedCsp,
+].join("; ");
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Permissions-Policy", value: "geolocation=(), microphone=(), camera=()" },
+  // One year, this host only. includeSubDomains and preload are a release-owner decision: other
+  // fimmick.com subdomains (for example aip.fimmick.com) would have to be HTTPS-only first.
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+  { key: "Content-Security-Policy", value: enforcedCsp },
+  { key: "Content-Security-Policy-Report-Only", value: reportOnlyCsp },
 ];
 
 const nextConfig: NextConfig = {
@@ -68,6 +101,21 @@ const nextConfig: NextConfig = {
         // Font files carry their version in the name (renamed when they change), 8.2.4.
         source: "/fonts/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        // The v5.2 sheets, the locked hero script and sheet, and the hero media keep stable names (not
+        // content hashes), so they are cached for an hour and revalidated in the background, instead
+        // of revalidating on every visit (max-age=0).
+        source: "/v52/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/hero-c2.:ext(css|js)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/assets/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
       {
         // Brand files keep stable names, so they are cached for a day and revalidated in the background.

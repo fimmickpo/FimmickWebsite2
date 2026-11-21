@@ -4,7 +4,7 @@
     "brotli": "1.1.0",
     "uharfbuzz": "0.50.2"
   },
-  "source": "public/assets/hero/Roboto-VariableFont_wdth,wght.ttf",
+  "source": "assets-src/fonts/Roboto-VariableFont_wdth,wght.ttf",
   "output": "public/assets/hero/Roboto-VariableFont_wdth,wght.woff2",
   "sourceSha256": "0fe599aba604c33d7ac9bb5f642dd15198bf7fbf037b0bbb78b4dcb89d340fc5",
   "outputSha256": "e172873135408aac7c5dbf4611696d8a5a3be8c0facdfdede8abd5efac6851f6",

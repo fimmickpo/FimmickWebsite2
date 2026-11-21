@@ -33,7 +33,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 PINS = {"fonttools": "4.60.2", "brotli": "1.1.0", "uharfbuzz": "0.50.2"}
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "public/assets/hero/Roboto-VariableFont_wdth,wght.ttf"
+SRC = ROOT / "assets-src/fonts/Roboto-VariableFont_wdth,wght.ttf"
 OUT = ROOT / "public/assets/hero/Roboto-VariableFont_wdth,wght.woff2"
 PROOF = ROOT / "scripts/hero-roboto-subset-proof.json"
 OFL = ROOT / "app/fonts/OFL-Roboto.txt"
