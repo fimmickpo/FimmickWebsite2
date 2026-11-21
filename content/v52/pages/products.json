@@ -1,0 +1,5443 @@
+{
+  "ai-website": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "Products · AI Website / AI eCommerce Site"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "Websites and online stores, custom-built for your business."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "FIMMICK builds each website or online store to the scope we agree with you, checks it before launch and reviews it with your team. AI modules are added where they serve the business, not for their own sake."
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "Book a 20-minute call"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-lg",
+                        "href": "/en/scan",
+                        "c": [
+                          "Scan your site for free"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Discuss the visitor journey for your sector."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      {
+                        "el": "span",
+                        "id": "industry-i03-body",
+                        "c": [
+                          "We plan the visitor journey for your sector: for example, how a nonprofit explains participation and public trust information, or how a property business organises area, estate and listing content. Content structure, enquiry steps and any connections are agreed per project."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Room to grow"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "AI-search readiness."
+                            ]
+                          },
+                          " Check and improve how ready the site is to be found and recommended by AI search, with our GEO scan, alongside SEO. → ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "Online store."
+                            ]
+                          },
+                          " If your business needs one, FIMMICK builds and delivers product and inventory management and order management, to the scope agreed for each project.  "
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "AI CRM."
+                            ]
+                          },
+                          " Inbox reporting and enquiry workflows, set up per client, so your team can see which enquiries remain open. → ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/crm-ops",
+                            "c": [
+                              "AI CRM"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Project timeline"
+                    ]
+                  },
+                  {
+                    "el": "ol",
+                    "cls": "steps",
+                    "c": [
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "Requirements."
+                            ]
+                          },
+                          " We learn what the website or online store must do for your business."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "Build."
+                            ]
+                          },
+                          " FIMMICK builds the website or online store to the agreed scope."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "Pre-Launch Check."
+                            ]
+                          },
+                          " We check the site before it goes live."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "Review Together."
+                            ]
+                          },
+                          " We review the site with your team. It goes live only after your sign-off."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "FAQ"
+                    ]
+                  },
+                  {
+                    "faq": [
+                      {
+                        "q": "Is this a standard package?",
+                        "a": "No. Each website is scoped and built for the business it serves."
+                      },
+                      {
+                        "q": "Who decides before the site goes live?",
+                        "a": "You do. Nothing goes live without your sign-off."
+                      },
+                      {
+                        "q": "How long does it take?",
+                        "a": "It depends on scope. We give you a timeline when we agree the scope.  "
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "container",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Talk through your website brief on a 20-minute call."
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "book": true,
+                            "c": [
+                              "Book a 20-minute call"
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "btn btn-secondary btn-ondark btn-lg",
+                            "href": "/en/scan",
+                            "c": [
+                              "Scan your site for free"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/products",
+                            "c": [
+                              "← Products"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "產品 · AI Website / AI eCommerce Site"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "為您的業務度身建置網站與網上商店。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "FIMMICK 按與您商定的範圍建置網站或網上商店，上線前先作檢查，再與您的團隊一同檢視。AI 模組只在對業務有實際作用時加入。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "預約 20 分鐘諮詢"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-lg",
+                        "href": "/zh-hant/scan",
+                        "c": [
+                          "免費體檢您的網站"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "商討適合您行業的訪客旅程。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      {
+                        "el": "span",
+                        "id": "industry-i03-body",
+                        "c": [
+                          "我們按您的行業規劃訪客旅程，例如非牟利機構如何說明參與方式及公開信任資訊，或地產業務如何整理地區、屋苑及放盤內容。內容結構、查詢步驟及所需接駁，均按項目商定。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "預留發展空間"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "AI 搜尋就緒度。"
+                            ]
+                          },
+                          " 透過我們的 GEO 體檢並配合 SEO，檢查並提升網站就緒程度，使其能被 AI 搜尋找到並推薦。→ ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "網上商店。"
+                            ]
+                          },
+                          " 如業務需要，FIMMICK 會按每個項目商定的範圍，建置並交付產品與庫存管理及訂單管理。 "
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "AI CRM。"
+                            ]
+                          },
+                          " 按每位客戶設定收件匣報表及查詢處理流程，讓您的團隊清楚掌握尚未處理的查詢。→ ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/crm-ops",
+                            "c": [
+                              "AI CRM"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "項目時間線"
+                    ]
+                  },
+                  {
+                    "el": "ol",
+                    "cls": "steps",
+                    "c": [
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "需求了解。"
+                            ]
+                          },
+                          " 了解網站或網上商店須為業務達成的目標。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "建置。"
+                            ]
+                          },
+                          " FIMMICK 按商定範圍建置網站或網上商店。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "上線前檢查。"
+                            ]
+                          },
+                          " 網站上線前先作檢查。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "一齊檢視。"
+                            ]
+                          },
+                          " 與您的團隊一同檢視網站；經您批准後，網站方會上線。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "常見問題"
+                    ]
+                  },
+                  {
+                    "faq": [
+                      {
+                        "q": "這是否標準套餐？",
+                        "a": "不是。每個網站均按業務需要確定範圍並度身建置。"
+                      },
+                      {
+                        "q": "上線前由誰決定？",
+                        "a": "由您的團隊決定。未經您批准，網站不會上線。"
+                      },
+                      {
+                        "q": "需時多久？",
+                        "a": "視乎範圍而定。確定範圍時，我們會提供時間表。 "
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "container",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "透過 20 分鐘諮詢，與我們談談您的網站需求。"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "book": true,
+                            "c": [
+                              "預約 20 分鐘諮詢"
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "btn btn-secondary btn-ondark btn-lg",
+                            "href": "/zh-hant/scan",
+                            "c": [
+                              "免費體檢您的網站"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/products",
+                            "c": [
+                              "← 產品"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "div",
+        "cls": "tess-body",
+        "c": [
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "产品 · AI Website / AI eCommerce Site"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "为您的业务量身打造网站与网上商店。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "FIMMICK 按与您商定的范围建置网站或网上商店，上线前先作检查，再与您的团队一起检视。AI 模块只在对业务有实际作用时加入。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "预约 20 分钟咨询"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-lg",
+                        "href": "/zh-hans/scan",
+                        "c": [
+                          "免费 AI 搜索就绪度体检"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "2. 按行业规划的网站"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      " 每个网站均按其服务的业务而建。如有需要，我们会加入行业模块，例如为地产代理设置房源页面。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "3. 后续扩展"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "预留发展空间"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "AI 搜索就绪度。"
+                            ]
+                          },
+                          " 通过我们的 GEO（生成式引擎优化）体检并配合 SEO，检查并提升网站的就绪程度，使其能被 AI 搜索找到并推荐。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "网上商店。"
+                            ]
+                          },
+                          " 如业务需要，FIMMICK 会按每个项目商定的范围，建置并交付产品与库存管理及订单管理。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "AI CRM。"
+                            ]
+                          },
+                          " 按每位客户设定收件箱报表及查询处理流程，让您的团队清楚掌握尚未处理的查询。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "4. 交付方式"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "项目时间线"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "需求了解。"
+                            ]
+                          },
+                          " 了解网站或网上商店须为业务达成的目标。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "建置。"
+                            ]
+                          },
+                          " FIMMICK 按商定范围建置网站或网上商店。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "上线前检查。"
+                            ]
+                          },
+                          " 网站上线前先作检查。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "一起检视。"
+                            ]
+                          },
+                          " 与您的团队一起检视网站；经您批准后，网站方会上线。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "5. 常见问题"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "final",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "aip": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "Products · FIMMICK AI Platform"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "hub-label",
+                    "c": [
+                      "Core platform · AI agents prepare work for your team to review"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "Research and draft in one place. Your team decides whether it goes out."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "FIMMICK AI Platform brings topic research and on-brand drafting into one place. AI prepares the drafts; your team decides whether each post goes out."
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "Book a 20-minute call"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Three steps, with your team at the last one"
+                    ]
+                  },
+                  {
+                    "el": "ol",
+                    "cls": "steps",
+                    "c": [
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "Research."
+                            ]
+                          },
+                          " AI agents research topics relevant to your audience and category."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "Draft."
+                            ]
+                          },
+                          " FIMMICK AI Platform drafts on-brand posts, with copy and images, for your team to review."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "Decide."
+                            ]
+                          },
+                          " Your team reviews and edits each post, and decides whether it goes out through your own channels."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Who decides"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "AI prepares the work, your people decide. Your team decides whether each post goes out."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Where FIMMICK AI Platform fits"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "FIMMICK AI Platform is our core platform, where AI agents prepare research, drafts and reports for your team to review. It includes team and organisation workspaces with member permissions, history and a file cabinet. Research topics and draft on-brand posts in one place. Your team decides whether each post goes out."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "platform-includes",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "What the platform includes"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "An AI agent catalogue and combo templates."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Looker dashboard set-up."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Organisation, team and role management, with credit management."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "AIGC history and a file cabinet."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "creativemax",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "AI Content Studio"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "id": "studio-direction-body",
+                    "c": [
+                      "AI Content Studio is where your team creates campaign visuals and posts, from AI-generated images and quick retouching to product scene sets. Remove backgrounds, resize or extend images, sharpen, remove objects or edit details, then lay out pages on a free-layout canvas with layers, a timeline, animation and music. Brand settings and libraries of inspiration, assets and products help keep the work on-brand, ready to export as images or MP4 for your team to review."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "id": "studio-direction-boundary",
+                    "c": [
+                      "Your team would review the source material and proposed visual direction before use. Generated output, and the actual generation, editing, asset-handling and output arrangements, are confirmed per project."
+                    ]
+                  },
+                  {
+                    "el": "section",
+                    "cls": "prod-sec",
+                    "id": "product-features-studio",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Features"
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "cls": "bul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              "Create a campaign and visual posts."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "AI image generation."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "Retouching: background removal, resize or expand, sharpen, object removal and local edits."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "Product scene image sets."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "Image animation."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "AI-assisted layout."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "Editor templates, AI design, upload, multi-page documents and timeline playback."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "A free-layout canvas, with layers and a timeline."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "Animation and music."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "Image and MP4 output controls."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "Brand settings, including brand quick-fill."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "Inspiration, asset and product libraries."
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary btn-sm",
+                    "book": true,
+                    "c": [
+                      "Book a 20-minute call"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "note",
+                    "id": "waitlist",
+                    "c": [
+                      "On a 20-minute call, discuss the AI Content Studio editing and output your project needs."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "container",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Talk through FIMMICK AI Platform on a 20-minute call."
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "book": true,
+                            "c": [
+                              "Book a 20-minute call"
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "btn btn-secondary btn-ondark btn-lg",
+                            "href": "/en/seminars",
+                            "c": [
+                              "Join a seminar"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/products",
+                            "c": [
+                              "← Products"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "產品 · FIMMICK AI Platform"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "hub-label",
+                    "c": [
+                      "核心平台 · AI 代理為您的團隊準備待審閱的工作"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "研究及起草集中一處，由您的團隊決定是否發出。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "FIMMICK AI Platform 將題材研究及撰寫符合品牌的草稿集中於同一平台。AI 負責準備草稿，由您的團隊決定是否發出。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "預約 20 分鐘諮詢"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "三個步驟，最後一步由您的團隊把關"
+                    ]
+                  },
+                  {
+                    "el": "ol",
+                    "cls": "steps",
+                    "c": [
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "資料研究。"
+                            ]
+                          },
+                          " AI agents 就與您的受眾及所屬類別相關的題材進行研究。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "撰寫草稿。"
+                            ]
+                          },
+                          " FIMMICK AI Platform 撰寫符合品牌的 post 草稿，包括文案及圖片，供您的團隊審閱。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "step",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "決定。"
+                            ]
+                          },
+                          " 由您的團隊審閱及修改每個 post，並決定是否經您自己的渠道發出。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "由誰決定"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "AI 負責準備，決定權在您的團隊。每個 post 均由您的團隊決定是否發出。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "FIMMICK AI Platform 的定位"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "FIMMICK AI Platform 是我們的核心平台：AI 代理準備研究、草稿及報告，交您的團隊審閱。平台設有團隊及組織工作區，可設定成員權限，並提供歷史紀錄及檔案櫃。研究題目、起草符合品牌的 post，由您的團隊決定是否發出。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "platform-includes",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "平台包括"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "AI agents 目錄及組合範本。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Looker 儀表板設定。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "組織、團隊及角色管理，以及 credit 管理。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "AIGC 歷史紀錄及檔案櫃。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "creativemax",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "AI Content Studio"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "id": "studio-direction-body",
+                    "c": [
+                      "AI Content Studio 是您的團隊製作活動圖文及帖文的地方，涵蓋 AI 生成圖像、快速修圖及產品情境圖組。您可去背景、改尺寸或擴圖、銳化、移除物件或局部編輯，再在自由排版畫布上運用圖層、時間軸、動畫及音樂排版。品牌設定及靈感庫、素材庫與產品庫有助保持品牌一致，完成後可輸出為圖片或 MP4，交您的團隊審閱。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "id": "studio-direction-boundary",
+                    "c": [
+                      "您的團隊會在使用前審閱來源素材及擬議視覺方向。生成結果，以及實際生成、編輯、素材處理及輸出安排，均按項目確認。"
+                    ]
+                  },
+                  {
+                    "el": "section",
+                    "cls": "prod-sec",
+                    "id": "product-features-studio",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "功能"
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "cls": "bul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              "建立推廣活動與圖文內容。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "AI 圖像生成。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "修圖：去除背景、調整或擴展尺寸、銳化、移除物件及局部修改。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "產品場景圖片組合。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "圖片動畫。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "AI 輔助排版。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "編輯器模板、AI 設計、上傳、多頁文件及時間軸播放。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "自由排版畫布、圖層與時間軸。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "動畫與音樂。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "圖片與 MP4 輸出控制。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "品牌設定，包括品牌快填。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "靈感庫、素材庫與產品庫。"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary btn-sm",
+                    "book": true,
+                    "c": [
+                      "預約 20 分鐘諮詢"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "note",
+                    "id": "waitlist",
+                    "c": [
+                      "透過 20 分鐘諮詢，商討項目所需的 AI Content Studio 編輯及輸出操作。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "container",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "透過 20 分鐘諮詢，與我們談談 FIMMICK AI Platform。"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "book": true,
+                            "c": [
+                              "預約 20 分鐘諮詢"
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "btn btn-secondary btn-ondark btn-lg",
+                            "href": "/zh-hant/seminars",
+                            "c": [
+                              "報名講座"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/products",
+                            "c": [
+                              "← 產品"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "div",
+        "cls": "tess-body",
+        "c": [
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "研究及起草集中一处，由您的团队决定是否发出。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "FIMMICK AI Platform 将题材研究及撰写符合品牌的草稿集中于同一平台。AI 负责准备草稿，由您的团队决定是否发出。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "2. 研究、起草，由团队决定"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "三个步骤，最后一步由您的团队把关"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "资料研究。"
+                            ]
+                          },
+                          " AI 智能体就与您的受众及所属类别相关的题材进行研究。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "撰写草稿。"
+                            ]
+                          },
+                          " FIMMICK AI Platform 撰写符合品牌的帖子草稿，包括文案及图片，供您的团队审阅。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "决定。"
+                            ]
+                          },
+                          " 由您的团队审阅及修改每个帖子，并决定是否经您自己的渠道发出。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "3. 由您的团队把关"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      " AI 负责准备，决定权在您的团队。每个帖子均由您的团队决定是否发出。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "平台包括"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "AI 智能体目录及组合模板。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Looker 仪表板设置。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "组织、团队及角色管理，以及 Credit 管理。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "AIGC 历史记录及文件柜。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "id": "creativemax",
+                        "c": [
+                          "AI Content Studio"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "AI Content Studio 是您的团队制作活动图文和帖子的地方，涵盖 AI 生成图像、快速修图及产品场景图组。您可以去除背景、调整尺寸或扩图、锐化、移除物体或局部编辑，再在自由排版画布上运用图层、时间轴、动画和音乐排版。品牌设置以及灵感库、素材库和产品库有助于保持品牌一致，完成后可导出为图片或 MP4，交您的团队审阅。"
+                    ]
+                  },
+                  {
+                    "el": "section",
+                    "cls": "prod-sec",
+                    "id": "product-features-studio",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "功能"
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "cls": "bul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              "创建推广活动与图文内容。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "AI 图像生成。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "修图：去除背景、调整或扩展尺寸、锐化、移除对象及局部修改。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "产品场景图片组合。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "图片动画。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "AI 辅助排版。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "编辑器模板、AI 设计、上传、多页文件及时间轴播放。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "自由排版画布、图层与时间轴。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "动画与音乐。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "图片与 MP4 输出控制。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "品牌设置，包括品牌快填。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "灵感库、素材库与产品库。"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "通过 20 分钟咨询，商讨项目所需的 AI Content Studio 编辑及输出操作。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      {
+                        "el": "a",
+                        "book": true,
+                        "c": [
+                          "预约 20 分钟咨询"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "final",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "crm-ops": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "Products · AI CRM"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "Bring the next decision into view."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "id": "crm-workspace-intro",
+                    "c": [
+                      "View lead stages and customer relationships alongside task boards, AI Review, approval queues and reporting views. Discuss the connections and actions required for your workflow; messages, quotes and other sensitive actions need human confirmation."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "id": "crm-whatsapp-c11b"
+                  },
+                  {
+                    "el": "p",
+                    "id": "crm-workspace-review",
+                    "c": [
+                      "Review and approval controls indicate where people would consider proposed actions. Their operation has not been tested; sensitive actions require human confirmation. A lead worklist is not a messaging inbox, and an approval request is not a message sent or an action executed on a live channel."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "id": "crm-workspace-boundary",
+                    "c": [
+                      "Actual arrangements are confirmed per project."
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "Book a 20-minute call"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Consent"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Your team decides which customers are contacted, based on your own consent records.  "
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "product-features-crm",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Features"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "Revenue Desk, with a lead pipeline and the customer lifecycle."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "A priority action list on Revenue Desk."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Relationship management and renewal tracking."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Tasks in Board and List views."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Quotes, job sheets and campaigns."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Lead CSV import."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Search, filter and sort leads."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "AI agent suggestions."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "AI Review shows suggested actions and review notes. A person can request a change, reject or approve. A person confirms sensitive actions."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "An entry point to the AI Ops staff workspace."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "AI Ops filters for flow, status, source, date and needs-attention."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Report date range."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Global search."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Notification settings."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Seven report views."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Report CSV export."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "User management and permission settings."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Role and invitation management."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "container",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Talk through enquiry workflows on a 20-minute call."
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "book": true,
+                            "c": [
+                              "Book a 20-minute call"
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "btn btn-secondary btn-ondark btn-lg",
+                            "href": "/en/seminars",
+                            "c": [
+                              "Join a seminar"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/products",
+                            "c": [
+                              "← Products"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "產品 · AI CRM"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "看清下一項需要作出的決定。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "id": "crm-workspace-intro",
+                    "c": [
+                      "在商機階段及客戶關係視圖以外，亦可檢視任務看板、AI Review、審批佇列及報表介面。請先商討工作流程所需的接駁與操作；訊息、報價及其他敏感行動須由人員確認。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "id": "crm-workspace-review",
+                    "c": [
+                      "審閱與批准控制項展示人員可考慮擬議行動的位置，操作未經測試；敏感行動須由人員確認。商機工作清單不等於訊息收件匣，批准請求亦不代表已發送訊息或在實際渠道執行操作。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "id": "crm-workspace-boundary",
+                    "c": [
+                      "實際安排按項目確認。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "預約 20 分鐘諮詢"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "同意與聯絡範圍"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "聯絡哪些客戶，由您的團隊按自己的同意紀錄決定。 "
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "product-features-crm",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "功能"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "Revenue Desk：線索銷售管道與客戶生命週期。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Revenue Desk 的優先行動清單。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "關係管理與續約追蹤。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "任務管理（Board 及 List 視圖）。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "報價、工作單與推廣活動。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "線索 CSV 匯入。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "搜尋、篩選及排序線索。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "AI agent 建議。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "AI Review 顯示建議行動及審批備註。可要求修改、拒絕或批准。敏感動作須由人確認。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "AI Ops 員工後台入口。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "AI Ops 篩選：流程、狀態、來源、日期及需要關注。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "報表日期範圍。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "全域搜尋。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "通知設定。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "七類報表。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "報表 CSV 匯出。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "用戶管理與權限設定。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "角色與邀請管理。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "container",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "透過 20 分鐘諮詢，與我們談談查詢處理流程。"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "book": true,
+                            "c": [
+                              "預約 20 分鐘諮詢"
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "btn btn-secondary btn-ondark btn-lg",
+                            "href": "/zh-hant/seminars",
+                            "c": [
+                              "報名講座"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/products",
+                            "c": [
+                              "← 產品"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "div",
+        "cls": "tess-body",
+        "c": [
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "清楚掌握尚未处理的查询。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "未获回复的查询，往往等同流失的客户。工作区展示商机阶段与客户关系，并设有任务看板、AI Review、审批队列及报表视图。具体接入与操作需按工作流程商定；消息、报价及其他敏感操作须经人工确认。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "预约 20 分钟咨询"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "2. 回复由谁发出"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      " 所有回复均由您的团队撰写及发出。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "3. 同意与联系范围"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      " 联系哪些客户，由您的团队根据自己的同意记录决定。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "prod-sec",
+            "id": "product-features-crm",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "功能"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "Revenue Desk：线索销售管道与客户生命周期。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Revenue Desk 的优先行动清单。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "关系管理与续约追踪。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "任务管理（看板及列表视图）。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "报价、工作单与推广活动。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "线索 CSV 导入。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "搜索、筛选及排序线索。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "AI 智能体建议。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "AI Review 显示建议操作及审批备注。可要求修改、拒绝或批准。敏感操作须由人确认。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "AI Ops 员工后台入口。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "AI Ops 筛选：流程、状态、来源、日期及需要关注。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "报表日期范围。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "全局搜索。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "通知设置。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "七类报表。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "报表 CSV 导出。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "用户管理与权限设置。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "角色与邀请管理。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "final",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "geo": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "Products · GEO / AI SEO"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "See how ready you are for AI search — then fix it."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "AI tools can only recommend what they can read. GEO (Generative Engine Optimisation) gets your website ready to be found and recommended by AI search; we pair it with SEO. Our free GEO / AI SEO scan shows how ready your site is and what to fix first."
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "Book a 20-minute call"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-lg",
+                        "href": "/en/scan",
+                        "c": [
+                          "Scan your site for free"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "A clear measure, item by item"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "The free GEO scan starts from the address you enter and also checks site-wide files such as robots.txt, llms.txt and your sitemap; it does not check every page. You receive a readiness result and your top 3 fixes. No sign-up needed for the scan."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      {
+                        "el": "b",
+                        "c": [
+                          "Scan → Fix → Re-scan"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Fixes your web team can review and apply"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "“Save PDF” opens your browser’s print preview for the visible scan results, where you can choose “Save as PDF”."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Your team stays in control. Nothing is changed on your website without your web team applying it."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "seo",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "SEO + GEO together: be found on Google and in AI answers"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Customers find a business through search engines and through AI answers. We treat both as one piece of work. A clear, well-structured site serves each; your team decides on every change before it goes live."
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "Our team reviews how search engines and AI crawlers reach and read your site, and sets findings in priority order. The free GEO / AI SEO scan covers only the AI-readiness part of this review. "
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Headings, internal links and page content adjusted so each page states clearly what it offers, with direct answers to questions customers ask. "
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Page titles, meta descriptions and schema markup, plus fixes that serve both search engines and AI tools, such as llms.txt, robots.txt rules and FAQ schema. "
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Guidance on questions your customers ask, and content written to answer them on your site. Your team reviews every piece and decides whether it is published. "
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "note",
+                    "c": [
+                      "This work improves conditions for your site to be found and understood. It does not guarantee any position in search results or in AI answers."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "When you want help beyond the scan"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "For businesses that want to go further, we discuss follow-up support with you on a 20-minute call, including the scope and which fixes to work through. "
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "lead",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Want help beyond the free scan?"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Talk to our team about GEO and SEO services for your site. We walk you through the options on a 20-minute call."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "What our GEO / AI SEO scan measures"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Our GEO / AI SEO scan measures website readiness. It does not track how often AI tools mention your business, and it does not guarantee citations, rankings or business results."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "FAQ"
+                    ]
+                  },
+                  {
+                    "faq": [
+                      {
+                        "q": "What does the GEO / AI SEO scan measure?",
+                        "a": "How ready your site is to be found and recommended by AI search, starting from the address you enter and including site-wide files."
+                      },
+                      {
+                        "q": "Is the scan free?",
+                        "a": "Yes. The scan is free and needs no sign-up."
+                      },
+                      {
+                        "q": "Can I save my result?",
+                        "a": "Yes. Create a free GEO account to save your result and share it with a link."
+                      },
+                      {
+                        "q": "Will a better score guarantee AI recommends us?",
+                        "a": "No. A better score improves readiness; it does not guarantee any outcome."
+                      },
+                      {
+                        "q": "Is the GEO / AI SEO scan the only tool of its kind?",
+                        "a": "No. Other readiness tools exist; FIMMICK’s GEO / AI SEO pairs the check with fixes your team can apply and an optional pilot. "
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "product-features-geo",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Features"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "Enter a website address to run a free GEO scan."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Read an interactive result: each check, and which fixes to take first."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Save the result, share a link, or print to PDF from your browser."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Sign in with Google or a magic link."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Scans can be personalised by industry and region."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Checks are grouped as Core, Extended and GEO."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "The report notes evidence coverage."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Pro plans are available on some products."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "The paid plan includes client reports."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "It measures readiness; it does not track AI mentions or guarantee citations."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "container",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Talk through GEO and SEO on a 20-minute call."
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "book": true,
+                            "c": [
+                              "Book a 20-minute call"
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "btn btn-secondary btn-ondark btn-lg",
+                            "href": "/en/scan",
+                            "c": [
+                              "Scan your site for free"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/products",
+                            "c": [
+                              "← Products"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "產品 · GEO / AI SEO"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "先了解您對 AI 搜尋的就緒程度，再逐項完善。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "AI 工具只能推薦它讀得懂的內容。GEO（生成式引擎優化）協助您的網站準備就緒，能被 AI 搜尋找到並推薦；我們亦配合 SEO。我們的 GEO / AI SEO 體檢會顯示網站的就緒程度，以及應優先修正的項目。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "預約 20 分鐘諮詢"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-lg",
+                        "href": "/zh-hant/scan",
+                        "c": [
+                          "免費體檢您的網站"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "清晰的指標，逐項列明"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "免費 GEO 體檢由您輸入的網址開始，並檢查 robots.txt、llms.txt 及網站地圖等全站檔案，但不會逐一檢查每一頁。您將獲得就緒程度結果，並列出首三項修正。體檢毋須註冊。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      {
+                        "el": "b",
+                        "c": [
+                          "掃描 → 修正 → 再掃描"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "由您的網站團隊審閱及套用的修正"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "「Save PDF」會開啟瀏覽器的列印預覽，供您就目前可見的掃描結果選擇「另存為 PDF」。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "決定權在您的團隊。所有修改均由您的網站團隊自行套用，我們不會直接更改您的網站。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "seo",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "SEO + GEO 並行：在 Google 及 AI 答案中都能被找到"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "客戶既透過搜尋引擎，亦透過 AI 答案尋找企業。我們將兩者視為同一項工作。結構清晰的網站對兩者同樣有利；每項修改均須經您的團隊決定，方會上線。"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "由我們的團隊檢視搜尋引擎及 AI 爬蟲如何存取及讀取您的網站，並按優先次序列出結果。免費的 GEO / AI SEO 體檢只涵蓋當中的 AI 就緒度部分。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "調整標題、內部連結及頁面內容，令每一頁清楚說明所提供的服務，並直接回答客戶常問的問題。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "頁面標題、Meta 描述及 schema 標記，以及同時有利於搜尋引擎及 AI 工具的修正，例如 llms.txt、robots.txt 規則及 FAQ schema。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "就客戶常問的問題提供建議，並撰寫在您網站上清楚作答的內容。每篇內容均經您的團隊審閱，方會刊登。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "note",
+                    "c": [
+                      "這項工作旨在改善網站被找到及被理解的條件，並不保證在搜尋結果或 AI 答案中的任何位置。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "如需體檢以外的協助"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "如希望進一步推進，可於 20 分鐘諮詢中與我們商討後續協助，包括範圍及處理哪些修正。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "lead",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "需要免費體檢以外的協助？"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "與我們的團隊商討網站的 GEO 及 SEO 服務，我們會在 20 分鐘諮詢中講解各項選擇。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "GEO / AI SEO 體檢量度的範圍"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "GEO / AI SEO 體檢量度的是網站就緒程度，並不追蹤 AI 工具實際提及您業務的次數，亦不保證被引用、排名或任何業務成果。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "常見問題"
+                    ]
+                  },
+                  {
+                    "faq": [
+                      {
+                        "q": "GEO / AI SEO 體檢量度甚麼？",
+                        "a": "由您輸入的網址開始，並包括全站檔案，量度網站是否準備就緒，能被 AI 搜尋找到並推薦。"
+                      },
+                      {
+                        "q": "體檢是否免費？",
+                        "a": "是。體檢免費，而且毋須註冊。"
+                      },
+                      {
+                        "q": "可以保存結果嗎？",
+                        "a": "可以。開設免費 GEO 帳戶，即可保存結果，並以連結分享。"
+                      },
+                      {
+                        "q": "分數提升是否保證 AI 會推薦我們？",
+                        "a": "不會。分數提升代表就緒程度改善，並不保證任何結果。"
+                      },
+                      {
+                        "q": "GEO / AI SEO 體檢是否同類唯一工具？",
+                        "a": "不是。市場上亦有其他就緒度工具；FIMMICK 的 GEO / AI SEO，特點是體檢配合可由團隊套用的修正，以及可選擇的 pilot。"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "product-features-geo",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "功能"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "輸入網址，即可進行免費 GEO 掃描。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "在互動結果中查看逐項檢查，以及應優先處理的修正。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "保存結果、分享連結，或透過瀏覽器列印為 PDF。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "以 Google 或 magic link 登入。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "掃描可按行業及地區個人化。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "檢查分為核心、延伸及 GEO 三組。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "報告註明證據覆蓋範圍。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "部分產品設有 Pro 方案。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "付費方案包括客戶報告。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "container",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "透過 20 分鐘諮詢，與我們談談 GEO 與 SEO。"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "book": true,
+                            "c": [
+                              "預約 20 分鐘諮詢"
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "btn btn-secondary btn-ondark btn-lg",
+                            "href": "/zh-hant/scan",
+                            "c": [
+                              "免費體檢您的網站"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/products",
+                            "c": [
+                              "← 產品"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "div",
+        "cls": "tess-body",
+        "c": [
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "先了解您对 AI 搜索的就绪程度，再逐项完善。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "note",
+                    "c": [
+                      "GEO / AI SEO"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "AI 工具只能推荐它读得懂的内容。GEO（生成式引擎优化）协助您的网站准备就绪，让 AI 读得懂并作出推荐，我们亦会配合 SEO。我们的 GEO / AI SEO 体检会显示网站的就绪程度，以及应优先修正的项目。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-lg",
+                        "href": "/zh-hans/scan",
+                        "id": "hero-cta",
+                        "c": [
+                          "免费 AI 搜索就绪度体检"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "清晰的指标，逐项列明"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "免费 AI 搜索就绪度体检由您输入的网址开始，并会检查 robots.txt、llms.txt 及网站地图等全站文件，但不会逐一检查网站每一页。您将获得就绪程度结果，并列出首三项修正。扫描无需注册。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      {
+                        "el": "b",
+                        "c": [
+                          "扫描 → 修正 → 再扫描"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "3. 修正材料与人工审核"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "由您的网站团队审阅及套用的修正。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "点击“Save PDF”会打开浏览器打印预览，您可针对当前可见的扫描结果选择“另存为 PDF”。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "决定权在您的团队。所有修改均由您的网站团队自行套用，我们不会直接更改您的网站。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "SEO + GEO"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      {
+                        "el": "strong",
+                        "c": [
+                          "SEO + GEO 并行：在 Google 及 AI 答案中都能被找到。"
+                        ]
+                      },
+                      " 客户现时既通过搜索引擎，亦通过 AI 的答案寻找企业。我们将两者视为同一项工作，因为结构清晰的网站对两者同样有利；而每项修改均须经您的团队决定，方会上线。"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "技术审核。"
+                            ]
+                          },
+                          " 由我们的团队检视搜索引擎及 AI 爬虫如何访问及读取您的网站，并按优先次序列出结果。免费的 GEO / AI SEO 体检只涵盖当中的 AI 就绪度部分。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "页面修正。"
+                            ]
+                          },
+                          " 调整标题、内部链接及页面内容，令每一页清楚说明所提供的服务，并直接回答客户常问的问题。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "元数据及结构化数据（schema）。"
+                            ]
+                          },
+                          " 页面标题、元描述及结构化数据标记，以及同时有利于搜索引擎及 AI 工具的修正，例如 llms.txt、robots.txt 规则及 FAQ 结构化数据。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "内容建议及撰写。"
+                            ]
+                          },
+                          " 就客户常问的问题提供建议，并撰写在您网站上清楚作答的内容。每篇内容均经您的团队审阅，方会刊登。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "这项工作旨在改善网站被找到及被理解的条件，并不保证在搜索结果或 AI 答案中的任何位置。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "如需体检以外的协助"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "如希望进一步推进，可于 20 分钟咨询中与我们商讨后续协助，包括范围及处理哪些修正。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "需要免费体检以外的协助？"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "与我们的团队商讨网站的 GEO 及 SEO 服务，我们会在 20 分钟咨询中讲解各项选择。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "5. 准备度评估的边界"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "GEO / AI SEO 体检量度的是网站的就绪程度，并不追踪 AI 工具实际提及您业务的次数，亦不保证被引用、排名或任何业务成果。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "6. 常见问题"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "prod-sec",
+            "id": "product-features-geo",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "功能"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "输入网址，即可进行免费 GEO 扫描。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "在交互式结果中查看逐项检查，以及应优先处理的修正。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "保存结果、分享链接，或通过浏览器打印为 PDF。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "以 Google 账户或邮件登录链接登录。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "扫描可按行业及地区个性化。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "检查分为核心、延伸及 GEO 三组。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "报告注明证据覆盖范围。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "部分产品设有 Pro 方案。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "付费方案包括客户报告。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "final",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "property-tools": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "Products · AI Ops"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "AI Ops — monitor work, review decisions."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "AI Ops is a staff back office for to-dos, batch jobs, customer messages and items for review. Discuss the work your team needs to monitor and the decisions people must review. The operations workspace includes work-status and queue views with human-review checkpoints."
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "Book a 20-minute call"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-lg",
+                        "href": "/en/scan",
+                        "c": [
+                          "Scan your site for free"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Next step: AI-search readiness"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "When customers ask AI about your business, your site needs to be ready to be found and recommended by AI search. Start with a free GEO scan."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "product-features-ops",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Features"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "A staff workspace for to-do items and batch jobs."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Messages and customer support."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "An approval step. Your team decides whether to act, and the decision is recorded."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Operational reports."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Automation workflows."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "A view of background-job health."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "A member entry point and member tools."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "container",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Talk through AI Ops on a 20-minute call."
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "book": true,
+                            "c": [
+                              "Book a 20-minute call"
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "btn btn-secondary btn-ondark btn-lg",
+                            "href": "/en/scan",
+                            "c": [
+                              "Scan your site for free"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/products",
+                            "c": [
+                              "← Products"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "產品 · AI Ops"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "AI Ops——監察工作，審閱決定。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "AI Ops 是員工後台，集中處理待辦、批次作業、客戶訊息及審閱事項。商討您的團隊需要監察的工作及須由人員審閱的決定。營運工作空間設有工作狀態、佇列視圖及人工審閱關卡。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "預約 20 分鐘諮詢"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-lg",
+                        "href": "/zh-hant/scan",
+                        "c": [
+                          "免費體檢您的網站"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "下一步：AI 搜尋就緒度"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "當客戶向 AI 查詢您的業務時，您的網站需要準備就緒，能被 AI 搜尋找到並推薦。可先進行免費 GEO 體檢。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "product-features-ops",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "功能"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "員工後台：待辦與批次作業。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "訊息與客戶支援。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "審批流程。由您的團隊決定是否行動，並記錄決定。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "營運報告。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "自動化工作流程。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "背景工作的健康狀態。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "會員入口及會員工具。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "container",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "透過 20 分鐘諮詢，與我們談談 AI Ops。"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "book": true,
+                            "c": [
+                              "預約 20 分鐘諮詢"
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "btn btn-secondary btn-ondark btn-lg",
+                            "href": "/zh-hant/scan",
+                            "c": [
+                              "免費體檢您的網站"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/products",
+                            "c": [
+                              "← 產品"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "产品 · AI Ops"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "AI Ops——监察工作，审阅决策。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "AI Ops 是员工后台，集中处理待办、批量作业、客户消息和审阅事项。请与我们梳理您的团队需要监察的工作，以及必须由人员审阅的决策。运营工作区设有工作状态、队列视图和人工审阅环节。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "预约 20 分钟咨询"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-lg",
+                        "href": "/zh-hans/scan",
+                        "c": [
+                          "免费体检您的网站"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "下一步：了解 AI 搜索准备度"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "可先进行免费 GEO 扫描，了解网站信息的 AI 搜索准备度及优先修正方向。准备度不保证实际推荐、引用或排名。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "product-features-ops",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "功能"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "员工后台：待办与批次作业。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "消息与客户支持。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "审批流程。由您的团队决定是否行动，并记录决定。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "运营报告。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "自动化工作流程。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "背景工作的健康状态。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "会员入口及会员工具。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "container",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "通过 20 分钟咨询，讨论 AI Ops 工作范围。"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "book": true,
+                            "c": [
+                              "预约 20 分钟咨询"
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "btn btn-secondary btn-ondark btn-lg",
+                            "href": "/zh-hans/scan",
+                            "c": [
+                              "免费体检您的网站"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hans/products",
+                            "c": [
+                              "← 产品"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "social-listening": {
+    "en": [
+      {
+        "el": "div",
+        "cls": "sl-correction-wrap",
+        "c": [
+          {
+            "el": "article",
+            "cls": "sl-correction-public",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "AI Social Listening / Insight Discovery"
+                ]
+              },
+              {
+                "el": "h1",
+                "c": [
+                  "From public conversation to action."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK operates the social listening platform; your team views dashboard insights and decides what to do next. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections."
+                ]
+              },
+              {
+                "el": "a",
+                "cls": "btn btn-primary",
+                "book": true,
+                "id": "hero-cta",
+                "c": [
+                  "Book a 20-minute call"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Agree the evidence before interpreting it."
+                ]
+              },
+              {
+                "el": "ul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "Define the question and proposed public-source scope with your team."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Assess permissions, platform rules and actual connections before confirming what can be included."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Agree how the findings will be reviewed. Your team considers the insights and decides on any action; no particular dashboard feature or automated response is assumed."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Public sources, assessed rather than presumed."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Source availability and access can vary. A proposed source list is not proof of an active connection or permission to collect material. The scope must be agreed before work proceeds."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "AI Social Listening dashboard"
+                ]
+              },
+              {
+                "el": "p"
+              },
+              {
+                "el": "div",
+                "cls": "sl-generic-panel",
+                "label": "AI Social Listening dashboard",
+                "role": "group",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sl-generic-label",
+                    "c": [
+                      "Question for review"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sl-generic-label",
+                    "c": [
+                      "Source scope to agree"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sl-generic-label",
+                    "c": [
+                      "Interpretation for discussion"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sl-generic-label",
+                    "c": [
+                      "Decision for your team"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "This does not promise automatic replies or performance outcomes. The source scope is agreed for each project."
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "product-features-listening",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Features"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "A dashboard of items to review and content opportunities."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Brand performance and trends."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Consumer theme analysis."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "A list of source conversations for your team to review."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Monitoring rules and monitoring status."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Filters for time period, brand or group, and discussion scope."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "An archive of past reports."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "Your team decides the next step. What can be included depends on permissions, platform rules and confirmed connections."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Discuss the question and the evidence your team needs."
+                ]
+              },
+              {
+                "el": "a",
+                "cls": "btn btn-primary",
+                "book": true,
+                "c": [
+                  "Book a 20-minute call"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "div",
+        "cls": "sl-correction-wrap",
+        "c": [
+          {
+            "el": "article",
+            "cls": "sl-correction-public",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "AI Social Listening / Insight Discovery"
+                ]
+              },
+              {
+                "el": "h1",
+                "c": [
+                  "由網上公開討論，到具體行動。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK 代為營運社交聆聽平台；您的團隊查看儀表板上的洞察，再決定下一步。公開來源範圍按項目評估，並以許可、平台規則及已確認接駁為前提。"
+                ]
+              },
+              {
+                "el": "a",
+                "cls": "btn btn-primary",
+                "book": true,
+                "id": "hero-cta",
+                "c": [
+                  "預約 20 分鐘諮詢"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "先商定實據，再作解讀。"
+                ]
+              },
+              {
+                "el": "ul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "與您的團隊釐清問題及擬議公開來源範圍。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "確認可納入內容前，先評估許可、平台規則及實際接駁。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "商定如何審閱發現；您的團隊考慮洞察，再決定行動。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "公開來源須評估，不作預設。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "來源供應與存取安排可能不同。擬議來源清單不代表已有有效接駁或收集許可。工作開展前須先商定範圍。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "AI Social Listening 儀表板"
+                ]
+              },
+              {
+                "el": "p"
+              },
+              {
+                "el": "div",
+                "cls": "sl-generic-panel",
+                "label": "AI Social Listening 儀表板",
+                "role": "group",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sl-generic-label",
+                    "c": [
+                      "待檢視問題"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sl-generic-label",
+                    "c": [
+                      "待商定來源範圍"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sl-generic-label",
+                    "c": [
+                      "供討論解讀"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sl-generic-label",
+                    "c": [
+                      "由團隊決定"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "不承諾自動回覆或成效。來源範圍按項目商定。"
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "id": "product-features-listening",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "功能"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "儀表板：待審項目與內容機會。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "品牌表現與趨勢。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "消費者主題分析。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "來源對話清單，供您的團隊審閱。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "監測規則與監測狀態。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "按期間、品牌／群組及討論範圍篩選。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "歷史報告歸檔。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "下一步由您的團隊決定。可納入的範圍視乎權限、平台規則及已確認的連接。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "商討您的團隊需要解答的問題與實據。"
+                ]
+              },
+              {
+                "el": "a",
+                "cls": "btn btn-primary",
+                "book": true,
+                "c": [
+                  "預約 20 分鐘諮詢"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "div",
+        "cls": "tess-body",
+        "c": [
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "由网络公开讨论，到具体行动。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "FIMMICK 负责运营社交聆听平台，您的团队查看看板洞察并决定下一步。公开来源的范围需逐个项目评估，并取决于相关许可、平台规则和已确认的接入情况。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "hero-ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "id": "hero-cta",
+                        "c": [
+                          "预约 20 分钟咨询"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "2. 先商定依据，再解读讨论"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "平台由我们运营，洞察由您的团队掌握"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "按您的业务完成设定。"
+                            ]
+                          },
+                          " 我们按您的品牌、群组及所属类别设定平台。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "由我们替您运作。"
+                            ]
+                          },
+                          " 我们按商定的公开来源范围收集公开讨论；可纳入的来源取决于相关许可、平台规则和已确认的接入情况。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "您的团队查看仪表板及洞察。"
+                            ]
+                          },
+                          " 讨论量和互动情况集中在同一个仪表板上，并可按期间、品牌／群组及讨论范围筛选；采取哪些行动，由您的团队决定。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "3. 您的团队在仪表板上看到的内容"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      " 仪表板显示讨论量和互动情况，并可按期间、品牌／群组及讨论范围筛选。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "4. 公开来源与使用边界"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      {
+                        "el": "strong",
+                        "c": [
+                          "公开来源，界线清晰。"
+                        ]
+                      },
+                      " 公开来源的范围按项目商定，并取决于相关许可、平台规则和已确认的接入情况。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "5. 适用团队"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "适合需要了解客户如何讨论其所属品类的品牌，以及希望在策划推广活动前掌握依据的市场团队。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "section",
+                        "cls": "prod-sec",
+                        "id": "product-features-listening",
+                        "c": [
+                          {
+                            "el": "h2",
+                            "c": [
+                              "功能"
+                            ]
+                          },
+                          {
+                            "el": "ul",
+                            "cls": "bul",
+                            "c": [
+                              {
+                                "el": "li",
+                                "c": [
+                                  "仪表板：待审项目与内容机会。"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "品牌表现与趋势。"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "消费者主题分析。"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "来源对话清单，供您的团队审阅。"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "监测规则与监测状态。"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "按期间、品牌／群组及讨论范围筛选。"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "历史报告归档。"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "下一步由您的团队决定。可纳入的范围取决于权限、平台规则及已确认的连接。"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h2",
+                        "c": [
+                          "6. 与我们讨论所需信息"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "通过 20 分钟咨询，了解我们如何为您的品牌运作平台。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "final",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

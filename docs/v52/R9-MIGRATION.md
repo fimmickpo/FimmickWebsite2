@@ -23,8 +23,8 @@ Started 21 Nov 2026. This is the audit roadmap's R9 (audit fix 15): move the v5.
 |---|---|---|---|
 | **Service detail** (`services/*`) | 15 × 2, plus 10 zh-Hans | 1 (whitespace variants only) | ✅ **Migrated (pilot).** `scripts/v52/extract-services.mjs`, `content/v52/pages/services.json`, `components/v52/pages/ServiceDetail.tsx`, `tests/unit/r9-services.test.ts` (40 page/locale equivalence cases) |
 | **Case detail** (`cases/*`) | 6 × 2, plus 6 zh-Hans | 2 structural (en/zh-Hant "source", zh-Hans "tess") with optional blocks | ✅ **Migrated.** `scripts/v52/extract-cases.mjs`, `content/v52/pages/cases.json`, `components/v52/pages/CaseDetail.tsx`, `tests/unit/r9-cases.test.ts` (18 page/locale equivalence cases). Optional parts: `<em>` paragraph leads, product list, the note under the CTA. Booking CTAs are stored as `book: true` |
-| Product detail (`products/*`) | 6 × 2 (+ zh-Hans) | 8 | Next. Shares hero/section patterns; FAQ items become data, so FAQPage JSON-LD comes from data rather than HTML |
-| Solution detail (`solutions/*`) | 2 × 2 (+ zh-Hans) | 4 | With products |
+| **Product detail** (`products/*`) | 6 × 2, plus 6 zh-Hans | 17 (near-bespoke) | ✅ **Migrated.** `scripts/v52/extract-products.mjs`, `content/v52/pages/products.json`, `components/v52/pages/ProductDetail.tsx`, `tests/unit/r9-products.test.ts` (18 equivalence cases + 18 FAQ cases). Too varied for one schema, so each page is a tree of nodes from a closed vocabulary (the extractor's `ALLOWED` list: element, class, attributes). FAQ blocks are typed data and the FAQPage JSON-LD now comes from them (`faqJsonLdFromItems`); booking links are `book: true` |
+| Solution detail (`solutions/*`) | 2 × 2 (+ zh-Hans) | 4 | Next. Likely the same node-tree approach as products |
 | Legal (`privacy`, `terms`, `cookies`, `data-deletion`) | 4 × 2 | 8 | Long documents: headings, paragraphs and lists, a natural fit for one `LegalDocument` component |
 | Hubs (`products`, `services`, `cases`, `solutions`, `about`, `partners`, `seminars`, `ai-transformation`, `scan`, `contact`) | 10 × 2 (+ zh-Hans) | 13 | Each hub is its own component. `scan` and `contact` absorb `wireScanForm` and `wireContactForm`, which then retire |
 | Home | 1 × 2 (+ zh-Hans) | 2 | Last page family. The locked hero (`hero-c2.*`) stays a contained island |
@@ -43,10 +43,11 @@ When all families are retired, `scoped.css`, `presentPublicHtml` and the string 
 
 ```bash
 # 1. Write the strict extractor and run it
-node scripts/v52/extract-products.mjs
-# 2. Write lib/v52/pages/products.ts (types + loader) and components/v52/pages/ProductDetail.tsx
-# 3. Add tests/unit/r9-products.test.ts (copy r9-cases.test.ts: coverage, equivalence per page/locale, --check)
-npx vitest run tests/unit/r9-products.test.ts
+node scripts/v52/extract-solutions.mjs
+# 2. Write lib/v52/pages/solutions.ts (types + loader) and components/v52/pages/SolutionDetail.tsx
+#    (fixed schema when the layouts agree, as for services and cases; a closed node vocabulary when they do not, as for products)
+# 3. Add tests/unit/r9-solutions.test.ts (copy r9-cases.test.ts or r9-products.test.ts)
+npx vitest run tests/unit/r9-solutions.test.ts
 # 4. Switch V52Screen for the family; then the full gates
 npm test && SITE_ENV=production npm run build && node scripts/v52/assert-cp1-build-output.mjs --expect=production --checks=nav,notes,routes && node scripts/v52/assert-known-baseline.mjs --part=html
 npm run build && npx playwright test --project=chromium --trace off

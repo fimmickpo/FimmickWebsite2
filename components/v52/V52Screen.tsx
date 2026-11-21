@@ -11,7 +11,9 @@ import { serviceDetail } from "@/lib/v52/pages/services";
 import { ServiceDetail } from "@/components/v52/pages/ServiceDetail";
 import { caseDetail } from "@/lib/v52/pages/cases";
 import { CaseDetail } from "@/components/v52/pages/CaseDetail";
-import { faqJsonLd, serviceJsonLd } from "@/lib/v52/structured-data";
+import { productDetail, productFaqItems } from "@/lib/v52/pages/products";
+import { ProductDetail } from "@/components/v52/pages/ProductDetail";
+import { faqJsonLd, faqJsonLdFromItems, serviceJsonLd } from "@/lib/v52/structured-data";
 import { hasV52ShareImage } from "@/lib/og-v52";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
 
@@ -67,9 +69,10 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const crumbs = v52Crumbs(locale, id, doc.title);
   const serviceContent = serviceDetail(id, locale);
   const caseContent = caseDetail(id, locale);
+  const productContent = productDetail(id, locale);
   const meta = v52MetaDoc(locale, id);
   const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);
-  const faq = faqJsonLd(locale, v52Route(id), main);
+  const faq = productContent ? faqJsonLdFromItems(locale, v52Route(id), productFaqItems(productContent)) : faqJsonLd(locale, v52Route(id), main);
   // A JSX preload is emitted twice on this Next/React SSR path: once as the
   // floated resource hint and again inside the layout head. preload() is the
   // single hint, the same call next/font uses. Traditional home keeps the
@@ -99,6 +102,10 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
       ) : caseContent ? (
         <div>
           <CaseDetail content={caseContent} locale={locale} />
+        </div>
+      ) : productContent ? (
+        <div className="v52-product">
+          <ProductDetail content={productContent} locale={locale} />
         </div>
       ) : (
         <div className={id === "home" ? styles.screen : id === "products" ? "v52-products" : id.startsWith("products/") ? "v52-product" : undefined} dangerouslySetInnerHTML={{ __html: main }} />

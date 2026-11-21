@@ -32,7 +32,11 @@ export function faqItems(html: string): { question: string; answer: string }[] {
 }
 
 export function faqJsonLd(locale: Locale, path: string, html: string) {
-  const items = faqItems(html);
+  return faqJsonLdFromItems(locale, path, faqItems(html));
+}
+
+/** FAQPage from items a migrated page holds as data (R9), rather than parsed from its HTML. */
+export function faqJsonLdFromItems(locale: Locale, path: string, items: { question: string; answer: string }[]) {
   if (!items.length) return null;
   return {
     "@context": "https://schema.org",
