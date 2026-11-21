@@ -43,8 +43,10 @@ export function v52Metadata(locale: Locale, id: string): Metadata {
 
 const HERO_WOFF2 = "/assets/hero/Roboto-VariableFont_wdth,wght.woff2";
 const HERO_DESKTOP_POSTER = ' poster="assets/hero/poster-desktop-en.png"';
+// The catalog's PNG posters are served as WebP (audit fix 5: 629 KB → 213 KB desktop, 226 KB → 89 KB
+// mobile; SSIM 0.998 against the PNG). The PNGs stay as the masters.
 const HERO_RESPONSIVE_POSTER =
-  ' data-poster-desktop="assets/hero/poster-desktop-en.png" data-poster-mobile="assets/hero/poster-mobile-zh.png"';
+  ' data-poster-desktop="assets/hero/poster-desktop-en.webp" data-poster-mobile="assets/hero/poster-mobile-zh.webp"';
 
 function homePosterDataAttributes(html: string): string {
   const count = html.split(HERO_DESKTOP_POSTER).length - 1;
