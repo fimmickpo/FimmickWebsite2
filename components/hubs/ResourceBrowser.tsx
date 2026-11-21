@@ -124,7 +124,7 @@ export function ResourceBrowser({ base, dataUrl, initial, formats, topics, label
           {result.rows.map((item) => {
             const fmt = formats.find((f) => f.id === item.format)!;
             return (
-              <Link key={item.id} className="card card--link" href={item.href}>
+              <Link key={item.id} className="card card--link" prefetch={false} href={item.href}>
                 <span className="card-meta">
                   <span className={fmt.chip}>{fmt.name}</span>
                   {item.date}

@@ -43,7 +43,7 @@ export function KnowledgeHubView({ locale, page }: { locale: Locale; page: numbe
             <div className="filter-group">
               <span className="filter-label">{locale === "en" ? "Category" : zh("分類", locale)}</span>
               {knowledgeCategories.map((c) => (
-                <Link key={c.slug} className="filter-pill" href={href(locale, `/knowledge-hub/category/${encodeURIComponent(c.slug)}`)}>
+                <Link key={c.slug} className="filter-pill" prefetch={false} href={href(locale, `/knowledge-hub/category/${encodeURIComponent(c.slug)}`)}>
                   {c.slug}
                 </Link>
               ))}
