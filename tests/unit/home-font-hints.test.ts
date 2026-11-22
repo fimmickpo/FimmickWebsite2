@@ -15,6 +15,13 @@ describe("home font hints", () => {
     expect(withoutSiteRobotoHint(out)).toBe(out);
   });
 
+  it("also matches the ?dpl= query Vercel's skew protection appends to asset URLs", () => {
+    const vercel = SITE.replace('.woff2"', '.woff2?dpl=dpl_5YCPTL39yjFrW9H3MsWKdgsHkHVN"');
+    expect(siteRobotoHints(`<head>${vercel}${HERO}</head>`)).toEqual([vercel]);
+    expect(withoutSiteRobotoHint(`<head>${vercel}${HERO}</head>`)).toBe(`<head>${HERO}</head>`);
+    expect(siteRobotoHints(HERO.replace('.woff2"', '.woff2?dpl=x"'))).toEqual([]);
+  });
+
   it("targets the English and Traditional home pages and keeps the Simplified one", () => {
     expect(PAGES).toEqual(["en.html", "zh-hant.html"]);
     expect(KEEPS).toEqual(["zh-hans.html"]);
