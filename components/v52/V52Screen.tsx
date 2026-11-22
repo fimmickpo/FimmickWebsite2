@@ -14,6 +14,7 @@ import { CaseDetail } from "@/components/v52/pages/CaseDetail";
 import { productDetail } from "@/lib/v52/pages/products";
 import { solutionDetail } from "@/lib/v52/pages/solutions";
 import { legalDetail } from "@/lib/v52/pages/legal";
+import { hubDetail } from "@/lib/v52/pages/hubs";
 import { treeFaqItems } from "@/lib/v52/pages/tree";
 import { ContentTree } from "@/components/v52/pages/ContentTree";
 import { ProductDetail } from "@/components/v52/pages/ProductDetail";
@@ -76,7 +77,8 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const productContent = productDetail(id, locale);
   const solutionContent = solutionDetail(id, locale);
   const legalContent = legalDetail(id, locale);
-  const tree = productContent ?? solutionContent ?? legalContent;
+  const hubContent = hubDetail(id, locale);
+  const tree = productContent ?? solutionContent ?? legalContent ?? hubContent;
   const meta = v52MetaDoc(locale, id);
   const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);
   const faq = tree ? faqJsonLdFromItems(locale, v52Route(id), treeFaqItems(tree)) : faqJsonLd(locale, v52Route(id), main);
@@ -121,6 +123,10 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
       ) : legalContent ? (
         <div>
           <ContentTree content={legalContent} locale={locale} />
+        </div>
+      ) : hubContent ? (
+        <div className={id === "products" ? "v52-products" : undefined}>
+          <ContentTree content={hubContent} locale={locale} />
         </div>
       ) : (
         <div className={id === "home" ? styles.screen : id === "products" ? "v52-products" : id.startsWith("products/") ? "v52-product" : undefined} dangerouslySetInnerHTML={{ __html: main }} />

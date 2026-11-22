@@ -15,6 +15,11 @@ function renderNodes(nodes: TreeNode[], locale: Locale): ReactNode[] {
   return nodes.map((node, i) => renderNode(node, locale, i));
 }
 
+/** HTML attribute names React spells differently. */
+const REACT_NAME: Record<string, string> = { tabindex: "tabIndex", for: "htmlFor" };
+/** Boolean attributes: present in the approved HTML means on (React writes them back as name=""). */
+const BOOLEAN = new Set(["disabled", "hidden", "checked", "required"]);
+
 /** "margin-left:12px" → { marginLeft: "12px" } (React writes it back as the same declaration). */
 function styleObject(style: string): CSSProperties {
   const out: Record<string, string> = {};
@@ -49,6 +54,7 @@ function renderNode(node: TreeNode, locale: Locale, key: number): ReactNode {
   if (node.lang) props.lang = node.lang;
   if (node.sourceFile) props["data-source-file"] = node.sourceFile;
   if (node.style) props.style = styleObject(node.style);
+  for (const [k, v] of Object.entries(node.attrs ?? {})) props[REACT_NAME[k] ?? k] = BOOLEAN.has(k) ? true : v;
   if (node.el === "a") props.href = node.book ? `/${locale}/contact#book` : node.href!;
   return createElement(node.el, props, ...(node.c ? renderNodes(node.c, locale) : []));
 }

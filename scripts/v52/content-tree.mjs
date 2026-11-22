@@ -3,7 +3,8 @@
  * HTML → content-tree parser over a closed vocabulary. Each family passes its own vocabulary:
  *   { element: { classes: [allowed class strings, or null for none], attrs: [allowed attributes] } }
  * Anything outside it stops the run. Attribute names are stored as: class → cls, aria-label → label,
- * aria-labelledby → labelledby, data-source-file → sourceFile, the rest unchanged; data-static (meaningless) is dropped.
+ * aria-labelledby → labelledby, data-source-file → sourceFile; id, role, lang and style keep their names; any
+ * other allowed attribute is kept verbatim in node.attrs. data-static (meaningless) is dropped.
  * Two parts are lifted into typed data:
  *   - FAQ blocks (<div class="faq"> of <details class="faq-item"><summary/><p/></details>) → { faq: [{ q, a }] };
  *   - booking links (the business mailto with the booking label) → { book: true }: the public render pass
@@ -14,6 +15,8 @@
 const MAILTO = "mailto:business@fimmick.com";
 const BOOKING_LABELS = new Set(["Book a 20-minute call", "預約 20 分鐘諮詢", "预约 20 分钟咨询"]);
 const ATTR_KEY = { class: "cls", "aria-label": "label", "aria-labelledby": "labelledby", "data-source-file": "sourceFile" };
+/** Attributes stored as their own node keys; any other allowed attribute goes in node.attrs, verbatim. */
+const NAMED = new Set(["id", "role", "lang", "style"]);
 /** Links every family accepts: on-site paths and the business mailto. Families may allow more (options.hrefs). */
 const DEFAULT_HREFS = [/^\//, /^mailto:business@fimmick\.com$/];
 
@@ -55,6 +58,8 @@ export function makeTreeParser(family, allowed, options = {}) {
     return rootNode.c;
   }
 
+  /** All text under the nodes, markup ignored (as rewriteBookingLinks reads a link's label). */
+  const deepText = (nodes) => nodes.map((n) => (typeof n === "string" ? n : deepText(n.c))).join("");
   const textOf = (where, nodes) => nodes.map((n) => (typeof n === "string" ? n : fail(where, `unexpected <${n.el}> where plain text is required`))).join("");
 
   function toContent(where, raw) {
@@ -81,11 +86,12 @@ export function makeTreeParser(family, allowed, options = {}) {
       if (k === "class" || k === "data-static") continue;
       if (!rule.attrs.includes(k)) fail(where, `attribute ${k} on <${el}> is not in the vocabulary`);
       if (el === "a" && k === "href") {
-        const label = textOf(where, raw.c).replace(/\s+/g, " ").trim();
+        const label = deepText(raw.c).replace(/\s+/g, " ").trim();
         if (v === MAILTO && BOOKING_LABELS.has(label)) node.book = true;
         else if (hrefs.some((re) => re.test(v))) node.href = v;
         else fail(where, `unexpected link ${v}`);
-      } else node[ATTR_KEY[k] ?? k] = v;
+      } else if (k in ATTR_KEY || NAMED.has(k)) node[ATTR_KEY[k] ?? k] = v;
+      else (node.attrs ??= {})[k] = v;
     }
     if (el === "a" && !node.book && !node.href) fail(where, "link without href");
     if (raw.c.length) node.c = raw.c.map((child) => toContent(where, child));
@@ -97,9 +103,10 @@ export function makeTreeParser(family, allowed, options = {}) {
 
 /**
  * Shared CLI: extract every `${prefix}/*` page, or the listed top-level `ids`, in en, zh-Hant and the
- * zh-Hans override when the catalog has one; then write the JSON or --check it.
+ * zh-Hans override when the catalog has one; then write the JSON or --check it. `pre(html, locale)` runs
+ * on each body first (the hubs pass it the public render pass, lib/v52/public-pass.mjs).
  */
-export async function runFamily({ family, prefix, ids, parse, outPath, catalogPath, check }) {
+export async function runFamily({ family, prefix, ids, parse, pre = (html) => html, outPath, catalogPath, check }) {
   const { readFileSync, writeFileSync, mkdirSync } = await import("node:fs");
   const { dirname } = await import("node:path");
   const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
@@ -111,8 +118,8 @@ export async function runFamily({ family, prefix, ids, parse, outPath, catalogPa
   for (const [id, page] of entries) {
     const slug = ids ? id : id.slice(prefix.length + 1);
     data[slug] = {};
-    for (const locale of ["en", "zh-hant"]) data[slug][locale] = parse(`${id} ${locale}`, page[locale].main);
-    if (catalog.hans[id]) data[slug]["zh-hans"] = parse(`${id} zh-hans`, catalog.hans[id].main);
+    for (const locale of ["en", "zh-hant"]) data[slug][locale] = parse(`${id} ${locale}`, pre(page[locale].main, locale));
+    if (catalog.hans[id]) data[slug]["zh-hans"] = parse(`${id} zh-hans`, pre(catalog.hans[id].main, "zh-hans"));
   }
   const text = `${JSON.stringify(data, null, 2)}\n`;
   const rel = outPath.slice(outPath.indexOf("content/"));

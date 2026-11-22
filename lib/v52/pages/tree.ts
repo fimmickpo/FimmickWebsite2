@@ -3,7 +3,7 @@
  * by scripts/v52/content-tree.mjs over a closed per-family vocabulary; rendered by
  * components/v52/pages/ContentTree.tsx. FAQ blocks and booking links are typed data.
  */
-export type TreeElement = "section" | "div" | "article" | "h1" | "h2" | "h3" | "p" | "span" | "ul" | "ol" | "li" | "a" | "b" | "strong" | "em";
+export type TreeElement = "section" | "div" | "article" | "h1" | "h2" | "h3" | "p" | "span" | "ul" | "ol" | "li" | "a" | "b" | "strong" | "em" | "button";
 
 export type TreeFaq = { faq: { q: string; a: string }[] };
 
@@ -25,6 +25,8 @@ export type TreeElementNode = {
   href?: string;
   /** The booking form, /<locale>/contact#book (links only). */
   book?: true;
+  /** Any other allowed attribute, verbatim (e.g. aria-pressed, aria-hidden, data-scenario, type, disabled). */
+  attrs?: Record<string, string>;
   c?: TreeNode[];
 };
 
