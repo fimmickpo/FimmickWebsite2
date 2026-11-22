@@ -31,6 +31,8 @@ Started 21 Nov 2026. This is the audit roadmap's R9 (audit fix 15): move the v5.
 | **Home** | 1 × 3 | 3 | ✅ **Migrated.** `scripts/v52/extract-home.mjs`, `content/v52/pages/home.json`, rendered by `ContentTree.tsx`; `tests/unit/r9-home.test.ts` (3 equivalence cases + 3 hero-hook checks). The extractor runs the public pass and the home poster pass (`homePosterPass`, moved from V52Screen to `lib/v52/public-pass.mjs`). The locked C2 hero is kept element for element (canvas, circle, video with `muted`/`playsinline` and the WebP `data-poster-*`, controls `hidden`, the SVG arrow); `hero-c2.js` is injected from ChromeBehavior's effect, after hydration. The parser now reads bare, unquoted and camelCase attributes and self-closing SVG shapes |
 | Chrome (header, mobile menu, footer) | 3 locales | — | Absorbs `ChromeBehavior`'s DOM wiring and the 5 inline `onclick` handlers (unblocks R10), plus `rewriteBookingLinks`. Next, and the last family |
 
+**Coverage:** all 44 catalog page bodies (123 page/locale pairs) now render from typed content; `tests/unit/r9-coverage.test.ts` fails if a catalog page would fall back to the HTML-string path. What still renders from catalog HTML is the chrome (header, mobile menu, footer).
+
 ## Retiring a family (after its route has rendered the component through one release)
 
 1. Make the JSON the source of truth: copy edits go to `content/v52/pages/<family>.json`, not the catalog.
