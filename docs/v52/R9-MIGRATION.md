@@ -100,7 +100,15 @@ With real throttling, LCP now lands on the first paint on the detail pages. The 
 | /zh-hant FCP / LCP | — | 1,274 / 1,274 ms | 1,287 / 1,287 ms |
 | /zh-hans FCP / LCP (score) | — | 1,297 / 3,755 ms (85) | 1,315 / **2,700 ms (92)** |
 
-`/en` LCP is set by the hero face itself (32 KB, preloaded, sharing the start with the 41 KB site Roboto that `next/font` preloads on every page); `app/fonts.ts` is a protected file, so that preload stays.
+`/en` LCP is set by the hero face itself (32 KB, preloaded, sharing the start with the 41 KB site Roboto that `next/font` preloads on every page); `app/fonts.ts` is a protected file, so that preload is removed after the build instead: `scripts/v52/home-font-hints.mjs` (in `npm run build` and both CI builds, with a `--check` step) drops it from the English and Traditional home pages, where it only competed with the hero faces. The face still loads (header, footer, the sections below the hero), from the inline CSS, about 0.4 s later. Medians of 5 alternating runs, real throttling, LCP with → without:
+
+| Home | With the site Roboto preload | Without |
+|---|---|---|
+| /en | 1,857 ms | **1,778 ms** (every run better) |
+| /zh-hant | 1,263 ms | **1,156 ms** (every run better) |
+| /zh-hans | **2,745 ms** | 3,088 ms (every run worse) |
+
+`/zh-hans` keeps it: without the hint the late Roboto request competes with the bold C2TC face its H1 waits for. CLS stayed 0 in every run. Every route is fully static (`revalidate: false`), so no runtime render overwrites these post-build edits (or the R10 script policy).
 
 ## Copy flagged during migration (not changed: rule 1)
 

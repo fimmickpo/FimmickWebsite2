@@ -158,17 +158,21 @@ test("8.2.4 fonts are self-hosted; Roboto is the only preloaded face", async ({ 
   const home = await preloads("/en");
   expect(inner).toHaveLength(1);
   expect(inner[0]).toMatch(/roboto/);
-  // Home renders two self-hosted Roboto faces: the page face from next/font and
-  // the C2 hero face. Both are preloaded; no other face is.
-  expect(home).toHaveLength(2);
-  expect(home.filter((f) => /^\/_next\/static\/media\/roboto/i.test(f))).toHaveLength(1);
+  // Home renders two self-hosted Roboto faces: the page face from next/font and the C2 hero face.
+  // R12 (scripts/v52/home-font-hints.mjs): only the hero face, which draws the LCP H1, is preloaded on
+  // the English and Traditional home pages; the page face still loads, from the inline CSS.
+  expect(home).toHaveLength(1);
+  expect(home.filter((f) => /^\/_next\/static\/media\/roboto/i.test(f))).toEqual([]);
   expect(home.filter((f) => /^\/assets\/hero\/Roboto-/i.test(f))).toHaveLength(1);
+  expect((await preloads("/zh-hant")).filter((f) => /^\/_next\/static\/media\/roboto/i.test(f))).toEqual([]);
   expect(home.join(" ")).not.toMatch(/instrument-serif|manrope|noto-sans-tc/);
   // R12: the Simplified home's LCP is the bold C2TC hero H1 (font-display: block), so that face is
   // preloaded there too; Traditional draws its hero with the site Noto and preloads no hero CJK face.
   const hans = await preloads("/zh-hans");
   expect(hans.filter((f) => /^\/assets\/hero\/NotoSansTC-Bold-hero/.test(f))).toHaveLength(1);
   expect(hans.filter((f) => /NotoSansTC-Regular/.test(f))).toEqual([]);
+  // Simplified keeps the page-face preload: without it, the late Roboto competes with the bold C2TC face.
+  expect(hans.filter((f) => /^\/_next\/static\/media\/roboto/i.test(f))).toHaveLength(1);
   expect((await preloads("/zh-hant")).filter((f) => /assets\/hero/.test(f))).toEqual([]);
   // The preloaded file is the one the page uses: Roboto downloads once. Noto stays off English routes.
   const fonts: string[] = [];
@@ -184,7 +188,7 @@ test("8.2.4 fonts are self-hosted; Roboto is the only preloaded face", async ({ 
   const fontsTs = fs.readFileSync("app/fonts.ts", "utf8");
   expect(fontsTs).not.toContain("next/font/google");
   expect(fontsTs).toContain("next/font/local");
-  const pageFace = home.find((f) => f.startsWith("/_next/static/media/"))!;
+  const pageFace = inner.find((f) => f.startsWith("/_next/static/media/"))!;
   expect((await request.get(pageFace)).headers()["cache-control"]).toContain("immutable");
   const heroFace = home.find((f) => f.startsWith("/assets/hero/"))!;
   expect((await request.get(heroFace)).status()).toBe(200);
