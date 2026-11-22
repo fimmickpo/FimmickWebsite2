@@ -1,4 +1,8 @@
 import "@/app/styles/v52-pages.css";
+// The locked C2 hero sheet (and the zh-Hans size overrides, scoped to [data-lang="zh-hans"]), bundled
+// so experimental.inlineCss inlines it with the rest: after the v5.2 sheets, where its <link> used to load.
+import "@/app/styles/hero-c2.css";
+import "@/app/styles/hans-hero.css";
 import type { Metadata } from "next";
 import { isLocale } from "@/lib/i18n";
 import { Shell } from "@/components/shell/Shell";

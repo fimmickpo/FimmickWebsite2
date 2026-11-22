@@ -118,14 +118,10 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {
-        // The v5.2 sheets, the locked hero script and sheet, and the hero media keep stable names (not
-        // content hashes), so they are cached for an hour and revalidated in the background, instead
-        // of revalidating on every visit (max-age=0).
-        source: "/v52/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
-      },
-      {
-        source: "/hero-c2.:ext(css|js)",
+        // The locked hero script and the hero media keep stable names (not content hashes), so they
+        // are cached for an hour and revalidated in the background, instead of revalidating on every
+        // visit (max-age=0). The v5.2 and hero sheets are bundled (hashed) and inlined.
+        source: "/hero-c2.js",
         headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
       },
       {

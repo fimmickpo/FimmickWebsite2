@@ -41,6 +41,8 @@ export function v52Metadata(locale: Locale, id: string): Metadata {
 }
 
 const HERO_WOFF2 = "/assets/hero/Roboto-VariableFont_wdth,wght.woff2";
+/** The Simplified hero H1 (bold, font-display: block) is the LCP element; this face draws it. */
+const HERO_TC_BOLD_WOFF2 = "/assets/hero/NotoSansTC-Bold-hero-v0.2.3.woff2";
 /** Renders one locked v5.2 page body. The route shell supplies the nav and footer. */
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
@@ -56,20 +58,16 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   if (id === "home" && locale !== "zh-hant") {
     preload(HERO_WOFF2, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   }
+  // Without this the browser finds the C2TC bold face only after the first layout (about 1.9 s on a
+  // throttled phone), so the Simplified H1 stays blank until about 3.7 s. Traditional uses the site Noto.
+  if (id === "home" && locale === "zh-hans") {
+    preload(HERO_TC_BOLD_WOFF2, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
   return (
     <>
       {crumbs ? <JsonLd data={crumbs} /> : null}
       {service ? <JsonLd data={service} /> : null}
       {faq ? <JsonLd data={faq} /> : null}
-      {id === "home" ? (
-        // The locked hero sheet must stay a root URL so its relative font and mask paths resolve.
-        // eslint-disable-next-line @next/next/no-css-tags
-        <link rel="stylesheet" href="/hero-c2.css" />
-      ) : null}
-      {id === "home" && locale === "zh-hans" ? (
-        // eslint-disable-next-line @next/next/no-css-tags
-        <link rel="stylesheet" href="/v52/hans-hero.css" />
-      ) : null}
       <V52PageBody id={id} locale={locale} />
     </>
   );

@@ -331,8 +331,12 @@ test.describe("locale continuity and media", () => {
     await page.goto("/en");
     const overflow = await page.locator(".c2-hero").evaluate((el) => getComputedStyle(el).overflow);
     expect(["clip", "hidden", "visible"]).toContain(overflow);
-    // Next hoists a preload beside the stylesheet. One stylesheet link is the locked sheet.
-    await expect(page.locator("link[rel='stylesheet'][href='/hero-c2.css']")).toHaveCount(1);
+    // R12: the locked sheet is inlined with the route's CSS; no stylesheet request blocks the hero.
+    await expect(page.locator("link[rel='stylesheet']")).toHaveCount(0);
+    expect(await page.locator("style[data-href]").evaluateAll((els) => els.some((el) => el.textContent?.includes(".c2-hero")))).toBe(true);
+    // Its fonts and mask still come from /assets/hero/ (root-absolute now that the sheet is not at /).
+    const fonts = await page.evaluate(() => [...document.fonts].filter((f) => f.family.includes("C2")).map((f) => f.family));
+    expect(fonts.length).toBeGreaterThan(0);
   });
 
   test("photographs are labelled as illustrative and described", async ({ page }) => {

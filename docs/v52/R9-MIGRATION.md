@@ -73,7 +73,7 @@ Copy changes are now edits to `content/v52/pages/*.json` (README, "Changing copy
 
 ### CSS inlined, font preload (R12 lab performance)
 
-`next.config.ts` sets `experimental.inlineCss`: each prerendered page carries its route's bundled CSS as one `<style data-precedence="next" data-href="…">` in `<head>`, in the same order the `<link>`s had, instead of 4–7 render-blocking stylesheet requests. The only stylesheet link left is the locked `/hero-c2.css` on the home page.
+`next.config.ts` sets `experimental.inlineCss`: each prerendered page carries its route's bundled CSS as one `<style data-precedence="next" data-href="…">` in `<head>`, in the same order the `<link>`s had, instead of 4–7 render-blocking stylesheet requests. The locked hero sheet followed (below), so no page links a stylesheet any more.
 
 Lighthouse 13.5 mobile, medians of 3 runs on a production build of this branch:
 
@@ -91,6 +91,16 @@ With real throttling, LCP now lands on the first paint on the detail pages. The 
 **Fonts.** Roboto, the Latin face and the LCP font on English pages, was already preloaded (`next/font/local` emits `<link rel="preload" as="font">`), and it starts with the document. Noto Sans TC is not preloaded on purpose: it is ten range subsets of 15–130 KB with `font-display: swap`, and with real throttling the zh-Hant LCP lands on the first paint, so a preload would only take bandwidth from the page.
 
 **Checks.** The R12 computed-style pass (222 pages × 2 viewports × 3 states) differs from the linked build only in the position of Next's route announcer in `<body>` and, once, in the zh-Hans home hero's canvas and video size, which `hero-c2.js` measures at run time (three reruns gave the original value). `tests/e2e/perf.spec.ts` 8.2.3 and `scripts/award-2/bytes.mjs` count inline CSS as well as links. If `style-src` is ever enforced, the inline `<style>` needs a hash, as the scripts have (R10).
+
+**Home hero sheet inlined, Simplified hero font preloaded.** `public/hero-c2.css` and `public/v52/hans-hero.css` moved to `app/styles/` and are imported by the home route after `v52-pages.css`, where their `<link>`s used to load, so they are inlined with the rest. The hero sheet's asset URLs became root-absolute (`/assets/hero/…`, the same files the relative paths resolved to from `/hero-c2.css`); its rules are otherwise unchanged, and `hans-hero.css` only matches `[data-lang="zh-hans"]`. The computed-style pass shows no element difference from the linked build on all 1,332 page states. Measuring the home pages then showed the hero H1 (font-display: block) waits for its face: the English Roboto hero face was already preloaded, but the Simplified H1's bold `C2TC` face (95 KB) was found only after the first layout. It is now preloaded on `/zh-hans` only (Traditional draws its hero with the site Noto).
+
+| Home (Lighthouse mobile, medians of 3, real throttling) | Hero sheet linked | Inlined | + zh-Hans bold face preloaded |
+|---|---|---|---|
+| /en FCP / LCP | 1,380 / 1,802 ms | 1,064 / 1,912 ms | 1,084 / 1,867 ms |
+| /zh-hant FCP / LCP | — | 1,274 / 1,274 ms | 1,287 / 1,287 ms |
+| /zh-hans FCP / LCP (score) | — | 1,297 / 3,755 ms (85) | 1,315 / **2,700 ms (92)** |
+
+`/en` LCP is set by the hero face itself (32 KB, preloaded, sharing the start with the 41 KB site Roboto that `next/font` preloads on every page); `app/fonts.ts` is a protected file, so that preload stays.
 
 ## Copy flagged during migration (not changed: rule 1)
 
