@@ -1,9 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { normaliseWebsite, parseScanLead } from "@/lib/lead";
-import { v52Doc } from "@/lib/v52/catalog";
-import { presentPublicHtml } from "@/lib/v52/public-surface";
-import { staticScanForm, wireScanForm } from "@/lib/v52/scan-form";
 import { locales } from "@/lib/i18n";
+import { publishedMain } from "../helpers/published";
 
 const valid = {
   locale: "en",
@@ -135,22 +133,20 @@ describe("POST /api/scan", () => {
 });
 
 describe("scan form markup", () => {
-  it.each(locales)("%s posts to /api/scan with named, autocompleting fields", (locale) => {
-    const main = wireScanForm(presentPublicHtml(v52Doc(locale, "scan").main, locale), locale);
-    expect(main).toContain(`action="/api/scan" method="post" data-lead-form="scan"`);
+  // Attribute names are matched case-insensitively: React writes autoComplete, browsers read both alike.
+  it.each(locales)("%s posts to /api/scan with named, autocompleting fields (ScanLeadForm)", (locale) => {
+    const main = publishedMain(locale, "scan");
+    const form = main.match(/<form[^>]*id="scan-lead"[^>]*>/)?.[0] ?? "";
+    for (const attr of ['action="/api/scan"', 'method="post"', 'data-lead-form="scan"']) expect(form).toContain(attr);
     expect(main).toContain(`name="locale" value="${locale}"`);
     for (const [name, token] of [["name", "name"], ["email", "email"], ["company", "organization"], ["website", "url"], ["phone", "tel"]]) {
       expect(main).toContain(`name="${name}"`);
-      expect(main).toContain(`autocomplete="${token}"`);
+      expect(main).toMatch(new RegExp(`autocomplete="${token}"`, "i"));
     }
-    expect(main).toContain(`name="consent_contact" required=""`);
+    expect(main.match(/<input[^>]*name="consent_contact"[^>]*>/)?.[0]).toContain('required=""');
     expect(main).toContain('id="lead-sent"');
     expect(main).toContain('id="lead-error"');
     expect(main).not.toMatch(/<form[^>]*data-static|onsubmit="return false"/);
   });
 
-  it("keeps the approved static draft in the catalog and fails loudly if it changes", () => {
-    for (const locale of locales) expect(v52Doc(locale, "scan").main).toContain(staticScanForm(locale));
-    expect(() => wireScanForm("<p>no form</p>", "en")).toThrow(/expected the approved static form once/);
-  });
 });

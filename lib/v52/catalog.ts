@@ -2,12 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Locale } from "@/lib/i18n";
 
-export type V52Doc = { title: string; description: string; main: string; file?: string; source?: string; hero?: boolean };
+/**
+ * The v5.2 page index: route, title, meta description and provenance per page and locale. Since R9 the
+ * page bodies and the chrome are typed content in content/v52/pages/*.json (docs/v52/R9-MIGRATION.md);
+ * the catalog no longer holds HTML.
+ */
+export type V52Doc = { title: string; description: string; file?: string; source?: string; hero?: boolean };
 type PageRecord = { route: string; en: V52Doc; "zh-hant": V52Doc };
-type Catalog = {
+export type Catalog = {
   pages: Record<string, PageRecord>;
   hans: Record<string, V52Doc>;
-  chrome: Record<Locale, string>;
 };
 
 let cache: Catalog | null = null;
@@ -79,13 +83,6 @@ export function v52Description(doc: V52Doc): string {
   const reason = weakDescription(doc.title, doc.description);
   if (reason) throw new Error(`v5.2 page "${doc.title}": meta description ${reason}. Add one to content/v52/meta-descriptions.json, taken from the page's own copy.`);
   return doc.description;
-}
-
-export function v52Chrome(locale: Locale): { header: string; footer: string } {
-  const html = v52Catalog().chrome[locale];
-  const at = html.indexOf("<footer");
-  if (at < 0) throw new Error("v5.2 chrome has no footer");
-  return { header: html.slice(0, at), footer: html.slice(at) };
 }
 
 export function v52Route(id: string): string {

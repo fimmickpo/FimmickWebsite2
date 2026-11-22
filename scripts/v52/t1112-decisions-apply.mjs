@@ -4,8 +4,8 @@
  * decision sheet. Every new string is the 9 Nov Content File's own wording, verbatim, or a string the
  * site already publishes elsewhere. Nothing else changes.
  *
- *   node scripts/v52/t1112-decisions-apply.mjs           apply to content/v52/catalog.json
- *   node scripts/v52/t1112-decisions-apply.mjs --check   exit 1 unless the catalog already carries every change
+ * Retired with the catalog bodies (R9): kept as the decision record; tests/unit/t1112-decisions.test.ts
+ * checks every EDITS row against the published site.
  *
  * Applied ("Content File" or "Fix" on the sheet):
  *   - /products H1 → "Products built for each job." / 為每項工作而設的產品。
@@ -26,14 +26,7 @@
  * Other zh-Hans overrides with their own approved text are left for the zh-Hans review.
  * Legal bodies and the locked Home hero are asserted byte-identical. The run is idempotent.
  */
-import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 
-const root = join(import.meta.dirname, "../..");
-const catalogPath = join(root, "content/v52/catalog.json");
-const check = process.argv.includes("--check");
-const sha = (text) => createHash("sha256").update(text).digest("hex");
 
 const F01_EN = "Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding.";
 const F01_ZH = "與我們的團隊商討工作、所需資料及審閱責任。開展前會先確認起步範圍與相關產品要求。";
@@ -90,65 +83,10 @@ export const SUPERSEDED = new Set([
   ...[10, 11, 12].map((i) => `${EDITS[i][0]}|${EDITS[i][1]}`), // v5.2 catalog footer has no service-count line
 ]);
 
-/** "page:<id>:<locale>[:<field>]", "hans:<id>:<field>" or "chrome:<locale>"; the field defaults to main. */
-function locate(catalog, target) {
-  const [kind, a, b, c] = target.split(":");
-  if (kind === "chrome") return [catalog.chrome, a];
-  if (kind === "hans") return [catalog.hans[a], b];
-  return [catalog.pages[a][b], c || "main"];
+// Retired with the catalog bodies (R9, docs/v52/R9-MIGRATION.md): this file no longer edits anything.
+// EDITS and SUPERSEDED stay as the record of the 12 Nov decisions, and tests/unit/t1112-decisions.test.ts
+// asserts them against the published site. Copy changes are made in content/v52/pages/*.json.
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
+  console.error("t1112-decisions-apply: retired (R9). Edit content/v52/pages/*.json; tests/unit/t1112-decisions.test.ts checks the decisions.");
+  process.exit(1);
 }
-function read(catalog, target) {
-  const [obj, key] = locate(catalog, target);
-  return obj[key];
-}
-function write(catalog, target, value) {
-  const [obj, key] = locate(catalog, target);
-  obj[key] = value;
-}
-const count = (s, sub) => s.split(sub).length - 1;
-
-/** Apply EDITS to a catalog object; returns the list of edits still missing (empty when applied). */
-export function applyEdits(catalog, { dryRun = false } = {}) {
-  const missing = [];
-  for (const [target, from, to] of EDITS) {
-    if (dryRun && SUPERSEDED.has(`${target}|${from}`)) continue;
-    const text = read(catalog, target);
-    const done = count(text, to) === 1 && (to.includes(from) ? count(text, from) === 1 : count(text, from) === 0);
-    if (done) continue;
-    if (count(text, from) !== 1) throw new Error(`t1112: ${target}: expected the original text once, found ${count(text, from)}: ${from.slice(0, 80)}`);
-    missing.push(target);
-    if (!dryRun) write(catalog, target, text.replace(from, to));
-  }
-  return missing;
-}
-
-function guarded(catalog) {
-  const legal = ["privacy", "terms", "cookies", "data-deletion"].flatMap((id) => ["en", "zh-hant"].map((l) => catalog.pages[id][l].main));
-  const hero = (html) => html.slice(html.indexOf('<section class="hero c2-hero"'), html.indexOf("</section>", html.indexOf('<section class="hero c2-hero"')));
-  return sha(JSON.stringify([legal, hero(catalog.pages.home.en.main), hero(catalog.pages.home["zh-hant"].main), catalog.hans.home?.main ? hero(catalog.hans.home.main) : ""]));
-}
-
-function main() {
-  const raw = readFileSync(catalogPath, "utf8");
-  const catalog = JSON.parse(raw);
-  const before = guarded(catalog);
-  if (check) {
-    const missing = applyEdits(catalog, { dryRun: true });
-    if (missing.length) {
-      console.error(`t1112-decisions-apply --check: not applied: ${missing.join(", ")}`);
-      process.exit(1);
-    }
-    console.log("t1112-decisions-apply --check: catalog is current");
-    return;
-  }
-  const missing = applyEdits(catalog);
-  if (guarded(catalog) !== before) throw new Error("t1112: legal bodies or the locked hero changed");
-  if (!missing.length) {
-    console.log("t1112-decisions-apply: nothing to do");
-    return;
-  }
-  writeFileSync(catalogPath, `${JSON.stringify(catalog, null, raw.includes('\n  "') ? 2 : 0)}${raw.endsWith("\n") ? "\n" : ""}`);
-  console.log(`t1112-decisions-apply: applied ${missing.length} edits: ${missing.join(", ")}`);
-}
-
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) main();

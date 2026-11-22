@@ -6,9 +6,16 @@ import { LocaleChrome, LocaleFooter } from "@/components/v52/LocaleChrome";
 import type { Locale } from "@/lib/i18n";
 import { tokens } from "./html-tokens";
 
+/**
+ * React escapes ' and " in text as &#x27; and &quot;; the approved copy (and the catalog it came from)
+ * writes them as characters. Text-node only, so attribute values keep their quoting: still valid HTML,
+ * and copy assertions can quote the sentence as written.
+ */
+const plainQuotes = (html: string) => html.split(/(<[^>]+>)/).map((part) => (part.startsWith("<") ? part : part.replace(/&#x27;/g, "'").replace(/&quot;/g, '"'))).join("");
+
 /** The published HTML of a v5.2 page body (what the site renders, from typed content). */
 export function publishedMain(locale: Locale, id: string): string {
-  return renderToStaticMarkup(createElement(V52PageBody, { id, locale }));
+  return plainQuotes(renderToStaticMarkup(createElement(V52PageBody, { id, locale })));
 }
 
 /** React 19 emits a preload hint for the header logo; Next hoists it into <head>, it is not chrome markup. */
@@ -17,8 +24,8 @@ const withoutHoistedPreload = (html: string) => html.replace(/^<link rel="preloa
 /** The published header (with menu and sticky bar) and footer, for a pathname. */
 export function publishedChrome(locale: Locale, pathname = `/${locale}`): { header: string; footer: string } {
   return {
-    header: withoutHoistedPreload(renderToStaticMarkup(createElement(LocaleChrome, { locale, pathname }))),
-    footer: withoutHoistedPreload(renderToStaticMarkup(createElement(LocaleFooter, { locale }))),
+    header: plainQuotes(withoutHoistedPreload(renderToStaticMarkup(createElement(LocaleChrome, { locale, pathname })))),
+    footer: plainQuotes(withoutHoistedPreload(renderToStaticMarkup(createElement(LocaleFooter, { locale })))),
   };
 }
 

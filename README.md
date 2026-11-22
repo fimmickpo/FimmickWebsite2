@@ -43,12 +43,12 @@ node scripts/v52/content-file-check.mjs <content-file.md> [--against=<older.md>]
 
 ## Changing copy, routes or chrome: regenerate fixtures in this order
 
-Public copy lives in `content/v52/catalog.json` and is changed only by an idempotent apply script (for example `scripts/v52/t979u-apply.mjs`, with `--check`). The CP1/CP1b gates compare the build with committed fixtures, so after a change regenerate only what the change touches, in this order, with the repo's scripts (never by hand, and never by relaxing a gate):
+Page copy and markup live in `content/v52/pages/*.json` (typed content since R9, `docs/v52/R9-MIGRATION.md`): edit the JSON directly. `content/v52/catalog.json` keeps each page's route, title and meta description. Two tests guard every edit: `tests/unit/r9-vocabulary.test.ts` keeps the content trees inside their closed vocabularies (`lib/v52/pages/vocabulary.mjs`), and `tests/unit/r9-golden.test.ts` fingerprints the published output, so a reviewed copy change also refreshes the golden (`UPDATE_R9_GOLDEN=1 npx vitest run tests/unit/r9-golden.test.ts`). The CP1/CP1b gates compare the build with committed fixtures, so after a change regenerate only what the change touches, in this order, with the repo's scripts (never by hand, and never by relaxing a gate):
 
-1. `npm run i18n:hans` when Chinese source text changed (Traditional → Simplified table, `lib/hans-table.ts`).
-2. `node scripts/v52/emit-not-found-chrome.mjs` when the header, menus or footer changed (`lib/v52/not-found-chrome.json`, the 404 document's chrome). `node scripts/v52/emit-not-found-styles.mjs` when `app/styles` changed.
+1. `npm run i18n:hans` when Chinese source text changed (Traditional → Simplified table, `lib/hans-table.ts`), and `node scripts/build-noto-subset.mjs` when new Chinese characters appear.
+2. `node scripts/v52/emit-not-found-styles.mjs` when `app/styles` changed. When the header, menus or footer changed, update the 404 document's own chrome copy (`lib/v52/not-found-chrome.json`) to match: `tests/unit/cp2-scope.test.ts` fails until it does.
 3. `SITE_ENV=production npm run build`.
-4. `node scripts/v52/t979u-apply.mjs --meta-from-build` when a zh-Hans title or description changed (refreshes `zh-hans-metadata-allowlist.json` from the build).
+4. `node scripts/v52/zh-hans-meta-from-build.mjs` when a zh-Hans title or description changed (refreshes `zh-hans-metadata-allowlist.json` from the build).
 5. `node scripts/v52/generate-cp1b-baseline.mjs --keep-kh-pins` when page HTML changed (`known-baseline.json`; keeps the Knowledge Hub pins and the 404 rows).
 6. `CP1B_WRITE_ROUTES=1 npx vitest run tests/unit/cp1b-expected-routes.test.ts` when routes were added, removed or redirected (`scripts/v52/fixtures/expected-routes.json`).
 7. Run the gates above (`assert-cp1-build-output`, `assert-known-baseline --part=html`, `run-locale-404`), `npm test`, and the Playwright suite. Review every fixture diff in the PR: a fixture change must be explained by the copy or route change.

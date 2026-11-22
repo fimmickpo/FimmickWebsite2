@@ -61,6 +61,8 @@ export function siteCharacters() {
   const pages = charsOf([
     join(root, "content/v52/catalog.json"),
     join(root, "content/v52/meta-descriptions.json"),
+    // Page bodies and the chrome (typed content since R9; the catalog keeps titles and descriptions).
+    ...walk(join(root, "content/v52/pages"), (n) => n.endsWith(".json")),
     ...walk(join(root, "content"), (n) => /\.ts$/.test(n)),
     ...walk(join(root, "lib"), (n) => /\.(ts|tsx|json)$/.test(n)),
     ...walk(join(root, "components"), (n) => /\.tsx?$/.test(n)),

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { faqItems, faqJsonLd, isServicePage, serviceJsonLd } from "@/lib/v52/structured-data";
 import { organizationJsonLd } from "@/lib/seo";
-import { v52Catalog, v52Doc } from "@/lib/v52/catalog";
-import { presentPublicHtml } from "@/lib/v52/public-surface";
+import { v52Catalog } from "@/lib/v52/catalog";
+import { publishedMain } from "../helpers/published";
 
 describe("FAQPage from visible questions only", () => {
   it("reads summary and answer text from faq-item details", () => {
@@ -12,14 +12,14 @@ describe("FAQPage from visible questions only", () => {
   });
   it("every question and answer in the markup appears in the page text", () => {
     for (const id of Object.keys(v52Catalog().pages)) {
-      const html = presentPublicHtml(v52Doc("en", id).main, "en");
+      const html = publishedMain("en", id);
       const text = html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
       for (const { question, answer } of faqItems(html)) {
         expect(text).toContain(question);
         expect(text).toContain(answer);
       }
     }
-    expect(faqJsonLd("en", "/products/geo", presentPublicHtml(v52Doc("en", "products/geo").main, "en"))?.mainEntity.length).toBeGreaterThan(0);
+    expect(faqJsonLd("en", "/products/geo", publishedMain("en", "products/geo"))?.mainEntity.length).toBeGreaterThan(0);
   });
 });
 

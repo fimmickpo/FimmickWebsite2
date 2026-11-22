@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { v52Catalog, v52Description, v52DescriptionTable, v52Doc, v52MetaDoc, weakDescription } from "@/lib/v52/catalog";
 import { locales } from "@/lib/i18n";
+import { publishedMain } from "../helpers/published";
 
 describe("weakDescription", () => {
   it("rejects a description that is, or starts with, the title", () => {
@@ -13,7 +14,7 @@ describe("weakDescription", () => {
     expect(weakDescription("Page", "當準客戶搜尋您的業務，或向 AI 工具提問時，網站需要提供清晰、可用的資訊。")).toBeNull();
   });
   it("throws from v52Description instead of padding with body text", () => {
-    expect(() => v52Description({ title: "Contact — FIMMICK", description: "Contact — FIMMICK", main: "<p>Body text</p>" })).toThrow(/meta description equals the title/);
+    expect(() => v52Description({ title: "Contact — FIMMICK", description: "Contact — FIMMICK" })).toThrow(/meta description equals the title/);
   });
 });
 
@@ -57,7 +58,7 @@ describe("content/v52/meta-descriptions.json", () => {
   it("writes no new copy: every sentence appears verbatim in the page body or its approved description", () => {
     const missing = table.flatMap(({ id, locale, text }) => {
       const doc = v52Doc(locale as (typeof locales)[number], id);
-      const body = `${visible(doc.main)} ${doc.description}`;
+      const body = `${visible(publishedMain(locale as (typeof locales)[number], id))} ${doc.description}`;
       return sentences(text).filter((s) => !body.includes(s)).map((s) => `${id} ${locale}: ${s}`);
     });
     expect(missing).toEqual([]);

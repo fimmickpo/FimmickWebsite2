@@ -1,18 +1,10 @@
 /**
- * Wires the scan-call request form on /scan at render time (DEVELOPMENT-PLAN C4: decided
- * 21 Nov 2026 to connect it to POST /api/scan). The catalog keeps the approved static draft, so the
- * earlier apply-script checks still hold; this layer swaps that exact draft for a working form,
- * like presentPublicHtml strips data-unwired.
- *
- * What changes:
- *   - every field gets a name and an autocomplete token (WCAG 1.3.5), and required fields are marked;
- *   - the Industry options reuse the sector labels already published in the /cases filter;
- *   - a hidden honeypot field and the page locale are added;
- *   - two status messages follow the form, #lead-sent and #lead-error, shown by :target (the
- *     no-JavaScript 303 from /api/scan) or by ChromeBehavior after a fetch.
- * Every existing visible label is kept. New strings (the "How did you hear about us?" options, the
- * two status messages and the honeypot label) are in NEW_COPY_FOR_APPROVAL for sign-off.
- * If the catalog's form changes, wireScanForm throws, so a copy change cannot silently unwire it.
+ * Copy for the /scan call-request form (components/v52/forms/ScanLeadForm.tsx), posting to /api/scan
+ * (DEVELOPMENT-PLAN C4: decided 21 Nov 2026 to connect it). Every field has a name and an autocomplete
+ * token (WCAG 1.3.5); the Industry options reuse the sector labels published in the /cases filter; a
+ * hidden honeypot field and the locale are added; #lead-sent and #lead-error follow the form (shown by
+ * :target after the no-JavaScript 303, or by ChromeBehavior after a fetch). New strings are in
+ * NEW_COPY_FOR_APPROVAL for sign-off.
  */
 import type { Locale } from "@/lib/i18n";
 import { INDUSTRIES, SOURCES } from "@/lib/lead";
@@ -59,55 +51,6 @@ const LABELS: Record<Locale, Labels> = {
 export function scanFormCopy(locale: Locale) {
   const copy = NEW_COPY_FOR_APPROVAL;
   return { labels: LABELS[locale], industry: INDUSTRY[locale], source: copy.source[locale], sent: copy.sent[locale], error: copy.error[locale], honeypot: copy.honeypot[locale] };
-}
-
-export function staticScanForm(locale: Locale): string {
-  const t = LABELS[locale];
-  return (
-    `<form class="wl-form" data-static="true" onsubmit="return false">` +
-    `<div class="field"><label for="scan-name">${t.name}</label><input id="scan-name"/></div>` +
-    `<div class="field"><label for="scan-email">${t.email}</label><input id="scan-email" type="email"/></div>` +
-    `<div class="field"><label for="scan-company">${t.company}</label><input id="scan-company"/></div>` +
-    `<div class="field"><label for="scan-form-url">${t.url}</label><input id="scan-form-url" type="url"/></div>` +
-    `<div class="field"><label for="scan-industry">${t.industry}</label><select id="scan-industry"><option>—</option></select></div>` +
-    `<div class="field"><label for="scan-source">${t.source}</label><select id="scan-source"><option>—</option></select></div>` +
-    `<div class="field"><label class="chk"><input type="checkbox"/> ${t.referred}</label></div>` +
-    `<div class="field"><label for="scan-phone">${t.phone}</label><input id="scan-phone" type="tel"/></div>` +
-    `<div class="consents"><label class="chk"><input type="checkbox"/> ${t.consent}</label><label class="chk"><input type="checkbox"/> ${t.updates}</label></div>` +
-    `<div class="form-foot"><button class="btn btn-primary" data-static="true" disabled="" type="button">${t.button}</button></div></form>`
-  );
-}
-
-const options = (list: readonly Option[]) => `<option value="">—</option>${list.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}`;
-
-export function wiredScanForm(locale: Locale): string {
-  const t = LABELS[locale];
-  const copy = NEW_COPY_FOR_APPROVAL;
-  return (
-    `<form class="wl-form" id="scan-lead" action="/api/scan" method="post" data-lead-form="scan">` +
-    `<input type="hidden" name="locale" value="${locale}"/>` +
-    `<div class="field"><label for="scan-name">${t.name}</label><input id="scan-name" name="name" autocomplete="name" maxlength="100" required=""/></div>` +
-    `<div class="field"><label for="scan-email">${t.email}</label><input id="scan-email" name="email" type="email" autocomplete="email" maxlength="200" required=""/></div>` +
-    `<div class="field"><label for="scan-company">${t.company}</label><input id="scan-company" name="company" autocomplete="organization" maxlength="150" required=""/></div>` +
-    `<div class="field"><label for="scan-form-url">${t.url}</label><input id="scan-form-url" name="website" type="url" autocomplete="url" inputmode="url" maxlength="300" placeholder="https://" required=""/></div>` +
-    `<div class="field"><label for="scan-industry">${t.industry}</label><select id="scan-industry" name="industry" required="">${options(INDUSTRY[locale])}</select></div>` +
-    `<div class="field"><label for="scan-source">${t.source}</label><select id="scan-source" name="source" required="">${options(copy.source[locale])}</select></div>` +
-    `<div class="field"><label class="chk"><input type="checkbox" name="referred"/> ${t.referred}</label></div>` +
-    `<div class="field"><label for="scan-phone">${t.phone}</label><input id="scan-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"/></div>` +
-    `<div class="field lead-hp" aria-hidden="true"><label for="scan-hp">${copy.honeypot[locale]}</label><input id="scan-hp" name="company_website" tabindex="-1" autocomplete="off"/></div>` +
-    `<div class="consents"><label class="chk"><input type="checkbox" name="consent_contact" required=""/> ${t.consent}</label><label class="chk"><input type="checkbox" name="consent_updates"/> ${t.updates}</label></div>` +
-    `<div class="form-foot"><button class="btn btn-primary" type="submit">${t.button}</button></div></form>` +
-    `<p class="lead-status" id="lead-sent" role="status" tabindex="-1">${copy.sent[locale]}</p>` +
-    `<p class="lead-status lead-status-error" id="lead-error" role="alert" tabindex="-1">${copy.error[locale]} <a href="mailto:business@fimmick.com">business@fimmick.com</a>${locale === "en" ? "." : "。"}</p>`
-  );
-}
-
-/** The scan page body with its static draft form replaced by the working one. */
-export function wireScanForm(html: string, locale: Locale): string {
-  const before = staticScanForm(locale);
-  const found = html.split(before).length - 1;
-  if (found !== 1) throw new Error(`scan form (${locale}): expected the approved static form once, found ${found}. Update lib/v52/scan-form.ts with the new labels.`);
-  return html.replace(before, wiredScanForm(locale));
 }
 
 // The option values must stay the ones /api/scan accepts.

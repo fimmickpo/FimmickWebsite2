@@ -9,6 +9,8 @@ import {
   parseContentFile,
   statusOf,
 } from "@/scripts/v52/content-file-check.mjs";
+import type { Catalog } from "@/scripts/v52/content-file-check.mjs";
+import { publishedChrome, publishedMain } from "../helpers/published";
 
 // Plan E4: scripts/v52/content-file-check.mjs reads a Content File version and reports, per section,
 // which public strings the site carries. The real Content File is not committed; this sample uses
@@ -105,8 +107,20 @@ describe("content-file parser", () => {
   });
 });
 
-describe("content-file check against the catalog", () => {
-  const { results } = checkContentFile(SAMPLE, catalog, map);
+/** The published site in the catalog's shape (what siteFromBuild reads from a production build). */
+const site = (() => {
+  const out: Catalog = { pages: {}, hans: {}, chrome: { en: "", "zh-hant": "", "zh-hans": "" } };
+  for (const [id, page] of Object.entries(catalog.pages)) {
+    out.pages[id] = { route: page.route, en: { ...page.en, main: publishedMain("en", id) }, "zh-hant": { ...page["zh-hant"], main: publishedMain("zh-hant", id) } };
+    const hans = (catalog.hans as Record<string, { title: string; description: string }>)[id];
+    if (hans) out.hans![id] = { ...hans, main: publishedMain("zh-hans", id) };
+  }
+  for (const locale of ["en", "zh-hant", "zh-hans"] as const) out.chrome[locale] = publishedChrome(locale).header + publishedChrome(locale).footer;
+  return out;
+})();
+
+describe("content-file check against the published site", () => {
+  const { results } = checkContentFile(SAMPLE, site, map);
   const rows = (slug: string) => results.find((r) => r.slug === slug)?.rows ?? [];
 
   it("finds the hero and CTA strings, flags a capitalisation difference and a missing string", () => {

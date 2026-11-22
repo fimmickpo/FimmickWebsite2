@@ -21,9 +21,14 @@ export function v52PageTree(id: string, locale: Locale): TreeNode[] | null {
   return productDetail(id, locale) ?? solutionDetail(id, locale) ?? legalDetail(id, locale) ?? hubDetail(id, locale) ?? formPageDetail(id, locale) ?? homeDetail(id, locale);
 }
 
+/** The tree a locale renders: zh-Hans without an override renders the English one (as V52PageBody does). */
+export function v52RenderedTree(id: string, locale: Locale): TreeNode[] | null {
+  return v52PageTree(id, locale) ?? (locale === "zh-hans" && !serviceDetail(id, locale) && !caseDetail(id, locale) ? v52PageTree(id, "en") : null);
+}
+
 /** Whether a v5.2 page has typed content in this locale (every catalog page does: tests/unit/r9-coverage.test.ts). */
 export function hasV52PageBody(id: string, locale: Locale): boolean {
-  return Boolean(serviceDetail(id, locale) ?? caseDetail(id, locale) ?? v52PageTree(id, locale));
+  return hasOwnBody(id, locale) || (locale === "zh-hans" && hasOwnBody(id, "en"));
 }
 
 /**
@@ -31,17 +36,28 @@ export function hasV52PageBody(id: string, locale: Locale): boolean {
  * names are the ones the catalog HTML was rendered in, so the v5.2 styles apply unchanged.
  */
 export function V52PageBody({ id, locale }: { id: string; locale: Locale }) {
-  const service = serviceDetail(id, locale);
+  // A zh-Hans page without its own override renders the English content in zh-Hans (its links, such as
+  // the booking form, stay in /zh-hans), as the catalog did: v52Doc("zh-hans", id) fell back to English.
+  if (locale === "zh-hans" && !hasOwnBody(id, locale)) return <V52Body id={id} content="en" locale={locale} />;
+  return <V52Body id={id} content={locale} locale={locale} />;
+}
+
+function hasOwnBody(id: string, locale: Locale) {
+  return Boolean(serviceDetail(id, locale) ?? caseDetail(id, locale) ?? v52PageTree(id, locale));
+}
+
+function V52Body({ id, content: from, locale }: { id: string; content: Locale; locale: Locale }) {
+  const service = serviceDetail(id, from);
   if (service) return <div><ServiceDetail content={service} locale={locale} /></div>;
-  const caseStudy = caseDetail(id, locale);
+  const caseStudy = caseDetail(id, from);
   if (caseStudy) return <div><CaseDetail content={caseStudy} locale={locale} /></div>;
-  const product = productDetail(id, locale);
+  const product = productDetail(id, from);
   if (product) return <div className="v52-product"><ProductDetail content={product} locale={locale} /></div>;
-  const home = homeDetail(id, locale);
+  const home = homeDetail(id, from);
   if (home) return <div className={styles.screen}><ContentTree content={home} locale={locale} /></div>;
-  const form = formPageDetail(id, locale);
+  const form = formPageDetail(id, from);
   if (form) return <div><ContentTree content={form} locale={locale} slots={{ "scan-form": <ScanLeadForm locale={locale} />, "booking-form": <BookingForm locale={locale} /> }} /></div>;
-  const tree = solutionDetail(id, locale) ?? legalDetail(id, locale) ?? hubDetail(id, locale);
+  const tree = solutionDetail(id, from) ?? legalDetail(id, from) ?? hubDetail(id, from);
   if (tree) return <div className={id === "products" ? "v52-products" : undefined}><ContentTree content={tree} locale={locale} /></div>;
   throw new Error(`V52PageBody: no typed content for "${id}" (${locale})`);
 }

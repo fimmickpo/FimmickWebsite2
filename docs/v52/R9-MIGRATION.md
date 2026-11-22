@@ -31,34 +31,24 @@ Started 21 Nov 2026. This is the audit roadmap's R9 (audit fix 15): move the v5.
 | **Home** | 1 × 3 | 3 | ✅ **Migrated.** `scripts/v52/extract-home.mjs`, `content/v52/pages/home.json`, rendered by `ContentTree.tsx`; `tests/unit/r9-home.test.ts` (3 equivalence cases + 3 hero-hook checks). The extractor runs the public pass and the home poster pass (`homePosterPass`, moved from V52Screen to `lib/v52/public-pass.mjs`). The locked C2 hero is kept element for element (canvas, circle, video with `muted`/`playsinline` and the WebP `data-poster-*`, controls `hidden`, the SVG arrow); `hero-c2.js` is injected from ChromeBehavior's effect, after hydration. The parser now reads bare, unquoted and camelCase attributes and self-closing SVG shapes |
 | **Chrome** (header, mobile menu, sticky bar, footer) | 3 locales | — | ✅ **Migrated.** `scripts/v52/extract-chrome.mjs`, `content/v52/pages/chrome.json`, rendered by `LocaleChrome` / `LocaleFooter` (`components/v52/LocaleChrome.tsx`) through ContentTree; the language navs are `LocaleNav` in two slots; aria-labels come from `lib/v52/chrome-labels.mjs` (shared with `applyLocaleNav`). The five inline `onclick` handlers are dropped: ChromeBehavior already handled those clicks. `tests/unit/r9-chrome.test.ts` (19 cases). **No page in the build has an inline event-handler attribute now.** Not covered: the 404 document (`lib/v52/not-found-document.ts`), a standalone HTML string the proxy serves without React or ChromeBehavior, keeps its own chrome copy and needs its inline handlers until it gets a small script of its own |
 
-**Coverage:** all 44 catalog page bodies (123 page/locale pairs) and the chrome render from typed content; `tests/unit/r9-coverage.test.ts` fails if a catalog page would fall back to the HTML-string path. Nothing in the app renders catalog HTML any more except the standalone 404 document.
+**Coverage:** all 44 catalog page bodies (129 page/locale routes, including the six zh-Hans routes that render English content) and the chrome render from typed content; `tests/unit/r9-coverage.test.ts` fails if a catalog page would fall back to the HTML-string path. The catalog bodies are retired (below); nothing in the app renders catalog HTML. The extractor and test names in the table above are historical.
 
 **For R10 (enforced CSP):** with no inline handlers left, `script-src` without `'unsafe-inline'` needs nonces (or hashes) only for the remaining inline scripts: Next's bootstrap, the one-line `js` class script and the Noto stylesheet loader (JSON-LD blocks are not executed); plus the 404 document's handlers.
 
-## Retiring a family (after its route has rendered the component through one release)
+## Retirement (done, 22 Nov 2026)
 
-1. Make the JSON the source of truth: copy edits go to `content/v52/pages/<family>.json`, not the catalog.
-2. Remove that family's `main` from `catalog.json` in an apply-script-style commit, updating the apply scripts' `--check` expectations for the removed bodies (their provenance stays in git history and in the JSON).
-3. Delete the extractor's `--check` from the tests (there is no catalog to compare with). Keep the component tests.
-4. Move the family's rules out of `scoped.css` into a component stylesheet.
+The catalog bodies and chrome were retired once every family had rendered from typed content with a proven equivalence:
 
-When all families are retired, `scoped.css`, `presentPublicHtml` and the string rewrites are deleted. CSP `script-src 'unsafe-inline'` can then go (R10), and the remaining render-blocking CSS is just the bundled sheets (R12).
+1. **Golden first.** `tests/unit/r9-golden.test.ts` recorded a fingerprint (token count + sha256 of the browser-normalised token stream) of the published output of every page body (including the six zh-Hans routes that render English content) and the chrome, while the equivalence suites still passed. It is now the regression guard; a reviewed change refreshes it with `UPDATE_R9_GOLDEN=1`.
+2. **Vocabulary kept.** The extractors' closed vocabularies moved to `lib/v52/pages/vocabulary.mjs`; `tests/unit/r9-vocabulary.test.ts` checks every content tree against them, so the JSON cannot grow an element, class, attribute, link or slot the family never had.
+3. **Catalog stripped.** `content/v52/catalog.json` keeps routes, titles, meta descriptions and provenance (511 KB → 29 KB); `main` and `chrome` are gone. `V52PageBody` renders every page; there is no HTML-string fallback.
+4. **Scripts retired.** The extractors (`extract-*.mjs`, `content-tree.mjs`), the one-time importer (`prepare.mjs`, `refine-hans.mjs`), and the catalog apply scripts (`wave-a`, `t839`, `t979u`, `t1113`, `classify-public-notes`, `emit-not-found-chrome`) are deleted; git history keeps them. `t1112-decisions-apply.mjs` keeps only its EDITS record (its CLI refuses to run). `t979u --meta-from-build` became `scripts/v52/zh-hans-meta-from-build.mjs`.
+5. **Copy assertions kept.** The tests that asserted approved copy against the catalog bodies (t839, t979u, t1112, t1113, wave-a, v52, booking, scan-lead, llms, meta-descriptions, cp2-scope) now assert it against the published output (`tests/helpers/published.ts`). Where the catalog held draft text the public pass never published (the Content Calendar and Ad Copilot overview feature lists, status pills, hold chips, sample sections), the tests now assert that it is absent; that draft text is in git history.
+6. **Consumers moved.** `content-file-check` reads the published site (`siteFromBuild`, from a production build); the Noto subset covers `content/v52/pages/*.json`; the hero Roboto subset reads `home.json`. The 404 document keeps its own chrome copy, and `tests/unit/cp2-scope.test.ts` holds it equal to the site chrome.
 
-## Doing the next family
-
-```bash
-# 1. Write the strict extractor and run it
-node scripts/v52/extract-<hub>.mjs
-# 2. Write lib/v52/pages/<hub>.ts (types + loader) and a component
-#    (fixed schema when the layouts agree, as for services and cases; otherwise a content tree via
-#    scripts/v52/content-tree.mjs + ContentTree.tsx, as for products and solutions)
-# 3. Add tests/unit/r9-<hub>.test.ts (copy r9-cases.test.ts, or r9-legal.test.ts for an id list)
-npx vitest run tests/unit/r9-<hub>.test.ts
-# 4. Switch V52Screen for the family; then the full gates
-npm test && SITE_ENV=production npm run build && node scripts/v52/assert-cp1-build-output.mjs --expect=production --checks=nav,notes,routes && node scripts/v52/assert-known-baseline.mjs --part=html
-npm run build && npx playwright test --project=chromium --trace off
-```
+Copy changes are now edits to `content/v52/pages/*.json` (README, "Changing copy, routes or chrome").
 
 ## Copy flagged during migration (not changed: rule 1)
 
 - `cases/{property,education,food-and-beverage,hospitality}` (en): the note under the booking CTA still reads "Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting." The CTA now opens the on-site booking form (audit fix 2), so this note needs an approved rewrite (in `content/v52/pages/cases.json` once the family is retired).
+- `contact` (en, zh-Hant, zh-Hans): the intro under the H1 still reads "Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting." (and its translations), directly above the booking form. Same rewrite needed, in `content/v52/pages/forms.json`.

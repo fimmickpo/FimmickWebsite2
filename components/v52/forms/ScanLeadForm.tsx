@@ -2,9 +2,9 @@ import type { Locale } from "@/lib/i18n";
 import { scanFormCopy } from "@/lib/v52/scan-form";
 
 /**
- * The /scan call-request form (audit fix 1), posting to /api/scan. It renders the same markup that
- * wiredScanForm produced as a string (tests/unit/r9-forms.test.ts holds them equal), so ChromeBehavior's
- * fetch submit, the no-JavaScript 303 and the :target status messages work unchanged.
+ * The /scan call-request form (audit fix 1), posting to /api/scan. Its markup is the one the string
+ * wiring produced before R9 (fingerprinted in tests/unit/r9-golden.test.ts), so ChromeBehavior's fetch
+ * submit, the no-JavaScript 303 and the :target status messages work unchanged.
  */
 export function ScanLeadForm({ locale }: { locale: Locale }) {
   const { labels: t, industry, source, sent, error, honeypot } = scanFormCopy(locale);

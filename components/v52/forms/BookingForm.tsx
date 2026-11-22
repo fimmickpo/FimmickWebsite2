@@ -3,8 +3,8 @@ import { bookingFormCopy } from "@/lib/v52/booking";
 import { LeadStatus, Options } from "@/components/v52/forms/ScanLeadForm";
 
 /**
- * The /contact#book request form (audit fix 2), posting to /api/contact. It renders the same markup that
- * bookingForm produced as a string (tests/unit/r9-forms.test.ts holds them equal), so the booking links,
+ * The /contact#book request form (audit fix 2), posting to /api/contact. Its markup is the one the string
+ * wiring produced before R9 (fingerprinted in tests/unit/r9-golden.test.ts), so the booking links,
  * ChromeBehavior's fetch submit and the status messages work unchanged.
  */
 export function BookingForm({ locale }: { locale: Locale }) {

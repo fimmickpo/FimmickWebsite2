@@ -1,7 +1,8 @@
 /**
- * Content trees for the R9 page families too varied for one fixed schema (products, solutions). Built
- * by scripts/v52/content-tree.mjs over a closed per-family vocabulary; rendered by
- * components/v52/pages/ContentTree.tsx. FAQ blocks and booking links are typed data.
+ * Content trees for the R9 page families too varied for one fixed schema (products, solutions, legal,
+ * hubs, scan and contact, home, the chrome). They were extracted from the catalog and are now edited
+ * directly, inside a closed per-family vocabulary (lib/v52/pages/vocabulary.mjs); rendered by
+ * components/v52/pages/ContentTree.tsx. FAQ blocks, booking links and slots are typed data.
  */
 export type TreeElement = "section" | "div" | "article" | "h1" | "h2" | "h3" | "p" | "span" | "ul" | "ol" | "li" | "a" | "b" | "strong" | "em" | "button" | "label" | "input" | "i" | "br" | "canvas" | "video" | "svg" | "path" | "header" | "footer" | "nav" | "img" | "small";
 

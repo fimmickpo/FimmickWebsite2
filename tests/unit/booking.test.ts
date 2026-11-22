@@ -1,9 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { approvedCallSection, rewriteBookingLinks, wireContactForm } from "@/lib/v52/booking";
+import { rewriteBookingLinks } from "@/lib/v52/booking";
 import { parseCallLead } from "@/lib/lead";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
-import { v52Catalog, v52Chrome, v52Doc } from "@/lib/v52/catalog";
+import { v52Catalog } from "@/lib/v52/catalog";
 import { locales } from "@/lib/i18n";
+import { publishedChrome, publishedMain } from "../helpers/published";
 
 describe("booking links (fix 2)", () => {
   it("points only the booking label at the form; email links stay mailto", () => {
@@ -18,25 +19,25 @@ describe("booking links (fix 2)", () => {
 
   it.each(locales)("no %s page or chrome keeps a mailto: booking button", (locale) => {
     const cat = v52Catalog();
-    const sources = [v52Chrome(locale).header, v52Chrome(locale).footer, ...Object.keys(cat.pages).map((id) => v52Doc(locale, id).main)];
+    const sources = [publishedChrome(locale).header, publishedChrome(locale).footer, ...Object.keys(cat.pages).map((id) => publishedMain(locale, id))];
     const left = sources.flatMap((html) => [...presentPublicHtml(html, locale).matchAll(/<a\b[^>]*href="mailto:[^"]*"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim()));
     expect(left.filter((text) => /Book a 20-minute call|預約 20 分鐘諮詢|预约 20 分钟咨询/.test(text))).toEqual([]);
   });
 });
 
 describe("contact booking form", () => {
-  it.each(locales)("%s replaces the approved button pair with a form posting to /api/contact", (locale) => {
-    const body = presentPublicHtml(v52Doc(locale, "contact").main, locale);
-    expect(body).toContain(approvedCallSection(locale));
-    const wired = wireContactForm(body, locale);
-    expect(wired).toContain('id="book" action="/api/contact" method="post" data-lead-form="call" data-status="book"');
-    for (const token of ['name="name" autocomplete="name"', 'autocomplete="email"', 'autocomplete="organization"', 'autocomplete="tel"', 'name="consent_contact" required=""']) expect(wired).toContain(token);
-    expect(wired).toContain('id="book-sent"');
-    expect(wired).toContain('href="tel:+85236225388"');
-    expect(wired).toContain('<a class="link-arrow" href="mailto:business@fimmick.com">business@fimmick.com</a>');
-  });
-  it("fails loudly if the approved markup changes", () => {
-    expect(() => wireContactForm("<p>changed</p>", "en")).toThrow(/expected the approved call section once/);
+  // Attribute names are matched case-insensitively: React writes autoComplete, browsers read both alike.
+  it.each(locales)("%s publishes the request form posting to /api/contact (BookingForm)", (locale) => {
+    const page = publishedMain(locale, "contact");
+    const form = page.match(/<form[^>]*id="book"[^>]*>/)?.[0] ?? "";
+    for (const attr of ['action="/api/contact"', 'method="post"', 'data-lead-form="call"', 'data-status="book"']) expect(form).toContain(attr);
+    const input = (name: string) => page.match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))?.[0] ?? "";
+    for (const [name, token] of [["name", "name"], ["email", "email"], ["company", "organization"], ["phone", "tel"]]) expect(input(name)).toMatch(new RegExp(`autocomplete="${token}"`, "i"));
+    expect(input("consent_contact")).toContain('required=""');
+    expect(page).toContain('id="book-sent"');
+    expect(page).toContain('href="tel:+85236225388"');
+    expect(page).toContain('<a class="link-arrow" href="mailto:business@fimmick.com">business@fimmick.com</a>');
+    expect(page).not.toContain('data-static="true" id="call"');
   });
 });
 

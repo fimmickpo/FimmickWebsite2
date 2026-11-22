@@ -16,7 +16,10 @@ const GOLDEN = "tests/unit/r9-golden.json";
 const catalog = v52Catalog();
 const entries: [string, () => string][] = [];
 for (const id of Object.keys(catalog.pages)) {
-  const locales: Locale[] = catalog.hans[id] ? ["en", "zh-hant", "zh-hans"] : ["en", "zh-hant"];
+  // zh-Hans routes render through V52Screen too (English content where there is no override), except the
+  // privacy, terms and cookies pages, which app/[locale]/[legal] renders from content/legal.ts.
+  const zhHans = Boolean(catalog.hans[id]) || !["privacy", "terms", "cookies"].includes(id);
+  const locales: Locale[] = zhHans ? ["en", "zh-hant", "zh-hans"] : ["en", "zh-hant"];
   for (const locale of locales) entries.push([`page ${id} ${locale}`, () => publishedMain(locale, id)]);
 }
 for (const locale of ["en", "zh-hant", "zh-hans"] as Locale[]) {
@@ -30,7 +33,7 @@ const golden: Record<string, string> = JSON.parse(readFileSync(GOLDEN, "utf8"));
 describe("R9 golden: published output is unchanged", () => {
   it("covers every catalog page and the chrome", () => {
     expect(Object.keys(golden).sort()).toEqual(Object.keys(actual).sort());
-    expect(entries.length).toBeGreaterThanOrEqual(129);
+    expect(entries.length).toBeGreaterThanOrEqual(135);
   });
 
   it.each(entries.map(([key]) => key))("%s", (key) => {

@@ -8,6 +8,7 @@ import { legalDetail } from "@/lib/v52/pages/legal";
 import { hubDetail } from "@/lib/v52/pages/hubs";
 import { formPageDetail } from "@/lib/v52/pages/forms";
 import { homeDetail } from "@/lib/v52/pages/home";
+import { hasV52PageBody } from "@/components/v52/V52PageBody";
 import type { Locale } from "@/lib/i18n";
 
 /**
@@ -21,14 +22,21 @@ const content = (id: string, locale: Locale) =>
 describe("R9 coverage", () => {
   const catalog = v52Catalog();
   const pairs: [string, Locale][] = [];
+  const fallback: string[] = [];
   for (const id of Object.keys(catalog.pages)) {
     pairs.push([id, "en"], [id, "zh-hant"]);
     if (catalog.hans[id]) pairs.push([id, "zh-hans"]);
+    else if (!["privacy", "terms", "cookies"].includes(id)) fallback.push(id);
   }
 
   it("covers all catalog pages", () => expect(pairs.length).toBeGreaterThan(100));
 
   it.each(pairs)("%s (%s) renders from typed content", (id, locale) => {
     expect(content(id, locale)).not.toBeNull();
+  });
+
+  it("zh-Hans routes without an override render the English content", () => {
+    expect(fallback.length).toBe(6);
+    for (const id of fallback) expect(hasV52PageBody(id, "zh-hans"), id).toBe(true);
   });
 });

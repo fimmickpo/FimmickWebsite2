@@ -1,7 +1,7 @@
 /**
- * Typed content for the v5.2 service detail pages (R9 pilot). The data is content/v52/pages/services.json,
- * extracted from the approved catalog by scripts/v52/extract-services.mjs (and kept in step with it by
- * `--check` in the unit tests until the catalog entries are retired).
+ * Typed content for the v5.2 service detail pages (R9 pilot). content/v52/pages/services.json is the source of truth: the
+ * catalog bodies were retired, so copy changes are made there, in the shape the types below describe;
+ * tests/unit/r9-golden.test.ts fingerprints the published output.
  */
 import data from "@/content/v52/pages/services.json";
 import type { Locale } from "@/lib/i18n";

@@ -1,9 +1,9 @@
 /**
- * Typed content for the v5.2 hub pages (R9): products, services, cases, solutions, about, partners,
- * seminars and ai-transformation. The data is content/v52/pages/hubs.json, extracted from the approved
- * catalog (after the public render pass) by scripts/v52/extract-hubs.mjs, and kept in step with it by
- * `--check` in the unit tests until the catalog entries are retired. Each page is a content tree
- * (lib/v52/pages/tree.ts). The scan and contact hubs are not part of this family yet.
+ * Typed content for the v5.2 hub pages: products, services, cases, solutions, about, partners,
+ * seminars and ai-transformation (R9). content/v52/pages/hubs.json is the source of truth: the catalog
+ * bodies were retired, so copy changes are made there. Each page is a content tree (lib/v52/pages/tree.ts);
+ * tests/unit/r9-vocabulary.test.ts keeps it inside its closed vocabulary (lib/v52/pages/vocabulary.mjs)
+ * and tests/unit/r9-golden.test.ts fingerprints the published output.
  */
 import data from "@/content/v52/pages/hubs.json";
 import type { Locale } from "@/lib/i18n";

@@ -7,13 +7,12 @@
  *   to /<locale>/contact#book. Links that say "email" (the address itself, "Email us about
  *   partnerships", seminars) stay mailto. It runs in presentPublicHtml, so pages, chrome and the 404
  *   document all get it; the catalog keeps its approved markup.
- * - wireContactForm: on /contact, the approved "Book a 20-minute call" button pair becomes the request
- *   form, posting to /api/contact. The scan link stays as the secondary action, and the email and phone
- *   links stay below it.
+ * - The /contact request form (components/v52/forms/BookingForm.tsx, copy from bookingFormCopy) posts to
+ *   /api/contact. The scan link stays as the secondary action, and the email and phone links stay below it.
  *
  * Existing labels are reused where the site already has them (the scan form's name, work email,
  * company, phone and updates consent; the booking label as the submit button). New strings are in
- * NEW_BOOKING_COPY_FOR_APPROVAL. If the catalog's contact markup changes, wireContactForm throws.
+ * NEW_BOOKING_COPY_FOR_APPROVAL.
  */
 import type { Locale } from "@/lib/i18n";
 import { PREFERRED_TIMES } from "@/lib/lead";
@@ -76,7 +75,6 @@ const SCAN_CTA: Record<Locale, { href: string; label: string }> = {
   "zh-hant": { href: "/zh-hant/scan", label: "免費 AI 搜尋就緒度體檢" },
   "zh-hans": { href: "/zh-hans/scan", label: "免费体检您的网站" },
 };
-const SCAN_LINK = Object.fromEntries(Object.entries(SCAN_CTA).map(([l, c]) => [l, `<a class="btn btn-secondary" href="${c.href}">${c.label}</a>`])) as Record<Locale, string>;
 
 /** Everything the booking form shows, for components/v52/forms/BookingForm.tsx (the React form). */
 export function bookingFormCopy(locale: Locale) {
@@ -93,43 +91,6 @@ export function bookingFormCopy(locale: Locale) {
     honeypot: c.honeypot[locale],
     scan: SCAN_CTA[locale],
   };
-}
-
-/** The approved section, after rewriteBookingLinks has pointed its button at #book. */
-export function approvedCallSection(locale: Locale): string {
-  const label = BOOKING_LABEL[locale];
-  return `<section class="prod-sec" data-static="true" id="call"><h2>${label}</h2><div class="ctas"><a class="btn btn-primary" href="/${locale}/contact#book">${label}</a>${SCAN_LINK[locale]}</div></section>`;
-}
-
-export function bookingForm(locale: Locale): string {
-  const t = LABELS[locale];
-  const c = NEW_BOOKING_COPY_FOR_APPROVAL;
-  const times = `<option value="">—</option>${c.times[locale].map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}`;
-  return (
-    `<section class="prod-sec" id="call"><h2>${BOOKING_LABEL[locale]}</h2>` +
-    `<form class="wl-form" id="book" action="/api/contact" method="post" data-lead-form="call" data-status="book">` +
-    `<input type="hidden" name="locale" value="${locale}"/>` +
-    `<div class="field"><label for="book-name">${t.name}</label><input id="book-name" name="name" autocomplete="name" maxlength="100" required=""/></div>` +
-    `<div class="field"><label for="book-email">${t.email}</label><input id="book-email" name="email" type="email" autocomplete="email" maxlength="200" required=""/></div>` +
-    `<div class="field"><label for="book-company">${t.company}</label><input id="book-company" name="company" autocomplete="organization" maxlength="150" required=""/></div>` +
-    `<div class="field"><label for="book-phone">${t.phone}</label><input id="book-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"/></div>` +
-    `<div class="field"><label for="book-time">${c.preferredTime[locale]}</label><select id="book-time" name="preferred_time">${times}</select></div>` +
-    `<div class="field field-wide"><label for="book-message">${c.message[locale]}</label><textarea id="book-message" name="message" rows="4" maxlength="2000"></textarea></div>` +
-    `<div class="field lead-hp" aria-hidden="true"><label for="book-hp">${c.honeypot[locale]}</label><input id="book-hp" name="company_website" tabindex="-1" autocomplete="off"/></div>` +
-    `<div class="consents"><label class="chk"><input type="checkbox" name="consent_contact" required=""/> ${c.consent[locale]}</label><label class="chk"><input type="checkbox" name="consent_updates"/> ${t.updates}</label></div>` +
-    `<div class="form-foot"><button class="btn btn-primary" type="submit">${BOOKING_LABEL[locale]}</button>${SCAN_LINK[locale]}</div></form>` +
-    `<p class="lead-status" id="book-sent" role="status" tabindex="-1">${c.sent[locale]}</p>` +
-    `<p class="lead-status lead-status-error" id="book-error" role="alert" tabindex="-1">${c.error[locale]} <a href="mailto:business@fimmick.com">business@fimmick.com</a>${locale === "en" ? "." : "。"}</p>` +
-    `</section>`
-  );
-}
-
-/** The contact page body with the approved button pair replaced by the request form. */
-export function wireContactForm(html: string, locale: Locale): string {
-  const before = approvedCallSection(locale);
-  const found = html.split(before).length - 1;
-  if (found !== 1) throw new Error(`contact booking form (${locale}): expected the approved call section once, found ${found}. Update lib/v52/booking.ts.`);
-  return html.replace(before, bookingForm(locale));
 }
 
 for (const list of Object.values(NEW_BOOKING_COPY_FOR_APPROVAL.times)) {
