@@ -70,11 +70,30 @@ const LABELS: Record<Locale, { name: string; email: string; company: string; pho
   "zh-hans": { name: "姓名", email: "工作邮箱", company: "公司", phone: "WhatsApp／电话（选填）", updates: "本人愿意接收 FIMMICK 不定期发出的 AI 及 AI 搜索资讯。" },
 };
 
-const SCAN_LINK: Record<Locale, string> = {
-  en: '<a class="btn btn-secondary" href="/en/scan">Get your free AI-readiness scan</a>',
-  "zh-hant": '<a class="btn btn-secondary" href="/zh-hant/scan">免費 AI 搜尋就緒度體檢</a>',
-  "zh-hans": '<a class="btn btn-secondary" href="/zh-hans/scan">免费体检您的网站</a>',
+/** The approved secondary action next to the booking button (labels as published). */
+const SCAN_CTA: Record<Locale, { href: string; label: string }> = {
+  en: { href: "/en/scan", label: "Get your free AI-readiness scan" },
+  "zh-hant": { href: "/zh-hant/scan", label: "免費 AI 搜尋就緒度體檢" },
+  "zh-hans": { href: "/zh-hans/scan", label: "免费体检您的网站" },
 };
+const SCAN_LINK = Object.fromEntries(Object.entries(SCAN_CTA).map(([l, c]) => [l, `<a class="btn btn-secondary" href="${c.href}">${c.label}</a>`])) as Record<Locale, string>;
+
+/** Everything the booking form shows, for components/v52/forms/BookingForm.tsx (the React form). */
+export function bookingFormCopy(locale: Locale) {
+  const c = NEW_BOOKING_COPY_FOR_APPROVAL;
+  return {
+    heading: BOOKING_LABEL[locale],
+    labels: LABELS[locale],
+    preferredTime: c.preferredTime[locale],
+    times: c.times[locale],
+    message: c.message[locale],
+    consent: c.consent[locale],
+    sent: c.sent[locale],
+    error: c.error[locale],
+    honeypot: c.honeypot[locale],
+    scan: SCAN_CTA[locale],
+  };
+}
 
 /** The approved section, after rewriteBookingLinks has pointed its button at #book. */
 export function approvedCallSection(locale: Locale): string {

@@ -55,6 +55,12 @@ const LABELS: Record<Locale, Labels> = {
   "zh-hans": { name: "姓名", email: "工作电邮", company: "公司", url: "网站", industry: "行业", source: "您如何得知我们？", referred: "经合作伙伴转介", phone: "WhatsApp／电话（选填）", consent: "本人同意 FIMMICK 就体检结果与本人联系。", updates: "本人愿意接收 FIMMICK 不定期发出的 AI 及 AI 搜索资讯。", button: "预约 20 分钟咨询" },
 };
 
+/** Everything the scan form shows, for components/v52/forms/ScanLeadForm.tsx (the React form). */
+export function scanFormCopy(locale: Locale) {
+  const copy = NEW_COPY_FOR_APPROVAL;
+  return { labels: LABELS[locale], industry: INDUSTRY[locale], source: copy.source[locale], sent: copy.sent[locale], error: copy.error[locale], honeypot: copy.honeypot[locale] };
+}
+
 export function staticScanForm(locale: Locale): string {
   const t = LABELS[locale];
   return (

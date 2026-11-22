@@ -5,8 +5,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
-import { wireScanForm } from "@/lib/v52/scan-form";
-import { wireContactForm } from "@/lib/v52/booking";
 import { serviceDetail } from "@/lib/v52/pages/services";
 import { ServiceDetail } from "@/components/v52/pages/ServiceDetail";
 import { caseDetail } from "@/lib/v52/pages/cases";
@@ -15,6 +13,9 @@ import { productDetail } from "@/lib/v52/pages/products";
 import { solutionDetail } from "@/lib/v52/pages/solutions";
 import { legalDetail } from "@/lib/v52/pages/legal";
 import { hubDetail } from "@/lib/v52/pages/hubs";
+import { formPageDetail } from "@/lib/v52/pages/forms";
+import { ScanLeadForm } from "@/components/v52/forms/ScanLeadForm";
+import { BookingForm } from "@/components/v52/forms/BookingForm";
 import { treeFaqItems } from "@/lib/v52/pages/tree";
 import { ContentTree } from "@/components/v52/pages/ContentTree";
 import { ProductDetail } from "@/components/v52/pages/ProductDetail";
@@ -70,7 +71,7 @@ function homePosterDataAttributes(html: string): string {
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
   const body = presentPublicHtml(doc.main, locale);
-  const main = id === "home" ? homePosterDataAttributes(body) : id === "scan" ? wireScanForm(body, locale) : id === "contact" ? wireContactForm(body, locale) : body;
+  const main = id === "home" ? homePosterDataAttributes(body) : body;
   const crumbs = v52Crumbs(locale, id, doc.title);
   const serviceContent = serviceDetail(id, locale);
   const caseContent = caseDetail(id, locale);
@@ -78,7 +79,8 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const solutionContent = solutionDetail(id, locale);
   const legalContent = legalDetail(id, locale);
   const hubContent = hubDetail(id, locale);
-  const tree = productContent ?? solutionContent ?? legalContent ?? hubContent;
+  const formContent = formPageDetail(id, locale);
+  const tree = productContent ?? solutionContent ?? legalContent ?? hubContent ?? formContent;
   const meta = v52MetaDoc(locale, id);
   const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);
   const faq = tree ? faqJsonLdFromItems(locale, v52Route(id), treeFaqItems(tree)) : faqJsonLd(locale, v52Route(id), main);
@@ -127,6 +129,10 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
       ) : hubContent ? (
         <div className={id === "products" ? "v52-products" : undefined}>
           <ContentTree content={hubContent} locale={locale} />
+        </div>
+      ) : formContent ? (
+        <div>
+          <ContentTree content={formContent} locale={locale} slots={{ "scan-form": <ScanLeadForm locale={locale} />, "booking-form": <BookingForm locale={locale} /> }} />
         </div>
       ) : (
         <div className={id === "home" ? styles.screen : id === "products" ? "v52-products" : id.startsWith("products/") ? "v52-product" : undefined} dangerouslySetInnerHTML={{ __html: main }} />

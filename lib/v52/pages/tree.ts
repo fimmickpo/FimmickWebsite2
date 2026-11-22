@@ -3,7 +3,7 @@
  * by scripts/v52/content-tree.mjs over a closed per-family vocabulary; rendered by
  * components/v52/pages/ContentTree.tsx. FAQ blocks and booking links are typed data.
  */
-export type TreeElement = "section" | "div" | "article" | "h1" | "h2" | "h3" | "p" | "span" | "ul" | "ol" | "li" | "a" | "b" | "strong" | "em" | "button";
+export type TreeElement = "section" | "div" | "article" | "h1" | "h2" | "h3" | "p" | "span" | "ul" | "ol" | "li" | "a" | "b" | "strong" | "em" | "button" | "label" | "input";
 
 export type TreeFaq = { faq: { q: string; a: string }[] };
 
@@ -30,7 +30,12 @@ export type TreeElementNode = {
   c?: TreeNode[];
 };
 
-export type TreeNode = string | TreeFaq | TreeElementNode;
+/** Where a component renders instead of catalog markup (e.g. the scan and booking forms). */
+export type TreeSlot = { slot: string };
+
+export type TreeNode = string | TreeFaq | TreeSlot | TreeElementNode;
+
+export const isSlot = (node: TreeNode): node is TreeSlot => typeof node === "object" && "slot" in node;
 
 export const isFaq = (node: TreeNode): node is TreeFaq => typeof node === "object" && "faq" in node;
 
@@ -40,6 +45,7 @@ export function treeFaqItems(nodes: TreeNode[]): { question: string; answer: str
   const walk = (list: TreeNode[]) => {
     for (const node of list) {
       if (typeof node === "string") continue;
+      if (isSlot(node)) continue;
       if (isFaq(node)) for (const { q, a } of node.faq) out.push({ question: q.replace(/\s+/g, " ").trim(), answer: a.replace(/\s+/g, " ").trim() });
       else if (node.c) walk(node.c);
     }

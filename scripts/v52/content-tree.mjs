@@ -18,11 +18,15 @@ const ATTR_KEY = { class: "cls", "aria-label": "label", "aria-labelledby": "labe
 /** Attributes stored as their own node keys; any other allowed attribute goes in node.attrs, verbatim. */
 const NAMED = new Set(["id", "role", "lang", "style"]);
 /** Links every family accepts: on-site paths and the business mailto. Families may allow more (options.hrefs). */
+const VOID = new Set(["input", "br", "img", "hr"]);
 const DEFAULT_HREFS = [/^\//, /^mailto:business@fimmick\.com$/];
 
 const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
 
-/** options.hrefs: extra allowed href patterns (RegExp[]) on top of DEFAULT_HREFS. */
+/**
+ * options.hrefs: extra allowed href patterns (RegExp[]) on top of DEFAULT_HREFS.
+ * options.slots: slot names a pre-pass may mark with <div data-slot="name"></div>; each becomes { slot }.
+ */
 export function makeTreeParser(family, allowed, options = {}) {
   const hrefs = [...DEFAULT_HREFS, ...(options.hrefs ?? [])];
   const fail = (where, message) => {
@@ -47,11 +51,13 @@ export function makeTreeParser(family, allowed, options = {}) {
         if (!open || open.el !== close[1]) fail(where, `unbalanced </${close[1]}>`);
         continue;
       }
-      const m = part.match(/^<([a-z0-9]+)((?:\s+[a-z-]+="[^"]*")*)\s*>$/);
+      const m = part.match(/^<([a-z0-9]+)((?:\s+[a-z-]+="[^"]*")*)\s*(\/?)>$/);
       if (!m) fail(where, `unexpected tag ${part.slice(0, 80)}`);
       const attrs = Object.fromEntries([...m[2].matchAll(/([a-z-]+)="([^"]*)"/g)].map(([, k, v]) => [k, decode(v)]));
       const node = { el: m[1], attrs, c: [] };
       stack.at(-1).c.push(node);
+      if (VOID.has(m[1])) continue; // <input/>, <br/>: no children, no closing tag
+      if (m[3]) fail(where, `self-closing <${m[1]}/> is not a void element`);
       stack.push(node);
     }
     if (stack.length !== 1) fail(where, `unclosed <${stack.at(-1).el}>`);
@@ -76,6 +82,11 @@ export function makeTreeParser(family, allowed, options = {}) {
         }),
       };
     }
+    // A slot marker (inserted by a family's pre-pass where a component renders instead) → { slot }.
+    if (el === "div" && attrs["data-slot"] !== undefined) {
+      if (!(options.slots ?? []).includes(attrs["data-slot"]) || Object.keys(attrs).length !== 1 || raw.c.length) fail(where, `unexpected slot ${attrs["data-slot"]}`);
+      return { slot: attrs["data-slot"] };
+    }
     const rule = allowed[el];
     if (!rule) fail(where, `element <${el}> is not in the vocabulary`);
     const node = { el };
@@ -93,7 +104,8 @@ export function makeTreeParser(family, allowed, options = {}) {
       } else if (k in ATTR_KEY || NAMED.has(k)) node[ATTR_KEY[k] ?? k] = v;
       else (node.attrs ??= {})[k] = v;
     }
-    if (el === "a" && !node.book && !node.href) fail(where, "link without href");
+    // A link with no destination is accepted only when it is explicitly disabled (aria-disabled="true").
+    if (el === "a" && !node.book && !node.href && attrs["aria-disabled"] !== "true") fail(where, "link without href");
     if (raw.c.length) node.c = raw.c.map((child) => toContent(where, child));
     return node;
   }
