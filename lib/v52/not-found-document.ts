@@ -1,4 +1,6 @@
+import { createHash } from "node:crypto";
 import { zh, type Locale } from "@/lib/i18n";
+import { scriptSrc } from "@/lib/csp.mjs";
 import { notFoundCss } from "@/components/shell/not-found-css";
 import { notFoundChrome } from "@/lib/v52/not-found-chrome";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
@@ -78,6 +80,19 @@ function prefixlessBody() {
 }
 
 /**
+ * R10: the 404 document is a standalone string (no React, no ChromeBehavior), so it carries its own
+ * script policy, like the prerendered pages (scripts/v52/csp-meta.mjs): the hashes of its three static
+ * inline scripts and no 'unsafe-inline'. The chrome copy's inline onclick handlers are removed and MENU
+ * does the same job (open and close the mobile menu, toggle its groups).
+ */
+const JS_CLASS = "document.documentElement.classList.add(\"js\")";
+const TRACK_404 = "(function(){var path=location.pathname.slice(0,80);var referrer=\"direct\";if(document.referrer){try{referrer=new URL(document.referrer).hostname;}catch(e){referrer=\"direct\";}}var layer=window.dataLayer=window.dataLayer||[];layer.push({event:\"page_not_found\",path:path,referrer:referrer});})();";
+const MENU = "(function(){var mm=document.getElementById(\"mm\"),ham=document.querySelector(\".hamburger\");function set(open){if(!mm)return;mm.classList.toggle(\"is-open\",open);if(ham)ham.setAttribute(\"aria-expanded\",String(open));}if(ham)ham.addEventListener(\"click\",function(){set(true);});var close=mm&&mm.querySelector(\".mm-close\");if(close)close.addEventListener(\"click\",function(){set(false);if(ham)ham.focus();});if(mm)mm.querySelectorAll(\"button.mm-row\").forEach(function(row){row.addEventListener(\"click\",function(){var g=row.parentElement;g.classList.toggle(\"is-collapsed\");row.setAttribute(\"aria-expanded\",String(!g.classList.contains(\"is-collapsed\")));});});})();";
+const sha256 = (text: string) => createHash("sha256").update(text, "utf8").digest("base64");
+export const NOT_FOUND_SCRIPTS = [JS_CLASS, TRACK_404, MENU];
+const SCRIPT_POLICY = scriptSrc(NOT_FOUND_SCRIPTS.map(sha256));
+
+/**
  * Finished 404 document. Header, both catalog language navs, the no-JS fallback,
  * and the h1 are real body elements. The proxy returns this directly.
  */
@@ -85,7 +100,8 @@ export function notFoundDocument(pathname: string) {
   const locale = localeOfPath(pathname);
   const shell: Locale = locale ?? "en";
   const chrome = notFoundChrome(shell);
-  chrome.header = presentPublicHtml(chrome.header, shell);
+  // The chrome copy's inline handlers are not allowed by the script policy; MENU wires the same clicks.
+  chrome.header = presentPublicHtml(chrome.header, shell).replace(/\sonclick="[^"]*"/g, "");
   chrome.footer = presentPublicHtml(chrome.footer, shell);
   const header = locale
     ? applyLocaleNav(chrome.header, pathname)
@@ -97,5 +113,5 @@ export function notFoundDocument(pathname: string) {
   const noto = locale && locale !== "en" ? `<link rel="stylesheet" href="/fonts/noto-sans-tc.css"/>` : "";
   // The v5.2 rules come first, where the 404 used to link /v52/scoped.css (now bundled for the app).
   const css = `${v52ScopedCss}\n${locale ? localeSheetsCss : prefixlessSheetsCss}\n${locale ? notFoundCss : ""}\n${FALLBACK_CSS}`;
-  return `<!DOCTYPE html><html lang="${HTML_LANG[shell]}"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>${escapeText(titleFor(pathname, locale))}</title><meta name="robots" content="noindex, nofollow"/>${noto}<style>${css}</style><script>document.documentElement.classList.add("js")</script></head><body><div class="v52-chrome">${header}</div>${main}<div class="v52-chrome">${chrome.footer}</div><script>(function(){var path=location.pathname.slice(0,80);var referrer="direct";if(document.referrer){try{referrer=new URL(document.referrer).hostname;}catch(e){referrer="direct";}}var layer=window.dataLayer=window.dataLayer||[];layer.push({event:"page_not_found",path:path,referrer:referrer});})();</script></body></html>`;
+  return `<!DOCTYPE html><html lang="${HTML_LANG[shell]}"><head><meta http-equiv="Content-Security-Policy" content="${SCRIPT_POLICY}"/><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>${escapeText(titleFor(pathname, locale))}</title><meta name="robots" content="noindex, nofollow"/>${noto}<style>${css}</style><script>${JS_CLASS}</script></head><body><div class="v52-chrome">${header}</div>${main}<div class="v52-chrome">${chrome.footer}</div><script>${TRACK_404}</script><script>${MENU}</script></body></html>`;
 }

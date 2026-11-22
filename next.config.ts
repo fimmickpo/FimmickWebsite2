@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
 import { assertKhPinPayload } from "@/scripts/v52/generate-kh-hans-pins.mjs";
+import { GOOGLE_HOSTS } from "./lib/csp.mjs";
 import { localeMoves } from "./lib/redirects";
 import { pageCountFor } from "./lib/knowledge-paging";
 
@@ -39,18 +40,23 @@ const moved = localeMoves.filter((move) => !move.gone);
 const indexable = process.env.SITE_ENV === "production";
 
 /**
- * Content Security Policy, in two parts.
+ * Content Security Policy, in three parts.
  *
- * Enforced now: the directives nothing on the site relies on breaking (framing, <base>, plugins,
- * form targets). The scan form posts to /api/scan on this origin, so form-action 'self' holds.
+ * Enforced script policy (R10): every prerendered page carries its own
+ * <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-…' blob: <Google hosts>">, written
+ * after the build by scripts/v52/csp-meta.mjs from the hashes of that page's inline scripts (lib/csp.mjs). There is
+ * no 'unsafe-inline' and no inline event handler left on the site. Pages are static, so nonces (one per response)
+ * would need dynamic rendering; hashes keep them static and CDN-cached. The 404 document does the same itself.
  *
- * Report-only: the full policy. The locked catalog markup still uses inline event handlers
- * (onclick on the menu buttons), Next.js streams inline scripts, ChromeBehavior runs the hero
- * script from a blob: URL and GTM can load further tags in production, so script-src needs
- * 'unsafe-inline' and blob: today. Violations go to /api/csp-report (one log line each); once a production week is
- * clean, move these into the enforced header (release runbook).
+ * Enforced header: the directives a meta policy cannot carry (frame-ancestors) and the ones nothing relies on
+ * breaking (<base>, plugins, form targets). The scan and contact forms post to this origin, so form-action 'self' holds.
+ *
+ * Report-only header: the rest of the policy (styles, images, connections, frames). Violations go to
+ * /api/csp-report (one log line each); once a production week is clean, move these into the enforced header
+ * (release runbook). Its script-src mirrors the enforced allowlist with 'unsafe-inline' for the reports' sake:
+ * the per-page meta is what blocks inline scripts.
  */
-const GOOGLE = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
+const GOOGLE = GOOGLE_HOSTS.join(" ");
 const enforcedCsp = ["frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'", "form-action 'self'"].join("; ");
 const reportOnlyCsp = [
   "default-src 'self'",

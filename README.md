@@ -53,6 +53,10 @@ Page copy and markup live in `content/v52/pages/*.json` (typed content since R9,
 6. `CP1B_WRITE_ROUTES=1 npx vitest run tests/unit/cp1b-expected-routes.test.ts` when routes were added, removed or redirected (`scripts/v52/fixtures/expected-routes.json`).
 7. Run the gates above (`assert-cp1-build-output`, `assert-known-baseline --part=html`, `run-locale-404`), `npm test`, and the Playwright suite. Review every fixture diff in the PR: a fixture change must be explained by the copy or route change.
 
+## Script policy (CSP)
+
+`npm run build` ends with `node scripts/v52/csp-meta.mjs`, which writes each prerendered page's script policy (the hashes of its inline scripts, no `'unsafe-inline'`; policy in `lib/csp.mjs`). Nothing to maintain by hand: a new inline script is hashed on the next build. Do not add inline event handlers (`onclick=` and the like); they cannot be allowed. A new third-party script host goes in `lib/csp.mjs`. Changing the GTM snippets means editing `lib/analytics/gtm-snippets.mjs`, which both the component and the policy read.
+
 ## Structure
 
 ```text
