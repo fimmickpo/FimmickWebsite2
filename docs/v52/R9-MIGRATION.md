@@ -46,11 +46,30 @@ The catalog bodies and chrome were retired once every family had rendered from t
 5. **Copy assertions kept.** The tests that asserted approved copy against the catalog bodies (t839, t979u, t1112, t1113, wave-a, v52, booking, scan-lead, llms, meta-descriptions, cp2-scope) now assert it against the published output (`tests/helpers/published.ts`). Where the catalog held draft text the public pass never published (the Content Calendar and Ad Copilot overview feature lists, status pills, hold chips, sample sections), the tests now assert that it is absent; that draft text is in git history.
 6. **Consumers moved.** `content-file-check` reads the published site (`siteFromBuild`, from a production build); the Noto subset covers `content/v52/pages/*.json`; the hero Roboto subset reads `home.json`. The 404 document keeps its own chrome copy, and `tests/unit/cp2-scope.test.ts` holds it equal to the site chrome.
 
-7. **`scoped.css` bundled.** `public/v52/scoped.css` (71 KB, unhashed, revalidated on every visit) is now `app/styles/v52-scoped.css`, imported last in `app/[locale]/layout.tsx`: Next serves it hashed, minified (11.8 → 10.4 KB gzip) and immutable. The layout also imports the home screen's CSS module just before it, so the bundled order is exactly the old one (the three existing chunks keep their hashes, and the scoped rules sit where the old link was, after them). The standalone 404 document inlines the same rules first, where it used to link the file.
+7. **`scoped.css` bundled.** `public/v52/scoped.css` (71 KB, unhashed, revalidated on every visit) became `app/styles/v52-scoped.css` (since split and pruned by R12, below), imported last in `app/[locale]/layout.tsx`: Next serves it hashed, minified (11.8 → 10.4 KB gzip) and immutable. The layout also imports the home screen's CSS module just before it, so the bundled order is exactly the old one (the three existing chunks keep their hashes, and the scoped rules sit where the old link was, after them). The standalone 404 document inlines the same rules first, where it used to link the file.
 
 Copy changes are now edits to `content/v52/pages/*.json` (README, "Changing copy, routes or chrome").
 
-**Not done:** splitting `v52-scoped.css` per family into component stylesheets, and pruning rules no page uses. Both change CSS rather than move it, so they need their own visual review (R12).
+## R12: v5.2 CSS pruned and split
+
+`app/styles/v52-scoped.css` (72.8 KB, 628 rules, loaded on all 1,387 pages) is now two sheets:
+
+- **`app/styles/v52-chrome.css`**: tokens, base, buttons, header, dropdowns, mobile menu, sticky bar, footer, the `.legacy-main` offset, reduced-motion and print rules, and every rule the chrome and the page bodies share. The layout imports it where `v52-scoped.css` was. The standalone 404 inlines only this sheet (`v52ChromeCss`), since it has the chrome but no page body.
+- **`app/styles/v52-pages.css`**: rules that only match inside a `.v52-page` body. Each route that renders `V52Screen` imports it as its first import, so it follows the layout sheets and precedes the route's own sheets (diagrams, examples), as `v52-scoped.css` did. Only those 17 route files load it; the other ~1,260 pages (knowledge hub, events, case studies, platform, industries…) no longer download it.
+
+**How the split and prune were decided.** A one-off Playwright pass loaded all 120 v5.2 pages and two of every other page type per locale, plus the 404 (222 pages), at 390 px and 1280 px, in three states each (default; mobile menu or desktop dropdown open; scrolled to the bottom). For every selector it recorded whether anything matched it, and where: inside `.v52-chrome`, inside `.v52-page`, or elsewhere. Dynamic pseudo-classes and pseudo-elements (`:hover`, `:focus-visible`, `:target`, `::before`…) were stripped before matching, so a hover rule counts as used when its element exists.
+
+- **Pruned:** 266 rules and 287 selectors that matched nothing. Every class or id they name is either absent from the v5.2 sources (draft ribbons, TBC tags, waitlist dialog, pricing plans, scan results mock-up, dashboards, `legal-page` / `service-detail-page` / `finish-page` / `new-pages-scoped` scopes from before R9) or belongs to content no page renders (pending-note `.tbc` chips, `.concept-chip`, `.tagwrap` and `.sample`, which the public pass strips). The two forms render fixed markup, and the JS-toggled states (`is-open`, `is-scrolled`, `is-visible`, `is-collapsed`, `is-shown`, `data-menu-open`) are kept.
+- **Split:** a rule that matched inside the chrome (or outside both, like `.legacy-main`) went to `v52-chrome.css`; a rule that matched only inside page bodies went to `v52-pages.css`. Each file keeps the original rule order.
+
+**Proof.** The same pass recorded every element's full computed style (and `::before`, `::after`, `::marker`, `::placeholder`) on all 222 pages × 2 viewports × 3 states, before and after, on `next build` output: no element differs (1,332 page states). Two runs of the old build were identical first, so the comparison has no noise. The pass ran with reduced motion and did not hover or focus anything; the split keeps each sheet's rule order, and only the relative order of a chrome rule and a page rule changed, which the default-state comparison covers for every property they set.
+
+| | Before | After |
+|---|---|---|
+| v5.2 CSS on a v5.2 page | 72.8 KB (12.2 KB gzip) | 17.0 + 25.3 KB (4.0 + 4.8 KB gzip) |
+| v5.2 CSS on any other page | 72.8 KB (12.2 KB gzip) | 17.0 KB (4.0 KB gzip) |
+
+**Guard.** `tests/unit/r12-css.test.ts` fails when a selector in either sheet names a class or id the v5.2 sources (content trees, components, `lib/v52`) never produce, so a rule cannot outlive its markup; it also checks the import placement above and that the 404 inlines the current chrome sheet. Both sheets are edited directly; nothing generates them.
 
 ## Copy flagged during migration (not changed: rule 1)
 

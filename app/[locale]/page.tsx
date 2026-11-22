@@ -1,3 +1,4 @@
+import "@/app/styles/v52-pages.css";
 import type { Metadata } from "next";
 import { isLocale } from "@/lib/i18n";
 import { Shell } from "@/components/shell/Shell";

@@ -15,8 +15,8 @@ export const localeSheetNames = ${JSON.stringify(localeSheetNames)} as const;
 export const prefixlessSheetNames = ${JSON.stringify(prefixlessSheetNames)} as const;
 export const localeSheetsCss = ${JSON.stringify(readSheets(localeSheetNames))};
 export const prefixlessSheetsCss = ${JSON.stringify(readSheets(prefixlessSheetNames))};
-// The v5.2 rules (app/styles/v52-scoped.css). The 404 document loaded them first, before the other sheets.
-export const v52ScopedCss = ${JSON.stringify(readSheets(["v52-scoped.css"]))};
+// The v5.2 shared rules (app/styles/v52-chrome.css): the 404 has the chrome but no v5.2 page body. Inlined first, before the other sheets.
+export const v52ChromeCss = ${JSON.stringify(readSheets(["v52-chrome.css"]))};
 `;
 
 const target = join(root, "lib/v52/not-found-styles.ts");

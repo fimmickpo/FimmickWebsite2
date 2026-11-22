@@ -5,7 +5,7 @@ import { notFoundCss } from "@/components/shell/not-found-css";
 import { notFoundChrome } from "@/lib/v52/not-found-chrome";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
 import { applyLocaleNav, localeSwitchNav, chromeAria } from "@/lib/v52/locale-switch";
-import { localeSheetsCss, prefixlessSheetsCss, v52ScopedCss } from "@/lib/v52/not-found-styles";
+import { localeSheetsCss, prefixlessSheetsCss, v52ChromeCss } from "@/lib/v52/not-found-styles";
 
 const LOCALES = ["en", "zh-hant", "zh-hans"] as const;
 const HTML_LANG: Record<Locale, string> = { en: "en", "zh-hant": "zh-Hant-HK", "zh-hans": "zh-Hans" };
@@ -112,6 +112,6 @@ export function notFoundDocument(pathname: string) {
     : `<main id="main" class="nf legacy-main">${fallback}${prefixlessBody()}</main>`;
   const noto = locale && locale !== "en" ? `<link rel="stylesheet" href="/fonts/noto-sans-tc.css"/>` : "";
   // The v5.2 rules come first, where the 404 used to link /v52/scoped.css (now bundled for the app).
-  const css = `${v52ScopedCss}\n${locale ? localeSheetsCss : prefixlessSheetsCss}\n${locale ? notFoundCss : ""}\n${FALLBACK_CSS}`;
+  const css = `${v52ChromeCss}\n${locale ? localeSheetsCss : prefixlessSheetsCss}\n${locale ? notFoundCss : ""}\n${FALLBACK_CSS}`;
   return `<!DOCTYPE html><html lang="${HTML_LANG[shell]}"><head><meta http-equiv="Content-Security-Policy" content="${SCRIPT_POLICY}"/><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>${escapeText(titleFor(pathname, locale))}</title><meta name="robots" content="noindex, nofollow"/>${noto}<style>${css}</style><script>${JS_CLASS}</script></head><body><div class="v52-chrome">${header}</div>${main}<div class="v52-chrome">${chrome.footer}</div><script>${TRACK_404}</script><script>${MENU}</script></body></html>`;
 }

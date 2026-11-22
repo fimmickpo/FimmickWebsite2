@@ -11,11 +11,13 @@ import "../styles/shell.css";
 import "../styles/pages.css";
 import "../styles/editorial.css";
 import "../styles/award.css";
-// The v5.2 page and chrome rules (formerly the unhashed, separately loaded /v52/scoped.css), bundled last
-// so they keep their place in the cascade: after every other sheet, including the home screen's CSS module,
-// which is imported here first for that reason (the scoped rules used to load after it and win ties).
+// The v5.2 shared rules (tokens, buttons, header, menu, sticky bar, footer), bundled last so they keep their
+// place in the cascade: after every other sheet, including the home screen's CSS module, which is imported
+// here first for that reason (the v5.2 rules load after it and win ties). The v5.2 page-body rules
+// (v52-pages.css) are imported first by each route that renders V52Screen, so they follow these and come
+// before that route's own sheets.
 import "@/components/v52/Pages.module.css";
-import "../styles/v52-scoped.css";
+import "../styles/v52-chrome.css";
 import { fontVariables } from "../fonts";
 import { Gtm } from "@/components/analytics/Gtm";
 import { ClickTracker } from "@/components/analytics/ClickTracker";
