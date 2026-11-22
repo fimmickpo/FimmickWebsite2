@@ -27,6 +27,7 @@ const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&qu
 /**
  * options.hrefs: extra allowed href patterns (RegExp[]) on top of DEFAULT_HREFS.
  * options.slots: slot names a pre-pass may mark with <div data-slot="name"></div>; each becomes { slot }.
+ * options.drop: attributes deliberately not carried over (the chrome's inline onclick handlers).
  */
 export function makeTreeParser(family, allowed, options = {}) {
   const hrefs = [...DEFAULT_HREFS, ...(options.hrefs ?? [])];
@@ -98,7 +99,7 @@ export function makeTreeParser(family, allowed, options = {}) {
     if (!rule.classes.includes(cls)) fail(where, `<${el} class="${cls}"> is not in the vocabulary`);
     if (cls) node.cls = cls;
     for (const [k, v] of Object.entries(attrs)) {
-      if (k === "class" || k === "data-static") continue;
+      if (k === "class" || k === "data-static" || (options.drop ?? []).includes(k)) continue;
       if (!rule.attrs.includes(k)) fail(where, `attribute ${k} on <${el}> is not in the vocabulary`);
       if (el === "a" && k === "href") {
         const label = deepText(raw.c).replace(/\s+/g, " ").trim();

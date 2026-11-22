@@ -107,7 +107,7 @@ export function ChromeBehavior() {
       }
     };
     const setMenu = (open: boolean, focusOpener = false) => {
-      // The catalog's inline onclick adds is-open before this runs, so the state is read from aria-expanded.
+      // The previous state is read from aria-expanded (the chrome has no inline handlers since R9).
       const wasOpen = ham?.getAttribute("aria-expanded") === "true";
       menu?.classList.toggle("is-open", open);
       ham?.setAttribute("aria-expanded", String(open));
@@ -131,10 +131,8 @@ export function ChromeBehavior() {
     window.addEventListener("resize", onResize);
     cleanups.push(() => window.removeEventListener("resize", onResize));
     menu?.querySelectorAll<HTMLButtonElement>("button.mm-row").forEach((row) => {
-      // The catalog markup carries an inline toggle for the same click. Two toggles cancel out and
-      // the section never opens, so this listener is the only one once the page is hydrated.
-      row.removeAttribute("onclick");
-      row.onclick = null;
+      // The only toggle for this click: the catalog's inline onclick toggles were dropped in R9
+      // (components/v52/LocaleChrome.tsx), so two toggles can no longer cancel out.
       const onClick = () => {
         const group = row.parentElement;
         if (!group) return;

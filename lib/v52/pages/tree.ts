@@ -3,7 +3,7 @@
  * by scripts/v52/content-tree.mjs over a closed per-family vocabulary; rendered by
  * components/v52/pages/ContentTree.tsx. FAQ blocks and booking links are typed data.
  */
-export type TreeElement = "section" | "div" | "article" | "h1" | "h2" | "h3" | "p" | "span" | "ul" | "ol" | "li" | "a" | "b" | "strong" | "em" | "button" | "label" | "input" | "i" | "br" | "canvas" | "video" | "svg" | "path";
+export type TreeElement = "section" | "div" | "article" | "h1" | "h2" | "h3" | "p" | "span" | "ul" | "ol" | "li" | "a" | "b" | "strong" | "em" | "button" | "label" | "input" | "i" | "br" | "canvas" | "video" | "svg" | "path" | "header" | "footer" | "nav" | "img" | "small";
 
 export type TreeFaq = { faq: { q: string; a: string }[] };
 
