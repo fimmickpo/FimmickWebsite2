@@ -71,6 +71,27 @@ Copy changes are now edits to `content/v52/pages/*.json` (README, "Changing copy
 
 **Guard.** `tests/unit/r12-css.test.ts` fails when a selector in either sheet names a class or id the v5.2 sources (content trees, components, `lib/v52`) never produce, so a rule cannot outlive its markup; it also checks the import placement above and that the 404 inlines the current chrome sheet. Both sheets are edited directly; nothing generates them.
 
+### CSS inlined, font preload (R12 lab performance)
+
+`next.config.ts` sets `experimental.inlineCss`: each prerendered page carries its route's bundled CSS as one `<style data-precedence="next" data-href="…">` in `<head>`, in the same order the `<link>`s had, instead of 4–7 render-blocking stylesheet requests. The only stylesheet link left is the locked `/hero-c2.css` on the home page.
+
+Lighthouse 13.5 mobile, medians of 3 runs on a production build of this branch:
+
+| Page | LCP, real throttling (DevTools), links → inline | FCP, simulated, links → inline | LCP, simulated, links → inline |
+|---|---|---|---|
+| /en/products/geo | 2,159 → 1,001 ms | 1,230 → 965 ms | 3,054 → 2,848 ms |
+| /en | 2,162 → 1,802 ms | 1,219 → 1,071 ms | 2,588 → 2,439 ms |
+| /zh-hant/products/geo | 2,327 → 1,124 ms | 1,229 → 960 ms | 2,513 → 2,387 ms |
+| /en/platform | 2,317 → 1,255 ms | 1,217 → 956 ms | 3,030 → 2,913 ms |
+
+With real throttling, LCP now lands on the first paint on the detail pages. The simulated LCP stays near 2.4–2.9 s because Lighthouse's simulation counts every request that starts before LCP, and Next's own runtime chunks (about 180 KB, low priority, non-blocking) start before it; the observed (unthrottled) LCP is about 140 ms after the first byte. The CI Lighthouse gate on `/en` reads a median of 96 (baseline 94).
+
+**Cost.** The HTML of a detail page grows from about 15 KB to 60 KB gzip, because Next also carries the CSS in the RSC payload. A first view downloads about 9 KB more in total, with one round trip fewer; a repeat view no longer reuses cached CSS files. Client navigations reuse the layout segment's CSS within a session.
+
+**Fonts.** Roboto, the Latin face and the LCP font on English pages, was already preloaded (`next/font/local` emits `<link rel="preload" as="font">`), and it starts with the document. Noto Sans TC is not preloaded on purpose: it is ten range subsets of 15–130 KB with `font-display: swap`, and with real throttling the zh-Hant LCP lands on the first paint, so a preload would only take bandwidth from the page.
+
+**Checks.** The R12 computed-style pass (222 pages × 2 viewports × 3 states) differs from the linked build only in the position of Next's route announcer in `<body>` and, once, in the zh-Hans home hero's canvas and video size, which `hero-c2.js` measures at run time (three reruns gave the original value). `tests/e2e/perf.spec.ts` 8.2.3 and `scripts/award-2/bytes.mjs` count inline CSS as well as links. If `style-src` is ever enforced, the inline `<style>` needs a hash, as the scripts have (R10).
+
 ## Copy flagged during migration (not changed: rule 1)
 
 - `cases/{property,education,food-and-beverage,hospitality}` (en): the note under the booking CTA still reads "Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting." The CTA now opens the on-site booking form (audit fix 2), so this note needs an approved rewrite (in `content/v52/pages/cases.json` once the family is retired).

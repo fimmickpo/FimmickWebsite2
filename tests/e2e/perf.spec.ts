@@ -124,8 +124,10 @@ test("8.2.3 shared CSS stays bounded; neither home nor services loads the retire
   const sheets = async (route: string) => {
     const html = await (await request.get(route)).text();
     const hrefs = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
-    let raw = 0;
-    let text = "";
+    // experimental.inlineCss: the route's bundled CSS is one <style data-href> in <head>, not links.
+    const inline = [...html.matchAll(/<style[^>]*\bdata-href="[^"]*"[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
+    let raw = Buffer.byteLength(inline);
+    let text = inline;
     for (const href of hrefs) {
       const body = await (await request.get(href)).body();
       raw += body.length;
@@ -136,6 +138,7 @@ test("8.2.3 shared CSS stays bounded; neither home nor services loads the retire
   // The cinematic sheet's own hero rule (a shared keep-all rule names .cine-hero__body, so match the block).
   const cinematic = /\.cine-hero\{/;
   const services = await sheets("/en/services");
+  expect(services.raw).toBeGreaterThan(20 * 1024);
   // Scoped v5.2 CSS is shared (about 70 KB) plus the existing site sheets.
   expect(Math.round(services.raw / 1024)).toBeLessThanOrEqual(160);
   expect(services.text).not.toMatch(cinematic);

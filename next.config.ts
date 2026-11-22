@@ -93,6 +93,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
     globalNotFound: true,
+    // Inline each route's bundled CSS as one <style> in <head> instead of render-blocking <link>s
+    // (R12). With real mobile throttling, LCP on the v5.2 detail pages fell from about 2.2 s to
+    // 1.0–1.3 s. The cost: HTML is larger (the CSS also rides in the RSC payload) and the CSS is no
+    // longer cached separately. style-src allows 'unsafe-inline' (report-only), so this needs no hash.
+    inlineCss: true,
   },
   images: {
     formats: ["image/avif", "image/webp"],
