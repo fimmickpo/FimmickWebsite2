@@ -11,6 +11,11 @@ import "../styles/shell.css";
 import "../styles/pages.css";
 import "../styles/editorial.css";
 import "../styles/award.css";
+// The v5.2 page and chrome rules (formerly the unhashed, separately loaded /v52/scoped.css), bundled last
+// so they keep their place in the cascade: after every other sheet, including the home screen's CSS module,
+// which is imported here first for that reason (the scoped rules used to load after it and win ties).
+import "@/components/v52/Pages.module.css";
+import "../styles/v52-scoped.css";
 import { fontVariables } from "../fonts";
 import { Gtm } from "@/components/analytics/Gtm";
 import { ClickTracker } from "@/components/analytics/ClickTracker";
@@ -56,8 +61,6 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={localeMeta[locale].htmlLang} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        {/* eslint-disable-next-line @next/next/no-css-tags */}
-        <link rel="stylesheet" href="/v52/scoped.css" />
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         {locale !== "en" ? (
           // Noto's unicode-range sheet stays off the English bundle (the 50 KB services budget). It only

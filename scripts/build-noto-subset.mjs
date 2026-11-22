@@ -67,7 +67,6 @@ export function siteCharacters() {
     ...walk(join(root, "lib"), (n) => /\.(ts|tsx|json)$/.test(n)),
     ...walk(join(root, "components"), (n) => /\.tsx?$/.test(n)),
     ...walk(join(root, "app"), (n) => /\.(tsx?|css)$/.test(n)),
-    join(root, "public/v52/scoped.css"),
     join(root, "public/hero-c2.js"),
   ]);
   for (const ch of symbols) pages.add(ch);

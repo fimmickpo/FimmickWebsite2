@@ -17,7 +17,7 @@ function visible(html: string) {
 }
 
 describe("scan overflow stays outside the hero", () => {
-  const css = readFileSync("public/v52/scoped.css", "utf8");
+  const css = readFileSync("app/styles/v52-scoped.css", "utf8");
   const scanRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((rule) => rule[1].includes("scan-page") && /white-space:\s*normal/.test(rule[2]));
 
   it("wraps only the non-hero secondary link and its label", () => {
@@ -94,7 +94,7 @@ describe("visible locale 404 document", () => {
     expect(html).toContain('<a class="btn" href="/en">');
     expect(html).toContain('<em class="accent">find that page</em>');
     expect(html).toContain('class="nf__record"');
-    expect(readFileSync("public/v52/scoped.css", "utf8")).not.toContain("nf-lang");
+    expect(readFileSync("app/styles/v52-scoped.css", "utf8")).not.toContain("nf-lang");
     const prefixless = notFoundDocument("/x");
     expect(prefixless).toContain('class="btn-row"');
     expect(prefixless).toContain("English home");

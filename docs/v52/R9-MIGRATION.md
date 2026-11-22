@@ -46,7 +46,11 @@ The catalog bodies and chrome were retired once every family had rendered from t
 5. **Copy assertions kept.** The tests that asserted approved copy against the catalog bodies (t839, t979u, t1112, t1113, wave-a, v52, booking, scan-lead, llms, meta-descriptions, cp2-scope) now assert it against the published output (`tests/helpers/published.ts`). Where the catalog held draft text the public pass never published (the Content Calendar and Ad Copilot overview feature lists, status pills, hold chips, sample sections), the tests now assert that it is absent; that draft text is in git history.
 6. **Consumers moved.** `content-file-check` reads the published site (`siteFromBuild`, from a production build); the Noto subset covers `content/v52/pages/*.json`; the hero Roboto subset reads `home.json`. The 404 document keeps its own chrome copy, and `tests/unit/cp2-scope.test.ts` holds it equal to the site chrome.
 
+7. **`scoped.css` bundled.** `public/v52/scoped.css` (71 KB, unhashed, revalidated on every visit) is now `app/styles/v52-scoped.css`, imported last in `app/[locale]/layout.tsx`: Next serves it hashed, minified (11.8 → 10.4 KB gzip) and immutable. The layout also imports the home screen's CSS module just before it, so the bundled order is exactly the old one (the three existing chunks keep their hashes, and the scoped rules sit where the old link was, after them). The standalone 404 document inlines the same rules first, where it used to link the file.
+
 Copy changes are now edits to `content/v52/pages/*.json` (README, "Changing copy, routes or chrome").
+
+**Not done:** splitting `v52-scoped.css` per family into component stylesheets, and pruning rules no page uses. Both change CSS rather than move it, so they need their own visual review (R12).
 
 ## Copy flagged during migration (not changed: rule 1)
 
