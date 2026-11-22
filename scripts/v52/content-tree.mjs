@@ -3,7 +3,7 @@
  * HTML → content-tree parser over a closed vocabulary. Each family passes its own vocabulary:
  *   { element: { classes: [allowed class strings, or null for none], attrs: [allowed attributes] } }
  * Anything outside it stops the run. Attribute names are stored as: class → cls, aria-label → label,
- * aria-labelledby → labelledby, the rest unchanged; data-static (meaningless) is dropped.
+ * aria-labelledby → labelledby, data-source-file → sourceFile, the rest unchanged; data-static (meaningless) is dropped.
  * Two parts are lifted into typed data:
  *   - FAQ blocks (<div class="faq"> of <details class="faq-item"><summary/><p/></details>) → { faq: [{ q, a }] };
  *   - booking links (the business mailto with the booking label) → { book: true }: the public render pass
@@ -13,11 +13,15 @@
  */
 const MAILTO = "mailto:business@fimmick.com";
 const BOOKING_LABELS = new Set(["Book a 20-minute call", "預約 20 分鐘諮詢", "预约 20 分钟咨询"]);
-const ATTR_KEY = { class: "cls", "aria-label": "label", "aria-labelledby": "labelledby" };
+const ATTR_KEY = { class: "cls", "aria-label": "label", "aria-labelledby": "labelledby", "data-source-file": "sourceFile" };
+/** Links every family accepts: on-site paths and the business mailto. Families may allow more (options.hrefs). */
+const DEFAULT_HREFS = [/^\//, /^mailto:business@fimmick\.com$/];
 
 const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
 
-export function makeTreeParser(family, allowed) {
+/** options.hrefs: extra allowed href patterns (RegExp[]) on top of DEFAULT_HREFS. */
+export function makeTreeParser(family, allowed, options = {}) {
+  const hrefs = [...DEFAULT_HREFS, ...(options.hrefs ?? [])];
   const fail = (where, message) => {
     throw new Error(`extract-${family} ${where}: ${message}`);
   };
@@ -79,7 +83,7 @@ export function makeTreeParser(family, allowed) {
       if (el === "a" && k === "href") {
         const label = textOf(where, raw.c).replace(/\s+/g, " ").trim();
         if (v === MAILTO && BOOKING_LABELS.has(label)) node.book = true;
-        else if (v.startsWith("/") || v === MAILTO) node.href = v;
+        else if (hrefs.some((re) => re.test(v))) node.href = v;
         else fail(where, `unexpected link ${v}`);
       } else node[ATTR_KEY[k] ?? k] = v;
     }
@@ -91,15 +95,21 @@ export function makeTreeParser(family, allowed) {
   return (where, html) => parseTree(where, html).map((n) => toContent(where, n));
 }
 
-/** Shared CLI: extract every `${prefix}/*` page (en, zh-Hant, zh-Hans override) and write or --check. */
-export async function runFamily({ family, prefix, parse, outPath, catalogPath, check }) {
+/**
+ * Shared CLI: extract every `${prefix}/*` page, or the listed top-level `ids`, in en, zh-Hant and the
+ * zh-Hans override when the catalog has one; then write the JSON or --check it.
+ */
+export async function runFamily({ family, prefix, ids, parse, outPath, catalogPath, check }) {
   const { readFileSync, writeFileSync, mkdirSync } = await import("node:fs");
   const { dirname } = await import("node:path");
   const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
   const data = {};
-  for (const [id, page] of Object.entries(catalog.pages)) {
-    if (!id.startsWith(`${prefix}/`)) continue;
-    const slug = id.slice(prefix.length + 1);
+  const entries = ids ? ids.map((id) => [id, catalog.pages[id] ?? fail(id)]) : Object.entries(catalog.pages).filter(([id]) => id.startsWith(`${prefix}/`));
+  function fail(id) {
+    throw new Error(`extract-${family}: ${id} is not in the catalog`);
+  }
+  for (const [id, page] of entries) {
+    const slug = ids ? id : id.slice(prefix.length + 1);
     data[slug] = {};
     for (const locale of ["en", "zh-hant"]) data[slug][locale] = parse(`${id} ${locale}`, page[locale].main);
     if (catalog.hans[id]) data[slug]["zh-hans"] = parse(`${id} zh-hans`, catalog.hans[id].main);

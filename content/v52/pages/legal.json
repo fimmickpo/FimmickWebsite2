@@ -1,0 +1,1908 @@
+{
+  "privacy": {
+    "en": [
+      {
+        "el": "div",
+        "cls": "legal-wrap",
+        "c": [
+          {
+            "el": "article",
+            "sourceFile": "en_privacy.legal-body.txt",
+            "id": "legal-body",
+            "lang": "en",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "Privacy Policy"
+                ]
+              },
+              {
+                "el": "h1",
+                "c": [
+                  "Privacy Policy"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Last updated: November 2026"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "This Privacy Policy describes how Fimmick Limited (FIMMICK) handles personal data in connection with the FIMMICK website, FIMMICK services, and the FIMMICK Content Calendar application. You do not need an account, and you do not need to log in, to read this policy."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "1. Information We Collect"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "We collect information you provide directly, such as your name, email address, company name, and phone number when you fill out a contact form, subscribe to our newsletter, or request a demo. We also collect technical data automatically through cookies and similar technologies, including IP address, browser type, pages visited, and time spent on our site."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "2. How We Use Your Information"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "We use your information to respond to your enquiries, provide our services, send marketing communications (with your consent), improve our website and platform, and comply with legal obligations. We do not sell your personal data to third parties."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "3. Cookies and Tracking"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Our website uses cookies and similar tracking technologies to enhance your browsing experience, analyse site traffic, and understand where our visitors come from. You can control cookie preferences through your browser settings. For more details, see our Cookies Policy."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/en/cookies",
+                    "c": [
+                      "Cookies Policy"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "4. Data Sharing and Third Parties"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "We may share your information with trusted service providers who help us operate our website and business (such as email delivery services and analytics providers). These providers are contractually obligated to protect your data and only use it for the specific services we have engaged them for. Meta Platform Data is processed by Supabase (database hosting, Singapore) and Vercel (application hosting, Singapore), solely to operate FIMMICK Content Calendar. When you choose to generate an AI monthly report, aggregated insights and short excerpts of your own post captions are sent to OpenRouter, which uses a Google Gemini model to produce the report. Comments are not sent to any AI provider. We do not sell Meta Platform Data or use it for advertising."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "5. Data Retention"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "We retain your personal data for as long as necessary to fulfil the purposes described in this policy, or as required by law. When your data is no longer needed, we securely delete or anonymise it. Retention periods for Meta Platform Data are set out in section 7.5."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "6. Your Rights"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Depending on your jurisdiction, you may have the right to access, correct, delete, or restrict the processing of your personal data. You may also have the right to data portability and to withdraw consent. To exercise any of these rights, contact us at  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " . How to request deletion of Meta Platform Data is set out in section 7.6 and on the Data Deletion page."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/en/data-deletion",
+                    "c": [
+                      "Data Deletion"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7. Meta Platform Data (Facebook and Instagram)"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK Content Calendar is an application operated by Fimmick Limited. If you connect a Facebook Page or an Instagram account to FIMMICK Content Calendar and grant permissions, Meta provides FIMMICK with data under the permissions you approve. You do not need an account on this website, and you do not need to log in, to read this section."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.1 What we receive from Meta"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Depending on the permissions you grant, FIMMICK may receive the following from Meta: Facebook Page and Instagram account information, post content, insights, and comments."
+                ]
+              },
+              {
+                "el": "ul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "Facebook Page information and Instagram account information"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Post content"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Insights"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Comments"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.2 Permissions used"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK Content Calendar uses the Meta permissions listed below."
+                ]
+              },
+              {
+                "el": "ul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "pages_show_list: Facebook Page information, including the list of Pages you manage."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "pages_read_engagement: post content on those Facebook Pages."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "pages_manage_posts: access used to publish and manage posts on a Page when you authorise publication."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "read_insights: insights for the Facebook Page."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "instagram_basic: Instagram account information."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "instagram_content_publish: access used to publish posts to Instagram when you authorise publication."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "instagram_manage_comments: comments on Instagram content."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "instagram_manage_insights: insights for the Instagram account."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "business_management: business-management access you grant when you connect a Facebook Page or Instagram account. We use this permission only to access the Facebook Pages and Instagram accounts in a business portfolio that you choose to connect. We do not receive or store other business-portfolio data through it."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.3 How we use Meta Platform Data"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK uses Meta Platform Data to operate FIMMICK Content Calendar. The product publishes posts to Facebook and Instagram on your behalf when you authorise that publication. FIMMICK also uses the Facebook Page information, Instagram account information, post content, insights, and comments that Meta provides, so that you can view that information in FIMMICK Content Calendar. We also use insights and post captions to generate an optional AI monthly report when you request one. We do not use Meta Platform Data for any other purpose."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.4 Where and how Meta Platform Data is stored"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Meta Platform Data is stored in a database hosted by Supabase in Singapore and processed by servers hosted by Vercel in Singapore. Access tokens are stored encrypted."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.5 How long Meta Platform Data is kept"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "We keep Meta Platform Data only for as long as you use FIMMICK Content Calendar and it is needed to provide the service. Access tokens are stored encrypted and deleted when you disconnect the account or request deletion. Comments are deleted when you disconnect the account. Page and account information and insights are kept while you use the service and deleted when you request deletion. Database backups are kept for 7 days and then deleted automatically. We complete deletion requests within 30 days."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.6 How to request deletion"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "You may request deletion of Meta Platform Data held by Fimmick Limited. The instructions are on the Data Deletion page. The contact for those deletion requests is  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " . We complete deletion requests within 30 days. Requests made through Facebook's data deletion flow are processed automatically. The address  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  "  is the published contact for general privacy questions in this policy."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/en/data-deletion",
+                    "c": [
+                      "Data Deletion"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "8. Contact Us"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "If you have questions about this Privacy Policy or our data practices, please contact us at  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  "  or write to Fimmick Limited, Hong Kong (HQ). The separate contact for Meta Platform Data deletion requests is  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " , as stated in section 7.6."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/en/contact",
+                    "c": [
+                      "Contact page"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "div",
+        "cls": "legal-wrap",
+        "c": [
+          {
+            "el": "article",
+            "sourceFile": "zh-hant_privacy.legal-body.txt",
+            "id": "legal-body",
+            "lang": "zh-Hant",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "隱私政策"
+                ]
+              },
+              {
+                "el": "h1",
+                "c": [
+                  "隱私政策"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "最後更新：2026 年 11 月"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "本隱私政策說明 Fimmick Limited（FIMMICK）如何處理與 FIMMICK 網站、FIMMICK 服務，以及 FIMMICK Content Calendar 應用程式有關的個人資料。你無需建立帳戶，亦無需登入，即可閱讀本政策。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "1. 我們收集的資訊"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "當你填寫聯絡表格、訂閱電子報或要求示範時，我們會收集你直接提供的資訊，例如姓名、電郵地址、公司名稱及電話號碼。我們亦會透過 Cookie 及類似技術自動收集技術資料，包括 IP 位址、瀏覽器類型、曾瀏覽的頁面，以及在網站停留的時間。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "2. 我們如何使用你的資訊"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "我們使用你的資訊回應查詢、提供服務、在取得你同意後發送市場推廣通訊、改善我們的網站及平台，以及履行法律責任。我們不會向第三方出售你的個人資料。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "3. Cookie 與追蹤"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "本網站使用 Cookie 及類似追蹤技術，以改善瀏覽體驗、分析網站流量，並了解訪客來源。你可以在瀏覽器設定中管理 Cookie 偏好。詳情請參閱我們的 Cookie 政策。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hant/cookies",
+                    "c": [
+                      "Cookie 政策"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "4. 資料分享與第三方"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "我們可能與協助我們營運網站及業務的受信任服務供應商分享你的資訊（例如電郵發送服務及分析服務供應商）。該等供應商受合約約束，須保護你的資料，且只可將資料用於我們所委託的特定服務。第 7 節所述的 Meta 平台資料會否與任何服務供應商分享，以及該供應商的身分，均為待確認。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "5. 資料保留"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "我們會在達成本政策所述目的所需的期間，或法律要求的期間，保留你的個人資料。當不再需要該等資料時，我們會安全地刪除或將其匿名化。Meta 平台資料的保留期為待確認。請參閱第 7.5 節。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "6. 你的權利"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "視乎你所在的司法管轄區，你可能有權查閱、更正、刪除或限制處理你的個人資料，亦可能享有資料可攜權及撤回同意的權利。如欲行使上述權利，請聯絡  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " 。如何要求刪除 Meta 平台資料，載於第 7.6 節及資料刪除頁。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hant/data-deletion",
+                    "c": [
+                      "資料刪除"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7. Meta 平台資料（Facebook 與 Instagram）"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK Content Calendar 是由 Fimmick Limited 營運的應用程式。如果你把 Facebook 專頁或 Instagram 帳戶連接至 FIMMICK Content Calendar 並授予權限，Meta 會按你批准的權限向 FIMMICK 提供資料。閱讀本節無需在本網站建立帳戶，亦無需登入。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.1 我們從 Meta 接收的資料"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "視乎你授予的權限，FIMMICK 可能從 Meta 接收以下資料：Facebook 專頁及 Instagram 帳戶資訊、帖文內容、洞察資料（insights），以及留言（comments）。"
+                ]
+              },
+              {
+                "el": "ul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "Facebook 專頁資訊及 Instagram 帳戶資訊"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "帖文內容"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "洞察資料（insights）"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "留言（comments）"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.2 使用的權限"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK Content Calendar 使用下列 Meta 權限。若某項權限可能返回第 7.1 節所列類別以外的資料，該等額外資料會標明為待確認。"
+                ]
+              },
+              {
+                "el": "ul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "pages_show_list：Facebook 專頁資訊，包括你所管理的專頁清單。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "pages_read_engagement：該等 Facebook 專頁上的帖文內容。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "pages_manage_posts：在你授權發佈時，用於在專頁發佈及管理帖文的權限。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "read_insights：Facebook 專頁的洞察資料。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "instagram_basic：Instagram 帳戶資訊。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "instagram_content_publish：在你授權發佈時，用於在 Instagram 發佈帖文的權限。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "instagram_manage_comments：Instagram 內容上的留言。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "instagram_manage_insights：Instagram 帳戶的洞察資料。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "business_management：你在連接 Facebook 專頁或 Instagram 帳戶時授予的業務管理權限。此權限下，除 Facebook 專頁資訊、Instagram 帳戶資訊、帖文內容、洞察資料及留言以外的資料，為待確認。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.3 我們如何使用 Meta 平台資料"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK 使用 Meta 平台資料以營運 FIMMICK Content Calendar。在你授權發佈時，本產品會代表你在 Facebook 及 Instagram 發佈帖文。FIMMICK 亦會使用 Meta 提供的 Facebook 專頁資訊、Instagram 帳戶資訊、帖文內容、洞察資料及留言，以便你在 FIMMICK Content Calendar 內查看該等資訊。除本節所述用途以外的任何用途，均為待確認。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.4 Meta 平台資料的存放位置及方式"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Meta 平台資料的存放位置、存放該等資料的供應商，以及存放方式，均為待確認。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.5 Meta 平台資料的保留期"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Meta 平台資料的保留期為待確認。由於該期限尚未確認，本政策沒有為該等資料列明日數、月數或年數。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.6 如何要求刪除"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "你可以要求刪除 Fimmick Limited 持有的 Meta 平台資料。說明載於資料刪除頁。該等刪除要求的聯絡方式為  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " 。Fimmick Limited 完成刪除要求所需的時間為待確認。 ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  "  是本政策就一般隱私查詢公布的聯絡方式。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hant/data-deletion",
+                    "c": [
+                      "資料刪除"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "8. 聯絡我們"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "如對本隱私政策或我們的資料處理方式有疑問，請聯絡  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " ，或致函 Fimmick Limited（香港總部）。Meta 平台資料刪除要求的另行聯絡方式為  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " ，見第 7.6 節。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hant/contact",
+                    "c": [
+                      "聯絡頁"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "en": [
+      {
+        "el": "div",
+        "cls": "legal-wrap",
+        "c": [
+          {
+            "el": "article",
+            "sourceFile": "en_terms.legal-body.txt",
+            "id": "legal-body",
+            "lang": "en",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "Terms & Conditions"
+                ]
+              },
+              {
+                "el": "h1",
+                "c": [
+                  "Terms & Conditions"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Last updated: November 2026"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "These Terms & Conditions are issued by Fimmick Limited (FIMMICK). You do not need an account, and you do not need to log in, to read them."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "1. Acceptance of Terms"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "By accessing or using the FIMMICK website (fimmick.com), the FIMMICK AI Agent Platform, FIMMICK Content Calendar, or any of our services, you agree to be bound by these Terms & Conditions with Fimmick Limited. If you do not agree, please do not use our services."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/en",
+                    "c": [
+                      "fimmick.com"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "2. Services Description"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK provides AI business transformation services, including but not limited to AI consulting, digital marketing, data analytics, CRM solutions, marketing automation, and access to the FIMMICK AI Agent Platform. Specific service terms may be set out in separate agreements with clients."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "3. Publishing to Facebook and Instagram"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "If you use FIMMICK Content Calendar, the product publishes posts to Facebook and Instagram on your behalf, with your authorisation. Fimmick Limited publishes a post only when you have authorised that publication, and only to a Facebook Page or Instagram account you have connected. You are responsible for the content of posts you ask FIMMICK to publish, and for having the authority to publish that content on the Page or account you select."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "4. Intellectual Property"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "All content on this website, including text, graphics, logos, images, software, and the FIMMICK brand name, is the intellectual property of Fimmick Limited or its licensors and is protected by applicable copyright and trademark laws. You may not reproduce, distribute, or create derivative works without our prior written consent."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "5. Use of Our Platform"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "When using the FIMMICK AI Agent Platform, you agree not to upload malicious code, attempt to gain unauthorised access, use the platform for illegal purposes, or violate any applicable laws. We reserve the right to suspend or terminate access for any violation."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "6. Limitation of Liability"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK provides its services on an as-is basis. To the fullest extent permitted by law, we disclaim all warranties and shall not be liable for any indirect, incidental, or consequential damages arising from the use of our website or services. Our total liability is limited to the amount paid by you for the relevant services in the preceding 12 months."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7. Third-Party Links"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Our website may contain links to third-party websites. We are not responsible for the content, policies, or practices of these external sites. Accessing them is at your own risk."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "8. Governing Law"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "These Terms & Conditions are governed by the laws of the Hong Kong Special Administrative Region. Any disputes shall be subject to the exclusive jurisdiction of the courts of Hong Kong."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "9. Changes to Terms"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "We may update these Terms from time to time. Continued use of our services after changes constitutes acceptance of the updated Terms. We will notify clients of material changes via email or platform notice."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "10. Contact"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "For questions about these Terms, contact us at  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  "  or write to Fimmick Limited."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/en/contact",
+                    "c": [
+                      "Contact page"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "div",
+        "cls": "legal-wrap",
+        "c": [
+          {
+            "el": "article",
+            "sourceFile": "zh-hant_terms.legal-body.txt",
+            "id": "legal-body",
+            "lang": "zh-Hant",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "條款及細則"
+                ]
+              },
+              {
+                "el": "h1",
+                "c": [
+                  "條款及細則"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "最後更新：2026 年 11 月"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "本條款及細則由 Fimmick Limited（FIMMICK）發出。你無需建立帳戶，亦無需登入，即可閱讀。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "1. 接受條款"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "當你存取或使用 FIMMICK 網站（fimmick.com）、FIMMICK AI Agent Platform、FIMMICK Content Calendar，或我們的任何服務，即表示你同意受你與 Fimmick Limited 之間的本條款及細則約束。如你不同意，請勿使用我們的服務。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hant",
+                    "c": [
+                      "fimmick.com"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "2. 服務說明"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK 提供人工智能業務轉型服務，包括但不限於人工智能顧問、數位行銷、資料分析、CRM 方案、行銷自動化，以及 FIMMICK AI Agent Platform 的使用權。具體服務條款可能載於與客戶另行簽訂的協議。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "3. 在 Facebook 及 Instagram 發佈內容"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "如你使用 FIMMICK Content Calendar，本產品會在你授權的情況下，代表你在 Facebook 及 Instagram 發佈帖文。只有在你已授權該次發佈，且僅限於你已連接的 Facebook 專頁或 Instagram 帳戶時，Fimmick Limited 才會發佈帖文。你須對要求 FIMMICK 發佈的帖文內容負責，並須擁有在所選專頁或帳戶發佈該內容的權限。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "4. 知識產權"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "本網站的所有內容，包括文字、圖像、標誌、圖片、軟體，以及 FIMMICK 品牌名稱，均為 Fimmick Limited 或其授權人的知識產權，並受適用的版權及商標法律保護。未經我們事先書面同意，你不得複製、分發或創作衍生作品。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "5. 使用我們的平台"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "使用 FIMMICK AI Agent Platform 時，你同意不會上傳惡意程式碼、試圖取得未獲授權的存取、將平台用於非法目的，或違反任何適用法律。我們保留權利，可就任何違反暫停或終止存取。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "6. 責任限制"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK 按其現況提供服務。在法律允許的最大範圍內，我們拒絕一切保證，且不對因使用我們的網站或服務而產生的任何間接、附帶或相應而生的損害承擔責任。我們的總法律責任以你就相關服務於先前 12 個月內已支付的金額為限。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7. 第三方連結"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "本網站可能包含指向第三方網站的連結。我們不對該等外部網站的內容、政策或做法負責。你自行承擔存取該等網站的風險。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "8. 適用法律"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "本條款及細則受香港特別行政區法律管轄。任何爭議均受香港法院的專屬司法管轄。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "9. 條款變更"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "我們可能不時更新本條款。你在變更後繼續使用我們的服務，即表示接受更新後的條款。如有重大變更，我們會以電郵或平台通知告知客戶。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "10. 聯絡"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "如對本條款有疑問，請聯絡  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " ，或致函 Fimmick Limited。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hant/contact",
+                    "c": [
+                      "聯絡頁"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cookies": {
+    "en": [
+      {
+        "el": "div",
+        "cls": "legal-wrap",
+        "c": [
+          {
+            "el": "article",
+            "sourceFile": "en_cookies.legal-body.txt",
+            "id": "legal-body",
+            "lang": "en",
+            "c": [
+              {
+                "el": "div",
+                "c": [
+                  {
+                    "el": "section",
+                    "c": [
+                      {
+                        "el": "div",
+                        "c": [
+                          {
+                            "el": "div",
+                            "c": [
+                              {
+                                "el": "p",
+                                "c": [
+                                  "Cookies"
+                                ]
+                              },
+                              {
+                                "el": "h1",
+                                "c": [
+                                  "Cookies"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  "Last updated: May 2026"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "div"
+                      },
+                      {
+                        "el": "div"
+                      }
+                    ]
+                  },
+                  {
+                    "el": "section",
+                    "c": [
+                      {
+                        "el": "div",
+                        "c": [
+                          {
+                            "el": "div",
+                            "c": [
+                              {
+                                "el": "h2",
+                                "c": [
+                                  "1. What Are Cookies"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  "Cookies are small text files placed on your device when you visit a website. They help websites remember your preferences, understand how you use the site, and improve your experience. Cookies may be \"session\" (deleted when you close your browser) or \"persistent\" (remain until they expire or are deleted)."
+                                ]
+                              },
+                              {
+                                "el": "h2",
+                                "c": [
+                                  "2. Types of Cookies We Use"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  {
+                                    "el": "strong",
+                                    "c": [
+                                      "Essential Cookies:"
+                                    ]
+                                  },
+                                  " Required for the website to function properly, such as maintaining your session and remembering your language preference. These cannot be disabled."
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  {
+                                    "el": "strong",
+                                    "c": [
+                                      "Analytics Cookies:"
+                                    ]
+                                  },
+                                  " Help us understand how visitors interact with our website by collecting information about pages visited, time on site, and traffic sources. We use Google Analytics for this purpose."
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  {
+                                    "el": "strong",
+                                    "c": [
+                                      "Functional Cookies:"
+                                    ]
+                                  },
+                                  " Remember choices you make (such as your language) to provide enhanced features and a more personalised experience."
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  {
+                                    "el": "strong",
+                                    "c": [
+                                      "Marketing Cookies:"
+                                    ]
+                                  },
+                                  " Used to deliver relevant advertisements and measure campaign effectiveness. These may be set by our advertising partners."
+                                ]
+                              },
+                              {
+                                "el": "h2",
+                                "c": [
+                                  "3. Third-Party Cookies"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  "Some cookies are placed by third-party services we use, including Google Analytics, Google Tag Manager, and social media platforms. These third parties may use cookies to collect information about your online activities across different websites."
+                                ]
+                              },
+                              {
+                                "el": "h2",
+                                "c": [
+                                  "4. Managing Cookies"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  "You can control and manage cookies through your browser settings. Most browsers allow you to block or delete cookies, but doing so may affect the functionality of this and other websites. To learn more about managing cookies, visit your browser's help documentation or  ",
+                                  {
+                                    "el": "a",
+                                    "href": "https://www.aboutcookies.org",
+                                    "c": [
+                                      "aboutcookies.org"
+                                    ]
+                                  },
+                                  " ."
+                                ]
+                              },
+                              {
+                                "el": "h2",
+                                "c": [
+                                  "5. Updates to This Policy"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  "We may update this Cookies Policy from time to time. Changes will be posted on this page with an updated revision date. We encourage you to review this page periodically."
+                                ]
+                              },
+                              {
+                                "el": "h2",
+                                "c": [
+                                  "6. Contact Us"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  "For questions about our use of cookies, contact us at info@fimmick.com. See our full  ",
+                                  {
+                                    "el": "a",
+                                    "href": "/en/privacy",
+                                    "c": [
+                                      "Privacy Policy"
+                                    ]
+                                  },
+                                  "  for more information on how we handle your data."
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "div",
+        "cls": "legal-wrap",
+        "c": [
+          {
+            "el": "article",
+            "sourceFile": "zh-hant_cookies.legal-body.txt",
+            "id": "legal-body",
+            "lang": "en",
+            "c": [
+              {
+                "el": "div",
+                "c": [
+                  {
+                    "el": "section",
+                    "c": [
+                      {
+                        "el": "div",
+                        "c": [
+                          {
+                            "el": "div",
+                            "c": [
+                              {
+                                "el": "p",
+                                "lang": "zh-Hant",
+                                "c": [
+                                  "Cookie 政策"
+                                ]
+                              },
+                              {
+                                "el": "h1",
+                                "lang": "zh-Hant",
+                                "c": [
+                                  "Cookie 政策"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  "Last updated: May 2026"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "div"
+                      },
+                      {
+                        "el": "div"
+                      }
+                    ]
+                  },
+                  {
+                    "el": "section",
+                    "c": [
+                      {
+                        "el": "div",
+                        "c": [
+                          {
+                            "el": "div",
+                            "c": [
+                              {
+                                "el": "h2",
+                                "c": [
+                                  "1. What Are Cookies"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  "Cookies are small text files placed on your device when you visit a website. They help websites remember your preferences, understand how you use the site, and improve your experience. Cookies may be \"session\" (deleted when you close your browser) or \"persistent\" (remain until they expire or are deleted)."
+                                ]
+                              },
+                              {
+                                "el": "h2",
+                                "c": [
+                                  "2. Types of Cookies We Use"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  {
+                                    "el": "strong",
+                                    "c": [
+                                      "Essential Cookies:"
+                                    ]
+                                  },
+                                  " Required for the website to function properly, such as maintaining your session and remembering your language preference. These cannot be disabled."
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  {
+                                    "el": "strong",
+                                    "c": [
+                                      "Analytics Cookies:"
+                                    ]
+                                  },
+                                  " Help us understand how visitors interact with our website by collecting information about pages visited, time on site, and traffic sources. We use Google Analytics for this purpose."
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  {
+                                    "el": "strong",
+                                    "c": [
+                                      "Functional Cookies:"
+                                    ]
+                                  },
+                                  " Remember choices you make (such as your language) to provide enhanced features and a more personalised experience."
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  {
+                                    "el": "strong",
+                                    "c": [
+                                      "Marketing Cookies:"
+                                    ]
+                                  },
+                                  " Used to deliver relevant advertisements and measure campaign effectiveness. These may be set by our advertising partners."
+                                ]
+                              },
+                              {
+                                "el": "h2",
+                                "c": [
+                                  "3. Third-Party Cookies"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  "Some cookies are placed by third-party services we use, including Google Analytics, Google Tag Manager, and social media platforms. These third parties may use cookies to collect information about your online activities across different websites."
+                                ]
+                              },
+                              {
+                                "el": "h2",
+                                "c": [
+                                  "4. Managing Cookies"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  "You can control and manage cookies through your browser settings. Most browsers allow you to block or delete cookies, but doing so may affect the functionality of this and other websites. To learn more about managing cookies, visit your browser's help documentation or  ",
+                                  {
+                                    "el": "a",
+                                    "href": "https://www.aboutcookies.org",
+                                    "c": [
+                                      "aboutcookies.org"
+                                    ]
+                                  },
+                                  " ."
+                                ]
+                              },
+                              {
+                                "el": "h2",
+                                "c": [
+                                  "5. Updates to This Policy"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  "We may update this Cookies Policy from time to time. Changes will be posted on this page with an updated revision date. We encourage you to review this page periodically."
+                                ]
+                              },
+                              {
+                                "el": "h2",
+                                "c": [
+                                  "6. Contact Us"
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "c": [
+                                  "For questions about our use of cookies, contact us at info@fimmick.com. See our full  ",
+                                  {
+                                    "el": "a",
+                                    "href": "/zh-hant/privacy",
+                                    "c": [
+                                      "Privacy Policy"
+                                    ]
+                                  },
+                                  "  for more information on how we handle your data."
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "data-deletion": {
+    "en": [
+      {
+        "el": "div",
+        "cls": "legal-wrap",
+        "c": [
+          {
+            "el": "article",
+            "sourceFile": "en_data-deletion.legal-body.txt",
+            "id": "legal-body",
+            "lang": "en",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "Data Deletion"
+                ]
+              },
+              {
+                "el": "h1",
+                "c": [
+                  "Data Deletion"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Last updated: November 2026"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "This page explains how to ask Fimmick Limited (FIMMICK) to delete Meta Platform Data that FIMMICK receives when you connect Facebook or Instagram to FIMMICK Content Calendar. You can read these instructions without logging in and without creating an account. Meta Platform Data means the Facebook Page information, Instagram account information, post content, insights, and comments described in the Privacy Policy."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "1. Remove the application's access on Meta"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "You can remove FIMMICK Content Calendar's access in your Facebook account settings and in your Instagram account settings. Meta sets the menu names, and those names may change, so this page does not name a specific menu path. Removing that access stops further collection through the connection you remove. Removing access does not, by itself, confirm that Fimmick Limited has deleted Meta Platform Data it already holds. Disconnecting an account inside FIMMICK Content Calendar deletes its access token and the comments we stored for it. To delete everything else, submit a deletion request below or use Facebook's data deletion option, which we process automatically."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "2. Ask Fimmick Limited to delete data it holds"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "The contact for a request to delete Meta Platform Data held by Fimmick Limited is  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " . This page does not confirm a postal address for deletion requests, a web form, or an in-product control. Please include the Facebook Page name or Instagram username, the email you use with FIMMICK, and the confirmation code from Facebook if you have one. We delete the data within 30 days of your request."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "3. What this page can confirm about storage"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Meta Platform Data is stored in a database hosted by Supabase in Singapore; backups expire automatically within 7 days."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "4. Privacy Policy"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "The Privacy Policy explains what FIMMICK receives from Meta, how that data is used, and which points remain unconfirmed."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/en/privacy",
+                    "c": [
+                      "Privacy Policy"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "div",
+        "cls": "legal-wrap",
+        "c": [
+          {
+            "el": "article",
+            "sourceFile": "zh-hant_data-deletion.legal-body.txt",
+            "id": "legal-body",
+            "lang": "zh-Hant",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "資料刪除"
+                ]
+              },
+              {
+                "el": "h1",
+                "c": [
+                  "資料刪除"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "最後更新：2026 年 11 月"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "本頁說明如何要求 Fimmick Limited（FIMMICK）刪除你把 Facebook 或 Instagram 連接至 FIMMICK Content Calendar 時，FIMMICK 所接收的 Meta 平台資料。你無需登入，亦無需建立帳戶，即可閱讀本說明。Meta 平台資料指隱私政策所述的 Facebook 專頁資訊、Instagram 帳戶資訊、帖文內容、洞察資料及留言。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "1. 在 Meta 移除應用程式的存取"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "你可以在 Facebook 帳戶設定及 Instagram 帳戶設定中，移除 FIMMICK Content Calendar 的存取。選單名稱由 Meta 設定，並可能變更，因此本頁不列出特定選單路徑。移除該存取後，FIMMICK 不會再透過你所移除的連接進一步收集資料。移除存取本身，並不確認 Fimmick Limited 已刪除其已經持有的 Meta 平台資料。中斷連接應用程式會否自動刪除已存放的副本，為待確認。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "2. 要求 Fimmick Limited 刪除其持有的資料"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "如要求 Fimmick Limited 刪除其持有的 Meta 平台資料，聯絡方式為  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " 。本頁沒有確認刪除要求的郵寄地址、線上表格，或產品內的控制項。要求必須包含的內容，包括需要提供哪個 Facebook 專頁、Instagram 帳戶或用戶身分，為待確認。Fimmick Limited 刪除該等資料所需的時間為待確認。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "3. 本頁可以確認的存放事項"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Meta 平台資料的存放位置及存放供應商為待確認。由於該等事實尚未確認，本頁不描述針對特定供應商的刪除方法。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "4. 隱私政策"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "隱私政策說明 FIMMICK 從 Meta 接收甚麼資料、如何使用該等資料，以及哪些事項尚未在本政策中寫明。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hant/privacy",
+                    "c": [
+                      "隱私政策"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "div",
+        "cls": "legal-wrap",
+        "c": [
+          {
+            "el": "article",
+            "sourceFile": "en_data-deletion.legal-body.txt",
+            "id": "legal-body",
+            "lang": "en",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "Data Deletion"
+                ]
+              },
+              {
+                "el": "h1",
+                "c": [
+                  "Data Deletion"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Last updated: November 2026"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "This page explains how to ask Fimmick Limited (FIMMICK) to delete Meta Platform Data that FIMMICK receives when you connect Facebook or Instagram to FIMMICK Content Calendar. You can read these instructions without logging in and without creating an account. Meta Platform Data means the Facebook Page information, Instagram account information, post content, insights, and comments described in the Privacy Policy."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "1. Remove the application's access on Meta"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "You can remove FIMMICK Content Calendar's access in your Facebook account settings and in your Instagram account settings. Meta sets the menu names, and those names may change, so this page does not name a specific menu path. Removing that access stops further collection through the connection you remove. Removing access does not, by itself, confirm that Fimmick Limited has deleted Meta Platform Data it already holds. Disconnecting an account inside FIMMICK Content Calendar deletes its access token and the comments we stored for it. To delete everything else, submit a deletion request below or use Facebook's data deletion option, which we process automatically."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "2. Ask Fimmick Limited to delete data it holds"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "The contact for a request to delete Meta Platform Data held by Fimmick Limited is  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " . This page does not confirm a postal address for deletion requests, a web form, or an in-product control. Please include the Facebook Page name or Instagram username, the email you use with FIMMICK, and the confirmation code from Facebook if you have one. We delete the data within 30 days of your request."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "3. What this page can confirm about storage"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Meta Platform Data is stored in a database hosted by Supabase in Singapore; backups expire automatically within 7 days."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "4. Privacy Policy"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "The Privacy Policy explains what FIMMICK receives from Meta, how that data is used, and which points remain unconfirmed."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hans/privacy",
+                    "c": [
+                      "Privacy Policy"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

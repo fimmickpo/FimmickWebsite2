@@ -47,6 +47,7 @@ function renderNode(node: TreeNode, locale: Locale, key: number): ReactNode {
   if (node.label) props["aria-label"] = node.label;
   if (node.labelledby) props["aria-labelledby"] = node.labelledby;
   if (node.lang) props.lang = node.lang;
+  if (node.sourceFile) props["data-source-file"] = node.sourceFile;
   if (node.style) props.style = styleObject(node.style);
   if (node.el === "a") props.href = node.book ? `/${locale}/contact#book` : node.href!;
   return createElement(node.el, props, ...(node.c ? renderNodes(node.c, locale) : []));

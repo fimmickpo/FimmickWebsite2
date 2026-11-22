@@ -17,6 +17,8 @@ export type TreeElementNode = {
   /** aria-labelledby */
   labelledby?: string;
   lang?: string;
+  /** data-source-file (provenance of a legal body) */
+  sourceFile?: string;
   /** Inline style declarations, as in the approved HTML (e.g. "margin-left:12px"). */
   style?: string;
   /** On-site path or mailto (links only). */
