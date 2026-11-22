@@ -35,9 +35,18 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const check = process.argv.includes("--check");
   const problems = [];
   const removed = new Set();
+  const read = (page) => {
+    try {
+      return readFileSync(join(dir, page), "utf8");
+    } catch (error) {
+      problems.push(`${page}: ${error.code ?? error.message}`);
+      return null;
+    }
+  };
   for (const page of PAGES) {
     const file = join(dir, page);
-    const html = readFileSync(file, "utf8");
+    const html = read(page);
+    if (html === null) continue;
     if (check) {
       if (siteRobotoHints(html).length) problems.push(`${page} still preloads the site Roboto`);
     } else {
@@ -45,7 +54,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       writeFileSync(file, withoutSiteRobotoHint(html));
     }
   }
-  for (const page of KEEPS) if (siteRobotoHints(readFileSync(join(dir, page), "utf8")).length !== 1) problems.push(`${page} should keep one site Roboto preload`);
+  for (const page of KEEPS) {
+    const html = read(page);
+    if (html !== null && siteRobotoHints(html).length !== 1) problems.push(`${page} should keep one site Roboto preload`);
+  }
   if (!check) for (const page of PAGES) if (!removed.has(page)) problems.push(`${page} had no site Roboto preload to remove`);
   if (problems.length) {
     // The write step never fails a deploy: a hint left in place only costs the old load order. CI's --check
