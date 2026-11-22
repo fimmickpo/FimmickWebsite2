@@ -14,6 +14,7 @@ import { solutionDetail } from "@/lib/v52/pages/solutions";
 import { legalDetail } from "@/lib/v52/pages/legal";
 import { hubDetail } from "@/lib/v52/pages/hubs";
 import { formPageDetail } from "@/lib/v52/pages/forms";
+import { homeDetail } from "@/lib/v52/pages/home";
 import { ScanLeadForm } from "@/components/v52/forms/ScanLeadForm";
 import { BookingForm } from "@/components/v52/forms/BookingForm";
 import { treeFaqItems } from "@/lib/v52/pages/tree";
@@ -22,6 +23,7 @@ import { ProductDetail } from "@/components/v52/pages/ProductDetail";
 import { faqJsonLd, faqJsonLdFromItems, serviceJsonLd } from "@/lib/v52/structured-data";
 import { hasV52ShareImage } from "@/lib/og-v52";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
+import { homePosterPass } from "@/lib/v52/public-pass.mjs";
 
 const sectionZh: Record<string, string> = {
   products: "產品",
@@ -55,23 +57,11 @@ export function v52Metadata(locale: Locale, id: string): Metadata {
 }
 
 const HERO_WOFF2 = "/assets/hero/Roboto-VariableFont_wdth,wght.woff2";
-const HERO_DESKTOP_POSTER = ' poster="assets/hero/poster-desktop-en.png"';
-// The catalog's PNG posters are served as WebP (audit fix 5: 629 KB → 213 KB desktop, 226 KB → 89 KB
-// mobile; SSIM 0.998 against the PNG). The PNGs stay as the masters.
-const HERO_RESPONSIVE_POSTER =
-  ' data-poster-desktop="assets/hero/poster-desktop-en.webp" data-poster-mobile="assets/hero/poster-mobile-zh.webp"';
-
-function homePosterDataAttributes(html: string): string {
-  const count = html.split(HERO_DESKTOP_POSTER).length - 1;
-  if (count !== 1) throw new Error(`home hero desktop poster attribute count ${count}`);
-  return html.replace(HERO_DESKTOP_POSTER, HERO_RESPONSIVE_POSTER);
-}
-
 /** Renders one locked v5.2 page body. The route shell supplies the nav and footer. */
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
   const body = presentPublicHtml(doc.main, locale);
-  const main = id === "home" ? homePosterDataAttributes(body) : body;
+  const main = id === "home" ? homePosterPass(body) : body;
   const crumbs = v52Crumbs(locale, id, doc.title);
   const serviceContent = serviceDetail(id, locale);
   const caseContent = caseDetail(id, locale);
@@ -80,7 +70,8 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const legalContent = legalDetail(id, locale);
   const hubContent = hubDetail(id, locale);
   const formContent = formPageDetail(id, locale);
-  const tree = productContent ?? solutionContent ?? legalContent ?? hubContent ?? formContent;
+  const homeContent = homeDetail(id, locale);
+  const tree = productContent ?? solutionContent ?? legalContent ?? hubContent ?? formContent ?? homeContent;
   const meta = v52MetaDoc(locale, id);
   const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);
   const faq = tree ? faqJsonLdFromItems(locale, v52Route(id), treeFaqItems(tree)) : faqJsonLd(locale, v52Route(id), main);
@@ -129,6 +120,10 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
       ) : hubContent ? (
         <div className={id === "products" ? "v52-products" : undefined}>
           <ContentTree content={hubContent} locale={locale} />
+        </div>
+      ) : homeContent ? (
+        <div className={styles.screen}>
+          <ContentTree content={homeContent} locale={locale} />
         </div>
       ) : formContent ? (
         <div>

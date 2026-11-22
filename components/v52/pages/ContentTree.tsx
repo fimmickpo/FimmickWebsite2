@@ -19,9 +19,9 @@ function renderNodes(nodes: TreeNode[], locale: Locale, slots: Slots): ReactNode
 }
 
 /** HTML attribute names React spells differently. */
-const REACT_NAME: Record<string, string> = { tabindex: "tabIndex", for: "htmlFor" };
+const REACT_NAME: Record<string, string> = { tabindex: "tabIndex", for: "htmlFor", playsinline: "playsInline", "stroke-width": "strokeWidth" };
 /** Boolean attributes: present in the approved HTML means on (React writes them back as name=""). */
-const BOOLEAN = new Set(["disabled", "hidden", "checked", "required"]);
+const BOOLEAN = new Set(["disabled", "hidden", "checked", "required", "muted", "playsinline"]);
 
 /** "margin-left:12px" → { marginLeft: "12px" } (React writes it back as the same declaration). */
 function styleObject(style: string): CSSProperties {

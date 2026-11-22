@@ -1,0 +1,4943 @@
+{
+  "home": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "hero c2-hero",
+        "id": "c2-hero",
+        "labelledby": "c2-h1",
+        "attrs": {
+          "tabindex": "-1",
+          "data-lang": "en"
+        },
+        "c": [
+          {
+            "el": "canvas",
+            "id": "c2-field",
+            "attrs": {
+              "aria-hidden": "true"
+            }
+          },
+          {
+            "el": "span",
+            "cls": "c2-circle",
+            "id": "c2-circle",
+            "attrs": {
+              "aria-hidden": "true"
+            }
+          },
+          {
+            "el": "video",
+            "cls": "c2-video",
+            "attrs": {
+              "muted": "",
+              "playsinline": "",
+              "preload": "none",
+              "data-poster-desktop": "assets/hero/poster-desktop-en.webp",
+              "data-poster-mobile": "assets/hero/poster-mobile-zh.webp",
+              "aria-hidden": "true",
+              "tabindex": "-1",
+              "data-desktop": "assets/hero/c2-movie_bg000_1440x900.mp4",
+              "data-mobile": "assets/hero/c2-movie_bg000_390x844.mp4"
+            }
+          },
+          {
+            "el": "div",
+            "cls": "c2-copy",
+            "c": [
+              {
+                "el": "span",
+                "cls": "c2-rule",
+                "attrs": {
+                  "aria-hidden": "true"
+                }
+              },
+              {
+                "el": "h1",
+                "id": "c2-h1",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "c2-ai",
+                    "c": [
+                      "AI"
+                    ]
+                  },
+                  " Solutions",
+                  {
+                    "el": "br"
+                  },
+                  "for the AI Age"
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "c2-sub",
+                "c": [
+                  "AI prepares the work, your people decide."
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "c2-ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary c2-call",
+                    "id": "hero-cta",
+                    "book": true,
+                    "c": [
+                      "Book a 20-minute call",
+                      {
+                        "el": "svg",
+                        "attrs": {
+                          "viewBox": "0 0 24 24",
+                          "fill": "none",
+                          "stroke": "currentColor",
+                          "stroke-width": "2.2",
+                          "aria-hidden": "true"
+                        },
+                        "c": [
+                          {
+                            "el": "path",
+                            "attrs": {
+                              "d": "M5 12h14M13 6l6 6-6 6"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "c2-scan",
+                    "href": "/en/scan",
+                    "c": [
+                      "Scan your site for free"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "c2-disc",
+                "c": [
+                  "It measures readiness; it does not track AI mentions or guarantee citations."
+                ]
+              }
+            ]
+          },
+          {
+            "el": "p",
+            "cls": "c2-scene",
+            "attrs": {
+              "aria-hidden": "true"
+            }
+          },
+          {
+            "el": "div",
+            "cls": "c2-controls",
+            "role": "group",
+            "label": "Intro animation controls",
+            "attrs": {
+              "hidden": ""
+            },
+            "c": [
+              {
+                "el": "button",
+                "cls": "c2-pause",
+                "attrs": {
+                  "type": "button"
+                },
+                "c": [
+                  "Pause animation"
+                ]
+              },
+              {
+                "el": "button",
+                "cls": "c2-skip",
+                "attrs": {
+                  "type": "button"
+                },
+                "c": [
+                  "Skip animation"
+                ]
+              }
+            ]
+          },
+          {
+            "el": "span",
+            "cls": "c2-scroll",
+            "attrs": {
+              "aria-hidden": "true"
+            },
+            "c": [
+              "↓"
+            ]
+          },
+          {
+            "el": "div",
+            "cls": "c2-ticks",
+            "attrs": {
+              "aria-hidden": "true"
+            },
+            "c": [
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "jobs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Three jobs that decide whether you win the customer"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "jobs-grid",
+                "c": [
+                  {
+                    "el": "article",
+                    "cls": "job",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "c": [
+                          "01"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "Be found by AI search."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "When a customer asks AI for a recommendation, your site needs to be ready. Our GEO (Generative Engine Optimisation) scan shows how prepared your site is to be found and recommended by AI search, and what to fix first. We pair GEO with SEO so your site is ready for AI search and for search engines."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "job",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "c": [
+                          "02"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "Produce on-brand content."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Research topics and draft on-brand posts in one place. Your team decides whether each post goes out."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "job",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "c": [
+                          "03"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "Help your team follow up enquiries."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "An unanswered enquiry is often a lost customer. Per client, we set up enquiry workflows and inbox reporting so your team can see which enquiries remain open."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "Products"
+                    ]
+                  },
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Products built for each job."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "cards c3",
+                "c": [
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "GEO"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products/geo",
+                            "lang": "en",
+                            "c": [
+                              "GEO / AI SEO ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "GEO + SEO, starting with our free GEO scan: a readiness result plus your top 3 fixes."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "WEB"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products/ai-website",
+                            "lang": "en",
+                            "c": [
+                              "AI Website / AI eCommerce Site ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Custom-built websites and online stores for your business, with AI modules where they fit."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "SL"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products/social-listening",
+                            "lang": "en",
+                            "c": [
+                              "AI Social Listening / Insight Discovery ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "A social listening platform we run for you. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections. "
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-hub",
+                    "c": [
+                      {
+                        "el": "p",
+                        "cls": "hub-label",
+                        "c": [
+                          "Core platform · AI agents prepare work for your team to review"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "AP"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products/aip",
+                            "lang": "en",
+                            "c": [
+                              "FIMMICK AI Platform ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "FIMMICK AI Platform is our core platform, where AI agents prepare research, drafts and reports for your team to review. Research topics and draft on-brand posts in one place. Your team decides whether each post goes out."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "CS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products/aip#creativemax",
+                            "lang": "en",
+                            "c": [
+                              "AI Content Studio ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "A visual-content workspace for campaign and product content: a free-layout canvas with layers and a timeline; quick edits (remove backgrounds, resize or expand, sharpen, remove objects, local edits); product scene sets; AI-assisted layout; image animation; brand quick-fill; and inspiration, asset and product libraries. Output as images or MP4 for your team to review."
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-sm",
+                        "book": true,
+                        "c": [
+                          "Book a 20-minute call"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          "On a 20-minute call, discuss the AI Content Studio editing and output your project needs."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "CRM"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products/crm-ops",
+                            "lang": "en",
+                            "c": [
+                              "AI CRM ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "A workspace interface for lead pipelines, customer lifecycle, tasks, review queues and reports."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "OPS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products/property-tools",
+                            "lang": "en",
+                            "c": [
+                              "AI Ops ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "An operations workspace interface for viewing work status, queues and human-review checkpoints."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "ADS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products#ai-ad-copilot",
+                            "lang": "en",
+                            "c": [
+                              "AI Ad Copilot ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "A copilot for paid-advertising workflows. Your team reviews each suggestion, then decides whether to use it; the tool does not automatically create, change or publish ads."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "CAL"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products#ai-content-calendar",
+                            "lang": "en",
+                            "c": [
+                              "AI Content Calendar ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "A content workspace with day, week and month views, draft boards and media filters for planning and reviewing your content."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "BUY"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products#ai-buyer-os",
+                            "lang": "en",
+                            "c": [
+                              "AI Buyer OS ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "For buying and merchandising teams. We propose starting with a Discovery Workshop, then prepare working documents with you: a decision brief, an information-needs outline and a review responsibility map. Your team decides what to do next."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "SME"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products#ai-sme-solution",
+                            "lang": "en",
+                            "c": [
+                              "AI SME Solution ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "For small and medium-sized businesses. We propose starting with a Discovery Workshop on one task you can describe clearly, then prepare working documents: a working brief, proposed steps and review criteria. These are not built-in modules, and nothing is assumed to be already connected."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "CR"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products#ai-creator-studio",
+                            "lang": "en",
+                            "c": [
+                              "AI Creator Studio ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "For creator and KOC programme work. We propose starting with a Discovery Workshop, then prepare working documents so every reviewer works from the same plan: a plan brief, a proposed review checklist and a responsibility outline. This is a service, separate from AI Content Studio."
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "industries",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "Solutions"
+                    ]
+                  },
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Who this is for"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Examples for different industries and teams."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "who-group",
+                "c": [
+                  {
+                    "el": "h3",
+                    "cls": "who-ghead",
+                    "c": [
+                      "By industry"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "who-grid who-grid-industry",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions/property",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "Property"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI Ops · AI CRM · GEO / AI SEO"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions#scenario-sme",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "SME"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI SME Solution"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions#scenario-ngo",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "NGO"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "GEO / AI SEO · AI Content Studio · FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions#scenario-professional",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "Professional services"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "GEO / AI SEO · AI Social Listening / Insight Discovery · FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions#scenario-education",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "Education"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "GEO / AI SEO · AI Content Studio · FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions#scenario-retail",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "Retail"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "GEO / AI SEO · AI Content Studio · AI CRM"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions#scenario-hospitality",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "Hospitality & tourism"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "GEO / AI SEO · AI Content Studio · FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions#scenario-fnb",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "F&B"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "GEO / AI SEO · AI Content Studio · AI Social Listening / Insight Discovery"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "who-group",
+                "c": [
+                  {
+                    "el": "h3",
+                    "cls": "who-ghead",
+                    "c": [
+                      "By team"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "who-grid who-grid-team",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions/management",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "Management teams"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI Transformation · AI Training & Enablement"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions#scenario-creators",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "Creator teams"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI Creator Studio"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions#scenario-performance",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "Performance marketers"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI Ad Copilot"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions#scenario-content",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "In-house content teams"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI Content Calendar · AI Content Studio · FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/en/solutions#scenario-buying",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "Buying and merchandising teams"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI Buyer OS"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/en/solutions",
+                    "c": [
+                      "See all scenarios →"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "Cases"
+                    ]
+                  },
+                  {
+                    "el": "h2",
+                    "c": [
+                      "How the work gets done."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "cards c3",
+                "c": [
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "Case 01 · Property"
+                                ]
+                              },
+                              {
+                                "el": "span",
+                                "cls": "ptag",
+                                "c": [
+                                  "AI Ops"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "How property teams use FIMMICK."
+                                ]
+                              },
+                              " At a Hong Kong property agency in early rollout, agents check every poster and social image before use. A Hong Kong property-management team sorts resident requests sooner in one enquiry workflow."
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "Anonymised client engagement."
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow case-link",
+                            "href": "/en/cases/property",
+                            "c": [
+                              "Read the case →"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "Case 02 · B2B"
+                                ]
+                              },
+                              {
+                                "el": "span",
+                                "cls": "ptag",
+                                "c": [
+                                  "GEO / AI SEO"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "A B2B industrial exporter."
+                                ]
+                              },
+                              " GEO (Generative Engine Optimisation) + SEO: a GEO scan as baseline, then technical fixes and structured product data, left the site better prepared to be found and recommended by AI search."
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "Anonymised client engagement."
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow case-link",
+                            "href": "/en/cases/b2b-exporter",
+                            "c": [
+                              "Read the case →"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "Case 20 · Food and beverage"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "A Hong Kong restaurant group."
+                                ]
+                              },
+                              " Review-reply drafts for each branch and a shared content calendar; each branch manager reviews every reply before it is sent."
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "Anonymised client engagement."
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow case-link",
+                            "href": "/en/cases/food-and-beverage",
+                            "c": [
+                              "Read the case →"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/en/cases",
+                    "c": [
+                      "See how we work →"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "partners",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "partners-head",
+                "c": [
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "eyebrow",
+                        "c": [
+                          "Partners"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "partners-line",
+                        "c": [
+                          "FIMMICK products, delivered with partners who know their sectors. "
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/en/partners",
+                    "c": [
+                      "Interested in bringing AI products to your customers? →"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "seminar",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sem-box",
+                "c": [
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "sem-label",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "eyebrow",
+                            "c": [
+                              "Seminars"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "tag tag-free",
+                            "c": [
+                              "Free"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Learn it live."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "style": "margin-top:8px;font-weight:300",
+                        "c": [
+                          "Free, practical seminars on AI search: an introduction to GEO, and GEO in Healthcare."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary btn-lg",
+                    "href": "/en/seminars",
+                    "c": [
+                      "Join a seminar"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Book a 20-minute call, or join a seminar."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Book a 20-minute call and we will recommend one job to start with. Or join a free, practical seminar on AI search: an introduction to GEO, and GEO in Healthcare.  "
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "Book a 20-minute call"
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary btn-ondark btn-lg",
+                    "href": "/en/seminars",
+                    "c": [
+                      "Join a seminar"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "hero c2-hero",
+        "id": "c2-hero",
+        "labelledby": "c2-h1",
+        "attrs": {
+          "tabindex": "-1",
+          "data-lang": "zh"
+        },
+        "c": [
+          {
+            "el": "canvas",
+            "id": "c2-field",
+            "attrs": {
+              "aria-hidden": "true"
+            }
+          },
+          {
+            "el": "span",
+            "cls": "c2-circle",
+            "id": "c2-circle",
+            "attrs": {
+              "aria-hidden": "true"
+            }
+          },
+          {
+            "el": "video",
+            "cls": "c2-video",
+            "attrs": {
+              "muted": "",
+              "playsinline": "",
+              "preload": "none",
+              "data-poster-desktop": "assets/hero/poster-desktop-en.webp",
+              "data-poster-mobile": "assets/hero/poster-mobile-zh.webp",
+              "aria-hidden": "true",
+              "tabindex": "-1",
+              "data-desktop": "assets/hero/c2-movie_bg000_1440x900.mp4",
+              "data-mobile": "assets/hero/c2-movie_bg000_390x844.mp4"
+            }
+          },
+          {
+            "el": "div",
+            "cls": "c2-copy",
+            "c": [
+              {
+                "el": "span",
+                "cls": "c2-rule",
+                "attrs": {
+                  "aria-hidden": "true"
+                }
+              },
+              {
+                "el": "h1",
+                "id": "c2-h1",
+                "c": [
+                  "為 ",
+                  {
+                    "el": "span",
+                    "cls": "c2-ai",
+                    "c": [
+                      "AI"
+                    ]
+                  },
+                  " 時代而設的",
+                  {
+                    "el": "br"
+                  },
+                  "AI 方案"
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "c2-sub",
+                "c": [
+                  "AI 負責準備，決定權在您的團隊。"
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "c2-ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary c2-call",
+                    "id": "hero-cta",
+                    "book": true,
+                    "c": [
+                      "預約 20 分鐘諮詢",
+                      {
+                        "el": "svg",
+                        "attrs": {
+                          "viewBox": "0 0 24 24",
+                          "fill": "none",
+                          "stroke": "currentColor",
+                          "stroke-width": "2.2",
+                          "aria-hidden": "true"
+                        },
+                        "c": [
+                          {
+                            "el": "path",
+                            "attrs": {
+                              "d": "M5 12h14M13 6l6 6-6 6"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "c2-scan",
+                    "href": "/zh-hant/scan",
+                    "c": [
+                      "免費體檢您的網站"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "c2-disc",
+                "c": [
+                  "體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                ]
+              }
+            ]
+          },
+          {
+            "el": "p",
+            "cls": "c2-scene",
+            "attrs": {
+              "aria-hidden": "true"
+            }
+          },
+          {
+            "el": "div",
+            "cls": "c2-controls",
+            "role": "group",
+            "label": "開場動畫控制",
+            "attrs": {
+              "hidden": ""
+            },
+            "c": [
+              {
+                "el": "button",
+                "cls": "c2-pause",
+                "attrs": {
+                  "type": "button"
+                },
+                "c": [
+                  "暫停動畫"
+                ]
+              },
+              {
+                "el": "button",
+                "cls": "c2-skip",
+                "attrs": {
+                  "type": "button"
+                },
+                "c": [
+                  "略過動畫"
+                ]
+              }
+            ]
+          },
+          {
+            "el": "span",
+            "cls": "c2-scroll",
+            "attrs": {
+              "aria-hidden": "true"
+            },
+            "c": [
+              "↓"
+            ]
+          },
+          {
+            "el": "div",
+            "cls": "c2-ticks",
+            "attrs": {
+              "aria-hidden": "true"
+            },
+            "c": [
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "jobs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "決定能否贏得客戶的三項工作"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "jobs-grid",
+                "c": [
+                  {
+                    "el": "article",
+                    "cls": "job",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "c": [
+                          "01"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "被 AI 搜尋找到。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "當客人向 AI 查詢推介，您的網站需要準備就緒。我們的 GEO（生成式引擎優化）體檢顯示網站是否準備就緒、能被 AI 搜尋找到並推薦，並列出應優先修正的項目。我們將 GEO 與 SEO 結合，讓網站同時為 AI 搜尋及搜尋引擎做好準備。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "job",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "c": [
+                          "02"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "製作符合品牌的內容。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "研究題目、起草符合品牌的 post，由您的團隊決定是否發出。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "job",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "c": [
+                          "03"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "協助團隊跟進查詢。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "未獲回覆的查詢，往往等同流失的客戶。我們按每位客戶設定查詢處理流程及收件匣報表，讓您的團隊清楚掌握尚未處理的查詢。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "產品"
+                    ]
+                  },
+                  {
+                    "el": "h2",
+                    "c": [
+                      "為每項工作而設的產品。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "cards c3",
+                "c": [
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "GEO"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products/geo",
+                            "lang": "en",
+                            "c": [
+                              "GEO / AI SEO ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "GEO + SEO，由免費的 GEO 體檢開始：就緒程度結果，並列出首三項修正。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "WEB"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products/ai-website",
+                            "lang": "en",
+                            "c": [
+                              "AI Website / AI eCommerce Site ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "為您的業務度身建置網站與網上商店，按需要加入 AI 模組。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "SL"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products/social-listening",
+                            "lang": "en",
+                            "c": [
+                              "AI Social Listening / Insight Discovery ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "由我們替您運作的社交聆聽平台。公開來源範圍按項目評估，並以許可、平台規則及已確認接駁為前提。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-hub",
+                    "c": [
+                      {
+                        "el": "p",
+                        "cls": "hub-label",
+                        "c": [
+                          "核心平台 · AI 代理為您的團隊準備待審閱的工作"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "AP"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products/aip",
+                            "lang": "en",
+                            "c": [
+                              "FIMMICK AI Platform ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "FIMMICK AI Platform 是我們的核心平台：AI 代理準備研究、草稿及報告，交您的團隊審閱。研究題目、起草符合品牌的 post，由您的團隊決定是否發出。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "CS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products/aip#creativemax",
+                            "lang": "en",
+                            "c": [
+                              "AI Content Studio ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "視覺內容工作空間，用於活動及產品內容：自由排版畫布配合圖層及時間軸；快速修圖（去背景、改尺寸或擴圖、銳化、移除物件、局部修改）；產品情境圖組；AI 輔助排版；圖片動畫；品牌快填；以及靈感庫、素材庫與產品庫。可輸出為圖片或 MP4，交您的團隊審閱。"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-sm",
+                        "book": true,
+                        "c": [
+                          "預約 20 分鐘諮詢"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          "透過 20 分鐘諮詢，商討項目所需的 AI Content Studio 編輯及輸出操作。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "CRM"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products/crm-ops",
+                            "lang": "en",
+                            "c": [
+                              "AI CRM ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "工作空間介面涵蓋商機流程、客戶生命週期、任務、待審工作及報表。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "OPS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products/property-tools",
+                            "lang": "en",
+                            "c": [
+                              "AI Ops ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "營運工作空間介面，供檢視工作狀態、佇列及人工審閱關卡。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "ADS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products#ai-ad-copilot",
+                            "lang": "en",
+                            "c": [
+                              "AI Ad Copilot ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "協助付費廣告工作流程的 copilot。建議由您的團隊審閱，再決定是否採用；工具不會自動建立、更改或發布廣告。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "CAL"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products#ai-content-calendar",
+                            "lang": "en",
+                            "c": [
+                              "AI Content Calendar ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "內容工作空間提供日、週、月視圖、草稿看板及素材篩選，方便規劃與檢視內容。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "BUY"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products#ai-buyer-os",
+                            "lang": "en",
+                            "c": [
+                              "AI Buyer OS ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "為採購及商品團隊而設。我們建議先進行 Discovery Workshop，再與您一同準備工作文件：決策簡報、資訊需要大綱及審閱責任圖。下一步由您的團隊決定。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "SME"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products#ai-sme-solution",
+                            "lang": "en",
+                            "c": [
+                              "AI SME Solution ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "為中小企而設。我們建議先就一項您能清楚描述的工作進行 Discovery Workshop，再準備工作文件：工作簡報、擬議步驟及審閱準則。這並非內置模組，亦不假設已有任何接駁。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "CR"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products#ai-creator-studio",
+                            "lang": "en",
+                            "c": [
+                              "AI Creator Studio ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "處理創作者及 KOC 計劃工作。我們建議先進行 Discovery Workshop，再準備工作文件，讓每位審閱者按同一份計劃工作：計劃簡報、擬議審閱清單及責任大綱。此為服務，有別於 AI Content Studio。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "industries",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "方案"
+                    ]
+                  },
+                  {
+                    "el": "h2",
+                    "c": [
+                      "適用對象"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "不同行業與團隊的應用例子。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "who-group",
+                "c": [
+                  {
+                    "el": "h3",
+                    "cls": "who-ghead",
+                    "c": [
+                      "按行業"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "who-grid who-grid-industry",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions/property",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "地產"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI Ops · AI CRM · GEO / AI SEO"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions#scenario-sme",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "中小企"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI SME Solution"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions#scenario-ngo",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "非政府組織"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "GEO / AI SEO · AI Content Studio · FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions#scenario-professional",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "專業服務"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "GEO / AI SEO · AI Social Listening / Insight Discovery · FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions#scenario-education",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "教育"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "GEO / AI SEO · AI Content Studio · FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions#scenario-retail",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "零售"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "GEO / AI SEO · AI Content Studio · AI CRM"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions#scenario-hospitality",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "酒店旅遊"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "GEO / AI SEO · AI Content Studio · FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions#scenario-fnb",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "餐飲"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "GEO / AI SEO · AI Content Studio · AI Social Listening / Insight Discovery"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "who-group",
+                "c": [
+                  {
+                    "el": "h3",
+                    "cls": "who-ghead",
+                    "c": [
+                      "按團隊"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "who-grid who-grid-team",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions/management",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "管理層團隊"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI Transformation · AI Training & Enablement"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions#scenario-creators",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "Creator teams／創作者團隊"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI Creator Studio"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions#scenario-performance",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "Performance marketers／成效營銷團隊"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI Ad Copilot"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions#scenario-content",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "In-house content teams／內部內容團隊"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI Content Calendar · AI Content Studio · FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "who-card",
+                        "href": "/zh-hant/solutions#scenario-buying",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "who-t",
+                            "c": [
+                              "Buying and merchandising teams／採購及商品團隊"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "who-p",
+                            "c": [
+                              "AI Buyer OS"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/zh-hant/solutions",
+                    "c": [
+                      "查看全部情境 →"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "案例"
+                    ]
+                  },
+                  {
+                    "el": "h2",
+                    "c": [
+                      "工作如何完成。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "cards c3",
+                "c": [
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "Case 01 · Property"
+                                ]
+                              },
+                              {
+                                "el": "span",
+                                "cls": "ptag",
+                                "c": [
+                                  "AI Ops"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "地產團隊如何運用 FIMMICK。"
+                                ]
+                              },
+                              " 一家處於推行初期的香港地產代理，代理在使用前檢查每張海報及社交媒體圖片。一個香港物業管理團隊以單一查詢處理流程，更早完成住戶要求的分類處理。"
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "匿名客戶項目。"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow case-link",
+                            "href": "/zh-hant/cases/property",
+                            "c": [
+                              "閱讀案例 →"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "Case 02 · B2B"
+                                ]
+                              },
+                              {
+                                "el": "span",
+                                "cls": "ptag",
+                                "c": [
+                                  "GEO / AI SEO"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "一家 B2B 工業產品出口商。"
+                                ]
+                              },
+                              " GEO（生成式引擎優化）+ SEO：先以 GEO 體檢建立基線，再進行技術修正及加入結構化產品資料，令網站更有準備，能被 AI 搜尋找到並推薦。"
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "匿名客戶項目。"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow case-link",
+                            "href": "/zh-hant/cases/b2b-exporter",
+                            "c": [
+                              "閱讀案例 →"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "Case 20 · Food and beverage"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "一家香港餐飲集團。"
+                                ]
+                              },
+                              " 為各分店起草評論回覆並設共用內容日程；每則回覆均由分店經理審閱後才發出。"
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "匿名客戶項目。"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow case-link",
+                            "href": "/zh-hant/cases/food-and-beverage",
+                            "c": [
+                              "閱讀案例 →"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/zh-hant/cases",
+                    "c": [
+                      "了解我們的工作方式 →"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "partners",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "partners-head",
+                "c": [
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "eyebrow",
+                        "c": [
+                          "合作夥伴"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "partners-line",
+                        "c": [
+                          "FIMMICK 的產品，經熟悉各自行業的合作夥伴交付。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/zh-hant/partners",
+                    "c": [
+                      "有意將 AI 產品帶給您的客戶？→"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "seminar",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sem-box",
+                "c": [
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "sem-label",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "eyebrow",
+                            "c": [
+                              "講座"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "tag tag-free",
+                            "c": [
+                              "免費"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h2",
+                        "c": [
+                          "現場學習。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "style": "margin-top:8px;font-weight:300",
+                        "c": [
+                          "免費 AI 搜尋實務講座：GEO 入門及 GEO in Healthcare。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary btn-lg",
+                    "href": "/zh-hant/seminars",
+                    "c": [
+                      "報名講座"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "預約 20 分鐘諮詢，或報名講座。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "歡迎預約 20 分鐘諮詢，我們會建議宜先處理的一項工作。您亦可報名免費 AI 搜尋實務講座：GEO 入門及 GEO in Healthcare。 "
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "預約 20 分鐘諮詢"
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary btn-ondark btn-lg",
+                    "href": "/zh-hant/seminars",
+                    "c": [
+                      "報名講座"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "section",
+        "cls": "hero c2-hero",
+        "id": "c2-hero",
+        "labelledby": "c2-h1",
+        "attrs": {
+          "tabindex": "-1",
+          "data-lang": "zh-hans"
+        },
+        "c": [
+          {
+            "el": "canvas",
+            "id": "c2-field",
+            "attrs": {
+              "aria-hidden": "true"
+            }
+          },
+          {
+            "el": "span",
+            "cls": "c2-circle",
+            "id": "c2-circle",
+            "attrs": {
+              "aria-hidden": "true"
+            }
+          },
+          {
+            "el": "video",
+            "cls": "c2-video",
+            "attrs": {
+              "muted": "",
+              "playsinline": "",
+              "preload": "none",
+              "data-poster-desktop": "assets/hero/poster-desktop-en.webp",
+              "data-poster-mobile": "assets/hero/poster-mobile-zh.webp",
+              "aria-hidden": "true",
+              "tabindex": "-1",
+              "data-desktop": "assets/hero/c2-movie_bg000_1440x900.mp4",
+              "data-mobile": "assets/hero/c2-movie_bg000_390x844.mp4"
+            }
+          },
+          {
+            "el": "div",
+            "cls": "c2-copy",
+            "c": [
+              {
+                "el": "span",
+                "cls": "c2-rule",
+                "attrs": {
+                  "aria-hidden": "true"
+                }
+              },
+              {
+                "el": "h1",
+                "id": "c2-h1",
+                "c": [
+                  "为 ",
+                  {
+                    "el": "span",
+                    "cls": "c2-ai",
+                    "c": [
+                      "AI"
+                    ]
+                  },
+                  " 时代而设的",
+                  {
+                    "el": "br"
+                  },
+                  "AI 方案"
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "c2-sub",
+                "c": [
+                  "AI 负责准备，决定权在您的团队。"
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "c2-ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary c2-call",
+                    "id": "hero-cta",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询",
+                      {
+                        "el": "svg",
+                        "attrs": {
+                          "viewBox": "0 0 24 24",
+                          "fill": "none",
+                          "stroke": "currentColor",
+                          "stroke-width": "2.2",
+                          "aria-hidden": "true"
+                        },
+                        "c": [
+                          {
+                            "el": "path",
+                            "attrs": {
+                              "d": "M5 12h14M13 6l6 6-6 6"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "c2-scan",
+                    "href": "/zh-hant/scan",
+                    "c": [
+                      "免费体检您的网站"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "c2-disc",
+                "c": [
+                  "体检量度的是就绪程度，并非 AI 实际提及次数，亦不保证被引用。"
+                ]
+              }
+            ]
+          },
+          {
+            "el": "p",
+            "cls": "c2-scene",
+            "attrs": {
+              "aria-hidden": "true"
+            }
+          },
+          {
+            "el": "div",
+            "cls": "c2-controls",
+            "role": "group",
+            "label": "开场动画控制",
+            "attrs": {
+              "hidden": ""
+            },
+            "c": [
+              {
+                "el": "button",
+                "cls": "c2-pause",
+                "attrs": {
+                  "type": "button"
+                },
+                "c": [
+                  "暂停动画"
+                ]
+              },
+              {
+                "el": "button",
+                "cls": "c2-skip",
+                "attrs": {
+                  "type": "button"
+                },
+                "c": [
+                  "跳过动画"
+                ]
+              }
+            ]
+          },
+          {
+            "el": "span",
+            "cls": "c2-scroll",
+            "attrs": {
+              "aria-hidden": "true"
+            },
+            "c": [
+              "↓"
+            ]
+          },
+          {
+            "el": "div",
+            "cls": "c2-ticks",
+            "attrs": {
+              "aria-hidden": "true"
+            },
+            "c": [
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              },
+              {
+                "el": "i"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "jobs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "决定能否赢得客户的三项工作"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "jobs-grid",
+                "c": [
+                  {
+                    "el": "article",
+                    "cls": "job",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "c": [
+                          "01"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "被 AI 搜索找到。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "当客人向 AI 查询推荐，您的网站需要准备就绪，才能被找到。我们的 GEO（生成式引擎优化）体检检查您的网站是否准备就绪，能被 AI 搜索找到并推荐，并指出应优先修正的项目。我们将 GEO 与 SEO 结合，让网站同时为 AI 搜索及搜索引擎做好准备。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "job",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "c": [
+                          "02"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "制作符合品牌的内容。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "FIMMICK AI Platform 负责资料研究，并撰写符合品牌的帖子草稿，由您的团队决定是否发出。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "job",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "c": [
+                          "03"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "协助团队跟进查询。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "未获回复的查询，往往等同流失的客户。我们按每位客户设定查询处理流程及收件箱报表，让您的团队清楚掌握尚未处理的查询。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "产品"
+                    ]
+                  },
+                  {
+                    "el": "h2",
+                    "c": [
+                      "为每项工作而设的产品。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "cards c3",
+                "c": [
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "GEO"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products/geo",
+                            "lang": "en",
+                            "c": [
+                              "GEO / AI SEO ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "GEO + SEO，由免费的 GEO / AI SEO（GEO 体检）开始：就绪程度结果，并列出首三项修正。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "WEB"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products/ai-website",
+                            "lang": "en",
+                            "c": [
+                              "AI Website / AI eCommerce Site ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "为您的业务量身打造网站与网上商店，按需要加入 AI 模块。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "SL"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products/social-listening",
+                            "lang": "en",
+                            "c": [
+                              "AI Social Listening / Insight Discovery ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "由 FIMMICK 运营的社交聆听平台。公开来源的范围需逐个项目评估，并取决于相关许可、平台规则和已确认的接入情况。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-hub",
+                    "c": [
+                      {
+                        "el": "p",
+                        "cls": "hub-label"
+                      },
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "AP"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products/aip",
+                            "lang": "en",
+                            "c": [
+                              "FIMMICK AI Platform ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "FIMMICK AI Platform 负责资料研究，并撰写符合品牌的帖子草稿，由您的团队决定是否发出。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "CS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products/aip#creativemax",
+                            "lang": "en",
+                            "c": [
+                              "AI Content Studio ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "视觉内容工作空间，用于活动及产品内容：自由排版画布配合图层及时间轴；快速修图（去除背景、改尺寸或扩图、锐化、移除对象、局部修改）；产品场景图组；AI 辅助排版；图片动画；品牌快填；以及灵感库、素材库与产品库。可输出为图片或 MP4，交您的团队审阅。"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-sm",
+                        "book": true,
+                        "c": [
+                          "预约 20 分钟咨询"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          "通过 20 分钟咨询，商讨项目所需的 AI Content Studio 编辑及输出操作。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "CRM"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products/crm-ops",
+                            "lang": "en",
+                            "c": [
+                              "AI CRM ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "通过工作区界面查看商机阶段、客户生命周期、任务、待审事项和报表。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "OPS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products/property-tools",
+                            "lang": "en",
+                            "c": [
+                              "AI Ops ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "用于查看工作状态、队列及人工审阅环节的运营工作区界面。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "ADS"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products#ai-ad-copilot",
+                            "lang": "en",
+                            "c": [
+                              "AI Ad Copilot ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "面向付费广告工作流程的助手。建议由您的团队审阅，再决定是否采用；工具不会自动创建、修改或发布广告。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "CAL"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products#ai-content-calendar",
+                            "lang": "en",
+                            "c": [
+                              "AI Content Calendar ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "用日、周、月视图、草稿看板及素材筛选，梳理内容计划与待审稿件。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "BUY"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products#ai-buyer-os",
+                            "lang": "en",
+                            "c": [
+                              "AI Buyer OS ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "为采购及商品团队而设。我们建议先进行 Discovery Workshop，再与您一同准备工作文件：决策简报、信息需要大纲及审阅责任图。下一步由您的团队决定。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "SME"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products#ai-sme-solution",
+                            "lang": "en",
+                            "c": [
+                              "AI SME Solution ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "为中小企而设。我们建议先就一项您能清楚描述的工作进行 Discovery Workshop，再准备工作文件：工作简报、拟议步骤及审阅准则。这并非内置模块，亦不假设已有任何接入。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard pcard-concept",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "pcard-top",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "dd-icon",
+                            "attrs": {
+                              "aria-hidden": "true"
+                            },
+                            "c": [
+                              "CR"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products#ai-creator-studio",
+                            "lang": "en",
+                            "c": [
+                              "AI Creator Studio ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "处理创作者及 KOC 计划工作。我们建议先进行 Discovery Workshop，再准备工作文件，让每位审阅者按同一份计划工作：计划简报、拟议审阅清单及责任大纲。此为服务，有别于 AI Content Studio。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "industries",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "首先专注两个行业"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hans/solutions/property",
+                    "c": [
+                      "地产。"
+                    ]
+                  },
+                  " 被找到、形象专业、查询有人跟进——由房源海报到 AI 搜索就绪度，为地产团队而设。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "医疗。 当病人向 AI 查询时，得到准确的答案。先以免费 AI 搜索就绪度体检了解现况；我们准备的内容只采用您已确认的答案。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "案例"
+                    ]
+                  },
+                  {
+                    "el": "h2",
+                    "c": [
+                      "工作如何完成。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "cards c3",
+                "c": [
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "案例 01 · 地产"
+                                ]
+                              },
+                              {
+                                "el": "span",
+                                "cls": "ptag",
+                                "c": [
+                                  "AI Ops"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "地产团队如何运用 FIMMICK。"
+                                ]
+                              },
+                              " 一家处于推行初期的香港地产代理，代理在使用前检查每张海报及社交媒体图片；一个香港物业管理团队以单一查询处理流程，更早完成住户要求的分类处理。"
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "匿名客户项目。"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow case-link",
+                            "href": "/zh-hans/cases/property",
+                            "c": [
+                              "阅读案例"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "案例 02 · B2B"
+                                ]
+                              },
+                              {
+                                "el": "span",
+                                "cls": "ptag",
+                                "c": [
+                                  "GEO / AI SEO"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "一家 B2B 工业产品出口商。"
+                                ]
+                              },
+                              " GEO（生成式引擎优化）+ SEO：先以 GEO / AI SEO 进行 GEO 扫描建立基线，再进行技术修正及加入结构化产品资料，令网站更有准备，能被 AI 搜索找到并推荐。"
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "匿名客户项目。"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow case-link",
+                            "href": "/zh-hans/cases/b2b-exporter",
+                            "c": [
+                              "阅读案例"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "案例 20 · 餐饮"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "一家香港餐饮集团。"
+                                ]
+                              },
+                              " 为各分店起草评论回复并设共用内容日程，每则回复均由分店经理审阅后才发出。"
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "匿名客户项目。"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow case-link",
+                            "href": "/zh-hans/cases/food-and-beverage",
+                            "c": [
+                              "阅读案例"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/zh-hans/cases",
+                    "c": [
+                      "了解我们的工作方式 →"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "partners",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "partners-head",
+                "c": [
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "eyebrow",
+                        "c": [
+                          "合作伙伴"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "partners-line",
+                        "c": [
+                          "FIMMICK 的产品，经熟悉各自行业的合作伙伴交付。 "
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/zh-hans/partners",
+                    "c": [
+                      "有意将 AI 产品带给您的客户？→"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "seminar",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sem-box",
+                "c": [
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "sem-label",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "eyebrow",
+                            "c": [
+                              "讲座"
+                            ]
+                          },
+                          {
+                            "el": "span",
+                            "cls": "tag tag-free",
+                            "c": [
+                              "免费"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h2",
+                        "c": [
+                          "现场学习。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "style": "margin-top:8px;font-weight:300",
+                        "c": [
+                          "免费 AI 搜索实务讲座：GEO 入门及医疗行业 GEO。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary btn-lg",
+                    "href": "/zh-hans/seminars",
+                    "c": [
+                      "报名讲座"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "先了解现况。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "免费 AI 搜索就绪度体检会显示您的网站是否准备就绪，能被 AI 搜索找到并推荐，以及应优先处理的三项修正。体检量度的是就绪程度，并非 AI 实际提及次数，亦不保证被引用。  "
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary btn-ondark btn-lg",
+                    "href": "/zh-hans/seminars",
+                    "c": [
+                      "报名讲座"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

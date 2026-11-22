@@ -19,6 +19,7 @@ const ATTR_KEY = { class: "cls", "aria-label": "label", "aria-labelledby": "labe
 const NAMED = new Set(["id", "role", "lang", "style"]);
 /** Links every family accepts: on-site paths and the business mailto. Families may allow more (options.hrefs). */
 const VOID = new Set(["input", "br", "img", "hr"]);
+const SVG_SHAPES = new Set(["path", "circle", "rect", "line"]);
 const DEFAULT_HREFS = [/^\//, /^mailto:business@fimmick\.com$/];
 
 const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
@@ -51,12 +52,15 @@ export function makeTreeParser(family, allowed, options = {}) {
         if (!open || open.el !== close[1]) fail(where, `unbalanced </${close[1]}>`);
         continue;
       }
-      const m = part.match(/^<([a-z0-9]+)((?:\s+[a-z-]+="[^"]*")*)\s*(\/?)>$/);
+      const m = part.match(/^<([a-z0-9]+)((?:\s+[a-zA-Z-]+(?:="[^"]*"|=[A-Za-z0-9_-]+)?)*)\s*(\/?)>$/);
       if (!m) fail(where, `unexpected tag ${part.slice(0, 80)}`);
-      const attrs = Object.fromEntries([...m[2].matchAll(/([a-z-]+)="([^"]*)"/g)].map(([, k, v]) => [k, decode(v)]));
+      // Quoted attributes, simple unquoted ones (class=ptag), and bare boolean ones (muted, playsinline,
+      // hidden) stored as "".
+      const attrs = Object.fromEntries([...m[2].matchAll(/([a-zA-Z-]+)(?:="([^"]*)"|=([A-Za-z0-9_-]+))?/g)].map(([, k, q, u]) => [k, q !== undefined ? decode(q) : (u ?? "")]));
       const node = { el: m[1], attrs, c: [] };
       stack.at(-1).c.push(node);
       if (VOID.has(m[1])) continue; // <input/>, <br/>: no children, no closing tag
+      if (m[3] && SVG_SHAPES.has(m[1])) continue; // <path .../> inside an inline SVG
       if (m[3]) fail(where, `self-closing <${m[1]}/> is not a void element`);
       stack.push(node);
     }
