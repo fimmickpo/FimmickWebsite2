@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { footerTaglineText } from "@/content/ui";
 import { canonicalOrigin } from "./env";
-import { t, type Locale } from "./i18n";
+import type { Locale } from "./i18n";
 
 /**
  * Share images (Open Graph, 1200 × 630): the template's category as the eyebrow, the title with its
