@@ -22,8 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -128,13 +128,13 @@ jobs:
             tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner -cf cp1b-inventory/layer1-archive.tar -C cp1b-inventory "${files[@]}"
             echo "layer1-archive bytes=$(wc -c < cp1b-inventory/layer1-archive.tar) sha256=$(sha256sum cp1b-inventory/layer1-archive.tar)"
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: cp1b-known-baseline
           path: cp1b-inventory/
           retention-days: 7
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: failure()
         with:
           name: playwright-results
