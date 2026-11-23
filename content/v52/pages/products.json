@@ -59,6 +59,9 @@
                 ]
               },
               {
+                "slot": "product-demo"
+              },
+              {
                 "el": "section",
                 "cls": "prod-sec",
                 "c": [
@@ -364,6 +367,9 @@
                     ]
                   }
                 ]
+              },
+              {
+                "slot": "product-demo"
               },
               {
                 "el": "section",
@@ -695,6 +701,9 @@
                     ]
                   },
                   {
+                    "slot": "product-demo"
+                  },
+                  {
                     "el": "p",
                     "c": [
                       " 每个网站均按其服务的业务而建。如有需要，我们会加入行业模块，例如为地产代理设置房源页面。"
@@ -965,6 +974,9 @@
                     ]
                   }
                 ]
+              },
+              {
+                "slot": "product-demo"
               },
               {
                 "el": "section",
@@ -1353,6 +1365,9 @@
                 ]
               },
               {
+                "slot": "product-demo"
+              },
+              {
                 "el": "section",
                 "cls": "prod-sec",
                 "c": [
@@ -1732,6 +1747,9 @@
                     ]
                   },
                   {
+                    "slot": "product-demo"
+                  },
+                  {
                     "el": "p",
                     "c": [
                       "三个步骤，最后一步由您的团队把关"
@@ -2102,6 +2120,9 @@
                 ]
               },
               {
+                "slot": "product-demo"
+              },
+              {
                 "el": "section",
                 "cls": "prod-sec",
                 "c": [
@@ -2371,6 +2392,9 @@
                 ]
               },
               {
+                "slot": "product-demo"
+              },
+              {
                 "el": "section",
                 "cls": "prod-sec",
                 "c": [
@@ -2638,6 +2662,9 @@
                         ]
                       }
                     ]
+                  },
+                  {
+                    "slot": "product-demo"
                   },
                   {
                     "el": "p",
@@ -4156,6 +4183,9 @@
                 ]
               },
               {
+                "slot": "product-demo"
+              },
+              {
                 "el": "section",
                 "cls": "prod-sec",
                 "c": [
@@ -4352,6 +4382,9 @@
                 ]
               },
               {
+                "slot": "product-demo"
+              },
+              {
                 "el": "section",
                 "cls": "prod-sec",
                 "c": [
@@ -4546,6 +4579,9 @@
                     ]
                   }
                 ]
+              },
+              {
+                "slot": "product-demo"
               },
               {
                 "el": "section",
@@ -4810,6 +4846,9 @@
                 ]
               },
               {
+                "slot": "product-demo"
+              },
+              {
                 "el": "p",
                 "c": [
                   "This does not promise automatic replies or performance outcomes. The source scope is agreed for each project."
@@ -5024,6 +5063,9 @@
                 ]
               },
               {
+                "slot": "product-demo"
+              },
+              {
                 "el": "p",
                 "c": [
                   "不承諾自動回覆或成效。來源範圍按項目商定。"
@@ -5179,6 +5221,9 @@
                         ]
                       }
                     ]
+                  },
+                  {
+                    "slot": "product-demo"
                   },
                   {
                     "el": "p",

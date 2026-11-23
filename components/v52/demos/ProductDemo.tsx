@@ -1,40 +1,48 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { toHans } from "@/lib/hans";
-import { DEMO_LABELS, NEW_DEMO_COPY_FOR_APPROVAL, type DemoText } from "@/lib/v52/demos/copy";
+import { DEMO_LABELS, NEW_DEMO_COPY_FOR_APPROVAL, NEW_DEMO_SPECS_FOR_APPROVAL, type DemoBlock, type DemoText } from "@/lib/v52/demos/copy";
 import { DemoPlayer } from "./DemoPlayer";
 import styles from "./Demo.module.css";
 
 type Tr = (text: DemoText) => string;
 const translator = (locale: Locale): Tr => (text) => (locale === "en" ? text.en : locale === "zh-hans" ? toHans(text["zh-hant"]) : text["zh-hant"]);
 
-/** The products with a sample walkthrough, by product page id (products/<id>). */
-export const DEMO_PRODUCTS = ["geo"] as const;
-export type DemoProduct = (typeof DEMO_PRODUCTS)[number];
+type SpecProduct = keyof typeof NEW_DEMO_SPECS_FOR_APPROVAL;
+/** The products with a sample walkthrough, by product page slug (products/<slug>). */
+export const DEMO_PRODUCTS = ["geo", ...(Object.keys(NEW_DEMO_SPECS_FOR_APPROVAL) as SpecProduct[])] as const;
+export type DemoProduct = "geo" | SpecProduct;
 export const hasProductDemo = (id: string): id is DemoProduct => (DEMO_PRODUCTS as readonly string[]).includes(id);
 
 /**
  * The product page's sample walkthrough: every step's screen is rendered here, on the server (so zh-Hans
  * is converted here and nothing per-locale ships to the browser); DemoPlayer only shows one at a time.
+ * GEO has bespoke screens; the others are data (NEW_DEMO_SPECS_FOR_APPROVAL) drawn with the blocks below.
  */
 export function ProductDemo({ id, locale }: { id: string; locale: Locale }) {
   if (!hasProductDemo(id)) return null;
   const t = translator(locale);
-  const copy = NEW_DEMO_COPY_FOR_APPROVAL[id];
-  const screens = SCREENS[id](t);
+  const copy = id === "geo" ? NEW_DEMO_COPY_FOR_APPROVAL.geo : NEW_DEMO_SPECS_FOR_APPROVAL[id];
+  const screens = id === "geo" ? geoScreens(t) : NEW_DEMO_SPECS_FOR_APPROVAL[id].screens.map((blocks: readonly DemoBlock[], i: number) => (
+    <div key={i} className={styles.pane}>{blocks.map((b, j) => <Block key={j} block={b} t={t} />)}</div>
+  ));
   const labels = {
     sample: t(DEMO_LABELS.sample),
     play: t(DEMO_LABELS.play),
     pause: t(DEMO_LABELS.pause),
     steps: t(DEMO_LABELS.steps),
-    note: [t(DEMO_LABELS.synthetic), "note" in copy ? t(copy.note) : ""].filter(Boolean).join(locale === "en" ? " " : ""),
+    note: [t(DEMO_LABELS.synthetic), t(copy.note)].join(locale === "en" ? " " : ""),
   };
   return <DemoPlayer title={t(copy.title)} screens={screens} captions={copy.captions.map(t)} labels={labels} />;
 }
 
-const Tick = () => <span className={styles.tick} aria-hidden="true">✓</span>;
-const Cross = () => <span className={styles.cross} aria-hidden="true">!</span>;
+// The icons are drawn in CSS (no glyph in the page text), and the row's words say the same thing.
+const Tick = () => <span className={styles.tick} aria-hidden="true" />;
+const Cross = () => <span className={styles.cross} aria-hidden="true" />;
 const Wait = () => <span className={styles.wait} aria-hidden="true" />;
+const Dot = () => <span className={styles.dot} aria-hidden="true" />;
+const ICONS = { tick: Tick, cross: Cross, wait: Wait, dot: Dot };
+const width = (value: number) => styles[`w${Math.round(value / 5) * 5}`];
 
 function geoScreens(t: Tr): ReactNode[] {
   const u = NEW_DEMO_COPY_FOR_APPROVAL.geo.ui;
@@ -60,7 +68,7 @@ function geoScreens(t: Tr): ReactNode[] {
     <div className={styles.score}>
       <span className={styles.scoreLabel}>{t(u.readiness)}</span>
       <span className={styles.scoreValue}>{value}<small>/100</small></span>
-      <span className={styles.meter}><i className={styles[`w${value}`]} /></span>
+      <span className={styles.meter}><i className={width(value)} /></span>
     </div>
   );
   const groups = (core: string, ext: string, geo: string) => (
@@ -115,4 +123,96 @@ function geoScreens(t: Tr): ReactNode[] {
   ];
 }
 
-const SCREENS: Record<DemoProduct, (t: Tr) => ReactNode[]> = { geo: geoScreens };
+function Block({ block: b, t }: { block: DemoBlock; t: Tr }): ReactNode {
+  switch (b.k) {
+    case "kicker":
+      return <p className={styles.kicker}>{t(b.text)}</p>;
+    case "field":
+      return (
+        <div className={styles.field}>
+          <span className={styles.fieldLabel}>{t(b.label)}</span>
+          <span className={styles.input}>{t(b.value)}</span>
+        </div>
+      );
+    case "rows":
+      return (
+        <ul className={styles.list}>
+          {b.items.map((r, i) => {
+            const Icon = ICONS[r.icon];
+            return <li key={i} className={styles.row}><Icon /><span className={r.mono ? styles.mono : undefined}>{t(r.label)}</span><span className={styles.muted}>{r.meta ? t(r.meta) : ""}</span></li>;
+          })}
+        </ul>
+      );
+    case "board":
+      return (
+        <div className={styles.board}>
+          {b.cols.map((c, i) => (
+            <div key={i} className={styles.col}>
+              <p className={styles.colHead}><span>{t(c.title)}</span><span className={styles.count}>{c.count}</span></p>
+              {c.cards.map((card, j) => <span key={j} className={styles.lead}>{t(card)}</span>)}
+            </div>
+          ))}
+        </div>
+      );
+    case "bars":
+      return (
+        <div className={styles.bars}>
+          <p className={styles.kicker}>{t(b.label)}</p>
+          {b.items.map((x, i) => (
+            <div key={i} className={styles.bar2}>
+              <span>{t(x.label)}</span>
+              <span className={styles.meter}><i className={width(x.value)} /></span>
+              <span className={styles.barValue}>{x.shown}</span>
+            </div>
+          ))}
+        </div>
+      );
+    case "meter":
+      return (
+        <div className={styles.bar2}>
+          <span>{t(b.label)}</span>
+          <span className={styles.meter}><i className={width(b.value)} /></span>
+          <span className={styles.barValue}>{b.shown}</span>
+        </div>
+      );
+    case "post":
+      return (
+        <div className={styles.post}>
+          <div className={styles.postImage}><span>{t(b.image)}</span></div>
+          <div className={styles.postBody}>
+            <span className={b.tone === "ok" ? styles.ok : styles.pending}>{t(b.status)}</span>
+            <p className={styles.postTitle}>{t(b.title)}</p>
+            <p className={styles.muted}>{t(b.body)}</p>
+          </div>
+        </div>
+      );
+    case "card":
+      return (
+        <div className={styles.card}>
+          <p className={styles.kicker}>{t(b.kicker)}</p>
+          <p className={styles.postTitle}>{t(b.title)}</p>
+          <p className={styles.muted}>{t(b.body)}</p>
+        </div>
+      );
+    case "actions":
+      return <div className={styles.actions}>{b.items.map((a, i) => <span key={i} className={styles[a.state]}>{t(a.label)}</span>)}</div>;
+    case "pill":
+      return <span className={`${b.tone === "ok" ? styles.ok : styles.pending} ${styles.pillLarge}`}>{t(b.text)}</span>;
+    case "muted":
+      return <p className={styles.muted}>{t(b.text)}</p>;
+    case "numbered":
+      return (
+        <ol className={styles.fixes}>
+          {b.items.map((x, i) => <li key={i}><span>{t(x.label)}</span>{x.status ? <span className={x.tone === "ok" ? styles.ok : styles.pending}>{t(x.status)}</span> : null}</li>)}
+        </ol>
+      );
+    case "wire":
+      return (
+        <div className={styles.wire} aria-hidden="true">
+          <i className={styles.wireNav} />
+          <i className={styles.wireHero} />
+          <span className={styles.wireCards}><i /><i /><i /></span>
+        </div>
+      );
+  }
+}
