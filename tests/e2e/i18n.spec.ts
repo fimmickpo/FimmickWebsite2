@@ -35,7 +35,8 @@ test("the explainer defaults to the page's own caption track", async ({ page }) 
 
 test("Simplified pages use the mainland words", async ({ page }) => {
   await page.goto("/zh-hans/contact");
-  await expect(page.locator("main")).toContainText("发送邮件不代表已确认会面");
+  // The approved contact intro (23 Nov 2026) uses the mainland 邮件, not 电邮.
+  await expect(page.locator("main")).toContainText("想以邮件联络？请写信至 business@fimmick.com");
   expect(await page.locator("main").innerText()).not.toContain("电邮");
   await page.goto("/zh-hans/resources/videos");
   await expect(page.locator("main")).toContainText("视频");

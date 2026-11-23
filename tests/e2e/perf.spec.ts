@@ -86,7 +86,8 @@ test.describe("8.2.1 static hubs", () => {
 
   test("contact ignores ?intent and does not confirm a meeting", async ({ page }) => {
     await page.goto("/zh-hans/contact?intent=demo&solution=content-production");
-    await expect(page.locator("main")).toContainText("发送邮件不代表已确认会面");
+    // The booking form's status line says a request does not confirm a meeting.
+    await expect(page.locator("main")).toContainText("此信息不代表已确认会面");
     await expect(page.locator("#f-intent")).toHaveCount(0);
     await expect(page.locator(".context-box")).toHaveCount(0);
   });

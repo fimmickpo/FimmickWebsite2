@@ -106,7 +106,8 @@ test.describe("4.3 contact", () => {
     await expect(page.locator(".email-preview")).toHaveCount(0);
     await expect(page.locator("#book-sent")).toBeHidden();
     await expect(page.locator(".contact-intents a[href='mailto:business@fimmick.com']")).toBeVisible();
-    await expect(page.locator("main")).toContainText("发送邮件不代表已确认会面");
+    await expect(page.locator("main")).toContainText("想以邮件联络？请写信至 business@fimmick.com，我们会回复并安排时间。");
+    await expect(page.locator("main")).toContainText("此信息不代表已确认会面");
   });
 
   test("contact does not invent an office address", async ({ page }) => {
