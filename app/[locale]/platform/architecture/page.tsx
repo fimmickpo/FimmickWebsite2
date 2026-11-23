@@ -51,7 +51,7 @@ export default async function ArchitecturePage({ params }: LocaleParams) {
       </section>
       <section className="section" id="run">
         <div className="container">
-          <SectionHead eyebrow={en ? "One workflow run" : zh("一次流程運作", locale)} title={en ? "Seven steps, one of them always human" : zh("七個步驟，其中一步必定由人負責", locale)} />
+          <SectionHead eyebrow={en ? "One workflow run" : zh("一次流程運作", locale)} title={en ? "Seven steps, one of them always human" : zh("七個步驟，其中一步由人負責", locale)} />
           <ol className="flow-strip flow-strip--seven">
             {runSteps.map((s, i) => {
               const role = i === 4 ? "review" : i === 0 ? "source" : i === runSteps.length - 1 ? "result" : "work";

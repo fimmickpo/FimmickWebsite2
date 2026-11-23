@@ -18,8 +18,10 @@ import { join } from "node:path";
 import { resolveHtmlArtifacts } from "../v52/locale-html-artifacts.mjs";
 import { SECTIONS as ARCHIVE, mainText, scanText } from "../brand/archive-guideline-scan.mjs";
 
-export const PLACEHOLDER = /\bTBC\b|\bTODO\b|\bFIXME\b|lorem ipsum|\bXXX\b|\[placeholder\]|待確認|待确认|待定|\bDRAFT\b|\bWIP\b/gi;
-export const RETIRED = /\bAIMax OS\b|\b(?:Ad|AI Ad|Content)\s+Copilot\b|\bAISO\b|\bCreativeMax\b|\bInsightMax\b/g;
+// Case-sensitive: "Draft" is a workflow label on many pages ("Draft reply for review"); only DRAFT / TODO / WIP mark unfinished copy.
+export const PLACEHOLDER = /\bTBC\b|\bTODO\b|\bFIXME\b|[Ll]orem ipsum|\bXXX\b|\[placeholder\]|待確認|待确认|待定|\bDRAFT\b|\bWIP\b/g;
+// "AI Ad Copilot" is an approved t981u display name; the guideline's AIMax OS-era names are retired.
+export const RETIRED = /\bAIMax OS\b|\bContent\s+Copilot\b|\bAISO\b|\bCreativeMax\b|\bInsightMax\b/g;
 
 /** Share of letters in the text that are CJK (0–1). */
 export function cjkShare(text) {

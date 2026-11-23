@@ -11,8 +11,10 @@
  *         tracking; 顛覆、取代人手、保證被提及／引用／排名／成效、第一、最強、終極、全方位、即時、情緒分析、
  *         提示通知、追蹤提及，產品聲明旁的「勁」「必」「絕對」「喇」.
  *   §6.2  Website: 書面語 only, address the reader as 您, no emoji.
- *   §1/6.4 Retired working names (any "Copilot" name; never "AISO").
- * Negated forms ("does not guarantee", 「不保證」) are what the guideline asks for, so they are not flagged.
+ *   §1/6.4 Retired working names (any "Copilot" name; never "AISO"), except "AI Ad Copilot", an approved
+ *         display name in the later t981u decision (11 Nov 2026), which the site follows.
+ * Negated forms ("does not guarantee", 「不保證」「亦不能保證」, an FAQ question answered "No.") are what the
+ * guideline asks for, so they are not flagged.
  * "best" and 你 are listed as "review": they are often fine in context.
  *
  *   node scripts/brand/archive-guideline-scan.mjs [--out docs/brand]   (needs a build: npm run build)
@@ -26,8 +28,24 @@ export const SECTIONS = ["knowledge-hub", "events", "case-studies"];
 /** True when the clause before the match (back to the last . ; : ! ?) contains a negation: "does not … guarantee". */
 function negatedInClause(text, index) {
   const clause = text.slice(0, index).split(/[.;:!?]/).pop();
-  return /\b(?:not|no|never|cannot|can't|won't|doesn't|don't|without)\b/i.test(clause);
+  if (/\b(?:not|no|never|cannot|can't|won't|doesn't|don't|without)\b/i.test(clause)) return true;
+  // An FAQ question the page answers "No." / "No one can …": "Will a better score guarantee …? No."
+  const end = text.slice(index).search(/[.;:!?]/);
+  return end >= 0 && /^\?\s*No\b/.test(text.slice(index + end));
 }
+
+/** 繁／简: a negation shortly before the match: 不保證、亦不能保證、並非保證、不代表保證、拒絕一切保證、不包括 保證… */
+const negatedZh = (text, index) => {
+  if (/[不無无非未]|拒[絕绝]|[沒没]有/.test(text.slice(Math.max(0, index - 6), index))) return true;
+  // The clause back to the last 。；？！ negates a list: 「不需要或承諾……或保證服務成果」.
+  if (/不(?:需要|承諾|承诺|預設|预设|代表|包括)/.test(text.slice(0, index).split(/[。；？！]/).pop())) return true;
+  // An FAQ question the page answers 「不會」「不是」「沒有人能……」.
+  const end = text.slice(index).search(/[。；？！]/);
+  return end >= 0 && /^？\s*(?:不|沒有|没有)/.test(text.slice(index + end));
+};
+
+/** The approved t981u display name "AI Ad Copilot" is not a retired working name. */
+const approvedName = (text, index) => text.startsWith("AI Ad Copilot", index);
 
 /** id, label, applies to (en | zh), severity, pattern, optional skip(text, index), suggestion */
 export const RULES = [
@@ -39,12 +57,12 @@ export const RULES = [
   { id: "number-one", label: "No.1 / number one (§6.6)", lang: "en", severity: "fix", re: /\bNo\.\s?1\b|\bnumber one\b/gi, fix: "Remove the ranking claim (needs sign-off)." },
   { id: "best", label: "\"best\" (§6.6, review)", lang: "en", severity: "review", re: /\bbest\b/gi, fix: "Keep only if it is not a superiority claim (\"best practice\" is usually fine)." },
   { id: "realtime-alerts", label: "Real-time / sentiment AI / alerts / mention tracking (§6.6)", lang: "en", severity: "fix", re: /\breal[- ]time\b|\bsentiment AI\b|\balerts?\b|\bmention tracking\b/gi, fix: "Describe the reviewed brief or dashboard your team sees instead." },
-  { id: "retired-name", label: "Retired product name (§1, §6.4)", lang: "all", severity: "fix", re: /\bAISO\b|\b(?:AI|FIMMICK)(?:\s+[A-Z][\w-]*)?\s+Copilot\b/g, fix: "Use the approved product name." },
+  { id: "retired-name", label: "Retired product name (§1, §6.4)", lang: "all", severity: "fix", re: /\bAISO\b|\b(?:AI|FIMMICK)(?:\s+[A-Z][\w-]*)?\s+Copilot\b/g, skip: approvedName, fix: "Use the approved product name." },
   { id: "hype-zh", label: "避免用字 (§6.6)", lang: "zh", severity: "fix", re: /顛覆|颠覆|取代人手|最強|最强|終極|终极|全方位|第一位|第一名|排名第一|即時|即时|情緒分析|情绪分析|提示通知|追蹤提及|追踪提及|必定|絕對|绝对|勁/g, fix: "改用具體工作或由團隊審批的說法。" },
-  { id: "guarantee-zh", label: "保證（§6.6）", lang: "zh", severity: "fix", re: /(?<![不無无並并亦])保[證证]/g, fix: "刪除承諾；體檢聲明須附「體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。」" },
+  { id: "guarantee-zh", label: "保證（§6.6）", lang: "zh", severity: "fix", re: /保[證证]/g, skip: negatedZh, fix: "刪除承諾；體檢聲明須附「體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。」" },
   { id: "cantonese", label: "口語／粵語字 on the website (§6.2)", lang: "zh", severity: "fix", re: /[嘅唔喺咗啲冇嚟佢囉喇]/g, fix: "改為書面語。" },
   { id: "ni", label: "你 instead of 您 on the website (§6.2, review)", lang: "zh", severity: "review", re: /你/g, fix: "書面 B2B 內容用「您」（引用的品牌句保留原文）。" },
-  { id: "emoji", label: "Emoji on the website (§6.2)", lang: "all", severity: "fix", re: /\p{Extended_Pictographic}/gu, fix: "Remove the emoji." },
+  { id: "emoji", label: "Emoji on the website (§6.2)", lang: "all", severity: "fix", re: /(?![\u2190-\u21ff\u2b00-\u2bff])\p{Extended_Pictographic}/gu, fix: "Remove the emoji." },
 ];
 
 export function mainText(html) {

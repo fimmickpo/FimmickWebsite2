@@ -13,7 +13,7 @@ export const workstreams: Workstream[] = [
     questionAccent: { en: "where would scaling introduce friction?", zh: "擴大規模又會在哪裏遇到阻力" },
     answer: {
       en: "FIMMICK builds a shared evidence base across leadership, operations, data, systems and people. The result is not a generic maturity score. It is a view of what can move now, what needs preparation and what should wait.",
-      zh: "FIMMICK 在管理層、營運、資料、系統及人員之間建立共同的事實基礎。成果不是一個籠統的成熟度分數，而是清楚列出哪些可以即時推進、哪些需要準備、哪些應該暫緩。",
+      zh: "FIMMICK 在管理層、營運、資料、系統及人員之間建立共同的事實基礎。成果不是一個籠統的成熟度分數，而是清楚列出哪些可以立即推進、哪些需要準備、哪些應該暫緩。",
     },
     buyerFit: {
       en: "Leadership teams who have run AI pilots — or are being asked for an AI plan — and need an honest picture before committing budget.",
