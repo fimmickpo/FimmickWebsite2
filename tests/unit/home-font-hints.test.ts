@@ -23,7 +23,7 @@ describe("home font hints", () => {
   });
 
   it("targets the English and Traditional home pages and keeps the Simplified one", () => {
-    expect(PAGES).toEqual(["en.html", "zh-hant.html"]);
-    expect(KEEPS).toEqual(["zh-hans.html"]);
+    expect(PAGES).toEqual(["/en", "/zh-hant"]);
+    expect(KEEPS).toEqual(["/zh-hans"]);
   });
 });

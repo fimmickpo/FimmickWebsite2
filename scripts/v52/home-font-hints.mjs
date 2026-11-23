@@ -14,15 +14,19 @@
  *                                 C2TC face the Simplified H1 waits for), so /zh-hans keeps it.
  * CLS stayed 0 in every run.
  *
+ * Files come from the shared resolver (locale-html-artifacts.mjs): .next/server/app locally, or the
+ * deployment adapter's .next/output files on Vercel, where .next/server/app holds no HTML. Every copy of
+ * a page (prerender fallback and static copies) gets the same edit.
+ *
  *   node scripts/v52/home-font-hints.mjs           remove the hint (idempotent)
  *   node scripts/v52/home-font-hints.mjs --check   exit 1 unless the hint is gone from those pages only
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { relative } from "node:path";
+import { resolveHtmlArtifacts } from "./locale-html-artifacts.mjs";
 
-const root = join(import.meta.dirname, "../..");
-export const PAGES = ["en.html", "zh-hant.html"];
-export const KEEPS = ["zh-hans.html"];
+export const PAGES = ["/en", "/zh-hant"];
+export const KEEPS = ["/zh-hans"];
 // On Vercel, skew protection appends ?dpl=<deployment id> to asset URLs (next/dist/server/app-render/
 // get-asset-query-string.js), so the href may carry a query string.
 const HINT = /<link rel="preload" href="\/_next\/static\/media\/roboto_[^"?]*\.woff2(?:\?[^"]*)?" as="font"[^>]*\/>/g;
@@ -30,39 +34,49 @@ const HINT = /<link rel="preload" href="\/_next\/static\/media\/roboto_[^"?]*\.w
 export const siteRobotoHints = (html) => html.match(HINT) ?? [];
 export const withoutSiteRobotoHint = (html) => html.replace(HINT, "");
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const dir = join(root, ".next/server/app");
-  const check = process.argv.includes("--check");
+/** Applies (or, with check, verifies) the edit; returns the problems found. Never throws for a page. */
+export function homeFontHints(cwd, { check = false } = {}) {
   const problems = [];
-  const removed = new Set();
-  const read = (page) => {
-    try {
-      return readFileSync(join(dir, page), "utf8");
-    } catch (error) {
-      problems.push(`${page}: ${error.code ?? error.message}`);
-      return null;
+  const done = [];
+  let records;
+  try {
+    ({ records } = resolveHtmlArtifacts(cwd));
+  } catch (error) {
+    return { problems: [error.message], done };
+  }
+  const byPath = new Map(records.map((record) => [record.pathname, record]));
+  for (const pathname of [...PAGES, ...KEEPS]) {
+    const record = byPath.get(pathname);
+    if (!record) {
+      problems.push(`${pathname}: no built HTML`);
+      continue;
     }
-  };
-  for (const page of PAGES) {
-    const file = join(dir, page);
-    const html = read(page);
-    if (html === null) continue;
-    if (check) {
-      if (siteRobotoHints(html).length) problems.push(`${page} still preloads the site Roboto`);
-    } else {
-      if (siteRobotoHints(html).length) removed.add(page);
-      writeFileSync(file, withoutSiteRobotoHint(html));
+    for (const file of record.files) {
+      const name = `${pathname} (${relative(cwd, file)})`;
+      const html = readFileSync(file, "utf8");
+      const hints = siteRobotoHints(html).length;
+      if (KEEPS.includes(pathname)) {
+        if (hints !== 1) problems.push(`${name} should keep one site Roboto preload, has ${hints}`);
+      } else if (check) {
+        if (hints) problems.push(`${name} still preloads the site Roboto`);
+        else done.push(name);
+      } else if (hints) {
+        writeFileSync(file, withoutSiteRobotoHint(html));
+        done.push(name);
+      } else problems.push(`${name} had no site Roboto preload to remove`);
     }
   }
-  for (const page of KEEPS) {
-    const html = read(page);
-    if (html !== null && siteRobotoHints(html).length !== 1) problems.push(`${page} should keep one site Roboto preload`);
-  }
-  if (!check) for (const page of PAGES) if (!removed.has(page)) problems.push(`${page} had no site Roboto preload to remove`);
+  return { problems, done };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const check = process.argv.includes("--check");
+  const { problems, done } = homeFontHints(process.cwd(), { check });
+  if (done.length) console.log(`home-font-hints${check ? " --check" : ""}: ${check ? "no site Roboto preload in" : "removed the site Roboto preload from"} ${done.join(", ")}`);
   if (problems.length) {
     // The write step never fails a deploy: a hint left in place only costs the old load order. CI's --check
-    // step is the gate that catches markup drift.
+    // step is the gate that catches drift.
     console.error(`home-font-hints${check ? " --check" : ""}:\n- ${problems.join("\n- ")}`);
     if (check) process.exit(1);
-  } else console.log(check ? `home-font-hints --check: ${PAGES.join(", ")} carry no site Roboto preload; ${KEEPS.join(", ")} keeps it` : `home-font-hints: removed the site Roboto preload from ${PAGES.join(", ")}`);
+  }
 }

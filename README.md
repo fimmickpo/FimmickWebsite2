@@ -55,7 +55,7 @@ Page copy and markup live in `content/v52/pages/*.json` (typed content since R9,
 
 ## Script policy (CSP)
 
-`npm run build` ends with `node scripts/v52/csp-meta.mjs`, which writes each prerendered page's script policy (the hashes of its inline scripts, no `'unsafe-inline'`; policy in `lib/csp.mjs`). Nothing to maintain by hand: a new inline script is hashed on the next build. Do not add inline event handlers (`onclick=` and the like); they cannot be allowed. A new third-party script host goes in `lib/csp.mjs`. Changing the GTM snippets means editing `lib/analytics/gtm-snippets.mjs`, which both the component and the policy read.
+`npm run build` ends with `node scripts/v52/csp-meta.mjs`, which writes each prerendered page's script policy (the hashes of its inline scripts, no `'unsafe-inline'`; policy in `lib/csp.mjs`). Nothing to maintain by hand: a new inline script is hashed on the next build. Do not add inline event handlers (`onclick=` and the like); they cannot be allowed. A new third-party script host goes in `lib/csp.mjs`. Post-build HTML steps find their files through `scripts/v52/locale-html-artifacts.mjs` (`resolveHtmlArtifacts`): `.next/server/app` locally, but on Vercel Next 16's deployment adapter writes the deployable HTML to `.next/output` (Build Output API) inside `next build`, and `.next/server/app` holds none. A step that walks `.next/server/app` directly does nothing on Vercel. Changing the GTM snippets means editing `lib/analytics/gtm-snippets.mjs`, which both the component and the policy read.
 
 ## Structure
 

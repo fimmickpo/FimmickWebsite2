@@ -14,12 +14,12 @@
  *   node scripts/v52/csp-meta.mjs --check   exit 1 unless every built page has a policy matching its scripts
  */
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
+import { relative } from "node:path";
+import { resolveHtmlArtifacts } from "./locale-html-artifacts.mjs";
 import { scriptSrc } from "../../lib/csp.mjs";
 import { gtmSnippets } from "../../lib/analytics/gtm-snippets.mjs";
 
-const root = join(import.meta.dirname, "../..");
 const JS_TYPES = new Set(["", "text/javascript", "application/javascript", "module"]);
 const META = /<meta http-equiv="Content-Security-Policy" content="[^"]*"\/>/;
 
@@ -57,33 +57,45 @@ export function withCspMeta(html) {
   return clean.replace(head[0], head[0] + meta);
 }
 
-function* htmlFiles(dir) {
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) yield* htmlFiles(path);
-    else if (name.endsWith(".html")) yield path;
-  }
+/**
+ * Every built HTML file: the plain Next layout (.next/server/app) locally, or the deployment adapter's
+ * Build Output API files (.next/output/functions/*.prerender-fallback.html and static copies) on Vercel,
+ * where .next/server/app holds no HTML. Same resolver as stamp-locale-hrefs.mjs.
+ */
+export function builtHtmlFiles(cwd) {
+  const { mode, records } = resolveHtmlArtifacts(cwd);
+  return { mode, files: [...new Set(records.flatMap((record) => record.files))] };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const check = process.argv.includes("--check");
-  const dir = join(root, ".next/server/app");
-  let pages = 0;
+  const cwd = process.cwd();
+  let resolved;
+  try {
+    resolved = builtHtmlFiles(cwd);
+  } catch (error) {
+    console.error(`csp-meta: ${error.message}`);
+    process.exit(1);
+  }
+  const { mode, files } = resolved;
+  if (!files.length) {
+    console.error(`csp-meta: no built HTML found (${mode} layout)`);
+    process.exit(1);
+  }
   const bad = [];
-  for (const file of htmlFiles(dir)) {
+  for (const file of files) {
     const html = readFileSync(file, "utf8");
-    pages += 1;
     if (check) {
       const meta = html.match(META)?.[0];
       const head = html.match(/<head[^>]*>/)?.[0];
-      if (!meta || !html.includes(head + meta) || meta !== `<meta http-equiv="Content-Security-Policy" content="${policyFor(html)}"/>`) bad.push(file.slice(dir.length + 1));
+      if (!meta || !html.includes(head + meta) || meta !== `<meta http-equiv="Content-Security-Policy" content="${policyFor(html)}"/>`) bad.push(relative(cwd, file));
     } else writeFileSync(file, withCspMeta(html));
   }
   if (check) {
     if (bad.length) {
-      console.error(`csp-meta --check: ${bad.length} of ${pages} pages lack a current script policy, e.g. ${bad.slice(0, 5).join(", ")}`);
+      console.error(`csp-meta --check: ${bad.length} of ${files.length} pages lack a current script policy, e.g. ${bad.slice(0, 5).join(", ")}`);
       process.exit(1);
     }
-    console.log(`csp-meta --check: all ${pages} pages carry a script policy matching their inline scripts`);
-  } else console.log(`csp-meta: wrote a script policy into ${pages} pages`);
+    console.log(`csp-meta --check: all ${files.length} pages (${mode} layout) carry a script policy matching their inline scripts`);
+  } else console.log(`csp-meta: wrote a script policy into ${files.length} pages (${mode} layout)`);
 }
