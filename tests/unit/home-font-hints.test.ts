@@ -22,6 +22,12 @@ describe("home font hints", () => {
     expect(siteRobotoHints(HERO.replace('.woff2"', '.woff2?dpl=x"'))).toEqual([]);
   });
 
+  it("matches the /_next/static/immutable/ path the Vercel adapter serves assets from", () => {
+    const vercel = '<link rel="preload" href="/_next/static/immutable/media/roboto_latin_wght_normal-s.p.156pbqg94im84.woff2" as="font" crossorigin="" type="font/woff2"/>';
+    expect(siteRobotoHints(`<head>${vercel}${HERO}</head>`)).toEqual([vercel]);
+    expect(withoutSiteRobotoHint(`<head>${vercel}${HERO}</head>`)).toBe(`<head>${HERO}</head>`);
+  });
+
   it("targets the English and Traditional home pages and keeps the Simplified one", () => {
     expect(PAGES).toEqual(["/en", "/zh-hant"]);
     expect(KEEPS).toEqual(["/zh-hans"]);

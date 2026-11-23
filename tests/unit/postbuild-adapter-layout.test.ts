@@ -13,7 +13,8 @@ import { describe, expect, it } from "vitest";
 const LOCALES = ["en", "zh-hant", "zh-hans"];
 const PATHS = ["", "/products/geo", "/contact", "/services"].flatMap((rest) => LOCALES.map((l) => `/${l}${rest}`));
 const BUILD = "fixture-build";
-const SITE_HINT = '<link rel="preload" href="/_next/static/media/roboto_latin_wght_normal-s.p.13y-5o2cizd_9.woff2?dpl=dpl_fixture" as="font" crossorigin="" type="font/woff2"/>';
+// As the deployed Vercel HTML has it: the adapter serves assets from /_next/static/immutable/.
+const SITE_HINT = '<link rel="preload" href="/_next/static/immutable/media/roboto_latin_wght_normal-s.p.156pbqg94im84.woff2" as="font" crossorigin="" type="font/woff2"/>';
 
 const write = (file: string, text: string) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });

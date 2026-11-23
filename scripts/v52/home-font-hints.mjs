@@ -27,9 +27,10 @@ import { resolveHtmlArtifacts } from "./locale-html-artifacts.mjs";
 
 export const PAGES = ["/en", "/zh-hant"];
 export const KEEPS = ["/zh-hans"];
-// On Vercel, skew protection appends ?dpl=<deployment id> to asset URLs (next/dist/server/app-render/
-// get-asset-query-string.js), so the href may carry a query string.
-const HINT = /<link rel="preload" href="\/_next\/static\/media\/roboto_[^"?]*\.woff2(?:\?[^"]*)?" as="font"[^>]*\/>/g;
+// The href varies by build: locally /_next/static/media/…; on Vercel the adapter serves Next's assets
+// from /_next/static/immutable/media/… (seen in the deployed HTML), and skew protection can append
+// ?dpl=<deployment id> (next/dist/server/app-render/get-asset-query-string.js).
+const HINT = /<link rel="preload" href="\/_next\/static\/(?:immutable\/)?media\/roboto_[^"?]*\.woff2(?:\?[^"]*)?" as="font"[^>]*\/>/g;
 
 export const siteRobotoHints = (html) => html.match(HINT) ?? [];
 export const withoutSiteRobotoHint = (html) => html.replace(HINT, "");
