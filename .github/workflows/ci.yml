@@ -128,13 +128,13 @@ jobs:
             tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner -cf cp1b-inventory/layer1-archive.tar -C cp1b-inventory "${files[@]}"
             echo "layer1-archive bytes=$(wc -c < cp1b-inventory/layer1-archive.tar) sha256=$(sha256sum cp1b-inventory/layer1-archive.tar)"
           fi
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: cp1b-known-baseline
           path: cp1b-inventory/
           retention-days: 7
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: playwright-results
