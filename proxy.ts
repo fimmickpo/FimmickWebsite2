@@ -5,6 +5,7 @@ import { knowledgePageCount } from "@/lib/resources";
 import { localeMoves } from "@/lib/redirects";
 import { notFoundDocument } from "@/lib/v52/not-found-document";
 import { negotiateLocale } from "@/lib/negotiate-locale";
+import { REGION_COOKIE, consentRequired } from "@/lib/analytics/consent.mjs";
 
 let known: Set<string> | null = null;
 function knownPaths() {
@@ -51,6 +52,22 @@ function decodePath(pathname: string) {
   }
 }
 
+/**
+ * Marks whether this visitor must opt in to analytics (lib/analytics/consent.mjs): "1" for the EU/EEA, the
+ * UK and mainland China, "0" elsewhere, from Vercel's visitor-country header. The consent snippet and the
+ * banner read it in the browser, so it is not HttpOnly; it carries no identifier. Without the header
+ * (local builds), nothing is set and analytics keeps its previous default.
+ */
+export function withConsentRegion(request: NextRequest, response: NextResponse): NextResponse {
+  const country = request.headers.get("x-vercel-ip-country");
+  if (!country) return response;
+  const value = consentRequired(country) ? "1" : "0";
+  if (request.cookies.get(REGION_COOKIE)?.value !== value) {
+    response.cookies.set(REGION_COOKIE, value, { path: "/", sameSite: "lax", secure: true, maxAge: 60 * 60 * 24 * 30 });
+  }
+  return response;
+}
+
 export function proxy(request: NextRequest) {
   const pathname = decodePath(request.nextUrl.pathname).replace(/\/+$/, "") || "/";
   if (pathname === "/") {
@@ -63,7 +80,7 @@ export function proxy(request: NextRequest) {
     response.headers.set("cache-control", "private, no-cache");
     return response;
   }
-  if (passesThrough(pathname)) return NextResponse.next();
+  if (passesThrough(pathname)) return withConsentRegion(request, NextResponse.next());
   return new NextResponse(notFoundDocument(pathname), {
     status: 404,
     headers: {

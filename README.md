@@ -77,3 +77,12 @@ docs/redesign/       Baseline, design decisions, route migration CSV, verificati
 ## Environment
 
 See `docs/redesign/release-runbook.md`. Without `SITE_ENV=production` every build is `noindex` and analytics are off.
+
+## Analytics consent
+
+Tag Manager runs only with `SITE_ENV=production` and `NEXT_PUBLIC_GTM_ID`. Consent defaults (decided 23 Nov 2026, `lib/analytics/consent.mjs`): advertising signals are denied for everyone; analytics is granted by default except for visitors from the EU/EEA, the UK and mainland China, who see a banner and opt in.
+
+- `proxy.ts` reads Vercel's `x-vercel-ip-country` header and sets the `fm_cr` cookie (`1` where an opt-in is required, `0` elsewhere). It carries no identifier and is not HttpOnly, because the browser reads it.
+- The consent snippet in `lib/analytics/gtm-snippets.mjs` reads `fm_consent` (the visitor's choice), then `fm_cr`, before Tag Manager loads. It is fixed text so the script policy can hash it; `tests/unit/consent.test.ts` runs it against every cookie case and holds it equal to `defaultAnalyticsStorage()`.
+- `components/analytics/ConsentBanner.tsx` shows the banner (Allow analytics / Decline), stores the choice for a year and sends a Consent Mode update. Any link to `#cookie-settings` reopens it; the cookie policy should carry one (legal copy, pending). Its strings are `NEW_CONSENT_COPY_FOR_APPROVAL` in `lib/analytics/consent-copy.ts`.
+- To change the regions, edit `CONSENT_REQUIRED_COUNTRIES`.

@@ -19,7 +19,7 @@ import "../styles/award.css";
 import "@/components/v52/Pages.module.css";
 import "../styles/v52-chrome.css";
 import { fontVariables } from "../fonts";
-import { Gtm } from "@/components/analytics/Gtm";
+import { Consent, Gtm } from "@/components/analytics/Gtm";
 import { ClickTracker } from "@/components/analytics/ClickTracker";
 import { JsonLd } from "@/components/JsonLd";
 import { homeDocumentTitle } from "@/content/home";
@@ -83,6 +83,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       </head>
       <body>
         <Gtm />
+        <Consent locale={locale} />
         <ClickTracker />
         {children}
       </body>
