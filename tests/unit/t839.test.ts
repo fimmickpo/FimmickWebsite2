@@ -55,8 +55,12 @@ describe("t839s3994 public fields", () => {
     expect(publishedMain("en", "products/crm-ops")).not.toContain("What is live today");
     expect(publishedMain("en", "products/geo")).toContain("opens your browser’s print preview");
     expect(publishedMain("zh-hans", "scan")).toContain("另存为 PDF");
-    expect(publishedMain("en", "contact")).toContain("An email enquiry does not confirm a meeting.");
-    expect(publishedMain("zh-hant", "contact")).toContain("電郵查詢不代表會面已獲確認。");
+    // Approved rewrite (23 Nov 2026): the intro points to the booking form first, email second. The form's
+    // status line still says a request does not confirm a meeting (lib/v52/booking.ts).
+    expect(publishedMain("en", "contact")).toContain("Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.");
+    expect(publishedMain("zh-hant", "contact")).toContain("想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。");
+    expect(publishedMain("zh-hans", "contact")).toContain("想以邮件联络？请写信至 business@fimmick.com，我们会回复并安排时间。");
+    expect(publishedMain("en", "contact")).not.toContain("we will discuss a suitable time separately");
   });
 
   // HELD: property-tools copy and hero require a Willy decision (Willy decision pending)

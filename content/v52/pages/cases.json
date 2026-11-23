@@ -369,7 +369,7 @@
         "book": true,
         "label": "Book a 20-minute call"
       },
-      "ctaNote": "Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting.",
+      "ctaNote": "Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.",
       "back": {
         "href": "/en/cases",
         "label": "← Cases"
@@ -515,7 +515,7 @@
         "book": true,
         "label": "Book a 20-minute call"
       },
-      "ctaNote": "Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting.",
+      "ctaNote": "Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.",
       "back": {
         "href": "/en/cases",
         "label": "← Cases"
@@ -661,7 +661,7 @@
         "book": true,
         "label": "Book a 20-minute call"
       },
-      "ctaNote": "Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting.",
+      "ctaNote": "Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.",
       "back": {
         "href": "/en/cases",
         "label": "← Cases"
@@ -836,7 +836,7 @@
         "book": true,
         "label": "Book a 20-minute call"
       },
-      "ctaNote": "Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting.",
+      "ctaNote": "Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.",
       "back": {
         "href": "/en/cases",
         "label": "← Cases"

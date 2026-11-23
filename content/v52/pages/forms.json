@@ -1076,7 +1076,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting."
+                      "Prefer email? Write to business@fimmick.com and we'll reply to arrange a time."
                     ]
                   }
                 ]
@@ -1143,7 +1143,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "請電郵 business@fimmick.com 提出查詢，合適時間將另行商議。電郵查詢不代表會面已獲確認。"
+                      "想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。"
                     ]
                   }
                 ]
@@ -1210,7 +1210,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "请将咨询内容发送至 business@fimmick.com，具体沟通时间另行商定。发送邮件不代表已确认会面。"
+                      "想以邮件联络？请写信至 business@fimmick.com，我们会回复并安排时间。"
                     ]
                   }
                 ]

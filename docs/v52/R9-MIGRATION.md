@@ -110,7 +110,12 @@ With real throttling, LCP now lands on the first paint on the detail pages. The 
 
 `/zh-hans` keeps it: without the hint the late Roboto request competes with the bold C2TC face its H1 waits for. CLS stayed 0 in every run. Every route is fully static (`revalidate: false`), so no runtime render overwrites these post-build edits (or the R10 script policy).
 
-## Copy flagged during migration (not changed: rule 1)
+## Copy flagged during migration: resolved (23 Nov 2026)
 
-- `cases/{property,education,food-and-beverage,hospitality}` (en): the note under the booking CTA still reads "Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting." The CTA now opens the on-site booking form (audit fix 2), so this note needs an approved rewrite (in `content/v52/pages/cases.json` once the family is retired).
-- `contact` (en, zh-Hant, zh-Hans): the intro under the H1 still reads "Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting." (and its translations), directly above the booking form. Same rewrite needed, in `content/v52/pages/forms.json`.
+The note under the booking CTA on `cases/{property,education,food-and-beverage,hospitality}` (en) and the intro under the contact H1 (en, zh-Hant, zh-Hans) said to email for a time ("…we will discuss a suitable time separately. An email enquiry does not confirm a meeting."), right beside the on-site booking form. The approved rewrite points to the form first and email second:
+
+- EN: "Prefer email? Write to business@fimmick.com and we'll reply to arrange a time."
+- zh-Hant: 「想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。」
+- zh-Hans (from the zh-Hant line through `lib/hans.ts`): 「想以邮件联络？请写信至 business@fimmick.com，我们会回复并安排时间。」
+
+The contact meta description quotes the new line (verbatim provenance), as does `llms.txt`. The form's status line still says a request does not confirm a meeting (`lib/v52/booking.ts`). The R9 golden fingerprints changed for exactly these 7 page/locale pairs.
