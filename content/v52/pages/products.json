@@ -2890,6 +2890,9 @@
                 ]
               },
               {
+                "slot": "product-demo"
+              },
+              {
                 "el": "section",
                 "cls": "prod-sec",
                 "c": [
@@ -3283,6 +3286,9 @@
                     ]
                   }
                 ]
+              },
+              {
+                "slot": "product-demo"
               },
               {
                 "el": "section",
@@ -3692,6 +3698,9 @@
                         ]
                       }
                     ]
+                  },
+                  {
+                    "slot": "product-demo"
                   },
                   {
                     "el": "p",

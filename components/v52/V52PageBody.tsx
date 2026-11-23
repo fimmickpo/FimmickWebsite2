@@ -52,7 +52,7 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
   const caseStudy = caseDetail(id, from);
   if (caseStudy) return <div><CaseDetail content={caseStudy} locale={locale} /></div>;
   const product = productDetail(id, from);
-  if (product) return <div className="v52-product"><ProductDetail content={product} locale={locale} /></div>;
+  if (product) return <div className="v52-product"><ProductDetail slug={id.slice("products/".length)} content={product} locale={locale} /></div>;
   const home = homeDetail(id, from);
   if (home) return <div className={styles.screen}><ContentTree content={home} locale={locale} /></div>;
   const form = formPageDetail(id, from);
