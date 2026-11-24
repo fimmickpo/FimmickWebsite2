@@ -1068,6 +1068,9 @@
                     "c": [
                       "FIMMICK AI Platform is our core platform, where AI agents prepare research, drafts and reports for your team to review. It includes team and organisation workspaces with member permissions, history and a file cabinet. Research topics and draft on-brand posts in one place. Your team decides whether each post goes out."
                     ]
+                  },
+                  {
+                    "slot": "product-film"
                   }
                 ]
               },
@@ -1457,6 +1460,9 @@
                     "c": [
                       "FIMMICK AI Platform 是我們的核心平台：AI 代理準備研究、草稿及報告，交您的團隊審閱。平台設有團隊及組織工作區，可設定成員權限，並提供歷史紀錄及檔案櫃。研究題目、起草符合品牌的 post，由您的團隊決定是否發出。"
                     ]
+                  },
+                  {
+                    "slot": "product-film"
                   }
                 ]
               },
@@ -1830,6 +1836,9 @@
                 ]
               }
             ]
+          },
+          {
+            "slot": "product-film"
           },
           {
             "el": "section",
