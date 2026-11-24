@@ -12,11 +12,24 @@ export const PHOTO_SLOTS = (Object.keys(photos) as PhotoId[]).map((id) => `photo
  * and solutions hubs and the solution pages). Each fills its box, keeps the box's aspect ratio and radius,
  * and shows the "Illustrative photograph / 示意相片" label (content/photography.ts provenance).
  */
-export function photoSlots(locale: Locale): Record<string, ReactNode> {
+export function photoSlots(locale: Locale, page?: string): Record<string, ReactNode> {
+  const first = page ? FIRST_PHOTO[page] : undefined;
   return Object.fromEntries(
     (Object.keys(photos) as PhotoId[]).map((id) => [
       `photo-${id}`,
-      <Photo key={id} id={id} locale={locale} className={styles.fill} sizes="(min-width: 1000px) 600px, 100vw" />,
+      <Photo key={id} id={id} locale={locale} className={styles.fill} sizes="(min-width: 1000px) 600px, 100vw" priority={id === first} />,
     ]),
   );
 }
+
+/**
+ * The first photograph on each page that has them: it is the page's largest paint (or close to it), so it
+ * loads eagerly with fetchpriority=high instead of lazily (Lighthouse: /solutions LCP 3.6 s → see commit).
+ * Its id appears only once on that page, so only that image is prioritised.
+ */
+const FIRST_PHOTO: Record<string, PhotoId> = {
+  services: "workshop-wall",
+  solutions: "property-gallery",
+  "solutions/management": "night-table",
+  "solutions/property": "property-gallery",
+};
