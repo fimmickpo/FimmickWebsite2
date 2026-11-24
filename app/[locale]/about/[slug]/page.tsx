@@ -65,6 +65,8 @@ function Body({ slug, locale }: { slug: AboutPage; locale: Locale }) {
       <>
         <section className="section">
           <div className="container">
+            {/* The milestones' own heading (screen readers), so the h3 items sit under an h2 rather than the page h1. */}
+            <h2 className="sr-only">{en ? "Milestones" : zh("里程碑", locale)}</h2>
             <ol className="steps steps--row" style={{ ["--cols" as string]: "4" }}>
               {timeline.map((m) => (
                 <li key={m.year}>

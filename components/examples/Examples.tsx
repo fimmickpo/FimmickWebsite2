@@ -522,7 +522,8 @@ export function WebsiteOpsExample({ data }: { data: WebOpsData }) {
         </p>
       </Pane>
       <Pane role="work" label={data.chrome.panes.work}>
-        <div style={{ overflowX: "auto" }}>
+        {/* Scrolls sideways on narrow screens, so it is focusable and named for keyboard users. */}
+        <div style={{ overflowX: "auto" }} tabIndex={0} role="region" aria-label={`${data.s.field} · ${data.s.before} · ${data.s.after}`}>
           <table className="diff">
             <thead>
               <tr>

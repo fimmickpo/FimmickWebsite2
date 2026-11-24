@@ -90,3 +90,7 @@ Tag Manager runs only with `SITE_ENV=production` and `NEXT_PUBLIC_GTM_ID`. Conse
 ## Field monitoring
 
 Real-visitor Core Web Vitals and same-origin script errors are reported to `POST /api/rum` and logged as `rum {json}` lines; `node scripts/monitoring/rum-summary.mjs <exported-logs>` gives p75 per page. No cookies or identifiers; off with `NEXT_PUBLIC_RUM=off`. Details: [docs/monitoring.md](docs/monitoring.md).
+
+## Accessibility sweep
+
+`node scripts/a11y/axe-all-pages.mjs` runs axe-core (WCAG 2.0–2.2 A/AA and best practices) over every published locale page of a running build (`--all` adds the archive) and exits 1 on any violation. 24 Nov 2026: 297 pages, 0 violations.
