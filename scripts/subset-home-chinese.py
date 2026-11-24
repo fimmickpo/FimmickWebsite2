@@ -59,13 +59,16 @@ if hashlib.sha256(master.read_bytes()).hexdigest() != MASTER_HASH:
     raise ValueError('Expected the Noto Sans TC 2.004 master matching the self-hosted faces')
 hant = CATALOG['pages']['home']['zh-hant']
 hans = CATALOG['hans']['home']
-critical = hero_chars(hant)
+# The public render replaces the catalogue's consultation link text after loading it.
+email_labels = json.loads((ROOT / 'content/v52/consultation-email.json').read_text(encoding='utf-8'))
+critical = hero_chars(hant) | Text(email_labels['zh-hant']).characters
 body = Text(hant['main'] + CATALOG['chrome']['zh-hant']).characters - critical
 body_css = write_face(master, 'noto-tc-home-body.woff2', body, 'Noto Sans TC', '100 900')
 (ASSETS / 'home-hant-body.css').write_text(body_css, encoding='utf-8', newline='\n')
 css = write_face(master, 'noto-tc-home-hero.woff2', critical, 'Noto Sans TC', '100 900')
 (ASSETS / 'home-hant.css').write_text(css, encoding='utf-8', newline='\n')
-css = write_face(master, 'noto-sc-home-body.woff2', Text(hans['main'] + CATALOG['chrome']['zh-hans']).characters, 'Noto Sans TC', '100 900')
+hans_body = Text(hans['main'] + CATALOG['chrome']['zh-hans'] + email_labels['zh-hans']).characters
+css = write_face(master, 'noto-sc-home-body.woff2', hans_body, 'Noto Sans TC', '100 900')
 css += write_face(ASSETS / 'Roboto-VariableFont_wdth,wght.woff2', 'roboto-hans-hero.woff2', hero_chars(hans), 'C2HansRoboto', '100 900')
 hero = hans['main'].split('</section>', 1)[0]
 regular = r'<p class="c2-(?:sub|disc)">.*?</p>'
@@ -78,5 +81,7 @@ for style, weight, points in [('Regular', '400', Text(''.join(paragraphs) + '↓
     css += write_face(ASSETS / f'NotoSansTC-{style}-hero-v0.2.3.woff2', f'c2-hans-{style.lower()}.woff2', points, 'C2HansTC', weight)
 # Separate family names prevent the unbounded Latin face from fetching again to test for CJK glyphs.
 css += '.c2-hero[data-lang="zh-hans"],.c2-hero[data-lang="zh-hans"] .c2-controls button{font-family:C2HansRoboto,C2HansTC,sans-serif}\n'
+# The original static hero font lacks the email wording. Use the home body face for those glyphs.
+css += '.c2-hero[data-lang="zh-hans"] .c2-call{font-family:C2HansRoboto,C2HansTC,"Noto Sans TC",sans-serif}\n'
 css += (ROOT / 'public/v52/hans-hero.css').read_text(encoding='utf-8')
 (ASSETS / 'home-hans.css').write_text(css, encoding='utf-8', newline='\n')

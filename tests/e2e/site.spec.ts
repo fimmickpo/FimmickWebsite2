@@ -86,11 +86,11 @@ test.describe("routes, redirects and indexing", () => {
 
   test("Simplified Chinese pages render converted copy with a zh-Hans hreflang", async ({ request }) => {
     const html = await (await request.get("/zh-hans")).text();
-    expect(html).toContain("预约 20 分钟咨询");
+    expect(html).toContain("发邮件安排 20 分钟咨询");
     expect(html).not.toContain("申請產品示範");
     expect(html).toContain('hrefLang="zh-Hans"');
     const services = await (await request.get("/zh-hans/services")).text();
-    expect(services).toContain("预约 20 分钟咨询");
+    expect(services).toContain("发邮件安排 20 分钟咨询");
     expect(services).not.toContain('id="social-listening"');
     expect(services).not.toContain("Meta title");
   });

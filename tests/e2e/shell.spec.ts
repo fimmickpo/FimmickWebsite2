@@ -105,7 +105,7 @@ test.describe("4.3 contact", () => {
     await expect(page.locator(".email-preview")).toHaveCount(0);
     const mail = page.locator("main a[href='mailto:business@fimmick.com']").first();
     await expect(mail).toBeVisible();
-    await expect(mail).toContainText("预约 20 分钟咨询");
+    await expect(mail).toContainText("发邮件安排 20 分钟咨询");
     await expect(page.locator("main")).toContainText("发送邮件不代表已确认会面");
   });
 
