@@ -1,6 +1,25 @@
 import { test, expect } from '@playwright/test';
 
 for (const locale of ['en', 'zh-hant', 'zh-hans']) {
+  test(`${locale} home and scan overview open the localized scanner`, async ({ page }) => {
+    const edition = locale === 'en' ? 'en' : 'zh-HK';
+    const target = `https://aiso-kappa.vercel.app/${edition}/scan`;
+    await page.route('https://aiso-kappa.vercel.app/**', route => route.fulfill({ body: 'Scanner destination' }));
+    for (const path of [`/${locale}`, `/${locale}/scan`]) {
+      await page.goto(path);
+      const action = page.locator(`main a[href^="${target}?"]`).first();
+      await expect(action).toHaveAttribute('hreflang', edition);
+      if (locale === 'zh-hans') await expect(action).toContainText('繁体中文');
+      if (path.endsWith('/scan')) {
+        await expect(page.locator('main form, main input, main [disabled], main [aria-disabled="true"]')).toHaveCount(0);
+        await expect(page.locator('main a[href="mailto:business@fimmick.com"]')).toBeVisible();
+      }
+      await action.click();
+      expect(new URL(page.url()).searchParams.get('utm_content')).toBe(`${locale}-scan`);
+      expect(page.url().split('?')[0]).toBe(target);
+    }
+  });
+
   test(`${locale} GEO publishes localized product links, report art and application schema`, async ({ page }) => {
     await page.goto(`/${locale}/products/geo`);
     const edition = locale === 'en' ? 'en' : 'zh-HK';

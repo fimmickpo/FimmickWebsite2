@@ -265,8 +265,8 @@ test.describe("1.5 drawer and route-change coordination", () => {
     await page.goto("/en");
     await jump(page, 2000);
     // v5.2 chrome is plain anchors, so this is a document navigation rather than a client transition.
-    await page.locator("main a[href='/en/scan']").click();
-    await expect(page).toHaveURL(/\/en\/scan$/);
+    await page.locator("main a[href='/en/products/geo']").first().click();
+    await expect(page).toHaveURL(/\/en\/products\/geo$/);
     const transform = await page.locator(".site-header").evaluate((el) => getComputedStyle(el).transform);
     expect(transform === "none" || transform === "matrix(1, 0, 0, 1, 0, 0)").toBe(true);
   });

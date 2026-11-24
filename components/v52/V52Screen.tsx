@@ -8,8 +8,9 @@ import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { v52Description, v52Doc, v52Route } from "@/lib/v52/catalog";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
-import { geoApplicationSchema, geoPublicFeatures, geoReportImage } from "@/lib/v52/geo-product";
+import { geoApplicationSchema, geoPublicFeatures, geoReportImage, geoScanActions } from "@/lib/v52/geo-product";
 import { GeoProductDetails } from "./GeoProductDetails";
+import { ScanOverview } from "./ScanOverview";
 
 const sectionZh: Record<string, string> = {
   products: "產品",
@@ -59,7 +60,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
   // The report guide precedes the existing consultation CTA in all three catalog layouts.
   const html = doc.reportGuide ? doc.main.replace('<section class="final">', `${doc.reportGuide}$&`) : doc.main;
-  const body = presentPublicHtml(html, locale);
+  const body = geoScanActions(presentPublicHtml(html, locale), locale);
   let main = doc.geoDetails ? geoPublicFeatures(body, locale, doc.geoDetails.brandedReports) : body;
   if (id === "home") main = homePosterDataAttributes(body);
   if (id === "products/aip") {
@@ -107,7 +108,9 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
           <link rel="stylesheet" href="/assets/hero/home-hant-body.css" />
         </noscript>
       ) : null}
-      <div data-hero-captions={doc.heroCaptions && JSON.stringify(doc.heroCaptions)} className={pageClass} dangerouslySetInnerHTML={{ __html: main }} />
+      {id === "scan" ? <ScanOverview locale={locale} /> : (
+        <div data-hero-captions={doc.heroCaptions && JSON.stringify(doc.heroCaptions)} className={pageClass} dangerouslySetInnerHTML={{ __html: main }} />
+      )}
       {doc.geoDetails && <GeoProductDetails locale={locale} copy={doc.geoDetails} />}
     </>
   );
