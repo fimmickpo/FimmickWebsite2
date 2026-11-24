@@ -13,6 +13,7 @@ import { ServiceDetail } from "@/components/v52/pages/ServiceDetail";
 import { CaseDetail } from "@/components/v52/pages/CaseDetail";
 import { ProductDetail } from "@/components/v52/pages/ProductDetail";
 import { DEMO_PRODUCTS, ProductPreview } from "@/components/v52/demos/ProductDemo";
+import { photoSlots } from "@/components/v52/media/SlotPhoto";
 import { ContentTree } from "@/components/v52/pages/ContentTree";
 import { ScanLeadForm } from "@/components/v52/forms/ScanLeadForm";
 import { BookingForm } from "@/components/v52/forms/BookingForm";
@@ -62,6 +63,6 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
   const form = formPageDetail(id, from);
   if (form) return <div><ContentTree content={form} locale={locale} slots={{ "scan-form": <ScanLeadForm locale={locale} />, "booking-form": <BookingForm locale={locale} /> }} /></div>;
   const tree = solutionDetail(id, from) ?? legalDetail(id, from) ?? hubDetail(id, from);
-  if (tree) return <div className={id === "products" ? "v52-products" : undefined}><ContentTree content={tree} locale={locale} slots={id === "products" ? productPreviews(locale) : undefined} /></div>;
+  if (tree) return <div className={id === "products" ? "v52-products" : undefined}><ContentTree content={tree} locale={locale} slots={{ ...photoSlots(locale), ...(id === "products" ? productPreviews(locale) : {}) }} /></div>;
   throw new Error(`V52PageBody: no typed content for "${id}" (${locale})`);
 }

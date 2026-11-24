@@ -1,0 +1,8 @@
+/* A photograph inside a v5.2 .ph image box: fill the box (its aspect ratio and radius stay the page's). */
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}

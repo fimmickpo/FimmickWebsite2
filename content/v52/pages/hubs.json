@@ -2496,7 +2496,12 @@
               },
               {
                 "el": "div",
-                "cls": "ph hero-visual"
+                "cls": "ph hero-visual",
+                "c": [
+                  {
+                    "slot": "photo-workshop-wall"
+                  }
+                ]
               }
             ]
           }
@@ -3037,7 +3042,12 @@
               },
               {
                 "el": "div",
-                "cls": "ph hero-visual"
+                "cls": "ph hero-visual",
+                "c": [
+                  {
+                    "slot": "photo-workshop-wall"
+                  }
+                ]
               }
             ]
           }
@@ -3610,7 +3620,12 @@
               },
               {
                 "el": "div",
-                "cls": "ph hero-visual"
+                "cls": "ph hero-visual",
+                "c": [
+                  {
+                    "slot": "photo-workshop-wall"
+                  }
+                ]
               }
             ]
           }
@@ -5653,7 +5668,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-property-gallery"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -5737,7 +5757,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-workshop-wall"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -5797,7 +5822,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-community-event"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -5875,7 +5905,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-proposal-table"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -5953,7 +5988,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-specialist-desk"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -6031,7 +6071,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-retail-counter"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -6109,7 +6154,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-hotel-desk"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -6187,7 +6237,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-review-desk"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -6284,7 +6339,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-night-table"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -6359,7 +6419,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-specialist-studio"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -6419,7 +6484,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-proposal-table"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -6479,7 +6549,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-review-desk"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -6557,7 +6632,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-retail-counter"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -7991,7 +8071,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-property-gallery"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -8075,7 +8160,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-workshop-wall"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -8135,7 +8225,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-community-event"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -8213,7 +8308,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-proposal-table"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -8291,7 +8391,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-specialist-desk"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -8369,7 +8474,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-retail-counter"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -8447,7 +8557,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-hotel-desk"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -8525,7 +8640,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-review-desk"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -8622,7 +8742,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-night-table"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -8697,7 +8822,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-specialist-studio"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -8757,7 +8887,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-proposal-table"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -8817,7 +8952,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-review-desk"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -8895,7 +9035,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-retail-counter"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -10329,7 +10474,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-property-gallery"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -10407,7 +10557,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-workshop-wall"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -10459,7 +10614,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-community-event"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -10529,7 +10689,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-proposal-table"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -10599,7 +10764,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-specialist-desk"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -10669,7 +10839,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-retail-counter"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -10739,7 +10914,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-hotel-desk"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -10809,7 +10989,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-review-desk"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -10898,7 +11083,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-night-table"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -10967,7 +11157,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-specialist-studio"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -11019,7 +11214,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-proposal-table"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -11071,7 +11271,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-review-desk"
+                              }
+                            ]
                           },
                           {
                             "el": "div",
@@ -11141,7 +11346,12 @@
                             "cls": "ph scn-ph",
                             "attrs": {
                               "aria-hidden": "true"
-                            }
+                            },
+                            "c": [
+                              {
+                                "slot": "photo-retail-counter"
+                              }
+                            ]
                           },
                           {
                             "el": "div",

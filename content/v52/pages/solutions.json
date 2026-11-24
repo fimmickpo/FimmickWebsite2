@@ -41,7 +41,12 @@
                 "el": "div",
                 "cls": "ph cp-visual",
                 "label": "Image slot",
-                "role": "img"
+                "role": "img",
+                "c": [
+                  {
+                    "slot": "photo-night-table"
+                  }
+                ]
               },
               {
                 "el": "div",
@@ -438,7 +443,12 @@
                 "el": "div",
                 "cls": "ph cp-visual",
                 "label": "圖片位",
-                "role": "img"
+                "role": "img",
+                "c": [
+                  {
+                    "slot": "photo-night-table"
+                  }
+                ]
               },
               {
                 "el": "div",
@@ -835,7 +845,12 @@
                 "el": "div",
                 "cls": "ph cp-visual",
                 "label": "图片位",
-                "role": "img"
+                "role": "img",
+                "c": [
+                  {
+                    "slot": "photo-night-table"
+                  }
+                ]
               },
               {
                 "el": "div",
@@ -1227,7 +1242,12 @@
                 "el": "div",
                 "cls": "ph cp-visual",
                 "label": "Image slot",
-                "role": "img"
+                "role": "img",
+                "c": [
+                  {
+                    "slot": "photo-property-gallery"
+                  }
+                ]
               },
               {
                 "el": "div",
@@ -1481,7 +1501,12 @@
                 "el": "div",
                 "cls": "ph cp-visual",
                 "label": "圖片位",
-                "role": "img"
+                "role": "img",
+                "c": [
+                  {
+                    "slot": "photo-property-gallery"
+                  }
+                ]
               },
               {
                 "el": "div",

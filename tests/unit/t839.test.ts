@@ -349,7 +349,10 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
     expect({ chips, wraps, heads, notes }).toEqual({ chips: 0, wraps: 0, heads: 0, notes: 0 });
   });
 
-  it("renders .ph slots as empty brand-colour blocks with no placeholder copy", () => {
+  // Decided 24 Nov 2026 (B1 / G3): the .ph image boxes show the site's illustrative photographs
+  // (content/photography.ts), each with alt text and the "Illustrative photograph / 示意相片" label,
+  // until design supplies approved images; no "image TBD" copy.
+  it("fills every .ph image box with a labelled illustrative photograph", () => {
     const pages = [
       ["en", "services"], ["zh-hant", "services"], ["zh-hans", "services"],
       ["en", "solutions"], ["zh-hant", "solutions"], ["zh-hans", "solutions"],
@@ -359,16 +362,16 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
     let slots = 0;
     for (const [locale, id] of pages) {
       const html = publishedMain(locale, id);
-      const blocks = html.match(/<div[^>]*class="[^"]*\bph\b[^"]*"[^>]*>[\s\S]*?<\/div>/g) ?? [];
-      slots += blocks.length;
-      for (const block of blocks) {
-        const inner = block.replace(/^<div[^>]*>/, "").replace(/<\/div>$/, "").trim();
-        expect(inner, `${locale} ${id}`).toBe("");
-        expect(block).not.toContain("image TBD");
-        expect(block).not.toContain("示意圖");
-        expect(block).not.toContain("示意图");
-        expect(block).not.toContain("示意相片");
-        expect(block).not.toMatch(/class="sample"/);
+      const opens = [...html.matchAll(/<div[^>]*class="[^"]*\bph\b[^"]*"[^>]*>/g)];
+      slots += opens.length;
+      const label = locale === "en" ? "Illustrative photograph" : "示意相片"; // the same in Simplified
+      for (const open of opens) {
+        const after = html.slice(open.index! + open[0].length, open.index! + open[0].length + 4000);
+        const figure = after.match(/^\s*<figure[^>]*class="[^"]*\bphoto\b[\s\S]*?<\/figure>/)?.[0];
+        expect(figure, `${locale} ${id}: a photo inside the box`).toBeTruthy();
+        expect(figure).toMatch(/<img[^>]*\balt="[^"]{12,}"/);
+        expect(figure).toContain(label);
+        expect(figure).not.toContain("image TBD");
       }
     }
     expect(slots).toBeGreaterThanOrEqual(46);
