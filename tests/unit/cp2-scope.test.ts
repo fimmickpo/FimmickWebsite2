@@ -2,12 +2,13 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { v52Catalog, v52Doc } from "@/lib/v52/catalog";
-import { v52Chrome } from "@/lib/v52/catalog";
 import { notFoundChrome, notFoundChromeHtml } from "@/lib/v52/not-found-chrome";
 import { NOT_FOUND_FONT_ROBOTO, notFoundDocument } from "@/lib/v52/not-found-document";
 import { localeSheetNames, localeSheetsCss, prefixlessSheetNames, prefixlessSheetsCss } from "@/lib/v52/not-found-styles";
-import { localeSwitchHref } from "@/lib/v52/locale-switch";
+import { applyLocaleNav, localeSwitchHref } from "@/lib/v52/locale-switch";
+import { presentPublicHtml } from "@/lib/v52/public-surface";
+import { tokens } from "../helpers/html-tokens";
+import { publishedChrome, publishedMain } from "../helpers/published";
 
 const PROBES = ["/zh-hant/platform/nope", "/zh-hant/knowledge-hub/nope", "/zh-hans/nope", "/en/nope", "/en/services/not-a-service", "/totally-unknown", "/x"];
 
@@ -16,18 +17,19 @@ function visible(html: string) {
 }
 
 describe("scan overflow stays outside the hero", () => {
-  const css = readFileSync("public/v52/scoped.css", "utf8");
+  const css = readFileSync("app/styles/v52-pages.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const scanRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((rule) => rule[1].includes("scan-page") && /white-space:\s*normal/.test(rule[2]));
 
   it("wraps only the non-hero secondary link and its label", () => {
     expect(scanRules.map((rule) => rule[1].replace(/\s+/g, " ").trim())).toEqual([
-      ":is(.v52-page.scan-page) a.btn.btn-secondary,:is(.v52-page.scan-page) a.btn.btn-secondary .new-unwired-label",
+      // R12 pruned the second selector (.new-unwired-label): no page renders that label.
+      ":is(.v52-page.scan-page) a.btn.btn-secondary",
     ]);
   });
 
   it("does not match the hero button or a pending-note", () => {
     for (const locale of ["en", "zh-hant"] as const) {
-      const main = v52Doc(locale, "scan").main;
+      const main = publishedMain(locale, "scan");
       const hero = main.match(/<button\b[^>]*id="hero-cta"[^>]*>/)?.[0] ?? "";
       expect(hero).toContain('class="btn btn-primary btn-lg"');
       expect(hero.startsWith("<button")).toBe(true);
@@ -43,7 +45,7 @@ describe("scan overflow stays outside the hero", () => {
 });
 
 describe("protected Hans property-tools hero", () => {
-  const html = v52Catalog().hans["products/property-tools"].main;
+  const html = publishedMain("zh-hans", "products/property-tools");
   const hero = html.slice(html.indexOf('class="hero-ctas"'), html.indexOf("</div>", html.indexOf('class="hero-ctas"')));
 
   // HELD: property-tools hero link requires a decision (Willy decision pending)
@@ -55,7 +57,7 @@ describe("protected Hans property-tools hero", () => {
   it("keeps the approved non-hero links and the privacy repair", () => {
     expect(html).toContain('btn-ondark btn-lg" href="/zh-hans/scan"');
     expect(html).toContain('href="/zh-hans/products"');
-    expect(v52Catalog().hans["data-deletion"].main).toContain('href="/zh-hans/privacy"');
+    expect(publishedMain("zh-hans", "data-deletion")).toContain('href="/zh-hans/privacy"');
   });
 });
 
@@ -93,7 +95,7 @@ describe("visible locale 404 document", () => {
     expect(html).toContain('<a class="btn" href="/en">');
     expect(html).toContain('<em class="accent">find that page</em>');
     expect(html).toContain('class="nf__record"');
-    expect(readFileSync("public/v52/scoped.css", "utf8")).not.toContain("nf-lang");
+    for (const sheet of ["v52-chrome.css", "v52-pages.css"]) expect(readFileSync(`app/styles/${sheet}`, "utf8")).not.toContain("nf-lang");
     const prefixless = notFoundDocument("/x");
     expect(prefixless).toContain('class="btn-row"');
     expect(prefixless).toContain("English home");
@@ -112,10 +114,17 @@ describe("visible locale 404 document", () => {
     }
   });
 
-  it("uses the catalog chrome bytes without importing the catalog loader", () => {
+  it("keeps its frozen copy of the chrome in step with the site chrome, without importing the catalog loader", () => {
+    // The 404 document is a standalone string (no React, no ChromeBehavior), so it keeps the catalog's
+    // chrome copy with its inline menu handlers. After the public pass and the locale nav it must equal
+    // the site chrome (components/v52/LocaleChrome.tsx), apart from those handlers.
+    const noHandlers = (html: string) => html.replace(/\sonclick="[^"]*"/g, "");
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
-      expect(notFoundChromeHtml[locale]).toBe(v52Catalog().chrome[locale]);
-      expect(notFoundChrome(locale)).toEqual(v52Chrome(locale));
+      const nf = notFoundChrome(locale);
+      expect(notFoundChromeHtml[locale]).toBe(nf.header + nf.footer);
+      const site = publishedChrome(locale);
+      expect(tokens(`<div class="v52-chrome">${noHandlers(applyLocaleNav(presentPublicHtml(nf.header, locale), `/${locale}`))}</div>`)).toEqual(tokens(site.header));
+      expect(tokens(`<div class="v52-chrome">${presentPublicHtml(nf.footer, locale)}</div>`)).toEqual(tokens(site.footer));
     }
     expect(readFileSync("lib/v52/not-found-document.ts", "utf8")).not.toContain("v52/catalog");
     const closure = spawnSync(process.execPath, ["scripts/v52/prove-404-closure.mjs"], {

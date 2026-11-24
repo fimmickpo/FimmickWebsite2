@@ -1,0 +1,2792 @@
+{
+  "ai-training": {
+    "en": {
+      "eyebrow": "AI Training & Enablement",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Teach the judgement as well as the tool.",
+      "intro": [
+        "Knowing how to produce a draft is different from knowing whether to use it. Practical learning should connect a task, the material it needs and the checks a person must make before taking the next step."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Teams defining how different roles should prepare, review or supervise AI-assisted work, and managers who need clear learning objectives before choosing a training format."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Identify the audience, relevant tasks and current experience. Agree what participants should be able to explain or demonstrate, rather than assuming every role needs the same session.",
+                "Propose a training plan by role and practical workshop activities using appropriate material. Make review responsibilities and tool limitations part of the exercise.",
+                "Define the practical outputs and adoption support to discuss after the session. Confirm the format and arrangements before treating a programme as scheduled or available."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A role-based training plan, hands-on workshop outline, practical learning outputs and scoped adoption support. Topics, format, materials and participation arrangements are agreed; no fixed duration, certification or product access is included by assumption."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The roles involved, tasks participants need to understand, existing policies and suitable non-sensitive examples. Identify any access or content restrictions before selecting exercises."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team agrees the learning priorities, suitable tools and rules for applying the learning at work. Workshop participation does not authorise use of confidential data, independent publication or unreviewed system changes. Learning activities are not a guarantee of adoption or business outcomes."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services#ai-training-and-enablement",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "AI Training & Enablement",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "不只學工具，更要學判斷。",
+      "intro": [
+        "懂得產生草稿，與懂得判斷是否應使用草稿，是兩回事。實務學習應連接工作、所需資料，以及人員進行下一步前必須完成的檢查。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要釐清不同角色如何準備、審閱或監督 AI 輔助工作的團隊，以及希望在選擇培訓形式前先訂明學習目標的管理人員。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "了解對象、相關工作及現有經驗，確認參加者應能解釋或示範甚麼，不預設每個角色都需要同一課節。",
+                "按角色提出培訓計劃，以合適材料設計實作活動，將審閱責任及工具限制納入練習。",
+                "訂明實務學習輸出及課後可商討的應用支援。形式與安排獲確認前，不視為已排期或可報名的課程。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "按角色制定的培訓計劃、實作工作坊大綱、實務學習輸出及指定範圍的應用支援。主題、形式、教材及參與安排須商定，不預設包含固定時數、認證或產品存取權限。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "參與角色、需要理解的工作、現有政策及合適的非敏感例子；選擇練習前，先列明存取或內容限制。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "學習重點、合適工具及工作應用規則由您的團隊確認。參與工作坊不代表獲授權使用機密資料、自行發布或進行未經審閱的系統修改。學習活動不保證採用程度或業務成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services#ai-training-and-enablement",
+        "label": "← 服務目錄"
+      }
+    }
+  },
+  "business-intelligence": {
+    "en": {
+      "eyebrow": "Business Intelligence",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Define the measure before the dashboard.",
+      "intro": [
+        "A report is difficult to use when each team counts the same work differently. Start by agreeing the questions the report should answer, how each measure is defined, and who owns the conclusion."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Teams who need a shared view of performance, and who first need to agree what will be measured and who owns each measure. It is a useful starting point when existing reports cannot be compared with confidence."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Review the questions the reports should answer, the sources you can share, and how measures are defined today. Identify where a definition is already clear and where a decision is still needed.",
+                "Propose metric definitions and a reporting structure for discussion, including who owns each measure and how often a brief should be prepared.",
+                "Set out a dashboard and briefing approach that can be implemented within the systems and access you confirm. Integrations are arranged per project."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Agreed metric definitions; a dashboard and reporting cadence to discuss; and written briefs that explain what changed and why. The measures, sources and reporting arrangements are agreed for the engagement, not assumed to be included in every project."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The questions you need answered, existing reports you are authorised to share, and a note of the data sources and owners. Identify who can decide the definitions and how the reports will be used."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides the definitions, the conclusions drawn from the figures, and whether a dashboard or brief is used. Reports support review; they do not guarantee a particular business result."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "Business Intelligence",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "先定義指標，再設計 dashboard。",
+      "intro": [
+        "當各團隊以不同方式計算同一項工作，報告便難以使用。起步時，先確認報告應解答的問題、各項指標的定義，以及由誰對結論負責。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要共同檢視表現，並須先釐清量度項目及負責人的團隊。當現有報告難以互相比較時，可由此開始。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "檢視報告應解答的問題、您可分享的資料來源，以及現時如何定義指標，釐清哪些定義已清楚、哪些仍待決定。",
+                "擬訂指標定義及報告結構供您審閱，包括各指標的負責人，以及簡報的準備節奏。",
+                "按您確認的系統及存取權限，提出 dashboard 及簡報的做法。所需系統按項目接駁。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "經確認的指標定義、供商討的 dashboard 及報告節奏，以及說明變化及原因的書面簡報。實際指標、來源及報告安排須按項目商定，並非每項工作均包含所有內容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要解答的問題、您有權分享的現有報告，以及資料來源與負責人的說明；同時確認誰可決定定義，以及報告將如何使用。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "指標定義、由此得出的結論，以及是否採用某個 dashboard 或簡報，均由您的團隊決定。報告協助檢視工作，並不保證特定業務成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services",
+        "label": "← 服務目錄"
+      }
+    },
+    "zh-hans": {
+      "eyebrow": "Business Intelligence",
+      "eyebrowLang": "en",
+      "scopeNote": "以下内容是商讨工作的起点，并非固定套餐。开展工作前，我们会与您确认工作范围、所需资料、审阅责任及相关系统限制。",
+      "title": "先定义指标，再设计 dashboard。",
+      "intro": [
+        "当各团队以不同方式计算同一项工作，报告便难以使用。起步时，先确认报告应解答的问题、各项指标的定义，以及由谁对结论负责。"
+      ],
+      "sections": [
+        {
+          "heading": "适用对象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要共同检视表现，并须先厘清量度项目及负责人的团队。当现有报告难以互相比较时，可由此开始。"
+            }
+          ]
+        },
+        {
+          "heading": "建议做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "检视报告应解答的问题、您可分享的资料来源，以及现时如何定义指标，厘清哪些定义已清楚、哪些仍待决定。",
+                "拟订指标定义及报告结构供您审阅，包括各指标的负责人，以及简报的准备节奏。",
+                "按您确认的系统及访问权限，提出 dashboard 及简报的做法。所需系统按项目接驳。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "经确认的指标定义、供商讨的 dashboard 及报告节奏，以及说明变化及原因的书面简报。实际指标、来源及报告安排须按项目商定，并非每项工作均包含所有内容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可准备的资料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要解答的问题、您有权分享的现有报告，以及资料来源与负责人的说明；同时确认谁可决定定义，以及报告将如何使用。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的团队决定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "指标定义、由此得出的结论，以及是否采用某个 dashboard 或简报，均由您的团队决定。报告协助检视工作，并不保证特定业务成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先厘清工作，再选择方案。",
+        "body": "请带同一项目前的挑战、现有资料及需要作出的决定，与 FIMMICK 商讨切实可行的起步范围。",
+        "label": "预约 20 分钟咨询"
+      },
+      "back": {
+        "href": "/zh-hans/services",
+        "label": "← 服务目录"
+      }
+    }
+  },
+  "content-creative": {
+    "en": {
+      "eyebrow": "Content & Creative",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Keep the brief and the brand connected.",
+      "intro": [
+        "Content becomes difficult to manage when drafts, variants and the brief answer different questions. Start by agreeing the purpose of the work, the brand and factual material that must be respected, and how your team will review what is produced."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Marketing and brand teams preparing content for a campaign or a regular programme, and who need drafts and variants to stay connected to one brief. It is a useful starting point when more versions are needed without losing the brand or the facts."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Review your brief, brand inputs and the confirmed facts you can share. Identify where the message is already clear and where a decision is still needed.",
+                "Prepare drafts and, where agreed, variants for the channels and languages in scope, for your team to review.",
+                "Agree how your team will review the work before it is used, and how finished materials will be organised for handover. Execution is limited to the operating scope agreed with you."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A content plan for discussion; drafts and agreed variants; and a review and handover arrangement. The volume, formats, channels and languages are agreed for the engagement, not assumed to be included in every project."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your brief, brand guidelines, confirmed facts and any existing materials you are authorised to share. Identify who can review the work and decide whether it is used."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides whether drafts, variants and finished materials are used. This service does not include publishing on your behalf, and it does not guarantee a particular campaign outcome."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "Content & Creative",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "讓創意簡報與品牌方向一致。",
+      "intro": [
+        "當草稿、版本與簡報各自回應不同問題，內容便難以統籌。起步時，先確認工作目的、必須依從的品牌及事實資料，以及團隊將如何審閱產出。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "正在籌備活動或定期內容，並需要各版本緊扣同一簡報的市場推廣及品牌團隊。當需要更多版本，同時不能偏離品牌或事實時，可由此開始。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "檢視您的簡報、品牌素材及可分享的已確認資料，釐清訊息何處已清楚、何處仍待決定。",
+                "按議定渠道及語言準備草稿及（如已商定）不同版本，供您的團隊審閱。",
+                "確認團隊在使用前如何審閱，以及完成的素材如何整理移交。執行工作以雙方議定的範圍為限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "供商討的內容計劃、草稿及議定版本，以及審閱與移交安排。實際數量、格式、渠道及語言須按項目商定，並非每項工作均包含所有內容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "工作簡報、品牌指引、已確認資料，以及您有權分享的現有素材；同時確認誰可審閱有關工作，並決定是否採用。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "草稿、版本及完成的素材是否採用，均由您的團隊決定。此服務不包括代為發布，亦不保證特定推廣成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services",
+        "label": "← 服務目錄"
+      }
+    },
+    "zh-hans": {
+      "eyebrow": "Content & Creative",
+      "eyebrowLang": "en",
+      "scopeNote": "以下内容是商讨工作的起点，并非固定套餐。开展工作前，我们会与您确认工作范围、所需资料、审阅责任及相关系统限制。",
+      "title": "让创意简报与品牌方向一致。",
+      "intro": [
+        "当草稿、版本与简报各自回应不同问题，内容便难以统筹。起步时，先确认工作目的、必须依从的品牌及事实资料，以及团队将如何审阅产出。"
+      ],
+      "sections": [
+        {
+          "heading": "适用对象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "正在筹备活动或定期内容，并需要各版本紧扣同一简报的市场推广及品牌团队。当需要更多版本，同时不能偏离品牌或事实时，可由此开始。"
+            }
+          ]
+        },
+        {
+          "heading": "建议做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "检视您的简报、品牌素材及可分享的已确认资料，厘清信息何处已清楚、何处仍待决定。",
+                "按议定渠道及语言准备草稿及（如已商定）不同版本，供您的团队审阅。",
+                "确认团队在使用前如何审阅，以及完成的素材如何整理移交。执行工作以双方议定的范围为限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "供商讨的内容计划、草稿及议定版本，以及审阅与移交安排。实际数量、格式、渠道及语言须按项目商定，并非每项工作均包含所有内容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可准备的资料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "工作简报、品牌指引、已确认资料，以及您有权分享的现有素材；同时确认谁可审阅有关工作，并决定是否采用。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的团队决定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "草稿、版本及完成的素材是否采用，均由您的团队决定。此服务不包括代为发布，亦不保证特定推广成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先厘清工作，再选择方案。",
+        "body": "请带同一项目前的挑战、现有资料及需要作出的决定，与 FIMMICK 商讨切实可行的起步范围。",
+        "label": "预约 20 分钟咨询"
+      },
+      "back": {
+        "href": "/zh-hans/services",
+        "label": "← 服务目录"
+      }
+    }
+  },
+  "crm-sales": {
+    "en": {
+      "eyebrow": "CRM & Sales Automation",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Make the follow-up rules explicit.",
+      "intro": [
+        "If teams interpret sales stages differently or rely on informal follow-up, adding automation can leave the underlying uncertainty untouched. Start by defining the records, responsibilities and decisions the process needs."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Sales and operations teams reviewing how enquiries are recorded and followed up, particularly where responsibilities need to be agreed across people or systems."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Map the current record structure, sales stages and follow-up process. Identify missing definitions and decisions that cannot be made by a system alone.",
+                "Propose ownership and routing rules for review, including when a person should intervene. Agree what each stage means before discussing automated actions.",
+                "Assess any proposed integration against the systems and access actually available. Agree the supported work separately; a process design does not establish that an integration already exists."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A CRM record structure and stage definitions, proposed routing and ownership rules, and a follow-up process for review. Any configuration or integration must have a confirmed scope, responsible owner and acceptance checks."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Current field and stage definitions, a description of follow-up responsibilities and non-sensitive examples of the process. Share personal or customer data only where authorised and necessary for agreed work."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides record definitions, ownership, follow-up policy, access and any proposed system changes. Exceptions and customer commitments remain human decisions. This service does not mean AI CRM routes, tracks or replies to enquiries on its own."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services#crm-and-sales-automation",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "CRM & Sales Automation",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "清楚訂明跟進規則。",
+      "intro": [
+        "若團隊對銷售階段理解不一，或依靠非正式方式跟進，加入自動化也未必能解決根本的不清晰。起步時，先界定流程所需的紀錄、責任與決定。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "正在檢視查詢紀錄與跟進方式，尤其需要跨人員或系統確認責任的銷售及營運團隊。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "梳理現有紀錄結構、銷售階段及跟進流程，找出未有定義之處，以及不能單靠系統作出的決定。",
+                "提出負責及分配規則供您審閱，包括何時需要人工介入；討論自動執行前，先確認每個階段的意思。",
+                "按實際系統及可用權限評估擬議串接，另行確認可支援的工作。流程設計不代表相關串接已經存在。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "CRM 紀錄結構、階段定義、擬議的分配與負責規則，以及供審閱的跟進流程。任何設定或串接均須確認範圍、負責人及驗收檢查。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "現有欄位與階段定義、跟進責任說明，以及不含敏感資料的流程例子。個人或客戶資料只應在獲授權且議定工作確有需要時分享。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "紀錄定義、責任、跟進政策、存取權限及擬議系統修改均由您的團隊批准。例外處理及對客承諾仍由人員決定。本服務不表示 AI CRM 會自動分配、追蹤或回覆查詢。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services#crm-and-sales-automation",
+        "label": "← 服務目錄"
+      }
+    }
+  },
+  "customer-experience": {
+    "en": {
+      "eyebrow": "Customer Experience",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Define the answer and the next step.",
+      "intro": [
+        "Service work becomes difficult when routine questions and complex cases follow the same path. Start by agreeing what can be answered from confirmed material, how an enquiry should be routed, and when it must go to a person."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Service and experience teams who need a clearer journey for customers, and who want routing and escalation rules that the team can operate. It is a useful starting point when routine questions take time away from cases that need judgement."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Review how enquiries arrive today, the questions that recur, and the policies or confirmed answers you can share. Identify where a next step is already clear and where a decision is still needed.",
+                "Propose a service journey, a library of confirmed answers, and routing and escalation rules for discussion.",
+                "Agree how experience will be reviewed, and how your team will handle sensitive cases. Integrations are arranged per project. Execution is limited to the operating scope agreed with you."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A service journey to discuss; a library of confirmed answers; routing and escalation rules; and a way to review the experience. The channels, journeys and knowledge in scope are agreed for the engagement, not assumed to be included in every project."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A view of how enquiries arrive, service policies, confirmed answers you can share, and a note of who owns sensitive cases. Identify who can decide the answers and the routing rules."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides the answers, the routing and escalation rules, and how sensitive cases are handled. This service does not mean every enquiry is answered without a person, and it does not guarantee a particular service outcome."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "Customer Experience",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "釐清答覆與下一步。",
+      "intro": [
+        "當例行問題與複雜個案走同一條路徑，服務工作便難以處理。起步時，先確認哪些問題可按已確認資料作答、查詢應如何分流，以及何時必須交由專人處理。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要更清晰顧客旅程，並希望訂立團隊可執行的分流及上報規則的服務及體驗團隊。當例行問題佔用需判斷個案的時間時，可由此開始。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "檢視現時查詢如何進入、重複出現的問題，以及您可分享的政策或已確認答案，釐清哪些下一步已清楚、哪些仍待決定。",
+                "擬訂服務旅程、已確認答案庫，以及分流與上報規則，供您審閱。",
+                "確認如何檢視體驗，以及團隊如何處理敏感個案。所需系統按項目接駁。執行工作以雙方議定的範圍為限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "供商討的服務旅程、已確認答案庫、分流及上報規則，以及檢視體驗的方式。實際渠道、旅程及知識範圍須按項目商定，並非每項工作均包含所有內容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "查詢進入方式、服務政策、可分享的已確認答案，以及敏感個案負責人的說明；同時確認誰可決定答案及分流規則。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "答案、分流及上報規則，以及敏感個案的處理方式，均由您的團隊決定。此服務並不表示每項查詢都無需專人處理，亦不保證特定服務成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services",
+        "label": "← 服務目錄"
+      }
+    },
+    "zh-hans": {
+      "eyebrow": "Customer Experience",
+      "eyebrowLang": "en",
+      "scopeNote": "以下内容是商讨工作的起点，并非固定套餐。开展工作前，我们会与您确认工作范围、所需资料、审阅责任及相关系统限制。",
+      "title": "厘清答复与下一步。",
+      "intro": [
+        "当例行问题与复杂个案走同一条路径，服务工作便难以处理。起步时，先确认哪些问题可按已确认资料作答、查询应如何分流，以及何时必须交由专人处理。"
+      ],
+      "sections": [
+        {
+          "heading": "适用对象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要更清晰客户旅程，并希望订立团队可执行的分流及上报规则的服务及体验团队。当例行问题占用需判断个案的时间时，可由此开始。"
+            }
+          ]
+        },
+        {
+          "heading": "建议做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "检视现时查询如何进入、重复出现的问题，以及您可分享的政策或已确认答案，厘清哪些下一步已清楚、哪些仍待决定。",
+                "拟订服务旅程、已确认答案库，以及分流与上报规则，供您审阅。",
+                "确认如何检视体验，以及团队如何处理敏感个案。所需系统按项目接驳。执行工作以双方议定的范围为限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "供商讨的服务旅程、已确认答案库、分流及上报规则，以及检视体验的方式。实际渠道、旅程及知识范围须按项目商定，并非每项工作均包含所有内容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可准备的资料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "查询进入方式、服务政策、可分享的已确认答案，以及敏感个案负责人的说明；同时确认谁可决定答案及分流规则。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的团队决定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "答案、分流及上报规则，以及敏感个案的处理方式，均由您的团队决定。此服务并不表示每项查询都无需专人处理，亦不保证特定服务成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先厘清工作，再选择方案。",
+        "body": "请带同一项目前的挑战、现有资料及需要作出的决定，与 FIMMICK 商讨切实可行的起步范围。",
+        "label": "预约 20 分钟咨询"
+      },
+      "back": {
+        "href": "/zh-hans/services",
+        "label": "← 服务目录"
+      }
+    }
+  },
+  "data-hub": {
+    "en": {
+      "eyebrow": "Data Hub & Integration",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Know the source and the permitted use.",
+      "intro": [
+        "Connected work inherits problems when the same record is held in more than one place, or when it is not clear who may use it. Start by agreeing what the sources are, who owns them, and the use that is permitted."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Teams who need trusted records for a workflow, and who first need a clear map of sources, owners and permitted use. It is a useful starting point when connected workflows or reports would otherwise inherit inconsistent records."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Review the systems and sources you can describe, the owners of those records, and the privacy or consent requirements that apply. Identify where a definition is already clear and where a decision is still needed.",
+                "Propose a source map, shared definitions and quality rules, and the integration flows to discuss.",
+                "Set out a handover arrangement, including how the work will be monitored. Integrations are arranged per project. Execution is limited to the operating scope agreed with you."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A source map; data definitions and quality rules; integration flows to discuss; and handover documentation. The sources and flows in scope are agreed for the engagement, not assumed to be included in every project."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A description of the relevant systems, the record owners, and the privacy or consent requirements you can share. Identify who can decide access and identity rules."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides access, identity rules and permitted use. This service does not include processing without a lawful basis, and it does not assume a particular system is in place."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "Data Hub & Integration",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "釐清來源與獲准用途。",
+      "intro": [
+        "當同一紀錄存放於多處，或用途及權限並不清楚，接駁後的工作便會承接下來的問題。起步時，先確認來源是甚麼、由誰負責，以及獲准的用途。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要為某個流程提供可依賴的紀錄，並須先釐清來源、負責人及獲准用途的團隊。當接駁後的流程或報告可能承接不一致的紀錄時，可由此開始。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "檢視您可說明的系統及來源、紀錄負責人，以及適用的私隱或同意要求，釐清哪些定義已清楚、哪些仍待決定。",
+                "擬訂來源對照、共用定義及質素規則，以及供商討的接駁流程。",
+                "提出移交安排，包括如何監察有關工作。所需系統按項目接駁。執行工作以雙方議定的範圍為限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "來源對照、資料定義及質素規則、供商討的接駁流程，以及移交文件。實際來源及流程須按項目商定，並非每項工作均包含所有內容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "相關系統說明、紀錄負責人，以及您可分享的私隱或同意要求；同時確認誰可決定存取及身份規則。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "存取權限、身份規則及獲准用途，均由您的團隊決定。此服務不包括在沒有合法依據的情況下處理資料，亦不預設某套系統已經就緒。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services",
+        "label": "← 服務目錄"
+      }
+    },
+    "zh-hans": {
+      "eyebrow": "Data Hub & Integration",
+      "eyebrowLang": "en",
+      "scopeNote": "以下内容是商讨工作的起点，并非固定套餐。开展工作前，我们会与您确认工作范围、所需资料、审阅责任及相关系统限制。",
+      "title": "厘清来源与获准用途。",
+      "intro": [
+        "当同一记录存放于多处，或用途及权限并不清楚，接驳后的工作便会承接下来的问题。起步时，先确认来源是什么、由谁负责，以及获准的用途。"
+      ],
+      "sections": [
+        {
+          "heading": "适用对象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要为某个流程提供可依赖的记录，并须先厘清来源、负责人及获准用途的团队。当接驳后的流程或报告可能承接不一致的记录时，可由此开始。"
+            }
+          ]
+        },
+        {
+          "heading": "建议做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "检视您可说明的系统及来源、记录负责人，以及适用的隐私或同意要求，厘清哪些定义已清楚、哪些仍待决定。",
+                "拟订来源对照、共用定义及质素规则，以及供商讨的接驳流程。",
+                "提出移交安排，包括如何监察有关工作。所需系统按项目接驳。执行工作以双方议定的范围为限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "来源对照、资料定义及质素规则、供商讨的接驳流程，以及移交文件。实际来源及流程须按项目商定，并非每项工作均包含所有内容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可准备的资料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "相关系统说明、记录负责人，以及您可分享的隐私或同意要求；同时确认谁可决定访问及身份规则。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的团队决定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "访问权限、身份规则及获准用途，均由您的团队决定。此服务不包括在没有合法依据的情况下处理资料，亦不预设某套系统已经就绪。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先厘清工作，再选择方案。",
+        "body": "请带同一项目前的挑战、现有资料及需要作出的决定，与 FIMMICK 商讨切实可行的起步范围。",
+        "label": "预约 20 分钟咨询"
+      },
+      "back": {
+        "href": "/zh-hans/services",
+        "label": "← 服务目录"
+      }
+    }
+  },
+  "digital-experience": {
+    "en": {
+      "eyebrow": "Digital Experience",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Give the page a clear purpose.",
+      "intro": [
+        "A site is difficult to use when pages, campaigns and the next step tell different stories. Start by agreeing what each page is for, what a visitor should be able to do, and how the content will be structured so your team can keep it current."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Teams preparing a website, landing pages or a customer journey, and who need a structured, accessible interface with a clear purpose for each page. It is a useful starting point when the site and the campaign currently say different things, or when updates are difficult to make."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Review the business objective, the audiences, the tasks visitors need to complete, and the brand and content you can share. Identify where a page already has a clear purpose and where a decision is still needed.",
+                "Propose a journey, a page structure and a content model for discussion, then designs for the pages in scope.",
+                "Build and check the agreed pages on the platform you confirm, including structured content and accessibility checks before launch. Integrations are arranged per project. Execution is limited to the operating scope agreed with you."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A journey and page structure; designs for agreed pages or landing pages; a build on the confirmed platform; a content model for later updates; and launch checks. The pages, templates and platform arrangements are agreed for the engagement, not assumed to be included in every project."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The objective and audiences, brand guidelines, existing content, and the platform or hosting access you can share. Identify who can decide the designs, the content and whether the site goes live."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides the designs, the content and whether the site goes live. This service does not guarantee a particular visitor or enquiry outcome, and ongoing content production is agreed separately if it is required."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "Digital Experience",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "為頁面訂明清晰目的。",
+      "intro": [
+        "當頁面、推廣活動與下一步各自表述不同，網站便難以使用。起步時，先確認每個頁面的目的、訪客應能完成的任務，以及內容如何結構化，讓團隊可持續更新。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "正在籌備網站、登陸頁或顧客旅程，並需要結構清晰、可供取用的介面，且每個頁面都有明確目的的團隊。當網站與推廣內容並不一致，或更新有困難時，可由此開始。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "檢視業務目標、受眾、訪客需完成的任務，以及您可分享的品牌及內容，釐清哪些頁面已有清晰目的、哪些仍待決定。",
+                "擬訂旅程、頁面結構及內容模型供您審閱，並為範圍內的頁面提出設計。",
+                "在您確認的平台上按議定範圍建立並檢查頁面，包括結構化內容及上線前的無障礙檢查。所需系統按項目接駁。執行工作以雙方議定的範圍為限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "旅程及頁面結構、議定頁面或登陸頁的設計、在已確認平台上的建置、方便日後更新的內容模型，以及上線前檢查。實際頁面、範本及平台安排須按項目商定，並非每項工作均包含所有內容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "目標及受眾、品牌指引、現有內容，以及您可分享的平台或託管存取權限；同時確認誰可決定設計、內容，以及網站是否上線。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "設計、內容以及網站是否上線，均由您的團隊決定。此服務不保證特定訪客或查詢成果；如需持續內容製作，會另行商定。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services",
+        "label": "← 服務目錄"
+      }
+    },
+    "zh-hans": {
+      "eyebrow": "Digital Experience",
+      "eyebrowLang": "en",
+      "scopeNote": "以下内容是商讨工作的起点，并非固定套餐。开展工作前，我们会与您确认工作范围、所需资料、审阅责任及相关系统限制。",
+      "title": "为页面订明清晰目的。",
+      "intro": [
+        "当页面、推广活动与下一步各自表述不同，网站便难以使用。起步时，先确认每个页面的目的、访客应能完成的任务，以及内容如何结构化，让团队可持续更新。"
+      ],
+      "sections": [
+        {
+          "heading": "适用对象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "正在筹备网站、落地页或客户旅程，并需要结构清晰、可供取用的界面，且每个页面都有明确目的的团队。当网站与推广内容并不一致，或更新有困难时，可由此开始。"
+            }
+          ]
+        },
+        {
+          "heading": "建议做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "检视业务目标、受众、访客需完成的任务，以及您可分享的品牌及内容，厘清哪些页面已有清晰目的、哪些仍待决定。",
+                "拟订旅程、页面结构及内容模型供您审阅，并为范围内的页面提出设计。",
+                "在您确认的平台上按议定范围建立并检查页面，包括结构化内容及上线前的无障碍检查。所需系统按项目接驳。执行工作以双方议定的范围为限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "旅程及页面结构、议定页面或落地页的设计、在已确认平台上的建置、方便日后更新的内容模型，以及上线前检查。实际页面、模板及平台安排须按项目商定，并非每项工作均包含所有内容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可准备的资料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "目标及受众、品牌指引、现有内容，以及您可分享的平台或托管访问权限；同时确认谁可决定设计、内容，以及网站是否上线。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的团队决定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "设计、内容以及网站是否上线，均由您的团队决定。此服务不保证特定访客或查询成果；如需持续内容制作，会另行商定。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先厘清工作，再选择方案。",
+        "body": "请带同一项目前的挑战、现有资料及需要作出的决定，与 FIMMICK 商讨切实可行的起步范围。",
+        "label": "预约 20 分钟咨询"
+      },
+      "back": {
+        "href": "/zh-hans/services",
+        "label": "← 服务目录"
+      }
+    }
+  },
+  "digitalmarketing": {
+    "en": {
+      "eyebrow": "Digital Marketing",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Give every channel a clear role.",
+      "intro": [
+        "A campaign can become difficult to manage when creative, media activity and reporting answer different questions. Start by agreeing what the campaign is for, whom it needs to reach and how the team will judge the work."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Marketing teams preparing a campaign or reviewing activity across paid and organic channels. It is a useful starting point when different contributors need one brief rather than separate channel plans."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Review your objectives, audience priorities, current activity and available creative. Identify where a channel has a clear role and where the plan needs a decision.",
+                "Develop a campaign plan and channel mix for discussion. Connect messages and creative requirements to the role of each agreed channel.",
+                "Define the paid and organic work to undertake, who reviews it and what reporting should explain. Execution is limited to the operating scope agreed with you."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A campaign plan and channel mix; an agreed creative brief; paid and organic execution within scope; and reporting structured around the campaign questions. The channels, materials and reporting arrangements are agreed for the engagement, not assumed to be included in every project."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your campaign brief, audience priorities, existing creative and any reports you are authorised to share. Identify who can make campaign decisions and grant channel access."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides the objectives, channel choices, creative and any spend decisions before the relevant activity proceeds. Reports support review; they do not guarantee sales or a particular campaign outcome."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services#digital-marketing",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "Digital Marketing",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "讓每個渠道都有清晰角色。",
+      "intro": [
+        "當創意、媒體活動及報告各自回應不同問題，推廣活動便難以統籌。起步時，先確認活動目的、需要接觸的對象，以及團隊將如何評估工作。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "正在籌備活動，或檢視付費及自然渠道工作的市場推廣團隊。當不同參與者需要共同工作簡報，而非各自制定渠道計劃時，可由此開始。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "檢視您的目標、受眾優先次序、現有活動及創意素材，釐清各渠道的角色與尚待決定之處。",
+                "擬訂推廣計劃及渠道組合供您審閱，按議定渠道的角色整理訊息與創意需要。",
+                "確認付費及自然渠道的工作、審閱責任，以及報告需要解答的問題。執行工作以雙方議定的範圍為限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "推廣計劃及渠道組合、經確認的創意簡報、範圍內的付費及自然渠道執行，以及圍繞活動問題整理的報告。實際渠道、素材及報告安排須按項目商定，並非每項工作均包含所有內容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "活動簡報、受眾重點、現有素材，以及您有權分享的報告；同時確認誰可作出推廣決定及渠道存取權限。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "目標、渠道選擇、創意及開支決定，均須由您的團隊在相關活動開展前決定。報告協助檢視工作，並不保證銷售或特定推廣成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services#digital-marketing",
+        "label": "← 服務目錄"
+      }
+    }
+  },
+  "ecommerce-growth": {
+    "en": {
+      "eyebrow": "E-commerce Growth",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Review the journey from catalogue to checkout.",
+      "intro": [
+        "An online store is difficult to improve when product pages are incomplete and it is unclear which step a visitor finds hard to finish. Start by agreeing what the catalogue must say, how the journey should work, and how you will review the result."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Teams responsible for an online store who need a clearer path from product information through to completing an order. It is a useful starting point when product pages are incomplete, or when it is hard to see which change should come first."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Review the catalogue, product pages and the steps visitors take, using the store access, product data and reports you can share. Identify where a page or step is already clear and where a decision is still needed.",
+                "Propose product-page and journey improvements for discussion, and a way to review the commercial questions the work should answer.",
+                "Carry out the agreed content and journey work within the systems you confirm. Integrations are arranged per project. Execution is limited to the operating scope agreed with you."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A review of catalogue content; agreed product-page improvements; journey changes in scope; and reporting structured around the commercial questions you set. The catalogue range, pages and systems are agreed for the engagement, not assumed to be included in every project."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Store access you can share, product information, relevant reports and the campaign or merchandising context. Identify who can decide product content and journey changes."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides the product content, the journey changes and whether the work goes live. This service does not include operating inventory or order handling, and it does not guarantee a particular sales result."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "E-commerce Growth",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "檢視由產品目錄至結帳的旅程。",
+      "intro": [
+        "當產品頁資料不全，又難以判斷訪客在哪一步難以完成，網店便難以改善。起步時，先確認產品目錄須說明的內容、旅程應如何運作，以及團隊將如何檢視結果。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "負責網店、需要更清晰地由產品資料走到完成訂購的團隊。當產品頁資料不全，或難以判斷應先處理哪一項改動時，可由此開始。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "按您可分享的商店存取權、產品資料及報告，檢視產品目錄、產品頁及訪客步驟，釐清哪些頁面或步驟已清楚、哪些仍待決定。",
+                "擬訂產品頁及旅程的改善方向供您審閱，並確認工作應解答的商業問題。",
+                "在您確認的系統內，按議定範圍處理內容及旅程工作。所需系統按項目接駁。執行工作以雙方議定的範圍為限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "產品內容檢視、議定的產品頁改善、範圍內的旅程調整，以及圍繞您所訂商業問題整理的報告。實際產品範圍、頁面及系統須按項目商定，並非每項工作均包含所有內容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "您可分享的商店存取權、產品資料、相關報告，以及推廣或商品陳列的背景；同時確認誰可決定產品內容及旅程改動。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "產品內容、旅程改動以及有關工作是否上線，均由您的團隊決定。此服務不包括庫存或訂單的日常運作，亦不保證特定銷售成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services",
+        "label": "← 服務目錄"
+      }
+    },
+    "zh-hans": {
+      "eyebrow": "E-commerce Growth",
+      "eyebrowLang": "en",
+      "scopeNote": "以下内容是商讨工作的起点，并非固定套餐。开展工作前，我们会与您确认工作范围、所需资料、审阅责任及相关系统限制。",
+      "title": "检视由产品目录至结账的旅程。",
+      "intro": [
+        "当产品页资料不全，又难以判断访客在哪一步难以完成，网店便难以改善。起步时，先确认产品目录须说明的内容、旅程应如何运作，以及团队将如何检视结果。"
+      ],
+      "sections": [
+        {
+          "heading": "适用对象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "负责网店、需要更清晰地由产品资料走到完成订购的团队。当产品页资料不全，或难以判断应先处理哪一项改动时，可由此开始。"
+            }
+          ]
+        },
+        {
+          "heading": "建议做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "按您可分享的商店访问权限、产品资料及报告，检视产品目录、产品页及访客步骤，厘清哪些页面或步骤已清楚、哪些仍待决定。",
+                "拟订产品页及旅程的改善方向供您审阅，并确认工作应解答的商业问题。",
+                "在您确认的系统内，按议定范围处理内容及旅程工作。所需系统按项目接驳。执行工作以双方议定的范围为限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "产品内容检视、议定的产品页改善、范围内的旅程调整，以及围绕您所订商业问题整理的报告。实际产品范围、页面及系统须按项目商定，并非每项工作均包含所有内容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可准备的资料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "您可分享的商店访问权限、产品资料、相关报告，以及推广或商品陈列的背景；同时确认谁可决定产品内容及旅程改动。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的团队决定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "产品内容、旅程改动以及有关工作是否上线，均由您的团队决定。此服务不包括库存或订单的日常运作，亦不保证特定销售成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先厘清工作，再选择方案。",
+        "body": "请带同一项目前的挑战、现有资料及需要作出的决定，与 FIMMICK 商讨切实可行的起步范围。",
+        "label": "预约 20 分钟咨询"
+      },
+      "back": {
+        "href": "/zh-hans/services",
+        "label": "← 服务目录"
+      }
+    }
+  },
+  "koc-community": {
+    "en": {
+      "eyebrow": "Influencer, KOL & KOC",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "A clear brief, a considered shortlist.",
+      "intro": [
+        "A creator programme is difficult to run when the brief is unclear and the shortlist is hard to compare. Start by agreeing the purpose of the work, what the brief must include, and how your team will review both the shortlist and the content before it is used."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Marketing teams preparing an influencer, KOL or KOC programme who need a clear brief and a shortlist that can be reviewed against that brief. It is a useful starting point when selection and review currently follow different standards."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Review the campaign objective, audience, brand guidelines and any mandatory points you can share. Identify where the brief is already clear and where a decision is still needed.",
+                "Prepare a shortlist with notes on fit, and a brief and content checklist, for your team to review.",
+                "Agree how content will be reviewed before it is used, and how the programme will be reported against the agreed objective. Execution is limited to the operating scope agreed with you."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A shortlist with fit notes; a brief and content checklist; a content review arrangement; and a programme report against the agreed objective. The number of creators and the scope of review and reporting are agreed for the engagement, not assumed to be included in every project."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The campaign objective and audience, brand guidelines, mandatory points, and any timing constraints you can share. Identify who can decide the shortlist and the final content."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides the shortlist, the final content and how it may be used. Creator availability, contracts and rights are agreed separately. This service does not guarantee reach or a particular campaign outcome."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "Influencer, KOL & KOC",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "以清晰簡報制定合適名單。",
+      "intro": [
+        "當簡報不清楚、名單又難以比較，創作者計劃便難以推行。起步時，先確認工作目的、簡報必須包含的內容，以及團隊將如何審閱名單及內容。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "正在籌備網紅、KOL 或 KOC 計劃，並需要清晰簡報及可按簡報審閱之名單的市場推廣團隊。當篩選與審閱目前各有標準時，可由此開始。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "檢視宣傳目標、受眾、品牌指引及您可分享的必要事項，釐清簡報何處已清楚、何處仍待決定。",
+                "擬訂附適配說明的名單，以及簡報與內容檢查清單，供您的團隊審閱。",
+                "確認內容在使用前如何審閱，以及計劃如何按議定目標報告。執行工作以雙方議定的範圍為限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "附適配說明的名單、簡報及內容檢查清單、內容審閱安排，以及按議定目標整理的計劃報告。創作者數目以及審閱與報告範圍須按項目商定，並非每項工作均包含所有內容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "宣傳目標及受眾、品牌指引、必要事項，以及您可分享的時間安排；同時確認誰可決定名單及最終內容。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "名單、最終內容及其使用方式，均由您的團隊決定。創作者檔期、合約及權益另行議定。此服務不保證觸及或特定推廣成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services",
+        "label": "← 服務目錄"
+      }
+    },
+    "zh-hans": {
+      "eyebrow": "Influencer, KOL & KOC",
+      "eyebrowLang": "en",
+      "scopeNote": "以下内容是商讨工作的起点，并非固定套餐。开展工作前，我们会与您确认工作范围、所需资料、审阅责任及相关系统限制。",
+      "title": "以清晰简报制定合适名单。",
+      "intro": [
+        "当简报不清楚、名单又难以比较，创作者计划便难以推行。起步时，先确认工作目的、简报必须包含的内容，以及团队将如何审阅名单及内容。"
+      ],
+      "sections": [
+        {
+          "heading": "适用对象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "正在筹备网红、KOL 或 KOC 计划，并需要清晰简报及可按简报审阅之名单的市场推广团队。当筛选与审阅目前各有标准时，可由此开始。"
+            }
+          ]
+        },
+        {
+          "heading": "建议做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "检视宣传目标、受众、品牌指引及您可分享的必要事项，厘清简报何处已清楚、何处仍待决定。",
+                "拟订附适配说明的名单，以及简报与内容检查清单，供您的团队审阅。",
+                "确认内容在使用前如何审阅，以及计划如何按议定目标报告。执行工作以双方议定的范围为限。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "附适配说明的名单、简报及内容检查清单、内容审阅安排，以及按议定目标整理的计划报告。创作者数目以及审阅与报告范围须按项目商定，并非每项工作均包含所有内容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可准备的资料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "宣传目标及受众、品牌指引、必要事项，以及您可分享的时间安排；同时确认谁可决定名单及最终内容。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的团队决定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "名单、最终内容及其使用方式，均由您的团队决定。创作者档期、合约及权益另行议定。此服务不保证触及或特定推广成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先厘清工作，再选择方案。",
+        "body": "请带同一项目前的挑战、现有资料及需要作出的决定，与 FIMMICK 商讨切实可行的起步范围。",
+        "label": "预约 20 分钟咨询"
+      },
+      "back": {
+        "href": "/zh-hans/services",
+        "label": "← 服务目录"
+      }
+    }
+  },
+  "marketing-automation": {
+    "en": {
+      "eyebrow": "Marketing Automation",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Design the conditions, not just the messages.",
+      "intro": [
+        "A lifecycle journey needs rules for when to begin, continue and stop. Without them, a well-written message can still reach someone at the wrong point in their relationship with your business."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Marketing and customer teams planning lifecycle communication who need to align the journey, permission basis and operating responsibility before discussing automation."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Map the intended lifecycle journey and the purpose of each step. Identify the proposed triggers, required information and conditions that should stop the journey.",
+                "Draft message content for permitted channels. Make review points and exceptions explicit rather than assuming every event should cause a message.",
+                "Agree test cases and handover responsibilities for any supported implementation. Activation depends on confirmed systems, data, permissions and your decision."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A journey map with proposed triggers, content for each agreed step, and a testing and handover plan. Channel support and implementation work require confirmation; the design is not a claim that the journey is already running."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your lifecycle objectives, existing communication, channel permissions and a description of relevant events or records. Identify who owns review and ongoing operation."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides recipients, triggers, content, stopping conditions and activation. An automation plan does not create consent or justify contacting someone who should not receive a message. Changes and exceptions need an accountable owner."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services#marketing-automation",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "Marketing Automation",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "不只設計訊息，更要設計條件。",
+      "intro": [
+        "顧客關係旅程需要開始、繼續及停止的規則。欠缺這些規則，文案即使寫得合適，也可能在不恰當的階段發送給顧客。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "正在規劃不同關係階段的溝通，希望在討論自動化前先對齊旅程、許可基礎及運作責任的市場推廣與客戶團隊。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "梳理擬議旅程及每步目的，列明觸發條件、所需資訊及應停止旅程的情況。",
+                "為獲准渠道擬訂訊息，清楚列明批准點與例外，不預設每項事件都應觸發發送。",
+                "為可支援的落實工作商定測試情境及交接責任。啟用須以系統、資料、許可及您的批准均獲確認為前提。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "附擬議觸發條件的旅程圖、議定步驟的訊息內容，以及測試與交接計劃。渠道支援及落實工作須確認；設計不代表旅程已在運作。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "顧客關係目標、現有溝通、渠道許可，以及相關事件或紀錄說明，並確認批准與持續運作的負責人。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "收件對象、觸發條件、內容、停止條件及啟用均由您的團隊批准。自動化計劃不會產生顧客同意，亦不能作為聯絡不應收取訊息人士的理由。修改與例外處理須有明確負責人。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services#marketing-automation",
+        "label": "← 服務目錄"
+      }
+    }
+  },
+  "seo-aeo": {
+    "en": {
+      "eyebrow": "SEO, GEO & AEO",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Start with what your website can explain clearly.",
+      "intro": [
+        "When a prospective customer searches for your business or asks an AI tool a question, your website needs clear, usable information. Search Engine Optimisation (SEO), Generative Engine Optimisation (GEO) and Answer Engine Optimisation (AEO) provide different perspectives for discussing that work; none is a promise of inclusion in an answer."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Website owners and marketing teams who need to decide which technical or content issues to address first, and what their web team should review before making changes."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Agree the pages, questions and review boundaries. Separate website-readiness review from any proposed observation of search or AI answers.",
+                "Review technical and content issues within the agreed scope. Organise the findings into a prioritised fix list, with enough context for the responsible team to assess the work.",
+                "Discuss appropriate on-page content, metadata or structured-data changes. Any implementation work and AI-answer checks require a separately agreed method and scope; they are not assumed features of a scan."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A scoped technical and content audit, a prioritised fix list and content guidance. Where implementation is agreed, specify the pages and changes, the review owner and how completion will be checked before work starts."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The pages you want reviewed, the questions customers ask, existing content and any technical findings you can share. Confirm who has authority to decide website changes."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides the priority order, factual content and any changes to the site. A readiness assessment does not measure or guarantee live mentions, citations, rankings, recommendations or business results. Search and AI systems determine their own outputs."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services#seo-geo-and-aeo",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "SEO, GEO & AEO",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "先讓網站清楚說明您的業務。",
+      "intro": [
+        "當準客戶搜尋您的業務，或向 AI 工具提問時，網站需要提供清晰、可用的資訊。SEO（搜尋引擎優化）、GEO（生成式引擎優化）及 AEO（答案引擎優化）可作為商討工作的不同角度，但均不代表保證獲納入搜尋或 AI 答案。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要釐清技術與內容問題的處理次序，以及網站團隊在修改前應檢視甚麼的網站負責人和市場推廣團隊。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "確認要檢視的頁面、問題及範圍，將網站準備度檢視與任何擬議的搜尋或 AI 答案觀察分開處理。",
+                "在議定範圍內檢視技術與內容問題，整理修正優先清單及相關背景，供負責團隊評估。",
+                "商討合適的頁面內容、描述資料或結構化資料修正。任何落實工作及 AI 答案檢查，均須另行議定方法和範圍，不應視為體檢的既有功能。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "指定範圍的技術與內容檢視、修正優先清單及內容建議。如議定進行修改，須先列明相關頁面、改動、批准負責人及完成後的檢查方式。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要檢視的頁面、客戶常見問題、現有內容及可分享的技術發現，並確認誰有權批准網站修改。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "優先次序、內容事實及網站修改均由您的團隊批准。準備度評估並不量度或保證提及、引用、排名、推薦或業務成果；搜尋及 AI 系統自行決定其輸出。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services#seo-geo-and-aeo",
+        "label": "← 服務目錄"
+      }
+    }
+  },
+  "social-listening": {
+    "en": {
+      "eyebrow": "Social Listening",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Keep the evidence with the interpretation.",
+      "intro": [
+        "Public conversation is difficult to use when a summary arrives without the evidence behind it. Start by agreeing the topics and sources to watch, the permissions that apply, and how your team will read the interpretation."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Brand and marketing teams who need to understand how people discuss their category in public, and who want the evidence to sit with the interpretation. It is a useful starting point before a campaign or a planning discussion."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Review the brands, topics, markets and languages in scope, and the decision the work should inform. Identify the public sources that can be considered and the permissions, platform rules and confirmed connections that apply.",
+                "Set up monitoring within the agreed public-source scope. FIMMICK runs the platform; your team sees the dashboard and insights.",
+                "Prepare interpretation with linked evidence for your team to review, and discuss what follow-up could look like. The sources that can be included depend on the relevant permissions, platform rules and confirmed connections."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A monitoring set-up within the agreed scope; insight briefs with linked evidence; and a discussion of recommended next steps. The topics, sources and reporting arrangement are agreed for the engagement, not assumed to be included in every project."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The brands, topics and markets you want to understand, the languages that matter, and the decision the work should inform. Identify who will review the interpretation and decide any next step."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides what action to take. This service covers public sources only. It does not include private data or community-management replies, and it does not guarantee a particular finding or business result."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "Social Listening",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "讓解讀有實據可查。",
+      "intro": [
+        "當摘要沒有附上依據，公開討論便難以使用。起步時，先確認要觀察的題目及來源、適用的權限，以及團隊將如何閱讀解讀。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要了解公眾如何討論其所屬類別，並希望解讀附有實據的品牌及市場推廣團隊。在籌備推廣或規劃討論之前，可由此開始。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "檢視範圍內的品牌、題目、市場及語言，以及這項工作應支援的決定。釐清可考慮的公開來源，以及適用的許可、平台規則及已確認的接駁。",
+                "在議定的公開來源範圍內設定監察。我們替您運作平台，您的團隊查看 dashboard 及 insights。",
+                "整理附有證據連結的解讀供您的團隊審閱，並商討後續可如何跟進。可納入的來源取決於相關許可、平台規則及已確認的接駁。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "議定範圍內的監察設定、附證據連結的洞察簡報，以及後續建議的商討。實際題目、來源及報告安排須按項目商定，並非每項工作均包含所有內容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "希望了解的品牌、題目及市場、相關語言，以及這項工作應支援的決定；同時確認誰將審閱解讀並決定下一步。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "採取哪些行動，由您的團隊決定。此服務只涵蓋公開來源，不包括私人資料或社群管理回覆，亦不保證特定發現或業務成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services",
+        "label": "← 服務目錄"
+      }
+    },
+    "zh-hans": {
+      "eyebrow": "Social Listening",
+      "eyebrowLang": "en",
+      "scopeNote": "以下内容是商讨工作的起点，并非固定套餐。开展工作前，我们会与您确认工作范围、所需资料、审阅责任及相关系统限制。",
+      "title": "让解读有实据可查。",
+      "intro": [
+        "当摘要没有附上依据，公开讨论便难以使用。起步时，先确认要观察的题目及来源、适用的权限，以及团队将如何阅读解读。"
+      ],
+      "sections": [
+        {
+          "heading": "适用对象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "需要了解公众如何讨论其所属品类，并希望解读附有实据的品牌及市场推广团队。在筹备推广或规划讨论之前，可由此开始。"
+            }
+          ]
+        },
+        {
+          "heading": "建议做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "检视范围内的品牌、题目、市场及语言，以及这项工作应支援的决定。厘清可考虑的公开来源，以及适用的许可、平台规则及已确认的接驳。",
+                "在议定的公开来源范围内设定监察。我们替您运作平台，您的团队查看 dashboard 及 insights。",
+                "整理附有证据链接的解读供您的团队审阅，并商讨后续可如何跟进。可纳入的来源取决于相关许可、平台规则及已确认的接驳。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "议定范围内的监察设定、附证据链接的洞察简报，以及后续建议的商讨。实际题目、来源及报告安排须按项目商定，并非每项工作均包含所有内容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可准备的资料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "希望了解的品牌、题目及市场、相关语言，以及这项工作应支援的决定；同时确认谁将审阅解读并决定下一步。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的团队决定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "采取哪些行动，由您的团队决定。此服务只涵盖公开来源，不包括私人资料或社群管理回复，亦不保证特定发现或业务成果。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先厘清工作，再选择方案。",
+        "body": "请带同一项目前的挑战、现有资料及需要作出的决定，与 FIMMICK 商讨切实可行的起步范围。",
+        "label": "预约 20 分钟咨询"
+      },
+      "back": {
+        "href": "/zh-hans/services",
+        "label": "← 服务目录"
+      }
+    }
+  },
+  "whatsapp-automation": {
+    "en": {
+      "eyebrow": "WhatsApp Automation",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Agree the conversation before the system.",
+      "intro": [
+        "Messaging work is difficult to design when the conversation has not been agreed. Start by deciding what a customer can ask, what can be answered from confirmed material, and when a person must take over."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Teams who receive customer enquiries or notifications on WhatsApp and who need a clear conversation design before a system is configured. It is a useful starting point when replies currently depend on whoever is available."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Review how conversations happen today, the questions that recur, the confirmed answers you can share, and the consent records that apply.",
+                "Propose conversation and notification flows, confirmed message templates, and rules for routing to a person, for your team to review.",
+                "Agree how conversations will be reviewed and reported. Integrations are arranged per project. Execution is limited to the operating scope agreed with you. Journeys run only where consent and your team’s rules allow; a designed flow does not mean every message is sent without a person."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Conversation and notification flows to discuss; confirmed message templates; routing to people; and conversation reporting. The flows and channels in scope are agreed for the engagement, not assumed to be included in every project."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A description of how conversations happen today, consent records you can share, a library of confirmed answers, and the people who will own human-only cases. Identify who can decide the templates and the routing rules."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides the templates, consent rules and the categories that must go to a person. This service does not include messaging people who should not be contacted, and it does not guarantee a particular response or business result. WhatsApp Business and relevant provider rules apply."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "WhatsApp Automation",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "先定對話，再談系統。",
+      "intro": [
+        "若尚未釐清對話內容，訊息工作便難以設計。起步時，先確認顧客可以提出甚麼、哪些問題可按已確認資料作答，以及何時必須交由專人接手。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "透過 WhatsApp 接收顧客查詢或通知，並需要在設定系統前先釐清對話設計的團隊。當回覆目前取決於當時有誰在場時，可由此開始。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "檢視現時對話如何進行、重複出現的問題、您可分享的已確認答案，以及適用的同意紀錄。",
+                "擬訂對話及通知流程、已確認的訊息範本，以及轉交專人的規則，供您的團隊審閱。",
+                "確認對話將如何審閱及報告。所需系統按項目接駁。執行工作以雙方議定的範圍為限。旅程只在同意及您團隊的規則允許下運行；已設計的流程並不表示每則訊息都會在沒有專人參與的情況下發出。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "供商討的對話及通知流程、已確認的訊息範本、轉交專人的分流，以及對話報告。實際流程及渠道須按項目商定，並非每項工作均包含所有內容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "現時對話的進行方式、您可分享的同意紀錄、已確認答案庫，以及只限專人處理個案的負責人；同時確認誰可決定範本及分流規則。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "範本、同意規則，以及必須交由專人處理的類別，均由您的團隊決定。此服務不包括向不應聯絡的對象發訊息，亦不保證特定回應或業務成果。須遵守 WhatsApp Business 及相關供應商的規則。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services",
+        "label": "← 服務目錄"
+      }
+    },
+    "zh-hans": {
+      "eyebrow": "WhatsApp Automation",
+      "eyebrowLang": "en",
+      "scopeNote": "以下内容是商讨工作的起点，并非固定套餐。开展工作前，我们会与您确认工作范围、所需资料、审阅责任及相关系统限制。",
+      "title": "先定对话，再谈系统。",
+      "intro": [
+        "若尚未厘清对话内容，消息工作便难以设计。起步时，先确认客户可以提出什么、哪些问题可按已确认资料作答，以及何时必须交由专人接手。"
+      ],
+      "sections": [
+        {
+          "heading": "适用对象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "通过 WhatsApp 接收客户查询或通知，并需要在设置系统前先厘清对话设计的团队。当回复目前取决于当时有谁在场时，可由此开始。"
+            }
+          ]
+        },
+        {
+          "heading": "建议做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "检视现时对话如何进行、重复出现的问题、您可分享的已确认答案，以及适用的同意记录。",
+                "拟订对话及通知流程、已确认的消息范本，以及转交专人的规则，供您的团队审阅。",
+                "确认对话将如何审阅及报告。所需系统按项目接驳。执行工作以双方议定的范围为限。旅程只在同意及您团队的规则允许下运行；已设计的流程并不表示每则消息都会在没有专人参与的情况下发出。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "供商讨的对话及通知流程、已确认的消息范本、转交专人的分流，以及对话报告。实际流程及渠道须按项目商定，并非每项工作均包含所有内容。"
+            }
+          ]
+        },
+        {
+          "heading": "您可准备的资料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "现时对话的进行方式、您可分享的同意记录、已确认答案库，以及只限专人处理个案的负责人；同时确认谁可决定范本及分流规则。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的团队决定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "范本、同意规则，以及必须交由专人处理的类别，均由您的团队决定。此服务不包括向不应联系的对象发消息，亦不保证特定回应或业务成果。须遵守 WhatsApp Business 及相关供应商的规则。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先厘清工作，再选择方案。",
+        "body": "请带同一项目前的挑战、现有资料及需要作出的决定，与 FIMMICK 商讨切实可行的起步范围。",
+        "label": "预约 20 分钟咨询"
+      },
+      "back": {
+        "href": "/zh-hans/services",
+        "label": "← 服务目录"
+      }
+    }
+  },
+  "workflow-automation": {
+    "en": {
+      "eyebrow": "Workflow Automation",
+      "eyebrowLang": "en",
+      "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
+      "title": "Map the exceptions as well as the steps.",
+      "intro": [
+        "A workflow is difficult to improve when the usual steps are described, but the exceptions are not. Start by agreeing the current steps, where a person must decide, and how an exception will be seen and handled."
+      ],
+      "sections": [
+        {
+          "heading": "Who this is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Operations and process owners who want repeated work redesigned, and who need exceptions and human decisions to be visible. It is a useful starting point when work moves by hand-offs that are hard to follow, or when exceptions disappear from view."
+            }
+          ]
+        },
+        {
+          "heading": "A proposed approach",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Review the current steps, hand-offs and real examples you can share, including where a person already decides and where exceptions arise.",
+                "Propose a process map that sets out the human, system and AI roles, the points your team will decide, and the exception path, for discussion.",
+                "Configure and test the agreed workflow within the systems you confirm, and agree who will operate it. Integrations are arranged per project. Execution is limited to the operating scope agreed with you. A designed workflow does not mean every step runs without a person."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Outputs to agree",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A process map; agreed system-run steps with the points your team will decide; an exception path; and an operating outline. A designed workflow does not mean every step runs without a person. The workflow in scope is agreed for the engagement, not assumed to be included in every project."
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The process owner, real examples of the work today, the system access you can share, and a note of where a person must decide. Identify who will own exceptions and day-to-day operation."
+            }
+          ]
+        },
+        {
+          "heading": "Your team decides",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your team decides the material actions and how exceptions are handled. This service does not include actions outside the agreed permissions, and it does not assume that every connected system is already in place."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "Define the work before choosing the solution.",
+        "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
+        "label": "Book a 20-minute call"
+      },
+      "back": {
+        "href": "/en/services",
+        "label": "← Services directory"
+      }
+    },
+    "zh-hant": {
+      "eyebrow": "Workflow Automation",
+      "eyebrowLang": "en",
+      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "title": "流程與例外一併梳理。",
+      "intro": [
+        "若只說明慣常步驟、卻未說明例外，流程便難以改善。起步時，先確認現行步驟、何處必須由人決定，以及例外將如何被看見及處理。"
+      ],
+      "sections": [
+        {
+          "heading": "適用對象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "希望重新設計重複工作，並需要讓例外及人手決定可見的營運及流程負責人。當工作靠難以追蹤的交接推進，或例外容易從視線中消失時，可由此開始。"
+            }
+          ]
+        },
+        {
+          "heading": "建議做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "檢視現行步驟、交接及您可分享的實例，包括現時由人決定的位置，以及例外在何處出現。",
+                "擬訂流程圖，列明人員、系統與 AI 的角色、須由您的團隊決定的環節，以及例外路徑，供您審閱。",
+                "在您確認的系統內設定並測試議定流程，並確認由誰負責營運。所需系統按項目接駁。執行工作以雙方議定的範圍為限。已設計的流程並不表示每個步驟都會在沒有專人參與的情況下運行。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "流程圖、附有須由您的團隊決定之環節的議定步驟（系統可執行的部分）、例外路徑，以及營運大綱。實際流程須按項目商定，並非每項工作均包含所有內容。已設計的流程並不表示每個步驟都會在沒有專人參與的情況下運行。"
+            }
+          ]
+        },
+        {
+          "heading": "您可準備的資料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "流程負責人、現時工作的實例、您可分享的系統存取權限，以及必須由人決定的位置說明；同時確認誰將負責例外及日常營運。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的團隊決定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "重大行動以及例外如何處理，均由您的團隊決定。此服務不包括超出議定權限的行動，亦不預設所有需接駁的系統已經就緒。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先釐清工作，再選擇方案。",
+        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/services",
+        "label": "← 服務目錄"
+      }
+    },
+    "zh-hans": {
+      "eyebrow": "Workflow Automation",
+      "eyebrowLang": "en",
+      "scopeNote": "以下内容是商讨工作的起点，并非固定套餐。开展工作前，我们会与您确认工作范围、所需资料、审阅责任及相关系统限制。",
+      "title": "流程与例外一并梳理。",
+      "intro": [
+        "若只说明惯常步骤、却未说明例外，流程便难以改善。起步时，先确认现行步骤、何处必须由人决定，以及例外将如何被看见及处理。"
+      ],
+      "sections": [
+        {
+          "heading": "适用对象",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "希望重新设计重复工作，并需要让例外及人手决定可见的运营及流程负责人。当工作靠难以追踪的交接推进，或例外容易从视线中消失时，可由此开始。"
+            }
+          ]
+        },
+        {
+          "heading": "建议做法",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "检视现行步骤、交接及您可分享的实例，包括现时由人决定的位置，以及例外在何处出现。",
+                "拟订流程图，列明人员、系统与 AI 的角色、须由您的团队决定的环节，以及例外路径，供您审阅。",
+                "在您确认的系统内设置并测试议定流程，并确认由谁负责运营。所需系统按项目接驳。执行工作以双方议定的范围为限。已设计的流程并不表示每个步骤都会在没有专人参与的情况下运行。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "可商定的交付方向",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "流程图、附有须由您的团队决定之环节的议定步骤（系统可执行的部分）、例外路径，以及运营大纲。实际流程须按项目商定，并非每项工作均包含所有内容。已设计的流程并不表示每个步骤都会在没有专人参与的情况下运行。"
+            }
+          ]
+        },
+        {
+          "heading": "您可准备的资料",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "流程负责人、现时工作的实例、您可分享的系统访问权限，以及必须由人决定的位置说明；同时确认谁将负责例外及日常运营。"
+            }
+          ]
+        },
+        {
+          "heading": "由您的团队决定",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "重大行动以及例外如何处理，均由您的团队决定。此服务不包括超出议定权限的行动，亦不预设所有需接驳的系统已经就绪。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "heading": "先厘清工作，再选择方案。",
+        "body": "请带同一项目前的挑战、现有资料及需要作出的决定，与 FIMMICK 商讨切实可行的起步范围。",
+        "label": "预约 20 分钟咨询"
+      },
+      "back": {
+        "href": "/zh-hans/services",
+        "label": "← 服务目录"
+      }
+    }
+  }
+}

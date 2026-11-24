@@ -1,4 +1,5 @@
 // Route sheets (8.2.3), first so they keep their place before component sheets.
+import "@/app/styles/v52-pages.css";
 import "@/app/styles/diagrams.css";
 import type { Metadata } from "next";
 import Link from "next/link";

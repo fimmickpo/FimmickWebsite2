@@ -29,7 +29,10 @@ describe("ground rules", () => {
     expect(importers("award.css")).toEqual(["app/[locale]/layout.tsx"]);
     expect(importers("cinematic.css")).toEqual([]);
     expect(importers("award-home.css")).toEqual([]);
-    expect(read("components/v52/V52Screen.tsx")).toContain('href="/hero-c2.css"');
+    // R12: the locked hero sheet is bundled from the home route (and inlined), not linked from /hero-c2.css.
+    expect(importers("hero-c2.css")).toEqual(["app/[locale]/page.tsx"]);
+    expect(read("components/v52/V52Screen.tsx")).not.toContain("hero-c2.css");
+    expect(read("app/styles/hero-c2.css")).not.toMatch(/url\((?!["']?\/)/);
   });
 
   it("content/legal.ts is untouched", () => {

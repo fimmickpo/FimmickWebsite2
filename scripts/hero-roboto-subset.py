@@ -33,7 +33,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 PINS = {"fonttools": "4.60.2", "brotli": "1.1.0", "uharfbuzz": "0.50.2"}
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "public/assets/hero/Roboto-VariableFont_wdth,wght.ttf"
+SRC = ROOT / "assets-src/fonts/Roboto-VariableFont_wdth,wght.ttf"
 OUT = ROOT / "public/assets/hero/Roboto-VariableFont_wdth,wght.woff2"
 PROOF = ROOT / "scripts/hero-roboto-subset-proof.json"
 OFL = ROOT / "app/fonts/OFL-Roboto.txt"
@@ -87,23 +87,40 @@ def sha256(path: Path) -> str:
 
 
 def hero_strings() -> dict[str, list[str]]:
-    catalog = json.loads((ROOT / "content/v52/catalog.json").read_text())
+    home = json.loads((ROOT / "content/v52/pages/home.json").read_text())
     js = (ROOT / "public/hero-c2.js").read_text()
     for literal in JS_LITERALS:
         if literal not in js:
             fail(f"hero-c2.js no longer contains {literal!r}")
 
-    def section(main: str) -> str:
-        match = re.search(r'<section class="hero c2-hero"[\s\S]*?</section>', main)
-        if not match:
-            fail("hero section missing")
-        return match.group(0)
+    def find_hero(nodes):
+        for node in nodes:
+            if isinstance(node, dict):
+                if node.get("cls") == "hero c2-hero":
+                    return node
+                found = find_hero(node.get("c", []))
+                if found:
+                    return found
+        return None
 
-    pages = {
-        "en": section(catalog["pages"]["home"]["en"]["main"]),
-        "zh-hant": section(catalog["pages"]["home"]["zh-hant"]["main"]),
-        "zh-hans": section(catalog["hans"]["home"]["main"]),
-    }
+    def texts(node):
+        out = []
+        for child in node.get("c", []):
+            if isinstance(child, str):
+                if child.strip():
+                    out.append(child)
+            elif isinstance(child, dict):
+                out += texts(child)
+        return out
+
+    def hero(locale: str) -> list[str]:
+        # The hero's text nodes, in order, from the typed home page (R9: content/v52/pages/home.json).
+        node = find_hero(home["home"][locale])
+        if not node:
+            fail(f"hero section missing ({locale})")
+        return texts(node)
+
+    pages = {locale: hero(locale) for locale in ("en", "zh-hant", "zh-hans")}
     dynamic = {
         "en": [
             "Play animation",
@@ -131,8 +148,7 @@ def hero_strings() -> dict[str, list[str]]:
         ],
     }
     out = {}
-    for locale, html in pages.items():
-        nodes = [part for part in re.findall(r">([^<]+)<", html) if part.strip()]
+    for locale, nodes in pages.items():
         out[locale] = nodes + dynamic[locale]
     return out
 

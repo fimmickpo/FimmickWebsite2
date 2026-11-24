@@ -31,6 +31,7 @@ export interface CatalogPage {
   description?: string;
   main?: string;
 }
+/** The published site in the catalog's shape: each page's published HTML as `main` (siteFromBuild). */
 export interface Catalog {
   pages: Record<string, { route?: string; en?: CatalogPage; "zh-hant"?: CatalogPage }>;
   hans?: Record<string, CatalogPage & Record<string, unknown>>;
@@ -75,3 +76,4 @@ export function checkContentFile(md: string, catalog: Catalog, map: ContentFileM
 export function diffVersions(newMd: string, oldMd: string): VersionDiff[];
 export function renderReport(result: { results: SectionResult[]; unused: string[] }, source: string): string;
 export function renderDiff(diff: VersionDiff[], newSource: string, oldSource: string): string;
+export function siteFromBuild(dir?: string): Catalog;

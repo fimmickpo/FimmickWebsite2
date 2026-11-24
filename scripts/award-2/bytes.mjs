@@ -19,14 +19,16 @@ const cache = new Map();
 for (const route of routes) {
   const html = await (await fetch(base + route)).text();
   const hrefs = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
-  let raw = 0;
-  let zipped = 0;
+  // experimental.inlineCss: the bundled CSS is inlined as one <style data-href>; count it too.
+  const inline = [...html.matchAll(/<style[^>]*\bdata-href="[^"]*"[^>]*>([\s\S]*?)<\/style>/g)].map((m) => Buffer.from(m[1]));
+  let raw = inline.reduce((n, b) => n + b.length, 0);
+  let zipped = inline.reduce((n, b) => n + gz(b), 0);
   for (const href of hrefs) {
     if (!cache.has(href)) cache.set(href, Buffer.from(await (await fetch(base + href)).arrayBuffer()));
     raw += cache.get(href).length;
     zipped += gz(cache.get(href));
   }
-  css[route] = { files: hrefs.length, rawKB: kb(raw), gzipKB: kb(zipped) };
+  css[route] = { files: hrefs.length, inline: inline.length, rawKB: kb(raw), gzipKB: kb(zipped) };
   console.log(`css ${route.padEnd(44)} ${hrefs.length} files  ${kb(raw)} KB raw  ${kb(zipped)} KB gz`);
 }
 

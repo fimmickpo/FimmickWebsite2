@@ -1,0 +1,1255 @@
+{
+  "scan": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "GEO"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "Free AI-readiness scan: a readiness result and your top 3 fixes."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Our GEO (Generative Engine Optimisation) scan shows how ready your website is to be found and recommended by AI search, and which three changes to make first. No sign-up needed for the scan."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "lead scan-widget",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "field",
+                    "c": [
+                      {
+                        "el": "label",
+                        "attrs": {
+                          "for": "scan-url"
+                        },
+                        "c": [
+                          "Your website address"
+                        ]
+                      },
+                      {
+                        "el": "input",
+                        "id": "scan-url",
+                        "attrs": {
+                          "placeholder": "https://www.yourcompany.com",
+                          "type": "url"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "el": "button",
+                    "cls": "btn btn-primary btn-lg",
+                    "attrs": {
+                      "disabled": "",
+                      "type": "button"
+                    },
+                    "id": "hero-cta",
+                    "c": [
+                      "Get your free AI-readiness scan"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "hint",
+                    "c": [
+                      "The scan starts from the address you enter and also checks site-wide files such as robots.txt, llms.txt and your sitemap. It does not check every page of your site."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Your one-page result, free and immediate"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "A readiness result. One clear view of how ready your site is for AI search."
+                    ]
+                  },
+                  {
+                    "el": "p"
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Your top 3 issues. The three gaps that deserve attention first."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "No sign-up needed for the scan, and no form to see this result."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "The scan is free and needs no account. “Save PDF” opens your browser’s print preview for the visible scan results, where you can choose “Save as PDF”."
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "Add an llms.txt file."
+                            ]
+                          },
+                          " Give AI tools a short, plain summary of your site and its key pages. Your web team reviews the file before it goes live."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "Let AI crawlers read your site."
+                            ]
+                          },
+                          " Your robots.txt may block some AI crawlers. A short patch lets them read the pages you choose."
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "Add FAQ structured data."
+                            ]
+                          },
+                          " Mark up your common questions with FAQ JSON-LD, in a format AI tools can read. Your web team reviews it first."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary",
+                    "attrs": {
+                      "aria-disabled": "true",
+                      "tabindex": "-1"
+                    },
+                    "role": "link",
+                    "c": [
+                      "Open your free GEO account for the full report"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "lead",
+                "id": "results-call",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Go through your result with us."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Leave your details to book a 20-minute call. We go through your results and fix list with you, give you three quick fixes and discuss what follow-up support could look like. "
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "hint",
+                    "c": [
+                      "If you arrived through a partner, tick \"Referred by partner\"."
+                    ]
+                  },
+                  {
+                    "slot": "scan-form"
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "p",
+                    "c": [
+                      "The 20-minute call walks you through the results and the fixes to start with."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "The scan is free for everyone, including partners. Partners can run the free scan for their own clients. "
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "How we handle your information"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "The scan reads publicly available information from the web address you enter. You can see your one-page result without leaving any details. If you leave your details to book a results call, we use them only to contact you about your result, unless you separately opt in to updates. The two consents are separate. "
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "What the scan measures"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "The AI-readiness scan measures how ready your site is to be found and recommended by AI search. It does not measure how often AI tools actually mention your business, and it does not guarantee citations, rankings or business results."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "FAQ"
+                    ]
+                  },
+                  {
+                    "faq": [
+                      {
+                        "q": "Do I need an account to run the scan?",
+                        "a": "No. The scan needs no sign-up, and your one-page result needs no form."
+                      },
+                      {
+                        "q": "What do I get by leaving my details?",
+                        "a": "A 20-minute call, where we go through your results and fix list with you."
+                      },
+                      {
+                        "q": "Can partners use the scan?",
+                        "a": "Yes. The scan is free and open to everyone."
+                      },
+                      {
+                        "q": "Does the scan cover my whole website?",
+                        "a": "Not every page. It starts from the address you enter and also checks site-wide files such as robots.txt, llms.txt and your sitemap."
+                      },
+                      {
+                        "q": "Does a higher score mean AI will recommend us?",
+                        "a": "No. The score reflects readiness. It improves the conditions for being found; it is not a guarantee."
+                      },
+                      {
+                        "q": "Who applies the fixes?",
+                        "a": "Your web team reviews and applies them. If you would like help, book a 20-minute call."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "GEO"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "免費 AI 搜尋就緒度體檢：就緒程度結果及首三項修正。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "我們的 GEO（生成式引擎優化）體檢會顯示您的網站是否準備就緒，能被 AI 搜尋找到並推薦，以及應優先處理的三項修改。掃描毋須註冊。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "lead scan-widget",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "field",
+                    "c": [
+                      {
+                        "el": "label",
+                        "attrs": {
+                          "for": "scan-url"
+                        },
+                        "c": [
+                          "您的網址"
+                        ]
+                      },
+                      {
+                        "el": "input",
+                        "id": "scan-url",
+                        "attrs": {
+                          "placeholder": "https://www.yourcompany.com",
+                          "type": "url"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "el": "button",
+                    "cls": "btn btn-primary btn-lg",
+                    "attrs": {
+                      "disabled": "",
+                      "type": "button"
+                    },
+                    "id": "hero-cta",
+                    "c": [
+                      "免費 AI 搜尋就緒度體檢"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "hint",
+                    "c": [
+                      "體檢由您輸入的網址開始，並會檢查 robots.txt、llms.txt 及網站地圖等全站檔案，但不會逐一檢查網站每一頁。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "立即顯示的一頁結果，免費且毋須填表"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "就緒程度結果。清楚反映您的網站對 AI 搜尋的就緒程度。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "首三項問題。最值得優先處理的三項不足。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "掃描毋須註冊，查看此結果亦毋須填寫任何表格。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "掃描免費，毋須帳戶。「Save PDF」會開啟瀏覽器的列印預覽，供您就目前可見的掃描結果選擇「另存為 PDF」。"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "新增 llms.txt 檔案。"
+                            ]
+                          },
+                          " 為 AI 工具提供網站及主要頁面的簡明摘要，由您的網站團隊審閱後才上載。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "讓 AI 爬蟲讀取您的網站。"
+                            ]
+                          },
+                          " 您的 robots.txt 或會阻擋部分 AI 爬蟲，一份簡短的修補檔可讓它們讀取您選定的頁面。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "加入 FAQ 結構化資料。"
+                            ]
+                          },
+                          " 以 FAQ JSON-LD 標示常見問題，採用 AI 工具可讀取的格式，並先由您的網站團隊審閱。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary",
+                    "attrs": {
+                      "aria-disabled": "true",
+                      "tabindex": "-1"
+                    },
+                    "role": "link",
+                    "c": [
+                      "開設免費 GEO 帳戶，查看完整報告"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "note",
+                    "c": [
+                      "改名期間，下一頁或會顯示其他名稱。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "lead",
+                "id": "results-call",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "與我們一同解讀結果。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "留下聯絡資料，即可預約 20 分鐘諮詢。我們會與您逐一講解體檢結果及修正清單，提供三項可立即執行的修正，並商討後續協助。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "hint",
+                    "c": [
+                      "如您經合作夥伴介紹，請剔選「經合作夥伴轉介」。"
+                    ]
+                  },
+                  {
+                    "slot": "scan-form"
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "p",
+                    "c": [
+                      "20 分鐘諮詢會與您逐一講解結果及應先處理的修正。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "體檢免費開放予所有人，包括合作夥伴。合作夥伴可為其客戶進行免費體檢。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "我們如何處理您的資料"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "體檢只讀取您所輸入網址的公開資料。查看一頁結果毋須留下任何資料。如您為預約 20 分鐘諮詢而留下聯絡資料，我們只會用於就體檢結果與您聯絡；除非您另行同意，否則不會向您發送推廣資訊。兩項同意分開處理。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "體檢量度的範圍"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "AI 搜尋就緒度體檢量度的是網站的就緒程度，即是否準備好被 AI 搜尋找到並推薦。體檢並不量度 AI 工具實際提及您業務的次數，亦不保證被引用、排名或任何業務成果。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "FAQ"
+                    ]
+                  },
+                  {
+                    "faq": [
+                      {
+                        "q": "進行體檢是否需要帳戶？",
+                        "a": "不需要。掃描毋須註冊，查看一頁結果亦毋須填表。"
+                      },
+                      {
+                        "q": "留下聯絡資料有何得益？",
+                        "a": "20 分鐘諮詢，我們會與您逐一講解體檢結果及修正清單。"
+                      },
+                      {
+                        "q": "合作夥伴可否使用體檢？",
+                        "a": "可以。體檢免費開放予所有人。"
+                      },
+                      {
+                        "q": "體檢是否涵蓋整個網站？",
+                        "a": "不會逐一檢查每一頁。體檢由您輸入的網址開始，並會檢查 robots.txt、llms.txt 及網站地圖等全站檔案。"
+                      },
+                      {
+                        "q": "分數愈高，是否代表 AI 會推薦我們？",
+                        "a": "不是。分數反映就緒程度，有助改善被找到的條件，但並非保證。"
+                      },
+                      {
+                        "q": "由誰套用修正？",
+                        "a": "由您的網站團隊審閱及套用。如需協助，歡迎預約 20 分鐘諮詢。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "div",
+        "cls": "tess-body",
+        "c": [
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "免费 AI 搜索就绪度体检"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "免费 AI 搜索就绪度体检：就绪程度结果及首三项修正。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "我们的 GEO（生成式引擎优化）体检会显示您的网站是否准备就绪，能被 AI 搜索找到并推荐，以及应优先处理的三项修改。扫描无需注册。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "lead scan-widget",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "field",
+                        "c": [
+                          {
+                            "el": "label",
+                            "attrs": {
+                              "for": "scan-url"
+                            },
+                            "c": [
+                              "您的网址"
+                            ]
+                          },
+                          {
+                            "el": "input",
+                            "id": "scan-url",
+                            "attrs": {
+                              "placeholder": "https://www.yourcompany.com",
+                              "type": "url"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "el": "button",
+                        "cls": "btn btn-primary btn-lg",
+                        "attrs": {
+                          "disabled": "",
+                          "type": "button"
+                        },
+                        "id": "hero-cta",
+                        "c": [
+                          "免费 AI 搜索就绪度体检"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "hint",
+                        "c": [
+                          "体检由您输入的网址开始，并会检查 robots.txt、llms.txt 及网站地图等全站文件，但不会逐一检查网站每一页。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "立即显示的一页结果"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "立即显示的一页结果，免费且无需填表"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      {
+                        "el": "strong",
+                        "c": [
+                          "就绪程度结果。"
+                        ]
+                      },
+                      " 清楚反映您的网站对 AI 搜索的就绪程度。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      {
+                        "el": "strong",
+                        "c": [
+                          "首三项问题。"
+                        ]
+                      },
+                      " 最值得优先处理的三项不足。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "扫描无需注册，查看此结果亦无需填写任何表格。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "扫描免费，无需账户。注册免费账户即可保存结果，并通过链接分享。"
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "新增 llms.txt 文件。"
+                            ]
+                          },
+                          " 为 AI 工具提供网站及主要页面的简明摘要，由您的网站团队审阅后才上传。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "让 AI 爬虫读取您的网站。"
+                            ]
+                          },
+                          " 您的 robots.txt 或会阻挡部分 AI 爬虫，一份简短的补丁文件可让它们读取您选定的页面。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "strong",
+                            "c": [
+                              "加入 FAQ 结构化数据。"
+                            ]
+                          },
+                          " 以 FAQ JSON-LD 标示常见问题，采用 AI 工具可读取的格式，并先由您的网站团队审阅。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary",
+                    "attrs": {
+                      "aria-disabled": "true",
+                      "tabindex": "-1"
+                    },
+                    "role": "link",
+                    "c": [
+                      "开设免费 GEO 账户，查看完整报告"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "note",
+                    "c": [
+                      "免费 GEO 体检由 GEO / AI SEO 执行；"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "与我们一同解读结果"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "留下联系资料，即可预约 20 分钟咨询。我们会与您逐一讲解体检结果及修正清单，提供三项可立即执行的修正，并商讨后续协助。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "hint",
+                    "c": [
+                      "如您经合作伙伴介绍，请勾选「经合作伙伴转介」。"
+                    ]
+                  },
+                  {
+                    "slot": "scan-form"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "可见结果"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "合作伙伴"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      " 体检免费开放予所有人，包括合作伙伴。合作伙伴可为其客户进行免费体检。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "5. 隐私与同意"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "体检只读取您所输入网址的公开资料。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "查看一页结果无需留下任何资料。如您为预约 20 分钟咨询而留下联系资料，我们只会用于就体检结果与您联系；除非您另行同意，否则不会向您发送推广信息。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "两项同意分开处理。除非您勾选，否则不会收到推广信息。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "6. 就绪度说明"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "AI 搜索就绪度体检量度的是网站的就绪程度，即是否准备好被 AI 搜索找到并推荐。体检并不量度 AI 工具实际提及您业务的次数，亦不保证被引用、排名或任何业务成果。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "7. 常见问题"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "final",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "p",
+        "c": [
+          "点击“Save PDF”会打开浏览器打印预览，您可针对当前可见的扫描结果选择“另存为 PDF”。"
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "attrs": {
+              "data-source": "04-about.md §5; publish-quality-services-t775u.md B0"
+            },
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "Talk to us"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Prefer email? Write to business@fimmick.com and we'll reply to arrange a time."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "source-copy",
+                "c": [
+                  {
+                    "slot": "booking-form"
+                  },
+                  {
+                    "el": "div",
+                    "cls": "contact-intents",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "link-arrow",
+                        "href": "mailto:business@fimmick.com",
+                        "c": [
+                          "business@fimmick.com"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "link-arrow",
+                        "href": "tel:+85236225388",
+                        "c": [
+                          "+852 3622 5388"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "attrs": {
+              "data-source": "04-about.md §5; publish-quality-services-t775u.md B0"
+            },
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "聯絡我們"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "source-copy",
+                "c": [
+                  {
+                    "slot": "booking-form"
+                  },
+                  {
+                    "el": "div",
+                    "cls": "contact-intents",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "link-arrow",
+                        "href": "mailto:business@fimmick.com",
+                        "c": [
+                          "business@fimmick.com"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "link-arrow",
+                        "href": "tel:+85236225388",
+                        "c": [
+                          "+852 3622 5388"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "attrs": {
+              "data-source": "04-about.md §5; publish-quality-services-t775u.md B0"
+            },
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "联系我们"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "想以邮件联络？请写信至 business@fimmick.com，我们会回复并安排时间。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "source-copy",
+                "c": [
+                  {
+                    "slot": "booking-form"
+                  },
+                  {
+                    "el": "div",
+                    "cls": "contact-intents",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "link-arrow",
+                        "href": "mailto:business@fimmick.com",
+                        "c": [
+                          "business@fimmick.com"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "link-arrow",
+                        "href": "tel:+85236225388",
+                        "c": [
+                          "+852 3622 5388"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   const locale = await resolveLocale(params);
   const i = find((await params).slug);
   if (!i) return {};
-  return pageMetadata({ locale, path: paths.industry(i.id), title: t(i.seoTitle ?? i.name, locale), description: t(i.seoDescription ?? i.problem, locale) });
+  return pageMetadata({ locale, path: paths.industry(i.id), title: t(i.seoTitle ?? i.name, locale), description: t(i.seoDescription ?? i.problem, locale), generatedImage: true });
 }
 
 export default async function IndustryPage({ params }: SlugParams) {

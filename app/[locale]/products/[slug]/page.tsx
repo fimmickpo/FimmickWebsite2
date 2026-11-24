@@ -1,4 +1,5 @@
 // Route sheets (8.2.3), first so they keep their place before component sheets.
+import "@/app/styles/v52-pages.css";
 import "@/app/styles/diagrams.css";
 import "@/app/styles/examples.css";
 import type { Metadata } from "next";
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   if (v52) return v52Metadata(locale, v52);
   const p = find(slug);
   if (!p) return {};
-  return pageMetadata({ locale, path: paths.product(p.id), title: p.seoTitle ? t(p.seoTitle, locale) : `${p.name} — ${t(p.descriptor, locale)}`, description: t(p.seoDescription ?? p.summary, locale) });
+  return pageMetadata({ locale, path: paths.product(p.id), title: p.seoTitle ? t(p.seoTitle, locale) : `${p.name} — ${t(p.descriptor, locale)}`, description: t(p.seoDescription ?? p.summary, locale), generatedImage: true });
 }
 
 export default async function ProductPage({ params }: SlugParams) {

@@ -6,7 +6,8 @@ import { products } from "@/content/products";
 import { knownLocalePaths, publicPages } from "@/lib/pages";
 import { localeMoves, resolveMove } from "@/lib/redirects";
 import { paths } from "@/lib/routes";
-import { v52Catalog, v52Chrome, v52Doc, v52Route } from "@/lib/v52/catalog";
+import { v52Catalog, v52Doc, v52Route } from "@/lib/v52/catalog";
+import { publishedChrome, publishedMain } from "../helpers/published";
 
 const locales = ["en", "zh-hant", "zh-hans"] as const;
 
@@ -48,29 +49,26 @@ const GROUPS = {
 const plain = (text: string) => text.replace(/ /g, " ").replace(/<[^>]+>/g, "").replace(/\s*→\s*$/, "").trim();
 
 describe("t979u product names, order and groups", () => {
-  it("has applied the catalog script", () => {
-    expect(() => execFileSync("node", ["scripts/v52/t979u-apply.mjs", "--check"], { stdio: "pipe" })).not.toThrow();
-  });
 
   it("uses GEO / AI SEO on the GEO page, and no other AIMax name", () => {
-    const catalog = v52Catalog();
-    for (const doc of [catalog.pages["products/geo"].en, catalog.pages["products/geo"]["zh-hant"], catalog.hans["products/geo"]]) {
-      expect(doc.main).not.toContain("GEOAIMax");
-      expect(doc.main).toContain("GEO / AI SEO");
+    for (const locale of locales) {
+      expect(publishedMain(locale, "products/geo")).not.toContain("GEOAIMax");
+      expect(publishedMain(locale, "products/geo")).toContain("GEO / AI SEO");
     }
-    const rest = structuredClone(catalog);
+    const rest = structuredClone(v52Catalog());
     delete rest.pages["products/geo"];
     delete rest.hans["products/geo"];
-    const text = JSON.stringify(rest);
+    const others = Object.keys(rest.pages).flatMap((id) => (["en", "zh-hant"] as const).map((locale) => publishedMain(locale, id)).concat(rest.hans[id] ? [publishedMain("zh-hans", id)] : []));
+    const text = JSON.stringify(rest) + others.join("");
     for (const banned of ["AIMax", "AISO", "aiso-kappa", "Request a demo"]) expect(text).not.toContain(banned);
     expect(text.toLowerCase()).not.toContain("calendly");
     expect(products.map((p) => p.name).join("\n")).not.toContain("AIMax");
-    for (const locale of locales) expect(v52Chrome(locale).header + v52Doc(locale, "products").main).not.toContain("AIMax");
+    for (const locale of locales) expect(publishedChrome(locale).header + publishedMain(locale, "products")).not.toContain("AIMax");
   });
 
   for (const locale of locales) {
     it(`${locale}: Products menu is grouped and ordered, desktop and mobile`, () => {
-      const header = v52Chrome(locale).header;
+      const header = publishedChrome(locale).header;
       const desktop = header.slice(header.indexOf('id="dd0"'), header.indexOf('<div class="dd-foot">'));
       expect([...desktop.matchAll(/class="dd-title" lang="en">([^<]+)</g)].map((m) => plain(m[1]))).toEqual(MENU_ORDER);
       expect([...desktop.matchAll(/<p class="dd-ghead">([^<]+)<\/p>/g)].map((m) => m[1])).toEqual(GROUPS[locale]);
@@ -85,7 +83,7 @@ describe("t979u product names, order and groups", () => {
     });
 
     it(`${locale}: /products overview uses the same groups and order`, () => {
-      const main = v52Doc(locale, "products").main;
+      const main = publishedMain(locale, "products");
       expect([...main.matchAll(/<h2 class="who-ghead">([^<]+)<\/h2>/g)].map((m) => m[1])).toEqual(GROUPS[locale]);
       const names = [...main.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
       // deck-v2 WEB-CARD-NAME-products n=102–104.
@@ -100,11 +98,11 @@ describe("t979u product names, order and groups", () => {
 
   for (const locale of locales) {
     it(`${locale}: every Products menu entry shows the status its /products card shows`, () => {
-      const header = v52Chrome(locale).header;
+      const header = publishedChrome(locale).header;
       const desktop = header.slice(header.indexOf('id="dd0"'), header.indexOf('<div class="dd-foot">'));
       // 11/13 decision: neither cards nor menu display status pills.
       const menu = [...desktop.matchAll(/class="dd-title" lang="en">([^<]+)</g)].map((m) => plain(m[1]));
-      const main = v52Doc(locale, "products").main;
+      const main = publishedMain(locale, "products");
       const cards = [...main.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
       expect(menu).toEqual(MENU_ORDER);
       // deck-v2 WEB-CARD-NAME-products n=102–104.
@@ -118,7 +116,7 @@ describe("t979u product names, order and groups", () => {
   }
 
   it("keeps the AI Ad Copilot claim boundary", () => {
-    const main = v52Doc("en", "products").main;
+    const main = publishedMain("en", "products");
     const card = main.slice(main.indexOf('id="ai-ad-copilot"'), main.indexOf("</article>", main.indexOf('id="ai-ad-copilot"')));
     expect(card).toContain("Google Ads weekly reports");
     expect(card).toContain("the tool does not automatically create, change or publish ads");
@@ -126,10 +124,10 @@ describe("t979u product names, order and groups", () => {
   });
 
   it("zh-Hans footer carries the tagline and brand line the zh-Hans home hero publishes", () => {
-    const footer = v52Chrome("zh-hans").footer;
+    const footer = publishedChrome("zh-hans").footer;
     expect(footer).toContain("<p>FIMMICK。为 AI 时代而设的 AI 方案。</p>");
     expect(footer).toContain('<p class="brandline">AI 负责准备，决定权在您的团队。</p>');
-    expect(v52Doc("zh-hans", "home").main.replace(/<[^>]+>/g, "")).toContain("AI 负责准备，决定权在您的团队。");
+    expect(publishedMain("zh-hans", "home").replace(/<[^>]+>/g, "")).toContain("AI 负责准备，决定权在您的团队。");
   });
 });
 
@@ -243,21 +241,23 @@ describe("t979u Content File metadata (9 Nov 2026)", () => {
     const headings = { en: "AI Transformation Workshop", "zh-hant": "AI 轉型工作坊", "zh-hans": "AI 转型工作坊" };
     for (const locale of locales) {
       const doc = v52Doc(locale, "seminars");
-      expect(doc.main).toContain(`<h1 class="scan-h1">${headings[locale]}</h1>`);
-      expect(JSON.stringify(doc)).not.toMatch(/Coming soon|即將公布|即将公布/i);
-      expect(doc.main).not.toMatch(/<form|FUJIFILM|calendly|session-card|>\s*(?:register|sign up|報名|报名)\s*</i);
+      const main = publishedMain(locale, "seminars");
+      expect(main).toContain(`<h1 class="scan-h1">${headings[locale]}</h1>`);
+      expect(JSON.stringify(doc) + main).not.toMatch(/Coming soon|即將公布|即将公布/i);
+      expect(main).not.toMatch(/<form|FUJIFILM|calendly|session-card|>\s*(?:register|sign up|報名|报名)\s*</i);
     }
   });
 });
 
 describe("t979u metadata hygiene", () => {
   it("keeps hold notes and image placeholders out of every v5.2 meta description, as served (155 characters)", async () => {
-    const { v52Description } = await import("@/lib/v52/catalog");
+    const { v52Description, v52MetaDoc } = await import("@/lib/v52/catalog");
     const { fitDescription } = await import("@/lib/seo");
     const cat = v52Catalog();
+    // As served: the catalog document plus its meta-description layer (content/v52/meta-descriptions.json).
     const docs = [
-      ...Object.entries(cat.pages).flatMap(([id, page]) => [[`en ${id}`, page.en], [`zh-hant ${id}`, page["zh-hant"]]] as const),
-      ...Object.entries(cat.hans).map(([id, doc]) => [`zh-hans ${id}`, doc] as const),
+      ...Object.keys(cat.pages).flatMap((id) => [[`en ${id}`, v52MetaDoc("en", id)], [`zh-hant ${id}`, v52MetaDoc("zh-hant", id)]] as const),
+      ...Object.keys(cat.hans).map((id) => [`zh-hans ${id}`, v52MetaDoc("zh-hans", id)] as const),
     ];
     const leaks = docs.filter(([, doc]) => /待確認|待确认|Pending confirmation|image TBD/.test(fitDescription(v52Description(doc)))).map(([id]) => id);
     expect(leaks).toEqual([]);

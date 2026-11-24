@@ -229,10 +229,10 @@ test.describe("interactive examples", () => {
     await expect(draft).toHaveValue(new RegExp(toHans("放進袋中也安心")));
   });
 
-  test("AI CRM and AI Website pages use the approved names and a mailto consultation", async ({ page }) => {
+  test("AI CRM and AI Website pages use the approved names and the booking link", async ({ page }) => {
     await page.goto("/en/products/crm-ops");
     await expect(page.locator("main")).toContainText("AI CRM");
-    await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first()).toBeVisible();
+    await expect(page.locator("main a[href$='/contact#book']").first()).toBeVisible();
     await expect(page.locator(".workbench")).toHaveCount(0);
     await page.goto("/en/products/ai-website");
     await expect(page.locator("main")).toContainText("AI Website");
@@ -241,11 +241,12 @@ test.describe("interactive examples", () => {
 });
 
 test.describe("enquiry journey", () => {
-  test("every contact locale is mailto only and does not report a false success", async ({ page }) => {
+  test("every contact locale offers the booking form and the email, and reports no false success", async ({ page }) => {
     for (const route of ["/en/contact", "/zh-hant/contact", "/zh-hans/contact"]) {
       await page.goto(`${route}?intent=configuration&product=creativemax&industry=bogus`);
-      await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first(), route).toBeVisible();
-      await expect(page.locator("form"), route).toHaveCount(0);
+      await expect(page.locator(".contact-intents a[href^='mailto:business@fimmick.com']"), route).toBeVisible();
+      await expect(page.locator("form#book[action='/api/contact']"), route).toHaveCount(1);
+      await expect(page.locator("#book-sent"), route).toBeHidden();
       await expect(page.getByText(/bogus/), route).toHaveCount(0);
       await expect(page.locator("main"), route).toContainText(/does not confirm a meeting|不代表會面已獲確認|不代表已确认会面/);
       await expect(page.locator("body"), route).not.toContainText(/calendly/i);
@@ -261,7 +262,7 @@ test.describe("locale continuity and media", () => {
     await page.locator(".lang a[lang='zh-Hant']").click();
     await expect(page).toHaveURL(/\/zh-hant\/contact\?intent=service&service=seo-aeo/);
     await expect(page.locator("html")).toHaveAttribute("lang", "zh-Hant-HK");
-    await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first()).toBeVisible();
+    await expect(page.locator(".contact-intents a[href^='mailto:business@fimmick.com']")).toBeVisible();
   });
 
   test("no video bytes before intent; captions attached after play", async ({ page }) => {
@@ -305,7 +306,7 @@ test.describe("locale continuity and media", () => {
     for (const [path, headline] of [["/en", /AI Solutions\s*for the AI Age/], ["/zh-hant", /為 AI 時代而設的\s*AI 方案/], ["/zh-hans", /为 AI 时代而设的\s*AI 方案/]] as const) {
       await page.goto(path);
       await expect(page.locator("h1")).toContainText(headline);
-      await expect(page.locator(".c2-hero a[href^='mailto:business@fimmick.com']")).toBeVisible();
+      await expect(page.locator(".c2-hero a[href$='/contact#book']")).toBeVisible();
     }
   });
 
@@ -330,8 +331,12 @@ test.describe("locale continuity and media", () => {
     await page.goto("/en");
     const overflow = await page.locator(".c2-hero").evaluate((el) => getComputedStyle(el).overflow);
     expect(["clip", "hidden", "visible"]).toContain(overflow);
-    // Next hoists a preload beside the stylesheet. One stylesheet link is the locked sheet.
-    await expect(page.locator("link[rel='stylesheet'][href='/hero-c2.css']")).toHaveCount(1);
+    // R12: the locked sheet is inlined with the route's CSS; no stylesheet request blocks the hero.
+    await expect(page.locator("link[rel='stylesheet']")).toHaveCount(0);
+    expect(await page.locator("style[data-href]").evaluateAll((els) => els.some((el) => el.textContent?.includes(".c2-hero")))).toBe(true);
+    // Its fonts and mask still come from /assets/hero/ (root-absolute now that the sheet is not at /).
+    const fonts = await page.evaluate(() => [...document.fonts].filter((f) => f.family.includes("C2")).map((f) => f.family));
+    expect(fonts.length).toBeGreaterThan(0);
   });
 
   test("photographs are labelled as illustrative and described", async ({ page }) => {

@@ -37,7 +37,7 @@ test("home renders its hero and sample card, with working navigation", async ({ 
   await page.goto("/en");
   await expect(page.locator("h1")).toHaveText(/AI Solutions\s*for the AI Age/);
   await expect(page.locator(".c2-hero")).toBeVisible();
-  await expect(page.locator(".c2-hero a[href^='mailto:business@fimmick.com']")).toBeVisible();
+  await expect(page.locator(".c2-hero a[href$='/contact#book']")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   await navigationWorks(page);
   expect(problems).toEqual([]);
@@ -52,16 +52,17 @@ test("platform lists its editorial rows", async ({ page }) => {
 test("the services page offers the consultation link and does not claim an independent commission", async ({ page }) => {
   await page.goto("/en/services");
   await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first()).toBeVisible();
+  await expect(page.locator("main a[href$='/contact#book']").first()).toBeVisible();
   await expect(page.locator("main")).not.toContainText("Commission a service on its own");
   await expect(page.locator("body")).not.toContainText(/calendly/i);
 });
 
-test("contact is a mailto page in English and Simplified Chinese, with no form success", async ({ page }) => {
+test("contact offers the booking form and the email in English and Simplified Chinese, with no false success", async ({ page }) => {
   for (const route of ["/en/contact", "/zh-hans/contact?intent=demo"]) {
     await page.goto(route);
-    await expect(page.locator("main a[href^='mailto:business@fimmick.com']").first(), route).toBeVisible();
-    await expect(page.locator("form"), route).toHaveCount(0);
+    await expect(page.locator(".contact-intents a[href^='mailto:business@fimmick.com']"), route).toBeVisible();
+    await expect(page.locator("form#book"), route).toBeVisible();
+    await expect(page.locator("#book-sent"), route).toBeHidden();
     await expect(page.locator("main"), route).toContainText(/does not confirm a meeting|不代表已确认会面/);
   }
 });

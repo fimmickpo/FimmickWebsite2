@@ -73,7 +73,7 @@ Platform
 - [About FIMMICK](${origin}/en/about): Who we are, and why FIMMICK, which began in Hong Kong as a digital agency, now builds AI Solutions for the AI Age.
 - [Services](${origin}/en/services): Specialist services that launch and showcase your AI workflows.
 - [SEO, GEO and AEO services](${origin}/en/services/seo-aeo): Services that help you get found in search and in AI answers.
-- [Contact](${origin}/en/contact): Email business@fimmick.com with your enquiry; we will discuss a suitable time separately. An email enquiry does not confirm a meeting.
+- [Contact](${origin}/en/contact): Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.
 
 ## 繁體中文
 
@@ -109,7 +109,7 @@ Platform
 
 - [案例](${origin}/zh-hant/cases)：以匿名案例說明各產品的使用方式及由人審閱的環節。案例不具名，只作描述、不列數字。
 - [講座](${origin}/zh-hant/seminars)：為管理層而設的 AI 轉型工作坊實務課程。工作坊形式見 AI 培訓頁。
-- [聯絡我們](${origin}/zh-hant/contact)：請電郵 business@fimmick.com 提出查詢，合適時間將另行商議。電郵查詢不代表會面已獲確認。
+- [聯絡我們](${origin}/zh-hant/contact)：想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。
 
 ## Optional
 

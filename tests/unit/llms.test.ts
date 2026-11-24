@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/llms.txt/route";
+import { publishedMain } from "../helpers/published";
 
 const TITLE_CASE = "AI Solutions for the AI Age";
 const SENTENCE_CASE = "AI solutions for the AI age";
@@ -33,8 +34,8 @@ describe("/llms.txt uses published copy", () => {
   async function siteText() {
     const { v52Catalog } = await import("@/lib/v52/catalog");
     const cat = v52Catalog();
-    const html = Object.values(cat.pages).flatMap((page) => [page.en, page["zh-hant"]]).map((doc) => `${doc.title} ${doc.description} ${doc.main}`).join(" ");
-    return html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/ /g, " ").replace(/\s+/g, " ");
+    const html = Object.entries(cat.pages).flatMap(([id, page]) => (["en", "zh-hant"] as const).map((locale) => `${page[locale].title} ${page[locale].description} ${publishedMain(locale, id)}`)).join(" ");
+    return html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&#x27;|&rsquo;/g, "'").replace(/ /g, " ").replace(/\s+/g, " ");
   }
 
   it("takes every product, case, seminar and contact description from the site, in both languages", async () => {

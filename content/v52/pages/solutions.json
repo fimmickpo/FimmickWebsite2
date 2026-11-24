@@ -1,0 +1,1890 @@
+{
+  "management": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec cp",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "cp-hero",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "style": "margin-left:12px",
+                    "c": [
+                      "Solutions · Management teams"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "How a management team could use FIMMICK for an AI pivot"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "cp-client",
+                    "c": [
+                      "How our advisory and training services form a starting set for leaders."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ph cp-visual",
+                "label": "Image slot",
+                "role": "img",
+                "c": [
+                  {
+                    "slot": "photo-night-table"
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "sc-three",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Challenge"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Leaders need a clear way to pivot to AI: where to start, what the team should review, and how people learn to run the new work. Without a shared plan, AI is tried in pockets, and it is unclear who decides."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "What this package includes"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "In this scenario, existing advisory and training services form a starting set. Advisory through AI Transformation: readiness, roadmap, workflow design and governance, delivered as a leadership programme. Training through AI Training & Enablement, so each team is ready to run AI work."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Outputs"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "A readiness heatmap and a prioritised roadmap for leaders to agree, and a training plan by role with hands-on workshops for the teams. Leaders and their teams decide what changes and what to review. "
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "labelledby": "h-pk",
+                "c": [
+                  {
+                    "el": "h2",
+                    "id": "h-pk",
+                    "c": [
+                      "The package: advisory and training"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "pk-p",
+                    "c": [
+                      "Existing advisory and training services, described as on our Services page. "
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "pk-p",
+                    "c": [
+                      "Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding."
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "svc-grid pk-grid",
+                    "c": [
+                      {
+                        "el": "article",
+                        "cls": "svc-card",
+                        "id": "pk-ai-transformation",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "scn-label",
+                            "c": [
+                              "Advisory"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-name",
+                            "lang": "en",
+                            "c": [
+                              "AI Transformation"
+                            ]
+                          },
+                          {
+                            "el": "h3",
+                            "lang": "en",
+                            "c": [
+                              "Plan and lead the change"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-desc",
+                            "lang": "en",
+                            "c": [
+                              "Readiness, roadmap, workflow design and governance — delivered as a leadership programme."
+                            ]
+                          },
+                          {
+                            "el": "ul",
+                            "cls": "svc-bul",
+                            "lang": "en",
+                            "c": [
+                              {
+                                "el": "li",
+                                "c": [
+                                  "Readiness heatmap"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "Prioritised roadmap"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/services#ai-transformation",
+                            "c": [
+                              "Services →"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "article",
+                        "cls": "svc-card",
+                        "id": "pk-ai-training-and-enablement",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "scn-label",
+                            "c": [
+                              "Training"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-name",
+                            "lang": "en",
+                            "c": [
+                              "AI Training & Enablement"
+                            ]
+                          },
+                          {
+                            "el": "h3",
+                            "lang": "en",
+                            "c": [
+                              "Teams ready to run AI work"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-desc",
+                            "lang": "en",
+                            "c": [
+                              "Audience, learning objectives, format, practical outputs and adoption support."
+                            ]
+                          },
+                          {
+                            "el": "ul",
+                            "cls": "svc-bul",
+                            "lang": "en",
+                            "c": [
+                              {
+                                "el": "li",
+                                "c": [
+                                  "Training plan by role"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "Hands-on workshops"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/services#ai-training-and-enablement",
+                            "c": [
+                              "Services →"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec hub-sec",
+                "labelledby": "h-hub",
+                "c": [
+                  {
+                    "el": "h2",
+                    "id": "h-hub",
+                    "c": [
+                      "Where FIMMICK AI Platform fits"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "pk-p",
+                    "c": [
+                      "FIMMICK AI Platform is our core platform, where AI agents prepare research, drafts and reports for your team to review.   It includes team and organisation workspaces with member permissions, history and a file cabinet. Research topics and draft on-brand posts in one place. Your team decides whether every post goes out. This scenario is services-led. "
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "scn-pl",
+                    "c": [
+                      "Core platform"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ptags",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/en/products/aip",
+                        "lang": "en",
+                        "c": [
+                          "FIMMICK AI Platform"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Related services"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ptags",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/en/services#ai-transformation",
+                        "lang": "en",
+                        "c": [
+                          "AI Transformation"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/en/services#ai-training-and-enablement",
+                        "lang": "en",
+                        "c": [
+                          "AI Training & Enablement"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final cp-cta",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Talk through your AI pivot on a 20-minute call."
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "c": [
+                          "Book a 20-minute call"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-ondark btn-lg",
+                        "href": "/en/seminars",
+                        "c": [
+                          "Join a seminar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/en/solutions",
+                    "c": [
+                      "← Solutions"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec cp",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "cp-hero",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "style": "margin-left:12px",
+                    "c": [
+                      "方案 · 管理層團隊"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "管理層團隊如何運用 FIMMICK 推動 AI 轉型"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "cp-client",
+                    "c": [
+                      "如何以顧問及培訓服務，組成管理層的起步方案。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ph cp-visual",
+                "label": "圖片位",
+                "role": "img",
+                "c": [
+                  {
+                    "slot": "photo-night-table"
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "sc-three",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "挑戰"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "管理層需要一個清晰的方法轉型至 AI：由哪裡開始、團隊應審閱哪些環節，以及同事如何學會執行新的工作。若欠缺共同計劃，AI 只會零散試用，由誰決定亦不清晰。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "此組合包括"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "在此情境中，以 AI Transformation 提供顧問服務，並以 AI Training & Enablement 提供培訓。服務名稱、副標題、描述及要點均保留以下英文原文。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "情境中的決策"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "優先處理哪些工作、須由人審閱哪些環節，均由管理層及您的團隊決定。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "labelledby": "h-pk",
+                "c": [
+                  {
+                    "el": "h2",
+                    "id": "h-pk",
+                    "c": [
+                      "組合內容：顧問及培訓"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "pk-p",
+                    "c": [
+                      "現有顧問及培訓服務，內容與服務頁相同（保留英文原文）。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "pk-p",
+                    "c": [
+                      "與我們的團隊商討工作、所需資料及審閱責任。開展前會先確認起步範圍與相關產品要求。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "svc-grid pk-grid",
+                    "c": [
+                      {
+                        "el": "article",
+                        "cls": "svc-card",
+                        "id": "pk-ai-transformation",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "scn-label",
+                            "c": [
+                              "顧問"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-name",
+                            "lang": "en",
+                            "c": [
+                              "AI Transformation"
+                            ]
+                          },
+                          {
+                            "el": "h3",
+                            "lang": "en",
+                            "c": [
+                              "Plan and lead the change"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-desc",
+                            "lang": "en",
+                            "c": [
+                              "Readiness, roadmap, workflow design and governance — delivered as a leadership programme."
+                            ]
+                          },
+                          {
+                            "el": "ul",
+                            "cls": "svc-bul",
+                            "lang": "en",
+                            "c": [
+                              {
+                                "el": "li",
+                                "c": [
+                                  "Readiness heatmap"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "Prioritised roadmap"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/services#ai-transformation",
+                            "c": [
+                              "服務 →"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "article",
+                        "cls": "svc-card",
+                        "id": "pk-ai-training-and-enablement",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "scn-label",
+                            "c": [
+                              "培訓"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-name",
+                            "lang": "en",
+                            "c": [
+                              "AI Training & Enablement"
+                            ]
+                          },
+                          {
+                            "el": "h3",
+                            "lang": "en",
+                            "c": [
+                              "Teams ready to run AI work"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-desc",
+                            "lang": "en",
+                            "c": [
+                              "Audience, learning objectives, format, practical outputs and adoption support."
+                            ]
+                          },
+                          {
+                            "el": "ul",
+                            "cls": "svc-bul",
+                            "lang": "en",
+                            "c": [
+                              {
+                                "el": "li",
+                                "c": [
+                                  "Training plan by role"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "Hands-on workshops"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/services#ai-training-and-enablement",
+                            "c": [
+                              "服務 →"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec hub-sec",
+                "labelledby": "h-hub",
+                "c": [
+                  {
+                    "el": "h2",
+                    "id": "h-hub",
+                    "c": [
+                      "FIMMICK AI Platform 的角色"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "pk-p",
+                    "c": [
+                      "FIMMICK AI Platform 是我們的核心平台：AI 代理準備研究、草稿及報告，交您的團隊審閱。 平台設有團隊及組織工作區，可設定成員權限，並提供歷史紀錄及檔案櫃。研究題目、起草符合品牌的 post，由您的團隊決定。 此情境以服務為主。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "scn-pl",
+                    "c": [
+                      "核心平台"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ptags",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hant/products/aip",
+                        "lang": "en",
+                        "c": [
+                          "FIMMICK AI Platform"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "相關服務"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ptags",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hant/services#ai-transformation",
+                        "lang": "en",
+                        "c": [
+                          "AI Transformation"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hant/services#ai-training-and-enablement",
+                        "lang": "en",
+                        "c": [
+                          "AI Training & Enablement"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final cp-cta",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "透過 20 分鐘諮詢，與我們探討您的 AI 轉型。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "c": [
+                          "預約 20 分鐘諮詢"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-ondark btn-lg",
+                        "href": "/zh-hant/seminars",
+                        "c": [
+                          "報名講座"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/zh-hant/solutions",
+                    "c": [
+                      "← 方案"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "section",
+        "cls": "sec cp",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "cp-hero",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "style": "margin-left:12px",
+                    "c": [
+                      "解决方案 · 管理层团队"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "管理层团队如何借助 FIMMICK 推动 AI 转型"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "cp-client",
+                    "c": [
+                      "如何以顾问及培训服务，组成管理层的起步方案。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ph cp-visual",
+                "label": "图片位",
+                "role": "img",
+                "c": [
+                  {
+                    "slot": "photo-night-table"
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "sc-three",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "挑战"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "管理层需要清楚决定 AI 转型从哪里开始、哪些环节需要批准，以及同事如何学习负责新的工作。缺乏共同计划时，尝试容易零散开展，决策责任也不明确。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "起步组合包括什么"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "以现有顾问及培训服务，组成起步方案。顾问服务经由 AI Transformation 进行：准备度、路线图、流程设计与治理，以管理层课程交付。培训经由 AI Training & Enablement，让各团队做好运行 AI 工作的准备。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "产出"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "管理层可讨论准备度概览和优先路线图，团队可讨论按角色制定的培训计划与实作工作坊。改变什么、批准什么由管理层及团队决定。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "labelledby": "h-pk",
+                "c": [
+                  {
+                    "el": "h2",
+                    "id": "h-pk",
+                    "c": [
+                      "组合内容：顾问与培训"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "pk-p",
+                    "c": [
+                      "以下为现有顾问与培训服务，具体内容可参阅服务页。请先与团队商讨工作、所需资料和审核责任；起步范围与相关产品要求将在开展前确认。 "
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "svc-grid pk-grid",
+                    "c": [
+                      {
+                        "el": "article",
+                        "cls": "svc-card",
+                        "id": "pk-ai-transformation",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "scn-label",
+                            "c": [
+                              "顾问"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-name",
+                            "lang": "en",
+                            "c": [
+                              "AI Transformation"
+                            ]
+                          },
+                          {
+                            "el": "h3",
+                            "lang": "zh-Hans",
+                            "c": [
+                              "规划并带领转型"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-desc",
+                            "lang": "zh-Hans",
+                            "c": [
+                              "以管理层计划形式，探讨准备度、路线图、流程设计及治理。"
+                            ]
+                          },
+                          {
+                            "el": "ul",
+                            "cls": "svc-bul",
+                            "lang": "zh-Hans",
+                            "c": [
+                              {
+                                "el": "li",
+                                "c": [
+                                  "准备度概览"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "按优先级排列的路线图"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hans/services#ai-transformation",
+                            "c": [
+                              "服务 →"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "article",
+                        "cls": "svc-card",
+                        "id": "pk-ai-training-and-enablement",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "scn-label",
+                            "c": [
+                              "培训"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-name",
+                            "lang": "en",
+                            "c": [
+                              "AI Training & Enablement"
+                            ]
+                          },
+                          {
+                            "el": "h3",
+                            "lang": "zh-Hans",
+                            "c": [
+                              "让团队准备好负责 AI 工作"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-desc",
+                            "lang": "zh-Hans",
+                            "c": [
+                              "按参与对象商定学习目标、形式、实务产出及应用支持。"
+                            ]
+                          },
+                          {
+                            "el": "ul",
+                            "cls": "svc-bul",
+                            "lang": "zh-Hans",
+                            "c": [
+                              {
+                                "el": "li",
+                                "c": [
+                                  "按角色制定的培训计划"
+                                ]
+                              },
+                              {
+                                "el": "li",
+                                "c": [
+                                  "实作工作坊"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hans/services#ai-training-and-enablement",
+                            "c": [
+                              "服务 →"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec hub-sec",
+                "labelledby": "h-hub",
+                "c": [
+                  {
+                    "el": "h2",
+                    "id": "h-hub",
+                    "c": [
+                      "FIMMICK AI Platform 的角色"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "pk-p",
+                    "c": [
+                      "FIMMICK AI Platform 是我们的核心平台：AI 智能体准备研究、草稿和报告，交由您的团队审核。   平台设有团队及组织工作区，可设置成员权限，并提供历史记录及文件柜。 研究题目、起草符合品牌的帖子，由您的团队决定。此场景以服务为主。 "
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "scn-pl",
+                    "c": [
+                      "核心平台"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ptags",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hans/products/aip",
+                        "lang": "en",
+                        "c": [
+                          "FIMMICK AI Platform"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "相关服务"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ptags",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hans/services#ai-transformation",
+                        "lang": "en",
+                        "c": [
+                          "AI Transformation"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hans/services#ai-training-and-enablement",
+                        "lang": "en",
+                        "c": [
+                          "AI Training & Enablement"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final cp-cta",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "通过 20 分钟咨询，讨论您的 AI 转型。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "c": [
+                          "预约 20 分钟咨询"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-ondark btn-lg",
+                        "href": "/zh-hans/seminars",
+                        "c": [
+                          "报名讲座"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/zh-hans/solutions",
+                    "c": [
+                      "← 解决方案"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "property": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec cp",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "cp-hero",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "style": "margin-left:12px",
+                    "c": [
+                      "Solutions · Property"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "How property businesses could use FIMMICK"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "cp-client",
+                    "c": [
+                      "How property businesses use AI Ops, AI CRM and our free GEO scan together."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ph cp-visual",
+                "label": "Image slot",
+                "role": "img",
+                "c": [
+                  {
+                    "slot": "photo-property-gallery"
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "sc-three",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Challenge"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Agents need to market each new listing quickly and consistently, but producing posters and social images by hand takes time away from clients, and branding varies between agents. Enquiries arrive through several channels, so some are not followed up. When buyers ask AI search about the area, the agency’s site is not ready to be found."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "How it works"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "In this scenario, AI Ops lets an agent paste a listing link, pick a layout and get poster and social images to check against the listing before download. AI CRM brings enquiries into one workflow so the team can see which remain open. A free GEO scan shows what to fix first so the site is better prepared for AI search."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Proposed process"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "span",
+                            "id": "industry-i02-body",
+                            "c": [
+                              "As proposed work, assess how district and estate information, listing presentation, viewing material and common questions could be organised for visitors. Evaluate the processes and connections needed for listing-data preparation and enquiry follow-up per project; actual delivery is agreed separately. People decide the information, permissions and follow-up responsibilities. "
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "labelledby": "h-prod",
+                "c": [
+                  {
+                    "el": "h2",
+                    "id": "h-prod",
+                    "c": [
+                      "Products in this scenario"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ptags",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/en/products/property-tools",
+                        "lang": "en",
+                        "c": [
+                          "AI Ops"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/en/products/crm-ops",
+                        "lang": "en",
+                        "c": [
+                          "AI CRM"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/en/products/geo",
+                        "lang": "en",
+                        "c": [
+                          "GEO / AI SEO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Related services"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ptags",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/en/services#seo-geo-and-aeo",
+                        "lang": "en",
+                        "c": [
+                          "SEO, GEO & AEO"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/en/services#crm-and-sales-automation",
+                        "lang": "en",
+                        "c": [
+                          "CRM & Sales Automation"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/en/services#marketing-automation",
+                        "lang": "en",
+                        "c": [
+                          "Marketing Automation"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final cp-cta",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Talk through your own workflow on a 20-minute call."
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "c": [
+                          "Book a 20-minute call"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-ondark btn-lg",
+                        "href": "/en/seminars",
+                        "c": [
+                          "Join a seminar"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/en/solutions",
+                    "c": [
+                      "← Solutions"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec cp",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "cp-hero",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "style": "margin-left:12px",
+                    "c": [
+                      "方案 · 地產"
+                    ]
+                  },
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "地產業務可如何運用 FIMMICK"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "cp-client",
+                    "c": [
+                      "地產業務如何結合 AI Ops、AI CRM 及免費 GEO 體檢。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ph cp-visual",
+                "label": "圖片位",
+                "role": "img",
+                "c": [
+                  {
+                    "slot": "photo-property-gallery"
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "sc-three",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "挑戰"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "代理需要快速而一致地推廣每個新盤源；人手製作海報及社交媒體圖片佔用對客時間，品牌呈現亦容易因人而異。查詢經多個渠道而來，部分未能跟進。當買家向 AI 搜尋查詢該區代理時，公司網站尚未準備就緒、能被找到。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "運作方式"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "在此情境中，AI Ops 讓代理貼上盤源連結、選擇版面，取得海報及社交媒體圖片，對照盤源資料檢查後下載。AI CRM 將查詢納入同一流程，讓團隊清楚掌握尚未處理的查詢。免費的 GEO 體檢列出應優先修正的項目，讓網站更有準備迎接 AI 搜尋。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "建議流程"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "span",
+                            "id": "industry-i02-body",
+                            "c": [
+                              "作為擬議工作，可評估地區與屋苑資訊、放盤展示、睇樓素材及常見問題如何配合訪客需要。可按項目評估放盤資料整理及查詢跟進所需流程與接駁；實際交付另行議定。資訊、許可及跟進責任由人員決定。"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "labelledby": "h-prod",
+                "c": [
+                  {
+                    "el": "h2",
+                    "id": "h-prod",
+                    "c": [
+                      "此情境涉及的產品"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ptags",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hant/products/property-tools",
+                        "lang": "en",
+                        "c": [
+                          "AI Ops"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hant/products/crm-ops",
+                        "lang": "en",
+                        "c": [
+                          "AI CRM"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hant/products/geo",
+                        "lang": "en",
+                        "c": [
+                          "GEO / AI SEO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "相關服務"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ptags",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hant/services#seo-geo-and-aeo",
+                        "lang": "en",
+                        "c": [
+                          "SEO, GEO & AEO"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hant/services#crm-and-sales-automation",
+                        "lang": "en",
+                        "c": [
+                          "CRM & Sales Automation"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hant/services#marketing-automation",
+                        "lang": "en",
+                        "c": [
+                          "Marketing Automation"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final cp-cta",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "透過 20 分鐘諮詢，與我們談談您的工作流程。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "c": [
+                          "預約 20 分鐘諮詢"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-ondark btn-lg",
+                        "href": "/zh-hant/seminars",
+                        "c": [
+                          "報名講座"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "link-arrow",
+                    "href": "/zh-hant/solutions",
+                    "c": [
+                      "← 方案"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "div",
+        "cls": "tess-body",
+        "c": [
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "h1",
+                    "cls": "scan-h1",
+                    "c": [
+                      "被找到、形象专业、查询有人跟进——专为地产团队而设。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      " 地产业务讲求速度与形象。我们为代理团队提供 AI 工具，处理三个关键时刻：被客户找到、妥善展示每个房源，以及跟进每一个查询。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "2. 行业挑战"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "ul",
+                    "cls": "bul",
+                    "c": [
+                      {
+                        "el": "li",
+                        "c": [
+                          "当客人向 AI 查询某一地区应找哪间代理，您的房源及网站应准备就绪，能被找到。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "每个房源都需要快速而一致的宣传物料。"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          "查询经不同渠道而来，容易出现无人回复的情况。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "3. 产品组合与人工检查"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      " 所有 AI 生成的内容均须经您的团队检查后方可使用；房源资料准确性的责任仍由代理承担。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "sec",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "div",
+                    "cls": "sec-head",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "5. 讲座安排"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      " 免费讲座：GEO 入门——了解 AI 搜索如何影响客户寻找代理。→ ",
+                      {
+                        "el": "strong",
+                        "c": [
+                          "报名讲座"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "el": "section",
+            "cls": "final",
+            "c": [
+              {
+                "el": "div",
+                "cls": "container",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

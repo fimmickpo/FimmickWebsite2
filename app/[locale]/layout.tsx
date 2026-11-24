@@ -11,8 +11,15 @@ import "../styles/shell.css";
 import "../styles/pages.css";
 import "../styles/editorial.css";
 import "../styles/award.css";
+// The v5.2 shared rules (tokens, buttons, header, menu, sticky bar, footer), bundled last so they keep their
+// place in the cascade: after every other sheet, including the home screen's CSS module, which is imported
+// here first for that reason (the v5.2 rules load after it and win ties). The v5.2 page-body rules
+// (v52-pages.css) are imported first by each route that renders V52Screen, so they follow these and come
+// before that route's own sheets.
+import "@/components/v52/Pages.module.css";
+import "../styles/v52-chrome.css";
 import { fontVariables } from "../fonts";
-import { Gtm } from "@/components/analytics/Gtm";
+import { Consent, Gtm } from "@/components/analytics/Gtm";
 import { ClickTracker } from "@/components/analytics/ClickTracker";
 import { JsonLd } from "@/components/JsonLd";
 import { homeDocumentTitle } from "@/content/home";
@@ -47,25 +54,36 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 /** Runs before paint: marks JS availability so reveal styles never hide content without JS. */
 const bootScript = `document.documentElement.classList.add('js');`;
 
+/** Switches the non-blocking Noto stylesheet on once it has loaded (or at once, if it already has). */
+const notoScript = `(function(l){if(!l)return;var on=function(){l.media='all'};if(l.sheet)on();else l.addEventListener('load',on)})(document.getElementById('noto-css'));`;
+
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
     <html lang={localeMeta[locale].htmlLang} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        {/* eslint-disable-next-line @next/next/no-css-tags */}
-        <link rel="stylesheet" href="/v52/scoped.css" />
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         {locale !== "en" ? (
-          // Noto's unicode-range sheet stays off the English bundle (the 50 KB services budget).
-          // eslint-disable-next-line @next/next/no-css-tags
-          <link rel="stylesheet" href="/fonts/noto-sans-tc.css" />
+          // Noto's unicode-range sheet stays off the English bundle (the 50 KB services budget). It only
+          // declares @font-face rules (font-display: swap), so it is not needed for the first paint: it
+          // loads as media="print" and is switched to all once loaded, off the render-blocking path.
+          <>
+            {/* eslint-disable-next-line @next/next/no-css-tags */}
+            <link rel="stylesheet" href="/fonts/noto-sans-tc.css" media="print" id="noto-css" />
+            <script dangerouslySetInnerHTML={{ __html: notoScript }} />
+            <noscript>
+              {/* eslint-disable-next-line @next/next/no-css-tags */}
+              <link rel="stylesheet" href="/fonts/noto-sans-tc.css" />
+            </noscript>
+          </>
         ) : null}
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd(locale)} />
       </head>
       <body>
         <Gtm />
+        <Consent locale={locale} />
         <ClickTracker />
         {children}
       </body>

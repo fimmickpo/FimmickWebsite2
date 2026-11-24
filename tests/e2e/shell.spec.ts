@@ -99,14 +99,15 @@ test.describe("4.2 mega menu", () => {
 });
 
 test.describe("4.3 contact", () => {
-  test("Simplified contact is an email enquiry with no prepared-message success", async ({ page }) => {
+  test("Simplified contact offers the booking form and the email, with no prepared-message success", async ({ page }) => {
     await page.goto("/zh-hans/contact");
-    await expect(page.locator("form")).toHaveCount(0);
+    await expect(page.locator("form#book")).toBeVisible();
+    await expect(page.locator("#call h2")).toContainText("预约 20 分钟咨询");
     await expect(page.locator(".email-preview")).toHaveCount(0);
-    const mail = page.locator("main a[href='mailto:business@fimmick.com']").first();
-    await expect(mail).toBeVisible();
-    await expect(mail).toContainText("预约 20 分钟咨询");
-    await expect(page.locator("main")).toContainText("发送邮件不代表已确认会面");
+    await expect(page.locator("#book-sent")).toBeHidden();
+    await expect(page.locator(".contact-intents a[href='mailto:business@fimmick.com']")).toBeVisible();
+    await expect(page.locator("main")).toContainText("想以邮件联络？请写信至 business@fimmick.com，我们会回复并安排时间。");
+    await expect(page.locator("main")).toContainText("此信息不代表已确认会面");
   });
 
   test("contact does not invent an office address", async ({ page }) => {

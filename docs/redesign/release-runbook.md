@@ -63,7 +63,7 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 |---|---|---|
 | G1 | **Go-live itself:** move `www.fimmick.com` (and `fimmick.com`) from the old site's project to `fimmick-website2`, or connect the old project to this repo | www serves the old site; this site is preview-only |
 | G2 | **Indexing:** set `SITE_ENV=production` (and the GTM ID) for the production scope only, at go-live | every build is `noindex`; no analytics |
-| G3 | **Product images:** 47 page views show an "image TBD" placeholder box (scenario cards on `/solutions` and `/solutions/{property,management}`, service cards on `/services`, all three locales) | placeholder box with a caption; no approved image yet |
+| G3 | **Product images:** 47 page views show an "image TBD" placeholder box (scenario cards on `/solutions` and `/solutions/{property,management}`, service cards on `/services`, all three locales) | interim (24 Nov 2026): labelled illustrative photographs ("Illustrative photograph / 示意相片"); approved images still to come |
 | G4 | **Held copy:** MK-03 scan "Unwired · static" (F02 sentence), D8 PDPO wording on AI CRM, D6 metadata translations, F01 services-vs-subscription (neutral sentence used), platform console scope, AI Website "Live" qualifier, AI Ops new-client availability, C15 partner delivery wording, Concept product scope, scan 45/30/25 allocation | each shows its 待確認 chip or the neutral approved wording |
 | G5 | **Legal:** official Traditional Chinese Cookies body; Privacy / Data Deletion EN↔ZH consistency | zh-Hant Cookies shows the official English body with a 待確認 note; bodies unchanged |
 | G6 | **zh-Hans review:** Solutions and Services menu labels, several page bodies (`/solutions/management`, `/seminars`, `/data-deletion`, service detail pages, legal) and Traditional document titles have no approved Simplified source | English or Traditional text, marked; listed in `docs/next-stage-t839s3994/COPY-GAPS.md` |
@@ -78,8 +78,12 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 |---|---|---|
 | `SITE_ENV` | unset → `review`: `noindex` meta, `X-Robots-Tag`, robots disallow, no GTM | `production` |
 | `NEXT_PUBLIC_GTM_ID` | unset | the GTM container the owner confirms (the 8 Oct runbook recorded `GTM-55RBW4F` from the old site) |
+| `LEAD_WEBHOOK_URL` | unset → `/api/scan` and `/api/contact` answer 503 and their forms show the "email business@fimmick.com" message; nothing is sent | the CRM or automation endpoint that receives scan-call requests (`type: scan_call_request`) and contact booking requests (`type: call_request`) as JSON; set it for every scope where the forms should work |
+| `LEAD_WEBHOOK_TOKEN` | unset → no `Authorization` header | optional; sent as `Authorization: Bearer <token>` to `LEAD_WEBHOOK_URL` |
 | `NEXT_PUBLIC_CANONICAL_ORIGIN` | default `https://www.fimmick.com` | same |
 | `ENQUIRY_FORWARD_URL` | not used | not used: every contact path is `mailto:business@fimmick.com`, and the old `/api/enquiries` endpoint was removed (plan E3) |
+
+**Content Security Policy (21 Nov 2026).** `next.config.ts` enforces `frame-ancestors`, `base-uri`, `object-src` and `form-action`, and sends the full policy as `Content-Security-Policy-Report-Only`. After a production week with the live GTM container, read the `csp-report` lines in the server logs (from `/api/csp-report`); when there are none, move the full policy into the enforced header. HSTS is one year for www only; `includeSubDomains` and `preload` need every fimmick.com subdomain on HTTPS first.
 
 **Indexability is decided when the site is built, not when it is served.** A preview build ships `noindex` and `Disallow: /`. Never promote a preview deployment to production; production is always a fresh build with `SITE_ENV=production` set for that scope.
 

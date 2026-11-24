@@ -75,6 +75,8 @@ const finish=()=>{if(done)return;done=true;video.pause();video.removeAttribute('
 hero.dataset.motion='end-frame';
 if(mq.matches){try{localStorage.setItem(KEY,'played')}catch(e){}return;}
 if(matchMedia(SHORT_MQ).matches)return;
+/* Audit fix 5: no film when the visitor asked to save data; the poster stays. */
+if(navigator.connection&&navigator.connection.saveData)return;
 try{if(localStorage.getItem(KEY))return;localStorage.setItem(KEY,'played');}catch(e){return;}
 const lines=zh?['資料、需求、限期，'+(mobile?'\n':'')+'散落各處。','AI 負責準備。','決定權在您的團隊。']:['Data, requests, deadlines,'+(mobile?'\n':' ')+'everywhere.','AI prepares the work.','Your people decide.'];
 const frame=()=>{const t=video.currentTime;const i=t<.75?-1:t<3.25?0:t<6.25?1:t<9.85?2:-1;scene.textContent=i<0?'':lines[i];scene.style.visibility=i<0?'hidden':'visible';
@@ -85,7 +87,10 @@ pause.addEventListener('click',()=>{userPaused=!userPaused;pause.textContent=zh?
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=performance.now();else if(hiddenAt!==null&&performance.now()-hiddenAt>30000){finish();return;}resume();});
 new IntersectionObserver(e=>{off=e[e.length-1].intersectionRatio<.25;resume();},{threshold:[0,.25]}).observe(hero);
 const width=innerWidth,orientation=screen.orientation?.type;let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==width||screen.orientation?.type!==orientation)finish();},150)});mq.addEventListener('change',e=>{if(e.matches)finish();});
-const start=()=>{if(started||done)return;started=true;video.src=mobile?video.dataset.mobile:video.dataset.desktop;ctl.hidden=false;resume();};
+/* AV1 WebM (58–63% smaller, same frames) only where the device decodes it smoothly and power-efficiently
+   (MediaCapabilities, i.e. in hardware); software AV1 is heavy on low-end devices, so they get the H.264 MP4. */
+const pickSrc=()=>{const mp4=mobile?video.dataset.mobile:video.dataset.desktop;const av1=mp4.replace(/\.mp4$/,'-av1.webm');const type='video/webm; codecs="av01.0.05M.08"';const mc=navigator.mediaCapabilities;if(!mc||!mc.decodingInfo||!video.canPlayType(type))return Promise.resolve(mp4);return mc.decodingInfo({type:'file',video:{contentType:type,width:mobile?390:1440,height:mobile?844:900,bitrate:mobile?210000:950000,framerate:30}}).then(r=>r.supported&&r.smooth&&r.powerEfficient?av1:mp4,()=>mp4);};
+const start=()=>{if(started||done)return;started=true;pickSrc().then(src=>{if(done)return;video.src=src;ctl.hidden=false;resume();});};
 let gate=false;const idle=()=>{if(gate)return;gate=true;'requestIdleCallback'in window?requestIdleCallback(start,{timeout:1000}):setTimeout(start,200)};
 try{if(PerformanceObserver.supportedEntryTypes.includes('largest-contentful-paint')){const observer=new PerformanceObserver(()=>{observer.disconnect();idle()});observer.observe({type:'largest-contentful-paint',buffered:true})}else if(document.readyState==='complete')idle();else addEventListener('load',idle,{once:true});}catch(e){idle();}setTimeout(start,Math.max(0,4000-performance.now()));
 })();

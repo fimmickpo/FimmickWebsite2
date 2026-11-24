@@ -86,7 +86,8 @@ test.describe("8.2.1 static hubs", () => {
 
   test("contact ignores ?intent and does not confirm a meeting", async ({ page }) => {
     await page.goto("/zh-hans/contact?intent=demo&solution=content-production");
-    await expect(page.locator("main")).toContainText("发送邮件不代表已确认会面");
+    // The booking form's status line says a request does not confirm a meeting.
+    await expect(page.locator("main")).toContainText("此信息不代表已确认会面");
     await expect(page.locator("#f-intent")).toHaveCount(0);
     await expect(page.locator(".context-box")).toHaveCount(0);
   });
@@ -124,8 +125,10 @@ test("8.2.3 shared CSS stays bounded; neither home nor services loads the retire
   const sheets = async (route: string) => {
     const html = await (await request.get(route)).text();
     const hrefs = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
-    let raw = 0;
-    let text = "";
+    // experimental.inlineCss: the route's bundled CSS is one <style data-href> in <head>, not links.
+    const inline = [...html.matchAll(/<style[^>]*\bdata-href="[^"]*"[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
+    let raw = Buffer.byteLength(inline);
+    let text = inline;
     for (const href of hrefs) {
       const body = await (await request.get(href)).body();
       raw += body.length;
@@ -136,6 +139,7 @@ test("8.2.3 shared CSS stays bounded; neither home nor services loads the retire
   // The cinematic sheet's own hero rule (a shared keep-all rule names .cine-hero__body, so match the block).
   const cinematic = /\.cine-hero\{/;
   const services = await sheets("/en/services");
+  expect(services.raw).toBeGreaterThan(20 * 1024);
   // Scoped v5.2 CSS is shared (about 70 KB) plus the existing site sheets.
   expect(Math.round(services.raw / 1024)).toBeLessThanOrEqual(160);
   expect(services.text).not.toMatch(cinematic);
@@ -155,12 +159,22 @@ test("8.2.4 fonts are self-hosted; Roboto is the only preloaded face", async ({ 
   const home = await preloads("/en");
   expect(inner).toHaveLength(1);
   expect(inner[0]).toMatch(/roboto/);
-  // Home renders two self-hosted Roboto faces: the page face from next/font and
-  // the C2 hero face. Both are preloaded; no other face is.
-  expect(home).toHaveLength(2);
-  expect(home.filter((f) => /^\/_next\/static\/media\/roboto/i.test(f))).toHaveLength(1);
+  // Home renders two self-hosted Roboto faces: the page face from next/font and the C2 hero face.
+  // R12 (scripts/v52/home-font-hints.mjs): only the hero face, which draws the LCP H1, is preloaded on
+  // the English and Traditional home pages; the page face still loads, from the inline CSS.
+  expect(home).toHaveLength(1);
+  expect(home.filter((f) => /^\/_next\/static\/(immutable\/)?media\/roboto/i.test(f))).toEqual([]);
   expect(home.filter((f) => /^\/assets\/hero\/Roboto-/i.test(f))).toHaveLength(1);
+  expect((await preloads("/zh-hant")).filter((f) => /^\/_next\/static\/(immutable\/)?media\/roboto/i.test(f))).toEqual([]);
   expect(home.join(" ")).not.toMatch(/instrument-serif|manrope|noto-sans-tc/);
+  // R12: the Simplified home's LCP is the bold C2TC hero H1 (font-display: block), so that face is
+  // preloaded there too; Traditional draws its hero with the site Noto and preloads no hero CJK face.
+  const hans = await preloads("/zh-hans");
+  expect(hans.filter((f) => /^\/assets\/hero\/NotoSansTC-Bold-hero/.test(f))).toHaveLength(1);
+  expect(hans.filter((f) => /NotoSansTC-Regular/.test(f))).toEqual([]);
+  // Simplified keeps the page-face preload: without it, the late Roboto competes with the bold C2TC face.
+  expect(hans.filter((f) => /^\/_next\/static\/(immutable\/)?media\/roboto/i.test(f))).toHaveLength(1);
+  expect((await preloads("/zh-hant")).filter((f) => /assets\/hero/.test(f))).toEqual([]);
   // The preloaded file is the one the page uses: Roboto downloads once. Noto stays off English routes.
   const fonts: string[] = [];
   page.on("request", (req) => {
@@ -175,7 +189,7 @@ test("8.2.4 fonts are self-hosted; Roboto is the only preloaded face", async ({ 
   const fontsTs = fs.readFileSync("app/fonts.ts", "utf8");
   expect(fontsTs).not.toContain("next/font/google");
   expect(fontsTs).toContain("next/font/local");
-  const pageFace = home.find((f) => f.startsWith("/_next/static/media/"))!;
+  const pageFace = inner.find((f) => f.startsWith("/_next/static/media/"))!;
   expect((await request.get(pageFace)).headers()["cache-control"]).toContain("immutable");
   const heroFace = home.find((f) => f.startsWith("/assets/hero/"))!;
   expect((await request.get(heroFace)).status()).toBe(200);

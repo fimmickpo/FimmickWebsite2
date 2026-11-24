@@ -1,3 +1,4 @@
+import "@/app/styles/v52-pages.css";
 import type { Metadata } from "next";
 import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
 import { resolveLocale, type LocaleParams } from "@/lib/page";

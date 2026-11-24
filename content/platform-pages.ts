@@ -55,7 +55,7 @@ export const capabilities: Capability[] = [
       tc("Observe", "觀察", "Track approved market, brand, competitor, search and conversation sources.", "追蹤已確認的市場、品牌、競爭對手、搜尋及對話來源。"),
       tc("Classify", "分類", "Link signals to topics, audiences, markets and your priorities.", "把訊號連繫至話題、受眾、市場及你的優先事項。"),
       tc("Interpret", "解讀", "Explain what moved, how confident the reading is and why it may matter.", "說明有何變動、判斷的可信程度，以及可能的影響。"),
-      tc("Route", "轉交", "Send a brief or alert to the named owner, who decides the response.", "把簡報或提示交給指定負責人，由其決定如何回應。"),
+      tc("Route", "轉交", "Send a brief or note to the named owner, who decides the response.", "把簡報或提示交給指定負責人，由其決定如何回應。"),
     ],
     changes: {
       en: ["Earlier awareness of category and competitor moves", "Briefs that cite their sources", "One shared evidence base across markets", "Less time assembling monitoring reports"],

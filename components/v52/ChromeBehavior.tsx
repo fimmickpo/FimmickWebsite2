@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { track } from "@/lib/analytics";
 import { stripLocale } from "@/lib/i18n";
 import { safeQueryForLocaleSwitch } from "@/lib/safe-query";
 import { encodePathSegment } from "@/lib/v52/server-pathname";
@@ -86,11 +87,34 @@ export function ChromeBehavior() {
 
     const menu = document.getElementById("mm");
     const ham = document.querySelector<HTMLButtonElement>(".hamburger");
+    // The menu is a modal dialog (role="dialog" aria-modal="true"). While it is open, everything
+    // outside it is inert, so Tab stays inside and assistive technology does not read the page
+    // behind (WCAG 2.4.3 and 2.1.2; audit fix 13). Focus moves into the dialog when it opens.
+    let inerted: HTMLElement[] = [];
+    const setOutsideInert = (on: boolean) => {
+      inerted.forEach((el) => (el.inert = false));
+      inerted = [];
+      if (!on || !menu) return;
+      for (let node: HTMLElement | null = menu; node && node !== document.body; node = node.parentElement) {
+        const parent: HTMLElement | null = node.parentElement;
+        if (!parent) break;
+        for (const sibling of Array.from(parent.children)) {
+          if (sibling !== node && sibling instanceof HTMLElement && !sibling.inert && sibling.tagName !== "SCRIPT") {
+            sibling.inert = true;
+            inerted.push(sibling);
+          }
+        }
+      }
+    };
     const setMenu = (open: boolean, focusOpener = false) => {
+      // The previous state is read from aria-expanded (the chrome has no inline handlers since R9).
+      const wasOpen = ham?.getAttribute("aria-expanded") === "true";
       menu?.classList.toggle("is-open", open);
       ham?.setAttribute("aria-expanded", String(open));
       document.body.dataset.menuOpen = open ? "true" : "false";
       document.body.style.overflow = open ? "hidden" : "";
+      setOutsideInert(open);
+      if (open && !wasOpen) requestAnimationFrame(() => (menu?.querySelector<HTMLElement>(".mm-close") ?? menu?.querySelector<HTMLElement>("a[href], button"))?.focus());
       if (!open && focusOpener) ham?.focus();
     };
     setMenu(false);
@@ -107,10 +131,8 @@ export function ChromeBehavior() {
     window.addEventListener("resize", onResize);
     cleanups.push(() => window.removeEventListener("resize", onResize));
     menu?.querySelectorAll<HTMLButtonElement>("button.mm-row").forEach((row) => {
-      // The catalog markup carries an inline toggle for the same click. Two toggles cancel out and
-      // the section never opens, so this listener is the only one once the page is hydrated.
-      row.removeAttribute("onclick");
-      row.onclick = null;
+      // The only toggle for this click: the catalog's inline onclick toggles were dropped in R9
+      // (components/v52/LocaleChrome.tsx), so two toggles can no longer cancel out.
       const onClick = () => {
         const group = row.parentElement;
         if (!group) return;
@@ -149,6 +171,7 @@ export function ChromeBehavior() {
       document.removeEventListener("focusin", onFocus);
       document.body.style.overflow = "";
       delete document.body.dataset.menuOpen;
+      setOutsideInert(false);
     });
 
     const bar = document.getElementById("stickybar");
@@ -168,6 +191,52 @@ export function ChromeBehavior() {
       };
       form.addEventListener("submit", onSubmit, true);
       cleanups.push(() => form.removeEventListener("submit", onSubmit, true));
+    });
+    // Lead forms post to their action without JavaScript (303 back to #<status>-sent / #<status>-error;
+    // the scan form uses "lead", the contact booking form "book" via data-status).
+    // With JavaScript the same request goes through fetch and the same message is shown in place.
+    document.querySelectorAll<HTMLFormElement>("form[data-lead-form]").forEach((form) => {
+      const status = form.dataset.status || "lead";
+      const sent = document.getElementById(`${status}-sent`);
+      const failed = document.getElementById(`${status}-error`);
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const show = (target: HTMLElement | null) => {
+        for (const el of [sent, failed]) el?.classList.toggle("is-shown", el === target);
+        target?.focus();
+      };
+      const onSubmit = async (event: SubmitEvent) => {
+        event.preventDefault();
+        if (form.dataset.busy) return;
+        form.dataset.busy = "true";
+        if (button) button.disabled = true;
+        form.setAttribute("aria-busy", "true");
+        try {
+          const res = await fetch(form.action, {
+            method: "POST",
+            headers: { accept: "application/json", "content-type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString(),
+          });
+          const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
+          if (res.ok && data.ok) {
+            form.reset();
+            form.style.display = "none";
+            show(sent);
+            track("lead_submitted", { form: form.dataset.leadForm, locale: document.documentElement.lang });
+          } else {
+            show(failed);
+            track("lead_failed", { form: form.dataset.leadForm, status: res.status });
+          }
+        } catch {
+          show(failed);
+          track("lead_failed", { form: form.dataset.leadForm, status: 0 });
+        } finally {
+          delete form.dataset.busy;
+          form.removeAttribute("aria-busy");
+          if (button) button.disabled = false;
+        }
+      };
+      form.addEventListener("submit", onSubmit);
+      cleanups.push(() => form.removeEventListener("submit", onSubmit));
     });
     document.querySelectorAll<HTMLElement>("[data-unwired]").forEach((link) => {
       const onClick = (event: Event) => {

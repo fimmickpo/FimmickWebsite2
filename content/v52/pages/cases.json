@@ -1,0 +1,973 @@
+{
+  "b2b-exporter": {
+    "en": {
+      "layout": "source",
+      "source": "cases/case-02-b2b-exporter.md",
+      "title": "Getting a B2B exporter ready to be found and recommended by AI search",
+      "note": "Anonymised; no performance figures.",
+      "sections": [
+        {
+          "heading": "Client",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A B2B industrial exporter · Industry: B2B / Export · Market: Regional"
+            }
+          ]
+        },
+        {
+          "heading": "Challenge",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "When a buyer asks an AI assistant to suggest a supplier in this exporter's category, the answer depends on what the AI can read and understand on the web. The exporter's website had technical gaps, and its product information was hard for AI search to interpret. The concern was that competitors, rather than its own products, would be put forward."
+            }
+          ]
+        },
+        {
+          "heading": "What we did",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "We ran our GEO (Generative Engine Optimisation) scan as a baseline, then delivered a fixed-scope GEO + SEO programme: technical fixes to the site, structured data (schema) across the product catalogue, answer-ready content for common buyer questions, and a review of the site in Google Search Console. We then re-scanned the site to check the fixes."
+            }
+          ]
+        },
+        {
+          "heading": "Outcome",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Issues found in the baseline scan were fixed and re-checked. The site is now better prepared to be found and recommended by AI search. The scan checks readiness, meaning how well AI search can read and understand the site. It does not count AI mentions, rankings or leads, and it does not guarantee citation."
+            }
+          ]
+        },
+        {
+          "heading": "Products / capabilities used",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "GEO + SEO: GEO / AI SEO scan and re-scan",
+                "GEO / AEO readiness work: technical fixes, structured data, answer-ready content"
+              ]
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "href": "/en/scan",
+        "label": "Get your free AI-readiness scan"
+      },
+      "back": {
+        "href": "/en/cases",
+        "label": "← Cases"
+      }
+    },
+    "zh-hant": {
+      "layout": "source",
+      "source": "cases/case-02-b2b-exporter.md",
+      "title": "讓 B2B 出口商準備就緒，能被 AI 搜尋找到並推薦",
+      "note": "匿名；不刊載成效數字。",
+      "sections": [
+        {
+          "heading": "客戶",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "一家 B2B 工業產品出口商・行業：B2B／出口・市場：區域"
+            }
+          ]
+        },
+        {
+          "heading": "挑戰",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "當買家向 AI 助理查詢這家出口商所屬類別的供應商時，答案取決於 AI 能在網上讀取和理解的資料。該出口商的網站存在技術缺口，產品資料亦難以被 AI 搜尋解讀，令人擔心被推薦的會是競爭對手，而非其本身的產品。"
+            }
+          ]
+        },
+        {
+          "heading": "我們的工作",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們先以 GEO（生成式引擎優化）掃描建立基線，然後執行一項範圍明確的 GEO + SEO 計劃：修正網站技術問題、為產品目錄加入結構化資料（schema）、就買家常見問題撰寫便於 AI 引用的答案內容，並透過 Google Search Console 檢視網站狀況。完成後再次掃描，核實修正。"
+            }
+          ]
+        },
+        {
+          "heading": "成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "基線掃描發現的問題已逐一修正並再次核實，網站現已更有準備，能被 AI 搜尋找到並推薦。掃描檢視的是就緒程度，即 AI 搜尋讀取和理解網站的能力；它並不計算 AI 提及次數、排名或潛在客戶，亦不保證被引用。"
+            }
+          ]
+        },
+        {
+          "heading": "所用產品及能力",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "GEO + SEO：GEO / AI SEO 掃描及再次掃描",
+                "GEO／AEO 就緒度工作：技術修正、結構化資料、答案式內容"
+              ]
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "href": "/zh-hant/scan",
+        "label": "免費 AI 搜尋就緒度體檢"
+      },
+      "back": {
+        "href": "/zh-hant/cases",
+        "label": "← 案例"
+      }
+    },
+    "zh-hans": {
+      "layout": "tess",
+      "title": "案例 02：让 B2B 出口商准备就绪，能被 AI 搜索找到并推荐",
+      "sections": [
+        {
+          "heading": "客户",
+          "paragraphs": [
+            " 一家 B2B 工业产品出口商・行业：B2B／出口・市场：区域",
+            "匿名客户项目，以匿名方式刊登，不列数据。"
+          ]
+        },
+        {
+          "heading": "挑战",
+          "paragraphs": [
+            " 当买家向 AI 助理查询这家出口商所属类别的供应商时，答案取决于 AI 能在网络上读取和理解的资料。该出口商的网站存在技术缺口，产品资料亦难以被 AI 搜索解读，令人担心被推荐的会是竞争对手，而非其本身的产品。"
+          ]
+        },
+        {
+          "heading": "我们的工作",
+          "paragraphs": [
+            " 我们先以 GEO（生成式引擎优化）扫描建立基线，然后执行一项范围明确的 GEO + SEO 计划：修正网站技术问题、为产品目录加入结构化数据（schema）、就买家常见问题撰写便于 AI 引用的答案内容，并通过 Google Search Console 检视网站状况。完成后再次扫描，核实修正。"
+          ]
+        },
+        {
+          "heading": "成果",
+          "paragraphs": [
+            " 基线扫描发现的问题已逐一修正并再次核实，网站现已更有准备，能被 AI 搜索找到并推荐。扫描检视的是就绪程度，即 AI 搜索读取和理解网站的能力；它并不计算 AI 提及次数、排名或潜在客户，亦不保证被引用。"
+          ]
+        },
+        {
+          "heading": "所用产品及能力",
+          "paragraphs": []
+        },
+        {
+          "heading": "下一步",
+          "paragraphs": [
+            " 免费 AI 搜索就绪度体检"
+          ]
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "预约 20 分钟咨询"
+      }
+    }
+  },
+  "cross-border-ecommerce": {
+    "en": {
+      "layout": "source",
+      "source": "cases/case-23-cross-border-ecommerce.md",
+      "title": "Regular market briefs, so the strategy team can make the call",
+      "note": "Anonymised; no performance figures.",
+      "sections": [
+        {
+          "heading": "Client",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A cross-border e-commerce business · Industry: E-commerce · Market: Cross-border"
+            }
+          ]
+        },
+        {
+          "heading": "Challenge",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Expanding into new markets needed ongoing intelligence on local competitors, platforms, search demand and localisation risk. Research had been done ad hoc, market by market."
+            }
+          ]
+        },
+        {
+          "heading": "What we did",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "We set up market intelligence, competitor summaries, content gap analysis and localised recommendations, delivered as regular market briefs. The market strategy team reviews each brief and makes the expansion decisions."
+            }
+          ]
+        },
+        {
+          "heading": "Outcome",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The business moved from ad hoc desk research to a regular intelligence cycle, giving the strategy team a consistent basis for each market decision. The briefs now cover the markets the business sells into, on a regular cycle."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "href": "/en/scan",
+        "label": "Get your free AI-readiness scan"
+      },
+      "back": {
+        "href": "/en/cases",
+        "label": "← Cases"
+      }
+    },
+    "zh-hant": {
+      "layout": "source",
+      "source": "cases/case-23-cross-border-ecommerce.md",
+      "title": "定期市場簡報，讓策略團隊作出決定",
+      "note": "匿名；不刊載成效數字。",
+      "sections": [
+        {
+          "heading": "客戶",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "一家跨境電商企業・行業：電子商務・市場：跨境"
+            }
+          ]
+        },
+        {
+          "heading": "挑戰",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "拓展新市場需要持續掌握當地競爭對手、平台、搜尋需求及本地化風險的情報，而過往的研究均按個別市場臨時進行。"
+            }
+          ]
+        },
+        {
+          "heading": "我們的工作",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們設定市場情報、競爭對手摘要、內容缺口分析及本地化建議，並以定期市場簡報形式提供。市場策略團隊審閱每份簡報，並作出拓展決定。"
+            }
+          ]
+        },
+        {
+          "heading": "成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "該企業由臨時案頭研究轉為定期情報循環，讓策略團隊在每項市場決定上均有一致的依據。簡報現定期涵蓋該企業銷售所及的市場。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "href": "/zh-hant/scan",
+        "label": "免費 AI 搜尋就緒度體檢"
+      },
+      "back": {
+        "href": "/zh-hant/cases",
+        "label": "← 案例"
+      }
+    },
+    "zh-hans": {
+      "layout": "tess",
+      "title": "案例 23：定期市场简报，让策略团队作出决定",
+      "sections": [
+        {
+          "heading": "客户",
+          "paragraphs": [
+            " 一家跨境电商企业・行业：电子商务・市场：跨境",
+            "匿名客户项目，以匿名方式刊登，不列数据。"
+          ]
+        },
+        {
+          "heading": "挑战",
+          "paragraphs": [
+            " 拓展新市场需要持续掌握当地竞争对手、平台、搜索需求及本地化风险的情报，而过往的研究均按个别市场临时进行。"
+          ]
+        },
+        {
+          "heading": "我们的工作",
+          "paragraphs": [
+            " 我们设定市场情报、竞争对手摘要、内容缺口分析及本地化建议，并以定期市场简报形式提供。市场策略团队审阅每份简报，并作出拓展决定。"
+          ]
+        },
+        {
+          "heading": "成果",
+          "paragraphs": [
+            " 该企业由临时案头研究转为定期情报循环，让策略团队在每项市场决定上均有一致的依据。简报现定期涵盖该企业销售所及的市场。"
+          ]
+        },
+        {
+          "heading": "下一步",
+          "paragraphs": [
+            " 免费 AI 搜索就绪度体检"
+          ]
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "预约 20 分钟咨询"
+      }
+    }
+  },
+  "education": {
+    "en": {
+      "layout": "source",
+      "source": "cases/case-15-education.md",
+      "title": "Course enquiries answered from confirmed facts, with sensitive cases left to staff",
+      "note": "Anonymised; no performance figures.",
+      "sections": [
+        {
+          "heading": "Client",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A Hong Kong education provider · Industry: Education · Market: Hong Kong"
+            }
+          ]
+        },
+        {
+          "heading": "Challenge",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Repeated questions about courses, schedules and admissions created heavy manual work, and replies were inconsistent."
+            }
+          ]
+        },
+        {
+          "heading": "What we did",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "We set up an enquiry workflow: a course knowledge base built from confirmed information, with enquiry classification, reply drafts and escalation. Replies are drafted from confirmed course information and templates, and sensitive or complex cases go straight to admin staff."
+            }
+          ]
+        },
+        {
+          "heading": "Outcome",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Enquiries are answered consistently from confirmed facts, and staff time goes to the cases that need judgement. Staff spend less time drafting routine replies."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "Book a 20-minute call"
+      },
+      "ctaNote": "Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.",
+      "back": {
+        "href": "/en/cases",
+        "label": "← Cases"
+      }
+    },
+    "zh-hant": {
+      "layout": "source",
+      "source": "cases/case-15-education.md",
+      "title": "以已確認的資料回覆課程查詢，敏感個案交由職員處理",
+      "note": "匿名；不刊載成效數字。",
+      "sections": [
+        {
+          "heading": "客戶",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "一家香港教育機構・行業：教育・市場：香港"
+            }
+          ]
+        },
+        {
+          "heading": "挑戰",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "有關課程、時間表及入學的重複查詢帶來沉重的人手工作，回覆內容亦不一致。"
+            }
+          ]
+        },
+        {
+          "heading": "我們的工作",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們設定了一套查詢處理流程：以已確認的資料建立課程知識庫，並設定查詢分類、回覆草稿及轉介機制。回覆以已確認的課程資料及範本起草，敏感或複雜個案則直接交由行政職員處理。"
+            }
+          ]
+        },
+        {
+          "heading": "成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "查詢以已確認的資料一致回覆，職員的時間則投放於需要判斷的個案。職員撰寫例行回覆所需的時間減少。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/cases",
+        "label": "← 案例"
+      }
+    },
+    "zh-hans": {
+      "layout": "tess",
+      "title": "案例 15：以已确认的资料回复课程查询，敏感个案交由职员处理",
+      "sections": [
+        {
+          "heading": "客户",
+          "paragraphs": [
+            " 一家香港教育机构・行业：教育・市场：香港",
+            "匿名客户项目，以匿名方式刊登，不列数据。"
+          ]
+        },
+        {
+          "heading": "挑战",
+          "paragraphs": [
+            " 有关课程、时间表及入学的重复查询带来沉重的人手工作，回复内容亦不一致。"
+          ]
+        },
+        {
+          "heading": "我们的工作",
+          "paragraphs": [
+            " 我们设定了一套查询处理流程：以已确认的资料建立课程知识库，并设定查询分类、回复草稿及转介机制。回复以已确认的课程资料及范本起草，敏感或复杂个案则直接交由行政职员处理。"
+          ]
+        },
+        {
+          "heading": "成果",
+          "paragraphs": [
+            " 查询以已确认的资料一致回复，职员的时间则投放于需要判断的个案。职员撰写例行回复所需的时间减少。"
+          ]
+        },
+        {
+          "heading": "预约 20 分钟咨询",
+          "paragraphs": []
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "预约 20 分钟咨询"
+      }
+    }
+  },
+  "food-and-beverage": {
+    "en": {
+      "layout": "source",
+      "source": "cases/case-20-food-and-beverage.md",
+      "title": "Each branch gets its own drafts, and its manager reviews every reply before it is sent",
+      "note": "Anonymised; no performance figures.",
+      "sections": [
+        {
+          "heading": "Client",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A Hong Kong restaurant group · Industry: Food and beverage · Market: Hong Kong"
+            }
+          ]
+        },
+        {
+          "heading": "Challenge",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Each branch handled its social and review content in its own way. Branches posted independently, and reviews were answered irregularly."
+            }
+          ]
+        },
+        {
+          "heading": "What we did",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "We set up branch-level content and a shared menu promotion calendar with branch variants, and AI-assisted drafts of review responses for each branch. Each response and piece of content goes out only after the branch manager reviews it."
+            }
+          ]
+        },
+        {
+          "heading": "Outcome",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Branch marketing is more consistent. Branches now work from one shared calendar with their own variants, and reviews receive replies drafted for each branch and reviewed by its manager before it is sent."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "Book a 20-minute call"
+      },
+      "ctaNote": "Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.",
+      "back": {
+        "href": "/en/cases",
+        "label": "← Cases"
+      }
+    },
+    "zh-hant": {
+      "layout": "source",
+      "source": "cases/case-20-food-and-beverage.md",
+      "title": "每間分店有各自的草稿，每則回覆均由分店經理審閱後才發出",
+      "note": "匿名；不刊載成效數字。",
+      "sections": [
+        {
+          "heading": "客戶",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "一家香港餐飲集團・行業：餐飲・市場：香港"
+            }
+          ]
+        },
+        {
+          "heading": "挑戰",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "各分店以各自的方式處理社交及評論內容；分店獨立發文，評論亦未有定期回覆。"
+            }
+          ]
+        },
+        {
+          "heading": "我們的工作",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們設定分店層面的內容及附分店版本的共用菜單推廣日程，並以 AI 協助為各分店起草評論回覆。每則回覆及內容均須經分店經理審閱後方會發出。"
+            }
+          ]
+        },
+        {
+          "heading": "成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "分店推廣更趨一致：各分店現以同一共用日程配合各自版本運作，評論亦獲得按分店起草、並經該分店經理審閱後發出的回覆。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/cases",
+        "label": "← 案例"
+      }
+    },
+    "zh-hans": {
+      "layout": "tess",
+      "title": "案例 20：每间分店有各自的草稿，每则回复均由分店经理审阅后才发出",
+      "sections": [
+        {
+          "heading": "客户",
+          "paragraphs": [
+            " 一家香港餐饮集团・行业：餐饮・市场：香港",
+            "匿名客户项目，以匿名方式刊登，不列数据。"
+          ]
+        },
+        {
+          "heading": "挑战",
+          "paragraphs": [
+            " 各分店以各自的方式处理社交及评论内容；分店独立发文，评论亦未有定期回复。"
+          ]
+        },
+        {
+          "heading": "我们的工作",
+          "paragraphs": [
+            " 我们设定分店层面的内容及附分店版本的共用菜单推广日程，并以 AI 协助为各分店起草评论回复。每则回复及内容均须经分店经理审阅后方会发出。"
+          ]
+        },
+        {
+          "heading": "成果",
+          "paragraphs": [
+            " 分店推广更趋一致：各分店现以同一共用日程配合各自版本运作，评论亦获得按分店起草、并经该分店经理审阅后发出的回复。"
+          ]
+        },
+        {
+          "heading": "预约 20 分钟咨询",
+          "paragraphs": []
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "预约 20 分钟咨询"
+      }
+    }
+  },
+  "hospitality": {
+    "en": {
+      "layout": "source",
+      "source": "cases/case-13-hospitality.md",
+      "title": "Guest recovery replies go out only after a manager reviews them",
+      "note": "Anonymised; no performance figures.",
+      "sections": [
+        {
+          "heading": "Client",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A hotel operator in Japan · Industry: Hospitality · Market: Japan"
+            }
+          ]
+        },
+        {
+          "heading": "Challenge",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Guest feedback was spread across review sites, surveys, emails and front-desk logs. It was read source by source, and recovery was handled case by case."
+            }
+          ]
+        },
+        {
+          "heading": "What we did",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "We brought the feedback together, classified it and flagged urgent issues, with summaries of recurring themes in guest feedback for the management team. AI drafts recovery replies, and hotel managers review flagged issues and review every reply before it is sent."
+            }
+          ]
+        },
+        {
+          "heading": "Outcome",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Managers now see guest feedback in one place, urgent issues surface earlier, and every recovery reply is sent only after a manager has reviewed it. Recovery replies reach guests sooner."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "Book a 20-minute call"
+      },
+      "ctaNote": "Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.",
+      "back": {
+        "href": "/en/cases",
+        "label": "← Cases"
+      }
+    },
+    "zh-hant": {
+      "layout": "source",
+      "source": "cases/case-13-hospitality.md",
+      "title": "賓客補救回覆須經經理審閱後方會發出",
+      "note": "匿名；不刊載成效數字。",
+      "sections": [
+        {
+          "heading": "客戶",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "一家日本酒店營運商・行業：酒店及款待・市場：日本"
+            }
+          ]
+        },
+        {
+          "heading": "挑戰",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "賓客意見分散於評論網站、問卷、電郵及前台紀錄，過往須逐一來源閱讀，補救工作亦逐宗個別處理。"
+            }
+          ]
+        },
+        {
+          "heading": "我們的工作",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們把賓客意見集中處理、分類並標示緊急事項，並為管理團隊整理客人意見中的重複重點。AI 起草補救回覆，由酒店經理審閱被標示的事項，並在發出前審閱每則回覆，確認後才發出。"
+            }
+          ]
+        },
+        {
+          "heading": "成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "經理現可在同一處查看賓客意見，緊急事項更早浮現，每則補救回覆亦經經理審閱後發出。補救回覆亦能更早送達賓客。"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/cases",
+        "label": "← 案例"
+      }
+    },
+    "zh-hans": {
+      "layout": "tess",
+      "title": "案例 13：宾客补救回复须经经理审阅后方会发出",
+      "sections": [
+        {
+          "heading": "客户",
+          "paragraphs": [
+            " 一家日本酒店运营商・行业：酒店及款待・市场：日本",
+            "匿名客户项目，以匿名方式刊登，不列数据。"
+          ]
+        },
+        {
+          "heading": "挑战",
+          "paragraphs": [
+            " 宾客意见分散于评论网站、问卷、电子邮件及前台纪录，过往须逐一来源阅读，补救工作亦逐宗个别处理。"
+          ]
+        },
+        {
+          "heading": "我们的工作",
+          "paragraphs": [
+            " 我们把宾客意见集中处理、分类并标示紧急事项，并为管理团队整理客人意见中的重复重点。AI 起草补救回复，由酒店经理审阅被标示的事项，并在发出前审阅每则回复，确认后才发出。"
+          ]
+        },
+        {
+          "heading": "成果",
+          "paragraphs": [
+            " 经理现可在同一处查看宾客意见，紧急事项更早浮现，每则补救回复亦经经理审阅后发出。补救回复亦能更早送达宾客。"
+          ]
+        },
+        {
+          "heading": "预约 20 分钟咨询",
+          "paragraphs": []
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "预约 20 分钟咨询"
+      }
+    }
+  },
+  "property": {
+    "en": {
+      "layout": "source",
+      "source": "cases/case-01-property.md",
+      "title": "How property teams use FIMMICK",
+      "note": "Anonymised; no performance figures.",
+      "sections": [
+        {
+          "heading": "Client",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Two anonymised examples from Hong Kong's property sector, from two separate clients. Example 1: a Hong Kong property agency, in early rollout. Example 2: a Hong Kong property-management team. · Industry: Property · Market: Hong Kong"
+            }
+          ]
+        },
+        {
+          "heading": "Challenge",
+          "blocks": [
+            {
+              "type": "p",
+              "lead": "Example 1, property agency.",
+              "text": " Frontline agents need to market each new listing quickly and consistently. Producing posters and social images by hand takes time away from clients, and the quality and branding of listing material vary between agents and teams."
+            },
+            {
+              "type": "p",
+              "lead": "Example 2, property-management team.",
+              "text": " Resident requests came in through forms, calls, chat and email and were logged by hand. Prioritisation was slow, and urgent issues could be missed."
+            }
+          ]
+        },
+        {
+          "heading": "What we did",
+          "blocks": [
+            {
+              "type": "p",
+              "lead": "Example 1, property agency.",
+              "text": " Working through a partner, we are deploying our property poster generator for the agency's agents. An agent pastes a listing link, picks a layout and receives poster and social images to check against the listing and then download. Layouts are set up for the agency, and an agent reviews every image before it is used."
+            },
+            {
+              "type": "p",
+              "lead": "Example 2, property-management team.",
+              "text": " We set up an enquiry workflow with issue classification, urgency detection and management summaries. Requests from every channel are classified and prioritised in one place, and operations managers review the summaries and handle escalated cases."
+            }
+          ]
+        },
+        {
+          "heading": "Outcome",
+          "blocks": [
+            {
+              "type": "p",
+              "lead": "Example 1, property agency (early rollout).",
+              "text": " This example is in early rollout. The aim is one consistent process from listing to a confirmed marketing image, so that agents spend less time on design and more time with clients. No figures are published for this example."
+            },
+            {
+              "type": "p",
+              "lead": "Example 2, property-management team.",
+              "text": " Resident requests now follow one process regardless of channel, urgent issues surface earlier, resident issues are sorted sooner, and managers focus on the cases that need them."
+            }
+          ]
+        },
+        {
+          "heading": "Products / capabilities used",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "AI Ops (Example 1)"
+              ]
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "Book a 20-minute call"
+      },
+      "ctaNote": "Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.",
+      "back": {
+        "href": "/en/cases",
+        "label": "← Cases"
+      }
+    },
+    "zh-hant": {
+      "layout": "source",
+      "source": "cases/case-01-property.md",
+      "title": "地產團隊如何運用 FIMMICK",
+      "note": "匿名；不刊載成效數字。",
+      "sections": [
+        {
+          "heading": "客戶",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "兩個來自香港地產業的匿名例子，分屬兩個獨立客戶。例子一：一家香港地產代理（推行初期）。例子二：一個香港物業管理團隊。・行業：地產・市場：香港"
+            }
+          ]
+        },
+        {
+          "heading": "挑戰",
+          "blocks": [
+            {
+              "type": "p",
+              "lead": "例子一：地產代理。",
+              "text": " 前線代理需要迅速而一致地推廣每一個新盤源。以人手製作海報及社交媒體圖片，佔用了服務客戶的時間；而不同代理及團隊之間，盤源宣傳物料的質素與品牌呈現亦參差不一。"
+            },
+            {
+              "type": "p",
+              "lead": "例子二：物業管理團隊。",
+              "text": " 住戶要求經表格、電話、聊天訊息及電郵而來，並以人手記錄，令排序工作緩慢，緊急事項亦可能被遺漏。"
+            }
+          ]
+        },
+        {
+          "heading": "我們的工作",
+          "blocks": [
+            {
+              "type": "p",
+              "lead": "例子一：地產代理。",
+              "text": " 我們透過合作夥伴，為該代理的前線同事部署地產海報生成工具。代理貼上盤源連結、選擇版面，即可取得海報及社交媒體圖片，經核對盤源資料後再行下載。版面按該代理的需要設定，每張圖片均由代理審閱後方會使用。"
+            },
+            {
+              "type": "p",
+              "lead": "例子二：物業管理團隊。",
+              "text": " 我們設定了一套查詢處理流程，包括事項分類、緊急程度識別及管理摘要。各渠道的住戶要求在同一處經分類及排序，營運經理則審閱摘要並處理升級個案。"
+            }
+          ]
+        },
+        {
+          "heading": "成果",
+          "blocks": [
+            {
+              "type": "p",
+              "lead": "例子一：地產代理（推行初期）。",
+              "text": " 項目正處於推行初期，目標是建立一條由盤源到已確認的宣傳圖片的一致流程，讓代理減少花在設計上的時間，把更多時間投放於客戶身上。此例子不公布數據。"
+            },
+            {
+              "type": "p",
+              "lead": "例子二：物業管理團隊。",
+              "text": " 無論經哪個渠道提出，住戶要求現均按同一流程處理，緊急事項更早浮現，住戶事項亦可更早完成分類處理，經理則可專注處理需要其介入的個案。"
+            }
+          ]
+        },
+        {
+          "heading": "所用產品及能力",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "AI Ops（例子一）"
+              ]
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "預約 20 分鐘諮詢"
+      },
+      "back": {
+        "href": "/zh-hant/cases",
+        "label": "← 案例"
+      }
+    },
+    "zh-hans": {
+      "layout": "tess",
+      "title": "案例 01：地产团队如何运用 FIMMICK",
+      "sections": [
+        {
+          "heading": "客户",
+          "paragraphs": [
+            " 两个来自香港地产业的匿名例子，分属两个独立客户。例子一：一家香港地产代理（推行初期）。例子二：一个香港物业管理团队。・行业：地产・市场：香港",
+            "匿名客户项目，以匿名方式刊登，不列数据。"
+          ]
+        },
+        {
+          "heading": "挑战",
+          "paragraphs": [
+            " *例子一：地产代理。* 前线代理需要迅速而一致地推广每一个新房源。以人手制作海报及社交媒体图片，占用了服务客户的时间；而不同代理及团队之间，房源宣传物料的质量与品牌呈现亦参差不一。",
+            "*例子二：物业管理团队。* 住户要求经表格、电话、聊天消息及电子邮件而来，并以人手记录，令排序工作缓慢，紧急事项亦可能被遗漏。"
+          ]
+        },
+        {
+          "heading": "我们的工作",
+          "paragraphs": [
+            " *例子一：地产代理。* 我们通过合作伙伴，为该代理的前线同事部署地产海报生成工具。代理贴上房源链接、选择版面，即可取得海报及社交媒体图片，经核对房源资料后再行下载。版面按该代理的需要设定，每张图片均由代理审阅后方会使用。",
+            "*例子二：物业管理团队。* 我们设定了一套查询处理流程，包括事项分类、紧急程度识别及管理摘要。各渠道的住户要求在同一处经分类及排序，运营经理则审阅摘要并处理升级个案。"
+          ]
+        },
+        {
+          "heading": "成果",
+          "paragraphs": [
+            " *例子一：地产代理（推行初期）。* 项目正处于推行初期，目标是建立一条由房源到已确认的宣传图片的一致流程，让代理减少花在设计上的时间，把更多时间投放于客户身上。此例子不公布数据。",
+            "*例子二：物业管理团队。* 无论经哪个渠道提出，住户要求现均按同一流程处理，紧急事项更早浮现，住户事项亦可更早完成分类处理，经理则可专注处理需要其介入的个案。"
+          ]
+        },
+        {
+          "heading": "所用产品及能力",
+          "paragraphs": []
+        },
+        {
+          "heading": "预约 20 分钟咨询",
+          "paragraphs": []
+        }
+      ],
+      "cta": {
+        "book": true,
+        "label": "预约 20 分钟咨询"
+      }
+    }
+  }
+}

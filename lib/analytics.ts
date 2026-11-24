@@ -13,7 +13,10 @@ export type AnalyticsEvent =
   | "cta_clicked"
   | "locale_switched"
   | "outbound_clicked"
-  | "page_not_found";
+  | "page_not_found"
+  // The /scan call-request form (POST /api/scan): accepted, or not accepted (with the HTTP status).
+  | "lead_submitted"
+  | "lead_failed";
 
 type Props = Record<string, string | number | boolean | undefined>;
 

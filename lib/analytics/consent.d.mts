@@ -1,0 +1,10 @@
+export const CONSENT_REQUIRED_COUNTRIES: string[];
+export const REGION_COOKIE: string;
+export const CHOICE_COOKIE: string;
+export const CHOICE_MAX_AGE: number;
+export type ConsentChoice = "granted" | "denied";
+export function consentRequired(country: string | null | undefined): boolean;
+export function storedChoice(cookies: string | null | undefined): ConsentChoice | null;
+export function defaultAnalyticsStorage(cookies: string | null | undefined): ConsentChoice;
+export function bannerNeeded(cookies: string | null | undefined): boolean;
+export function choiceCookie(choice: ConsentChoice, options?: { secure?: boolean }): string;

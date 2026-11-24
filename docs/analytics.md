@@ -6,9 +6,11 @@ The site pushes interaction events to `window.dataLayer` for Google Tag Manager.
 
 ## The conversion
 
-Every "Book a 20-minute call" button on the v5.2 site is a `mailto:business@fimmick.com` link; there is no enquiry form and nothing posts to the server. The conversion is therefore **a click on an email link**: `outbound_clicked` with `kind: email`. Its `placement` says which button earned it.
+**Changed 21 Nov 2026 (audit fix 2).** Every "Book a 20-minute call" button now opens the on-site request form at `/<locale>/contact#book`, which posts to `/api/contact`. The conversion is **an accepted request**: `lead_submitted` with `form: call` (or `form: scan` for the scan page's form). It fires only after the webhook accepted the request. A booking button click is `cta_clicked` with `cta: book`, and its `placement` says which button earned it (table below). The email address is still a mailto link on the contact page and in the footer, and a click on it is still `outbound_clicked` with `kind: email`.
 
-| `placement` | Where the email link sits |
+Before this change, every booking button was a `mailto:business@fimmick.com` link and the conversion was that email click (`outbound_clicked`, `kind: email`).
+
+| `placement` | Where the booking button (or email link) sits |
 | --- | --- |
 | `header` | the header button, or the pinned button in the mobile menu |
 | `hero` | the hero's primary call to action (home hero film, product and page heroes) |
@@ -19,13 +21,17 @@ Every "Book a 20-minute call" button on the v5.2 site is a `mailto:business@fimm
 
 A mail client opening is not a sent email, so this measures intent to write, not enquiries received. Count enquiries received from the `business@fimmick.com` inbox.
 
+The one exception is the scan-call request form on `/scan` (`POST /api/scan`, decided 21 Nov 2026). An accepted request pushes `lead_submitted` with `form: scan`; a refused or failed one pushes `lead_failed` with its HTTP `status`. Count `lead_submitted` as a received enquiry: the event fires only after the webhook accepted the request. A visitor without JavaScript posts the form directly and fires no event.
+
 ## Events
 
 | Event | Fired when | Properties | Source |
 | --- | --- | --- | --- |
 | `outbound_clicked` | a link leaves the site | `kind` (`email`, `phone`, `link`), `host` (for `link` only), `placement` (table above) | `ClickTracker.tsx` |
-| `cta_clicked` | a link to the contact page is clicked | `cta` (`contact`), `intent` (`general`, `event`, `configuration`, … or `other`), `placement` | `ClickTracker.tsx` |
+| `cta_clicked` | a link to the contact page is clicked | `cta` (`book` for a booking button to `#book`, else `contact`), `intent` (`general`, `event`, `configuration`, … or `other`), `placement` | `ClickTracker.tsx` |
 | `locale_switched` | the language switch is used | `from`, `to` (`en`, `zh-hant`, `zh-hans`) | `ClickTracker.tsx` |
+| `lead_submitted` | a lead form was accepted: the /scan form by `/api/scan`, the contact booking form by `/api/contact` | `form` (`scan` or `call`), `locale` | `ChromeBehavior.tsx` |
+| `lead_failed` | the form was refused or could not be sent | `form` (`scan`), `status` (HTTP status, `0` for a network error) | `ChromeBehavior.tsx` |
 | `page_not_found` | the locale 404 renders | `path` (no query or hash, ≤ 80 characters), `referrer` (host, or `direct`) | `LocaleNotFound.tsx` |
 | `example_opened` | an interactive example opens | `example`, `sample: true` | `ExampleViewer.tsx` |
 | `example_exported` | a sample example is exported | `example`, `scenario`, `sample: true` | `Examples.tsx` |

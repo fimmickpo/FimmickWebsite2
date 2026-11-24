@@ -1,10 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { v52Catalog, v52Chrome, v52Doc, v52Route } from "@/lib/v52/catalog";
+import { v52Catalog, v52Doc, v52Route } from "@/lib/v52/catalog";
 import { applyLocaleNav, localeSwitchHref, localeSwitchNav, chromeAria } from "@/lib/v52/locale-switch";
 import { notFoundDocument } from "@/lib/v52/not-found-document";
 import { encodePathSegment, localePath, pathnameFromRoute } from "@/lib/v52/server-pathname";
+import { publishedChrome, publishedMain } from "../helpers/published";
 
 const locked = {
   enSl: "A social listening platform we run for you. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections.",
@@ -20,9 +21,9 @@ const hansOnly = {
 
 describe("t839s3994 public fields", () => {
   it("keeps the four approved Home sentences byte-exact and puts 2E and 8B on Simplified only", () => {
-    const en = v52Doc("en", "home").main;
-    const hant = v52Doc("zh-hant", "home").main;
-    const hans = v52Doc("zh-hans", "home").main;
+    const en = publishedMain("en", "home");
+    const hant = publishedMain("zh-hant", "home");
+    const hans = publishedMain("zh-hans", "home");
     expect(en).toContain(locked.enSl);
     expect(en).toContain(locked.enAds);
     expect(hant).toContain(locked.hantSl);
@@ -36,54 +37,60 @@ describe("t839s3994 public fields", () => {
   });
 
   it("places the selected bodies and preserves review boundaries", () => {
-    expect(v52Doc("en", "products").main).toContain("Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace.");
-    expect(v52Doc("en", "products").main).toContain("A content workspace with day, week and month views");
-    expect(v52Doc("zh-hans", "products").main).toContain("用日、周、月视图、草稿看板及素材筛选");
-    const ads = v52Doc("en", "products").main;
+    expect(publishedMain("en", "products")).toContain("Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace.");
+    expect(publishedMain("en", "products")).toContain("A content workspace with day, week and month views");
+    expect(publishedMain("zh-hans", "products")).toContain("用日、周、月视图、草稿看板及素材筛选");
+    const ads = publishedMain("en", "products");
     const anchor = ads.slice(ads.indexOf('id="ai-ad-copilot"'), ads.indexOf("</article>", ads.indexOf('id="ai-ad-copilot"')));
     expect(anchor).toContain("Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace.");
-    expect(anchor).toContain("Explore analysis conversations, planning templates and account overview alerts.");
+    // The public render pass words this "and an account overview" (no alerts, t1113); that is what is published.
+    expect(anchor).toContain("Explore analysis conversations, planning templates and an account overview.");
+    expect(anchor).not.toContain("account overview alerts");
     expect(ads.match(/Review advertising analysis, account snapshots/g)).toHaveLength(1);
     // R2.5 n=153–154 STU-CTA-2: the Studio invitation is now a 20-minute call.
-    expect(v52Doc("en", "products/aip").main).toContain("On a 20-minute call, discuss the AI Content Studio editing and output your project needs.");
-    expect(v52Doc("zh-hans", "products/aip").main).toContain("通过 20 分钟咨询，商讨项目所需的 AI Content Studio 编辑及输出操作。");
-    expect(v52Doc("en", "products/crm-ops").main).toContain("messages, quotes and other sensitive actions need human confirmation");
-    expect(v52Doc("zh-hant", "products/crm-ops").main).toContain("同意與聯絡範圍");
-    expect(v52Doc("en", "products/crm-ops").main).not.toContain("What is live today");
-    expect(v52Doc("en", "products/geo").main).toContain("opens your browser’s print preview");
-    expect(v52Doc("zh-hans", "scan").main).toContain("另存为 PDF");
-    expect(v52Doc("en", "contact").main).toContain("An email enquiry does not confirm a meeting.");
-    expect(v52Doc("zh-hant", "contact").main).toContain("電郵查詢不代表會面已獲確認。");
+    expect(publishedMain("en", "products/aip")).toContain("On a 20-minute call, discuss the AI Content Studio editing and output your project needs.");
+    expect(publishedMain("zh-hans", "products/aip")).toContain("通过 20 分钟咨询，商讨项目所需的 AI Content Studio 编辑及输出操作。");
+    expect(publishedMain("en", "products/crm-ops")).toContain("messages, quotes and other sensitive actions need human confirmation");
+    expect(publishedMain("zh-hant", "products/crm-ops")).toContain("同意與聯絡範圍");
+    expect(publishedMain("en", "products/crm-ops")).not.toContain("What is live today");
+    expect(publishedMain("en", "products/geo")).toContain("opens your browser’s print preview");
+    expect(publishedMain("zh-hans", "scan")).toContain("另存为 PDF");
+    // Approved rewrite (23 Nov 2026): the intro points to the booking form first, email second. The form's
+    // status line still says a request does not confirm a meeting (lib/v52/booking.ts).
+    expect(publishedMain("en", "contact")).toContain("Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.");
+    expect(publishedMain("zh-hant", "contact")).toContain("想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。");
+    expect(publishedMain("zh-hans", "contact")).toContain("想以邮件联络？请写信至 business@fimmick.com，我们会回复并安排时间。");
+    expect(publishedMain("en", "contact")).not.toContain("we will discuss a suitable time separately");
   });
 
   // HELD: property-tools copy and hero require a Willy decision (Willy decision pending)
   it.skip("keeps Property tools separate from execution claims", () => {
-    const ops = v52Doc("en", "products/property-tools").main;
+    const ops = publishedMain("en", "products/property-tools");
     expect(v52Route("products/property-tools")).toBe("/products/property-tools");
     expect(ops).toContain("the scope and delivery of property-related tools are agreed separately");
     expect(ops).toContain(">Property tools<");
     expect(ops).toContain("Property tools within AI Ops — monitor work, review decisions.");
     expect(ops).not.toContain("From listing to poster, ready for your review.");
-    expect(v52Doc("zh-hant", "products/property-tools").main).toContain("AI Ops 營運範圍內的 Property tools——監察工作，審閱決定。");
-    expect(v52Doc("zh-hans", "products/property-tools").main).toContain("AI Ops 运营范围内的 Property tools——跟进工作，审核决策。");
+    expect(publishedMain("zh-hant", "products/property-tools")).toContain("AI Ops 營運範圍內的 Property tools——監察工作，審閱決定。");
+    expect(publishedMain("zh-hans", "products/property-tools")).toContain("AI Ops 运营范围内的 Property tools——跟进工作，审核决策。");
     expect(ops).not.toContain("Headshot");
-    expect(v52Doc("zh-hans", "products/property-tools").main).toContain("地产相关工具的范围与交付需另行商定");
+    expect(publishedMain("zh-hans", "products/property-tools")).toContain("地产相关工具的范围与交付需另行商定");
   });
 
   it("keeps product cards free of status pills and retains the service cards", () => {
     // 11/13 no-status decision; R2.4 n=217, 223, 229: service cards have no status pill.
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
       for (const page of ["home", "products"] as const) {
-        const main = v52Doc(locale, page).main;
+        const main = publishedMain(locale, page);
         expect(main, `${locale} ${page}`).not.toContain('class="tag tag-live"');
         expect(main, `${locale} ${page}`).not.toContain('class="tag tag-concept"');
       }
     }
-    const products = v52Doc("en", "products").main;
+    const products = publishedMain("en", "products");
     expect(products).toContain("AI Buyer OS");
     expect(products).toContain("AI Creator Studio");
     expect(products).not.toContain("Join waitlist");
-    expect(v52Chrome("en").header).not.toContain("Live public name");
+    expect(publishedChrome("en").header).not.toContain("Live public name");
   });
 
   // v5.2 catalog; R2.5 SEM-01 n=344–346 (Willy t1081u item 6).
@@ -94,78 +101,79 @@ describe("t839s3994 public fields", () => {
   });
 
   it("gives the 34 Simplified fragments a real destination", () => {
-    const products = v52Doc("zh-hans", "products").main;
+    const products = publishedMain("zh-hans", "products");
     for (const id of ["ai-ad-copilot", "ai-buyer-os", "ai-content-calendar", "ai-creator-studio", "ai-sme-solution"]) {
       expect(products, id).toContain(`id="${id}"`);
     }
-    expect(v52Doc("zh-hans", "products/aip").main).toContain('id="creativemax"');
-    expect(v52Doc("zh-hans", "about").main).toContain('id="group"');
-    const services = v52Doc("zh-hans", "services").main;
+    expect(publishedMain("zh-hans", "products/aip")).toContain('id="creativemax"');
+    expect(publishedMain("zh-hans", "about")).toContain('id="group"');
+    const services = publishedMain("zh-hans", "services");
     // R2.5 n=348 SVC-A2: the approved services index retains five current cards.
     for (const id of ["digital-marketing", "seo-geo-and-aeo", "crm-and-sales-automation", "marketing-automation", "ai-transformation"]) {
       expect(services, id).toContain(`id="${id}"`);
     }
-    const solutions = v52Doc("zh-hans", "solutions").main;
-    for (const [source, doc] of Object.entries(v52Catalog().hans)) {
-      for (const match of doc.main.matchAll(/href="\/zh-hans\/([^"#]+)#([^"#]+)"/g)) {
+    const solutions = publishedMain("zh-hans", "solutions");
+    for (const source of Object.keys(v52Catalog().hans)) {
+      for (const match of publishedMain("zh-hans", source).matchAll(/href="\/zh-hans\/([^"#]+)#([^"#]+)"/g)) {
         const [, target, id] = match;
         if (target === "services" && id === "ai-training-and-enablement") continue;
-        expect(v52Doc("zh-hans", target).main, `${source} → ${target}#${id}`).toContain(`id="${id}"`);
+        expect(publishedMain("zh-hans", target), `${source} → ${target}#${id}`).toContain(`id="${id}"`);
       }
     }
     for (const id of ["scenario-retail", "scenario-sme", "scenario-education", "scenario-performance"]) {
       expect(solutions, id).toContain(`id="${id}"`);
     }
-    expect(v52Doc("zh-hans", "products").main).not.toContain("Meta title");
-    expect(v52Doc("zh-hans", "about").main).not.toContain("H1：");
-    expect(v52Doc("zh-hans", "about").main).toContain("因此，我们为 AI 时代开发 AI 方案。");
-    expect(v52Doc("zh-hans", "about").main).not.toContain("When business moved online");
-    const ads = v52Doc("zh-hans", "products").main;
+    expect(publishedMain("zh-hans", "products")).not.toContain("Meta title");
+    expect(publishedMain("zh-hans", "about")).not.toContain("H1：");
+    expect(publishedMain("zh-hans", "about")).toContain("因此，我们为 AI 时代开发 AI 方案。");
+    expect(publishedMain("zh-hans", "about")).not.toContain("When business moved online");
+    const ads = publishedMain("zh-hans", "products");
     const adsCard = ads.slice(ads.indexOf('id="ai-ad-copilot"'), ads.indexOf("</article>", ads.indexOf('id="ai-ad-copilot"')));
     expect(adsCard).toContain("在同一工作区查看广告分析");
-    expect(v52Doc("zh-hans", "services").main).toContain("协助推出及展示您 AI 工作流程的专项服务。");
-    expect(v52Doc("zh-hans", "services").main).not.toContain("Specialists for a defined job");
+    expect(publishedMain("zh-hans", "services")).toContain("协助推出及展示您 AI 工作流程的专项服务。");
+    expect(publishedMain("zh-hans", "services")).not.toContain("Specialists for a defined job");
   });
 
   it("drops internal ledger notes outside locked heroes and keeps the solutions services hint", () => {
-    expect(v52Doc("en", "services/digitalmarketing").main).not.toContain("t806s3866");
-    expect(v52Doc("zh-hant", "services/digitalmarketing").main).not.toContain("t806s3866");
-    expect(v52Doc("zh-hans", "services/digitalmarketing").main).not.toContain("t806s3866");
+    expect(publishedMain("en", "services/digitalmarketing")).not.toContain("t806s3866");
+    expect(publishedMain("zh-hant", "services/digitalmarketing")).not.toContain("t806s3866");
+    expect(publishedMain("zh-hans", "services/digitalmarketing")).not.toContain("t806s3866");
     // t850s4042 removes the services-index t806 annotation and writes no replacement.
-    expect(v52Doc("en", "services").main).not.toContain("t806s3866");
-    expect(v52Doc("zh-hant", "services").main).not.toContain("t806s3866");
-    expect(v52Doc("zh-hans", "services").main).not.toContain("t806s3866");
-    expect(v52Doc("zh-hans", "services").main).toContain("协助推出及展示您 AI 工作流程的专项服务。");
-    const solutions = v52Doc("zh-hans", "solutions").main;
+    expect(publishedMain("en", "services")).not.toContain("t806s3866");
+    expect(publishedMain("zh-hant", "services")).not.toContain("t806s3866");
+    expect(publishedMain("zh-hans", "services")).not.toContain("t806s3866");
+    expect(publishedMain("zh-hans", "services")).toContain("协助推出及展示您 AI 工作流程的专项服务。");
+    const solutions = publishedMain("zh-hans", "solutions");
     expect(solutions).toContain('<a href="/zh-hans/services">需要专项支持？请参阅我们的服务。</a>');
-    expect(solutions).toContain('href="mailto:business@fimmick.com">预约 20 分钟咨询</a>');
-    expect(v52Doc("en", "home").main).toContain(locked.enSl);
-    expect(v52Doc("zh-hant", "home").main).toContain(locked.hantAds);
-    expect(v52Doc("en", "privacy").main).toContain("Depending on your jurisdiction");
+    // Booking buttons open the on-site form (audit fix 2), so the published link is /zh-hans/contact#book.
+    expect(solutions).toContain('href="/zh-hans/contact#book">预约 20 分钟咨询</a>');
+    expect(publishedMain("en", "home")).toContain(locked.enSl);
+    expect(publishedMain("zh-hant", "home")).toContain(locked.hantAds);
+    expect(publishedMain("en", "privacy")).toContain("Depending on your jurisdiction");
   });
 
   // v5.2 catalog: the services page hero is outside the Home C2 hero lock.
   it("keeps the published services hero", () => {
-    expect(v52Doc("en", "services").main).toContain("Services that turn one business problem into a working AI workflow.");
+    expect(publishedMain("en", "services")).toContain("Services that turn one business problem into a working AI workflow.");
   });
 
   // HELD: services#ai-training-and-enablement anchor removed from the services page; new destination needs a decision (Willy decision pending)
   it.skip("gives the AI training services fragment a destination in every locale", () => {
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
-      expect(v52Doc(locale, "services").main).toContain('id="ai-training-and-enablement"');
+      expect(publishedMain(locale, "services")).toContain('id="ai-training-and-enablement"');
     }
   });
 
   // HELD: the removed Traditional services translation hold needs a decision (Willy decision pending)
   it.skip("keeps the services translation hold", () => {
-    expect(v52Doc("zh-hant", "services").main).toContain("待確認：繁中標題及組別譯名未經官方核實");
+    expect(publishedMain("zh-hant", "services")).toContain("待確認：繁中標題及組別譯名未經官方核實");
   });
 
   // HELD: product scope and property-tools holds require a Willy decision (Willy decision pending)
   it.skip("keeps the product scope and new-client holds", () => {
-    expect(v52Doc("en", "products").main).toContain("待確認：產品範圍尚未核實");
-    expect(v52Doc("en", "products/property-tools").main).toContain("Property tools within AI Ops — monitor work, review decisions.");
-    expect(v52Doc("en", "products/property-tools").main).toContain("待確認：new-client availability");
+    expect(publishedMain("en", "products")).toContain("待確認：產品範圍尚未核實");
+    expect(publishedMain("en", "products/property-tools")).toContain("Property tools within AI Ops — monitor work, review decisions.");
+    expect(publishedMain("en", "products/property-tools")).toContain("待確認：new-client availability");
   });
 
   it("fills a route template without a client pathname and encodes each segment once", () => {
@@ -284,9 +292,9 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
     expect(chromeAria.en.language).toBe("Language");
   });
 
-  it("keeps a mandatory three-locale switcher in v52Chrome for every locale, including zh-hans", () => {
+  it("keeps a mandatory three-locale switcher in the chrome for every locale, including zh-hans", () => {
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
-      const header = v52Chrome(locale).header;
+      const header = publishedChrome(locale).header;
       expect(header, locale).toContain(">EN<");
       expect(header, locale).toContain(">繁<");
       expect(header, locale).toContain(">简<");
@@ -294,16 +302,16 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
       expect(header, locale).toContain('href="/zh-hant"');
       expect(header, locale).toContain('href="/zh-hans"');
     }
-    const hans = v52Chrome("zh-hans").header;
+    const hans = publishedChrome("zh-hans").header;
     expect(hans).toMatch(/href="\/zh-hant"[^>]*>繁</);
     expect(hans).toMatch(/href="\/zh-hans"[^>]*aria-current="true"[^>]*>简<|aria-current="true"[^>]*href="\/zh-hans"[^>]*>简</);
     expect(hans).not.toContain('href="/zh-hans" lang="en" aria-current="true">EN');
-    expect(v52Chrome("zh-hant").header).toContain('aria-label="主選單"');
-    expect(v52Chrome("zh-hant").header).toContain('aria-label="FIMMICK 首頁"');
-    expect(v52Chrome("zh-hant").header).toContain("選單");
-    expect(v52Chrome("zh-hant").header).toContain("關閉選單");
-    expect(v52Chrome("en").header).toContain('aria-label="Main"');
-    expect(v52Chrome("en").header).toContain('aria-label="FIMMICK home"');
+    expect(publishedChrome("zh-hant").header).toContain('aria-label="主選單"');
+    expect(publishedChrome("zh-hant").header).toContain('aria-label="FIMMICK 首頁"');
+    expect(publishedChrome("zh-hant").header).toContain("選單");
+    expect(publishedChrome("zh-hant").header).toContain("關閉選單");
+    expect(publishedChrome("en").header).toContain('aria-label="Main"');
+    expect(publishedChrome("en").header).toContain('aria-label="FIMMICK home"');
   });
 
   it("localises notFoundDocument language nav labels on zh-hans", () => {
@@ -314,7 +322,7 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
   });
 
   it("keeps .hans.solutions.main tag-balanced after the missing container close is restored", () => {
-    const html = v52Doc("zh-hans", "solutions").main;
+    const html = publishedMain("zh-hans", "solutions");
     expect(html).toContain('</article></div></div></div></section><section class="sec"><div class="container"><p><a href="/zh-hans/services">');
     expect(html).not.toContain('</article></div></div></section><section class="sec"><div class="container"><p><a href="/zh-hans/services">');
     const opens = (html.match(/<div[\s>]/g) ?? []).length;
@@ -331,7 +339,7 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
       for (const id of pages) {
         let main = "";
-        try { main = v52Doc(locale, id).main; } catch { continue; }
+        try { main = publishedMain(locale, id); } catch { continue; }
         chips += (main.match(/<p class="concept-chip">\s*<\/p>/g) ?? []).length;
         wraps += (main.match(/<span class="tagwrap">\s*<\/span>/g) ?? []).length;
         heads += (main.match(/<div class="sec-head">\s*<\/div>/g) ?? []).length;
@@ -341,7 +349,10 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
     expect({ chips, wraps, heads, notes }).toEqual({ chips: 0, wraps: 0, heads: 0, notes: 0 });
   });
 
-  it("renders .ph slots as empty brand-colour blocks with no placeholder copy", () => {
+  // Decided 24 Nov 2026 (B1 / G3): the .ph image boxes show the site's illustrative photographs
+  // (content/photography.ts), each with alt text and the "Illustrative photograph / 示意相片" label,
+  // until design supplies approved images; no "image TBD" copy.
+  it("fills every .ph image box with a labelled illustrative photograph", () => {
     const pages = [
       ["en", "services"], ["zh-hant", "services"], ["zh-hans", "services"],
       ["en", "solutions"], ["zh-hant", "solutions"], ["zh-hans", "solutions"],
@@ -350,17 +361,17 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
     ] as const;
     let slots = 0;
     for (const [locale, id] of pages) {
-      const html = v52Doc(locale, id).main;
-      const blocks = html.match(/<div[^>]*class="[^"]*\bph\b[^"]*"[^>]*>[\s\S]*?<\/div>/g) ?? [];
-      slots += blocks.length;
-      for (const block of blocks) {
-        const inner = block.replace(/^<div[^>]*>/, "").replace(/<\/div>$/, "").trim();
-        expect(inner, `${locale} ${id}`).toBe("");
-        expect(block).not.toContain("image TBD");
-        expect(block).not.toContain("示意圖");
-        expect(block).not.toContain("示意图");
-        expect(block).not.toContain("示意相片");
-        expect(block).not.toMatch(/class="sample"/);
+      const html = publishedMain(locale, id);
+      const opens = [...html.matchAll(/<div[^>]*class="[^"]*\bph\b[^"]*"[^>]*>/g)];
+      slots += opens.length;
+      const label = locale === "en" ? "Illustrative photograph" : "示意相片"; // the same in Simplified
+      for (const open of opens) {
+        const after = html.slice(open.index! + open[0].length, open.index! + open[0].length + 4000);
+        const figure = after.match(/^\s*<figure[^>]*class="[^"]*\bphoto\b[\s\S]*?<\/figure>/)?.[0];
+        expect(figure, `${locale} ${id}: a photo inside the box`).toBeTruthy();
+        expect(figure).toMatch(/<img[^>]*\balt="[^"]{12,}"/);
+        expect(figure).toContain(label);
+        expect(figure).not.toContain("image TBD");
       }
     }
     expect(slots).toBeGreaterThanOrEqual(46);
@@ -375,7 +386,7 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
       ["/ai-transformation", "05", "AI Transformation"],
     ] as const;
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
-      const footer = v52Chrome(locale).footer;
+      const footer = publishedChrome(locale).footer;
       const opens = (footer.match(/<div[\s>]/g) ?? []).length;
       const closes = (footer.match(/<\/div>/g) ?? []).length;
       expect(opens, locale).toBe(closes);
@@ -393,15 +404,15 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
   });
 
   it("drops the A004–A006 scan scoring lines (deck-v2 R2.4 SCAN-06) and has no per-group check counts on scan pages", () => {
-    const en = v52Doc("en", "scan").main;
+    const en = publishedMain("en", "scan");
     expect(en).not.toContain("Core 45 points");
     expect(en).not.toContain("Extended 30 points");
     expect(en).not.toContain("GEO 25 points");
     expect(en).not.toContain("20 checks");
-    const hant = v52Doc("zh-hant", "scan").main;
+    const hant = publishedMain("zh-hant", "scan");
     expect(hant).not.toContain("核心 45 分");
     expect(hant).not.toContain("20 項檢查");
-    const hans = v52Doc("zh-hans", "scan").main;
+    const hans = publishedMain("zh-hans", "scan");
     expect(hans).not.toContain("核心 45 分");
     expect(hans).not.toContain("延伸 30 分");
     expect(hans).not.toContain("20 项检查");
@@ -413,11 +424,11 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
   });
 
   it("drops the GEO A007–A009 scoring lines (deck-v2 R2.4 GEO-03) and has no per-group check counts", () => {
-    expect(v52Doc("en", "products/geo").main).not.toContain("Core 45 points · Extended 30 points · GEO 25 points");
-    expect(v52Doc("zh-hant", "products/geo").main).not.toContain("核心 45 分 · 延伸 30 分 · GEO 25 分");
-    expect(v52Doc("zh-hans", "products/geo").main).not.toContain("核心 45 分 · 延伸 30 分 · GEO 25 分");
+    expect(publishedMain("en", "products/geo")).not.toContain("Core 45 points · Extended 30 points · GEO 25 points");
+    expect(publishedMain("zh-hant", "products/geo")).not.toContain("核心 45 分 · 延伸 30 分 · GEO 25 分");
+    expect(publishedMain("zh-hans", "products/geo")).not.toContain("核心 45 分 · 延伸 30 分 · GEO 25 分");
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
-      const geo = v52Doc(locale, "products/geo").main;
+      const geo = publishedMain(locale, "products/geo");
       expect(geo, locale).not.toMatch(/\(\d+\s*checks\)/);
       expect(geo, locale).not.toMatch(/（\d+\s*項檢查）/);
       expect(geo, locale).not.toMatch(/（\d+\s*项检查）/);
@@ -427,13 +438,13 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
   });
 
   it("localises .ph.cp-visual aria-labels: EN Image slot, 繁 圖片位, 简 图片位", () => {
-    expect(v52Doc("en", "solutions/management").main).toContain('aria-label="Image slot"');
-    expect(v52Doc("en", "solutions/property").main).toContain('aria-label="Image slot"');
-    expect(v52Doc("zh-hant", "solutions/management").main).toContain('aria-label="圖片位"');
-    expect(v52Doc("zh-hant", "solutions/property").main).toContain('aria-label="圖片位"');
-    expect(v52Doc("zh-hans", "solutions/management").main).toContain('aria-label="图片位"');
-    expect(v52Doc("zh-hant", "solutions/management").main).not.toContain('aria-label="Image slot"');
-    expect(v52Doc("zh-hant", "solutions/property").main).not.toContain('aria-label="Image slot"');
-    expect(v52Doc("zh-hans", "solutions/management").main).not.toContain('aria-label="Image slot"');
+    expect(publishedMain("en", "solutions/management")).toContain('aria-label="Image slot"');
+    expect(publishedMain("en", "solutions/property")).toContain('aria-label="Image slot"');
+    expect(publishedMain("zh-hant", "solutions/management")).toContain('aria-label="圖片位"');
+    expect(publishedMain("zh-hant", "solutions/property")).toContain('aria-label="圖片位"');
+    expect(publishedMain("zh-hans", "solutions/management")).toContain('aria-label="图片位"');
+    expect(publishedMain("zh-hant", "solutions/management")).not.toContain('aria-label="Image slot"');
+    expect(publishedMain("zh-hant", "solutions/property")).not.toContain('aria-label="Image slot"');
+    expect(publishedMain("zh-hans", "solutions/management")).not.toContain('aria-label="Image slot"');
   });
 });

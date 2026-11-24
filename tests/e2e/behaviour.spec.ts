@@ -48,7 +48,7 @@ test.describe("locked hero", () => {
     await page.goto("/en");
     // The locked headline breaks with <br> and no text space, so textContent is "Solutionsfor".
     await expect(page.locator(".c2-hero h1")).toHaveText(/AI Solutions\s*for the AI Age/);
-    await expect(page.locator(".c2-hero a[href^='mailto:business@fimmick.com']")).toBeVisible();
+    await expect(page.locator(".c2-hero a[href$='/contact#book']")).toBeVisible();
     const video = page.locator(".c2-hero video");
     if (await video.count()) {
       expect(await video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);

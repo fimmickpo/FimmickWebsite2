@@ -1,24 +1,23 @@
-import { execFileSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import catalog from "@/content/v52/catalog.json";
 import { EDITS, SUPERSEDED } from "@/scripts/v52/t1112-decisions-apply.mjs";
+import { publishedChrome, publishedMain } from "../helpers/published";
+import type { Locale } from "@/lib/i18n";
 
 // 12 Nov 2026 copy decisions (docs/v52/COPY-DECISIONS-2026-11-12.md), applied by
 // scripts/v52/t1112-decisions-apply.mjs. Every new string is the 9 Nov Content File's own wording.
 type Doc = Record<string, string>;
-type Catalog = { pages: Record<string, Record<string, Doc>>; hans: Record<string, Doc>; chrome: Record<string, string> };
+type Catalog = { pages: Record<string, Record<string, Doc>>; hans: Record<string, Doc> };
 const c = catalog as unknown as Catalog;
+/** An edit target, as published: page bodies and the chrome from the typed content, titles and descriptions from the catalog. */
 const read = (target: string) => {
   const [kind, a, b, field] = target.split(":");
-  if (kind === "chrome") return c.chrome[a];
-  if (kind === "hans") return c.hans[a][b];
-  return c.pages[a][b][field || "main"];
+  if (kind === "chrome") return publishedChrome(a as Locale).header + publishedChrome(a as Locale).footer;
+  if (kind === "hans") return b === "main" ? publishedMain("zh-hans", a) : c.hans[a][b];
+  return (field || "main") === "main" ? publishedMain(b as Locale, a) : c.pages[a][b][field];
 };
 
 describe("12 Nov copy decisions", () => {
-  it("are all in the catalog (apply --check)", () => {
-    expect(() => execFileSync("node", ["scripts/v52/t1112-decisions-apply.mjs", "--check"], { stdio: "pipe" })).not.toThrow();
-  });
 
   it("each new string appears once and the replaced one is gone", () => {
     for (const [target, from, to] of EDITS) {
@@ -37,24 +36,24 @@ describe("12 Nov copy decisions", () => {
       if (!to.includes(from)) expect(text, target).not.toContain(from);
     }
     // deck-v2 n=19 GEO-07 and n=21 GEO-08
-    expect(c.pages["products/geo"].en.main).toContain("<summary>Can I save my result?</summary><p>Yes. Create a free GEO account to save your result and share it with a link.</p>");
-    expect(c.pages["products/geo"].en.main).not.toContain("What is a Fix Pack?");
+    expect(publishedMain("en", "products/geo")).toContain("<summary>Can I save my result?</summary><p>Yes. Create a free GEO account to save your result and share it with a link.</p>");
+    expect(publishedMain("en", "products/geo")).not.toContain("What is a Fix Pack?");
     // R2.5 n=332–333 SOL-CONS-4: the following F01 paragraphs remain in place.
-    expect(c.pages["solutions/management"].en.main).toContain('<p class="pk-p">Existing advisory and training services, described as on our Services page. </p><p class="pk-p">Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding.</p>');
-    expect(c.pages["solutions/management"]["zh-hant"].main).toContain('<p class="pk-p">現有顧問及培訓服務，內容與服務頁相同（保留英文原文）。</p><p class="pk-p">與我們的團隊商討工作、所需資料及審閱責任。開展前會先確認起步範圍與相關產品要求。</p>');
+    expect(publishedMain("en", "solutions/management")).toContain('<p class="pk-p">Existing advisory and training services, described as on our Services page. </p><p class="pk-p">Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding.</p>');
+    expect(publishedMain("zh-hant", "solutions/management")).toContain('<p class="pk-p">現有顧問及培訓服務，內容與服務頁相同（保留英文原文）。</p><p class="pk-p">與我們的團隊商討工作、所需資料及審閱責任。開展前會先確認起步範圍與相關產品要求。</p>');
     // deck-v2 n=196 CRM-01
-    expect(c.pages["products/crm-ops"].en.main).not.toContain("WhatsApp inbox reporting and enquiry workflows, set up per client with our WhatsApp Business partner, so your team can see which enquiries remain open.");
+    expect(publishedMain("en", "products/crm-ops")).not.toContain("WhatsApp inbox reporting and enquiry workflows, set up per client with our WhatsApp Business partner, so your team can see which enquiries remain open.");
   });
 
   it("uses the Content File wording verbatim", () => {
-    expect(c.pages.products.en.main).toContain("Products built for each job.");
-    expect(c.pages.products["zh-hant"].main).toContain("為每項工作而設的產品。");
-    expect(c.pages["products/social-listening"].en.main).toContain("<h1>From public conversation to action.</h1>");
-    expect(c.pages["products/social-listening"]["zh-hant"].main).toContain("<h1>由網上公開討論，到具體行動。</h1>");
-    expect(c.pages["solutions/management"].en.main).toContain(
+    expect(publishedMain("en", "products")).toContain("Products built for each job.");
+    expect(publishedMain("zh-hant", "products")).toContain("為每項工作而設的產品。");
+    expect(publishedMain("en", "products/social-listening")).toContain("<h1>From public conversation to action.</h1>");
+    expect(publishedMain("zh-hant", "products/social-listening")).toContain("<h1>由網上公開討論，到具體行動。</h1>");
+    expect(publishedMain("en", "solutions/management")).toContain(
       "Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding.",
     );
-    expect(c.pages.about.en.main).not.toContain("partners , and");
+    expect(publishedMain("en", "about")).not.toContain("partners , and");
   });
 
   // v5.2 catalog; R2.5 SEM-01 n=344–346 (Willy t1081u item 6).

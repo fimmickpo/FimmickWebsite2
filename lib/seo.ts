@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { canonicalOrigin, isProduction } from "./env";
 import { localeMeta, type LegacyLocale } from "./i18n";
-import { company } from "@/content/company";
+import { company, offices } from "@/content/company";
 
 type Input = {
   locale: LegacyLocale;
@@ -39,15 +39,28 @@ function clip(text: string, max: number) {
   return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:—–-]+$/, "")}…`;
 }
 
+/** A trailing brand in any of the forms the catalog uses: " | FIMMICK", "｜FIMMICK", " — FIMMICK". */
+const TRAILING_BRAND = /\s*[|｜—–-]\s*FIMMICK\s*$/;
+
 /**
- * Award pass 2, 8.1.2: titles fit 65 characters. A title that already names FIMMICK is used as is;
- * one that fits with " | FIMMICK" gets the suffix from the layout template; a longer one is cut at a
- * word boundary within 60 and goes without the suffix.
+ * Award pass 2, 8.1.2: titles fit 65 characters, with one brand format, " | FIMMICK".
+ * A trailing brand in another form is removed first. Then:
+ *   - a title that still names FIMMICK (for example "About FIMMICK — …") is used as is;
+ *   - one that fits with " | FIMMICK" gets the suffix from the layout template;
+ *   - one that fits 65 characters without the suffix goes without it, uncut;
+ *   - a longer "Name — subtitle" keeps the name and drops the subtitle, rather than ending in "…";
+ *   - anything else is cut at a word boundary within 65.
  */
 export function fitTitle(title: string): Metadata["title"] {
-  if (title.includes("FIMMICK")) return { absolute: clip(title, TITLE_MAX) };
-  if (title.length + BRAND_SUFFIX.length <= TITLE_MAX) return title;
-  return { absolute: clip(title, 60) };
+  const base = title.replace(TRAILING_BRAND, "").trim() || title.trim();
+  if (base.length > TITLE_MAX) {
+    const head = base.split(/\s+—\s+|——/)[0].trim();
+    if (head && head !== base) return fitTitle(head);
+  }
+  if (base.includes("FIMMICK")) return { absolute: clip(base, TITLE_MAX) };
+  if (base.length + BRAND_SUFFIX.length <= TITLE_MAX) return base;
+  if (base.length <= TITLE_MAX) return { absolute: base };
+  return { absolute: clip(base, TITLE_MAX) };
 }
 
 /** Descriptions fit 155 characters: whole sentences when that leaves at least 70, else a word cut. */
@@ -102,12 +115,25 @@ export function organizationJsonLd() {
     "@id": organizationId,
     name: company.name,
     url: canonicalOrigin,
-    logo: `${canonicalOrigin}/logo.png`,
+    logo: { "@type": "ImageObject", url: `${canonicalOrigin}/logo.png` },
+    image: `${canonicalOrigin}/og.png`,
     ...(founded == null ? {} : { foundingDate: String(founded) }),
     email: company.generalEmail,
+    telephone: "+852-3622-5388",
     sameAs: company.social.map((s) => s.url),
-    contactPoint: { "@type": "ContactPoint", telephone: "+852-3622-5388", contactType: "sales", email: company.email },
-    address: { "@type": "PostalAddress", streetAddress: "1/F, Hung To Centre, 94-96 How Ming Street, Kwun Tong", addressLocality: "Hong Kong", addressCountry: "HK" },
+    // Published offices (content/company.ts): one contact point per office email.
+    contactPoint: offices.map((office) => ({
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: office.email,
+      ...(office.phone ? { telephone: office.phone.replace(/\s+/g, "-") } : {}),
+      areaServed: office.name.en.replace(/\s*\(HQ\)$/, ""),
+      availableLanguage: ["English", "Chinese"],
+    })),
+    address: { "@type": "PostalAddress", streetAddress: "1/F, Hung To Centre, 94-96 How Ming Street, Kwun Tong", addressLocality: "Hong Kong", addressRegion: "Kowloon", addressCountry: "HK" },
+    areaServed: offices.map((office) => office.name.en.replace(/\s*\(HQ\)$/, "")),
+    // The topics the site's own product and service pages cover.
+    knowsAbout: ["Generative Engine Optimisation (GEO)", "Search engine optimisation", "AI content workflows", "Social listening", "CRM and marketing automation", "AI transformation"],
   };
 }
 

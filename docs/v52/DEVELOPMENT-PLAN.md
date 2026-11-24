@@ -37,7 +37,7 @@ A string marked 〔待確認〕 stays marked, or is left out. Nobody fills it in
 |---|---|
 | Information architecture | Five-item nav; twelve products in six groups with status tags; D13 routes live (old slugs 308 in one hop); `/events` archive and `/platform` pages kept outside the nav |
 | Copy | Matches the Content File's explicit strings in EN and 繁中, except the items listed in G4, G6 and §4.2 |
-| Contact | Every CTA is `mailto:business@fimmick.com`; no form posts anywhere; no Calendly |
+| Contact | **Changed 21 Nov 2026 (audit fix 2):** every "Book a 20-minute call" button goes to the on-site request form at `/<locale>/contact#book` (`lib/v52/booking.ts`, `POST /api/contact`, same `LEAD_WEBHOOK_URL` as the scan form). The address stays as a mailto link on the contact page and in the footer. Still no Calendly or other third-party widget |
 | Quality gates | CI runs typecheck, lint, unit tests, production and review builds with exact baselines, zh-Hans check, Playwright (5 projects incl. axe), Lighthouse floor, locale 404 |
 | Link health | 0 internal links to a 404; canonicals, hreflang and sitemap all resolve (#29 audit) |
 | Not done | Go-live (www / DNS / indexing), images, held copy, Simplified review, legal ZH; listed below |
@@ -60,7 +60,7 @@ Each item needs an approved string or asset before engineering touches it. Once 
 
 | ID | Item | Pages | Owner | Size once approved |
 |---|---|---|---|---|
-| B1 | Approved images or captions for the "image TBD" slots (G3) | 47 page views: `/services`, `/solutions`, `/solutions/{property,management}`, three locales | Willy / design | M (assets, crops, alt text in three languages) |
+| B1 | Approved images or captions for the "image TBD" slots (G3). **Interim, decided 24 Nov 2026:** the boxes show the labelled illustrative photographs (`photo-<id>` slots, `components/v52/media/SlotPhoto.tsx`); swap a slot name to place an approved image | 47 page views: `/services`, `/solutions`, `/solutions/{property,management}`, three locales | Willy / design | M (assets, crops, alt text in three languages) |
 | B2 | MK-03 scan "Unwired · static": the F02 sentence and mailto wording | `/en/scan` | Fiona | S |
 | B3 | D8 PDPO wording | AI CRM page, two annotations | Legal | S |
 | B4 | D6 metadata translations (zh-Hant and zh-Hans titles and descriptions) | about 20 pages | Fiona / Tess | M (also shrinks the zh-Hans metadata allowlist) |
@@ -79,7 +79,7 @@ The brief allows studying the product reference sites for what each product does
 | C1 | AI Ad Copilot and AI Content Calendar pages | Anchors on `/products` (as the Content File specifies) | Approved page copy; then a page per product with the same structure as `/products/crm-ops` |
 | C2 | Product interface illustrations, labelled "Sample" | No product visuals beyond icons | Approved, anonymised mock-ups per product, with no real client data or numbers |
 | C3 | GEO account and Fix Pack deep link (Content File pending #1) | Scan page explains the free account; no link | The account URL and approved wording |
-| C4 | Scan backend | Static form that does not submit (by design) | A decision to build or connect one; until then the F02 mailto pattern stays |
+| C4 | Scan backend | **Decided 21 Nov 2026: connected.** The scan-call request form on `/scan` posts to `/api/scan` (`lib/v52/scan-form.ts` wires the approved static draft at render time; `lib/lead.ts` validates), which forwards to `LEAD_WEBHOOK_URL` (release runbook). The URL scan widget at the top of `/scan` and the GEO account link stay unwired | `LEAD_WEBHOOK_URL` for the production scope; copy approval for the strings in `NEW_COPY_FOR_APPROVAL` (source options, sent and error messages); PDPO consent wording (D8) still needs legal sign-off |
 | C5 | Concept products (AI Buyer OS, AI SME Solution, AI Creator Studio) | Concept cards | A launch decision per product; never relabel without one |
 | C6 | Further product reference sites | Five listed in the brief | Willy to supply; do not search for or guess others |
 

@@ -186,7 +186,7 @@ test.describe("1.4 focus and contrast", () => {
   test("a focused product link keeps a visible focus ring while the pointer is over it", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en/products/geo");
-    const link = page.locator("main a[href^='mailto:']").first();
+    const link = page.locator("main a[href$='/contact#book']").first();
     await link.focus();
     await link.hover();
     const outline = await link.evaluate((el) => getComputedStyle(el).outlineStyle);
@@ -195,8 +195,8 @@ test.describe("1.4 focus and contrast", () => {
 
   test("the consultation control and the industry-matrix dash reach 3:1", async ({ page }) => {
     await page.goto("/zh-hans/contact");
-    await expect(page.locator("form")).toHaveCount(0);
-    const field = await page.locator("main a.btn-primary").first().evaluate((el) => {
+    await expect(page.locator("form#book")).toHaveCount(1);
+    const field = await page.locator("main .btn-primary").first().evaluate((el) => {
       const s = getComputedStyle(el);
       return { border: s.color, bg: getComputedStyle(el).backgroundColor };
     });
@@ -217,7 +217,7 @@ test.describe("1.4 touch targets", () => {
     const cookies = await page.locator(".footer-bottom a[href$='/cookies']").boundingBox();
     expect(cookies!.height).toBeGreaterThanOrEqual(44);
     await page.goto("/zh-hant");
-    const call = await page.locator("main a[href^='mailto:']").first().boundingBox();
+    const call = await page.locator("main a[href$='/contact#book']").first().boundingBox();
     expect(call!.height).toBeGreaterThanOrEqual(44);
   });
 });
@@ -288,7 +288,7 @@ test.describe("1.6 small visible breaks", () => {
     test(`the consultation call stays in the hero (${path} at ${width}px)`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(path);
-      const link = page.locator(".c2-hero a[href^='mailto:business@fimmick.com']").first();
+      const link = page.locator(".c2-hero a[href$='/contact#book']").first();
       await expect(link).toBeVisible();
       await expect(link).toContainText(cta);
       await expect(page.locator("body")).not.toContainText(/calendly/i);

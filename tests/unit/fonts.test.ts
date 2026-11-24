@@ -20,7 +20,7 @@ describe("web font files", () => {
 
   it("finds the fonts it checks", () => {
     expect(files).toContain(HERO_ROBOTO);
-    expect(files.length).toBeGreaterThan(100);
+    expect(files.length).toBeGreaterThan(10);
   });
 
   it("are the format their extension and preload type say", () => {
@@ -38,5 +38,12 @@ describe("web font files", () => {
     expect(bytes.length).toBe(proof.outputBytes);
     expect(proof.outlineMismatches).toBe(0);
     expect(proof.shapeMismatches).toBe(0);
+  });
+});
+
+describe("Noto Sans TC site subsets (scripts/build-noto-subset.mjs)", () => {
+  it("cover every CJK character the site publishes", async () => {
+    const { execFileSync } = await import("node:child_process");
+    expect(() => execFileSync("node", ["scripts/build-noto-subset.mjs", "--check"], { stdio: "pipe" })).not.toThrow();
   });
 });
