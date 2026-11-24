@@ -93,4 +93,4 @@ Real-visitor Core Web Vitals and same-origin script errors are reported to `POST
 
 ## Accessibility sweep
 
-`node scripts/a11y/axe-all-pages.mjs` runs axe-core (WCAG 2.0–2.2 A/AA and best practices) over every published locale page of a running build (`--all` adds the archive) and exits 1 on any violation. 24 Nov 2026: 297 pages, 0 violations.
+`node scripts/a11y/axe-all-pages.mjs` runs axe-core (WCAG 2.0–2.2 A/AA and best practices) over every published locale page of a running build (`--all` adds the archive) and exits 1 on any violation. 24 Nov 2026: 297 pages, 0 violations; with `--all` (archive included), 1,385 pages, 0 violations.
