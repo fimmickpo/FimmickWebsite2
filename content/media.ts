@@ -8,9 +8,9 @@ export type ExplainerMedia = {
   width: number;
   height: number;
   durationSeconds: number;
-  /** Title card (1 s into the film), full width; `posterSmall` is the same frame at 640 w. */
-  poster: string;
-  posterSmall: string;
+  /** Title card (1 s into each film), full width; `posterSmall` is the same frame at 640 w. */
+  poster: Record<"en" | "zh-hant", string>;
+  posterSmall: Record<"en" | "zh-hant", string>;
   sources: Record<"en" | "zh-hant", { mp4: string; webm: string }>;
   /** Each track is labelled with its language’s own name (as the language switch is). */
   captions: { srclang: string; label: string; src: string; locale: "en" | "zh-hant" | "zh-hans" }[];
@@ -30,12 +30,15 @@ export const explainerScenes: { start: number; end: number; title: { en: string;
   { start: 37, end: 42, title: { en: "FIMMICK AI Platform", zh: "FIMMICK AI Platform" }, caption: { en: "FIMMICK AI Platform — Agentic AI Platform. Choose one workflow and discuss a starting scope.", zh: "FIMMICK AI Platform — 企業 AI 智能體平台。選擇一個流程，討論起步範圍。" } },
 ];
 
+/** The film a locale plays: English, or the Traditional Chinese film (Simplified pages add their own captions). */
+export const explainerFilm = (locale: string): "en" | "zh-hant" => (locale === "en" ? "en" : "zh-hant");
+
 export const explainerMedia: ExplainerMedia = {
   width: 1280,
   height: 720,
   durationSeconds: 42,
-  poster: "/media/explainer/poster-title.webp",
-  posterSmall: "/media/explainer/poster-title-640.webp",
+  poster: { en: "/media/explainer/poster-title.webp", "zh-hant": "/media/explainer/poster-title-zh-hant.webp" },
+  posterSmall: { en: "/media/explainer/poster-title-640.webp", "zh-hant": "/media/explainer/poster-title-zh-hant-640.webp" },
   sources: {
     en: { mp4: "/media/explainer/fimmick-aip-explainer-en.mp4", webm: "/media/explainer/fimmick-aip-explainer-en.webm" },
     "zh-hant": { mp4: "/media/explainer/fimmick-aip-explainer-zh-hant.mp4", webm: "/media/explainer/fimmick-aip-explainer-zh-hant.webm" },

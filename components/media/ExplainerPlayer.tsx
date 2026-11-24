@@ -33,7 +33,7 @@ export function ExplainerPlayer({ locale, media, title, compact = false, transcr
         controls={playing}
         playsInline
         preload="none"
-        poster={media.posterSmall}
+        poster={media.posterSmall[film]}
         width={media.width}
         height={media.height}
         aria-label={title}
@@ -72,7 +72,7 @@ export function ExplainerPlayer({ locale, media, title, compact = false, transcr
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- poster must render without the image optimiser */}
-          <img src={media.poster} srcSet={`${media.posterSmall} 640w, ${media.poster} ${media.width}w`} sizes="(min-width: 1000px) 760px, 100vw" alt="" width={media.width} height={media.height} loading="lazy" decoding="async" />
+          <img src={media.poster[film]} srcSet={`${media.posterSmall[film]} 640w, ${media.poster[film]} ${media.width}w`} sizes="(min-width: 1000px) 760px, 100vw" alt="" width={media.width} height={media.height} loading="lazy" decoding="async" />
           <span className="player__play" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="28" height="28">
               <path d="M8 5.5v13l11-6.5z" fill="currentColor" />

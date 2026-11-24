@@ -5,7 +5,7 @@ import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { explainerVideo } from "@/content/resources";
-import { explainerMedia, explainerScenes } from "@/content/media";
+import { explainerFilm, explainerMedia, explainerScenes } from "@/content/media";
 import { PageHero } from "@/components/ui";
 import { EnquirySection } from "@/components/blocks";
 import { ExplainerPlayer } from "@/components/media/ExplainerPlayer";
@@ -38,7 +38,7 @@ export default async function VideosPage({ params }: LocaleParams) {
           "@type": "VideoObject",
           name: t(explainerVideo.title, locale),
           description: t(explainerVideo.summary, locale),
-          thumbnailUrl: `${canonicalOrigin}${explainerMedia.poster}`,
+          thumbnailUrl: `${canonicalOrigin}${explainerMedia.poster[explainerFilm(locale)]}`,
           uploadDate: explainerVideo.published,
           duration: `PT${explainerMedia.durationSeconds}S`,
           contentUrl: `${canonicalOrigin}${explainerMedia.sources[en ? "en" : "zh-hant"].mp4}`,
