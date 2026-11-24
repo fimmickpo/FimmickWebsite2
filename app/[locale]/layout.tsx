@@ -20,6 +20,7 @@ import "@/components/v52/Pages.module.css";
 import "../styles/v52-chrome.css";
 import { fontVariables } from "../fonts";
 import { Consent, Gtm } from "@/components/analytics/Gtm";
+import { FieldMonitor } from "@/components/analytics/FieldMonitor";
 import { ClickTracker } from "@/components/analytics/ClickTracker";
 import { JsonLd } from "@/components/JsonLd";
 import { homeDocumentTitle } from "@/content/home";
@@ -84,6 +85,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body>
         <Gtm />
         <Consent locale={locale} />
+        {/* Field Core Web Vitals and script errors (R11, docs/monitoring.md); off in development or with NEXT_PUBLIC_RUM=off. */}
+        {process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_RUM !== "off" ? <FieldMonitor /> : null}
         <ClickTracker />
         {children}
       </body>

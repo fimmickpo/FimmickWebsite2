@@ -16,7 +16,9 @@ export type AnalyticsEvent =
   | "page_not_found"
   // The /scan call-request form (POST /api/scan): accepted, or not accepted (with the HTTP status).
   | "lead_submitted"
-  | "lead_failed";
+  | "lead_failed"
+  // Field Core Web Vitals for the page view (components/analytics/FieldMonitor.tsx, R11): numbers only.
+  | "web_vitals";
 
 type Props = Record<string, string | number | boolean | undefined>;
 
