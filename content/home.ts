@@ -43,7 +43,7 @@ export function homeMetaDescription(locale: Locale): string {
 }
 
 export const sections = {
-  faq: { eyebrow: { en: "Questions", zh: "常見問題" }, title: { en: "What happens next?", zh: "接下來會怎樣？" }, other: { en: "Something else? Email us and someone on the team will reply.", zh: "還有其他問題？歡迎電郵給我們，團隊同事會回覆你。" } },
+  faq: { eyebrow: { en: "Questions", zh: "常見問題" }, title: { en: "What happens next?", zh: "接下來會怎樣？" }, other: { en: "Something else? Email us and someone on the team will reply.", zh: "還有其他問題？歡迎電郵給我們，團隊同事會回覆您。" } },
 } satisfies Record<string, { eyebrow: L; title: L; other?: L }>;
 
 /**
@@ -64,7 +64,7 @@ export const cinema = {
     approve: { en: "Approve", zh: "批准" } as L,
     record: { en: "Record", zh: "紀錄" } as L,
     /** The one sample-data notice on the homepage; artefacts below carry a one-word "Sample" tag. */
-    notice: { en: "Everything on this page runs on sample data — a made-up bottle brand, so you can see the workflow, not our clients.", zh: "本頁所有示例都用示例資料——一個虛構的水樽品牌，讓你看清流程，而不是我們客戶的資料。" } as L,
+    notice: { en: "Everything on this page runs on sample data — a made-up bottle brand, so you can see the workflow, not our clients.", zh: "本頁所有示例都用示例資料——一個虛構的水樽品牌，讓您看清流程，而不是我們客戶的資料。" } as L,
     ledger: [
       { role: "source", label: { en: "Facts", zh: "資料" } },
       { role: "work", label: { en: "Drafted", zh: "草擬" } },
@@ -164,7 +164,7 @@ export const cinema = {
   },
   industries: {
     eyebrow: { en: "Industry application", zh: "行業應用" } as L,
-    title: { en: "Same four jobs. Your sector’s rules.", zh: "同樣四項工作，按你行業的規矩。" } as L,
+    title: { en: "Same four jobs. Your sector’s rules.", zh: "同樣四項工作，按您行業的規矩。" } as L,
     all: { en: "All eight industries", zh: "全部八個行業" } as L,
   },
   ecosystem: {
@@ -189,7 +189,7 @@ export const cinema = {
     workshop: { en: "Workshop · on request", zh: "工作坊·按需安排" } as L,
   },
   start: {
-    you: { en: "Your team", zh: "你的團隊" } as L,
+    you: { en: "Your team", zh: "您的團隊" } as L,
     us: { en: "FIMMICK", zh: "FIMMICK" } as L,
   },
   closing: {
@@ -209,7 +209,7 @@ export const startOptions: { id: "product" | "deployment" | "managed"; title: L;
   {
     id: "product",
     title: { en: "Use a product", zh: "使用產品" },
-    forWho: { en: "Your team runs the workflow; FIMMICK configures the product.", zh: "由你的團隊運作流程；FIMMICK 負責配置產品。" },
+    forWho: { en: "Your team runs the workflow; FIMMICK configures the product.", zh: "由您的團隊運作流程；FIMMICK 負責配置產品。" },
     includes: { en: ["One product configured for one workflow", "Approved inputs and review step set up", "Onboarding for your reviewers"], zh: ["為一個流程配置一個產品", "設定已確認輸入及審閱步驟", "為審閱人提供上手培訓"] },
     youProvide: { en: "A workflow owner, approved facts and reviewers.", zh: "流程負責人、已確認資料及審閱人。" },
     cta: { en: "Discuss configuration", zh: "討論配置方案" },
@@ -218,7 +218,7 @@ export const startOptions: { id: "product" | "deployment" | "managed"; title: L;
   {
     id: "deployment",
     title: { en: "Deployment support", zh: "部署支援" },
-    forWho: { en: "FIMMICK designs the workflow and connections with you, then hands over.", zh: "FIMMICK 與你一同設計流程及串接，然後移交。" },
+    forWho: { en: "FIMMICK designs the workflow and connections with you, then hands over.", zh: "FIMMICK 與您一同設計流程及串接，然後移交。" },
     includes: { en: ["Workflow and approval design", "Connections or export routines", "Testing with real examples and handover"], zh: ["流程及批核設計", "系統串接或匯出程序", "以真實例子測試及移交"] },
     youProvide: { en: "System access, data owners and time for testing.", zh: "系統存取權、資料負責人及測試時間。" },
     cta: { en: "Discuss a deployment", zh: "討論部署" },
@@ -227,7 +227,7 @@ export const startOptions: { id: "product" | "deployment" | "managed"; title: L;
   {
     id: "managed",
     title: { en: "Managed operations", zh: "託管營運" },
-    forWho: { en: "FIMMICK runs the workflow day to day; your team approves.", zh: "FIMMICK 負責日常運作流程；由你的團隊批核。" },
+    forWho: { en: "FIMMICK runs the workflow day to day; your team approves.", zh: "FIMMICK 負責日常運作流程；由您的團隊批核。" },
     includes: { en: ["FIMMICK specialists operate the workflow", "Agreed review cadence and reporting", "Ongoing improvement"], zh: ["由 FIMMICK 專家運作流程", "議定的審閱周期及報告", "持續改善"] },
     youProvide: { en: "Approvers and a clear definition of a good output.", zh: "批核人及清晰的合格輸出定義。" },
     cta: { en: "Discuss managed operations", zh: "討論託管營運" },
@@ -236,9 +236,9 @@ export const startOptions: { id: "product" | "deployment" | "managed"; title: L;
 ];
 
 export const homeFaqs: { q: L; a: L }[] = [
-  { q: { en: "Is FIMMICK a software company or an agency?", zh: "FIMMICK 是軟件公司還是代理？" }, a: { en: "Both parts are real. FIMMICK AI Platform and five products handle defined business jobs; transformation and specialist services add people when you need them. You can buy a service without a FIMMICK AI Platform subscription.", zh: "兩者皆是。FIMMICK AI Platform 及五個產品負責明確的業務工作；需要人手時，轉型及專業服務可提供支援。你亦可以只購買服務，無須訂閱 FIMMICK AI Platform。" } },
-  { q: { en: "Are the examples on this site real customer data?", zh: "網站上的示例是真實客戶資料嗎？" }, a: { en: "No. Every interactive example is labelled as an illustrative sample. It shows how the workflow behaves; it does not run AI on your data or send anything.", zh: "不是。所有互動示例都標示為示例，只展示流程如何運作，不會以你的資料運行 AI，亦不會發送任何內容。" } },
-  { q: { en: "What happens after I send an enquiry?", zh: "提交查詢後會怎樣？" }, a: { en: "A FIMMICK team member reviews it and replies by email to arrange a conversation. A request is not a confirmed meeting until we agree a time with you.", zh: "FIMMICK 同事會審閱你的查詢，並以電郵回覆安排傾談。在與你確認時間前，提交的要求並不等於已確認會面。" } },
-  { q: { en: "How long does a first workflow take?", zh: "第一個流程需要多久？" }, a: { en: "It depends on the workflow, the data and your review capacity. We agree scope and timing before starting and do not promise a fixed timeline in advance.", zh: "視乎流程、資料及你的審閱能力而定。我們會在開始前議定範圍及時間，不會預先承諾固定時間表。" } },
+  { q: { en: "Is FIMMICK a software company or an agency?", zh: "FIMMICK 是軟件公司還是代理？" }, a: { en: "Both parts are real. FIMMICK AI Platform and five products handle defined business jobs; transformation and specialist services add people when you need them. You can buy a service without a FIMMICK AI Platform subscription.", zh: "兩者皆是。FIMMICK AI Platform 及五個產品負責明確的業務工作；需要人手時，轉型及專業服務可提供支援。您亦可以只購買服務，無須訂閱 FIMMICK AI Platform。" } },
+  { q: { en: "Are the examples on this site real customer data?", zh: "網站上的示例是真實客戶資料嗎？" }, a: { en: "No. Every interactive example is labelled as an illustrative sample. It shows how the workflow behaves; it does not run AI on your data or send anything.", zh: "不是。所有互動示例都標示為示例，只展示流程如何運作，不會以您的資料運行 AI，亦不會發送任何內容。" } },
+  { q: { en: "What happens after I send an enquiry?", zh: "提交查詢後會怎樣？" }, a: { en: "A FIMMICK team member reviews it and replies by email to arrange a conversation. A request is not a confirmed meeting until we agree a time with you.", zh: "FIMMICK 同事會審閱您的查詢，並以電郵回覆安排傾談。在與您確認時間前，提交的要求並不等於已確認會面。" } },
+  { q: { en: "How long does a first workflow take?", zh: "第一個流程需要多久？" }, a: { en: "It depends on the workflow, the data and your review capacity. We agree scope and timing before starting and do not promise a fixed timeline in advance.", zh: "視乎流程、資料及您的審閱能力而定。我們會在開始前議定範圍及時間，不會預先承諾固定時間表。" } },
   { q: { en: "Do you work outside Hong Kong?", zh: "你們在香港以外有業務嗎？" }, a: { en: "FIMMICK is headquartered in Hong Kong with an office in Taiwan and contact points for Singapore, Mainland China, the UK and the UAE.", zh: "FIMMICK 總部設於香港，在台灣設有辦事處，並為新加坡、中國內地、英國及阿聯酋設有聯絡點。" } },
 ];

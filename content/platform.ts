@@ -79,7 +79,7 @@ export const platformLayers: PlatformLayer[] = [
     question: { en: "Where does my team decide?", zh: "團隊在哪裏作決定？" },
     explanation: {
       en: "People approve, correct or reject prepared work at the points you choose. Ownership is explicit: each handoff names who decides next, and editing an approved item sends it back for review.",
-      zh: "由你決定在哪些環節由專人批准、修改或拒絕已準備的工作。責任清晰：每次交接都列明下一位決策人；已批准的內容一經修改，便會退回重新審閱。",
+      zh: "由您決定在哪些環節由專人批准、修改或拒絕已準備的工作。責任清晰：每次交接都列明下一位決策人；已批准的內容一經修改，便會退回重新審閱。",
     },
     shows: {
       en: ["Reviewer action", "Correction or rejection", "Named owner for each handoff"],
@@ -119,7 +119,7 @@ export const platformLayers: PlatformLayer[] = [
 export const integrationNotes: { title: L; copy: L }[] = [
   { title: { en: "Configured, not assumed", zh: "按需設定，而非預設" }, copy: { en: "Each connection — a CMS, CRM, messaging provider or data export — is scoped, configured and tested for a specific workflow. We do not assume every product already shares data, identity or orchestration.", zh: "每項串接（CMS、CRM、訊息供應商或資料匯出）都按特定流程界定、設定及測試。我們不會假設所有產品已共用資料、身份或流程協調。" } },
   { title: { en: "Read before write", zh: "先讀取，後寫入" }, copy: { en: "Most workflows start by reading approved sources and producing an export. Writing back to another system is a separate, explicitly approved step.", zh: "大部分流程先讀取已確認來源並產生匯出檔；寫回其他系統屬另一個需明確批准的步驟。" } },
-  { title: { en: "Your systems stay yours", zh: "系統仍由你掌控" }, copy: { en: "Transactions, payments, customer messaging and CRM ownership remain in your existing platforms unless a connection is agreed.", zh: "除非另有協議，交易、付款、顧客訊息及 CRM 仍由你現有平台負責。" } },
+  { title: { en: "Your systems stay yours", zh: "系統仍由您掌控" }, copy: { en: "Transactions, payments, customer messaging and CRM ownership remain in your existing platforms unless a connection is agreed.", zh: "除非另有協議，交易、付款、顧客訊息及 CRM 仍由您現有平台負責。" } },
   { title: { en: "Exports as a safe default", zh: "以匯出作為穩妥預設" }, copy: { en: "Where a connection is not yet available, the output is a labelled file your team can check and upload.", zh: "如暫未有串接，輸出會是已標示的檔案，由團隊檢查後自行上載。" } },
 ];
 

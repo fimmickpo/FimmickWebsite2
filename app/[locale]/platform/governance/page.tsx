@@ -50,7 +50,7 @@ export default async function GovernancePage({ params }: LocaleParams) {
           </p>
         </div>
       </section>
-      <EnquirySection locale={locale} title={en ? "Discuss review points for your workflow" : zh("討論你流程中的審閱環節", locale)} primary={{ label: en ? "Discuss governance" : zh("討論管治", locale), to: paths.contact({ intent: "transformation", workstream: "governance-adoption" }) }} />
+      <EnquirySection locale={locale} title={en ? "Discuss review points for your workflow" : zh("討論您流程中的審閱環節", locale)} primary={{ label: en ? "Discuss governance" : zh("討論管治", locale), to: paths.contact({ intent: "transformation", workstream: "governance-adoption" }) }} />
     </>
   );
 }

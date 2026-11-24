@@ -16,8 +16,8 @@ const copy = {
 };
 
 const steps = [
-  { title: { en: "Tell us the work", zh: "告訴我們你的工作" }, copy: { en: "Name, email, company and the work you want to improve. That is all we need to start.", zh: "姓名、電郵、公司及你想改善的工作——這些已足夠開始。" } },
-  { title: { en: "We reply by email", zh: "我們以電郵回覆" }, copy: { en: "A FIMMICK team member reviews the request and proposes a time to talk. Nothing is booked until you confirm.", zh: "FIMMICK 同事會審閱要求並建議傾談時間；在你確認前不會預約任何事項。" } },
+  { title: { en: "Tell us the work", zh: "告訴我們您的工作" }, copy: { en: "Name, email, company and the work you want to improve. That is all we need to start.", zh: "姓名、電郵、公司及您想改善的工作——這些已足夠開始。" } },
+  { title: { en: "We reply by email", zh: "我們以電郵回覆" }, copy: { en: "A FIMMICK team member reviews the request and proposes a time to talk. Nothing is booked until you confirm.", zh: "FIMMICK 同事會審閱要求並建議傾談時間；在您確認前不會預約任何事項。" } },
   { title: { en: "Scope conversation", zh: "範圍傾談" }, copy: { en: "We look at inputs, review points, systems and the output you need, then suggest a starting scope.", zh: "我們會了解輸入、審閱環節、系統及所需輸出，再建議起步範圍。" } },
   { title: { en: "Written proposal", zh: "書面建議" }, copy: { en: "Scope, responsibilities, dependencies and commercial terms are agreed in writing before work begins.", zh: "範圍、責任、依賴條件及商業條款會在開始前以書面議定。" } },
 ];
@@ -25,7 +25,7 @@ const steps = [
 const faqs = [
   { q: { en: "Can we buy a service without the platform?", zh: "可以只購買服務而不使用平台嗎？" }, a: { en: "Yes. Services and transformation work can be commissioned on their own.", zh: "可以。服務及轉型工作均可單獨委託。" } },
   { q: { en: "Where are prices?", zh: "價格在哪裏？" }, a: { en: "Scope drives price, so we quote after the scope conversation. Earlier price plans on the previous website no longer apply.", zh: "價格取決於範圍，因此我們會在範圍傾談後報價；舊網站的價格方案已不再適用。" } },
-  { q: { en: "Is a demo request a confirmed meeting?", zh: "預約示範是否即確認會面？" }, a: { en: "No. It is a request. We confirm a time with you by email.", zh: "不是，這只是一個要求；我們會以電郵與你確認時間。" } },
+  { q: { en: "Is a demo request a confirmed meeting?", zh: "預約示範是否即確認會面？" }, a: { en: "No. It is a request. We confirm a time with you by email.", zh: "不是，這只是一個要求；我們會以電郵與您確認時間。" } },
 ];
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
@@ -49,7 +49,7 @@ export default async function HowToStartPage({ params }: LocaleParams) {
                 <h3>{t(o.title, locale)}</h3>
                 <p className="muted">{t(o.forWho, locale)}</p>
                 <ul className="check-list small">{t(o.includes, locale).map((x) => <li key={x}>{x}</li>)}</ul>
-                <p className="small"><strong>{en ? "You provide: " : zh("你需要提供：", locale)}</strong>{t(o.youProvide, locale)}</p>
+                <p className="small"><strong>{en ? "You provide: " : zh("您需要提供：", locale)}</strong>{t(o.youProvide, locale)}</p>
                 <Link className="btn btn--small" href={href(locale, paths.contact({ intent: o.intent as never }))}>{t(o.cta, locale)}</Link>
               </div>
             ))}

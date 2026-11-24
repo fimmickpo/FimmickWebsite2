@@ -29,7 +29,7 @@ const copy = {
 const platformDetail: { path: string; title: L; copy: L; cue?: L }[] = [
   { path: "/platform/architecture", cue: ui.readArchitecture, title: { en: "Architecture", zh: "平台架構" }, copy: { en: "Four layers, eight building blocks and the path of one run.", zh: "四個層面、八個構成部分及一次運作的路徑。" } },
   { path: "/platform/agents", cue: ui.meetAgents, title: { en: "AI agents & tasks", zh: "AI 智能體與任務" }, copy: { en: "What an agent must define, and three levels of autonomy.", zh: "智能體必須界定的內容，以及三個自主程度。" } },
-  { path: "/platform/marketplace", cue: ui.seeTemplates, title: { en: "Workflow templates", zh: "流程範本" }, copy: { en: "Starting patterns configured for your data and reviewers.", zh: "按你的資料及審閱人配置的起步範本。" } },
+  { path: "/platform/marketplace", cue: ui.seeTemplates, title: { en: "Workflow templates", zh: "流程範本" }, copy: { en: "Starting patterns configured for your data and reviewers.", zh: "按您的資料及審閱人配置的起步範本。" } },
   { path: "/platform/integrations", title: { en: "Integrations", zh: "系統串接" }, copy: { en: "How connections to your CMS, CRM, messaging and data are scoped and approved.", zh: "如何界定及批准與 CMS、CRM、訊息渠道及資料的串接。" } },
   { path: "/platform/governance", title: { en: "Governance", zh: "管治" }, copy: { en: "Purpose-limited access, human decisions and visible records.", zh: "按目的限制存取、由人決策，以及清晰可見的記錄。" } },
   { path: "/platform/pricing", title: { en: "Pricing & engagement", zh: "收費及合作模式" }, copy: { en: "What drives cost and how we quote after scoping.", zh: "影響費用的因素，以及界定範圍後如何報價。" } },
@@ -138,7 +138,7 @@ export default async function PlatformPage({ params }: LocaleParams) {
           <p className="micro muted" style={{ marginTop: 24 }}>{t(governanceBoundary, locale)}</p>
         </div>
       </section>
-      <EnquirySection locale={locale} title={en ? "See the platform on your workflow" : zh("以你的流程了解平台", locale)} body={en ? "A demo request is reviewed by our team; we confirm a time with you by email." : zh("我們的團隊會審閱示範要求，並以電郵與你確認時間。", locale)} primary={{ label: t(ui.requestDemo, locale), to: "/contact?intent=demo" }} secondary={{ label: t(ui.discussConfiguration, locale), to: "/contact?intent=configuration" }} />
+      <EnquirySection locale={locale} title={en ? "See the platform on your workflow" : zh("以您的流程了解平台", locale)} body={en ? "A demo request is reviewed by our team; we confirm a time with you by email." : zh("我們的團隊會審閱示範要求，並以電郵與您確認時間。", locale)} primary={{ label: t(ui.requestDemo, locale), to: "/contact?intent=demo" }} secondary={{ label: t(ui.discussConfiguration, locale), to: "/contact?intent=configuration" }} />
     </>
     </Shell>
   );

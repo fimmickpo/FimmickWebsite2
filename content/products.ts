@@ -65,7 +65,7 @@ export const products: Product[] = [
     exampleMode: "illustrative-sample",
     summary: {
       en: "Records how named AI assistants answer questions about your category, and prioritises page improvements.",
-      zh: "記錄指定 AI 助手如何回答關於你品類的問題，並排列頁面改善的優先次序。",
+      zh: "記錄指定 AI 助手如何回答關於您品類的問題，並排列頁面改善的優先次序。",
     },
     whoFor: { en: "Marketing, SEO and web teams who want to know how their brand appears when people ask AI for recommendations.", zh: "想知道顧客向 AI 查詢推薦時品牌如何出現的市場推廣、SEO 及網站團隊。" },
     supportedActions: {
@@ -84,7 +84,7 @@ export const products: Product[] = [
     workflow: [
       { title: { en: "Question set", zh: "問題組合" }, copy: { en: "Define the questions buyers actually ask.", zh: "界定買家真正會問的問題。" } },
       { title: { en: "Answer capture", zh: "記錄答案" }, copy: { en: "Record answers from named assistants on a date.", zh: "按日期記錄指定 AI 助手的答案。" } },
-      { title: { en: "Gap analysis", zh: "差距分析" }, copy: { en: "AI compares answers with your approved facts and pages.", zh: "AI 比較答案與你的已確認資料及頁面。" } },
+      { title: { en: "Gap analysis", zh: "差距分析" }, copy: { en: "AI compares answers with your approved facts and pages.", zh: "AI 比較答案與您的已確認資料及頁面。" } },
       { title: { en: "Prioritise", zh: "排序" }, copy: { en: "A specialist decides which improvements to make first.", zh: "由專家決定先處理哪些改善。" } },
     ],
     distinction: {
@@ -131,7 +131,7 @@ export const products: Product[] = [
     ],
     distinction: {
       en: "AI Content Studio prepares and organises content for review. Publishing, scheduling and media buying stay with your team or the relevant service.",
-      zh: "AI Content Studio 負責準備及整理內容供審閱；發布、排程及媒體採購仍由你的團隊或相關服務處理。",
+      zh: "AI Content Studio 負責準備及整理內容供審閱；發布、排程及媒體採購仍由您的團隊或相關服務處理。",
     },
     example: "content",
     faqs: [
@@ -202,7 +202,7 @@ export const products: Product[] = [
     },
     exclusions: {
       en: ["Sending messages without an approved, configured channel", "Changing CRM records without a configured connection", "Handling categories you mark as human-only"],
-      zh: ["未經批准及設定渠道即發送訊息", "未經設定串接即更改 CRM 紀錄", "處理你標示為只限專人處理的類別"],
+      zh: ["未經批准及設定渠道即發送訊息", "未經設定串接即更改 CRM 紀錄", "處理您標示為只限專人處理的類別"],
     },
     dependencies: {
       en: ["Access to enquiry sources", "Routing rules and owners", "Approved answer library"],
@@ -221,7 +221,7 @@ export const products: Product[] = [
     },
     example: "follow-up",
     faqs: [
-      { q: { en: "Can it work with our CRM?", zh: "可以配合我們的 CRM 嗎？" }, a: { en: "It can run alongside one. Writing to a CRM is a configured connection that we scope and test with you.", zh: "可以並行使用；寫入 CRM 屬需與你一同界定及測試的配置串接。" } },
+      { q: { en: "Can it work with our CRM?", zh: "可以配合我們的 CRM 嗎？" }, a: { en: "It can run alongside one. Writing to a CRM is a configured connection that we scope and test with you.", zh: "可以並行使用；寫入 CRM 屬需與您一同界定及測試的配置串接。" } },
     ],
     services: ["crm-sales", "customer-experience", "whatsapp-automation"],
   },

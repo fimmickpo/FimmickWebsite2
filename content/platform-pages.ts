@@ -53,7 +53,7 @@ export const capabilities: Capability[] = [
     },
     steps: [
       tc("Observe", "觀察", "Track approved market, brand, competitor, search and conversation sources.", "追蹤已確認的市場、品牌、競爭對手、搜尋及對話來源。"),
-      tc("Classify", "分類", "Link signals to topics, audiences, markets and your priorities.", "把訊號連繫至話題、受眾、市場及你的優先事項。"),
+      tc("Classify", "分類", "Link signals to topics, audiences, markets and your priorities.", "把訊號連繫至話題、受眾、市場及您的優先事項。"),
       tc("Interpret", "解讀", "Explain what moved, how confident the reading is and why it may matter.", "說明有何變動、判斷的可信程度，以及可能的影響。"),
       tc("Route", "轉交", "Send a brief or note to the named owner, who decides the response.", "把簡報或提示交給指定負責人，由其決定如何回應。"),
     ],
@@ -63,7 +63,7 @@ export const capabilities: Capability[] = [
     },
     boundaries: {
       en: ["Uses licensed or permitted sources only", "Does not respond publicly on your behalf", "Confidence is stated; conclusions are validated by people"],
-      zh: ["只使用已授權或獲准的來源", "不會代你公開回應", "列明可信程度，結論由人核實"],
+      zh: ["只使用已授權或獲准的來源", "不會代您公開回應", "列明可信程度，結論由人核實"],
     },
     solution: "market-intelligence",
     services: ["social-listening", "seo-aeo", "business-intelligence"],
@@ -84,7 +84,7 @@ export const capabilities: Capability[] = [
     },
     principle: {
       en: "Analysis follows agreed definitions, shows its method and sources, and leaves material interpretation to your analysts and owners.",
-      zh: "分析按議定的定義進行，列明方法及來源，重要的解讀交由你的分析員及負責人判斷。",
+      zh: "分析按議定的定義進行，列明方法及來源，重要的解讀交由您的分析員及負責人判斷。",
     },
     steps: [
       tc("Connect", "連接", "Bring approved performance and commercial exports into one analysis workspace.", "把已批准的成效及商業資料匯入同一個分析工作區。"),
@@ -152,7 +152,7 @@ export const capabilities: Capability[] = [
     },
     principle: {
       en: "Assumptions stay visible. The workflow watches the evidence and proposes changes; your team decides what to change.",
-      zh: "假設清晰可見。流程觀察證據並提出修改建議，由你的團隊決定是否修改。",
+      zh: "假設清晰可見。流程觀察證據並提出修改建議，由您的團隊決定是否修改。",
     },
     steps: [
       tc("Frame", "界定", "Agree the objective, constraints, audience, market and success measures.", "議定目標、限制、受眾、市場及成功指標。"),
@@ -166,7 +166,7 @@ export const capabilities: Capability[] = [
     },
     boundaries: {
       en: ["Budget changes are proposed, never made", "Assumptions and sources are listed", "Planning decisions stay with your team"],
-      zh: ["只建議預算變動，不會自行更改", "列明假設及來源", "規劃決定由你的團隊作出"],
+      zh: ["只建議預算變動，不會自行更改", "列明假設及來源", "規劃決定由您的團隊作出"],
     },
     services: ["digitalmarketing", "marketing-automation", "koc-community"],
     products: ["social-listening", "creativemax"],
@@ -279,7 +279,7 @@ export const runSteps: TitledCopy[] = [
 
 export const buildingBlocks: { name: L; role: L; control: L }[] = [
   { name: { en: "Workspace", zh: "工作區" }, role: { en: "Where your team sees workflows, queues and records (FIMMICK AI Platform).", zh: "團隊查看流程、隊列及紀錄的地方（FIMMICK AI Platform）。" }, control: { en: "Access by named user and role", zh: "按指定用戶及角色存取" } },
-  { name: { en: "Sources", zh: "來源" }, role: { en: "Approved facts, documents, answer libraries and data exports.", zh: "已確認的資料、文件、答案庫及資料匯出。" }, control: { en: "Listed per workflow; owned by you", zh: "按流程列明，由你擁有" } },
+  { name: { en: "Sources", zh: "來源" }, role: { en: "Approved facts, documents, answer libraries and data exports.", zh: "已確認的資料、文件、答案庫及資料匯出。" }, control: { en: "Listed per workflow; owned by you", zh: "按流程列明，由您擁有" } },
   { name: { en: "Workflow definition", zh: "流程定義" }, role: { en: "Purpose, steps, rules, reviewers and outputs, written down.", zh: "以文字寫明目的、步驟、規則、審閱人及輸出。" }, control: { en: "Changes are reviewed and versioned", zh: "修改須經審閱並保留版本" } },
   { name: { en: "AI tasks", zh: "AI 任務" }, role: { en: "The steps that prepare work using permitted models and tools.", zh: "使用獲准模型及工具準備工作的步驟。" }, control: { en: "Permitted actions listed; the rest refused", zh: "列明獲准行動，其餘一律拒絕" } },
   { name: { en: "Checks", zh: "檢查" }, role: { en: "Automated rules for facts, formats and prohibited content.", zh: "針對資料、格式及禁用內容的自動規則。" }, control: { en: "Failures become visible exceptions", zh: "不合格項目成為可見的例外" } },
@@ -297,7 +297,7 @@ export const pricingFactors: TitledCopy[] = [
   tc("Volume and frequency", "數量及頻率", "How much work runs through it, and how often.", "流程處理的工作量及頻率。"),
   tc("Sources and connections", "來源及串接", "Exports are simplest; each live connection is scoped and tested.", "匯出檔最簡單；每項實時串接都需界定及測試。"),
   tc("Languages and review model", "語言及審閱模式", "Markets, languages and the review points you need.", "所需的市場、語言及審閱環節。"),
-  tc("How much FIMMICK runs", "FIMMICK 承擔多少", "Your team runs it, we configure it, or we manage it with you.", "由你的團隊運作、由我們配置，或與你共同管理。"),
+  tc("How much FIMMICK runs", "FIMMICK 承擔多少", "Your team runs it, we configure it, or we manage it with you.", "由您的團隊運作、由我們配置，或與您共同管理。"),
   tc("Third-party costs", "第三方費用", "Licences, media spend and messaging fees are shown separately.", "授權費、媒體費用及訊息費用會分開列出。"),
 ];
 

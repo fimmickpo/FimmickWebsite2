@@ -16,7 +16,7 @@ const copy = {
   title: { en: "Workflow templates", zh: "流程範本" },
   lead: {
     en: "Reusable starting patterns for common workflows. A template speeds up design, but every workflow that runs is configured around your own data, rules, reviewers and systems.",
-    zh: "常見流程的可重用起步範本。範本可加快設計，但每個實際運作的流程都會按你的資料、規則、審閱人及系統配置。",
+    zh: "常見流程的可重用起步範本。範本可加快設計，但每個實際運作的流程都會按您的資料、規則、審閱人及系統配置。",
   },
 };
 
@@ -34,7 +34,7 @@ export default async function TemplatesPage({ params }: LocaleParams) {
         locale={locale}
         crumbs={[{ label: en ? "Platform" : zh("平台", locale), path: "/platform" }, { label: t(copy.title, locale) }]}
         eyebrow={en ? "Template library" : zh("範本庫", locale)}
-        title={en ? "Start from a proven pattern. Configure it for your work." : zh("由成熟的範本開始，按你的工作配置。", locale)} accent={en ? "Configure it for your work." : zh("按你的工作配置", locale)}
+        title={en ? "Start from a proven pattern. Configure it for your work." : zh("由成熟的範本開始，按您的工作配置。", locale)} accent={en ? "Configure it for your work." : zh("按您的工作配置", locale)}
         lead={t(copy.lead, locale)}
         actions={<LinkButton to={href(locale, paths.contact({ intent: "configuration" }))} variant="accent">{t(ui.discussConfiguration, locale)}</LinkButton>}
         notice={en ? "Templates are design starting points, not ready-to-buy apps. Availability of each is confirmed when we scope your workflow." : zh("範本是設計的起點，並非可直接購買的應用程式；每個範本的供應安排會在界定流程範圍時確認。", locale)}
@@ -76,10 +76,10 @@ export default async function TemplatesPage({ params }: LocaleParams) {
             <h2>{en ? "What changes when a template is configured" : zh("範本配置後有何改變", locale)}</h2>
           </div>
           <ol className="steps">
-            <li><h3>{en ? "Your sources" : zh("你的來源", locale)}</h3><p>{en ? "The template’s inputs are replaced with your approved facts, libraries and exports." : zh("以你已確認的資料、答案庫及匯出檔取代範本輸入。", locale)}</p></li>
-            <li><h3>{en ? "Your rules" : zh("你的規則", locale)}</h3><p>{en ? "Brand, compliance and format checks are written for your business." : zh("按你的業務制定品牌、合規及格式檢查。", locale)}</p></li>
-            <li><h3>{en ? "Your reviewers" : zh("你的審閱人", locale)}</h3><p>{en ? "Named people are assigned to each review point." : zh("每個審閱環節都有指定人員。", locale)}</p></li>
-            <li><h3>{en ? "Your systems" : zh("你的系統", locale)}</h3><p>{en ? "Outputs start as exports; connections are added only when agreed." : zh("輸出先以匯出檔提供，串接只在議定後加入。", locale)}</p></li>
+            <li><h3>{en ? "Your sources" : zh("您的來源", locale)}</h3><p>{en ? "The template’s inputs are replaced with your approved facts, libraries and exports." : zh("以您已確認的資料、答案庫及匯出檔取代範本輸入。", locale)}</p></li>
+            <li><h3>{en ? "Your rules" : zh("您的規則", locale)}</h3><p>{en ? "Brand, compliance and format checks are written for your business." : zh("按您的業務制定品牌、合規及格式檢查。", locale)}</p></li>
+            <li><h3>{en ? "Your reviewers" : zh("您的審閱人", locale)}</h3><p>{en ? "Named people are assigned to each review point." : zh("每個審閱環節都有指定人員。", locale)}</p></li>
+            <li><h3>{en ? "Your systems" : zh("您的系統", locale)}</h3><p>{en ? "Outputs start as exports; connections are added only when agreed." : zh("輸出先以匯出檔提供，串接只在議定後加入。", locale)}</p></li>
           </ol>
         </div>
       </section>

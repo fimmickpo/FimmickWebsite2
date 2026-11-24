@@ -195,7 +195,7 @@ export default async function WorkstreamPage({ params }: SlugParams) {
       </section>
       <section className="section" id="artifact">
         <div className="container">
-          <SectionHead eyebrow={t(w.artifactLabel, locale)} title={en ? "What you receive" : zh("你會得到", locale)} lead={w.deliverables.map((d) => `${t(d.title, locale)}: ${t(d.copy, locale)}`).join(" ")} />
+          <SectionHead eyebrow={t(w.artifactLabel, locale)} title={en ? "What you receive" : zh("您會得到", locale)} lead={w.deliverables.map((d) => `${t(d.title, locale)}: ${t(d.copy, locale)}`).join(" ")} />
           <Artifact id={w.id} locale={locale} />
         </div>
       </section>

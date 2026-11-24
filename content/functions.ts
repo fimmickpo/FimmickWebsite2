@@ -240,7 +240,7 @@ export const businessFunctions: BusinessFunction[] = [
       w({ en: "Market scan", zh: "市場掃描" }, { en: "Target market, category, approved sources", zh: "目標市場、品類、已確認來源" }, { en: "Structured market brief with sources", zh: "列明來源的結構化市場簡報" }, { en: "Strategy lead validates the conclusions", zh: "由策略主管核實結論" }),
       w({ en: "Competitor tracking", zh: "競爭對手追蹤" }, { en: "Competitor list, listening data", zh: "競爭對手名單、聆聽資料" }, { en: "Change log of competitor moves", zh: "競爭對手動向變更紀錄" }, { en: "Market owner flags what matters", zh: "由市場負責人標示重要事項" }),
       w({ en: "Localisation drafts", zh: "本地化草稿" }, { en: "Master content, glossary, market notes", zh: "主版本內容、詞彙表、市場備註" }, { en: "Localised drafts in the target language", zh: "目標語言的本地化草稿" }, { en: "A native-language reviewer approves each version", zh: "由母語審閱人批准每個版本" }),
-      w({ en: "Launch readiness checklist", zh: "推出準備清單" }, { en: "Launch plan, local requirements from your advisers", zh: "推出計劃、由你的顧問提供的當地要求" }, { en: "Checklist with open items and owners", zh: "列明未完成事項及負責人的清單" }, { en: "Launch owner confirms go or no-go", zh: "由推出負責人決定是否推出" }),
+      w({ en: "Launch readiness checklist", zh: "推出準備清單" }, { en: "Launch plan, local requirements from your advisers", zh: "推出計劃、由您的顧問提供的當地要求" }, { en: "Checklist with open items and owners", zh: "列明未完成事項及負責人的清單" }, { en: "Launch owner confirms go or no-go", zh: "由推出負責人決定是否推出" }),
     ],
     boundaries: {
       en: ["Legal, regulatory and tax advice", "Market-entry decisions", "Claims that have not been checked locally"],
@@ -262,8 +262,8 @@ export const businessFunctions: BusinessFunction[] = [
   {
     id: "executive",
     name: { en: "Leadership & executive reporting", zh: "管理層與行政報告" },
-    headline: { en: "What changed, why it changed, and what needs your decision.", zh: "改變了甚麼、為甚麼，以及哪些事需要你決定。" },
-    headlineAccent: { en: "what needs your decision.", zh: "哪些事需要你決定" },
+    headline: { en: "What changed, why it changed, and what needs your decision.", zh: "改變了甚麼、為甚麼，以及哪些事需要您決定。" },
+    headlineAccent: { en: "what needs your decision.", zh: "哪些事需要您決定" },
     owner: { en: "For CEOs, general managers and leadership teams", zh: "適合行政總裁、總經理及管理團隊" },
     summary: {
       en: "Leadership briefs from your own reports: what changed, why, and what needs a decision.",

@@ -6,7 +6,7 @@
 
 | Rule | Type | Pages | Example |
 | --- | --- | --- | --- |
-| 你 instead of 您 on the website (§6.2, review) | review | 97 | /zh-hans/about/asia-delivery: 1× — 在未有书面证据前，我们不会在此页公布市场数目、客户数目或区域数字；欢迎查询我们在你所在市场的相关经验。 市场拓展流程 → 与 FIMMICK 合作 如何开始 → |
+| 你 instead of 您 on the website (§6.2, review) | review | 12 | /zh-hans/insights: 6× — 么网页刊登了，但是在 Google 搜寻引擎却找不到？今天来了解为什么在它找不到你的新网站。 阅读 → 更多搜索与 AI 曝光内容 → CRM 与自动化 2026 |
 | 口語／粵語字 on the website (§6.2) | fix | 6 | /zh-hans/platform/intelligence: 3× — 属不同资料组合，不会合并成单一分数。 准备好的工作 已连结证据 「今年第二个水樽喺返工袋入面漏水。」 E-101 社交贴文 2026-09-02 负面 「就系因为 |
 | Mostly English on a Chinese page | review | 5 | /zh-hans/cookies: CJK share 0.06 — 首页 Cookie 政策 Cookie 政策 最后更新 : May 2026 此政策以英文发布，以下为英文原文。 1. What Are Cookies Coo |
 | Exclamation mark (§6.3) | fix | 3 | /en/insights: 4× — 2 Facebook︰有 Collaborative Ads 沒有自家網店也不怕！ 如果你依靠網上購物平台出售貨品，沒有零售商的 Facebook Pixel，怎 |

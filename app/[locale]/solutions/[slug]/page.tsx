@@ -160,7 +160,7 @@ export default async function SolutionPage({ params }: SlugParams) {
       ) : null}
       <EnquirySection
         locale={locale}
-        title={en ? `Discuss ${t(s.short, locale).toLowerCase()} for your team` : zh(`討論適合你團隊的${t(s.short, locale)}方案`, locale)}
+        title={en ? `Discuss ${t(s.short, locale).toLowerCase()} for your team` : zh(`討論適合您團隊的${t(s.short, locale)}方案`, locale)}
         body={t(s.startingScope, locale)}
         primary={{ label: t(ui.discussConfiguration, locale), to: contact }}
         secondary={{ label: t(ui.requestDemo, locale), to: paths.contact({ intent: "demo", solution: s.id }) }}

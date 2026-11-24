@@ -33,9 +33,9 @@ const meta: Record<AboutPage, { title: { en: string; zh: string }; headline: { e
   },
   "why-fimmick": {
     title: { en: "Why FIMMICK", zh: "為何選擇 FIMMICK" },
-    headline: { en: "Understand the work, design it with you, then hand it over.", zh: "理解工作，與你一同設計，然後把能力交給你。" },
-    accent: { en: "then hand it over.", zh: "然後把能力交給你" },
-    lead: { en: "A partner should understand the work, design it with you, run the first version and hand over capability. FIMMICK combines platform, transformation and specialist services to do that.", zh: "合作夥伴應該理解工作、與你一同設計、推行首個版本並移交能力。FIMMICK 結合平台、轉型及專業服務做到這一點。" },
+    headline: { en: "Understand the work, design it with you, then hand it over.", zh: "理解工作，與您一同設計，然後把能力交給您。" },
+    accent: { en: "then hand it over.", zh: "然後把能力交給您" },
+    lead: { en: "A partner should understand the work, design it with you, run the first version and hand over capability. FIMMICK combines platform, transformation and specialist services to do that.", zh: "合作夥伴應該理解工作、與您一同設計、推行首個版本並移交能力。FIMMICK 結合平台、轉型及專業服務做到這一點。" },
   },
   "asia-delivery": {
     title: { en: "Regional delivery", zh: "區域交付" },
@@ -147,7 +147,7 @@ function Body({ slug, locale }: { slug: AboutPage; locale: Locale }) {
               <p className="muted">{en ? "Workflows can prepare drafts in each language, but localisation is more than translation: tone, terms and claims are reviewed by people who know each market." : zh("流程可以準備各語言的草稿，但本地化不只是翻譯：語調、用詞及宣稱都由熟悉當地市場的人審閱。", locale)}</p>
             </div>
             <div className="stack">
-              <p className="distinction">{en ? "We do not publish market counts, client counts or regional figures on this page without documented evidence. Ask us about relevant experience in your market." : zh("在未有書面證據前，我們不會在此頁公布市場數目、客戶數目或區域數字；歡迎查詢我們在你所在市場的相關經驗。", locale)}</p>
+              <p className="distinction">{en ? "We do not publish market counts, client counts or regional figures on this page without documented evidence. Ask us about relevant experience in your market." : zh("在未有書面證據前，我們不會在此頁公布市場數目、客戶數目或區域數字；歡迎查詢我們在您所在市場的相關經驗。", locale)}</p>
               <p><Link className="text-link" href={href(locale, "/functions/expansion")}>{en ? "Market expansion workflows" : zh("市場拓展流程", locale)} →</Link></p>
             </div>
           </div>
