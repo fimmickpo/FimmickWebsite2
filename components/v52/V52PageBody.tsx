@@ -12,6 +12,7 @@ import type { TreeNode } from "@/lib/v52/pages/tree";
 import { ServiceDetail } from "@/components/v52/pages/ServiceDetail";
 import { CaseDetail } from "@/components/v52/pages/CaseDetail";
 import { ProductDetail } from "@/components/v52/pages/ProductDetail";
+import { DEMO_PRODUCTS, ProductPreview } from "@/components/v52/demos/ProductDemo";
 import { ContentTree } from "@/components/v52/pages/ContentTree";
 import { ScanLeadForm } from "@/components/v52/forms/ScanLeadForm";
 import { BookingForm } from "@/components/v52/forms/BookingForm";
@@ -46,6 +47,9 @@ function hasOwnBody(id: string, locale: Locale) {
   return Boolean(serviceDetail(id, locale) ?? caseDetail(id, locale) ?? v52PageTree(id, locale));
 }
 
+/** The /products hub: each card for a product with a walkthrough shows a small preview of it. */
+const productPreviews = (locale: Locale) => Object.fromEntries(DEMO_PRODUCTS.map((slug) => [`product-preview-${slug}`, <ProductPreview key={slug} id={slug} locale={locale} />]));
+
 function V52Body({ id, content: from, locale }: { id: string; content: Locale; locale: Locale }) {
   const service = serviceDetail(id, from);
   if (service) return <div><ServiceDetail content={service} locale={locale} /></div>;
@@ -58,6 +62,6 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
   const form = formPageDetail(id, from);
   if (form) return <div><ContentTree content={form} locale={locale} slots={{ "scan-form": <ScanLeadForm locale={locale} />, "booking-form": <BookingForm locale={locale} /> }} /></div>;
   const tree = solutionDetail(id, from) ?? legalDetail(id, from) ?? hubDetail(id, from);
-  if (tree) return <div className={id === "products" ? "v52-products" : undefined}><ContentTree content={tree} locale={locale} /></div>;
+  if (tree) return <div className={id === "products" ? "v52-products" : undefined}><ContentTree content={tree} locale={locale} slots={id === "products" ? productPreviews(locale) : undefined} /></div>;
   throw new Error(`V52PageBody: no typed content for "${id}" (${locale})`);
 }

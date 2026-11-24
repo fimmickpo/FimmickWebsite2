@@ -19,13 +19,38 @@ export const hasProductDemo = (id: string): id is DemoProduct => (DEMO_PRODUCTS 
  * is converted here and nothing per-locale ships to the browser); DemoPlayer only shows one at a time.
  * GEO has bespoke screens; the others are data (NEW_DEMO_SPECS_FOR_APPROVAL) drawn with the blocks below.
  */
-export function ProductDemo({ id, locale }: { id: string; locale: Locale }) {
-  if (!hasProductDemo(id)) return null;
+function demoParts(id: DemoProduct, locale: Locale) {
   const t = translator(locale);
   const copy = id === "geo" ? NEW_DEMO_COPY_FOR_APPROVAL.geo : NEW_DEMO_SPECS_FOR_APPROVAL[id];
   const screens = id === "geo" ? geoScreens(t) : NEW_DEMO_SPECS_FOR_APPROVAL[id].screens.map((blocks: readonly DemoBlock[], i: number) => (
     <div key={i} className={styles.pane}>{blocks.map((b, j) => <Block key={j} block={b} t={t} />)}</div>
   ));
+  return { t, copy, screens };
+}
+
+/**
+ * A small, static picture of the walkthrough's finished step, for the product's card on the /products hub.
+ * Decorative (the card's own title and text say what the product does), so it is hidden from assistive
+ * technology; it carries the same Sample / 示例 badge as the walkthrough.
+ */
+export function ProductPreview({ id, locale }: { id: string; locale: Locale }) {
+  if (!hasProductDemo(id)) return null;
+  const { t, copy, screens } = demoParts(id, locale);
+  return (
+    <div className={styles.preview} aria-hidden="true">
+      <div className={styles.bar}>
+        <span className={styles.dots}><i /><i /><i /></span>
+        <span className={styles.barTitle}>{t(copy.title)}</span>
+        <span className={styles.badge}>{t(DEMO_LABELS.sample)}</span>
+      </div>
+      <div className={styles.previewStage}>{screens[screens.length - 1]}</div>
+    </div>
+  );
+}
+
+export function ProductDemo({ id, locale }: { id: string; locale: Locale }) {
+  if (!hasProductDemo(id)) return null;
+  const { t, copy, screens } = demoParts(id, locale);
   const labels = {
     sample: t(DEMO_LABELS.sample),
     play: t(DEMO_LABELS.play),

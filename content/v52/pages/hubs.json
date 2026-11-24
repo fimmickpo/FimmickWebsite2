@@ -78,6 +78,9 @@
                         "cls": "pcard",
                         "c": [
                           {
+                            "slot": "product-preview-geo"
+                          },
+                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -128,6 +131,9 @@
                         "el": "article",
                         "cls": "pcard",
                         "c": [
+                          {
+                            "slot": "product-preview-ai-website"
+                          },
                           {
                             "el": "div",
                             "cls": "pcard-top",
@@ -370,6 +376,9 @@
                         "cls": "pcard",
                         "c": [
                           {
+                            "slot": "product-preview-social-listening"
+                          },
+                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -444,6 +453,9 @@
                         "cls": "pcard",
                         "c": [
                           {
+                            "slot": "product-preview-crm-ops"
+                          },
+                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -501,6 +513,9 @@
                         "el": "article",
                         "cls": "pcard",
                         "c": [
+                          {
+                            "slot": "product-preview-property-tools"
+                          },
                           {
                             "el": "div",
                             "cls": "pcard-top",
@@ -571,6 +586,9 @@
                         "el": "article",
                         "cls": "pcard pcard-hub",
                         "c": [
+                          {
+                            "slot": "product-preview-aip"
+                          },
                           {
                             "el": "p",
                             "cls": "hub-label",
@@ -879,6 +897,9 @@
                         "cls": "pcard",
                         "c": [
                           {
+                            "slot": "product-preview-geo"
+                          },
+                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -929,6 +950,9 @@
                         "el": "article",
                         "cls": "pcard",
                         "c": [
+                          {
+                            "slot": "product-preview-ai-website"
+                          },
                           {
                             "el": "div",
                             "cls": "pcard-top",
@@ -1171,6 +1195,9 @@
                         "cls": "pcard",
                         "c": [
                           {
+                            "slot": "product-preview-social-listening"
+                          },
+                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -1245,6 +1272,9 @@
                         "cls": "pcard",
                         "c": [
                           {
+                            "slot": "product-preview-crm-ops"
+                          },
+                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -1302,6 +1332,9 @@
                         "el": "article",
                         "cls": "pcard",
                         "c": [
+                          {
+                            "slot": "product-preview-property-tools"
+                          },
                           {
                             "el": "div",
                             "cls": "pcard-top",
@@ -1372,6 +1405,9 @@
                         "el": "article",
                         "cls": "pcard pcard-hub",
                         "c": [
+                          {
+                            "slot": "product-preview-aip"
+                          },
                           {
                             "el": "p",
                             "cls": "hub-label",
@@ -1680,6 +1716,9 @@
                         "cls": "pcard",
                         "c": [
                           {
+                            "slot": "product-preview-geo"
+                          },
+                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -1730,6 +1769,9 @@
                         "el": "article",
                         "cls": "pcard",
                         "c": [
+                          {
+                            "slot": "product-preview-ai-website"
+                          },
                           {
                             "el": "div",
                             "cls": "pcard-top",
@@ -1972,6 +2014,9 @@
                         "cls": "pcard",
                         "c": [
                           {
+                            "slot": "product-preview-social-listening"
+                          },
+                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -2042,6 +2087,9 @@
                         "cls": "pcard",
                         "c": [
                           {
+                            "slot": "product-preview-crm-ops"
+                          },
+                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -2092,6 +2140,9 @@
                         "el": "article",
                         "cls": "pcard",
                         "c": [
+                          {
+                            "slot": "product-preview-property-tools"
+                          },
                           {
                             "el": "div",
                             "cls": "pcard-top",
@@ -2162,6 +2213,9 @@
                         "el": "article",
                         "cls": "pcard pcard-hub",
                         "c": [
+                          {
+                            "slot": "product-preview-aip"
+                          },
                           {
                             "el": "p",
                             "cls": "hub-label"
