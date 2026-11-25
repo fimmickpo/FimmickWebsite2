@@ -1598,6 +1598,9 @@
         ]
       },
       {
+        "slot": "proof"
+      },
+      {
         "el": "section",
         "cls": "partners",
         "c": [
@@ -3352,6 +3355,9 @@
         ]
       },
       {
+        "slot": "proof"
+      },
+      {
         "el": "section",
         "cls": "partners",
         "c": [
@@ -4782,6 +4788,9 @@
             ]
           }
         ]
+      },
+      {
+        "slot": "proof"
       },
       {
         "el": "section",
