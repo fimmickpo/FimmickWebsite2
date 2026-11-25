@@ -10,6 +10,7 @@
  */
 import { locales, type Locale } from "@/lib/i18n";
 import { isLimited } from "@/lib/rate-limit";
+import { sendAutoReply } from "@/lib/auto-reply";
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -103,7 +104,15 @@ export function createLeadHandler<T extends { locale: Locale }>(form: LeadForm<T
       userAgent: request.headers.get("user-agent")?.slice(0, 200) ?? "",
       ...parsed.lead,
     });
-    if (outcome === "sent") return respond(request, locale, 200, { ok: true });
+    if (outcome === "sent") {
+      // The acknowledgement email (lib/auto-reply.ts), only for a delivered request and only when configured.
+      const email = (parsed.lead as { email?: unknown }).email;
+      if (typeof email === "string") {
+        const reply = await sendAutoReply(email, parsed.lead.locale);
+        if (reply === "failed") console.error(`${form.log}: the acknowledgement email was not accepted`);
+      }
+      return respond(request, locale, 200, { ok: true });
+    }
     if (outcome === "unconfigured") console.error(`${form.log}: LEAD_WEBHOOK_URL is not set; the request was not delivered`);
     else console.error(`${form.log}: lead webhook did not accept the request`);
     return respond(request, locale, outcome === "unconfigured" ? 503 : 502, { ok: false, error: outcome });
