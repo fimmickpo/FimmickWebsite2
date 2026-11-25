@@ -85,8 +85,16 @@ export function publicPages(): PublicPage[] {
 }
 
 /** Locale URLs the build emits. The raw 404 gate uses the same set, so a real page is not treated as unknown. */
+/**
+ * Draft pages: built and served (so the team can review them at their URL) but noindex, outside the
+ * sitemap and publicPages, and linked from nowhere. Each sets robots noindex itself. Remove a path here
+ * when the page is published through publicPages.
+ */
+export const DRAFT_PATHS = ["/geo/methodology"] as const;
+
 export function knownLocalePaths(): string[] {
   const routes = new Set<string>();
+  for (const path of DRAFT_PATHS) for (const locale of locales) routes.add(`/${locale}${path}`);
   for (const page of publicPages()) {
     for (const locale of page.locales) {
       const suffix = page.path === "/" ? "" : page.path;

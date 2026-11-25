@@ -57,6 +57,11 @@
       "/zh-hans/products/whatsapp-aigc",
       "/zh-hant/products/whatsapp-aigc"
     ],
+    "drafts": [
+      "/en/geo/methodology",
+      "/zh-hans/geo/methodology",
+      "/zh-hant/geo/methodology"
+    ],
     "unclassified": []
   },
   "routes": [
@@ -143,6 +148,7 @@
     "/en/functions/growth",
     "/en/functions/hr",
     "/en/functions/operations",
+    "/en/geo/methodology",
     "/en/growth",
     "/en/how-to-start",
     "/en/industries",
@@ -442,6 +448,7 @@
     "/zh-hans/functions/growth",
     "/zh-hans/functions/hr",
     "/zh-hans/functions/operations",
+    "/zh-hans/geo/methodology",
     "/zh-hans/growth",
     "/zh-hans/how-to-start",
     "/zh-hans/industries",
@@ -984,6 +991,7 @@
     "/zh-hant/functions/growth",
     "/zh-hant/functions/hr",
     "/zh-hant/functions/operations",
+    "/zh-hant/geo/methodology",
     "/zh-hant/growth",
     "/zh-hant/how-to-start",
     "/zh-hant/industries",
