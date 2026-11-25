@@ -2,6 +2,7 @@ import { stripLocale, type Locale } from "@/lib/i18n";
 import { chromeAria, localeSwitchCodes, localeSwitchHref, localeSwitchLang, localeSwitchShort } from "@/lib/v52/locale-switch";
 import { chromeContent } from "@/lib/v52/pages/chrome";
 import { ContentTree } from "@/components/v52/pages/ContentTree";
+import { CookieSettingsLink } from "@/components/analytics/Gtm";
 
 /**
  * The v5.2 chrome as components (R9). The header (with the mobile menu and sticky bar) and the footer
@@ -21,7 +22,7 @@ export function LocaleChrome({ pathname, locale }: { pathname: string; locale: L
 export function LocaleFooter({ locale }: { locale: Locale }) {
   return (
     <div className="v52-chrome">
-      <ContentTree content={chromeContent(locale).footer} locale={locale} />
+      <ContentTree content={chromeContent(locale).footer} locale={locale} slots={{ "cookie-settings": <CookieSettingsLink locale={locale} /> }} />
     </div>
   );
 }

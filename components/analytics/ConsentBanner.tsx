@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { bannerNeeded, choiceCookie, type ConsentChoice } from "@/lib/analytics/consent.mjs";
+import { CONSENT_SETTINGS_HASH, bannerNeeded, choiceCookie, type ConsentChoice } from "@/lib/analytics/consent.mjs";
 import type { ConsentCopy } from "@/lib/analytics/consent-copy";
 import styles from "./ConsentBanner.module.css";
 
@@ -10,9 +10,6 @@ declare global {
     gtag?: (...args: unknown[]) => void;
   }
 }
-
-/** Link to this hash (e.g. from the cookie policy) to reopen the banner and change the choice. */
-export const CONSENT_SETTINGS_HASH = "#cookie-settings";
 
 /**
  * Asks visitors whose region requires it (the proxy's fm_cr cookie) to allow or decline analytics.

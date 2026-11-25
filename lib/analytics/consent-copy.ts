@@ -16,6 +16,8 @@ export const NEW_CONSENT_COPY_FOR_APPROVAL = {
   policy: { en: "Cookie policy", "zh-hant": "Cookie 政策", "zh-hans": "Cookie 政策" },
   allow: { en: "Allow analytics", "zh-hant": "允許分析", "zh-hans": "允许分析" },
   decline: { en: "Decline", "zh-hant": "拒絕", "zh-hans": "拒绝" },
+  // The footer link that reopens the banner (any visitor, wherever analytics runs).
+  settings: { en: "Cookie settings", "zh-hant": "Cookie 設定", "zh-hans": "Cookie 设定" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type ConsentCopy = { label: string; text: string; policy: string; allow: string; decline: string };

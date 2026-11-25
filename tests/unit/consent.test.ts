@@ -91,4 +91,11 @@ describe("analytics consent by region (decided 23 Nov 2026)", () => {
       for (const text of Object.values(byLocale)) expect(text, key).not.toMatch(/[!！]/);
     }
   });
+
+  it("names one hash for reopening the banner, and labels the footer link in every language", async () => {
+    const { CONSENT_SETTINGS_HASH } = await import("@/lib/analytics/consent.mjs");
+    const { NEW_CONSENT_COPY_FOR_APPROVAL } = await import("@/lib/analytics/consent-copy");
+    expect(CONSENT_SETTINGS_HASH).toBe("#cookie-settings");
+    expect(NEW_CONSENT_COPY_FOR_APPROVAL.settings).toEqual({ en: "Cookie settings", "zh-hant": "Cookie 設定", "zh-hans": "Cookie 设定" });
+  });
 });

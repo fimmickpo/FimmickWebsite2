@@ -2208,6 +2208,9 @@
                     ]
                   },
                   {
+                    "slot": "cookie-settings"
+                  },
+                  {
                     "el": "span",
                     "cls": "copy",
                     "c": [
@@ -4485,6 +4488,9 @@
                     ]
                   },
                   {
+                    "slot": "cookie-settings"
+                  },
+                  {
                     "el": "span",
                     "cls": "copy",
                     "c": [
@@ -6760,6 +6766,9 @@
                     "c": [
                       "Cookie 政策"
                     ]
+                  },
+                  {
+                    "slot": "cookie-settings"
                   },
                   {
                     "el": "span",
