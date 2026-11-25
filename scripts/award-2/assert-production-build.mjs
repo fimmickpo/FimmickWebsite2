@@ -7,12 +7,14 @@
  *   SITE_ENV=production npx next build && node scripts/award-2/assert-production-build.mjs
  *
  * Checks: robots.txt allows crawling (`User-Agent: *`, `Allow: /`, `Disallow: /api/`); no prerendered
- * page carries a noindex robots meta (404 and error pages excepted); no header rule sends
+ * page carries a noindex robots meta (404 and error pages excepted), except the draft pages in
+ * lib/draft-paths.mjs, which must carry it (a draft that lost its noindex fails too); no header rule sends
  * X-Robots-Tag; /en, /zh-hant and /zh-hans carry self-canonicals on https://www.fimmick.com.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { DRAFT_PATHS } from "../../lib/draft-paths.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const app = path.join(root, ".next", "server", "app");
@@ -47,7 +49,11 @@ const walk = (dir) => {
       pages++;
       const html = fs.readFileSync(full, "utf8");
       const robotsMeta = html.match(/<meta name="robots" content="([^"]*)"/);
-      if (robotsMeta && /noindex/i.test(robotsMeta[1])) fail(`noindex in ${path.relative(app, full)}`);
+      const noindex = Boolean(robotsMeta && /noindex/i.test(robotsMeta[1]));
+      const rel = path.relative(app, full).split(path.sep).join("/");
+      const draft = DRAFT_PATHS.some((p) => ["en", "zh-hant", "zh-hans"].some((l) => rel === `${l}${p}.html`));
+      if (draft && !noindex) fail(`draft page without noindex: ${rel}`);
+      if (!draft && noindex) fail(`noindex in ${rel}`);
     }
   }
 };
