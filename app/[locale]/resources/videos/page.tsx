@@ -5,7 +5,7 @@ import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { explainerVideo } from "@/content/resources";
-import { explainerMedia, explainerScenes } from "@/content/media";
+import { explainerFilm, explainerMedia, explainerScenes } from "@/content/media";
 import { PageHero } from "@/components/ui";
 import { EnquirySection } from "@/components/blocks";
 import { ExplainerPlayer } from "@/components/media/ExplainerPlayer";
@@ -38,7 +38,7 @@ export default async function VideosPage({ params }: LocaleParams) {
           "@type": "VideoObject",
           name: t(explainerVideo.title, locale),
           description: t(explainerVideo.summary, locale),
-          thumbnailUrl: `${canonicalOrigin}${explainerMedia.poster}`,
+          thumbnailUrl: `${canonicalOrigin}${explainerMedia.poster[explainerFilm(locale)]}`,
           uploadDate: explainerVideo.published,
           duration: `PT${explainerMedia.durationSeconds}S`,
           contentUrl: `${canonicalOrigin}${explainerMedia.sources[en ? "en" : "zh-hant"].mp4}`,
@@ -75,7 +75,7 @@ export default async function VideosPage({ params }: LocaleParams) {
           </aside>
         </div>
       </section>
-      <EnquirySection locale={locale} title={en ? "See the workflow with your own content" : zh("以你自己的內容了解流程", locale)} primary={{ label: en ? "Book a 20-minute call" : zh("預約 20 分鐘諮詢", locale), to: paths.contact({ intent: "demo", resource: "fimmick-aip-explainer" }) }} />
+      <EnquirySection locale={locale} title={en ? "See the workflow with your own content" : zh("以您自己的內容了解流程", locale)} primary={{ label: en ? "Book a 20-minute call" : zh("預約 20 分鐘諮詢", locale), to: paths.contact({ intent: "demo", resource: "fimmick-aip-explainer" }) }} />
     </>
   );
 }

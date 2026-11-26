@@ -29,7 +29,7 @@ export default async function IndustriesPage({ params }: LocaleParams) {
   return (
     <Shell locale={locale} pathname={localePath(locale, "industries")}>
     <>
-      <PageHero locale={locale} crumbs={[{ label: t(copy.title, locale) }]} eyebrow={t(copy.title, locale)} title={en ? "One set of products, configured for your sector." : zh("同一套產品，按你的行業配置。", locale)} accent={en ? "configured for your sector." : zh("按你的行業配置", locale)} lead={t(copy.lead, locale)} />
+      <PageHero locale={locale} crumbs={[{ label: t(copy.title, locale) }]} eyebrow={t(copy.title, locale)} title={en ? "One set of products, configured for your sector." : zh("同一套產品，按您的行業配置。", locale)} accent={en ? "configured for your sector." : zh("按您的行業配置", locale)} lead={t(copy.lead, locale)} />
       <section className="section">
         <div className="container">
           <div className="grid grid-4">
@@ -60,7 +60,7 @@ export default async function IndustriesPage({ params }: LocaleParams) {
           <IndustryMatrix locale={locale} />
         </div>
       </section>
-      <EnquirySection locale={locale} title={en ? "Discuss your sector’s workflow" : zh("討論你所屬行業的流程", locale)} primary={{ label: t(ui.discussScope, locale), to: "/contact?intent=configuration" }} />
+      <EnquirySection locale={locale} title={en ? "Discuss your sector’s workflow" : zh("討論您所屬行業的流程", locale)} primary={{ label: t(ui.discussScope, locale), to: "/contact?intent=configuration" }} />
     </>
     </Shell>
   );

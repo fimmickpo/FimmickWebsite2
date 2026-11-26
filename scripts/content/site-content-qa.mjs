@@ -54,7 +54,12 @@ export function brokenLinks(html, known) {
   for (const m of main.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     const href = m[1];
     if (!/^\/(?:en|zh-hant|zh-hans)(?:\/|$)/.test(href)) continue;
-    const path = href.split(/[?#]/)[0].replace(/\/$/, "") || "/";
+    let path = href.split(/[?#]/)[0].replace(/\/$/, "") || "/";
+    try {
+      path = decodeURIComponent(path); // /category/Career%20Tips is the page /category/Career Tips
+    } catch {
+      // A malformed escape: compare as written.
+    }
     if (!known.has(path)) bad.add(href);
   }
   return [...bad];

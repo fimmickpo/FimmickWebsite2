@@ -27,7 +27,7 @@ const copy = {
 const faqs = [
   { q: { en: "Do we have to buy all six workstreams?", zh: "我們需要購買全部六個工作範疇嗎？" }, a: { en: "No. They form a programme framework. Most organisations begin with one — often a readiness assessment or a single workflow design.", zh: "不需要。六個範疇組成一個計劃框架，大部分機構只由其中一個開始，通常是準備度評估或單一流程設計。" } },
   { q: { en: "Is the readiness assessment a score?", zh: "準備度評估是一個分數嗎？" }, a: { en: "It is an evidence-based view of what can move now, what needs preparation and what should wait. We do not publish a generic maturity score.", zh: "它以證據說明哪些可立即推進、哪些需要準備、哪些應暫緩；我們不會給出籠統的成熟度分數。" } },
-  { q: { en: "Can FIMMICK also build what the roadmap recommends?", zh: "FIMMICK 可以執行路線圖的建議嗎？" }, a: { en: "Yes, through FIMMICK AI Platform products and specialist services — but delivery is scoped separately and you are free to use other providers.", zh: "可以，透過 FIMMICK AI Platform 產品及專業服務執行；但執行工作會另行界定範圍，你亦可選用其他供應商。" } },
+  { q: { en: "Can FIMMICK also build what the roadmap recommends?", zh: "FIMMICK 可以執行路線圖的建議嗎？" }, a: { en: "Yes, through FIMMICK AI Platform products and specialist services — but delivery is scoped separately and you are free to use other providers.", zh: "可以，透過 FIMMICK AI Platform 產品及專業服務執行；但執行工作會另行界定範圍，您亦可選用其他供應商。" } },
   { q: { en: "How long does it take?", zh: "需要多長時間？" }, a: { en: "Timing depends on scope and is agreed before starting. Any timeline shown on this site is an illustrative example, not a commitment.", zh: "時間視乎範圍，會在開始前議定。本網站所示的任何時間表均為示例，並非承諾。" } },
 ];
 
@@ -74,7 +74,7 @@ export default async function TransformationPage({ params }: LocaleParams) {
                 <span className="number-tag">{w.code}</span>
                 <h3>{t(w.name, locale)}</h3>
                 <p className="muted">{t(w.leadershipQuestion, locale)}</p>
-                <p className="small"><strong>{en ? "You receive: " : zh("你會得到：", locale)}</strong>{t(w.artifactLabel, locale)} — {w.deliverables.map((d) => t(d.title, locale)).join(", ")}</p>
+                <p className="small"><strong>{en ? "You receive: " : zh("您會得到：", locale)}</strong>{t(w.artifactLabel, locale)} — {w.deliverables.map((d) => t(d.title, locale)).join(", ")}</p>
                 <span className="card-foot">{t(ui.seeWorkstream, locale)} →</span>
               </Link>
             ))}
@@ -83,7 +83,7 @@ export default async function TransformationPage({ params }: LocaleParams) {
       </section>
       <section className="section section--surface">
         <div className="container">
-          <SectionHead eyebrow={en ? "Where are you now?" : zh("你現在處於哪個階段？", locale)} title={en ? "Pick the statement closest to your situation" : zh("選出最接近你情況的描述", locale)} lead={en ? "An indicative starting point for a conversation — not a diagnosis or a maturity score." : zh("作為傾談起點的參考，並非診斷或成熟度分數。", locale)} />
+          <SectionHead eyebrow={en ? "Where are you now?" : zh("您現在處於哪個階段？", locale)} title={en ? "Pick the statement closest to your situation" : zh("選出最接近您情況的描述", locale)} lead={en ? "An indicative starting point for a conversation — not a diagnosis or a maturity score." : zh("作為傾談起點的參考，並非診斷或成熟度分數。", locale)} />
           <div className="grid grid-2">
             {readinessTopics.map((r) => {
               const w = workstreamById(r.suggests);
@@ -136,7 +136,7 @@ export default async function TransformationPage({ params }: LocaleParams) {
           <Faq items={faqs} locale={locale} />
         </div>
       </section>
-      <EnquirySection locale={locale} title={en ? "Discuss where AI should change your work" : zh("討論 AI 應在哪裏改變你的工作", locale)} primary={{ label: en ? "Discuss a transformation scope" : zh("討論轉型範圍", locale), to: paths.contact({ intent: "transformation" }) }} secondary={{ label: en ? "Request a workshop" : zh("申請工作坊", locale), to: paths.contact({ intent: "workshop" }) }} />
+      <EnquirySection locale={locale} title={en ? "Discuss where AI should change your work" : zh("討論 AI 應在哪裏改變您的工作", locale)} primary={{ label: en ? "Discuss a transformation scope" : zh("討論轉型範圍", locale), to: paths.contact({ intent: "transformation" }) }} secondary={{ label: en ? "Request a workshop" : zh("申請工作坊", locale), to: paths.contact({ intent: "workshop" }) }} />
     </>
     </Shell>
   );

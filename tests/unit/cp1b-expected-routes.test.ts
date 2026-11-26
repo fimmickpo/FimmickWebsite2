@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { products } from "@/content/products";
 import { locales } from "@/lib/i18n";
-import { knownLocalePaths, publicPages } from "@/lib/pages";
+import { DRAFT_PATHS, knownLocalePaths, publicPages } from "@/lib/pages";
 import { articleIndex, hasEnglish, knowledgePageCount, legacyEvents } from "@/lib/resources";
 import { paths } from "@/lib/routes";
 
@@ -30,11 +30,14 @@ export function explicitRouteDelta(routes: string[]) {
   const zhHansKnowledgeFallback = extra.filter((route) => route.startsWith("/zh-hans/knowledge-hub/"));
   const zhHantEnglishWithoutHantRecord = extra.filter((route) => route.startsWith("/zh-hant/knowledge-hub/"));
   const unpromotedProducts = extra.filter((route) => route.includes("/products/"));
-  const named = new Set([...zhHansKnowledgeFallback, ...zhHantEnglishWithoutHantRecord, ...unpromotedProducts]);
+  // Served for review but noindex and outside the sitemap (lib/pages DRAFT_PATHS).
+  const drafts = extra.filter((route) => (DRAFT_PATHS as readonly string[]).some((path) => route.endsWith(path)));
+  const named = new Set([...zhHansKnowledgeFallback, ...zhHantEnglishWithoutHantRecord, ...unpromotedProducts, ...drafts]);
   return {
     zhHansKnowledgeFallback,
     zhHantEnglishWithoutHantRecord,
     unpromotedProducts,
+    drafts,
     unclassified: extra.filter((route) => !named.has(route)),
   };
 }
@@ -48,6 +51,7 @@ describe("CP1b expected routes", () => {
     expect(delta.unclassified).toEqual([]);
     expect(delta.zhHansKnowledgeFallback).toEqual(articleIndex.filter((article) => !article.locales["zh-hans"]).map((article) => `/zh-hans/knowledge-hub/${article.slug}`).sort());
     expect(delta.zhHantEnglishWithoutHantRecord).toEqual(articleIndex.filter((article) => hasEnglish(article) && !article.locales["zh-hant"]).map((article) => `/zh-hant/knowledge-hub/${article.slug}`).sort());
+    expect(delta.drafts).toEqual(DRAFT_PATHS.flatMap((path) => locales.map((locale) => `/${locale}${path}`)).sort());
     expect(delta.unpromotedProducts).toEqual(products.filter((product) => product.promoted === false).flatMap((product) => locales.map((locale) => `/${locale}${paths.product(product.id)}`)).sort());
     if (process.env.CP1B_WRITE_ROUTES === "1") {
       writeFileSync(fixturePath, `${JSON.stringify({

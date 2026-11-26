@@ -11,6 +11,7 @@ import { capabilities } from "@/content/platform-pages";
 import { knowledgeCategories } from "@/app/[locale]/knowledge-hub/categories";
 import { articleIndex, articleLocales, hasEnglish, knowledgePageCount, legacyEvents } from "./resources";
 import { locales, type LegacyLocale } from "./i18n";
+import { DRAFT_PATHS } from "./draft-paths.mjs";
 import { paths } from "./routes";
 
 /** Release date of the rebuilt pages (genuine modification date for sitemaps). */
@@ -85,8 +86,12 @@ export function publicPages(): PublicPage[] {
 }
 
 /** Locale URLs the build emits. The raw 404 gate uses the same set, so a real page is not treated as unknown. */
+/** Draft pages (lib/draft-paths.mjs): served for review, noindex, outside the sitemap and publicPages. */
+export { DRAFT_PATHS };
+
 export function knownLocalePaths(): string[] {
   const routes = new Set<string>();
+  for (const path of DRAFT_PATHS) for (const locale of locales) routes.add(`/${locale}${path}`);
   for (const page of publicPages()) {
     for (const locale of page.locales) {
       const suffix = page.path === "/" ? "" : page.path;

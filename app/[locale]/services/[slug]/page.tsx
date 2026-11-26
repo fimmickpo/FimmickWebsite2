@@ -85,7 +85,7 @@ export default async function ServicePage({ params }: SlugParams) {
               <dl className="stack small" style={{ margin: 0 }}>
                 <div><dt style={{ fontWeight: 800, color: "var(--magenta-ink)" }}>{en ? "Role of AI" : zh("AI 的角色", locale)}</dt><dd style={{ margin: 0 }}>{t(s.aiRole, locale)}</dd></div>
                 <div><dt style={{ fontWeight: 800, color: "var(--ink)" }}>{en ? "FIMMICK specialists" : zh("FIMMICK 專家", locale)}</dt><dd style={{ margin: 0 }}>{t(s.specialistRole, locale)}</dd></div>
-                <div><dt style={{ fontWeight: 800, color: "var(--lime-ink)" }}>{en ? "Your review responsibility" : zh("你的審閱責任", locale)}</dt><dd style={{ margin: 0 }}>{t(s.reviewResponsibility, locale)}</dd></div>
+                <div><dt style={{ fontWeight: 800, color: "var(--lime-ink)" }}>{en ? "Your review responsibility" : zh("您的審閱責任", locale)}</dt><dd style={{ margin: 0 }}>{t(s.reviewResponsibility, locale)}</dd></div>
               </dl>
             </div>
           </div>

@@ -47,7 +47,7 @@ export default async function IndustryPage({ params }: SlugParams) {
         title={t(i.output, locale)}
         accent={i.headlineAccent ? t(i.headlineAccent, locale) : undefined}
         lead={t(i.problem, locale)}
-        actions={<LinkButton to={href(locale, contact)} variant="accent">{en ? "Discuss your workflow" : zh("討論你的流程", locale)}</LinkButton>}
+        actions={<LinkButton to={href(locale, contact)} variant="accent">{en ? "Discuss your workflow" : zh("討論您的流程", locale)}</LinkButton>}
         aside={
           <div className="io-card io-card--out">
             <h2 style={{ fontSize: "1rem", marginBottom: 8 }}>{t(ui.startingScope, locale)}</h2>
@@ -63,7 +63,7 @@ export default async function IndustryPage({ params }: SlugParams) {
               <li key={step.step.en} data-human={!!step.human}>
                 <strong>{t(step.step, locale)}</strong>
                 <p>{t(step.copy, locale)}</p>
-                <span className="who">{step.human ? (en ? "Your team decides" : zh("由你的團隊決定", locale)) : step.product && isPromotedProduct(step.product) ? productById(step.product).name : ""}</span>
+                <span className="who">{step.human ? (en ? "Your team decides" : zh("由您的團隊決定", locale)) : step.product && isPromotedProduct(step.product) ? productById(step.product).name : ""}</span>
               </li>
             ))}
           </ol>
@@ -114,7 +114,7 @@ export default async function IndustryPage({ params }: SlugParams) {
           </div>
         </section>
       ) : null}
-      <EnquirySection locale={locale} title={en ? `Discuss ${t(i.name, locale)} workflows` : zh(`討論${t(i.name, locale)}流程`, locale)} body={t(i.startingScope, locale)} primary={{ label: en ? "Discuss your workflow" : zh("討論你的流程", locale), to: contact }} secondary={{ label: en ? "All industries" : zh("全部行業", locale), to: "/industries" }} />
+      <EnquirySection locale={locale} title={en ? `Discuss ${t(i.name, locale)} workflows` : zh(`討論${t(i.name, locale)}流程`, locale)} body={t(i.startingScope, locale)} primary={{ label: en ? "Discuss your workflow" : zh("討論您的流程", locale), to: contact }} secondary={{ label: en ? "All industries" : zh("全部行業", locale), to: "/industries" }} />
     </>
   );
 }

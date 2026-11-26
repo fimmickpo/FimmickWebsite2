@@ -8,7 +8,7 @@ test("inner-page headlines carry the editorial accent", async ({ page }) => {
   await page.goto("/en/industries");
   await expect(page.locator("h1 em.accent")).toHaveText("configured for your sector.");
   await page.goto("/zh-hant/industries");
-  await expect(page.locator("h1 em.accent")).toHaveText("按你的行業配置");
+  await expect(page.locator("h1 em.accent")).toHaveText("按您的行業配置");
 });
 
 test("the hero states the idea in each language", async ({ page }) => {

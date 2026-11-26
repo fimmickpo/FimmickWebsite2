@@ -46,7 +46,7 @@ export const methodSteps: { title: L; copy: L }[] = [
 
 export const whyFimmick: { title: L; copy: L }[] = [
   { title: { en: "Operating experience", zh: "營運經驗" }, copy: { en: "Years of running campaigns, content, CRM and reporting for brands in Hong Kong and the region — the work AI now has to fit into.", zh: "多年來為香港及區內品牌處理宣傳、內容、CRM 及報告——正是 AI 如今需要融入的工作。" } },
-  { title: { en: "Platform and services together", zh: "平台與服務兼備" }, copy: { en: "Products for defined jobs, plus transformation and specialist services when you need people as well as software.", zh: "既有針對明確工作的產品，亦在你需要人手支援時提供轉型及專業服務。" } },
+  { title: { en: "Platform and services together", zh: "平台與服務兼備" }, copy: { en: "Products for defined jobs, plus transformation and specialist services when you need people as well as software.", zh: "既有針對明確工作的產品，亦在您需要人手支援時提供轉型及專業服務。" } },
   { title: { en: "We use what we build", zh: "我們親身使用所建立的工具" }, copy: { en: "FIMMICK redesigned its own recurring work first, so the approach is tested on real delivery.", zh: "FIMMICK 先改造自身的經常性工作，方法經過真實交付的考驗。" } },
   { title: { en: "A built ecosystem", zh: "自建的生態系統" }, copy: { en: "Creator, community, travel and heritage ventures give practical knowledge of audiences and operations.", zh: "創作者、社群、旅遊及文化傳承項目，帶來對受眾及營運的實際了解。" } },
 ];

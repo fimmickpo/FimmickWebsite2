@@ -69,7 +69,7 @@ export default async function EventsPage({ params }: LocaleParams) {
           )}
         </div>
       </section>
-      <EnquirySection locale={locale} title={en ? "Bring a session to your team" : zh("為你的團隊安排一節", locale)} body={en ? "Requests are confirmed by our team; submitting one is not a booking." : zh("申請會由我們的團隊確認；提交申請並不等於已預約。", locale)} primary={{ label: en ? "Request a workshop" : zh("申請工作坊", locale), to: "/contact?intent=workshop" }} />
+      <EnquirySection locale={locale} title={en ? "Bring a session to your team" : zh("為您的團隊安排一節", locale)} body={en ? "Requests are confirmed by our team; submitting one is not a booking." : zh("申請會由我們的團隊確認；提交申請並不等於已預約。", locale)} primary={{ label: en ? "Request a workshop" : zh("申請工作坊", locale), to: "/contact?intent=workshop" }} />
     </>
     </Shell>
   );

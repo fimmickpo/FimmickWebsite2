@@ -12,7 +12,7 @@ const copy = {
   headline: { en: "Each connection is scoped to a workflow and approved by the system owner.", zh: "每項串接按流程界定，並由系統負責人批准。" },
   accent: { en: "approved by the system owner.", zh: "由系統負責人批准" },
   title: { en: "Integrations", zh: "系統串接" },
-  lead: { en: "Connections are configured per workflow, tested with you and approved by the system owner. Where a connection is not in place, the output is a labelled export.", zh: "系統串接按流程設定，與你一同測試，並由系統負責人批准。未有串接時，輸出會以已標示的匯出檔提供。" },
+  lead: { en: "Connections are configured per workflow, tested with you and approved by the system owner. Where a connection is not in place, the output is a labelled export.", zh: "系統串接按流程設定，與您一同測試，並由系統負責人批准。未有串接時，輸出會以已標示的匯出檔提供。" },
 };
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
@@ -70,7 +70,7 @@ export default async function IntegrationsPage({ params }: LocaleParams) {
           <ServiceCards locale={locale} ids={["data-hub", "workflow-automation", "crm-sales"]} />
         </div>
       </section>
-      <EnquirySection locale={locale} title={en ? "Check whether your systems can connect" : zh("確認你的系統能否串接", locale)} primary={{ label: en ? "Discuss deployment support" : zh("討論部署支援", locale), to: "/contact?intent=deployment" }} />
+      <EnquirySection locale={locale} title={en ? "Check whether your systems can connect" : zh("確認您的系統能否串接", locale)} primary={{ label: en ? "Discuss deployment support" : zh("討論部署支援", locale), to: "/contact?intent=deployment" }} />
     </>
   );
 }

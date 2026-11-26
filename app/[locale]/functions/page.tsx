@@ -14,7 +14,7 @@ const copy = {
   title: { en: "Workflows by business function", zh: "按業務職能劃分的流程" },
   lead: {
     en: "The same platform, organised around the teams that use it. For each function: the recurring work AI can prepare, what your people still decide, and where to start.",
-    zh: "同一個平台，按使用它的團隊來組織。每個職能都列明 AI 可以準備的重複工作、仍由你的團隊決定的事項，以及如何開始。",
+    zh: "同一個平台，按使用它的團隊來組織。每個職能都列明 AI 可以準備的重複工作、仍由您的團隊決定的事項，以及如何開始。",
   },
 };
 
@@ -70,7 +70,7 @@ export default async function FunctionsHub({ params }: LocaleParams) {
             <p className="muted">
               {en
                 ? "Earlier versions of this website described AI as a workforce. We now describe exactly what a workflow prepares and who decides, because that is what you are buying and what your team will run."
-                : zh("本網站較早的版本把 AI 形容為「員工」。現在我們會清楚說明每個流程準備甚麼、由誰決定，因為這才是你實際購買、團隊實際運作的內容。", locale)}
+                : zh("本網站較早的版本把 AI 形容為「員工」。現在我們會清楚說明每個流程準備甚麼、由誰決定，因為這才是您實際購買、團隊實際運作的內容。", locale)}
             </p>
           </div>
           <ul className="check-list">

@@ -94,7 +94,7 @@ export default async function ArchitecturePage({ params }: LocaleParams) {
       </section>
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow={en ? "Connections and data" : zh("串接及資料", locale)} title={en ? "Your systems stay the source of truth" : zh("你的系統仍是唯一可信來源", locale)} />
+          <SectionHead eyebrow={en ? "Connections and data" : zh("串接及資料", locale)} title={en ? "Your systems stay the source of truth" : zh("您的系統仍是唯一可信來源", locale)} />
           <div className="grid grid-2">
             {integrationNotes.map((n) => (
               <div key={n.title.en} className="io-card">
@@ -123,7 +123,7 @@ export default async function ArchitecturePage({ params }: LocaleParams) {
           </div>
         </div>
       </section>
-      <EnquirySection locale={locale} title={en ? "Map your systems to the four layers" : zh("把你的系統對應到四個層面", locale)} body={en ? "We start with the sources and outputs you already have, then decide which connections are worth building." : zh("我們會由你現有的來源及輸出開始，再決定哪些串接值得建立。", locale)} primary={{ label: t(ui.discussConfiguration, locale), to: paths.contact({ intent: "configuration" }) }} secondary={{ label: en ? "Platform overview" : zh("平台概覽", locale), to: "/platform" }} />
+      <EnquirySection locale={locale} title={en ? "Map your systems to the four layers" : zh("把您的系統對應到四個層面", locale)} body={en ? "We start with the sources and outputs you already have, then decide which connections are worth building." : zh("我們會由您現有的來源及輸出開始，再決定哪些串接值得建立。", locale)} primary={{ label: t(ui.discussConfiguration, locale), to: paths.contact({ intent: "configuration" }) }} secondary={{ label: en ? "Platform overview" : zh("平台概覽", locale), to: "/platform" }} />
     </>
   );
 }

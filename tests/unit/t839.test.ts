@@ -377,6 +377,18 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
     expect(slots).toBeGreaterThanOrEqual(46);
   });
 
+  it("loads the first photograph of each page eagerly, with high priority (its largest paint)", () => {
+    for (const [locale, id] of [["en", "services"], ["zh-hant", "solutions"], ["zh-hans", "solutions/management"], ["en", "solutions/property"]] as const) {
+      const html = publishedMain(locale, id);
+      const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).filter((tag) => tag.includes("/media/photography/"));
+      const first = imgs.filter((tag) => /fetchpriority="high"/i.test(tag));
+      expect(first, `${locale} ${id}`).toHaveLength(1);
+      expect(first[0]).toBe(imgs[0]);
+      expect(first[0]).not.toContain('loading="lazy"');
+      expect(imgs.slice(1).every((tag) => tag.includes('loading="lazy"'))).toBe(true);
+    }
+  });
+
   it("lists the five kept service links in each locale footer, with locale hrefs and no Knowledge Hub", () => {
     const kept = [
       ["/services/digitalmarketing", "01", "Digital Marketing"],

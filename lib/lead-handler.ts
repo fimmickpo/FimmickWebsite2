@@ -9,22 +9,12 @@
  * request is never reported as sent when it went nowhere. robots.txt already disallows /api/.
  */
 import { locales, type Locale } from "@/lib/i18n";
+import { isLimited } from "@/lib/rate-limit";
+import { sendAutoReply } from "@/lib/auto-reply";
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
 const MAX_BODY_BYTES = 16 * 1024;
-
-/** Per-instance limit, shared by every lead form. It slows a single client down; it is not a distributed guarantee. */
-const recent = new Map<string, number[]>();
-function limited(key: string, now = Date.now()) {
-  const hits = (recent.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  hits.push(now);
-  recent.set(key, hits);
-  if (recent.size > 5000) {
-    for (const [k, v] of recent) if (v.every((t) => now - t >= WINDOW_MS)) recent.delete(k);
-  }
-  return hits.length > MAX_PER_WINDOW;
-}
 
 function clientKey(request: Request) {
   return request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
@@ -99,7 +89,8 @@ export function createLeadHandler<T extends { locale: Locale }>(form: LeadForm<T
     const body = await readBody(request);
     const locale = typeof body?.locale === "string" ? body.locale : "en";
     if (!body) return respond(request, locale, 400, { ok: false, error: "bad_request" });
-    if (limited(clientKey(request))) return respond(request, locale, 429, { ok: false, error: "rate_limited" });
+    // Shared across instances when an Upstash Redis store is configured (lib/rate-limit.ts); per instance otherwise.
+    if (await isLimited(clientKey(request), { windowMs: WINDOW_MS, max: MAX_PER_WINDOW, scope: "lead" })) return respond(request, locale, 429, { ok: false, error: "rate_limited" });
 
     const parsed = form.parse(body);
     if (!parsed.ok) return respond(request, locale, 422, { ok: false, error: "invalid", fields: parsed.errors });
@@ -113,7 +104,15 @@ export function createLeadHandler<T extends { locale: Locale }>(form: LeadForm<T
       userAgent: request.headers.get("user-agent")?.slice(0, 200) ?? "",
       ...parsed.lead,
     });
-    if (outcome === "sent") return respond(request, locale, 200, { ok: true });
+    if (outcome === "sent") {
+      // The acknowledgement email (lib/auto-reply.ts), only for a delivered request and only when configured.
+      const email = (parsed.lead as { email?: unknown }).email;
+      if (typeof email === "string") {
+        const reply = await sendAutoReply(email, parsed.lead.locale);
+        if (reply === "failed") console.error(`${form.log}: the acknowledgement email was not accepted`);
+      }
+      return respond(request, locale, 200, { ok: true });
+    }
     if (outcome === "unconfigured") console.error(`${form.log}: LEAD_WEBHOOK_URL is not set; the request was not delivered`);
     else console.error(`${form.log}: lead webhook did not accept the request`);
     return respond(request, locale, outcome === "unconfigured" ? 503 : 502, { ok: false, error: outcome });

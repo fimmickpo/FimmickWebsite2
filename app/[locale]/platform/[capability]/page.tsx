@@ -61,7 +61,7 @@ export default async function CapabilityPage({ params }: Props) {
           <div className="io-card io-card--out">
             <h2 style={{ fontSize: "1rem", marginBottom: 10 }}>{en ? "What should change" : zh("應有的改變", locale)}</h2>
             <ul className="check-list small">{t(c.changes, locale).map((x) => <li key={x}>{x}</li>)}</ul>
-            <p className="micro muted" style={{ marginTop: 12 }}>{en ? "Aims of the workflow, not measured results. Results depend on your data and scope." : zh("這些是流程的目標，並非已量度的成果；實際結果視乎你的資料及範圍。", locale)}</p>
+            <p className="micro muted" style={{ marginTop: 12 }}>{en ? "Aims of the workflow, not measured results. Results depend on your data and scope." : zh("這些是流程的目標，並非已量度的成果；實際結果視乎您的資料及範圍。", locale)}</p>
           </div>
         }
       />

@@ -9,7 +9,7 @@ export const solutions: Solution[] = [
     short: { en: "Market intelligence", zh: "市場洞察" },
     job: {
       en: "Understand what customers and AI answers are saying about your category, then decide what to do next.",
-      zh: "了解顧客及 AI 答案如何談論你的品類，再決定下一步行動。",
+      zh: "了解顧客及 AI 答案如何談論您的品類，再決定下一步行動。",
     },
     problem: {
       en: "Conversation data sits in screenshots and exports, and nobody can say with confidence how the brand appears when people ask AI assistants for a recommendation.",
@@ -21,7 +21,7 @@ export const solutions: Solution[] = [
     },
     inputs: {
       en: ["Approved topics, brands and competitors", "Permitted public sources or supplied exports", "A defined set of AI-search questions", "Your website pages and approved facts"],
-      zh: ["已確認的話題、品牌及競爭對手", "獲准使用的公開來源或客戶提供的匯出資料", "一組已界定的 AI 搜尋問題", "你的網站頁面及已確認資料"],
+      zh: ["已確認的話題、品牌及競爭對手", "獲准使用的公開來源或客戶提供的匯出資料", "一組已界定的 AI 搜尋問題", "您的網站頁面及已確認資料"],
     },
     outputs: {
       en: ["Insight brief with linked evidence", "Themes, sentiment notes and open questions", "AI-search answer review for the defined questions", "Prioritised content and page improvements"],
@@ -49,8 +49,8 @@ export const solutions: Solution[] = [
     },
     faqs: [
       { q: { en: "Is AI-search visibility the same as social listening?", zh: "AI 搜尋曝光與社交聆聽是同一回事嗎？" }, a: { en: "No. Listening measures public conversation. GEO checks how AI assistants answer a defined set of questions. They use different data and are reported separately.", zh: "不是。社交聆聽量度公開討論；GEO 檢查 AI 助手如何回答一組已界定的問題。兩者資料來源不同，會分開報告。" } },
-      { q: { en: "Which sources can you monitor?", zh: "可以監察哪些來源？" }, a: { en: "Only sources that are permitted for the engagement — typically public platforms available through licensed tools, or exports you supply. We confirm coverage before starting.", zh: "只限合作範圍內獲准使用的來源，一般是透過授權工具取得的公開平台資料，或由你提供的匯出檔。開始前會先確認覆蓋範圍。" } },
-      { q: { en: "Do you guarantee a ranking in AI answers?", zh: "你們會保證 AI 答案中的排名嗎？" }, a: { en: "No one can guarantee how an AI assistant will answer. We define the questions, record the answers on a date and recommend improvements you can act on.", zh: "沒有人能保證 AI 助手會如何回答。我們會界定問題、按日期記錄答案，並提出你可以執行的改善建議。" } },
+      { q: { en: "Which sources can you monitor?", zh: "可以監察哪些來源？" }, a: { en: "Only sources that are permitted for the engagement — typically public platforms available through licensed tools, or exports you supply. We confirm coverage before starting.", zh: "只限合作範圍內獲准使用的來源，一般是透過授權工具取得的公開平台資料，或由您提供的匯出檔。開始前會先確認覆蓋範圍。" } },
+      { q: { en: "Do you guarantee a ranking in AI answers?", zh: "你們會保證 AI 答案中的排名嗎？" }, a: { en: "No one can guarantee how an AI assistant will answer. We define the questions, record the answers on a date and recommend improvements you can act on.", zh: "沒有人能保證 AI 助手會如何回答。我們會界定問題、按日期記錄答案，並提出您可以執行的改善建議。" } },
     ],
     services: ["social-listening", "seo-aeo", "business-intelligence"],
     industries: ["beauty-luxury", "hospitality-travel", "b2b-professional-services", "food-beverage"],
@@ -102,8 +102,8 @@ export const solutions: Solution[] = [
       zh: "一個品牌、一類宣傳及最多三種渠道格式，設一個審閱步驟。",
     },
     faqs: [
-      { q: { en: "Who owns the approved content?", zh: "已批准的內容由誰擁有？" }, a: { en: "Content ownership follows your agreement with FIMMICK. The workflow records who approved each item.", zh: "內容擁有權按你與 FIMMICK 的協議處理；流程會記錄每項內容由誰批准。" } },
-      { q: { en: "Can we use our own brand guidelines?", zh: "可以使用我們自己的品牌指引嗎？" }, a: { en: "Yes. Your tone, claims and visual rules are configured as the approved inputs for each workflow.", zh: "可以。你的語調、宣稱及視覺規範會設定為每個流程的已確認輸入。" } },
+      { q: { en: "Who owns the approved content?", zh: "已批准的內容由誰擁有？" }, a: { en: "Content ownership follows your agreement with FIMMICK. The workflow records who approved each item.", zh: "內容擁有權按您與 FIMMICK 的協議處理；流程會記錄每項內容由誰批准。" } },
+      { q: { en: "Can we use our own brand guidelines?", zh: "可以使用我們自己的品牌指引嗎？" }, a: { en: "Yes. Your tone, claims and visual rules are configured as the approved inputs for each workflow.", zh: "可以。您的語調、宣稱及視覺規範會設定為每個流程的已確認輸入。" } },
     ],
     services: ["content-creative", "digitalmarketing", "koc-community"],
     industries: ["retail-ecommerce", "beauty-luxury", "food-beverage", "hospitality-travel"],
@@ -155,9 +155,9 @@ export const solutions: Solution[] = [
       zh: "一個查詢渠道、一個團隊及一套已確認答案，每週檢視未完成紀錄。",
     },
     faqs: [
-      { q: { en: "Will it send WhatsApp or email replies automatically?", zh: "會自動發送 WhatsApp 或電郵回覆嗎？" }, a: { en: "Not by default. The workflow prepares a draft. Sending requires a configured channel connection and your approval rules.", zh: "預設不會。流程只會準備草稿；發送需要已設定的渠道串接及你的批核規則。" } },
+      { q: { en: "Will it send WhatsApp or email replies automatically?", zh: "會自動發送 WhatsApp 或電郵回覆嗎？" }, a: { en: "Not by default. The workflow prepares a draft. Sending requires a configured channel connection and your approval rules.", zh: "預設不會。流程只會準備草稿；發送需要已設定的渠道串接及您的批核規則。" } },
       { q: { en: "Does it replace our CRM?", zh: "會取代我們的 CRM 嗎？" }, a: { en: "No. Customer Ops can work alongside a CRM. Updating CRM records is a configured workflow that we scope separately.", zh: "不會。Customer Ops 可與現有 CRM 並行；更新 CRM 紀錄屬需另行界定範圍的配置流程。" } },
-      { q: { en: "How are sensitive enquiries handled?", zh: "敏感查詢如何處理？" }, a: { en: "You define categories that always go straight to a person, with no AI-drafted response.", zh: "你可以界定某些類別必須直接交由專人處理，不會由 AI 草擬回覆。" } },
+      { q: { en: "How are sensitive enquiries handled?", zh: "敏感查詢如何處理？" }, a: { en: "You define categories that always go straight to a person, with no AI-drafted response.", zh: "您可以界定某些類別必須直接交由專人處理，不會由 AI 草擬回覆。" } },
     ],
     services: ["crm-sales", "customer-experience", "whatsapp-automation"],
     industries: ["property-real-estate", "financial-services", "healthcare-wellness", "b2b-professional-services"],
@@ -209,9 +209,9 @@ export const solutions: Solution[] = [
       zh: "一個網站上的一類內容（例如產品或物業資料），設一位批核負責人。",
     },
     faqs: [
-      { q: { en: "Do you manage stock, payments or orders?", zh: "你們會管理庫存、付款或訂單嗎？" }, a: { en: "No. This solution prepares and reviews content. Commerce transactions stay in your commerce platform.", zh: "不會。此方案負責準備及審閱內容；交易仍在你的電商平台處理。" } },
+      { q: { en: "Do you manage stock, payments or orders?", zh: "你們會管理庫存、付款或訂單嗎？" }, a: { en: "No. This solution prepares and reviews content. Commerce transactions stay in your commerce platform.", zh: "不會。此方案負責準備及審閱內容；交易仍在您的電商平台處理。" } },
       { q: { en: "Which CMS do you work with?", zh: "支援哪些 CMS？" }, a: { en: "We confirm compatibility during scoping. Where publishing is not connected, the output is an export your team uploads.", zh: "我們會在界定範圍時確認兼容性；如未連接發布功能，輸出會是由團隊自行上載的匯出檔。" } },
-      { q: { en: "Can updates go live automatically?", zh: "更新可以自動上線嗎？" }, a: { en: "Only if you configure it that way for specific low-risk fields. By default every change needs an owner’s approval.", zh: "只有在你為特定低風險欄位作此設定時才會。預設情況下，每項變更都需要負責人批准。" } },
+      { q: { en: "Can updates go live automatically?", zh: "更新可以自動上線嗎？" }, a: { en: "Only if you configure it that way for specific low-risk fields. By default every change needs an owner’s approval.", zh: "只有在您為特定低風險欄位作此設定時才會。預設情況下，每項變更都需要負責人批准。" } },
     ],
     services: ["ecommerce-growth", "workflow-automation", "data-hub"],
     industries: ["property-real-estate", "retail-ecommerce", "food-beverage", "hospitality-travel"],

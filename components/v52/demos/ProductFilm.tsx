@@ -1,6 +1,6 @@
 import { t, zh, type Locale } from "@/lib/i18n";
 import { explainerVideo } from "@/content/resources";
-import { explainerMedia, explainerScenes } from "@/content/media";
+import { explainerFilm, explainerMedia, explainerScenes } from "@/content/media";
 import { ExplainerPlayer } from "@/components/media/ExplainerPlayer";
 import { JsonLd } from "@/components/JsonLd";
 import { canonicalOrigin } from "@/lib/env";
@@ -24,7 +24,7 @@ export function ProductFilm({ locale }: { locale: Locale }) {
           "@type": "VideoObject",
           name: title,
           description: t(explainerVideo.summary, locale),
-          thumbnailUrl: `${canonicalOrigin}${explainerMedia.poster}`,
+          thumbnailUrl: `${canonicalOrigin}${explainerMedia.poster[explainerFilm(locale)]}`,
           uploadDate: explainerVideo.published,
           duration: `PT${explainerMedia.durationSeconds}S`,
           contentUrl: `${canonicalOrigin}${explainerMedia.sources[en ? "en" : "zh-hant"].mp4}`,
