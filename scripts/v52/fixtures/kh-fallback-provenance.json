@@ -1,8 +1,6 @@
 {
-  "note": "Source provenance for the 38 zh-hans knowledge-hub fallbacks. bodySha256 is the article JSON. renderedBodySha256 is the exact rendered article prose HTML. titleHolds is the never-override Reels title group, not an apply list. This file does not authorize new metadata.",
-  "titleHolds": [
-    "instagram-2022-top-10-hashtags-reels-and-selection-tips"
-  ],
+  "note": "Source provenance for the 38 zh-hans knowledge-hub fallbacks. bodySha256 is the article JSON. renderedBodySha256 is the exact rendered article prose HTML. titleHolds is the never-override title group, not an apply list. It is empty: the Reels titles it held are pins since the site owner's decision of 30 Nov 2026. This file does not authorize new metadata.",
+  "titleHolds": [],
   "bodies": {
     "influencer-marketing-challenges-in-finding-kols-blog": {
       "source": "zh-hant",

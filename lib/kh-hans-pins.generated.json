@@ -1,5 +1,5 @@
 {
-  "manifestSha256": "b77087c8517ed5d830b0826591e98ecde4e8488f499092872a579a2d76a677f1",
+  "manifestSha256": "8f945e483caa4ea09df68e238eadbe146ae420db313d8ceccf7544396468c6b5",
   "applyAuthorized": true,
   "entries": [
     {
@@ -1683,6 +1683,20 @@
       "source_record": "content/legacy/article-index.json#instagram-2021-top-10-hashtags-and-selection-tips/en/summary"
     },
     {
+      "target_id": "KHT-201",
+      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
+      "field": "title",
+      "selector": "title",
+      "expectedCount": 1,
+      "before": "Instagram︰十大最熱門 Instagram Reels Hashtags | FIMMICK",
+      "oldHash": "5656c8bf322454f0c5d3beb0972389e6590b3f6e29c4015d220a50b54c6b1bcd",
+      "literal": "Instagram：最热门 Instagram Reels Hashtags | FIMMICK",
+      "newHash": "63feb6e20de11212ae9c7cb530393db736e66392e9fde1a93c8766587cd0ad9e",
+      "runtime_baseline_id": "KHM-041",
+      "historical_selection_baseline_id_not_authority": "KHM-040",
+      "source_record": "content/legacy/article-index.json#instagram-2022-top-10-hashtags-reels-and-selection-tips/en/title"
+    },
+    {
       "target_id": "KHT-202",
       "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
       "field": "meta_desc",
@@ -1697,6 +1711,20 @@
       "source_record": "content/legacy/article-index.json#instagram-2022-top-10-hashtags-reels-and-selection-tips/en/summary"
     },
     {
+      "target_id": "KHT-204",
+      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
+      "field": "og:title",
+      "selector": "meta[property=\"og:title\"]",
+      "expectedCount": 1,
+      "before": "Instagram︰十大最熱門 Instagram Reels Hashtags",
+      "oldHash": "b5c1ab3ea91366975980c5a28b64e25666a98e3750d18ac3b09246201004a395",
+      "literal": "Instagram：最热门 Instagram Reels Hashtags",
+      "newHash": "fe99ed8e87257d38c8ce30db3ddc78a0d9141d607cf0567329511eb9eb6bef79",
+      "runtime_baseline_id": "OG-080",
+      "historical_selection_baseline_id_not_authority": "social-sync",
+      "source_record": "content/legacy/article-index.json#instagram-2022-top-10-hashtags-reels-and-selection-tips/en/title"
+    },
+    {
       "target_id": "KHT-205",
       "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
       "field": "og:description",
@@ -1709,6 +1737,20 @@
       "runtime_baseline_id": "OG-079",
       "historical_selection_baseline_id_not_authority": "social-sync",
       "source_record": "content/legacy/article-index.json#instagram-2022-top-10-hashtags-reels-and-selection-tips/en/summary"
+    },
+    {
+      "target_id": "KHT-208",
+      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
+      "field": "twitter:title",
+      "selector": "meta[name=\"twitter:title\"]",
+      "expectedCount": 1,
+      "before": "Instagram︰十大最熱門 Instagram Reels Hashtags",
+      "oldHash": "b5c1ab3ea91366975980c5a28b64e25666a98e3750d18ac3b09246201004a395",
+      "literal": "Instagram：最热门 Instagram Reels Hashtags",
+      "newHash": "fe99ed8e87257d38c8ce30db3ddc78a0d9141d607cf0567329511eb9eb6bef79",
+      "runtime_baseline_id": "OG-082",
+      "historical_selection_baseline_id_not_authority": "social-sync",
+      "source_record": "content/legacy/article-index.json#instagram-2022-top-10-hashtags-reels-and-selection-tips/en/title"
     },
     {
       "target_id": "KHT-209",

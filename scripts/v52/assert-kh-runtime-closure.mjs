@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { KH_PIN_COUNT } from "./kh-manifest-binding.mjs";
 import { sourceClosure } from "./prove-404-closure.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -95,7 +96,7 @@ const inline = Array.isArray(payloadDoc.entries) ? payloadDoc.entries.map((entry
   };
 }) : [];
 if (payloadDoc.applyAuthorized !== true) failures.push("generated payload applyAuthorized is not true");
-if (inline.length !== 225) failures.push(`inline payload entries ${inline.length}`);
+if (inline.length !== KH_PIN_COUNT) failures.push(`inline payload entries ${inline.length}`);
 const missingInline = inline.filter((row) => row.occurrences < 1 || row.literalSha256 !== row.newHash || row.expectedCount !== 1);
 if (missingInline.length) failures.push(`payload literals missing from the emitted chunk: ${missingInline.map((row) => row.target_id).join(", ")}`);
 

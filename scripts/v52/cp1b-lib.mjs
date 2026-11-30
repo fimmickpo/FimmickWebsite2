@@ -34,11 +34,14 @@ export const KH_OVERRIDE_FIELDS = ["title", "meta_desc", "og:title", "og:descrip
 /** Shared copies checked even after a debt row is removed. 38 articles × these four fields = 152. */
 export const KH_SHARED_FIELDS = ["og:title", "og:description", "twitter:title", "twitter:description"];
 /**
- * Never-override title group: the Reels document title, og:title, and twitter:title.
- * This is the editorial no-write set (KHT-201/204/208). It is not an apply set.
- * It does not add or remove the 225 selected candidates.
+ * Never-override title groups: slugs whose document title, og:title, and twitter:title
+ * may not be pinned. It is an editorial no-write set, not an apply set, and it does not
+ * add or remove selected candidates. It is empty: its one slug, the Reels article
+ * (KHT-201/204/208), became three ordinary pins when the site owner decided on
+ * 30 Nov 2026 to drop the count. The veto stays; a caller may pass options.titleHolds,
+ * which is how the negative proofs keep it exercised.
  */
-export const KH_TITLE_HOLDS = ["instagram-2022-top-10-hashtags-reels-and-selection-tips"];
+export const KH_TITLE_HOLDS = Object.freeze([]);
 /**
  * Document titles with no Traditional-character debt row. They stay equal to the
  * article-index source until a complete authorized pin. A false or empty policy
@@ -173,7 +176,7 @@ export function metaOverrideDocumentFailures(doc, options = {}) {
       const pinned = entry.route && KH_OVERRIDE_FIELDS.includes(entry.field) && entry.selector && hashes && Number.isInteger(expectedCount) && expectedCount >= 1 && countAgrees && selectorForField(entry.field, entry.selector);
       const key = `${entry.route}\t${entry.selector || ""}`;
       const fieldKey = `${entry.route}\t${entry.field || ""}`;
-      if (!pinned || entry.route === "*" || String(entry.route).includes("*") || selectors.has(key) || fields.has(fieldKey) || titleHoldField(slug, entry.field)) {
+      if (!pinned || entry.route === "*" || String(entry.route).includes("*") || selectors.has(key) || fields.has(fieldKey) || titleHoldField(slug, entry.field, options.titleHolds)) {
         failures.push(`kh metadata override ${entry.route || "?"} ${entry.field || "?"} is not a unique route/selector/expectedCount/before/oldHash/literal/newHash`);
       }
       selectors.add(key);
@@ -223,8 +226,8 @@ function sourceProvenance(index, route, field) {
   return { slug, found, value: expectedEmittedValue(found.meta, field) };
 }
 
-function titleHoldField(slug, field) {
-  return KH_TITLE_HOLDS.includes(slug) && (field === "title" || String(field || "").endsWith("title"));
+function titleHoldField(slug, field, holds = KH_TITLE_HOLDS) {
+  return (holds ?? KH_TITLE_HOLDS).includes(slug) && (field === "title" || String(field || "").endsWith("title"));
 }
 
 /**
@@ -249,11 +252,11 @@ function selectorForField(field, selector) {
 }
 
 /** One authorized pin. Returns only the first target failure so a negative can name its reason. */
-export function overridePinFailures(entry, page, sourceValue) {
+export function overridePinFailures(entry, page, sourceValue, options = {}) {
   const id = `${entry.route || "?"} ${entry.field || "?"}`;
   const slug = String(entry.route || "").split("/").filter(Boolean).pop() || "";
   if (!KH_OVERRIDE_FIELDS.includes(entry.field)) return [`unauthorized field ${id}`];
-  if (titleHoldField(slug, entry.field)) return [`title hold ${slug} ${entry.field}`];
+  if (titleHoldField(slug, entry.field, options.titleHolds)) return [`title hold ${slug} ${entry.field}`];
   if (!entry.selector) return [`missing selector ${id}`];
   if (sourceValue == null) return [`old-value provenance unavailable ${id}`];
   const before = entry.before;
@@ -466,6 +469,7 @@ export function checkKhSourceProtection(pages, index, options = {}) {
   if (!pins?.bodies) failures.push("body hash pin unavailable");
   const holds = pins?.titleHolds || [];
   if (holds.length !== KH_TITLE_HOLDS.length || KH_TITLE_HOLDS.some((slug) => !holds.includes(slug))) failures.push("title holds changed");
+  const titleHolds = options.titleHolds ?? KH_TITLE_HOLDS;
   const bodiesByLocale = new Map();
   const readBodies = options.readBodies || ((locale) => {
     if (!bodiesByLocale.has(locale)) bodiesByLocale.set(locale, readArticleBodies(locale));
@@ -508,13 +512,13 @@ export function checkKhSourceProtection(pages, index, options = {}) {
         continue;
       }
       const hit = options.overrides?.applyAuthorized ? (options.overrides.entries || []).find((entry) => entry.route === route && entry.field === field) : null;
-      if (hit && titleHoldField(article.slug, field)) {
+      if (hit && titleHoldField(article.slug, field, titleHolds)) {
         failures.push(`title hold ${article.slug} ${field}`);
         if ((meta[field] || "") !== value) failures.push(`shared target ${route} ${field}`);
         continue;
       }
       if (hit) {
-        const pinFailures = overridePinFailures(hit, page, value);
+        const pinFailures = overridePinFailures(hit, page, value, { titleHolds });
         if (pinFailures.length) {
           failures.push(...pinFailures);
           continue;
@@ -526,8 +530,8 @@ export function checkKhSourceProtection(pages, index, options = {}) {
     }
   }
   if (shared !== 152) failures.push(`shared target count ${shared} != 152`);
-  failures.push(...heldDocumentTitleFailures(pages, index, { requirePage: true }));
-  failures.push(...sourceDocumentTitleFailures(pages, index, options.overrides || null, { requirePage: true }));
+  failures.push(...heldDocumentTitleFailures(pages, index, { requirePage: true, titleHolds }));
+  failures.push(...sourceDocumentTitleFailures(pages, index, options.overrides || null, { requirePage: true, titleHolds }));
   return failures;
 }
 
@@ -537,14 +541,15 @@ function authorizedTitleHit(policy, route, field) {
 }
 
 /**
- * Document titles of the never-override holds. og:title and twitter:title of the
- * same slug stay in KH_SHARED_FIELDS and are refused by titleHoldField.
- * A pin does not waive the source title. The full fallback gate requires the page.
+ * Document titles of the never-override holds (KH_TITLE_HOLDS, or options.titleHolds).
+ * og:title and twitter:title of the same slug stay in KH_SHARED_FIELDS and are refused
+ * by titleHoldField. A pin does not waive the source title. The full fallback gate
+ * requires the page.
  */
 export function heldDocumentTitleFailures(pages, index, options = {}) {
   const failures = [];
   const byRoute = new Map(pages.map((page) => [page.route, page]));
-  for (const slug of KH_TITLE_HOLDS) {
+  for (const slug of options.titleHolds ?? KH_TITLE_HOLDS) {
     const route = `/zh-hans/knowledge-hub/${slug}`;
     const page = byRoute.get(route);
     if (!page) {
@@ -585,7 +590,7 @@ export function sourceDocumentTitleFailures(pages, index, policy = null, options
     const emitted = extractPublicMeta(page.html).title || "";
     const hit = authorizedTitleHit(policy, route, "title");
     if (hit) {
-      const pinFailures = overridePinFailures(hit, page, expected);
+      const pinFailures = overridePinFailures(hit, page, expected, { titleHolds: options.titleHolds });
       if (pinFailures.length) {
         failures.push(...pinFailures);
         if (emitted !== expected) failures.push(`source title ${route} title`);
@@ -629,7 +634,8 @@ function sourceRecordId(slug, source, field) {
   return `content/legacy/article-index.json#${slug}/${source}/${recordField}`;
 }
 
-export function checkPinnedMeta(pages, entries, index, overrides = null) {
+/** options.titleHolds replaces KH_TITLE_HOLDS for the title veto (negative proofs only). */
+export function checkPinnedMeta(pages, entries, index, overrides = null, options = {}) {
   const failures = [];
   const policy = overrides || loadMetaOverrides();
   if (policy.applyAuthorized) failures.push(...(policy.failures || []));
@@ -647,7 +653,7 @@ export function checkPinnedMeta(pages, entries, index, overrides = null) {
       selectors.add(selectorKey);
       fields.add(fieldKey);
       const source = sourceProvenance(index, hit.route, hit.field);
-      const pinFailures = overridePinFailures(hit, byRoute.get(hit.route), source.missing ? null : source.value);
+      const pinFailures = overridePinFailures(hit, byRoute.get(hit.route), source.missing ? null : source.value, { titleHolds: options.titleHolds });
       failures.push(...pinFailures);
       overrideByKey.set(fieldKey, { hit, pinFailures });
       if (!pinFailures.length) handled.add(fieldKey);
@@ -705,8 +711,8 @@ export function checkPinnedMeta(pages, entries, index, overrides = null) {
       failures.push(`new zh-hans Traditional ${field} ${page.route}`);
     }
   }
-  failures.push(...heldDocumentTitleFailures(pages, index));
-  failures.push(...sourceDocumentTitleFailures(pages, index, policy));
+  failures.push(...heldDocumentTitleFailures(pages, index, { titleHolds: options.titleHolds }));
+  failures.push(...sourceDocumentTitleFailures(pages, index, policy, { titleHolds: options.titleHolds }));
   return failures;
 }
 

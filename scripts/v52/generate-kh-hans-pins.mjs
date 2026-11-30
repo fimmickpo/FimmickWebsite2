@@ -5,7 +5,7 @@
  *   node scripts/v52/generate-kh-hans-pins.mjs --check
  *   node scripts/v52/generate-kh-hans-pins.mjs --write
  *
- * Hashes the authorized manifest file bytes, checks the 225 pin tuples, and
+ * Hashes the authorized manifest file bytes, checks the 228 pin tuples, and
  * checks that those tuples still match the article index. --check fails when
  * the generated payload is missing, stale, or tampered. applyAuthorized must
  * be true before a nonempty payload can be checked or written. The runtime
