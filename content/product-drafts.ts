@@ -16,6 +16,8 @@ export type ProductDraft = {
   slug: string;
   name: string;
   title: Text;
+  /** The phrase in the title set as the display accent (every legacy-layout headline carries one). */
+  accent: Text;
   lead: Text;
   boundary: Text;
   features: Feature[];
@@ -31,6 +33,7 @@ export const PRODUCT_PAGE_COPY = {
       slug: "content-calendar",
       name: "AI Content Calendar",
       title: { en: "Plan and review your content in one calendar.", zh: "在同一日曆規劃及檢視您的內容。" },
+      accent: { en: "one calendar", zh: "同一日曆" },
       lead: {
         en: "A content workspace for planning and reviewing your posts: calendar views, draft editing with a pre-post check, an Instagram grid preview and a guided flow for making a complete post.",
         zh: "用於規劃及檢視帖文的內容工作空間：日曆檢視、附發文前檢查的草稿編輯、IG 格狀預覽，以及製作完整貼文的引導流程。",
@@ -58,6 +61,7 @@ export const PRODUCT_PAGE_COPY = {
       slug: "ad-copilot",
       name: "AI Ad Copilot",
       title: { en: "Review your ad accounts with a copilot. Your team decides.", zh: "與 AI 一同檢視廣告帳戶，由您的團隊決定。" },
+      accent: { en: "Your team decides", zh: "由您的團隊決定" },
       lead: {
         en: "Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace. Your team reviews the recommendations; the tool does not automatically create, change or publish ads.",
         zh: "在同一工作空間檢視廣告分析、帳戶快照及 Google Ads 週報。您的團隊審閱建議；工具不會自動建立、更改或發布廣告。",

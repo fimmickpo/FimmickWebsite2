@@ -14,6 +14,11 @@ describe("product pages: AI Content Calendar and AI Ad Copilot", () => {
       expect(PRODUCT_SCREENS[slug]?.[0].product).toBe(page.name);
     });
 
+    it(`${slug} sets an accent phrase that is in its title`, () => {
+      expect(page.title.en).toContain(page.accent.en);
+      expect(page.title.zh).toContain(page.accent.zh);
+    });
+
     it(`${slug} lists captured form rows only, once each`, () => {
       const lines = page.features.map((f) => f.formLine);
       expect(new Set(lines).size).toBe(lines.length);

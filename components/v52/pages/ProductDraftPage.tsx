@@ -26,6 +26,7 @@ export function ProductDraftPage({ locale, slug }: { locale: Locale; slug: Produ
         crumbs={[{ label: t(COPY.products, locale), path: "/products" }, { label: page.name }]}
         eyebrow={page.name}
         title={t(page.title, locale)}
+        accent={t(page.accent, locale)}
         lead={t(page.lead, locale)}
         actions={<LinkButton to={`/${locale}/contact#book`} variant="accent">{t(COPY.cta, locale)}</LinkButton>}
       />
