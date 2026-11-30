@@ -293,3 +293,11 @@
 :is(.v52-page) .prod-sec:not([id^="product-features-"])>.bul{max-width:var(--reading-width)}
 :is(.v52-page) .sec>.container>p+p,
 :is(.v52-page) .prod-sec>p+p{margin-top:12px}
+
+/* The v5.2 boxed panel is class "lead", which also matches the legacy lead-paragraph rule (base.css,
+   --fs-lead ≈ 21 px), so every paragraph inside it inherited lead size: the scan hint and the booking
+   intro outsized their own labels and buttons. Reset the box to body size. */
+:is(.v52-page) div.lead{font-size:16px;line-height:26px;font-weight:400;color:var(--c-text)}
+:is(.v52-page) div.lead>p{font-size:17px;line-height:28px;font-weight:300}
+:is(.v52-page) div.lead>h2+p{margin-top:var(--s-3)}
+:is(.v52-page) div.lead .hint{font-size:14px;line-height:22px;font-weight:400;color:var(--c-muted);margin-top:var(--s-3)}
