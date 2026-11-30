@@ -7,7 +7,7 @@ Inputs:
 - `FIMMICK-ai-products-shared.zip` (sha `0c931bf3…9caa`, matches `MANIFEST.md`): `ALLOW-LIST.md`, `MOTION-SPEC.md`, `BRIEF.md`, buyer pack
 - FIMMICK Brand Guideline v0.3.4c (pp. 32–36: mode, cards, caps, web tokens)
 
-The of-record form `FIMMICK-12-products-filled.md` was **not** in the uploads. Every check below that needs a form line (L148–L149, L859 and so on) relies on the allow-list's quotation of that line.
+Later on 30 Nov the 12 product zips arrived (`NEW-001`…`NEW-012`). All 12 match `SHA256SUMS.txt`, and the form inside each, `FIMMICK-12-products-filled.md`, matches its of-record sha `144c9d10…f1af`. The copy on the GEO, Studio, CRM, Calendar and Ad Copilot pages was re-checked against the form lines themselves (L148–L149, L236–L242, L468–L475, L584–L595, L709–L713, L859, L940–L945).
 
 ## What the current layout does well
 
@@ -96,6 +96,6 @@ Left out on purpose:
 3. Make `/products` consistent: one still thumbnail per product that has an allow-listed still, and none for HOLD products.
 4. ~~Give AI Content Calendar and AI Ad Copilot their own pages~~ (done, published 30 Nov 2026): `/products/content-calendar` and `/products/ad-copilot` in all three locales, from `content/product-drafts.ts`. They are listed in publicPages (sitemap, indexable, self-canonical), and the /products hub cards, the Products menu (desktop and mobile, and the 404 chrome), the solutions scenario tags, the home page links and `llms.txt` now point to them instead of the hub anchors. Captured screens: Calendar WA-CAL-05/06, Ad Copilot WA-ADS-01/02. Features list only captured rows (Calendar L590–L595, Ad Copilot L710–L712). Add WA-CAL-01–04 and WA-ADS-03 after re-capture.
 5. ~~Trim the feature lists in problem 3~~ (done).
-6. Once GM clears the re-captures, add the five HOLD stills and CRM 03 (with L859).
+6. Once GM clears the re-captures, add the five HOLD stills. ~~CRM 03~~ added 30 Nov (review builds), captioned with the on-screen PROPOSED ACTION and form L859 verbatim.
 7. Decide whether the four 60s v3 videos (GEO, Content Studio, Content Calendar, CRM) go on the product pages. If they do, use the existing click-to-play `ExplainerPlayer` pattern, with captions and a transcript.
 8. Merge the two GEO "help beyond the scan" blocks into one.

@@ -39,6 +39,12 @@ describe("captured product screens (draft)", () => {
     }
   });
 
+  it("quotes form L859 and the on-screen proposed action wherever an approval is shown", () => {
+    const review = screens.find((s) => s.id === "WA-CRM-03")!;
+    expect(review.caption["zh-hant"]).toContain("批准一項建議，並不代表該建議已在外部渠道執行。");
+    expect(review.caption.en).toContain("ClientOps does not send or confirm delivery.");
+  });
+
   it("uses locked product names only", () => {
     const names = Object.values(NEW_SCREENS_FOR_APPROVAL).flat().map((g) => g.product);
     for (const n of names) expect(["GEO / AI SEO", "AI Content Studio", "AI Content Calendar", "AI Ad Copilot", "AI CRM", "FIMMICK AI Platform"]).toContain(n);

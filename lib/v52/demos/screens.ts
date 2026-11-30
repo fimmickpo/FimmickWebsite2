@@ -8,9 +8,9 @@
  * checked by tests/unit/product-screens.test.ts. Rules carried over from the allow-list:
  * - The still's pixels never move: no crop, mask, pan, zoom, spotlight or max-height. Only the card
  *   enters (400 ms opacity + 12 px rise); nothing on the screen is shown as clicked, sent or approved.
+ * - CRM 03 shows an approval, so its caption quotes the on-screen PROPOSED ACTION and form L859.
  * - Left out on purpose: the five stills on HOLD for re-capture (GEO 02, Calendar 01 and 03, CRM 02,
- *   Ad Copilot 03), CRM 03 (an approval screen: its caption must quote form L859, which is not in the
- *   pack), Platform 04/05 (trial and "8 Asian markets" claims), every AI Ops still, the delivery GEO
+ *   Ad Copilot 03), Platform 04/05 (trial and "8 Asian markets" claims), every AI Ops still, the delivery GEO
  *   stills (#1F2937 chrome), and NEW-002, 006, 010, 011 and 012 (no screens).
  * - AI Content Calendar and AI Ad Copilot: draft pages /products/content-calendar and /products/ad-copilot.
  */
@@ -37,6 +37,12 @@ export type ScreenGroup = { product: string; screens: ProductScreen[] };
 const GEO_LIMIT = T(
   "The scan measures readiness; it does not count how often AI tools mention you, and it does not guarantee citations.",
   "掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。",
+);
+
+/** Form L859 (AI CRM, locked): must accompany any screen that shows an approval. */
+const CRM_APPROVAL = T(
+  "Approving a suggestion does not mean it has been carried out on an external channel.",
+  "批准一項建議，並不代表該建議已在外部渠道執行。",
 );
 
 export const NEW_SCREEN_COPY_FOR_APPROVAL = {
@@ -185,6 +191,23 @@ export const NEW_SCREENS_FOR_APPROVAL: Record<string, ScreenGroup[]> = {
           title: T("Work overview", "工作總覽"),
           caption: T("Figures and company names are fictional sample data.", "畫面上的數字及公司名稱均為虛構示範資料。"),
           alt: T("The AI CRM work overview with summary figures and a record list.", "AI CRM 工作總覽，包括數字卡及記錄列表。"),
+        },
+        {
+          id: "WA-CRM-03",
+          formLine: "L942",
+          src: "/media/product-screens/crm-ai-review.png",
+          sha256: "fd5efb63d9108f76ecf92688909fe237c29a7abfd5cc636762c1278a1715ed09",
+          width: 1905,
+          height: 1410,
+          title: T("AI Review", "AI Review 建議審閱"),
+          caption: T(
+            `A proposed action waiting for a person; Request changes, Reject and Approve are not pressed. On screen: "Approving clears the draft and creates a manual handoff in Approvals. A person must send it and record a reference; ClientOps does not send or confirm delivery." ${CRM_APPROVAL.en}`,
+            `一項等待人員審閱的建議行動；「Request changes」「Reject」「Approve」均未按下。畫面原文：「Approving clears the draft and creates a manual handoff in Approvals. A person must send it and record a reference; ClientOps does not send or confirm delivery.」${CRM_APPROVAL["zh-hant"]}`,
+          ),
+          alt: T(
+            "The AI Review queue with one proposed action open, its explanation, and unpressed Request changes, Reject and Approve buttons.",
+            "AI Review 佇列，已開啟一項建議行動及其說明，「Request changes」「Reject」「Approve」按鈕均未按下。",
+          ),
         },
         {
           id: "WA-CRM-04",
