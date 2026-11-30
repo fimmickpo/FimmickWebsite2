@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { zh, type Locale } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 
@@ -14,6 +14,11 @@ type Media = { id: string; src: string; poster: string; posterSmall: string; wid
  */
 export function ProductVideoPlayer({ locale, media, title, transcriptHref }: { locale: Locale; media: Media; title: string; transcriptHref: string }) {
   const [state, setState] = useState<"poster" | "playing" | "error">("poster");
+  // Until this component hydrates, the poster button has no handler, so a tap on it would be lost (a
+  // slow phone, or a click as soon as the page shows). Before hydration the poster lets taps through to
+  // the <video>, which keeps native controls; a film started that way reports "playing" on its first
+  // timeupdate after hydration. false on the server and while hydrating, true after.
+  const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
   const started = useRef(false);
   const video = useRef<HTMLVideoElement>(null);
   const en = locale === "en";
@@ -23,7 +28,7 @@ export function ProductVideoPlayer({ locale, media, title, transcriptHref }: { l
       <video
         ref={video}
         className="player__video"
-        controls={playing}
+        controls={playing || !hydrated}
         playsInline
         preload="none"
         poster={media.posterSmall}
@@ -37,6 +42,9 @@ export function ProductVideoPlayer({ locale, media, title, transcriptHref }: { l
           started.current = true;
           track("video_started", { video: `product-${media.id}`, locale });
         }}
+        onTimeUpdate={(e) => {
+          if (state === "poster" && !e.currentTarget.paused) setState("playing");
+        }}
         onEnded={() => track("video_completed", { video: `product-${media.id}`, locale })}
         onError={(e) => {
           if (e.target !== e.currentTarget) return;
@@ -49,6 +57,7 @@ export function ProductVideoPlayer({ locale, media, title, transcriptHref }: { l
         <button
           type="button"
           className="player__poster"
+          data-inert={hydrated ? undefined : ""}
           onClick={() => {
             setState("playing");
             video.current?.play().catch(() => {});
@@ -75,3 +84,5 @@ export function ProductVideoPlayer({ locale, media, title, transcriptHref }: { l
     </div>
   );
 }
+
+const noSubscribe = () => () => {};

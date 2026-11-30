@@ -68,7 +68,8 @@ export const waveAHansServiceSlugs = new Set([
 
 /** zh-hans pages that keep the pre-v5.2 approved text (no Tess file for that page). */
 export function preservedHansPath(rest: string): boolean {
-  if (rest === "/contact" || rest === "/privacy" || rest === "/terms" || rest === "/cookies") return true;
+  // /contact is not listed: its page renders the v5.2 screen in all three locales.
+  if (rest === "/privacy" || rest === "/terms" || rest === "/cookies") return true;
   if (rest === "/products/whatsapp-aigc") return true;
   if (rest.startsWith("/services/")) return !waveAHansServiceSlugs.has(rest.slice("/services/".length));
   if (rest === "/ai-transformation" || rest.startsWith("/ai-transformation/")) return true;
