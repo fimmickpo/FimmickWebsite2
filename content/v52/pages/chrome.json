@@ -2227,6 +2227,7 @@
         "el": "div",
         "cls": "sticky-bar",
         "id": "stickybar",
+        "role": "region",
         "label": "Book a 20-minute call",
         "c": [
           {
@@ -4507,6 +4508,7 @@
         "el": "div",
         "cls": "sticky-bar",
         "id": "stickybar",
+        "role": "region",
         "label": "預約 20 分鐘諮詢",
         "c": [
           {
@@ -6787,6 +6789,7 @@
         "el": "div",
         "cls": "sticky-bar",
         "id": "stickybar",
+        "role": "region",
         "label": "预约 20 分钟咨询",
         "c": [
           {
