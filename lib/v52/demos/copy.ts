@@ -73,53 +73,12 @@ export type DemoSpec = { title: DemoText; note: DemoText; captions: DemoText[]; 
 
 const T = (en: string, zh: string): DemoText => ({ en, "zh-hant": zh });
 const APPROVE = T("Approve", "批准");
-const AGREED = T("Agreed", "已確定");
 
 /**
  * The other product walkthroughs, as data. Each step shows only what that product page states; names,
  * figures and messages are invented (Sample / 示例). Pending marketing sign-off, like the GEO copy above.
  */
 export const NEW_DEMO_SPECS_FOR_APPROVAL = {
-  "ai-website": {
-    title: T("Website project", "網站項目"),
-    note: T("The scope is agreed for each project.", "範圍按每個項目協定。"),
-    captions: [
-      T("Agree what the site must do for your business.", "確定網站需要為您的業務完成的工作。"),
-      T("FIMMICK builds to the agreed scope.", "FIMMICK 按協定範圍建置。"),
-      T("We check the site before it goes live.", "上線前，我們會檢查網站。"),
-      T("We review it together; it goes live after your sign-off.", "與您的團隊一同審閱，經您確認後才上線。"),
-    ],
-    screens: [
-      [
-        { k: "kicker", text: T("Requirements", "需求") },
-        { k: "rows", items: [
-          { icon: "tick", label: T("Visitor journey for your sector", "切合行業的訪客流程"), meta: AGREED },
-          { icon: "tick", label: T("Pages and content", "頁面及內容"), meta: AGREED },
-          { icon: "tick", label: T("Online store: products, inventory and orders", "網上商店：產品、存貨及訂單"), meta: AGREED },
-          { icon: "tick", label: T("Enquiry form to your team", "直達您團隊的查詢表格"), meta: AGREED },
-        ] },
-      ],
-      [
-        { k: "wire" },
-        { k: "meter", label: T("Pages built", "已建置頁面"), value: 75, shown: "6 / 8" },
-      ],
-      [
-        { k: "kicker", text: T("Pre-launch check", "上線前檢查") },
-        { k: "rows", items: [
-          { icon: "tick", label: T("Links and forms", "連結及表格"), meta: T("Checked", "已檢查") },
-          { icon: "tick", label: T("Mobile layout", "手機版面"), meta: T("Checked", "已檢查") },
-          { icon: "tick", label: T("Page titles and descriptions", "頁面標題及描述"), meta: T("Checked", "已檢查") },
-          { icon: "wait", label: T("AI-search readiness (GEO scan)", "AI 搜尋就緒程度（GEO 體檢）"), meta: T("Checking", "檢查中") },
-        ] },
-      ],
-      [
-        { k: "pill", text: T("Ready for your review", "待您審閱"), tone: "pending" },
-        { k: "card", kicker: T("Review together", "一同審閱"), title: T("www.example.com", "www.example.com"), body: T("8 pages, online store and enquiry form, checked before launch.", "8 個頁面、網上商店及查詢表格，已於上線前檢查。") },
-        { k: "actions", items: [{ label: T("Approve launch", "確認上線"), state: "primary" }, { label: T("Request a change", "要求修改"), state: "ghost" }] },
-        { k: "muted", text: T("It goes live only after your sign-off.", "經您確認後，網站才會上線。") },
-      ],
-    ],
-  },
   aip: {
     title: T("FIMMICK AI Platform", "FIMMICK AI Platform"),
     note: T("AI prepares the drafts; your team decides whether each post goes out.", "AI 準備草稿，由您的團隊決定每則貼文是否發佈。"),
@@ -235,6 +194,26 @@ export const NEW_DEMO_SPECS_FOR_APPROVAL = {
       ],
     ],
   },
+} satisfies Record<string, DemoSpec>;
+
+/**
+ * AI Website (NEW-002) and AI Social Listening (NEW-006) have no captured product screens (the AI product
+ * pack holds both: "do not invent UI"; NEW-002's online store and NEW-006's product functions are 待確認 in
+ * the form). Their drawn walkthroughs were replaced on 30 Nov 2026 by these process steps, shown as text
+ * only (components/v52/demos/ProductDemo.tsx ProductProcess). The steps are the walkthroughs' published
+ * captions; no screen, figure, status or button is drawn.
+ */
+export const NEW_PROCESS_COPY_FOR_APPROVAL = {
+  "ai-website": {
+    title: T("Website project", "網站項目"),
+    note: T("The scope is agreed for each project.", "範圍按每個項目協定。"),
+    captions: [
+      T("Agree what the site must do for your business.", "確定網站需要為您的業務完成的工作。"),
+      T("FIMMICK builds to the agreed scope.", "FIMMICK 按協定範圍建置。"),
+      T("We check the site before it goes live.", "上線前，我們會檢查網站。"),
+      T("We review it together; it goes live after your sign-off.", "與您的團隊一同審閱，經您確認後才上線。"),
+    ],
+  },
   "social-listening": {
     title: T("AI Social Listening", "AI Social Listening"),
     note: T("The source scope is agreed for each project; no automatic replies.", "來源範圍按每個項目協定；不設自動回覆。"),
@@ -244,40 +223,5 @@ export const NEW_DEMO_SPECS_FOR_APPROVAL = {
       T("Your team reviews the source conversations.", "您的團隊審閱原始對話。"),
       T("Your team decides the next step.", "由您的團隊決定下一步。"),
     ],
-    screens: [
-      [
-        { k: "field", label: T("Question", "問題"), value: T("What do customers say about our delivery?", "顧客如何評價我們的送貨服務？") },
-        { k: "kicker", text: T("Public-source scope", "公開來源範圍") },
-        { k: "rows", items: [
-          { icon: "tick", label: T("Public forums", "公開討論區"), meta: AGREED },
-          { icon: "tick", label: T("Public review sites", "公開評論網站"), meta: AGREED },
-          { icon: "wait", label: T("Social platforms", "社交平台"), meta: T("Permissions under review", "權限評估中") },
-        ] },
-      ],
-      [
-        { k: "bars", label: T("Consumer themes, share of conversations, last 30 days", "消費者主題，對話佔比，過去 30 日"), items: [
-          { label: T("Delivery time", "送貨時間"), value: 45, shown: "45%" },
-          { label: T("Packaging", "包裝"), value: 25, shown: "25%" },
-          { label: T("Price", "價格"), value: 20, shown: "20%" },
-          { label: T("Customer service", "客戶服務"), value: 10, shown: "10%" },
-        ] },
-      ],
-      [
-        { k: "kicker", text: T("Source conversations", "原始對話") },
-        { k: "rows", items: [
-          { icon: "tick", label: T("“Arrived a day late, but well packed.”", "「遲了一天送到，但包裝妥當。」"), meta: T("Forum", "討論區") },
-          { icon: "tick", label: T("“Can I choose an evening slot?”", "「可以選擇晚間時段嗎？」"), meta: T("Review site", "評論網站") },
-          { icon: "wait", label: T("“The box was too big for two items.”", "「兩件貨品用了太大的箱。」"), meta: T("In review", "審閱中") },
-        ] },
-      ],
-      [
-        { k: "kicker", text: T("Next steps", "下一步") },
-        { k: "numbered", items: [
-          { label: T("Look into evening delivery slots", "研究晚間送貨時段"), status: T("Team decision", "團隊決定"), tone: "ok" },
-          { label: T("Brief the content team on packaging", "向內容團隊簡報包裝主題"), status: T("Team decision", "團隊決定"), tone: "ok" },
-        ] },
-        { k: "muted", text: T("No automatic replies; your team decides what to do.", "不設自動回覆，由您的團隊決定如何跟進。") },
-      ],
-    ],
   },
-} satisfies Record<string, DemoSpec>;
+} satisfies Record<string, { title: DemoText; note: DemoText; captions: DemoText[] }>;

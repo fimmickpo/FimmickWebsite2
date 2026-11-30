@@ -132,9 +132,6 @@
                         "cls": "pcard",
                         "c": [
                           {
-                            "slot": "product-preview-ai-website"
-                          },
-                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -407,9 +404,6 @@
                         "el": "article",
                         "cls": "pcard",
                         "c": [
-                          {
-                            "slot": "product-preview-social-listening"
-                          },
                           {
                             "el": "div",
                             "cls": "pcard-top",
@@ -983,9 +977,6 @@
                         "cls": "pcard",
                         "c": [
                           {
-                            "slot": "product-preview-ai-website"
-                          },
-                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -1258,9 +1249,6 @@
                         "el": "article",
                         "cls": "pcard",
                         "c": [
-                          {
-                            "slot": "product-preview-social-listening"
-                          },
                           {
                             "el": "div",
                             "cls": "pcard-top",
@@ -1834,9 +1822,6 @@
                         "cls": "pcard",
                         "c": [
                           {
-                            "slot": "product-preview-ai-website"
-                          },
-                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -2109,9 +2094,6 @@
                         "el": "article",
                         "cls": "pcard",
                         "c": [
-                          {
-                            "slot": "product-preview-social-listening"
-                          },
                           {
                             "el": "div",
                             "cls": "pcard-top",

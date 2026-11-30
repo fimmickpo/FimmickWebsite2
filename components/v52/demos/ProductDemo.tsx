@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { toHans } from "@/lib/hans";
-import { DEMO_LABELS, NEW_DEMO_COPY_FOR_APPROVAL, NEW_DEMO_SPECS_FOR_APPROVAL, type DemoBlock, type DemoText } from "@/lib/v52/demos/copy";
+import { DEMO_LABELS, NEW_DEMO_COPY_FOR_APPROVAL, NEW_DEMO_SPECS_FOR_APPROVAL, NEW_PROCESS_COPY_FOR_APPROVAL, type DemoBlock, type DemoText } from "@/lib/v52/demos/copy";
 import { DemoPlayer } from "./DemoPlayer";
 import styles from "./Demo.module.css";
 
@@ -49,6 +49,7 @@ export function ProductPreview({ id, locale }: { id: string; locale: Locale }) {
 }
 
 export function ProductDemo({ id, locale }: { id: string; locale: Locale }) {
+  if (id in NEW_PROCESS_COPY_FOR_APPROVAL) return <ProductProcess id={id as keyof typeof NEW_PROCESS_COPY_FOR_APPROVAL} locale={locale} />;
   if (!hasProductDemo(id)) return null;
   const { t, copy, screens } = demoParts(id, locale);
   const labels = {
@@ -59,6 +60,30 @@ export function ProductDemo({ id, locale }: { id: string; locale: Locale }) {
     note: [t(DEMO_LABELS.synthetic), t(copy.note)].join(locale === "en" ? " " : ""),
   };
   return <DemoPlayer title={t(copy.title)} screens={screens} captions={copy.captions.map(t)} labels={labels} />;
+}
+
+/**
+ * How a project runs, as text only: for products with no captured screens (AI Website, AI Social
+ * Listening), so nothing that looks like product UI is drawn. Numbers sit in rounded squares (brand
+ * guideline v0.3.4c p.32 Rule 3: markers are rounded squares, not circles).
+ */
+function ProductProcess({ id, locale }: { id: keyof typeof NEW_PROCESS_COPY_FOR_APPROVAL; locale: Locale }) {
+  const t = translator(locale);
+  const copy = NEW_PROCESS_COPY_FOR_APPROVAL[id];
+  return (
+    <div className={styles.process} data-product-process={id}>
+      <p className={styles.processTitle}>{t(copy.title)}</p>
+      <ol className={styles.processSteps}>
+        {copy.captions.map((c, i) => (
+          <li key={i} className={styles.processStep}>
+            <span className={styles.processNum} aria-hidden="true">{i + 1}</span>
+            <span>{t(c)}</span>
+          </li>
+        ))}
+      </ol>
+      <p className={styles.note}>{t(copy.note)}</p>
+    </div>
+  );
 }
 
 // The icons are drawn in CSS (no glyph in the page text), and the row's words say the same thing.
