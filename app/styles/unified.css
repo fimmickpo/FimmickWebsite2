@@ -87,3 +87,15 @@
    eyebrow and lede colours above are for light surfaces, so they are reset here. */
 .u-v52 .section--night { background: var(--logo-grey); }
 .u-v52 .section--night :is(.eyebrow, .lead, .section-head .lead) { color: #fff; }
+
+/* Remaining lifted surfaces on legacy-layout pages: generic cards (with their hover lift), diagram
+   frames and panels, the workbench, the video frame and the contact forms take brand Mode A too
+   (16 px radius, 1 px line, no shadow; p.32 Rule 4). A linked card marks hover with its border. */
+.u-v52 :is(.card, .flow-scene, .selector-panel, .layers--light .layer-panel, .workbench, .player, .form, .enquiry) { box-shadow: none; }
+.u-v52 :is(.card, .flow-scene, .selector-panel, .workbench, .player, .form, .enquiry) { border-radius: 16px; }
+.u-v52 .card--link::after { display: none; }
+.u-v52 .card--link:hover { transform: none; border-color: var(--magenta-700); }
+
+/* Flow diagram labels: on phones the role and its value stack instead of splitting the card into two
+   narrow columns that wrapped word by word ("PREPARED / WORK" beside "INSTAGRAM / CAPTION · / DRAFT"). */
+@media (max-width: 599px) { .u-v52 .flow-card__label { flex-direction: column; gap: 2px; } }
