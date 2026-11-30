@@ -32,7 +32,14 @@ export function ProductVideo({ id, locale }: { id: string; locale: Locale }) {
           inLanguage: "zh-Hant-HK",
         }}
       />
-      <ProductVideoPlayer locale={locale} media={v} title={title} transcriptHref={`#${transcriptId}`} />
+      {/* Only what the player needs crosses to the client: the copy (title, note, transcript) is rendered
+          here on the server, in the page language, and never ships in the client payload. */}
+      <ProductVideoPlayer
+        locale={locale}
+        media={{ id: v.id, src: v.src, poster: v.poster, posterSmall: v.posterSmall, width: v.width, height: v.height, durationSeconds: v.durationSeconds }}
+        title={title}
+        transcriptHref={`#${transcriptId}`}
+      />
       <figcaption className={styles.filmCaption}>
         <p className={styles.filmTitle}>{title}</p>
         <p className={styles.note}>
