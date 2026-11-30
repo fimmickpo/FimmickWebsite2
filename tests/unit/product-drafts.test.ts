@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PRODUCT_PAGE_COPY as COPY } from "@/content/product-drafts";
 import { DRAFT_PATHS, publicPages } from "@/lib/pages";
-import { NEW_SCREENS_FOR_APPROVAL } from "@/lib/v52/demos/screens";
+import { PRODUCT_SCREENS } from "@/lib/v52/demos/screens";
 
 // Form rows whose screens were captured (AI product pack ALLOW-LIST.md); nothing else may become a feature.
 const CAPTURED = { "content-calendar": ["L590", "L591", "L592", "L593", "L594", "L595"], "ad-copilot": ["L710", "L711", "L712"] };
@@ -11,7 +11,7 @@ describe("product pages: AI Content Calendar and AI Ad Copilot", () => {
     it(`${slug} is a published page with captured screens`, () => {
       expect(DRAFT_PATHS).not.toContain(`/products/${slug}`);
       expect(publicPages().map((p) => p.path)).toContain(`/products/${slug}`);
-      expect(NEW_SCREENS_FOR_APPROVAL[slug]?.[0].product).toBe(page.name);
+      expect(PRODUCT_SCREENS[slug]?.[0].product).toBe(page.name);
     });
 
     it(`${slug} lists captured form rows only, once each`, () => {

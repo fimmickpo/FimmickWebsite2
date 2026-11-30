@@ -1,6 +1,7 @@
 /**
- * Captured product screens (DRAFT, for approval). Shown only in review builds (SITE_ENV other than
- * "production"); production keeps the sample walkthrough until the screens are approved.
+ * Captured product screens, approved by Willy on 30 Nov 2026 ("approve the screenshots"). Shown on the
+ * GEO, FIMMICK AI Platform (with AI Content Studio), AI CRM, AI Content Calendar and AI Ad Copilot pages in
+ * every build; they replaced the drawn walkthroughs.
  *
  * Source: FIMMICK AI product pack, 30 Nov 2026 (FIMMICK-ai-images-and-videos.zip), checked against the
  * website-animation allow-list (website-anims-20261129/ALLOW-LIST.md, MOTION-SPEC.md). Every file in
@@ -45,16 +46,15 @@ const CRM_APPROVAL = T(
   "批准一項建議，並不代表該建議已在外部渠道執行。",
 );
 
-export const NEW_SCREEN_COPY_FOR_APPROVAL = {
+export const PRODUCT_SCREEN_COPY = {
   heading: T("Product screens", "產品畫面"),
   lead: T(
     "Screens captured from the product, with sample data. Nothing on them has been submitted, sent or approved.",
     "以下為產品實際畫面，所用資料均為示範。畫面上的操作均未提交、未發出，亦未批准。",
   ),
-  draft: T("Draft for review — not published", "審閱稿，尚未發布"),
 } as const;
 
-export const NEW_SCREENS_FOR_APPROVAL: Record<string, ScreenGroup[]> = {
+export const PRODUCT_SCREENS: Record<string, ScreenGroup[]> = {
   geo: [
     {
       product: "GEO / AI SEO",
@@ -280,9 +280,9 @@ export const NEW_SCREENS_FOR_APPROVAL: Record<string, ScreenGroup[]> = {
           sha256: "b5c4ee9f1130555174e071439355bd5243dbcc3c032a28d056c7efe1c221f8ac",
           width: 1920,
           height: 1072,
-          title: T("Account overview and alerts", "帳戶總覽與警示"),
-          caption: T("Accounts, spend and alerts in a sample workspace. All figures are sample data.", "示範空間的帳戶、花費及警示。所有數字均為示範資料。"),
-          alt: T("The overview of a sample workspace: summary cards, one alert and two sample accounts.", "示範空間總覽：摘要卡、一項需要留意的警示及兩個示範帳戶。"),
+          title: T("Account overview", "帳戶總覽"),
+          caption: T("Accounts, spend and items that need attention in a sample workspace. All figures are sample data.", "示範空間的帳戶、花費及需要留意的項目。所有數字均為示範資料。"),
+          alt: T("The overview of a sample workspace: summary cards, one item that needs attention and two sample accounts.", "示範空間總覽：摘要卡、一項需要留意的項目及兩個示範帳戶。"),
         },
         {
           id: "WA-ADS-02",
@@ -303,4 +303,4 @@ export const NEW_SCREENS_FOR_APPROVAL: Record<string, ScreenGroup[]> = {
   ],
 };
 
-export const hasProductScreens = (slug: string) => slug in NEW_SCREENS_FOR_APPROVAL;
+export const hasProductScreens = (slug: string) => slug in PRODUCT_SCREENS;

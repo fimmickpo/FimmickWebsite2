@@ -31,7 +31,7 @@ export function ProductDraftPage({ locale, slug }: { locale: Locale; slug: Produ
       />
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container stack" style={{ ["--stack" as string]: "24px" }}>
-          <ProductScreens id={slug} locale={locale} published />
+          <ProductScreens id={slug} locale={locale} />
           <ProductVideo id={slug} locale={locale} />
           <section className="stack" aria-labelledby="features" style={{ ["--stack" as string]: "12px" }}>
             <h2 id="features">{t(COPY.features, locale)}</h2>

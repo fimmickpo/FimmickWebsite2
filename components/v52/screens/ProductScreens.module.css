@@ -10,17 +10,6 @@
   color: #343434;
 }
 
-.draft {
-  display: inline-block;
-  margin: 0 0 12px;
-  padding: 2px 10px;
-  border: 1px dashed #c4007a;
-  border-radius: 999px;
-  color: #c4007a;
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
 .heading {
   margin: 4px 0 0;
   color: #000;

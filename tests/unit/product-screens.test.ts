@@ -2,9 +2,9 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { NEW_SCREENS_FOR_APPROVAL } from "@/lib/v52/demos/screens";
+import { PRODUCT_SCREENS } from "@/lib/v52/demos/screens";
 
-const screens = Object.values(NEW_SCREENS_FOR_APPROVAL).flat().flatMap((g) => g.screens);
+const screens = Object.values(PRODUCT_SCREENS).flat().flatMap((g) => g.screens);
 
 // Stills that must not appear: on HOLD for re-capture, outside the allow-list, or carrying #1F2937 chrome.
 const FORBIDDEN_SHA = new Set([
@@ -34,7 +34,7 @@ describe("captured product screens (draft)", () => {
   });
 
   it("keeps form L148–L149 in every GEO caption", () => {
-    for (const s of NEW_SCREENS_FOR_APPROVAL.geo.flatMap((g) => g.screens)) {
+    for (const s of PRODUCT_SCREENS.geo.flatMap((g) => g.screens)) {
       expect(s.caption["zh-hant"]).toContain("掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。");
     }
   });
@@ -46,9 +46,9 @@ describe("captured product screens (draft)", () => {
   });
 
   it("uses locked product names only", () => {
-    const names = Object.values(NEW_SCREENS_FOR_APPROVAL).flat().map((g) => g.product);
+    const names = Object.values(PRODUCT_SCREENS).flat().map((g) => g.product);
     for (const n of names) expect(["GEO / AI SEO", "AI Content Studio", "AI Content Calendar", "AI Ad Copilot", "AI CRM", "FIMMICK AI Platform"]).toContain(n);
-    const text = JSON.stringify(NEW_SCREENS_FOR_APPROVAL);
+    const text = JSON.stringify(PRODUCT_SCREENS);
     expect(text).not.toMatch(/AISO|AIMax|AI Ops/);
   });
 });

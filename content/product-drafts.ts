@@ -67,7 +67,7 @@ export const PRODUCT_PAGE_COPY = {
         zh: "週報範圍為 Google Ads；資料存取與每項分析範圍須先議定。",
       },
       features: [
-        { formLine: "L712", text: { en: "An account overview with alerts, such as a rise in cost per acquisition.", zh: "帳戶總覽及警示，例如每次轉換成本上升。" } },
+        { formLine: "L712", text: { en: "An account overview that lists what needs attention, such as a rise in cost per acquisition.", zh: "帳戶總覽，列出需要留意的項目，例如每次轉換成本上升。" } },
         { formLine: "L710", text: { en: "Ask about an account in a conversation. The permission mode is shown on screen: confirm each time.", zh: "以對話方式查詢帳戶。畫面顯示「權限模式：每次確認」。" } },
         { formLine: "L711", text: { en: "Recommendations wait for a person: view the evidence, mark as done or skip.", zh: "建議須由人員處理：看證據、標記完成或略過。" } },
       ],
