@@ -72,6 +72,8 @@ export function publicPages(): PublicPage[] {
     page("/scan", "conversion", "2026-11-07"),
     page("/products/aip", "product", "2026-11-07"),
     page("/products/property-tools", "product", "2026-11-07"),
+    page("/products/content-calendar", "product", "2026-11-30"),
+    page("/products/ad-copilot", "product", "2026-11-30"),
     page("/solutions/property", "solution", "2026-11-07"),
     page("/solutions/management", "solution", "2026-11-07"),
   ];

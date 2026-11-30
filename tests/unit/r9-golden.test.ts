@@ -13,6 +13,9 @@ import { fingerprint, publishedChrome, publishedMain } from "../helpers/publishe
  *   UPDATE_R9_GOLDEN=1 npx vitest run tests/unit/r9-golden.test.ts
  */
 const GOLDEN = "tests/unit/r9-golden.json";
+// The golden is the production output. Review builds may add draft-only blocks (for example the captured
+// product screens, lib/v52/demos/screens.ts), which must never reach production unreviewed.
+process.env.SITE_ENV = "production";
 const catalog = v52Catalog();
 const entries: [string, () => string][] = [];
 for (const id of Object.keys(catalog.pages)) {

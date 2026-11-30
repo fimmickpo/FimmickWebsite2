@@ -29,11 +29,13 @@ describe("13 Nov product features and R1 copy", () => {
       const listening = block(publishedMain(locale, "products/social-listening"), "product-features-listening", "</section>");
       const products = publishedMain(locale, "products");
 
-      expect(geo).toMatch(/Pro plans are available on some products\.|部分產品設有 Pro 方案。|部分产品设有 Pro 方案。/);
-      expect(geo).toMatch(/client reports|客戶報告|客户报告/);
+      // 30 Nov 2026 (Willy): feature lists keep only the form rows whose screens were captured (ALLOW-LIST.md,
+      // AI product pack). This supersedes the t1113 Pro-plan, client-report and CRM CSV/AI Ops items.
+      expect(geo).not.toMatch(/Pro plans|Pro 方案|client reports|客戶報告|客户报告|magic link|Sign in with Google/);
+      expect(geo).toMatch(/does not track AI mentions or guarantee citations|掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。|扫描衡量的是就绪程度/);
       expect(geo).not.toMatch(/Share-of-Voice|history over time|一段時間內的歷史|一段时间内的历史/);
       expect(geo).not.toMatch(/\$|HK\$|USD|trial/);
-      expect(crm).toContain("CSV");
+      expect(crm).not.toMatch(/CSV|AI Ops|Revenue Desk/);
       expect(crm.match(/AI Review/g)?.length).toBe(1);
       // The Content Calendar and Ad Copilot feature lists were never published: the public render pass removed
       // them from the products hub (OVERVIEW_FEATURES, steers 11–13), and they retired with the catalog
@@ -41,6 +43,7 @@ describe("13 Nov product features and R1 copy", () => {
       expect(products).not.toContain("product-features-calendar");
       expect(products).not.toContain("product-features-ads");
       expect(products).not.toMatch(/keyword-plan template|Keyword plan 模板|account overview alerts/);
+      expect(studio).not.toMatch(/canvas|畫布|画布|MP4|animation|動畫|动画|music|音樂|音乐/i);
       expect(studio).not.toMatch(/not claimed|不聲稱|不声称|successfully generated|export succeeded|已成功生成|已成功匯出|已成功导出/);
       expect(listening).not.toMatch(/WhatsApp|whatsapp|私人群|private group|私人訊息|私人消息/i);
     });

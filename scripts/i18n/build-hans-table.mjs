@@ -48,14 +48,17 @@ function walk(dir, list = []) {
     if (name === "node_modules" || name === ".next" || name === "legacy") continue;
     const stat = fs.statSync(full);
     if (stat.isDirectory()) walk(full, list);
-    else if (/\.(ts|tsx)$/.test(name) && !full.endsWith("hans-table.ts")) list.push(full);
+    // .json too: the v5.2 page copy (content/v52/pages) and other rendered JSON copy live there.
+    else if (/\.(ts|tsx|json)$/.test(name) && !full.endsWith("hans-table.ts")) list.push(full);
   }
   return list;
 }
 
 const chars = new Set();
+// assets-src/photography/scenes.json holds the photographs' alt text (imported by content/photography.ts).
+const extraFiles = [path.join(root, "assets-src", "photography", "scenes.json")];
 for (const dir of ["app", "components", "lib", "content"]) {
-  for (const file of walk(path.join(root, dir))) {
+  for (const file of [...walk(path.join(root, dir)), ...(dir === "content" ? extraFiles : [])]) {
     for (const ch of fs.readFileSync(file, "utf8").match(/[㐀-鿿豈-﫿]/g) ?? []) chars.add(ch);
   }
 }
