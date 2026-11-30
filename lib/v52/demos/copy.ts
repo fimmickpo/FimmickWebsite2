@@ -153,53 +153,13 @@ export const NEW_DEMO_SPECS_FOR_APPROVAL = {
       ],
     ],
   },
-  "property-tools": {
-    title: T("AI Ops", "AI Ops"),
-    note: T("The work to monitor and the decisions to record are agreed for each project.", "需要監察的工作及需要記錄的決定，按每個項目協定。"),
-    captions: [
-      T("See to-dos and batch jobs in one staff workspace.", "在同一員工工作區查看待辦事項及批次工作。"),
-      T("Check the health of background jobs.", "檢查背景工作的運作狀況。"),
-      T("Items that need a decision wait for your team.", "需要決定的項目會等待您的團隊處理。"),
-      T("The decision is recorded and shows in reports.", "決定會被記錄，並反映在報告中。"),
-    ],
-    screens: [
-      [
-        { k: "kicker", text: T("Staff workspace", "員工工作區") },
-        { k: "rows", items: [
-          { icon: "dot", label: T("Reply to 3 customer messages", "回覆 3 則客戶訊息"), meta: T("To do", "待辦") },
-          { icon: "dot", label: T("Nightly member import", "每晚會員資料匯入"), meta: T("Batch job", "批次工作") },
-          { icon: "dot", label: T("Monthly statement run", "每月結單處理"), meta: T("Batch job", "批次工作") },
-        ] },
-      ],
-      [
-        { k: "kicker", text: T("Background jobs", "背景工作") },
-        { k: "rows", items: [
-          { icon: "tick", label: T("Member import", "會員資料匯入"), meta: T("Completed", "已完成") },
-          { icon: "tick", label: T("Statement run", "結單處理"), meta: T("Completed", "已完成") },
-          { icon: "cross", label: T("Email sync", "電郵同步"), meta: T("Needs attention", "需要處理") },
-        ] },
-      ],
-      [
-        { k: "card", kicker: T("For review", "待審閱"), title: T("Refund request, order 1042", "退款申請：訂單 1042"), body: T("The amount is above the limit your team set.", "金額超出您團隊設定的上限。") },
-        { k: "actions", items: [{ label: APPROVE, state: "primary" }, { label: T("Reject", "拒絕"), state: "ghost" }] },
-      ],
-      [
-        { k: "pill", text: T("Decision recorded", "決定已記錄"), tone: "ok" },
-        { k: "muted", text: T("Approved by Operations lead, 14:32.", "批准人：營運主管，14:32。") },
-        { k: "bars", label: T("Items reviewed this week", "本週已審閱項目"), items: [
-          { label: T("Approved", "已批准"), value: 70, shown: "14" },
-          { label: T("Rejected", "已拒絕"), value: 20, shown: "4" },
-          { label: T("Waiting", "待處理"), value: 10, shown: "2" },
-        ] },
-      ],
-    ],
-  },
 } satisfies Record<string, DemoSpec>;
 
 /**
- * AI Website (NEW-002) and AI Social Listening (NEW-006) have no captured product screens (the AI product
- * pack holds both: "do not invent UI"; NEW-002's online store and NEW-006's product functions are 待確認 in
- * the form). Their drawn walkthroughs were replaced on 30 Nov 2026 by these process steps, shown as text
+ * AI Website (NEW-002), AI Social Listening (NEW-006) and AI Ops (NEW-008, page /products/property-tools)
+ * have no captured official product screens (the AI product pack holds NEW-002 and NEW-006: "do not invent
+ * UI"; NEW-008's stills are a client's back office, not official UI; NEW-002's online store and NEW-006's
+ * product functions are 待確認 in the form). Their drawn walkthroughs (and /products thumbnails) were replaced on 30 Nov 2026 by these process steps, shown as text
  * only (components/v52/demos/ProductDemo.tsx ProductProcess). The steps are the walkthroughs' published
  * captions; no screen, figure, status or button is drawn.
  */
@@ -222,6 +182,16 @@ export const NEW_PROCESS_COPY_FOR_APPROVAL = {
       T("The dashboard shows trends and consumer themes.", "儀表板顯示趨勢及消費者主題。"),
       T("Your team reviews the source conversations.", "您的團隊審閱原始對話。"),
       T("Your team decides the next step.", "由您的團隊決定下一步。"),
+    ],
+  },
+  "property-tools": {
+    title: T("AI Ops", "AI Ops"),
+    note: T("The work to monitor and the decisions to record are agreed for each project.", "需要監察的工作及需要記錄的決定，按每個項目協定。"),
+    captions: [
+      T("See to-dos and batch jobs in one staff workspace.", "在同一員工工作區查看待辦事項及批次工作。"),
+      T("Check the health of background jobs.", "檢查背景工作的運作狀況。"),
+      T("Items that need a decision wait for your team.", "需要決定的項目會等待您的團隊處理。"),
+      T("The decision is recorded and shows in reports.", "決定會被記錄，並反映在報告中。"),
     ],
   },
 } satisfies Record<string, { title: DemoText; note: DemoText; captions: DemoText[] }>;

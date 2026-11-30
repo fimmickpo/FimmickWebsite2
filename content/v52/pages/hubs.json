@@ -540,9 +540,6 @@
                         "cls": "pcard",
                         "c": [
                           {
-                            "slot": "product-preview-property-tools"
-                          },
-                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -1385,9 +1382,6 @@
                         "cls": "pcard",
                         "c": [
                           {
-                            "slot": "product-preview-property-tools"
-                          },
-                          {
                             "el": "div",
                             "cls": "pcard-top",
                             "c": [
@@ -2218,9 +2212,6 @@
                         "el": "article",
                         "cls": "pcard",
                         "c": [
-                          {
-                            "slot": "product-preview-property-tools"
-                          },
                           {
                             "el": "div",
                             "cls": "pcard-top",

@@ -63,8 +63,8 @@ export function ProductDemo({ id, locale }: { id: string; locale: Locale }) {
 }
 
 /**
- * How a project runs, as text only: for products with no captured screens (AI Website, AI Social
- * Listening), so nothing that looks like product UI is drawn. Numbers sit in rounded squares (brand
+ * How a project runs, as text only: for products with no captured official screens (AI Website, AI
+ * Social Listening, AI Ops), so nothing that looks like product UI is drawn. Numbers sit in rounded squares (brand
  * guideline v0.3.4c p.32 Rule 3: markers are rounded squares, not circles).
  */
 function ProductProcess({ id, locale }: { id: keyof typeof NEW_PROCESS_COPY_FOR_APPROVAL; locale: Locale }) {

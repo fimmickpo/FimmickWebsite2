@@ -30,8 +30,8 @@ describe("product demo copy", () => {
     }
   });
 
-  it("draws no product UI for AI Website or AI Social Listening (no captured screens; AI product pack HOLD)", () => {
-    for (const id of ["ai-website", "social-listening"]) {
+  it("draws no product UI for AI Website, AI Social Listening or AI Ops (no captured official screens)", () => {
+    for (const id of ["ai-website", "social-listening", "property-tools"]) {
       expect(id in NEW_DEMO_SPECS_FOR_APPROVAL, id).toBe(false);
       expect(Object.keys(NEW_PROCESS_COPY_FOR_APPROVAL[id as keyof typeof NEW_PROCESS_COPY_FOR_APPROVAL])).toEqual(["title", "note", "captions"]);
     }
