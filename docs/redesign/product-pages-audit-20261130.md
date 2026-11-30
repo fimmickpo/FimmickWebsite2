@@ -41,7 +41,11 @@ The pack contains allow-listed stills for GEO, AI Content Studio, AI Content Cal
 - **AI CRM**: the lists include "An entry point to the AI Ops staff workspace" and "AI Ops filters…". The sidebar "AI Ops" item is not NEW-008, and this wording blurs the two products.
 - **GEO**: the features grid includes "Sign in with Google or a magic link", "Pro plans", "The paid plan includes client reports". The claim and login screens (L238) are 待確認 in the pack, and no captured still shows the paid tiers.
 
-These are copy changes, so they need Willy's named decision. I did not edit them.
+**Done 30 Nov 2026 (Willy: "trim the feature lists to captured rows").** Each list now keeps only the form rows that have a captured still:
+- **GEO:** L236 scan, plus personalisation (on the scan page), check groups and evidence notes (L241 sample report), and the readiness limit. The zh-Hant line is now form L149 verbatim (it said 體檢 instead of 掃描).
+- **AI Content Studio:** L468, L471, L472 and L473 (asset library only; the product tab is 待確認). The section intro, the `/products` and home cards, and `llms.txt` lost the canvas, retouching, animation, music, MP4 and team-review claims.
+- **AI CRM:** L940–L944. Revenue Desk, quotes, job sheets, CSV, AI Ops, reports and settings are gone (sidebar names only, or not captured).
+- `tests/unit/t1113-features.test.ts` now asserts the trimmed lists; it previously pinned the t1113 Pro-plan, client-report and CSV items.
 
 ### 4. The `/products` hub is uneven (medium)
 - Six cards have a drawn preview and six have none.
@@ -91,7 +95,7 @@ Left out on purpose:
 2. Decide what replaces the drawn demos on AI Website, Social Listening and Property Tools, and the AI Ops hub card. The pack says not to invent UI, so the options are text only or removal.
 3. Make `/products` consistent: one still thumbnail per product that has an allow-listed still, and none for HOLD products.
 4. Give AI Content Calendar and AI Ad Copilot their own pages, or sections on an existing one. That would use WA-CAL-05/06 and WA-ADS-01/02 now, and WA-CAL-01–04 and WA-ADS-03 after re-capture.
-5. Trim the feature lists in problem 3 to the rows the form has captured.
+5. ~~Trim the feature lists in problem 3~~ (done).
 6. Once GM clears the re-captures, add the five HOLD stills and CRM 03 (with L859).
 7. Decide whether the four 60s v3 videos (GEO, Content Studio, Content Calendar, CRM) go on the product pages. If they do, use the existing click-to-play `ExplainerPlayer` pattern, with captions and a transcript.
 8. Merge the two GEO "help beyond the scan" blocks into one.

@@ -33,7 +33,7 @@ Get Found
 
 Create Content
 
-- [AI Content Studio](${origin}/en/products/aip#creativemax): A visual-content workspace for campaign and product content: a free-layout canvas with layers and a timeline; quick edits (remove backgrounds, resize or expand, sharpen, remove objects, local edits); product scene sets; AI-assisted layout; image animation; brand quick-fill; and inspiration, asset and product libraries. Output as images or MP4 for your team to review.
+- [AI Content Studio](${origin}/en/products/aip#creativemax): A visual-content workspace for campaign and product content: describe a post to start, manage posts in list or grid view, and draw on inspiration and asset libraries.
 - [AI Content Calendar](${origin}/en/products#ai-content-calendar): A content workspace with day, week and month views, draft boards and media filters for planning and reviewing your content.
 
 Ads & Insight
@@ -86,7 +86,7 @@ Platform
 
 內容創作
 
-- [AI Content Studio](${origin}/zh-hant/products/aip#creativemax)：視覺內容工作空間，用於活動及產品內容：自由排版畫布配合圖層及時間軸；快速修圖（去背景、改尺寸或擴圖、銳化、移除物件、局部修改）；產品情境圖組；AI 輔助排版；圖片動畫；品牌快填；以及靈感庫、素材庫與產品庫。可輸出為圖片或 MP4，交您的團隊審閱。
+- [AI Content Studio](${origin}/zh-hant/products/aip#creativemax)：視覺內容工作空間，用於活動及產品內容：輸入貼文描述即可開始，可用列表或格狀檢視管理圖文，並運用靈感庫與素材庫。
 - [AI Content Calendar](${origin}/zh-hant/products#ai-content-calendar)：內容工作空間提供日、週、月視圖、草稿看板及素材篩選，方便規劃與檢視內容。
 
 廣告及洞察

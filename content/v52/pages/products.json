@@ -1132,7 +1132,7 @@
                     "el": "p",
                     "id": "studio-direction-body",
                     "c": [
-                      "AI Content Studio is where your team creates campaign visuals and posts, from AI-generated images and quick retouching to product scene sets. Remove backgrounds, resize or extend images, sharpen, remove objects or edit details, then lay out pages on a free-layout canvas with layers, a timeline, animation and music. Brand settings and libraries of inspiration, assets and products help keep the work on-brand, ready to export as images or MP4 for your team to review."
+                      "AI Content Studio is where your team creates campaign visuals and posts. Describe a post to start, manage posts in list or grid view, and draw on libraries of inspiration and assets."
                     ]
                   },
                   {
@@ -1166,67 +1166,13 @@
                           {
                             "el": "li",
                             "c": [
-                              "AI image generation."
+                              "Post management, in list or grid view."
                             ]
                           },
                           {
                             "el": "li",
                             "c": [
-                              "Retouching: background removal, resize or expand, sharpen, object removal and local edits."
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "Product scene image sets."
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "Image animation."
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "AI-assisted layout."
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "Editor templates, AI design, upload, multi-page documents and timeline playback."
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "A free-layout canvas, with layers and a timeline."
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "Animation and music."
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "Image and MP4 output controls."
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "Brand settings, including brand quick-fill."
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "Inspiration, asset and product libraries."
+                              "Inspiration and asset libraries."
                             ]
                           }
                         ]
@@ -1524,7 +1470,7 @@
                     "el": "p",
                     "id": "studio-direction-body",
                     "c": [
-                      "AI Content Studio 是您的團隊製作活動圖文及帖文的地方，涵蓋 AI 生成圖像、快速修圖及產品情境圖組。您可去背景、改尺寸或擴圖、銳化、移除物件或局部編輯，再在自由排版畫布上運用圖層、時間軸、動畫及音樂排版。品牌設定及靈感庫、素材庫與產品庫有助保持品牌一致，完成後可輸出為圖片或 MP4，交您的團隊審閱。"
+                      "AI Content Studio 是您的團隊製作活動圖文及帖文的地方。輸入貼文描述即可開始，並可用列表或格狀檢視管理圖文，以及運用靈感庫與素材庫。"
                     ]
                   },
                   {
@@ -1558,67 +1504,13 @@
                           {
                             "el": "li",
                             "c": [
-                              "AI 圖像生成。"
+                              "圖文管理，可用列表或格狀檢視。"
                             ]
                           },
                           {
                             "el": "li",
                             "c": [
-                              "修圖：去除背景、調整或擴展尺寸、銳化、移除物件及局部修改。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "產品場景圖片組合。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "圖片動畫。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "AI 輔助排版。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "編輯器模板、AI 設計、上傳、多頁文件及時間軸播放。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "自由排版畫布、圖層與時間軸。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "動畫與音樂。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "圖片與 MP4 輸出控制。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "品牌設定，包括品牌快填。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "靈感庫、素材庫與產品庫。"
+                              "靈感庫與素材庫。"
                             ]
                           }
                         ]
@@ -1918,7 +1810,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "AI Content Studio 是您的团队制作活动图文和帖子的地方，涵盖 AI 生成图像、快速修图及产品场景图组。您可以去除背景、调整尺寸或扩图、锐化、移除物体或局部编辑，再在自由排版画布上运用图层、时间轴、动画和音乐排版。品牌设置以及灵感库、素材库和产品库有助于保持品牌一致，完成后可导出为图片或 MP4，交您的团队审阅。"
+                      "AI Content Studio 是您的团队制作活动图文和帖子的地方。输入帖子描述即可开始，并可用列表或网格视图管理图文，以及运用灵感库和素材库。"
                     ]
                   },
                   {
@@ -1945,67 +1837,13 @@
                           {
                             "el": "li",
                             "c": [
-                              "AI 图像生成。"
+                              "图文管理，可用列表或网格视图。"
                             ]
                           },
                           {
                             "el": "li",
                             "c": [
-                              "修图：去除背景、调整或扩展尺寸、锐化、移除对象及局部修改。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "产品场景图片组合。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "图片动画。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "AI 辅助排版。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "编辑器模板、AI 设计、上传、多页文件及时间轴播放。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "自由排版画布、图层与时间轴。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "动画与音乐。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "图片与 MP4 输出控制。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "品牌设置，包括品牌快填。"
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              "灵感库、素材库与产品库。"
+                              "灵感库与素材库。"
                             ]
                           }
                         ]
@@ -2167,37 +2005,7 @@
                       {
                         "el": "li",
                         "c": [
-                          "Revenue Desk, with a lead pipeline and the customer lifecycle."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "A priority action list on Revenue Desk."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Relationship management and renewal tracking."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Tasks in Board and List views."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Quotes, job sheets and campaigns."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Lead CSV import."
+                          "A work overview of the items that need attention."
                         ]
                       },
                       {
@@ -2221,55 +2029,13 @@
                       {
                         "el": "li",
                         "c": [
-                          "An entry point to the AI Ops staff workspace."
+                          "Renewal tracking on a renewal board."
                         ]
                       },
                       {
                         "el": "li",
                         "c": [
-                          "AI Ops filters for flow, status, source, date and needs-attention."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Report date range."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Global search."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Notification settings."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Seven report views."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Report CSV export."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "User management and permission settings."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Role and invitation management."
+                          "Tasks on a board with Open, In progress and Done columns."
                         ]
                       }
                     ]
@@ -2439,37 +2205,7 @@
                       {
                         "el": "li",
                         "c": [
-                          "Revenue Desk：線索銷售管道與客戶生命週期。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Revenue Desk 的優先行動清單。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "關係管理與續約追蹤。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "任務管理（Board 及 List 視圖）。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "報價、工作單與推廣活動。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "線索 CSV 匯入。"
+                          "工作總覽，列出需要關注的項目。"
                         ]
                       },
                       {
@@ -2493,55 +2229,13 @@
                       {
                         "el": "li",
                         "c": [
-                          "AI Ops 員工後台入口。"
+                          "以續約看板追蹤續約。"
                         ]
                       },
                       {
                         "el": "li",
                         "c": [
-                          "AI Ops 篩選：流程、狀態、來源、日期及需要關注。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "報表日期範圍。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "全域搜尋。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "通知設定。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "七類報表。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "報表 CSV 匯出。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "用戶管理與權限設定。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "角色與邀請管理。"
+                          "任務看板，分為待處理、進行中及已完成三欄。"
                         ]
                       }
                     ]
@@ -2733,37 +2427,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Revenue Desk：线索销售管道与客户生命周期。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "Revenue Desk 的优先行动清单。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "关系管理与续约追踪。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "任务管理（看板及列表视图）。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "报价、工作单与推广活动。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "线索 CSV 导入。"
+                      "工作总览，列出需要关注的项目。"
                     ]
                   },
                   {
@@ -2787,55 +2451,13 @@
                   {
                     "el": "li",
                     "c": [
-                      "AI Ops 员工后台入口。"
+                      "以续约看板追踪续约。"
                     ]
                   },
                   {
                     "el": "li",
                     "c": [
-                      "AI Ops 筛选：流程、状态、来源、日期及需要关注。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "报表日期范围。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "全局搜索。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "通知设置。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "七类报表。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "报表 CSV 导出。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "用户管理与权限设置。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "角色与邀请管理。"
+                      "任务看板，分为待处理、进行中及已完成三栏。"
                     ]
                   }
                 ]
@@ -3151,24 +2773,6 @@
                       {
                         "el": "li",
                         "c": [
-                          "Read an interactive result: each check, and which fixes to take first."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Save the result, share a link, or print to PDF from your browser."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Sign in with Google or a magic link."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
                           "Scans can be personalised by industry and region."
                         ]
                       },
@@ -3182,18 +2786,6 @@
                         "el": "li",
                         "c": [
                           "The report notes evidence coverage."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "Pro plans are available on some products."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "The paid plan includes client reports."
                         ]
                       },
                       {
@@ -3549,24 +3141,6 @@
                       {
                         "el": "li",
                         "c": [
-                          "在互動結果中查看逐項檢查，以及應優先處理的修正。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "保存結果、分享連結，或透過瀏覽器列印為 PDF。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "以 Google 或 magic link 登入。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
                           "掃描可按行業及地區個人化。"
                         ]
                       },
@@ -3585,19 +3159,7 @@
                       {
                         "el": "li",
                         "c": [
-                          "部分產品設有 Pro 方案。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "付費方案包括客戶報告。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          "體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                          "掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
                         ]
                       }
                     ]
@@ -4053,24 +3615,6 @@
                   {
                     "el": "li",
                     "c": [
-                      "在交互式结果中查看逐项检查，以及应优先处理的修正。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "保存结果、分享链接，或通过浏览器打印为 PDF。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "以 Google 账户或邮件登录链接登录。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
                       "扫描可按行业及地区个性化。"
                     ]
                   },
@@ -4089,19 +3633,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "部分产品设有 Pro 方案。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "付费方案包括客户报告。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                      "扫描衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
                     ]
                   }
                 ]
