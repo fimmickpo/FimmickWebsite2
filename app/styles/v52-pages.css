@@ -301,3 +301,30 @@
 :is(.v52-page) div.lead>p{font-size:17px;line-height:28px;font-weight:300}
 :is(.v52-page) div.lead>h2+p{margin-top:var(--s-3)}
 :is(.v52-page) div.lead .hint{font-size:14px;line-height:22px;font-weight:400;color:var(--c-muted);margin-top:var(--s-3)}
+
+/* Service detail pages (/services/*, /ai-transformation). Their rules were keyed on a
+   .service-detail-page wrapper that the R9 component no longer renders, so R12 pruned them as
+   unmatched and the pages ran edge to edge. Rebuilt on the v5.2 tokens: 1,200 px grid, green-bar
+   eyebrow, 40/48 display headline, a reading measure for the prose, a boxed scope note and a
+   closing panel like the other v5.2 pages. */
+:is(.v52-page) .detail-wrap{max-width:var(--maxw);margin:0 auto;padding:var(--s-7) var(--gutter) var(--s-8)}
+@media (min-width:1024px){:is(.v52-page) .detail-wrap{padding-top:var(--s-8);padding-bottom:var(--s-9)}}
+:is(.v52-page) #service-body{max-width:760px;margin-top:var(--s-4)}
+:is(.v52-page) #service-body>h1{font-size:32px;line-height:40px;font-weight:900;letter-spacing:-.025em;margin:var(--s-5) 0 var(--s-4);max-width:22ch}
+@media (min-width:1024px){:is(.v52-page) #service-body>h1{font-size:40px;line-height:48px}}
+:is(.v52-page) #service-body>h1+p{font-size:18px;line-height:28px;font-weight:300}
+:is(.v52-page) #service-body>p,
+:is(.v52-page) #service-body>ul{max-width:var(--reading-width);font-size:16px;line-height:26px}
+:is(.v52-page) #service-body>p+p{margin-top:var(--s-3)}
+:is(.v52-page) #service-body>h2{font-size:22px;line-height:30px;font-weight:900;letter-spacing:-.01em;margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-5);border-top:1px solid var(--c-line)}
+@media (min-width:1024px){:is(.v52-page) #service-body>h2{font-size:24px;line-height:32px}}
+:is(.v52-page) #service-body>ul{list-style:none;margin:var(--s-3) 0 0;padding:0}
+:is(.v52-page) #service-body>ul>li{position:relative;padding-left:22px;margin-top:var(--s-2)}
+:is(.v52-page) #service-body>ul>li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--c-green)}
+:is(.v52-page) #service-body>.service-scope-note{font-size:15px;line-height:24px;padding:var(--s-4) var(--s-5);border:1px solid var(--c-line);border-left:4px solid var(--c-green);border-radius:0 var(--r-lg) var(--r-lg) 0;background:var(--c-surface)}
+:is(.v52-page) #service-body>.service-cta{margin-top:var(--s-8);padding:var(--s-6);border-radius:var(--r-lg);background:var(--c-logo-grey);color:#fff}
+:is(.v52-page) #service-body>.service-cta h2{color:#fff;font-size:24px;line-height:32px;font-weight:900}
+:is(.v52-page) #service-body>.service-cta p{margin:var(--s-3) 0 var(--s-5);font-weight:300;max-width:var(--reading-width)}
+@media (min-width:1024px){:is(.v52-page) #service-body>.service-cta{padding:var(--s-7)}:is(.v52-page) #service-body>.service-cta h2{font-size:28px;line-height:36px}}
+:is(.v52-page) .detail-wrap>p:last-child{margin-top:var(--s-6)}
+:is(:lang(zh-Hant-HK), :lang(zh-Hans)) :is(.v52-page) #service-body>:is(h1,h2){letter-spacing:0;word-break:normal;line-break:strict;overflow-wrap:anywhere}
