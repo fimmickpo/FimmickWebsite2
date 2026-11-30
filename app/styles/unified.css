@@ -1,0 +1,83 @@
+/* ------------------------------------------------------------------
+   Unified layer (award pass 3, 30 Nov 2026): legacy-layout pages on the v5.2 visual system.
+
+   The site ran two design languages: the v5.2 pages (brand guideline v0.3.4c Mode A: white, 1 px
+   #E6E6E4 cards at 16 px radius with no shadow, 8 px magenta #C4007A buttons, green-bar eyebrows,
+   Roboto 900 headings, a 1,200 px grid) and the older pages (pink-and-green gradient hero, magenta
+   eyebrow rules, 999 px dark pill buttons, lifted cards, a 1,360 px grid). A page joins the v5.2
+   system by wrapping its content in `.u-v52`; its markup and copy stay as they are. The values below
+   are the v5.2 computed values (products/geo at 1440 and 390 px).
+
+   Kept on purpose: the accent phrase in headlines (every legacy headline carries one; it renders in
+   magenta #C4007A like the v5.2 home "AI"), breadcrumbs, the reveal motion, the diagrams' behaviour.
+------------------------------------------------------------------- */
+
+/* Grid: v5.2 content runs 1,200 px (1,120 px inside the gutters). */
+.u-v52 .container { max-width: 1200px; }
+
+/* Section rhythm: 48 px on phones, 64 px from 1024 px. Surfaces stay #F5F5F4 / white. */
+.u-v52 .section { padding-block: 48px; }
+@media (min-width: 1024px) { .u-v52 .section { padding-block: 64px; } }
+
+/* Hero: plain white, no gradient wash, no rule. */
+.u-v52 .page-hero { background: var(--white); border-bottom: 0; padding-block: 48px 32px; }
+@media (min-width: 1024px) { .u-v52 .page-hero { padding-block: 64px 48px; } }
+.u-v52 .page-hero h1 { font-size: 32px; line-height: 40px; font-weight: 900; letter-spacing: -0.025em; max-width: 22ch; margin-top: 8px; }
+@media (min-width: 1024px) { .u-v52 .page-hero h1 { font-size: 40px; line-height: 48px; } }
+.u-v52 .page-hero .lead { font-size: 16px; line-height: 26px; font-weight: 300; color: var(--text); margin-top: 12px; max-width: 60ch; }
+@media (min-width: 1024px) { .u-v52 .page-hero .lead { font-size: 18px; line-height: 28px; } }
+.u-v52 .accent { color: var(--magenta-700); font-style: normal; }
+.u-v52 .breadcrumbs { font-size: 13px; font-weight: 400; color: var(--muted); margin-bottom: 16px; }
+
+/* Eyebrow: a 4 × 18 px green bar and dark caps, not the magenta rule. */
+.u-v52 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; line-height: 20px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
+.u-v52 .eyebrow::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--green); }
+
+/* Section heads: 28/36 on phones, 40/48 from 1024 px, weight 900; lede 16/26 → 18/28 light. */
+.u-v52 .section-head { max-width: 720px; margin-bottom: 32px; }
+@media (min-width: 1024px) { .u-v52 .section-head { margin-bottom: 48px; } }
+.u-v52 .section-head h2,
+.u-v52 .split h2 { font-size: 28px; line-height: 36px; font-weight: 900; letter-spacing: -0.02em; margin-top: 8px; }
+@media (min-width: 1024px) { .u-v52 .section-head h2, .u-v52 .split h2 { font-size: 40px; line-height: 48px; } }
+.u-v52 .section-head .lead { font-size: 16px; line-height: 26px; font-weight: 300; color: var(--text); margin-top: 12px; }
+@media (min-width: 1024px) { .u-v52 .section-head .lead { font-size: 18px; line-height: 28px; } }
+:is(:lang(zh-Hant-HK), :lang(zh-Hans)) .u-v52 :is(.page-hero h1, .section-head h2, .split h2) { letter-spacing: 0; }
+
+/* Buttons: 8 px radius, no lift. Default = v5.2 secondary (white, dark outline); accent = primary
+   (#C4007A, white text); light = secondary on a dark band. */
+.u-v52 .btn { --btn-bg: var(--white); --btn-fg: var(--text); --btn-border: var(--text); border-width: 2px; border-radius: 8px; font-weight: 700; font-size: 16px; }
+.u-v52 .btn:hover { --btn-bg: var(--surface); transform: none; }
+.u-v52 .btn::after { display: none; }
+.u-v52 .btn--accent { --btn-bg: var(--magenta-700); --btn-fg: #fff; --btn-border: transparent; }
+.u-v52 .btn--accent:hover { --btn-bg: var(--magenta-800); }
+.u-v52 .btn--small { min-height: 44px; padding: 10px 18px; font-size: 15px; }
+
+/* Cards: white, 1 px #E6E6E4, 16 px radius, no shadow or lift (brand p.32 Rule 4). */
+.u-v52 :is(.io-card, .start-card, .hub-card) { border: 1px solid var(--line); border-radius: 16px; box-shadow: none; background: var(--white); }
+.u-v52 .hub-card:hover { transform: none; border-color: var(--magenta-700); }
+.u-v52 .hub-card::after { display: none; }
+.u-v52 .start-card h3, .u-v52 .hub-card h3 { font-size: 20px; line-height: 28px; font-weight: 900; }
+.u-v52 .number-tag { font-size: 14px; font-weight: 900; color: var(--magenta-700); }
+.u-v52 .card-foot { font-weight: 700; color: var(--magenta-700); }
+
+/* Table: the v5.2 card frame. */
+.u-v52 .table-wrap { border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; background: var(--white); }
+
+/* Closing band: the v5.2 closing section (#424241, white type, magenta primary, outline secondary),
+   in place of the dark rounded panel with a magenta glow. */
+.u-v52 .cta-band { background: var(--logo-grey); border-radius: 16px; box-shadow: none; }
+.u-v52 .cta-band::after { display: none; }
+.u-v52 .cta-band h2 { font-size: 28px; line-height: 36px; font-weight: 900; letter-spacing: -0.02em; }
+@media (min-width: 1024px) { .u-v52 .cta-band h2 { font-size: 36px; line-height: 44px; } }
+.u-v52 .cta-band p { color: #fff; font-weight: 300; }
+.u-v52 .cta-band .btn--light { --btn-bg: transparent; --btn-fg: #fff; --btn-border: #fff; }
+.u-v52 .cta-band .btn--light:hover { --btn-bg: rgb(255 255 255 / 8%); }
+
+/* Text links with an arrow: flow inline so a wrapped label keeps its arrow after the last word
+   (the legacy inline-flex link floated it beside the block, as the v5.2 card titles did). */
+.u-v52 .text-link { display: inline-block; min-height: 24px; }
+.u-v52 .text-link .arrow { display: inline; margin-left: 2px; }
+
+/* Chinese headings: normal CJK breaking with strict line-break rules. The legacy keep-all left the
+   accent boundary as the only break, so a narrow screen pushed the closing "。" onto a line of its own. */
+:is(:lang(zh-Hant-HK), :lang(zh-Hans)) .u-v52 :is(.page-hero h1, .section-head h2, .split h2, .cta-band h2) { word-break: normal; line-break: strict; overflow-wrap: anywhere; }

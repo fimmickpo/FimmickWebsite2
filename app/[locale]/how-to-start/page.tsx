@@ -1,3 +1,4 @@
+import "@/app/styles/unified.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { href, t, zh } from "@/lib/i18n";
@@ -37,7 +38,8 @@ export default async function HowToStartPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
   const en = locale === "en";
   return (
-    <>
+    // On the v5.2 visual system (app/styles/unified.css).
+    <div className="u-v52">
       <PageHero locale={locale} crumbs={[{ label: t(copy.title, locale) }]} eyebrow={t(copy.title, locale)} title={en ? "Start with one defined workflow." : zh("由一個清楚的流程開始。", locale)} accent={en ? "one defined workflow." : zh("一個清楚的流程", locale)} lead={t(copy.lead, locale)} />
       <section className="section">
         <div className="container">
@@ -96,6 +98,6 @@ export default async function HowToStartPage({ params }: LocaleParams) {
         </div>
       </section>
       <EnquirySection locale={locale} title={en ? "Tell us which work to improve" : zh("告訴我們想改善哪項工作", locale)} primary={{ label: t(ui.requestDemo, locale), to: "/contact?intent=demo" }} secondary={{ label: en ? "Explore a partnership" : zh("探討合作", locale), to: paths.contact({ intent: "partnership" }) }} />
-    </>
+    </div>
   );
 }
