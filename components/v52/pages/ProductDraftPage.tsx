@@ -5,6 +5,7 @@ import { Shell } from "@/components/shell/Shell";
 import { localePath } from "@/lib/v52/server-pathname";
 import { LinkButton, PageHero } from "@/components/ui";
 import { ProductScreens } from "@/components/v52/screens/ProductScreens";
+import { ProductVideo } from "@/components/v52/demos/ProductVideo";
 import { PRODUCT_PAGE_COPY as COPY, type ProductDraftSlug } from "@/content/product-drafts";
 
 /**
@@ -31,6 +32,7 @@ export function ProductDraftPage({ locale, slug }: { locale: Locale; slug: Produ
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container stack" style={{ ["--stack" as string]: "24px" }}>
           <ProductScreens id={slug} locale={locale} published />
+          <ProductVideo id={slug} locale={locale} />
           <section className="stack" aria-labelledby="features" style={{ ["--stack" as string]: "12px" }}>
             <h2 id="features">{t(COPY.features, locale)}</h2>
             <ul className="stack" style={{ ["--stack" as string]: "6px", paddingLeft: 20, maxWidth: 820 }}>

@@ -1143,6 +1143,9 @@
                     ]
                   },
                   {
+                    "slot": "product-video-studio"
+                  },
+                  {
                     "el": "section",
                     "cls": "prod-sec",
                     "id": "product-features-studio",
@@ -1481,6 +1484,9 @@
                     ]
                   },
                   {
+                    "slot": "product-video-studio"
+                  },
+                  {
                     "el": "section",
                     "cls": "prod-sec",
                     "id": "product-features-studio",
@@ -1812,6 +1818,9 @@
                     "c": [
                       "AI Content Studio 是您的团队制作活动图文和帖子的地方。输入帖子描述即可开始，并可用列表或网格视图管理图文，以及运用灵感库和素材库。"
                     ]
+                  },
+                  {
+                    "slot": "product-video-studio"
                   },
                   {
                     "el": "section",
