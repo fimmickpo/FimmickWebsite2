@@ -181,7 +181,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/en/products#ai-content-calendar",
+                                "href": "/en/products/content-calendar",
                                 "c": [
                                   {
                                     "el": "span",
@@ -219,7 +219,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/en/products#ai-ad-copilot",
+                                "href": "/en/products/ad-copilot",
                                 "c": [
                                   {
                                     "el": "span",
@@ -1368,7 +1368,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/en/products#ai-content-calendar",
+                            "href": "/en/products/content-calendar",
                             "c": [
                               "AI Content Calendar "
                             ]
@@ -1387,7 +1387,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/en/products#ai-ad-copilot",
+                            "href": "/en/products/ad-copilot",
                             "c": [
                               "AI Ad Copilot "
                             ]
@@ -2431,7 +2431,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hant/products#ai-content-calendar",
+                                "href": "/zh-hant/products/content-calendar",
                                 "c": [
                                   {
                                     "el": "span",
@@ -2469,7 +2469,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hant/products#ai-ad-copilot",
+                                "href": "/zh-hant/products/ad-copilot",
                                 "c": [
                                   {
                                     "el": "span",
@@ -3618,7 +3618,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hant/products#ai-content-calendar",
+                            "href": "/zh-hant/products/content-calendar",
                             "c": [
                               "AI Content Calendar "
                             ]
@@ -3637,7 +3637,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hant/products#ai-ad-copilot",
+                            "href": "/zh-hant/products/ad-copilot",
                             "c": [
                               "AI Ad Copilot "
                             ]
@@ -4711,7 +4711,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hans/products#ai-content-calendar",
+                                "href": "/zh-hans/products/content-calendar",
                                 "c": [
                                   {
                                     "el": "span",
@@ -4749,7 +4749,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hans/products#ai-ad-copilot",
+                                "href": "/zh-hans/products/ad-copilot",
                                 "c": [
                                   {
                                     "el": "span",
@@ -5898,7 +5898,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hans/products#ai-content-calendar",
+                            "href": "/zh-hans/products/content-calendar",
                             "c": [
                               "AI Content Calendar "
                             ]
@@ -5917,7 +5917,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hans/products#ai-ad-copilot",
+                            "href": "/zh-hans/products/ad-copilot",
                             "c": [
                               "AI Ad Copilot "
                             ]

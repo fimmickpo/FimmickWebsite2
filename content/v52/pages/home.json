@@ -762,7 +762,7 @@
                           {
                             "el": "a",
                             "cls": "card-title",
-                            "href": "/en/products#ai-ad-copilot",
+                            "href": "/en/products/ad-copilot",
                             "lang": "en",
                             "c": [
                               "AI Ad Copilot ",
@@ -813,7 +813,7 @@
                           {
                             "el": "a",
                             "cls": "card-title",
-                            "href": "/en/products#ai-content-calendar",
+                            "href": "/en/products/content-calendar",
                             "lang": "en",
                             "c": [
                               "AI Content Calendar ",
@@ -2519,7 +2519,7 @@
                           {
                             "el": "a",
                             "cls": "card-title",
-                            "href": "/zh-hant/products#ai-ad-copilot",
+                            "href": "/zh-hant/products/ad-copilot",
                             "lang": "en",
                             "c": [
                               "AI Ad Copilot ",
@@ -2570,7 +2570,7 @@
                           {
                             "el": "a",
                             "cls": "card-title",
-                            "href": "/zh-hant/products#ai-content-calendar",
+                            "href": "/zh-hant/products/content-calendar",
                             "lang": "en",
                             "c": [
                               "AI Content Calendar ",
@@ -4273,7 +4273,7 @@
                           {
                             "el": "a",
                             "cls": "card-title",
-                            "href": "/zh-hans/products#ai-ad-copilot",
+                            "href": "/zh-hans/products/ad-copilot",
                             "lang": "en",
                             "c": [
                               "AI Ad Copilot ",
@@ -4324,7 +4324,7 @@
                           {
                             "el": "a",
                             "cls": "card-title",
-                            "href": "/zh-hans/products#ai-content-calendar",
+                            "href": "/zh-hans/products/content-calendar",
                             "lang": "en",
                             "c": [
                               "AI Content Calendar ",

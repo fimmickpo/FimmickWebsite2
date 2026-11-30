@@ -1,7 +1,6 @@
 /**
- * Draft product pages for AI Content Calendar (NEW-004) and AI Ad Copilot (NEW-005), asked for by Willy
- * on 30 Nov 2026. DRAFT: noindex, outside the sitemap and linked from nowhere (lib/draft-paths.mjs) until
- * the copy is approved. Sources, nothing invented:
+ * Product pages for AI Content Calendar (NEW-004) and AI Ad Copilot (NEW-005), asked for by Willy on
+ * 30 Nov 2026 and published the same day ("publish them and link the hub cards"). Sources, nothing invented:
  * - the /products hub cards (approved copy) for the summary and boundary lines;
  * - the website-animation allow-list (AI product pack, ALLOW-LIST.md) for the features: one line per form
  *   row whose screen was captured, worded to what the screen shows. Rows that are 待確認 or not captured
@@ -22,11 +21,7 @@ export type ProductDraft = {
   features: Feature[];
 };
 
-export const NEW_PRODUCT_DRAFT_COPY_FOR_APPROVAL = {
-  draftNote: {
-    en: "Draft for review. This page is not linked from the site or indexed by search engines until the copy is approved.",
-    zh: "審閱草稿。在文案獲批准前，本頁不會在網站內連結，亦不會被搜尋引擎收錄。",
-  },
+export const PRODUCT_PAGE_COPY = {
   products: { en: "Products", zh: "產品" },
   features: { en: "Features", zh: "功能" },
   cta: { en: "Book a 20-minute call", zh: "預約 20 分鐘諮詢" },
@@ -80,4 +75,4 @@ export const NEW_PRODUCT_DRAFT_COPY_FOR_APPROVAL = {
   } satisfies Record<string, ProductDraft>,
 };
 
-export type ProductDraftSlug = keyof typeof NEW_PRODUCT_DRAFT_COPY_FOR_APPROVAL.pages;
+export type ProductDraftSlug = keyof typeof PRODUCT_PAGE_COPY.pages;

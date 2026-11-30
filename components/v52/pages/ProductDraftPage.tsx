@@ -5,24 +5,21 @@ import { Shell } from "@/components/shell/Shell";
 import { localePath } from "@/lib/v52/server-pathname";
 import { LinkButton, PageHero } from "@/components/ui";
 import { ProductScreens } from "@/components/v52/screens/ProductScreens";
-import { NEW_PRODUCT_DRAFT_COPY_FOR_APPROVAL as COPY, type ProductDraftSlug } from "@/content/product-drafts";
+import { PRODUCT_PAGE_COPY as COPY, type ProductDraftSlug } from "@/content/product-drafts";
 
 /**
- * A draft product page (content/product-drafts.ts): always noindex, outside the sitemap and linked from
- * nowhere until the copy is approved. To publish: add the path to publicPages, remove it from
- * lib/draft-paths.mjs, drop the robots override and the draft note, and link the /products hub card.
+ * A product page built from content/product-drafts.ts (AI Content Calendar, AI Ad Copilot), published
+ * 30 Nov 2026: listed in publicPages and linked from the /products hub cards and the Products menu.
  */
 export function productDraftMetadata(locale: Locale, slug: ProductDraftSlug): Metadata {
   const page = COPY.pages[slug];
-  const meta = pageMetadata({ locale, path: `/products/${slug}`, title: `${page.name} — ${t(page.title, locale).replace(/[.。]$/, "")}`, description: t(page.lead, locale) });
-  return { ...meta, robots: { index: false, follow: false } };
+  return pageMetadata({ locale, path: `/products/${slug}`, title: `${page.name} — ${t(page.title, locale).replace(/[.。]$/, "")}`, description: t(page.lead, locale) });
 }
 
 export function ProductDraftPage({ locale, slug }: { locale: Locale; slug: ProductDraftSlug }) {
   const page = COPY.pages[slug];
   return (
     <Shell locale={locale} pathname={localePath(locale, "products", slug)}>
-      <p className="notice container" role="note" style={{ marginTop: 16 }}>{t(COPY.draftNote, locale)}</p>
       <PageHero
         locale={locale}
         crumbs={[{ label: t(COPY.products, locale), path: "/products" }, { label: page.name }]}
@@ -33,7 +30,7 @@ export function ProductDraftPage({ locale, slug }: { locale: Locale; slug: Produ
       />
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container stack" style={{ ["--stack" as string]: "24px" }}>
-          <ProductScreens id={slug} locale={locale} />
+          <ProductScreens id={slug} locale={locale} published />
           <section className="stack" aria-labelledby="features" style={{ ["--stack" as string]: "12px" }}>
             <h2 id="features">{t(COPY.features, locale)}</h2>
             <ul className="stack" style={{ ["--stack" as string]: "6px", paddingLeft: 20, maxWidth: 820 }}>
