@@ -1,0 +1,97 @@
+# Product pages audit against the 30 Nov AI product pack
+
+Date: 30 Nov 2026 (HKT). Status: review findings plus one draft change, which shows in review builds only. Nothing here is published or approved.
+
+Inputs:
+- `FIMMICK-ai-images-and-videos.zip` (33 of-record stills, 4 GEO buyer remakes, four 60s v3 videos; all sha256 values match its `SHA256SUMS.txt`)
+- `FIMMICK-ai-products-shared.zip` (sha `0c931bf3…9caa`, matches `MANIFEST.md`): `ALLOW-LIST.md`, `MOTION-SPEC.md`, `BRIEF.md`, buyer pack
+- FIMMICK Brand Guideline v0.3.4c (pp. 32–36: mode, cards, caps, web tokens)
+
+The of-record form `FIMMICK-12-products-filled.md` was **not** in the uploads. Every check below that needs a form line (L148–L149, L859 and so on) relies on the allow-list's quotation of that line.
+
+## What the current layout does well
+
+- The tokens in `app/styles/tokens.css` already match guideline p.34 exactly. White text never sits on `#EB008B`, and the site uses no `#1F2937` or `#0B1220`.
+- Cards use a 16 px radius and a 1 px `#E6E6E4` border. Headings are in sentence case, Chinese copy is written in 書面語 with 您, and there is no C2 hero, particles or tagline.
+- The GEO page already carries the readiness disclaimer that form L148–L149 requires.
+- None of the 375 px to 1440 px pages scroll sideways.
+
+## Problems found
+
+### 1. Product visuals are drawn mock UI, and they show things the pack forbids (high)
+`components/v52/demos/ProductDemo.tsx` (the walkthrough at the top of geo, aip, crm-ops, ai-website, social-listening and property-tools, and the thumbnails on `/products`) draws its own product screens, labelled "Sample".
+
+The allow-list says: "Do not invent UI or functions. Do not draw fake product screens." It also bans showing actions as completed (approved, sent, scan done) and bans animating scores.
+
+The current demos break those rules in these places:
+
+| Page | What the drawn demo shows | Rule it breaks |
+|---|---|---|
+| GEO | A scan in progress ("Checking…"), a score that goes from 58 to 74, fixes marked "Applied", "Now passing" | No scan shown as completed, no score animation; 62 and 72 are illustrations, not results |
+| FIMMICK AI Platform | A post marked "Approved by your team", with Approve, Edit again and Do not post buttons | No approval shown as completed; the runtime screens are still 待確認 |
+| AI CRM | "Confirmed by a person", "Approved by Account manager, 10:24" | Buttons must stay unpressed; showing an approval needs form L859 quoted |
+| `/products` hub, AI Ops card | A drawn "AI Ops" console with approval counts | NEW-008 must be left out; its stills belong to client B's back office and are not official UI |
+| AI Website, Social Listening | Drawn screens | NEW-002 and NEW-006 have no official screens (HOLD) |
+
+### 2. Real captured screens exist but are not used (high)
+The pack contains allow-listed stills for GEO, AI Content Studio, AI Content Calendar, AI Ad Copilot, AI CRM and FIMMICK AI Platform. The site shows none of them, so every product looks equally speculative, including those that have real screens.
+
+### 3. Some feature lists claim functions the form marks 待確認 (medium)
+- **AI Content Studio** (`/products/aip#creativemax`, and the `/products` card): the lists include "free-layout canvas with layers and a timeline", "image animation", "Image and MP4 output" and "for your team to review". The allow-list says these rows (L469, L470, L474, L475) are 待確認, and the site must not imply canvas, MP4 export or team review were captured.
+- **AI CRM**: the lists include "An entry point to the AI Ops staff workspace" and "AI Ops filters…". The sidebar "AI Ops" item is not NEW-008, and this wording blurs the two products.
+- **GEO**: the features grid includes "Sign in with Google or a magic link", "Pro plans", "The paid plan includes client reports". The claim and login screens (L238) are 待確認 in the pack, and no captured still shows the paid tiers.
+
+These are copy changes, so they need Willy's named decision. I did not edit them.
+
+### 4. The `/products` hub is uneven (medium)
+- Six cards have a drawn preview and six have none.
+- AI Content Studio, AI Content Calendar and AI Ad Copilot have no page link. AI Content Studio alone has a full-width "Book a 20-minute call" button inside its card.
+- Calendar and Ad Copilot have allow-listed stills but no page to put them on.
+
+### 5. GEO page repeats itself (low)
+- "When you want help beyond the scan" is followed straight away by a boxed "Want help beyond the free scan?" that says the same thing.
+- "What our GEO / AI SEO scan measures" repeats the disclaimer already stated under "A clear measure".
+
+### 6. Pre-existing hydration warning (low, technical)
+On zh-hant and zh-hans pages, the `<html>` CJK font stylesheet's `media` switches from `print` to `all` before hydration, and React logs a mismatch. This happens on every Chinese page and predates this change.
+
+## Change made (draft, review builds only)
+
+`lib/v52/demos/screens.ts` with `components/v52/screens/ProductScreens.tsx`. On review builds (any `SITE_ENV` other than `production`), the drawn walkthrough on these three pages is replaced by a "Product screens" block of real captured stills:
+
+| Page | Stills (allow-list id, form line) |
+|---|---|
+| `/products/geo` | WA-GEO-01 buyer 01 (L236, the "72" is captioned as an illustration), WA-GEO-02 buyer 04 synthetic report shown at full height (L241). Both captions carry L148–L149 verbatim (zh-hant). |
+| `/products/aip` | WA-PLT-01 (L1177), WA-PLT-02 (L1178); AI Content Studio WA-STU-01…04 (L468, L471, L472, L473) |
+| `/products/crm-ops` | WA-CRM-01 (L940), WA-CRM-04 (L943), WA-CRM-05 (L944) |
+
+How the block follows the brand and motion rules:
+- Mode A cards (p.32): white card on the `#F5F5F4` surface, 16 px radius, 1 px `#E6E6E4` border, no shadow.
+- Each still is the original PNG, byte for byte, shown whole. There is no `overflow:hidden`, no max-height and no crop.
+- Motion is the card entrance only: 400 ms, opacity plus a 12 px rise, played once. Reduced motion shows the cards static.
+- A dashed "Draft for review — not published" chip sits on the block.
+
+How the draft is kept out of production:
+- Production output is unchanged.
+- `tests/unit/r9-golden.test.ts` now fingerprints production output, and it still matches the existing golden exactly.
+- `tests/unit/product-screens.test.ts` checks four things:
+  - every file's sha256 and dimensions match the of-record still;
+  - none of the HOLD, delivery-GEO or Platform 04/05 stills is used;
+  - every GEO caption carries L148–L149;
+  - only locked product names are used.
+
+Left out on purpose:
+- The five HOLD stills: GEO 02, Calendar 01 and 03, CRM 02, Ad Copilot 03.
+- CRM 03, which shows an approval; its caption must quote form L859, which was not in the pack.
+- Platform 04 and 05, all AI Ops stills, delivery GEO, and the 60s videos. The videos are delivered v3 assets, but the pack does not clear them for web use.
+
+## Suggested next steps (each needs a named decision)
+
+1. Approve the draft screens block. Then remove the review-only gate so production shows real screens instead of the drawn walkthroughs on GEO, AIP and CRM.
+2. Decide what replaces the drawn demos on AI Website, Social Listening and Property Tools, and the AI Ops hub card. The pack says not to invent UI, so the options are text only or removal.
+3. Make `/products` consistent: one still thumbnail per product that has an allow-listed still, and none for HOLD products.
+4. Give AI Content Calendar and AI Ad Copilot their own pages, or sections on an existing one. That would use WA-CAL-05/06 and WA-ADS-01/02 now, and WA-CAL-01–04 and WA-ADS-03 after re-capture.
+5. Trim the feature lists in problem 3 to the rows the form has captured.
+6. Once GM clears the re-captures, add the five HOLD stills and CRM 03 (with L859).
+7. Decide whether the four 60s v3 videos (GEO, Content Studio, Content Calendar, CRM) go on the product pages. If they do, use the existing click-to-play `ExplainerPlayer` pattern, with captions and a transcript.
+8. Merge the two GEO "help beyond the scan" blocks into one.
