@@ -84,6 +84,8 @@
    Prose (articles, events, legal)
 ------------------------------------------------------------------- */
 .prose { max-width: 72ch; font-size: 1.075rem; }
+/* Archived articles carry code lines and long URLs with no break points; wrap them rather than widen the page. */
+.prose :is(p, li, td, th, blockquote) { overflow-wrap: anywhere; }
 .prose > * + * { margin-top: 1.1em; }
 .prose h2 { font-size: 1.5rem; margin-top: 2em; }
 .prose h3 { font-size: 1.2rem; margin-top: 1.6em; }
@@ -189,9 +191,6 @@ form[data-lead-form] .consents { display: grid; gap: 10px; }
 form[data-lead-form] .chk { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; }
 form[data-lead-form] .chk input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
 
-/* Legal pages: the v5.2 padding rule is scoped to .legal-page .legal-wrap, but these bodies have no
-   .legal-page wrapper, so the text ran to the screen edges and a long zh-Hant heading ("7. Meta
-   平台資料（Facebook 與 Instagram）", keep-all) overflowed a 320 px screen. */
-.v52-page .legal-wrap { padding: 52px 24px 64px; }
-@media (max-width: 600px) { .v52-page .legal-wrap { padding: 32px 20px 48px; } }
+/* Legal pages: the layout lives in v52-pages.css (".legal-wrap", with the service detail pages). Long
+   zh-Hant headings ("7. Meta 平台資料（Facebook 與 Instagram）") must still wrap on a 320 px screen. */
 .legal-wrap :is(h1, h2, h3) { word-break: normal; overflow-wrap: anywhere; }

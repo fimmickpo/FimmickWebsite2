@@ -328,3 +328,27 @@
 @media (min-width:1024px){:is(.v52-page) #service-body>.service-cta{padding:var(--s-7)}:is(.v52-page) #service-body>.service-cta h2{font-size:28px;line-height:36px}}
 :is(.v52-page) .detail-wrap>p:last-child{margin-top:var(--s-6)}
 :is(:lang(zh-Hant-HK), :lang(zh-Hans)) :is(.v52-page) #service-body>:is(h1,h2){letter-spacing:0;word-break:normal;line-break:strict;overflow-wrap:anywhere}
+
+/* Legal pages (/privacy, /terms, /cookies, /data-deletion). Same cause and same system as the service
+   detail pages above: their rules were keyed on a .legal-page wrapper that is not rendered, so they were
+   pruned and the text ran from x = 24 px with display-size section headings. The bodies nest their text
+   in sections and divs (the cookies page), so the rules match descendants. */
+:is(.v52-page) .legal-wrap{max-width:var(--maxw);margin:0 auto;padding:var(--s-7) var(--gutter) var(--s-8)}
+@media (min-width:1024px){:is(.v52-page) .legal-wrap{padding-top:var(--s-8);padding-bottom:var(--s-9)}}
+:is(.v52-page) #legal-body{max-width:760px;font-size:16px;line-height:26px}
+:is(.v52-page) #legal-body p:has(+h1){font-size:13px;line-height:20px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+:is(.v52-page) #legal-body p:has(+h1)::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--c-green)}
+:is(.v52-page) #legal-body h1{font-size:32px;line-height:40px;font-weight:900;letter-spacing:-.025em;margin:var(--s-4) 0 var(--s-2)}
+@media (min-width:1024px){:is(.v52-page) #legal-body h1{font-size:40px;line-height:48px}}
+:is(.v52-page) #legal-body h1+p{font-size:14px;line-height:22px;color:var(--c-muted);margin-bottom:var(--s-6)}
+:is(.v52-page) #legal-body :is(p,ul,ol){max-width:var(--reading-width)}
+:is(.v52-page) #legal-body p+p{margin-top:var(--s-3)}
+:is(.v52-page) #legal-body h2{font-size:22px;line-height:30px;font-weight:900;letter-spacing:-.01em;margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-5);border-top:1px solid var(--c-line)}
+:is(.v52-page) #legal-body h3{font-size:18px;line-height:26px;font-weight:700;margin:var(--s-5) 0 var(--s-2)}
+:is(.v52-page) #legal-body :is(ul,ol){margin:var(--s-3) 0 0;padding-left:22px}
+:is(.v52-page) #legal-body li+li{margin-top:var(--s-2)}
+:is(.v52-page) #legal-body a{color:var(--c-magenta-700);text-decoration:underline;text-underline-offset:3px}
+:is(.v52-page) #legal-body strong{font-weight:700;color:var(--c-title)}
+:is(.v52-page) #legal-body{overflow-wrap:anywhere}
+:is(.v52-page) #legal-body section{padding:0;margin:0}
+:is(:lang(zh-Hant-HK), :lang(zh-Hans)) :is(.v52-page) #legal-body :is(h1,h2){letter-spacing:0}
