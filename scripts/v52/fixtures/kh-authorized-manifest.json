@@ -16,11 +16,11 @@
   "editorial_selection_sha256": "e115b33e1c2411d207187082809b59d05416ec26f8de1cffcad065534233bf1d",
   "counts": {
     "routes": 38,
-    "proposed_entries": 225,
-    "permanent_article_holds": 3,
+    "proposed_entries": 228,
+    "permanent_article_holds": 0,
     "shared_brand_no_write": 152
   },
-  "entry_semantics": "Exactly these 225 route/field/hash-bound metadata entries may be implemented in the existing PR23 draft workstream after source-drift checks; not a generic override or publishing authorization.",
+  "entry_semantics": "Exactly these 228 route/field/hash-bound metadata entries may be implemented in the existing PR23 draft workstream after source-drift checks; not a generic override or publishing authorization. KHT-201/204/208 (the Reels document, og, and twitter titles) moved from holds to entries on the site owner's decision of 30 Nov 2026 (authority.owner_decisions).",
   "entries": [
     {
       "target_id": "KHT-001",
@@ -3023,6 +3023,36 @@
       }
     },
     {
+      "target_id": "KHT-201",
+      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
+      "editorial_field": "title",
+      "field": "title",
+      "selector": "title",
+      "expectedCount": 1,
+      "before": "Instagram︰十大最熱門 Instagram Reels Hashtags | FIMMICK",
+      "oldHash": "5656c8bf322454f0c5d3beb0972389e6590b3f6e29c4015d220a50b54c6b1bcd",
+      "literal": "Instagram：最热门 Instagram Reels Hashtags | FIMMICK",
+      "newHash": "63feb6e20de11212ae9c7cb530393db736e66392e9fde1a93c8766587cd0ad9e",
+      "runtime_baseline_id": "KHM-041",
+      "historical_selection_baseline_id_not_authority": "KHM-040",
+      "source_identity": {
+        "head": "e12f67b574c9f1a23c352ec54308cfad15923942",
+        "article_index_blob": "3d74c7805bf97f8e14c22141eccb5430c2a02d2b",
+        "record": "content/legacy/article-index.json#instagram-2022-top-10-hashtags-reels-and-selection-tips/en/title",
+        "source_locale": "en",
+        "body_pin": {
+          "source": "en",
+          "bodySha256": "534eea801c66040f6540308f61564a3f472138edc4753ccd5709bcbceb94b2c9",
+          "renderedBodySha256": "5cba09cfe01331d1faefb2c2db70f9f2d2ed8ce9d0c4be0009e5c17175bc3b37"
+        }
+      },
+      "authority_note": "Willy, 30 Nov 2026: drop the count",
+      "former_hold": {
+        "action": "no-write",
+        "reason": "HOLD: original title says 十大 but archived .prose section 最熱門 Instagram Reels Hashtags has20 hashtag entries. Reconcile intended title/count internally before selecting Simplified metadata. Do not silently change ten to twenty or discard the count."
+      }
+    },
+    {
       "target_id": "KHT-202",
       "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
       "editorial_field": "description",
@@ -3048,6 +3078,36 @@
       }
     },
     {
+      "target_id": "KHT-204",
+      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
+      "editorial_field": "og:title",
+      "field": "og:title",
+      "selector": "meta[property=\"og:title\"]",
+      "expectedCount": 1,
+      "before": "Instagram︰十大最熱門 Instagram Reels Hashtags",
+      "oldHash": "b5c1ab3ea91366975980c5a28b64e25666a98e3750d18ac3b09246201004a395",
+      "literal": "Instagram：最热门 Instagram Reels Hashtags",
+      "newHash": "fe99ed8e87257d38c8ce30db3ddc78a0d9141d607cf0567329511eb9eb6bef79",
+      "runtime_baseline_id": "OG-080",
+      "historical_selection_baseline_id_not_authority": "social-sync",
+      "source_identity": {
+        "head": "e12f67b574c9f1a23c352ec54308cfad15923942",
+        "article_index_blob": "3d74c7805bf97f8e14c22141eccb5430c2a02d2b",
+        "record": "content/legacy/article-index.json#instagram-2022-top-10-hashtags-reels-and-selection-tips/en/title",
+        "source_locale": "en",
+        "body_pin": {
+          "source": "en",
+          "bodySha256": "534eea801c66040f6540308f61564a3f472138edc4753ccd5709bcbceb94b2c9",
+          "renderedBodySha256": "5cba09cfe01331d1faefb2c2db70f9f2d2ed8ce9d0c4be0009e5c17175bc3b37"
+        }
+      },
+      "authority_note": "Willy, 30 Nov 2026: drop the count",
+      "former_hold": {
+        "action": "no-write",
+        "reason": "HOLD: original title says 十大 but archived .prose section 最熱門 Instagram Reels Hashtags has20 hashtag entries. Reconcile intended title/count internally before selecting Simplified metadata. Do not silently change ten to twenty or discard the count."
+      }
+    },
+    {
       "target_id": "KHT-205",
       "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
       "editorial_field": "og:description",
@@ -3070,6 +3130,36 @@
           "bodySha256": "534eea801c66040f6540308f61564a3f472138edc4753ccd5709bcbceb94b2c9",
           "renderedBodySha256": "5cba09cfe01331d1faefb2c2db70f9f2d2ed8ce9d0c4be0009e5c17175bc3b37"
         }
+      }
+    },
+    {
+      "target_id": "KHT-208",
+      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
+      "editorial_field": "twitter:title",
+      "field": "twitter:title",
+      "selector": "meta[name=\"twitter:title\"]",
+      "expectedCount": 1,
+      "before": "Instagram︰十大最熱門 Instagram Reels Hashtags",
+      "oldHash": "b5c1ab3ea91366975980c5a28b64e25666a98e3750d18ac3b09246201004a395",
+      "literal": "Instagram：最热门 Instagram Reels Hashtags",
+      "newHash": "fe99ed8e87257d38c8ce30db3ddc78a0d9141d607cf0567329511eb9eb6bef79",
+      "runtime_baseline_id": "OG-082",
+      "historical_selection_baseline_id_not_authority": "social-sync",
+      "source_identity": {
+        "head": "e12f67b574c9f1a23c352ec54308cfad15923942",
+        "article_index_blob": "3d74c7805bf97f8e14c22141eccb5430c2a02d2b",
+        "record": "content/legacy/article-index.json#instagram-2022-top-10-hashtags-reels-and-selection-tips/en/title",
+        "source_locale": "en",
+        "body_pin": {
+          "source": "en",
+          "bodySha256": "534eea801c66040f6540308f61564a3f472138edc4753ccd5709bcbceb94b2c9",
+          "renderedBodySha256": "5cba09cfe01331d1faefb2c2db70f9f2d2ed8ce9d0c4be0009e5c17175bc3b37"
+        }
+      },
+      "authority_note": "Willy, 30 Nov 2026: drop the count",
+      "former_hold": {
+        "action": "no-write",
+        "reason": "HOLD: original title says 十大 but archived .prose section 最熱門 Instagram Reels Hashtags has20 hashtag entries. Reconcile intended title/count internally before selecting Simplified metadata. Do not silently change ten to twenty or discard the count."
       }
     },
     {
@@ -5650,30 +5740,6 @@
   ],
   "holds": [
     {
-      "target_id": "KHT-201",
-      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
-      "field": "title",
-      "old_value_sha256": "5656c8bf322454f0c5d3beb0972389e6590b3f6e29c4015d220a50b54c6b1bcd",
-      "reason": "HOLD: original title says 十大 but archived .prose section 最熱門 Instagram Reels Hashtags has20 hashtag entries. Reconcile intended title/count internally before selecting Simplified metadata. Do not silently change ten to twenty or discard the count.",
-      "action": "no-write"
-    },
-    {
-      "target_id": "KHT-204",
-      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
-      "field": "og:title",
-      "old_value_sha256": "b5c1ab3ea91366975980c5a28b64e25666a98e3750d18ac3b09246201004a395",
-      "reason": "HOLD: original title says 十大 but archived .prose section 最熱門 Instagram Reels Hashtags has20 hashtag entries. Reconcile intended title/count internally before selecting Simplified metadata. Do not silently change ten to twenty or discard the count.",
-      "action": "no-write"
-    },
-    {
-      "target_id": "KHT-208",
-      "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
-      "field": "twitter:title",
-      "old_value_sha256": "b5c1ab3ea91366975980c5a28b64e25666a98e3750d18ac3b09246201004a395",
-      "reason": "HOLD: original title says 十大 but archived .prose section 最熱門 Instagram Reels Hashtags has20 hashtag entries. Reconcile intended title/count internally before selecting Simplified metadata. Do not silently change ten to twenty or discard the count.",
-      "action": "no-write"
-    },
-    {
       "target_id": "KHT-003",
       "route": "/zh-hans/knowledge-hub/2022-digital-marketing-trends-hong-kong",
       "field": "application-name",
@@ -7280,7 +7346,7 @@
     "reconciledAgainstHead": "c444a121cf1665ad8f93e60143c0fcdace8c8b45",
     "selectionSha256": "e115b33e1c2411d207187082809b59d05416ec26f8de1cffcad065534233bf1d",
     "baselineSha256": "71ab64652b516151ba747124c45edcd6c09f1b8543acd4f0e60562c2f25b6ae4",
-    "rule": "Key is the runtime field plus the original emitted-text hash. Do not bind or apply by baseline id. Do not edit known-baseline.json or the original 225 selection to make these ids agree. The ten-versus-twenty Reels count stays unresolved.",
+    "rule": "Key is the runtime field plus the original emitted-text hash. Do not bind or apply by baseline id. Do not edit known-baseline.json or the original 225 selection to make these ids agree. The ten-versus-twenty Reels count was resolved by the site owner on 30 Nov 2026 (drop the count); KHT-201/204/208 are now pins.",
     "rows": [
       {
         "field": "title",
@@ -7291,7 +7357,7 @@
         "selectionTarget": {
           "targetId": "KHT-201",
           "field": "title",
-          "status": "hold",
+          "status": "proposed",
           "oldValueSha256": "5656c8bf322454f0c5d3beb0972389e6590b3f6e29c4015d220a50b54c6b1bcd"
         },
         "baselineBinding": {
@@ -7299,7 +7365,7 @@
           "targetId": "KHT-202",
           "status": "proposed"
         },
-        "mismatch": "baseline_binding pairs KHM-041 with proposed description KHT-202. The runtime row is the document title, and its hash is hold KHT-201."
+        "mismatch": "baseline_binding pairs KHM-041 with proposed description KHT-202. The runtime row is the document title, and its hash is pin KHT-201."
       },
       {
         "field": "meta_desc",
@@ -7316,9 +7382,9 @@
         "baselineBinding": {
           "baselineId": "KHM-040",
           "targetId": "KHT-201",
-          "status": "hold"
+          "status": "proposed"
         },
-        "mismatch": "baseline_binding pairs KHM-040 with hold title KHT-201. The runtime row is meta_desc, and its hash is selected description KHT-202."
+        "mismatch": "baseline_binding pairs KHM-040 with title pin KHT-201. The runtime row is meta_desc, and its hash is selected description KHT-202."
       },
       {
         "field": "og:title",
@@ -7329,11 +7395,11 @@
         "selectionTarget": {
           "targetId": "KHT-204",
           "field": "og:title",
-          "status": "hold",
+          "status": "proposed",
           "oldValueSha256": "b5c1ab3ea91366975980c5a28b64e25666a98e3750d18ac3b09246201004a395"
         },
         "baselineBinding": null,
-        "mismatch": "No KHM id swap. The runtime og:title hash is hold KHT-204. Do not treat KHM-041 as this field."
+        "mismatch": "No KHM id swap. The runtime og:title hash is pin KHT-204. Do not treat KHM-041 as this field."
       },
       {
         "field": "twitter:title",
@@ -7344,11 +7410,11 @@
         "selectionTarget": {
           "targetId": "KHT-208",
           "field": "twitter:title",
-          "status": "hold",
+          "status": "proposed",
           "oldValueSha256": "b5c1ab3ea91366975980c5a28b64e25666a98e3750d18ac3b09246201004a395"
         },
         "baselineBinding": null,
-        "mismatch": "No KHM id swap. The runtime twitter:title hash is hold KHT-208. Do not treat KHM-041 as this field."
+        "mismatch": "No KHM id swap. The runtime twitter:title hash is pin KHT-208. Do not treat KHM-041 as this field."
       }
     ]
   },
@@ -10296,16 +10362,39 @@
       "context": "38 KH articles: fix missing Simplified Chinese metadata, not full article translation"
     },
     "fiona_decision": "2026-11-08: accept e12f67b enforcement and select exactly these editorial-QC-passed metadata entries for draft implementation",
-    "qc_report_sha256": "d4a35a6a82e7d433c6535b6d63d03de233190e4b8ad19bc48ba422f7b2e47c26"
+    "qc_report_sha256": "d4a35a6a82e7d433c6535b6d63d03de233190e4b8ad19bc48ba422f7b2e47c26",
+    "owner_decisions": [
+      {
+        "date": "2026-11-30",
+        "approver": "Willy",
+        "role": "site owner",
+        "targets": [
+          "KHT-201",
+          "KHT-204",
+          "KHT-208"
+        ],
+        "route": "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips",
+        "decision": "drop the count",
+        "question": "The title says 十大 but the article lists 20 hashtags per group; reconcile the intended title/count before selecting Simplified metadata.",
+        "literals": {
+          "title": "Instagram：最热门 Instagram Reels Hashtags | FIMMICK",
+          "og:title": "Instagram：最热门 Instagram Reels Hashtags",
+          "twitter:title": "Instagram：最热门 Instagram Reels Hashtags"
+        },
+        "unchanged": [
+          "zh-hant page",
+          "article body",
+          "language notice",
+          "canonical"
+        ]
+      }
+    ]
   },
   "implementation_limits": {
     "branch": "cursor/cp1b-qc-followup-9e3c",
     "pull_request": "https://github.com/fimmickpo/FimmickWebsite2/pull/23",
     "source_drift": "stop on route/field/count/oldHash mismatch; do not silently rebind",
     "preserve": [
-      "KHT-201",
-      "KHT-204",
-      "KHT-208",
       "38 article bodies",
       "38 language notices",
       "38 canonicals",
@@ -10320,6 +10409,6 @@
     "merge": false,
     "production_deploy": false,
     "www_dns_env_changes": false,
-    "post_apply_acceptance": "same-head complete CI, 225 exact rendered metadata plus three held titles, body/notice/canonical/shared checks and legitimate preview"
+    "post_apply_acceptance": "same-head complete CI, 228 exact rendered metadata, body/notice/canonical/shared checks and legitimate preview"
   }
 }

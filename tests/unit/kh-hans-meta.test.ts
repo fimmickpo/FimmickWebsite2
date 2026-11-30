@@ -12,6 +12,8 @@ type ArticleMeta = { title: string; summary: string; contentLanguage?: string };
 type Article = { slug: string; locales: { en?: ArticleMeta; "zh-hant"?: ArticleMeta; "zh-hans"?: ArticleMeta } };
 
 const reels = "/zh-hans/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips";
+// Site owner's decision, 30 Nov 2026: drop the count (the article lists 20 hashtags per group, not 十大).
+const reelsTitle = "Instagram：最热门 Instagram Reels Hashtags";
 
 function sourceMeta(route: string) {
   const slug = route.split("/").pop() ?? "";
@@ -25,12 +27,18 @@ function sourceMeta(route: string) {
 }
 
 describe("zh-hans knowledge-hub metadata pins", () => {
-  it("binds all 225 pins to the current source and leaves the Reels titles unpinned", () => {
+  it("binds all 228 pins to the current source, including the three Reels titles", () => {
     expect(pins.applyAuthorized).toBe(true);
-    expect(pins.entries).toHaveLength(225);
-    expect(pins.runtimeAlignment["KHM-041"].action).toBe("hold");
+    expect(pins.entries).toHaveLength(228);
+    expect(pins.runtimeAlignment["KHM-041"].action).toBe("pin");
+    expect(pins.runtimeAlignment["KHM-041"].target_id).toBe("KHT-201");
     expect(pins.runtimeAlignment["KHM-040"].target_id).toBe("KHT-202");
-    expect(pins.entries.some((entry) => entry.route === reels && entry.field.endsWith("title"))).toBe(false);
+    const reelsTitles = pins.entries.filter((entry) => entry.route === reels && entry.field.endsWith("title"));
+    expect(reelsTitles.map((entry) => [entry.target_id, entry.field, entry.literal])).toEqual([
+      ["KHT-201", "title", `${reelsTitle} | FIMMICK`],
+      ["KHT-204", "og:title", reelsTitle],
+      ["KHT-208", "twitter:title", reelsTitle],
+    ]);
     for (const entry of pins.entries) {
       const meta = sourceMeta(entry.route);
       expect(sourceEmittedValue(meta.title, meta.summary, entry.field), entry.target_id).toBe(entry.before);
@@ -45,14 +53,16 @@ describe("zh-hans knowledge-hub metadata pins", () => {
     expect(() => applyKhHansPins(entry.route, { title: "Changed title", summary: meta.summary }, base)).toThrow(`kh pin drift ${entry.route} title`);
   });
 
-  it("writes the description pin and keeps the Reels document title on the source", () => {
+  it("writes the Reels description and the Simplified Reels titles", () => {
     const pin = pins.entries.find((entry) => entry.target_id === "KHT-202");
     if (!pin) throw new Error("missing KHT-202");
     const meta = sourceMeta(reels);
     const base = pageMetadata({ locale: "zh-hant", path: "/knowledge-hub/instagram-2022-top-10-hashtags-reels-and-selection-tips", title: meta.title, description: meta.summary.slice(0, 300), type: "article" });
     const applied = applyKhHansPins(reels, meta, base);
     expect(applied.description).toBe(pin.literal);
-    expect(applied.title).toEqual(base.title);
+    expect(applied.title).toEqual({ absolute: `${reelsTitle} | FIMMICK` });
+    expect(applied.openGraph?.title).toBe(reelsTitle);
+    expect(applied.twitter && typeof applied.twitter === "object" ? applied.twitter.title : undefined).toBe(reelsTitle);
     expect(applied.alternates).toEqual(base.alternates);
   });
 
@@ -64,7 +74,7 @@ describe("zh-hans knowledge-hub metadata pins", () => {
     entry.literal = `${entry.literal} unauthorized`;
     entry.newValue = entry.literal;
     entry.newHash = createHash("sha256").update(entry.literal).digest("hex");
-    expect(altered.manifestSha256).toBe("b77087c8517ed5d830b0826591e98ecde4e8488f499092872a579a2d76a677f1");
+    expect(altered.manifestSha256).toBe("8f945e483caa4ea09df68e238eadbe146ae420db313d8ceccf7544396468c6b5");
     expect(manifestBindingFailures(altered, bytes)).toContain("unauthorized manifest literal KHT-001");
     expect(() => authorizedPinMap(altered, bytes)).toThrow("unauthorized manifest literal KHT-001");
     expect(manifestBindingFailures(pins, null)).toEqual(["kh authorized manifest missing"]);
@@ -76,13 +86,13 @@ describe("zh-hans knowledge-hub metadata pins", () => {
     expect(manifestBindingFailures(pins, bytes)).toEqual([]);
   });
 
-  it("does not apply a complete 225-entry payload when authorization is false", () => {
+  it("does not apply a complete 228-entry payload when authorization is false", () => {
     const denied = { applyAuthorized: false, entries: pins.entries };
-    expect(pins.entries).toHaveLength(225);
-    expect(denied.entries).toHaveLength(225);
+    expect(pins.entries).toHaveLength(228);
+    expect(denied.entries).toHaveLength(228);
     expect(() => authorizedPayloadEntries(denied)).toThrow("kh pin payload is not authorized");
     expect(payload.applyAuthorized).toBe(true);
-    expect(authorizedPayloadEntries(payload)).toHaveLength(225);
+    expect(authorizedPayloadEntries(payload)).toHaveLength(228);
     const entry = pins.entries.find((item) => item.target_id === "KHT-001");
     if (!entry) throw new Error("missing KHT-001");
     const meta = sourceMeta(entry.route);

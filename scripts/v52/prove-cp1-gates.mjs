@@ -60,6 +60,21 @@ import { spawnGroup } from "./server-group.mjs";
 
 const args = parseArgs(process.argv.slice(2));
 const FIXTURE_POLICY = { applyAuthorized: false, entries: [], failures: [] };
+const REELS_SLUG = "instagram-2022-top-10-hashtags-reels-and-selection-tips";
+const REELS_ROUTE = `/zh-hans/knowledge-hub/${REELS_SLUG}`;
+/** Site owner's decision, 30 Nov 2026: drop the count. KHT-201/204/208 are ordinary pins. */
+const REELS_TITLE_PINS = [
+  ["KHT-201", "title", "Instagram：最热门 Instagram Reels Hashtags | FIMMICK"],
+  ["KHT-204", "og:title", "Instagram：最热门 Instagram Reels Hashtags"],
+  ["KHT-208", "twitter:title", "Instagram：最热门 Instagram Reels Hashtags"],
+];
+/**
+ * Fixture-only title hold. KH_TITLE_HOLDS is empty since the Reels titles became pins,
+ * so the veto is exercised by passing this list as options.titleHolds. The Reels slug
+ * stands in because it is a real fallback article with title debt rows.
+ */
+const FIXTURE_TITLE_HOLDS = [REELS_SLUG];
+const HOLD_OPTIONS = { titleHolds: FIXTURE_TITLE_HOLDS };
 const logs = [];
 const log = (line) => {
   logs.push(line);
@@ -280,7 +295,7 @@ function proveMainAndScanLimits() {
 function proveDebtBurnDown() {
   const index = loadArticleIndexSafe();
   const committed = loadBaseline();
-  const holdSlug = "instagram-2022-top-10-hashtags-reels-and-selection-tips";
+  const holdSlug = REELS_SLUG;
   const otherSlug = "instagram-algorithm-tips";
   const rowFor = (id, slug, field, kind = "kh-fallback") => {
     const found = hansArticleSource(index, slug);
@@ -310,8 +325,8 @@ function proveDebtBurnDown() {
   if (committedHold) {
     const keys = ["kind", "httpClass", "route", "field", "value", "valueSha256", "sourceRecord", "canonical", "dataIssue", "verifiedEnglish"];
     const drifted = keys.filter((key) => committedHold[key] !== hold[key]);
-    if (drifted.length || String(committedHold.route || "").includes("*")) fail(`KHM-041 hold is not the exact source title (${drifted.join(", ") || "wildcard"})`);
-    log("PASS committed KHM-041 hold stays exact");
+    if (drifted.length || String(committedHold.route || "").includes("*")) fail(`KHM-041 debt row is not the exact source title (${drifted.join(", ") || "wildcard"})`);
+    log("PASS committed KHM-041 debt row stays exact");
   } else {
     log("PASS committed baseline has no KHM-041 row");
   }
@@ -326,7 +341,7 @@ function proveDebtBurnDown() {
   const holdPage = page(hold, hold.value, socialTitles);
   const fixedPage = page(other, "简体已修标题");
   const stillDebt = page(other, other.value);
-  mustPass("KHM-041 hold and removed fixed field", checkPinnedMeta([holdPage, fixedPage], [hold, ...socialTitles], index, FIXTURE_POLICY));
+  mustPass("KHM-041 debt row and removed fixed field", checkPinnedMeta([holdPage, fixedPage], [hold, ...socialTitles], index, FIXTURE_POLICY));
   const deleted = checkPinnedMeta([holdPage, stillDebt], [hold, ...socialTitles], index, FIXTURE_POLICY);
   mustFailOnly("deleted KHM row whose traditional title remains", deleted, `new zh-hans Traditional title ${other.route}`);
   const staleHold = checkPinnedMeta([holdPage, fixedPage], [hold, other, ...socialTitles], index, FIXTURE_POLICY);
@@ -335,7 +350,7 @@ function proveDebtBurnDown() {
   const staleUnrelated = staleHold.filter((line) => !staleRelated.has(line));
   if (staleUnrelated.length) fail(`resolved KHM row still listed also failed for an unrelated reason: ${staleUnrelated.join(" | ")}`);
   log(`FAIL resolved KHM row still listed: ${other.id} meta != source field`);
-  mustFail("social title hold removed while the value remains", checkPinnedMeta([holdPage], [hold], index, FIXTURE_POLICY));
+  mustFail("social title debt row removed while the value remains", checkPinnedMeta([holdPage], [hold], index, FIXTURE_POLICY));
   const bareHold = holdPage.html.replace(/<meta property="[^"]+" content="[^"]*"\/>/g, "");
   const noNotice = { ...holdPage, html: bareHold.replace("此文章没有简体中文版本，以下以原文显示。", "正文") };
   mustFailOnly("KHM-041 notice removed", checkPinnedMeta([noNotice], [hold], index, FIXTURE_POLICY), "KHM-041 missing notice 此文章没有简体中文版本");
@@ -443,7 +458,7 @@ function proveOverrideEnforcement() {
   mustFailOnly("unauthorized field", checkPinnedMeta([heldPage], debt, index, unauthorized), `unauthorized field ${route} keywords`);
   const ghost = policy({ ...pin, route: "/zh-hans/knowledge-hub/not-a-real-article" });
   mustFailOnly("old-value provenance unavailable", checkPinnedMeta([{ route: "/zh-hans/knowledge-hub/not-a-real-article", html: goodHtml }], [], index, ghost), "old-value provenance unavailable");
-  const holdSlug = KH_TITLE_HOLDS[0];
+  const holdSlug = FIXTURE_TITLE_HOLDS[0];
   const holdPin = { ...pin, route: `/zh-hans/knowledge-hub/${holdSlug}`, field: "og:title", selector: "meta[property=og:title]" };
   const holdFound = hansArticleSource(index, holdSlug);
   holdPin.before = expectedEmittedValue(holdFound.meta, "og:title");
@@ -469,7 +484,12 @@ function proveOverrideEnforcement() {
     dataIssue: dataIssueFor(holdSlug, holdFound.source),
     verifiedEnglish: false,
   };
-  mustFailOnly("title hold blocks an override", checkPinnedMeta([{ route: holdPin.route, html: holdHtml }], [holdTitleRow], index, policy(holdPin)), `title hold ${holdSlug} og:title`);
+  mustFailOnly("title hold blocks an override", checkPinnedMeta([{ route: holdPin.route, html: holdHtml }], [holdTitleRow], index, policy(holdPin), HOLD_OPTIONS), `title hold ${holdSlug} og:title`);
+  if (!metaOverrideDocumentFailures({ applyAuthorized: true, manifestSha256: KH_MANIFEST_SHA256, entries: [holdPin] }, HOLD_OPTIONS).failures.some((line) => line.includes(`${holdPin.route} og:title is not a unique`))) fail("title hold did not veto the override document");
+  log(`FAIL title hold vetoes the override document: ${holdPin.route} og:title`);
+  const unheld = checkPinnedMeta([{ route: holdPin.route, html: holdHtml }], [holdTitleRow], index, policy(holdPin));
+  if (unheld.some((line) => line.startsWith("title hold "))) fail(`the committed title-hold list still vetoes ${holdSlug}: ${unheld.join(" | ")}`);
+  log(`PASS committed title-hold list is empty, so ${holdSlug} is not vetoed`);
   const h1Html = html(`<title>Unapproved document title</title><h1>${literal}</h1>`);
   const h1Pin = { ...pin, selector: "h1" };
   const namedHtml = html(`<title>Unapproved document title</title><h1>${literal}</h1>`);
@@ -507,8 +527,11 @@ function proveOverrideEnforcement() {
   mustPass("authorized override restored", checkPinnedMeta([page], [], index, policy(pin)));
   const committed = loadMetaOverrides();
   if (committed.applyAuthorized !== true || committed.entries.length !== KH_PIN_COUNT || committed.failures.length) fail("committed kh metadata override file is not the manifest mapping");
+  if (KH_TITLE_HOLDS.length !== 0) fail(`title hold list is not empty: ${KH_TITLE_HOLDS.join(", ")}`);
   if (committed.entries.some((entry) => KH_TITLE_HOLDS.includes(String(entry.route).split("/").pop()) && String(entry.field).endsWith("title"))) fail("title hold is an override entry");
-  log("PASS override pins are the manifest mapping and title holds are not entries");
+  const reelsPins = committed.entries.filter((entry) => entry.route === REELS_ROUTE && String(entry.field).endsWith("title")).map((entry) => [entry.target_id, entry.field, entry.literal]);
+  if (JSON.stringify(reelsPins) !== JSON.stringify(REELS_TITLE_PINS)) fail(`Reels title pins are not the owner's literals: ${JSON.stringify(reelsPins)}`);
+  log("PASS override pins are the manifest mapping, the title-hold list is empty, and the Reels titles are the owner's pins");
 }
 
 function proveKhSourceProtection() {
@@ -564,13 +587,13 @@ function proveKhSourceProtection() {
   mustFailOnly("missing prose fails closed", checkKhSourceProtection(missingProse, index), `rendered body unavailable ${bodySlug}`);
   mustPass("rendered body restored", checkKhSourceProtection(pages, index));
   const emptyPolicy = { applyAuthorized: false, entries: [] };
-  const holdPages = KH_TITLE_HOLDS.map((slug) => {
+  const holdPages = FIXTURE_TITLE_HOLDS.map((slug) => {
     const found = hansArticleSource(index, slug);
     const title = expectedEmittedValue(found.meta, "title");
     const canonical = `${CANONICAL_ORIGIN}/${found.source}/knowledge-hub/${slug}`;
     return { route: `/zh-hans/knowledge-hub/${slug}`, html: `<html><head><title>${title}</title><link rel="canonical" href="${canonical}"/></head><body><p>此文章没有简体中文版本</p></body></html>` };
   });
-  const holdDebt = KH_TITLE_HOLDS.map((slug) => {
+  const holdDebt = FIXTURE_TITLE_HOLDS.map((slug) => {
     const found = hansArticleSource(index, slug);
     const title = expectedEmittedValue(found.meta, "title");
     return {
@@ -589,13 +612,13 @@ function proveKhSourceProtection() {
       verifiedEnglish: false,
     };
   });
-  mustPass("held document titles with empty policy", checkPinnedMeta(holdPages, holdDebt, index, emptyPolicy));
-  for (const slug of KH_TITLE_HOLDS) {
+  mustPass("held document titles with empty policy", checkPinnedMeta(holdPages, holdDebt, index, emptyPolicy, HOLD_OPTIONS));
+  for (const slug of FIXTURE_TITLE_HOLDS) {
     const drift = (list) => list.map((page) => page.route.endsWith(`/${slug}`) ? { ...page, html: page.html.replace(/<title>[^<]*<\/title>/, "<title>Unapproved English title</title>") } : page);
-    mustFailOnly(`${slug} document title drifts`, checkKhSourceProtection(drift(pages), index), `title hold ${slug} title`);
-    mustFailOnly(`${slug} document title drifts in pinned meta`, checkPinnedMeta(drift(holdPages), [], index, emptyPolicy), `title hold ${slug} title`);
-    mustPass(`${slug} document title restored`, checkKhSourceProtection(pages, index));
-    mustPass(`${slug} document title restored in pinned meta`, checkPinnedMeta(holdPages, holdDebt, index, emptyPolicy));
+    mustFailOnly(`${slug} document title drifts`, checkKhSourceProtection(drift(pages), index, HOLD_OPTIONS), `title hold ${slug} title`);
+    mustFailOnly(`${slug} document title drifts in pinned meta`, checkPinnedMeta(drift(holdPages), [], index, emptyPolicy, HOLD_OPTIONS), `title hold ${slug} title`);
+    mustPass(`${slug} document title restored`, checkKhSourceProtection(pages, index, HOLD_OPTIONS));
+    mustPass(`${slug} document title restored in pinned meta`, checkPinnedMeta(holdPages, holdDebt, index, emptyPolicy, HOLD_OPTIONS));
   }
   log("PASS source protection does not depend on debt rows");
   proveTitleAlignment(index, pages);
@@ -647,13 +670,14 @@ function completePin(index, slug, field, selector, literal) {
 
 function proveTitleAlignment(index, pages) {
   const emptyPolicy = { applyAuthorized: false, entries: [] };
-  const holdSlug = "instagram-2022-top-10-hashtags-reels-and-selection-tips";
-  if (KH_TITLE_HOLDS.length !== 1 || KH_TITLE_HOLDS[0] !== holdSlug) fail("title hold list is not the Reels slug");
+  const holdSlug = FIXTURE_TITLE_HOLDS[0];
+  if (KH_TITLE_HOLDS.length !== 0) fail("title hold list is not empty after the Reels decision");
   if (KH_SOURCE_TITLE_SLUGS.length !== 3) fail("source-title slug count changed");
   const overrideBytes = fs.readFileSync(metaOverridePath, "utf8");
   const overrideDoc = JSON.parse(overrideBytes);
   if (overrideDoc.manifestSha256 !== KH_MANIFEST_SHA256 || overrideDoc.applyAuthorized !== true || overrideDoc.entries.length !== KH_PIN_COUNT) fail("runtime override file is not the manifest mapping");
-  if (overrideDoc.runtimeAlignment?.["KHM-041"]?.action !== "hold" || overrideDoc.runtimeAlignment?.["KHM-040"]?.action !== "pin") fail("KHM-041 hold and KHM-040 description pin are not explicit");
+  const titleAlignment = overrideDoc.runtimeAlignment?.["KHM-041"];
+  if (titleAlignment?.action !== "pin" || titleAlignment?.target_id !== "KHT-201" || overrideDoc.runtimeAlignment?.["KHM-040"]?.action !== "pin") fail("KHM-041 title pin and KHM-040 description pin are not explicit");
   const committed = loadMetaOverrides();
   if (committed.failures.length) fail(`runtime override file failed the pin guard: ${committed.failures[0]}`);
 
@@ -669,7 +693,7 @@ function proveTitleAlignment(index, pages) {
     mustPass(`${id} source restored`, checkKhSourceProtection(pages, index));
   }
 
-  const reelsRoute = `/zh-hans/knowledge-hub/${holdSlug}`;
+  const reelsRoute = REELS_ROUTE;
   const reelsFields = [
     ["title", "head > title"],
     ["og:title", "meta[property=og:title]"],
@@ -679,19 +703,38 @@ function proveTitleAlignment(index, pages) {
     const literal = field === "title" ? "Unapproved Reels title | FIMMICK" : "Unapproved Reels title";
     const pin = completePin(index, holdSlug, field, selector, literal);
     const applied = pages.map((page) => page.route === reelsRoute ? { ...page, html: replaceEmittedField(page.html, field, literal) } : page);
-    const pinned = checkPinnedMeta(applied.filter((page) => page.route === reelsRoute), [], index, { applyAuthorized: true, entries: [pin], failures: [] });
-    mustInclude(`Reels ${field} fixture pin is vetoed`, pinned, `title hold ${holdSlug} ${field}`);
-    const protectedPages = checkKhSourceProtection(applied, index, { overrides: { applyAuthorized: true, entries: [pin], failures: [] } });
-    mustInclude(`Reels ${field} fixture pin stays vetoed in source protection`, protectedPages, `title hold ${holdSlug} ${field === "title" ? "title" : field}`);
-    mustPass(`Reels ${field} restored`, checkKhSourceProtection(pages, index));
+    const pinned = checkPinnedMeta(applied.filter((page) => page.route === reelsRoute), [], index, { applyAuthorized: true, entries: [pin], failures: [] }, HOLD_OPTIONS);
+    mustInclude(`fixture-held Reels ${field} pin is vetoed`, pinned, `title hold ${holdSlug} ${field}`);
+    const protectedPages = checkKhSourceProtection(applied, index, { overrides: { applyAuthorized: true, entries: [pin], failures: [] }, ...HOLD_OPTIONS });
+    mustInclude(`fixture-held Reels ${field} pin stays vetoed in source protection`, protectedPages, `title hold ${holdSlug} ${field === "title" ? "title" : field}`);
+    mustPass(`fixture-held Reels ${field} restored`, checkKhSourceProtection(pages, index, HOLD_OPTIONS));
   }
 
-  const missing = checkKhSourceProtection(pages.filter((page) => page.route !== reelsRoute), index);
-  mustInclude("Reels page missing fails closed", missing, `title hold ${holdSlug} page missing`);
+  const missing = checkKhSourceProtection(pages.filter((page) => page.route !== reelsRoute), index, HOLD_OPTIONS);
+  mustInclude("fixture-held page missing fails closed", missing, `title hold ${holdSlug} page missing`);
   mustInclude("Reels page missing still fails the fallback gate", missing, `fallback page missing ${reelsRoute}`);
+  mustInclude("Reels page missing fails the fallback gate without a hold", checkKhSourceProtection(pages.filter((page) => page.route !== reelsRoute), index), `fallback page missing ${reelsRoute}`);
   const hidden = index.filter((item) => item.slug !== holdSlug);
-  const provenance = checkKhSourceProtection(pages, hidden);
-  mustInclude("Reels provenance missing fails closed", provenance, `old-value provenance unavailable ${holdSlug} title`);
+  const provenance = checkKhSourceProtection(pages, hidden, HOLD_OPTIONS);
+  mustInclude("fixture-held provenance missing fails closed", provenance, `old-value provenance unavailable ${holdSlug} title`);
+
+  // The committed Reels pins (owner decision, 30 Nov 2026) behave like every other pin.
+  const reelsPolicy = { applyAuthorized: true, entries: committed.entries.filter((entry) => entry.route === reelsRoute), failures: [] };
+  if (reelsPolicy.entries.length !== 6) fail(`Reels route has ${reelsPolicy.entries.length} committed pins, not 6`);
+  const reelsDebt = loadBaseline().entries.filter((entry) => entry.route === reelsRoute && (entry.kind === "kh-fallback" || entry.kind === "kh-social"));
+  if (reelsDebt.length !== 6) fail(`Reels route has ${reelsDebt.length} debt rows, not 6`);
+  const reelsPage = pages.find((page) => page.route === reelsRoute);
+  const withDescription = reelsPage.html.replace("<link rel=\"canonical\"", `<meta name="description" content="${expectedEmittedValue(hansArticleSource(index, holdSlug).meta, "meta_desc")}"/><link rel="canonical"`);
+  const applyPins = (html, skip = "") => reelsPolicy.entries.reduce((out, entry) => entry.field === skip ? out : entry.field === "meta_desc" ? out.replace(/(<meta name="description" content=")[^"]*("\/>)/, `$1${entry.literal}$2`) : replaceEmittedField(out, entry.field, entry.literal), html);
+  const reelsApplied = { route: reelsRoute, html: applyPins(withDescription) };
+  if (/[熱門]/.test(reelsApplied.html.match(/<head>[\s\S]*<\/head>/)[0])) fail("applied Reels fixture head still has Traditional title text");
+  mustPass("committed Reels pins in pinned meta", checkPinnedMeta([reelsApplied], reelsDebt, index, reelsPolicy));
+  mustPass("committed Reels pins in source protection", checkKhSourceProtection(pages.map((page) => page.route === reelsRoute ? { ...page, html: applyPins(page.html, "meta_desc") } : page), index, { overrides: reelsPolicy }));
+  for (const [, field] of REELS_TITLE_PINS) {
+    const unapplied = checkPinnedMeta([{ route: reelsRoute, html: applyPins(withDescription, field) }], reelsDebt, index, reelsPolicy);
+    mustInclude(`committed Reels ${field} pin not applied`, unapplied, `literal candidate != named field ${reelsRoute} ${field}`);
+  }
+  mustInclude("committed Reels title pin is still vetoed by a fixture hold", checkPinnedMeta([reelsApplied], reelsDebt, index, reelsPolicy, HOLD_OPTIONS), `title hold ${holdSlug} title`);
 
   const descriptionFields = [
     ["meta_desc", "meta[name=description]"],
@@ -720,13 +763,13 @@ function proveTitleAlignment(index, pages) {
         dataIssue: dataIssueFor(holdSlug, found.source),
         verifiedEnglish: false,
       };
-      mustPass("Reels description pin does not waive the title hold", checkPinnedMeta([{ route: reelsRoute, html }], [titleRow], index, { applyAuthorized: true, entries: [pin], failures: [] }));
+      mustPass("Reels description pin does not waive the title hold", checkPinnedMeta([{ route: reelsRoute, html }], [titleRow], index, { applyAuthorized: true, entries: [pin], failures: [] }, HOLD_OPTIONS));
       const titled = { ...pin, field: "title", selector: "head > title", before: title, oldHash: sha256(title), literal: "Unapproved Reels title | FIMMICK", newValue: "Unapproved Reels title | FIMMICK", newHash: sha256("Unapproved Reels title | FIMMICK") };
       const both = html.replace(/<title>[^<]*<\/title>/, `<title>${titled.literal}</title>`);
-      mustInclude("Reels description pin still vetoes a title pin", checkPinnedMeta([{ route: reelsRoute, html: both }], [titleRow], index, { applyAuthorized: true, entries: [pin, titled], failures: [] }), `title hold ${holdSlug} title`);
+      mustInclude("Reels description pin still vetoes a title pin", checkPinnedMeta([{ route: reelsRoute, html: both }], [titleRow], index, { applyAuthorized: true, entries: [pin, titled], failures: [] }, HOLD_OPTIONS), `title hold ${holdSlug} title`);
     } else {
       const applied = pages.map((page) => page.route === reelsRoute ? { ...page, html: replaceEmittedField(page.html, field, REELS_DESCRIPTION_FIXTURE) } : page);
-      mustPass(`Reels ${field} pin stays separate from the title hold`, checkKhSourceProtection(applied, index, { overrides: { applyAuthorized: true, entries: [pin], failures: [] } }));
+      mustPass(`Reels ${field} pin stays separate from the title hold`, checkKhSourceProtection(applied, index, { overrides: { applyAuthorized: true, entries: [pin], failures: [] }, ...HOLD_OPTIONS }));
     }
   }
   mustPass("description fixtures restored", checkKhSourceProtection(pages, index));
@@ -743,7 +786,7 @@ function proveTitleAlignment(index, pages) {
     if (runtime.field !== row.field || runtime.valueSha256 !== row.originalTextSha256) fail(`reconciliation ${row.runtimeId} does not match runtime field and hash`);
     if (runtime.valueSha256 !== row.selectionTarget.oldValueSha256) fail(`reconciliation ${row.runtimeId} hash is not the selection target hash`);
   }
-  log("PASS title alignment keeps 225 source equality, Reels veto, and false/empty policy");
+  log(`PASS title alignment keeps ${KH_PIN_COUNT} pins, source equality, the fixture title-hold veto, the Reels title pins, and false/empty policy`);
 }
 
 function proveLayer1Unavailable() {

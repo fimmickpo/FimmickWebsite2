@@ -10,6 +10,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { KH_PIN_COUNT } from "./kh-manifest-binding.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const script = path.join(repoRoot, "scripts/v52/generate-kh-hans-pins.mjs");
@@ -89,9 +90,9 @@ expectFail("stale source", () => {
   article.locales.en.title = "Changed source title";
   fs.writeFileSync(files.index, JSON.stringify(index));
 }, "stale source KHT-001");
-expectFail("false policy with 225 complete pins", () => {
+expectFail(`false policy with ${KH_PIN_COUNT} complete pins`, () => {
   const doc = JSON.parse(fs.readFileSync(files.pins, "utf8"));
-  if (doc.applyAuthorized !== true || doc.entries.length !== 225) fail("temp pins are not the complete authorized set");
+  if (doc.applyAuthorized !== true || doc.entries.length !== KH_PIN_COUNT) fail("temp pins are not the complete authorized set");
   if (doc.entries.some((entry) => typeof entry.literal !== "string" || typeof entry.newHash !== "string" || typeof entry.selector !== "string")) fail("temp pins are incomplete");
   doc.applyAuthorized = false;
   fs.writeFileSync(files.pins, JSON.stringify(doc));
@@ -110,18 +111,18 @@ restore();
     fail(`false policy write was accepted (${written.status}): ${output.trim()}`);
   }
   if (!fs.readFileSync(files.payload).equals(before)) fail("false policy write changed the existing payload");
-  console.log(`FAIL false policy with 225 complete pins write EXIT:${written.status}`);
+  console.log(`FAIL false policy with ${KH_PIN_COUNT} complete pins write EXIT:${written.status}`);
 }
 restore();
 if (run().status !== 0) fail("false policy write did not restore the temp check");
-console.log("PASS false policy with 225 complete pins restored");
+console.log(`PASS false policy with ${KH_PIN_COUNT} complete pins restored`);
 
 const repoPinBytes = fs.readFileSync(originals.pins);
 const repoPayloadBytes = fs.readFileSync(originals.payload);
 const repoPinHash = createHash("sha256").update(repoPinBytes).digest("hex");
 const repoPayloadHash = createHash("sha256").update(repoPayloadBytes).digest("hex");
 const disabled = JSON.parse(repoPinBytes.toString("utf8"));
-if (disabled.applyAuthorized !== true || disabled.entries.length !== 225) fail("repository pins are not true+225");
+if (disabled.applyAuthorized !== true || disabled.entries.length !== KH_PIN_COUNT) fail(`repository pins are not true+${KH_PIN_COUNT}`);
 disabled.applyAuthorized = false;
 let build;
 try {

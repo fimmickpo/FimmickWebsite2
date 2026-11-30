@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Read a production build and check the 225 knowledge-hub pins against the HTML.
+ * Read a production build and check the 228 knowledge-hub pins against the HTML.
+ * Title holds (KH_TITLE_HOLDS) are checked against the source; there are none since
+ * the Reels titles became pins on 30 Nov 2026.
  *
  *   node scripts/v52/assert-kh-applied.mjs --out=/path/results.json
  */
@@ -223,7 +225,7 @@ const report = {
   socialHeld,
   brandNoWrite: brandNoWrite.length,
   brandNoWriteOk: brandNoWrite.filter((row) => row.ok).length,
-  note: "brandNoWrite is the original 152 shared-brand no-write fields (application-name, og:site_name, og:image:alt, twitter:image:alt). socialTargets is the separate 152 article og/twitter title and description slots: 150 authorized pins plus 2 held Reels titles. The counts match; the sets do not.",
+  note: "brandNoWrite is the original 152 shared-brand no-write fields (application-name, og:site_name, og:image:alt, twitter:image:alt). socialTargets is the separate 152 article og/twitter title and description slots: all 152 are authorized pins since the Reels og/twitter titles (KHT-204/208) were pinned on 30 Nov 2026, so none is held. The counts match; the sets do not.",
   failed,
   results,
   holdsDetail: holds,
@@ -234,4 +236,5 @@ const report = {
 if (args.out) fs.writeFileSync(args.out, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`head ${head} tree ${tree} build ${buildId}`);
 console.log(`pins ${report.pinsOk}/${report.pins} holds ${report.holdsOk}/${report.holds} bodies ${report.bodiesOk}/${report.bodies} social ${report.socialTargetsOk}/${report.socialTargets} authorized ${socialAuthorized} held ${socialHeld} brand-no-write ${report.brandNoWriteOk}/${report.brandNoWrite} failed ${failed}`);
-if (!head || !tree || !buildId || !bindingOk || report.pins !== KH_PIN_COUNT || report.holds !== 3 || report.bodies !== 38 || report.socialTargets !== 152 || socialAuthorized !== 150 || socialHeld !== 2 || report.brandNoWrite !== 152 || failed) process.exit(1);
+const expectedHeld = KH_TITLE_HOLDS.length * 2;
+if (!head || !tree || !buildId || !bindingOk || report.pins !== KH_PIN_COUNT || report.holds !== KH_TITLE_HOLDS.length * 3 || report.bodies !== 38 || report.socialTargets !== 152 || socialAuthorized !== 152 - expectedHeld || socialHeld !== expectedHeld || report.brandNoWrite !== 152 || failed) process.exit(1);

@@ -52,11 +52,11 @@ const byKey = new Map<string, Pin>();
 for (const entry of authorizedPayloadEntries(payload)) byKey.set(`${entry.route}\t${entry.field}`, entry);
 
 /**
- * Replace the 225 zh-hans fallback title and description fields from the
+ * Replace the 228 zh-hans fallback title and description fields from the
  * generated payload. The payload is a static import. This module does not
  * read the manifest or the pin file. A pin is emitted only when the source
- * text still matches the payload. Reels titles have no entry. Canonical,
- * notice, and body stay on the base metadata.
+ * text still matches the payload. Canonical, notice, and body stay on the
+ * base metadata.
  */
 export function applyKhHansPins(route: string, source: { title: string; summary: string }, base: Metadata): Metadata {
   const literals: Record<string, string> = {};
