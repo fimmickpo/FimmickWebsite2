@@ -29,9 +29,9 @@ export function explicitRouteDelta(routes: string[]) {
   const extra = routes.filter((route) => !base.has(route));
   const zhHansKnowledgeFallback = extra.filter((route) => route.startsWith("/zh-hans/knowledge-hub/"));
   const zhHantEnglishWithoutHantRecord = extra.filter((route) => route.startsWith("/zh-hant/knowledge-hub/"));
-  const unpromotedProducts = extra.filter((route) => route.includes("/products/"));
-  // Served for review but noindex and outside the sitemap (lib/pages DRAFT_PATHS).
+  // Served for review but noindex and outside the sitemap (lib/pages DRAFT_PATHS); a draft product page is a draft, not an unpromoted product.
   const drafts = extra.filter((route) => (DRAFT_PATHS as readonly string[]).some((path) => route.endsWith(path)));
+  const unpromotedProducts = extra.filter((route) => route.includes("/products/") && !drafts.includes(route));
   const named = new Set([...zhHansKnowledgeFallback, ...zhHantEnglishWithoutHantRecord, ...unpromotedProducts, ...drafts]);
   return {
     zhHansKnowledgeFallback,

@@ -12,7 +12,7 @@
  *   Ad Copilot 03), CRM 03 (an approval screen: its caption must quote form L859, which is not in the
  *   pack), Platform 04/05 (trial and "8 Asian markets" claims), every AI Ops still, the delivery GEO
  *   stills (#1F2937 chrome), and NEW-002, 006, 010, 011 and 012 (no screens).
- * - AI Content Calendar and AI Ad Copilot have allow-listed stills but no product page yet.
+ * - AI Content Calendar and AI Ad Copilot: draft pages /products/content-calendar and /products/ad-copilot.
  */
 import type { DemoText } from "./copy";
 
@@ -207,6 +207,73 @@ export const NEW_SCREENS_FOR_APPROVAL: Record<string, ScreenGroup[]> = {
           title: T("Task queue", "任務看板"),
           caption: T("Tasks in Open, In progress and Done columns. Owners are fictional.", "任務分為待處理、進行中及已完成三欄，負責人為虛構示範名稱。"),
           alt: T("A task board with three columns.", "分為三欄的任務看板。"),
+        },
+      ],
+    },
+  ],
+  "content-calendar": [
+    {
+      product: "AI Content Calendar",
+      screens: [
+        {
+          id: "WA-CAL-05",
+          formLine: "L594",
+          src: "/media/product-screens/calendar-grid-preview.png",
+          sha256: "f5f6ffa9501447661304c385dc5660d92aceb32d1734bea0950d3af0f1a8f166",
+          width: 1621,
+          height: 1023,
+          title: T("Instagram grid preview", "IG 格狀預覽"),
+          caption: T("A sample brand's grid. The tiles are placeholder shapes, not real posts.", "示範品牌的格狀預覽。格內為幾何佔位圖，並非實際帖文。"),
+          alt: T("An Instagram grid preview of twelve placeholder tiles for a sample brand.", "示範品牌的 IG 格狀預覽，共十二格幾何佔位圖。"),
+        },
+        {
+          id: "WA-CAL-06",
+          formLine: "L595",
+          src: "/media/product-screens/calendar-full-post.png",
+          sha256: "cb28ef9471fc0c4cd9f779e537d8abe089fefe73c0f1f032cd4f74766d392ea1",
+          width: 1621,
+          height: 1023,
+          title: T("Make a complete post", "做一篇完整貼文"),
+          caption: T(
+            "The first step: choose a platform and a template, and enter your idea. Nothing has been entered or analysed yet.",
+            "第一步：選擇平台及範本，再輸入您的靈感。畫面上尚未輸入內容，亦未進行分析。",
+          ),
+          alt: T(
+            "The first step of making a post: platform options, four templates, an empty idea field and an unpressed Analyse button.",
+            "製作貼文的第一步：平台選項、四個範本、空白的靈感欄位及未按下的「分析」按鈕。",
+          ),
+        },
+      ],
+    },
+  ],
+  "ad-copilot": [
+    {
+      product: "AI Ad Copilot",
+      screens: [
+        {
+          id: "WA-ADS-01",
+          formLine: "L712",
+          src: "/media/product-screens/ads-overview.png",
+          sha256: "b5c4ee9f1130555174e071439355bd5243dbcc3c032a28d056c7efe1c221f8ac",
+          width: 1920,
+          height: 1072,
+          title: T("Account overview and alerts", "帳戶總覽與警示"),
+          caption: T("Accounts, spend and alerts in a sample workspace. All figures are sample data.", "示範空間的帳戶、花費及警示。所有數字均為示範資料。"),
+          alt: T("The overview of a sample workspace: summary cards, one alert and two sample accounts.", "示範空間總覽：摘要卡、一項需要留意的警示及兩個示範帳戶。"),
+        },
+        {
+          id: "WA-ADS-02",
+          formLine: "L710",
+          src: "/media/product-screens/ads-analysis.png",
+          sha256: "f4f367463bae2c7c3ce727647c17a2d947c09c2c9e50a91743e94a3ed4430c62",
+          width: 1920,
+          height: 1072,
+          title: T("Conversational analysis", "對話式分析"),
+          caption: T(
+            "A sample weekly comparison in a conversation. The input bar shows the permission mode: confirm each time. Nothing new has been sent.",
+            "對話中的示範週報比較。輸入列顯示「權限模式：每次確認」。畫面上未有送出新訊息。",
+          ),
+          alt: T("A conversation showing a sample weekly report table, with an empty message field.", "對話畫面，顯示示範週報表格，訊息欄位留空。"),
         },
       ],
     },
