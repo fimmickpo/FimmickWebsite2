@@ -618,14 +618,6 @@
                         ]
                       },
                       {
-                        "el": "a",
-                        "cls": "btn btn-secondary btn-sm",
-                        "book": true,
-                        "c": [
-                          "Book a 20-minute call"
-                        ]
-                      },
-                      {
                         "el": "p",
                         "cls": "note",
                         "c": [
@@ -738,7 +730,7 @@
                   },
                   {
                     "el": "article",
-                    "cls": "pcard pcard-concept",
+                    "cls": "pcard",
                     "c": [
                       {
                         "el": "div",
@@ -789,7 +781,7 @@
                   },
                   {
                     "el": "article",
-                    "cls": "pcard pcard-concept",
+                    "cls": "pcard",
                     "c": [
                       {
                         "el": "div",
@@ -2375,14 +2367,6 @@
                         ]
                       },
                       {
-                        "el": "a",
-                        "cls": "btn btn-secondary btn-sm",
-                        "book": true,
-                        "c": [
-                          "預約 20 分鐘諮詢"
-                        ]
-                      },
-                      {
                         "el": "p",
                         "cls": "note",
                         "c": [
@@ -2495,7 +2479,7 @@
                   },
                   {
                     "el": "article",
-                    "cls": "pcard pcard-concept",
+                    "cls": "pcard",
                     "c": [
                       {
                         "el": "div",
@@ -2546,7 +2530,7 @@
                   },
                   {
                     "el": "article",
-                    "cls": "pcard pcard-concept",
+                    "cls": "pcard",
                     "c": [
                       {
                         "el": "div",
@@ -4129,14 +4113,6 @@
                         ]
                       },
                       {
-                        "el": "a",
-                        "cls": "btn btn-secondary btn-sm",
-                        "book": true,
-                        "c": [
-                          "预约 20 分钟咨询"
-                        ]
-                      },
-                      {
                         "el": "p",
                         "cls": "note",
                         "c": [
@@ -4249,7 +4225,7 @@
                   },
                   {
                     "el": "article",
-                    "cls": "pcard pcard-concept",
+                    "cls": "pcard",
                     "c": [
                       {
                         "el": "div",
@@ -4300,7 +4276,7 @@
                   },
                   {
                     "el": "article",
-                    "cls": "pcard pcard-concept",
+                    "cls": "pcard",
                     "c": [
                       {
                         "el": "div",

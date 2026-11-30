@@ -247,14 +247,6 @@
                             ]
                           },
                           {
-                            "el": "a",
-                            "cls": "btn btn-secondary btn-sm",
-                            "book": true,
-                            "c": [
-                              "Book a 20-minute call"
-                            ]
-                          },
-                          {
                             "el": "p",
                             "cls": "note",
                             "c": [
@@ -1089,14 +1081,6 @@
                             ]
                           },
                           {
-                            "el": "a",
-                            "cls": "btn btn-secondary btn-sm",
-                            "book": true,
-                            "c": [
-                              "預約 20 分鐘諮詢"
-                            ]
-                          },
-                          {
                             "el": "p",
                             "cls": "note",
                             "c": [
@@ -1928,14 +1912,6 @@
                             "el": "p",
                             "c": [
                               "视觉内容工作空间，用于活动及产品内容：输入帖子描述即可开始，可用列表或网格视图管理图文，并运用灵感库和素材库。"
-                            ]
-                          },
-                          {
-                            "el": "a",
-                            "cls": "btn btn-secondary btn-sm",
-                            "book": true,
-                            "c": [
-                              "预约 20 分钟咨询"
                             ]
                           },
                           {
