@@ -48,8 +48,8 @@ describe("12 Nov copy decisions", () => {
   it("uses the Content File wording verbatim", () => {
     expect(publishedMain("en", "products")).toContain("Products built for each job.");
     expect(publishedMain("zh-hant", "products")).toContain("為每項工作而設的產品。");
-    expect(publishedMain("en", "products/social-listening")).toContain("<h1>From public conversation to action.</h1>");
-    expect(publishedMain("zh-hant", "products/social-listening")).toContain("<h1>由網上公開討論，到具體行動。</h1>");
+    expect(publishedMain("en", "products/social-listening")).toContain('<h1 class="scan-h1">From public conversation to action.</h1>');
+    expect(publishedMain("zh-hant", "products/social-listening")).toContain('<h1 class="scan-h1">由網上公開討論，到具體行動。</h1>');
     expect(publishedMain("en", "solutions/management")).toContain(
       "Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding.",
     );

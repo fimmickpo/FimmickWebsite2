@@ -81,6 +81,7 @@ export const SUPERSEDED = new Set([
   ...[13].map((i) => `${EDITS[i][0]}|${EDITS[i][1]}`), // deck-v2 n=196 CRM-01
   ...[7, 8, 15, 16, 17, 18].map((i) => `${EDITS[i][0]}|${EDITS[i][1]}`), // v5.2 catalog; R2.5 SEM-01 n=344–346 (Willy t1081u item 6)
   ...[10, 11, 12].map((i) => `${EDITS[i][0]}|${EDITS[i][1]}`), // v5.2 catalog footer has no service-count line
+  ...[2, 3].map((i) => `${EDITS[i][0]}|${EDITS[i][1]}`), // 30 Nov 2026 selling-page rewrite (Willy): wording kept, the H1 now carries the product pages' scan-h1 class
 ]);
 
 // Retired with the catalog bodies (R9, docs/v52/R9-MIGRATION.md): this file no longer edits anything.

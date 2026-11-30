@@ -48,7 +48,7 @@ export const solutions: Solution[] = [
       zh: "一個品牌、最多三個競爭對手及一個市場，每月一份簡報，加一組 AI 搜尋問題。",
     },
     faqs: [
-      { q: { en: "Is AI-search visibility the same as social listening?", zh: "AI 搜尋曝光與社交聆聽是同一回事嗎？" }, a: { en: "No. Listening measures public conversation. GEO checks how AI assistants answer a defined set of questions. They use different data and are reported separately.", zh: "不是。社交聆聽量度公開討論；GEO 檢查 AI 助手如何回答一組已界定的問題。兩者資料來源不同，會分開報告。" } },
+      { q: { en: "Is AI-search visibility the same as social listening?", zh: "AI 搜尋曝光與社交聆聽是同一回事嗎？" }, a: { en: "No. Listening looks at public conversation. Our free GEO scan shows how ready your website is to be found and recommended by AI search; it measures readiness, it does not track AI mentions or guarantee citations. The two use different data and are reported separately.", zh: "不是。社交聆聽著眼於網上公開討論；免費 GEO 體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。兩者資料來源不同，會分開報告。" } },
       { q: { en: "Which sources can you monitor?", zh: "可以監察哪些來源？" }, a: { en: "Only sources that are permitted for the engagement — typically public platforms available through licensed tools, or exports you supply. We confirm coverage before starting.", zh: "只限合作範圍內獲准使用的來源，一般是透過授權工具取得的公開平台資料，或由您提供的匯出檔。開始前會先確認覆蓋範圍。" } },
       { q: { en: "Do you guarantee a ranking in AI answers?", zh: "你們會保證 AI 答案中的排名嗎？" }, a: { en: "No one can guarantee how an AI assistant will answer. We define the questions, record the answers on a date and recommend improvements you can act on.", zh: "沒有人能保證 AI 助手會如何回答。我們會界定問題、按日期記錄答案，並提出您可以執行的改善建議。" } },
     ],
@@ -86,7 +86,7 @@ export const solutions: Solution[] = [
     workflow: [
       { title: { en: "Brief and facts", zh: "簡報與資料" }, copy: { en: "Start from the brief and the approved facts, so claims come from a source rather than memory.", zh: "由簡報及已確認資料出發，令每項宣稱都有來源，而不是憑記憶撰寫。" } },
       { title: { en: "Prepare variants", zh: "準備不同版本" }, copy: { en: "AI Content Studio prepares copy and visual options for each requested format.", zh: "AI Content Studio 按所需格式準備文案及視覺選項。" } },
-      { title: { en: "Edit and review", zh: "修改與審閱" }, copy: { en: "Your team edits, approves or returns each variant. Editing an approved item sends it back for review.", zh: "團隊可修改、批准或退回每個版本；已批准的內容一經修改，便需重新審閱。" } },
+      { title: { en: "Edit and review", zh: "修改與審閱" }, copy: { en: "Your team edits, approves or returns each variant before anything is used.", zh: "在採用任何內容之前，由團隊修改、批准或退回每個版本。" } },
       { title: { en: "Export and record", zh: "匯出與記錄" }, copy: { en: "Selected items are exported with their review history for reuse.", zh: "選定的內容連同審閱紀錄一併匯出，方便日後重用。" } },
     ],
     humanDecision: {
@@ -94,8 +94,8 @@ export const solutions: Solution[] = [
       zh: "由指定的品牌審閱人在匯出前批准、修改或退回每項內容。流程本身不會發布任何內容。",
     },
     evidence: {
-      en: "Every draft shows the source facts it used beside the output, so reviewers can check claims quickly.",
-      zh: "每份草稿都會在旁列出所用的來源資料，方便審閱人快速核對宣稱。",
+      en: "Drafts start from the brief and your approved facts, so reviewers can check each claim against its source.",
+      zh: "草稿由簡報及您已確認的資料出發，審閱人可逐一對照來源核對每項宣稱。",
     },
     startingScope: {
       en: "One brand, one campaign type and up to three channel formats, with one review step.",
@@ -155,8 +155,8 @@ export const solutions: Solution[] = [
       zh: "一個查詢渠道、一個團隊及一套已確認答案，每週檢視未完成紀錄。",
     },
     faqs: [
-      { q: { en: "Will it send WhatsApp or email replies automatically?", zh: "會自動發送 WhatsApp 或電郵回覆嗎？" }, a: { en: "Not by default. The workflow prepares a draft. Sending requires a configured channel connection and your approval rules.", zh: "預設不會。流程只會準備草稿；發送需要已設定的渠道串接及您的批核規則。" } },
-      { q: { en: "Does it replace our CRM?", zh: "會取代我們的 CRM 嗎？" }, a: { en: "No. Customer Ops can work alongside a CRM. Updating CRM records is a configured workflow that we scope separately.", zh: "不會。Customer Ops 可與現有 CRM 並行；更新 CRM 紀錄屬需另行界定範圍的配置流程。" } },
+      { q: { en: "Will it send WhatsApp or email replies automatically?", zh: "會自動發送 WhatsApp 或電郵回覆嗎？" }, a: { en: "No. The workflow prepares a draft and suggests the next step. A person sends each reply and records it.", zh: "不會。流程只會準備草稿並建議下一步，每個回覆均由人發送並記錄。" } },
+      { q: { en: "Do we have to replace our current CRM?", zh: "我們要更換現有的 CRM 嗎？" }, a: { en: "Not necessarily. We look at how you track enquiries today and scope AI CRM around it; connecting to an existing system is scoped separately.", zh: "不一定。我們會先了解您現時如何記錄查詢，再按此界定 AI CRM 的範圍；與現有系統的連接另行界定。" } },
       { q: { en: "How are sensitive enquiries handled?", zh: "敏感查詢如何處理？" }, a: { en: "You define categories that always go straight to a person, with no AI-drafted response.", zh: "您可以界定某些類別必須直接交由專人處理，不會由 AI 草擬回覆。" } },
     ],
     services: ["crm-sales", "customer-experience", "whatsapp-automation"],
@@ -211,7 +211,7 @@ export const solutions: Solution[] = [
     faqs: [
       { q: { en: "Do you manage stock, payments or orders?", zh: "你們會管理庫存、付款或訂單嗎？" }, a: { en: "No. This solution prepares and reviews content. Commerce transactions stay in your commerce platform.", zh: "不會。此方案負責準備及審閱內容；交易仍在您的電商平台處理。" } },
       { q: { en: "Which CMS do you work with?", zh: "支援哪些 CMS？" }, a: { en: "We confirm compatibility during scoping. Where publishing is not connected, the output is an export your team uploads.", zh: "我們會在界定範圍時確認兼容性；如未連接發布功能，輸出會是由團隊自行上載的匯出檔。" } },
-      { q: { en: "Can updates go live automatically?", zh: "更新可以自動上線嗎？" }, a: { en: "Only if you configure it that way for specific low-risk fields. By default every change needs an owner’s approval.", zh: "只有在您為特定低風險欄位作此設定時才會。預設情況下，每項變更都需要負責人批准。" } },
+      { q: { en: "Can updates go live without approval?", zh: "更新可以不經負責人批准便上線嗎？" }, a: { en: "No. Every change needs its owner’s approval before it reaches a page, and the change history shows who approved it.", zh: "不可以。每項變更在上載頁面前都需要負責人批准，變更紀錄亦會顯示由誰批准。" } },
     ],
     services: ["ecommerce-growth", "workflow-automation", "data-hub"],
     industries: ["property-real-estate", "retail-ecommerce", "food-beverage", "hospitality-travel"],

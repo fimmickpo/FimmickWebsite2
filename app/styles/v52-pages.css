@@ -358,3 +358,18 @@
    phones. It takes the gutter itself and the card radius. */
 :is(.v52-page) .container>.final:not(:has(>.container)){padding-inline:var(--s-5);border-radius:var(--r-lg)}
 @media (min-width:1024px){:is(.v52-page) .container>.final:not(:has(>.container)){padding-inline:var(--s-8)}}
+
+/* Selling-page sections on the product pages (30 Nov 2026): the problem cards are the v5.2 job cards in
+   Mode A (white, 1 px line, 16 px radius) with their coloured top rule; steps read as a numbered path. */
+.v52-product .jobs-grid{display:grid;gap:var(--s-4);margin-top:var(--s-4)}
+@media (min-width:1024px){.v52-product .jobs-grid{grid-template-columns:repeat(3,1fr);gap:var(--s-5)}}
+.v52-product .job{border:1px solid var(--c-line);border-top:4px solid var(--c-green);border-radius:var(--r-lg);background:#fff;padding:var(--s-5)}
+.v52-product .job:nth-child(2){border-top-color:var(--c-magenta-700)}
+.v52-product .job:nth-child(3){border-top-color:var(--c-logo-grey)}
+.v52-product .job h3{font-size:20px;line-height:28px;font-weight:900;color:var(--c-title)}
+.v52-product .job p{margin-top:var(--s-2);font-size:16px;line-height:26px;font-weight:300;color:var(--c-text)}
+.v52-product .prod-sec>.steps{max-width:var(--reading-width);padding-left:24px;font-weight:400}
+@media (min-width:1024px){.v52-product .prod-sec>.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4) var(--s-5);max-width:none;padding-left:0;list-style:none}.v52-product .prod-sec>.steps .step{margin:0}}
+.v52-product .prod-sec>.steps .step{margin:var(--s-3) 0;line-height:26px}
+.v52-product .prod-sec>.steps .step strong{color:var(--c-title);font-weight:900}
+.v52-product .sec-head>p+p{margin-top:var(--s-3)}

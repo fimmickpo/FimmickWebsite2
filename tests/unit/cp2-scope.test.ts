@@ -55,7 +55,8 @@ describe("protected Hans property-tools hero", () => {
   });
 
   it("keeps the approved non-hero links and the privacy repair", () => {
-    expect(html).toContain('btn-ondark btn-lg" href="/zh-hans/scan"');
+    // 30 Nov 2026 selling-page rewrite (Willy): the AI Ops page no longer offers the GEO scan; any scan link stays on /zh-hans.
+    expect(html).not.toContain('href="/en/scan"');
     expect(html).toContain('href="/zh-hans/products"');
     expect(publishedMain("zh-hans", "data-deletion")).toContain('href="/zh-hans/privacy"');
   });
