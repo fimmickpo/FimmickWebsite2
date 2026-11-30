@@ -5,7 +5,8 @@
    #E6E6E4 cards at 16 px radius with no shadow, 8 px magenta #C4007A buttons, green-bar eyebrows,
    Roboto 900 headings, a 1,200 px grid) and the older pages (pink-and-green gradient hero, magenta
    eyebrow rules, 999 px dark pill buttons, lifted cards, a 1,360 px grid). A page joins the v5.2
-   system by wrapping its content in `.u-v52`; its markup and copy stay as they are. The values below
+   system through `.u-v52`, which components/v52/V52Main.tsx puts on every legacy-layout <main>;
+   markup and copy stay as they are. The values below
    are the v5.2 computed values (products/geo at 1440 and 390 px).
 
    Kept on purpose: the accent phrase in headlines (every legacy headline carries one; it renders in
@@ -81,3 +82,8 @@
 /* Chinese headings: normal CJK breaking with strict line-break rules. The legacy keep-all left the
    accent boundary as the only break, so a narrow screen pushed the closing "。" onto a line of its own. */
 :is(:lang(zh-Hant-HK), :lang(zh-Hans)) .u-v52 :is(.page-hero h1, .section-head h2, .split h2, .cta-band h2) { word-break: normal; line-break: strict; overflow-wrap: anywhere; }
+
+/* Dark sections: the v5.2 dark surface (#424241, as the closing section) with white type. The
+   eyebrow and lede colours above are for light surfaces, so they are reset here. */
+.u-v52 .section--night { background: var(--logo-grey); }
+.u-v52 .section--night :is(.eyebrow, .lead, .section-head .lead) { color: #fff; }

@@ -1,6 +1,5 @@
 // Route sheets (8.2.3), first so they keep their place before component sheets.
 import "@/app/styles/diagrams.css";
-import "@/app/styles/unified.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { href, t, zh } from "@/lib/i18n";
@@ -29,8 +28,7 @@ export default async function IndustriesPage({ params }: LocaleParams) {
   const en = locale === "en";
   return (
     <Shell locale={locale} pathname={localePath(locale, "industries")}>
-    {/* On the v5.2 visual system (app/styles/unified.css). */}
-    <div className="u-v52">
+    <>
       <PageHero locale={locale} crumbs={[{ label: t(copy.title, locale) }]} eyebrow={t(copy.title, locale)} title={en ? "One set of products, configured for your sector." : zh("同一套產品，按您的行業配置。", locale)} accent={en ? "configured for your sector." : zh("按您的行業配置", locale)} lead={t(copy.lead, locale)} />
       <section className="section">
         <div className="container">
@@ -63,7 +61,7 @@ export default async function IndustriesPage({ params }: LocaleParams) {
         </div>
       </section>
       <EnquirySection locale={locale} title={en ? "Discuss your sector’s workflow" : zh("討論您所屬行業的流程", locale)} primary={{ label: t(ui.discussScope, locale), to: "/contact?intent=configuration" }} />
-    </div>
+    </>
     </Shell>
   );
 }
