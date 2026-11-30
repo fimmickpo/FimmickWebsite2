@@ -1,7 +1,7 @@
 "use client";
 
 import { zh, type Locale } from "@/lib/i18n";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import type { ExplainerMedia } from "@/content/media";
 import { track } from "@/lib/analytics";
 
@@ -16,6 +16,11 @@ import { track } from "@/lib/analytics";
  */
 export function ExplainerPlayer({ locale, media, title, compact = false, transcriptHref }: { locale: Locale; media: ExplainerMedia; title: string; compact?: boolean; transcriptHref?: string }) {
   const [state, setState] = useState<"poster" | "playing" | "error">("poster");
+  // Until this component hydrates, the poster button has no handler, so a tap on it would be lost (a
+  // slow phone, or a click as soon as the page shows). Before hydration the poster lets taps through to
+  // the <video>, which keeps native controls; a film started that way reports "playing" on its first
+  // timeupdate after hydration. false on the server and while hydrating, true after.
+  const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
   const started = useRef(false);
   const video = useRef<HTMLVideoElement>(null);
   const en = locale === "en";
@@ -30,7 +35,7 @@ export function ExplainerPlayer({ locale, media, title, compact = false, transcr
       <video
         ref={video}
         className="player__video"
-        controls={playing}
+        controls={playing || !hydrated}
         playsInline
         preload="none"
         poster={media.posterSmall[film]}
@@ -44,6 +49,9 @@ export function ExplainerPlayer({ locale, media, title, compact = false, transcr
             started.current = true;
             track("video_started", { video: "explainer", locale });
           }
+        }}
+        onTimeUpdate={(e) => {
+          if (state === "poster" && !e.currentTarget.paused) setState("playing");
         }}
         onEnded={() => track("video_completed", { video: "explainer", locale })}
         // A failing <source> fires its own error, which bubbles here; only the element’s own error
@@ -64,6 +72,7 @@ export function ExplainerPlayer({ locale, media, title, compact = false, transcr
         <button
           type="button"
           className="player__poster"
+          data-inert={hydrated ? undefined : ""}
           onClick={() => {
             setState("playing");
             video.current?.play().catch(() => {
@@ -94,3 +103,5 @@ export function ExplainerPlayer({ locale, media, title, compact = false, transcr
     </div>
   );
 }
+
+const noSubscribe = () => () => {};

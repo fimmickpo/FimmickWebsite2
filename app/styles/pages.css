@@ -39,6 +39,7 @@
    Video player
 ------------------------------------------------------------------- */
 .player { position: relative; width: 100%; border-radius: 20px; overflow: hidden; background: var(--night); box-shadow: var(--shadow-2); }
+.player__poster[data-inert] { pointer-events: none; }
 .player__poster { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: var(--night); cursor: pointer; }
 .player__poster img { width: 100%; height: 100%; object-fit: cover; }
 /* Below the poster's brief card (award pass 3): centred, the button covered the sample text. */
