@@ -16,15 +16,21 @@ const ENGLISH_H1 = "We couldn’t find that page";
 /**
  * The locale layout sets this through next/font. The token `--font-sans: var(--font-roboto), ...`
  * has no fallback argument, so a missing variable makes the whole font-family invalid.
- * This names the same family the token already lists. It does not load the self-hosted file.
+ * This names the same family the token already lists, and NOT_FOUND_FONT_FACE loads it: the 404
+ * document is outside the layout, so without it the page fell back to a system face.
  */
 export const NOT_FOUND_FONT_ROBOTO = "Roboto";
 
+/** The site's self-hosted Latin Roboto (a byte copy of app/fonts/roboto-latin-wght-normal.woff2). */
+export const NOT_FOUND_FONT_FACE = `@font-face{font-family:"Roboto";src:url("/fonts/roboto-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}`;
+
 /**
- * Shown only when scripting is off and the desktop language nav is hidden.
+ * The Roboto face, the content width of the v5.2 header and footer (1,200 px; the legacy .nf grid was
+ * 1,360 px, so the 404 sat on a second grid), and the language nav shown only when scripting is off and
+ * the desktop language nav is hidden.
  * Ordinary pages do not include this. The catalog header rules are unchanged.
  */
-const FALLBACK_CSS = `:root{--font-roboto:${NOT_FOUND_FONT_ROBOTO}}.nf-lang{display:none}@media (max-width:1023px){html:not(.js) .nf-lang{display:flex;gap:8px;margin:0 0 12px;padding:8px 0;background:var(--card,#fff)}.nf-lang a{flex:1;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line,#e6e6e4);border-radius:8px;text-decoration:none;font-weight:700;color:var(--text,#343434)}}`;
+const FALLBACK_CSS = `${NOT_FOUND_FONT_FACE}.nf .container.nf__grid{max-width:1200px}:root{--font-roboto:${NOT_FOUND_FONT_ROBOTO}}.nf-lang{display:none}@media (max-width:1023px){html:not(.js) .nf-lang{display:flex;gap:8px;margin:0 0 12px;padding:8px 0;background:var(--card,#fff)}.nf-lang a{flex:1;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line,#e6e6e4);border-radius:8px;text-decoration:none;font-weight:700;color:var(--text,#343434)}}`;
 
 export function localeOfPath(pathname: string): Locale | null {
   const match = pathname.match(/^\/(en|zh-hant|zh-hans)(?=\/|$)/);

@@ -247,14 +247,6 @@
                             ]
                           },
                           {
-                            "el": "a",
-                            "cls": "btn btn-secondary btn-sm",
-                            "book": true,
-                            "c": [
-                              "Book a 20-minute call"
-                            ]
-                          },
-                          {
                             "el": "p",
                             "cls": "note",
                             "c": [
@@ -1089,14 +1081,6 @@
                             ]
                           },
                           {
-                            "el": "a",
-                            "cls": "btn btn-secondary btn-sm",
-                            "book": true,
-                            "c": [
-                              "預約 20 分鐘諮詢"
-                            ]
-                          },
-                          {
                             "el": "p",
                             "cls": "note",
                             "c": [
@@ -1928,14 +1912,6 @@
                             "el": "p",
                             "c": [
                               "视觉内容工作空间，用于活动及产品内容：输入帖子描述即可开始，可用列表或网格视图管理图文，并运用灵感库和素材库。"
-                            ]
-                          },
-                          {
-                            "el": "a",
-                            "cls": "btn btn-secondary btn-sm",
-                            "book": true,
-                            "c": [
-                              "预约 20 分钟咨询"
                             ]
                           },
                           {
@@ -4437,7 +4413,7 @@
                             "cls": "link-arrow",
                             "href": "/en/cases/property",
                             "c": [
-                              "Read the case → →"
+                              "Read the case →"
                             ]
                           }
                         ]
@@ -4502,7 +4478,7 @@
                             "cls": "link-arrow",
                             "href": "/en/cases/b2b-exporter",
                             "c": [
-                              "Read the case → →"
+                              "Read the case →"
                             ]
                           }
                         ]
@@ -4560,7 +4536,7 @@
                             "cls": "link-arrow",
                             "href": "/en/cases/food-and-beverage",
                             "c": [
-                              "Read the case → →"
+                              "Read the case →"
                             ]
                           }
                         ]
@@ -4618,7 +4594,7 @@
                             "cls": "link-arrow",
                             "href": "/en/cases/hospitality",
                             "c": [
-                              "Read the case → →"
+                              "Read the case →"
                             ]
                           }
                         ]
@@ -4676,7 +4652,7 @@
                             "cls": "link-arrow",
                             "href": "/en/cases/cross-border-ecommerce",
                             "c": [
-                              "Read the case → →"
+                              "Read the case →"
                             ]
                           }
                         ]
@@ -4734,7 +4710,7 @@
                             "cls": "link-arrow",
                             "href": "/en/cases/education",
                             "c": [
-                              "Read the case → →"
+                              "Read the case →"
                             ]
                           }
                         ]
@@ -5048,7 +5024,7 @@
                             "cls": "link-arrow",
                             "href": "/zh-hant/cases/property",
                             "c": [
-                              "閱讀案例 → →"
+                              "閱讀案例 →"
                             ]
                           }
                         ]
@@ -5113,7 +5089,7 @@
                             "cls": "link-arrow",
                             "href": "/zh-hant/cases/b2b-exporter",
                             "c": [
-                              "閱讀案例 → →"
+                              "閱讀案例 →"
                             ]
                           }
                         ]
@@ -5171,7 +5147,7 @@
                             "cls": "link-arrow",
                             "href": "/zh-hant/cases/food-and-beverage",
                             "c": [
-                              "閱讀案例 → →"
+                              "閱讀案例 →"
                             ]
                           }
                         ]
@@ -5229,7 +5205,7 @@
                             "cls": "link-arrow",
                             "href": "/zh-hant/cases/hospitality",
                             "c": [
-                              "閱讀案例 → →"
+                              "閱讀案例 →"
                             ]
                           }
                         ]
@@ -5287,7 +5263,7 @@
                             "cls": "link-arrow",
                             "href": "/zh-hant/cases/cross-border-ecommerce",
                             "c": [
-                              "閱讀案例 → →"
+                              "閱讀案例 →"
                             ]
                           }
                         ]
@@ -5345,7 +5321,7 @@
                             "cls": "link-arrow",
                             "href": "/zh-hant/cases/education",
                             "c": [
-                              "閱讀案例 → →"
+                              "閱讀案例 →"
                             ]
                           }
                         ]
