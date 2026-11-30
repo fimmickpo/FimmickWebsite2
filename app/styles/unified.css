@@ -87,3 +87,35 @@
    eyebrow and lede colours above are for light surfaces, so they are reset here. */
 .u-v52 .section--night { background: var(--logo-grey); }
 .u-v52 .section--night :is(.eyebrow, .lead, .section-head .lead) { color: #fff; }
+
+/* Remaining lifted surfaces on legacy-layout pages: generic cards (with their hover lift), diagram
+   frames and panels, the workbench, the video frame and the contact forms take brand Mode A too
+   (16 px radius, 1 px line, no shadow; p.32 Rule 4). A linked card marks hover with its border. */
+.u-v52 :is(.card, .flow-scene, .selector-panel, .layers--light .layer-panel, .workbench, .player, .form, .enquiry) { box-shadow: none; }
+.u-v52 :is(.card, .flow-scene, .selector-panel, .workbench, .player, .form, .enquiry) { border-radius: 16px; }
+.u-v52 .card--link::after { display: none; }
+.u-v52 .card--link:hover { transform: none; border-color: var(--magenta-700); }
+
+/* Flow diagram labels: on phones the role and its value stack instead of splitting the card into two
+   narrow columns that wrapped word by word ("PREPARED / WORK" beside "INSTAGRAM / CAPTION · / DRAFT"). */
+@media (max-width: 599px) { .u-v52 .flow-card__label { flex-direction: column; gap: 2px; } }
+
+/* Markers are rounded squares, never circles (brand p.32 Rule 3), as on the v5.2 pages: the industry
+   matrix, dot and check lists, notice and status dots, workbench pane labels. Buttons and the numbered
+   flow nodes are not markers and keep their shape. */
+.u-v52 :is(.matrix td.on span, .dot-list li::before, .check-list li::before, .notice::before, .status::before, .pane__label i) { border-radius: 28%; }
+.u-v52 .matrix td.on span { background: var(--magenta-700); }
+
+/* Wide tables on phones: a soft edge on the side that still scrolls, so a cut-off column reads as more
+   to come (the industry matrix showed 348 of 528 px with no cue). Pure CSS scroll shadows: the covers
+   scroll with the content, the edges stay with the box. */
+@media (max-width: 767px) {
+  .u-v52 .table-wrap {
+    background:
+      linear-gradient(to right, var(--white) 30%, rgb(255 255 255 / 0)) left / 32px 100% no-repeat local,
+      linear-gradient(to left, var(--white) 30%, rgb(255 255 255 / 0)) right / 32px 100% no-repeat local,
+      linear-gradient(to right, rgb(52 52 52 / 14%), rgb(52 52 52 / 0)) left / 12px 100% no-repeat scroll,
+      linear-gradient(to left, rgb(52 52 52 / 14%), rgb(52 52 52 / 0)) right / 12px 100% no-repeat scroll,
+      var(--white);
+  }
+}

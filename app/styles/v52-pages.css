@@ -352,3 +352,9 @@
 :is(.v52-page) #legal-body{overflow-wrap:anywhere}
 :is(.v52-page) #legal-body section{padding:0;margin:0}
 :is(:lang(zh-Hant-HK), :lang(zh-Hans)) :is(.v52-page) #legal-body :is(h1,h2){letter-spacing:0}
+
+/* A closing panel placed inside the page container (About) is a boxed card, not a full-bleed band, and
+   has no inner .container to supply the gutter: its text and buttons ran flush to the panel's edges on
+   phones. It takes the gutter itself and the card radius. */
+:is(.v52-page) .container>.final:not(:has(>.container)){padding-inline:var(--s-5);border-radius:var(--r-lg)}
+@media (min-width:1024px){:is(.v52-page) .container>.final:not(:has(>.container)){padding-inline:var(--s-8)}}
