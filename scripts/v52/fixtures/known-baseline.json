@@ -1,6 +1,6 @@
 {
   "provenance": {
-    "note": "Exact CP1b baseline. 2xx rows are separate from raw 404 rows. The 73 KHM title/meta_desc fields are not the 20-page allowlist and do not include og/twitter.",
+    "note": "Exact CP1b baseline. 2xx rows are separate from raw 404 rows. The 73 KHM title/meta_desc fields are not the 20-page allowlist and do not include og/twitter. Unified v3 removed NAP-003, NAP-006, NAP-007, TID-001 and TID-002 because the Phase 1 solutions pages no longer emit those phrases or the t789u id.",
     "occurrencesAreExact": true,
     "wildcards": false
   },
@@ -32,18 +32,6 @@
     {
       "kind": "marker",
       "httpClass": "2xx",
-      "route": "/zh-hans/solutions/customer-engagement",
-      "location": "main",
-      "marker": "未经批准",
-      "value": "回电备注：确认数量（200 个）、标志格式及交货日期；未经批准前不作报价。",
-      "count": 1,
-      "owner": "Fiona",
-      "resolvingCp": "true limitation retained; baseline only, not a deletion",
-      "id": "NAP-003"
-    },
-    {
-      "kind": "marker",
-      "httpClass": "2xx",
       "route": "/zh-hant/platform/agents",
       "location": "main",
       "marker": "未經批准",
@@ -64,54 +52,6 @@
       "owner": "Fiona",
       "resolvingCp": "true limitation retained; baseline only, not a deletion",
       "id": "NAP-005"
-    },
-    {
-      "kind": "marker",
-      "httpClass": "2xx",
-      "route": "/zh-hant/solutions",
-      "location": "main",
-      "marker": "未經批准",
-      "value": "零售商可能需要按同一產品資訊準備活動草稿及門店更新。風險不只是文字不同，也包括未經批准的優惠陳述。",
-      "count": 1,
-      "owner": "Fiona",
-      "resolvingCp": "true limitation retained; baseline only, not a deletion",
-      "id": "NAP-006"
-    },
-    {
-      "kind": "marker",
-      "httpClass": "2xx",
-      "route": "/zh-hant/solutions/customer-engagement",
-      "location": "main",
-      "marker": "未經批准",
-      "value": "回電備註：確認數量（200 個）、標誌格式及交貨日期；未經批准前不作報價。",
-      "count": 1,
-      "owner": "Fiona",
-      "resolvingCp": "true limitation retained; baseline only, not a deletion",
-      "id": "NAP-007"
-    },
-    {
-      "kind": "marker",
-      "httpClass": "2xx",
-      "route": "/en/solutions",
-      "location": "id",
-      "marker": "t789u",
-      "value": "scenario-expansions-t789u",
-      "count": 1,
-      "owner": "Fiona",
-      "resolvingCp": "not in approved C1/C3; baseline only",
-      "id": "TID-001"
-    },
-    {
-      "kind": "marker",
-      "httpClass": "2xx",
-      "route": "/zh-hant/solutions",
-      "location": "id",
-      "marker": "t789u",
-      "value": "scenario-expansions-t789u",
-      "count": 1,
-      "owner": "Fiona",
-      "resolvingCp": "not in approved C1/C3; baseline only",
-      "id": "TID-002"
     },
     {
       "kind": "kh-fallback",
