@@ -368,7 +368,7 @@
 .v52-product .job:nth-child(3){border-top-color:var(--c-logo-grey)}
 .v52-product .job h3{font-size:20px;line-height:28px;font-weight:900;color:var(--c-title)}
 .v52-product .job p{margin-top:var(--s-2);font-size:16px;line-height:26px;font-weight:300;color:var(--c-text)}
-.v52-product .prod-sec>.steps{max-width:var(--reading-width);padding-left:24px;font-weight:400}
+.v52-product .prod-sec>.steps{max-width:var(--reading-width);padding-left:0;list-style:none;font-weight:400} /* the step cards carry their own 01–04 numbers */
 @media (min-width:1024px){.v52-product .prod-sec>.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4) var(--s-5);max-width:none;padding-left:0;list-style:none}.v52-product .prod-sec>.steps .step{margin:0}}
 .v52-product .prod-sec>.steps .step{margin:var(--s-3) 0;line-height:26px}
 .v52-product .prod-sec>.steps .step strong{color:var(--c-title);font-weight:900}
