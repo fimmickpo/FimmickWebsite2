@@ -279,6 +279,8 @@ img.motion-fallback{display:none}
 :lang(zh-Hant) :is(.v52-page,.v52-chrome),:lang(zh-Hans) :is(.v52-page,.v52-chrome){line-break:strict}
 @media (min-width:901px){
 :lang(zh-Hant) :is(.v52-page) :is(h1,h2,h3),:lang(zh-Hans) :is(.v52-page) :is(h1,h2,h3){text-wrap:wrap;word-break:keep-all;overflow-wrap:normal}
+:lang(zh-Hant) :is(.v52-page) .jobs .sec-head h2,:lang(zh-Hans) :is(.v52-page) .jobs .sec-head h2{word-break:normal;overflow-wrap:normal;text-wrap:wrap;min-width:0;max-width:100%}
+:is(.v52-page) .nowrap{white-space:nowrap}
 :lang(zh-Hant) :is(.v52-page) .sec-head,:lang(zh-Hans) :is(.v52-page) .sec-head{max-width:42rem}
 }
 

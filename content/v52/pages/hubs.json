@@ -6561,6 +6561,28 @@
             "cls": "container",
             "c": [
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/infographics/solutions-6-pillars-map-zh-hans.svg",
+                  "alt": "六项官方方案",
+                  "width": "1200",
+                  "height": "800"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
                 "el": "h2",
                 "c": [
                   "常见痛点"
@@ -6737,7 +6759,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/geo",
                 "c": [
-                  "/zh-hans/products/geo"
+                  "GEO / AI SEO"
                 ]
               },
               {
@@ -6757,7 +6779,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/crm-ops",
                 "c": [
-                  "/zh-hans/products/crm-ops"
+                  "AI CRM"
                 ]
               },
               {
@@ -6777,7 +6799,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/ai-ops",
                 "c": [
-                  "/zh-hans/products/ai-ops"
+                  "AI Ops"
                 ]
               },
               {
@@ -6810,7 +6832,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/ai-sme-solution",
                 "c": [
-                  "/zh-hans/products/ai-sme-solution"
+                  "AI SME Solution"
                 ]
               },
               {
@@ -6843,7 +6865,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/ai-website",
                 "c": [
-                  "/zh-hans/products/ai-website"
+                  "AI Website / AI eCommerce Site"
                 ]
               },
               {
@@ -6863,7 +6885,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/geo",
                 "c": [
-                  "/zh-hans/products/geo"
+                  "GEO / AI SEO"
                 ]
               },
               {
@@ -6896,7 +6918,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/aip",
                 "c": [
-                  "/zh-hans/products/aip"
+                  "FIMMICK AI Platform"
                 ]
               },
               {
@@ -6916,7 +6938,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/geo",
                 "c": [
-                  "/zh-hans/products/geo"
+                  "GEO / AI SEO"
                 ]
               },
               {
@@ -6949,7 +6971,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/ai-website",
                 "c": [
-                  "/zh-hans/products/ai-website"
+                  "AI Website / AI eCommerce Site"
                 ]
               },
               {
@@ -6969,7 +6991,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/geo",
                 "c": [
-                  "/zh-hans/products/geo"
+                  "GEO / AI SEO"
                 ]
               },
               {
@@ -6989,7 +7011,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/aip",
                 "c": [
-                  "/zh-hans/products/aip"
+                  "FIMMICK AI Platform"
                 ]
               },
               {
@@ -7022,7 +7044,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/content-studio",
                 "c": [
-                  "/zh-hans/products/content-studio"
+                  "AI Content Studio"
                 ]
               },
               {
@@ -7042,7 +7064,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/content-calendar",
                 "c": [
-                  "/zh-hans/products/content-calendar"
+                  "AI Content Calendar"
                 ]
               },
               {
@@ -7062,7 +7084,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/aip",
                 "c": [
-                  "/zh-hans/products/aip"
+                  "FIMMICK AI Platform"
                 ]
               },
               {
@@ -7095,7 +7117,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/ai-website",
                 "c": [
-                  "/zh-hans/products/ai-website"
+                  "AI Website / AI eCommerce Site"
                 ]
               },
               {
@@ -7115,7 +7137,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/geo",
                 "c": [
-                  "/zh-hans/products/geo"
+                  "GEO / AI SEO"
                 ]
               },
               {
@@ -7135,7 +7157,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/aip",
                 "c": [
-                  "/zh-hans/products/aip"
+                  "FIMMICK AI Platform"
                 ]
               },
               {
@@ -7168,7 +7190,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/content-studio",
                 "c": [
-                  "/zh-hans/products/content-studio"
+                  "AI Content Studio"
                 ]
               },
               {
@@ -7188,7 +7210,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/content-calendar",
                 "c": [
-                  "/zh-hans/products/content-calendar"
+                  "AI Content Calendar"
                 ]
               },
               {
@@ -7234,7 +7256,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/aip",
                 "c": [
-                  "/zh-hans/products/aip"
+                  "FIMMICK AI Platform"
                 ]
               },
               {
@@ -7267,7 +7289,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/ai-creator-studio",
                 "c": [
-                  "/zh-hans/products/ai-creator-studio"
+                  "AI Creator Studio"
                 ]
               },
               {
@@ -7294,7 +7316,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/ad-copilot",
                 "c": [
-                  "/zh-hans/products/ad-copilot"
+                  "AI Ad Copilot"
                 ]
               },
               {
@@ -7327,7 +7349,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/aip",
                 "c": [
-                  "/zh-hans/products/aip"
+                  "FIMMICK AI Platform"
                 ]
               },
               {
@@ -7347,7 +7369,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/content-calendar",
                 "c": [
-                  "/zh-hans/products/content-calendar"
+                  "AI Content Calendar"
                 ]
               },
               {
@@ -7367,7 +7389,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/content-studio",
                 "c": [
-                  "/zh-hans/products/content-studio"
+                  "AI Content Studio"
                 ]
               },
               {
@@ -7394,7 +7416,7 @@
                 "cls": "link-arrow",
                 "href": "/zh-hans/products/ai-buyer-os",
                 "c": [
-                  "/zh-hans/products/ai-buyer-os"
+                  "AI Buyer OS"
                 ]
               }
             ]
