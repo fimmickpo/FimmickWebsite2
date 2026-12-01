@@ -28,21 +28,34 @@
             }
           },
           {
+            "el": "img",
+            "cls": "c2-poster",
+            "attrs": {
+              "src": "/media/motion/hero-orb-v2-poster.webp",
+              "alt": "",
+              "width": "960",
+              "height": "540",
+              "decoding": "sync",
+              "loading": "eager",
+              "fetchpriority": "high",
+              "aria-hidden": "true"
+            }
+          },
+          {
             "el": "video",
             "cls": "c2-video",
             "attrs": {
               "muted": "",
               "playsinline": "",
               "loop": "",
-              "preload": "metadata",
-              "poster": "/media/motion/hero-orb-v2-poster.png",
+              "preload": "none",
               "aria-hidden": "true",
               "tabindex": "-1",
               "data-desktop": "/media/motion/hero-orb-v2-1080p.mp4",
               "data-mobile": "/media/motion/hero-orb-v2-640.mp4",
               "data-webm": "/media/motion/hero-orb-v2-1080p.webm",
-              "data-poster-desktop": "/media/motion/hero-orb-v2-poster.png",
-              "data-poster-mobile": "/media/motion/hero-orb-v2-poster.png"
+              "data-poster-desktop": "/media/motion/hero-orb-v2-poster.webp",
+              "data-poster-mobile": "/media/motion/hero-orb-v2-poster.webp"
             }
           },
           {
@@ -1267,21 +1280,34 @@
             }
           },
           {
+            "el": "img",
+            "cls": "c2-poster",
+            "attrs": {
+              "src": "/media/motion/hero-orb-v2-poster.webp",
+              "alt": "",
+              "width": "960",
+              "height": "540",
+              "decoding": "sync",
+              "loading": "eager",
+              "fetchpriority": "high",
+              "aria-hidden": "true"
+            }
+          },
+          {
             "el": "video",
             "cls": "c2-video",
             "attrs": {
               "muted": "",
               "playsinline": "",
               "loop": "",
-              "preload": "metadata",
-              "poster": "/media/motion/hero-orb-v2-poster.png",
+              "preload": "none",
               "aria-hidden": "true",
               "tabindex": "-1",
               "data-desktop": "/media/motion/hero-orb-v2-1080p.mp4",
               "data-mobile": "/media/motion/hero-orb-v2-640.mp4",
               "data-webm": "/media/motion/hero-orb-v2-1080p.webm",
-              "data-poster-desktop": "/media/motion/hero-orb-v2-poster.png",
-              "data-poster-mobile": "/media/motion/hero-orb-v2-poster.png"
+              "data-poster-desktop": "/media/motion/hero-orb-v2-poster.webp",
+              "data-poster-mobile": "/media/motion/hero-orb-v2-poster.webp"
             }
           },
           {
@@ -2626,21 +2652,34 @@
             }
           },
           {
+            "el": "img",
+            "cls": "c2-poster",
+            "attrs": {
+              "src": "/media/motion/hero-orb-v2-poster.webp",
+              "alt": "",
+              "width": "960",
+              "height": "540",
+              "decoding": "sync",
+              "loading": "eager",
+              "fetchpriority": "high",
+              "aria-hidden": "true"
+            }
+          },
+          {
             "el": "video",
             "cls": "c2-video",
             "attrs": {
               "muted": "",
               "playsinline": "",
               "loop": "",
-              "preload": "metadata",
-              "poster": "/media/motion/hero-orb-v2-poster.png",
+              "preload": "none",
               "aria-hidden": "true",
               "tabindex": "-1",
               "data-desktop": "/media/motion/hero-orb-v2-1080p.mp4",
               "data-mobile": "/media/motion/hero-orb-v2-640.mp4",
               "data-webm": "/media/motion/hero-orb-v2-1080p.webm",
-              "data-poster-desktop": "/media/motion/hero-orb-v2-poster.png",
-              "data-poster-mobile": "/media/motion/hero-orb-v2-poster.png"
+              "data-poster-desktop": "/media/motion/hero-orb-v2-poster.webp",
+              "data-poster-mobile": "/media/motion/hero-orb-v2-poster.webp"
             }
           },
           {

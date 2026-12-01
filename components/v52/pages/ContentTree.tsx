@@ -19,7 +19,7 @@ function renderNodes(nodes: TreeNode[], locale: Locale, slots: Slots): ReactNode
 }
 
 /** HTML attribute names React spells differently. */
-const REACT_NAME: Record<string, string> = { tabindex: "tabIndex", for: "htmlFor", playsinline: "playsInline", "stroke-width": "strokeWidth" };
+const REACT_NAME: Record<string, string> = { tabindex: "tabIndex", for: "htmlFor", playsinline: "playsInline", "stroke-width": "strokeWidth", fetchpriority: "fetchPriority" };
 /** Boolean attributes: present in the approved HTML means on (React writes them back as name=""). */
 const BOOLEAN = new Set(["disabled", "hidden", "checked", "required", "muted", "playsinline"]);
 
