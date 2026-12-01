@@ -438,7 +438,7 @@
                           {
                             "el": "p",
                             "c": [
-                              "FIMMICK operates the social listening platform; your team views dashboard insights and decides what to do next. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections."
+                              "FIMMICK runs the platform for you; your team reviews brand performance, trend comparisons and consumer topics, and decides what to do next."
                             ]
                           },
                           {
@@ -515,14 +515,7 @@
                           {
                             "el": "p",
                             "c": [
-                              "A workspace interface for lead pipelines, customer lifecycle, tasks, review queues and reports."
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "workspace-boundary",
-                            "c": [
-                              "Actual arrangements are confirmed per project."
+                              "Keep every lead, renewal and task in one place, with AI Review suggesting next steps for your team to approve."
                             ]
                           }
                         ]
@@ -573,7 +566,7 @@
                           {
                             "el": "p",
                             "c": [
-                              "An operations workspace interface for viewing work status, queues and human-review checkpoints."
+                              "One staff back office for to-dos, batch jobs, customer messages and approvals, where automated workflows run only after a person approves them."
                             ]
                           }
                         ]
@@ -1272,7 +1265,7 @@
                           {
                             "el": "p",
                             "c": [
-                              "FIMMICK 代為營運社交聆聽平台；您的團隊查看儀表板上的洞察，再決定下一步。公開來源範圍按項目評估，並以許可、平台規則及已確認接駁為前提。"
+                              "由 FIMMICK 代為運作平台；您的團隊查看品牌表現、趨勢比較及消費者話題，再決定下一步。"
                             ]
                           },
                           {
@@ -1349,14 +1342,7 @@
                           {
                             "el": "p",
                             "c": [
-                              "工作空間介面涵蓋商機流程、客戶生命週期、任務、待審工作及報表。"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "workspace-boundary",
-                            "c": [
-                              "實際安排按項目確認。"
+                              "將每個銷售線索、續約及任務集中一處，由 AI Review 提出下一步建議，交您的團隊批准。"
                             ]
                           }
                         ]
@@ -1407,7 +1393,7 @@
                           {
                             "el": "p",
                             "c": [
-                              "營運工作空間介面，供檢視工作狀態、佇列及人工審閱關卡。"
+                              "員工後台集中處理待辦、批次作業、客戶訊息及審批；自動化流程經人員批准後才執行。"
                             ]
                           }
                         ]
@@ -2106,7 +2092,7 @@
                           {
                             "el": "p",
                             "c": [
-                              "FIMMICK 负责运营社交聆听平台，您的团队查看看板洞察并决定下一步。公开来源的范围需逐个项目评估，并取决于相关许可、平台规则和已确认的接入情况。"
+                              "由 FIMMICK 为您运营平台；您的团队查看品牌表现、趋势对比和消费者话题，再决定下一步。"
                             ]
                           }
                         ]
@@ -2179,7 +2165,7 @@
                           {
                             "el": "p",
                             "c": [
-                              "通过工作区界面查看商机阶段、客户生命周期、任务、待审事项和报表。"
+                              "将每条销售线索、续约和任务集中在一处，由 AI Review 提出下一步建议，交由您的团队批准。"
                             ]
                           }
                         ]
@@ -2230,7 +2216,7 @@
                           {
                             "el": "p",
                             "c": [
-                              "用于查看工作状态、队列及人工审阅环节的运营工作区界面。"
+                              "员工后台集中处理待办、批量作业、客户消息和审批；自动化流程经人员批准后才执行。"
                             ]
                           }
                         ]
