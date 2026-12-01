@@ -147,6 +147,9 @@
 /* v5 item 20 (2026-10-31): the Pro line in the nav (Tess PO-PRO). */
 :is(.v52-page, .v52-chrome) .dd-note{grid-column:1/-1;margin:4px 12px 0;font-size:14px;line-height:20px;color:var(--c-muted)}
 :is(.v52-page, .v52-chrome) .mm-sub .mm-note{font-size:14px;line-height:20px;color:var(--c-muted);padding:8px 0}
+:is(.v52-page, .v52-chrome) .mm-sub a small{flex-basis:100%;font-size:14px;line-height:20px;color:var(--c-muted)} /* 1 Dec: each product's one-line benefit sits under its name */
+:is(.v52-page, .v52-chrome) .mm-sub a:has(small){padding:6px 0}
+:is(.v52-page, .v52-chrome) .mm-sub a br{display:none}
 :is(.v52-page, .v52-chrome) .footer-brand .brandline{margin-top:6px;font-size:14px}
 @media (min-width:1024px){
  :is(.v52-page, .v52-chrome) .dropdown.dd-products{width:640px}

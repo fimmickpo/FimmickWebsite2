@@ -40,11 +40,13 @@ const MENU_ORDER = [
   "AI SME Solution",
   "AI Creator Studio",
 ];
-// 11/13 product-card decision: no status labels; the concept group has no heading.
+// 11/13 product-card decision: no status labels. 1 Dec 2026 (Willy, "reorganise the product" menu): groups in
+// sentence case, "Sales and operations" and "Core platform", and the three workshop-led offers under their own
+// heading (they used to sit headless under Platform). Order is unchanged.
 const GROUPS = {
-  en: ["Get Found", "Create Content", "Ads &amp; Insight", "Customers &amp; Operations", "Platform"],
-  "zh-hant": ["被搜尋", "內容創作", "廣告及洞察", "客戶及營運", "平台"],
-  "zh-hans": ["被搜索", "内容创作", "广告及洞察", "客户及营运", "平台"],
+  en: ["Get found", "Create content", "Ads and insight", "Sales and operations", "Core platform", "Start with a workshop"],
+  "zh-hant": ["被搜尋", "內容創作", "廣告及洞察", "銷售及營運", "核心平台", "由工作坊開始"],
+  "zh-hans": ["被搜索", "内容创作", "广告及洞察", "销售及运营", "核心平台", "由工作坊开始"],
 };
 const plain = (text: string) => text.replace(/ /g, " ").replace(/<[^>]+>/g, "").replace(/\s*→\s*$/, "").trim();
 
