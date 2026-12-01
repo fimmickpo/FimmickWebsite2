@@ -325,44 +325,6 @@
                   "width": "1200",
                   "height": "800"
                 }
-              },
-              {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "Three jobs that decide whether you win the customer",
-                "attrs": {
-                  "poster": "/media/motion/section2-3-jobs-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
-                "c": [
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/section2-3-jobs-motion.webm",
-                      "type": "video/webm"
-                    }
-                  },
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/section2-3-jobs-motion.mp4",
-                      "type": "video/mp4"
-                    }
-                  }
-                ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/section2-3-jobs-motion-poster.png",
-                  "alt": "Three jobs that decide whether you win the customer",
-                  "width": "1920",
-                  "height": "1080"
-                }
               }
             ]
           }
@@ -999,44 +961,6 @@
                     ]
                   }
                 ]
-              },
-              {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "GEO / AI SEO",
-                "attrs": {
-                  "poster": "/media/motion/geo-readiness-scan-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
-                "c": [
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/geo-readiness-scan-motion.webm",
-                      "type": "video/webm"
-                    }
-                  },
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/geo-readiness-scan-motion.mp4",
-                      "type": "video/mp4"
-                    }
-                  }
-                ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/geo-readiness-scan-motion-poster.png",
-                  "alt": "GEO / AI SEO",
-                  "width": "1920",
-                  "height": "1080"
-                }
               }
             ]
           }
@@ -1249,44 +1173,6 @@
                   "alt": "Human in the loop",
                   "width": "1200",
                   "height": "800"
-                }
-              },
-              {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "Human in the loop",
-                "attrs": {
-                  "poster": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
-                "c": [
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.webm",
-                      "type": "video/webm"
-                    }
-                  },
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.mp4",
-                      "type": "video/mp4"
-                    }
-                  }
-                ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "alt": "Human in the loop",
-                  "width": "1920",
-                  "height": "1080"
                 }
               },
               {

@@ -249,44 +249,6 @@
                 ]
               },
               {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "GEO / AI SEO",
-                "attrs": {
-                  "poster": "/media/motion/geo-readiness-scan-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
-                "c": [
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/geo-readiness-scan-motion.webm",
-                      "type": "video/webm"
-                    }
-                  },
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/geo-readiness-scan-motion.mp4",
-                      "type": "video/mp4"
-                    }
-                  }
-                ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/geo-readiness-scan-motion-poster.png",
-                  "alt": "GEO / AI SEO",
-                  "width": "1920",
-                  "height": "1080"
-                }
-              },
-              {
                 "el": "img",
                 "cls": "still",
                 "attrs": {
@@ -883,7 +845,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Pulse 供人员选择问题、阅读样本并决定下一步。样本不是全球排名，也不代表完整平台覆盖；提及品牌并不等於销售或可证明的成效。Pulse 与扫描不同：扫描量度就绪程度，不是实际提及次数。"
+                      "Pulse 供人员选择问题、阅读样本并决定下一步。样本不是全球排名，也不代表完整平台覆盖；提及品牌并不等于销售或可证明的成效。Pulse 与扫描不同：扫描量度就绪程度，不是实际提及次数。"
                     ]
                   }
                 ]
@@ -1673,7 +1635,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "量身定制的电商能力并不等於已核实的即时结账、付款处理或可运作店面后端。"
+                      "量身定制的电商能力并不等于已核实的即时结账、付款处理或可运作店面后端。"
                     ]
                   },
                   {
@@ -1947,44 +1909,6 @@
                     ]
                   }
                 ]
-              },
-              {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "AI Content Studio",
-                "attrs": {
-                  "poster": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
-                "c": [
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.webm",
-                      "type": "video/webm"
-                    }
-                  },
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.mp4",
-                      "type": "video/mp4"
-                    }
-                  }
-                ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "alt": "AI Content Studio",
-                  "width": "1920",
-                  "height": "1080"
-                }
               },
               {
                 "el": "img",
@@ -2895,44 +2819,6 @@
                     ]
                   }
                 ]
-              },
-              {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "AI Content Calendar",
-                "attrs": {
-                  "poster": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
-                "c": [
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.webm",
-                      "type": "video/webm"
-                    }
-                  },
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.mp4",
-                      "type": "video/mp4"
-                    }
-                  }
-                ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "alt": "AI Content Calendar",
-                  "width": "1920",
-                  "height": "1080"
-                }
               }
             ]
           }
@@ -3485,7 +3371,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "把日历项目标记为已发布，并不等於已经把帖文发到小红书。"
+                      "把日历项目标记为已发布，并不等于已经把帖文发到小红书。"
                     ]
                   },
                   {
@@ -3777,44 +3663,6 @@
                     ]
                   }
                 ]
-              },
-              {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "AI Ad Copilot",
-                "attrs": {
-                  "poster": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
-                "c": [
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.webm",
-                      "type": "video/webm"
-                    }
-                  },
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.mp4",
-                      "type": "video/mp4"
-                    }
-                  }
-                ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "alt": "AI Ad Copilot",
-                  "width": "1920",
-                  "height": "1080"
-                }
               },
               {
                 "el": "img",
@@ -5377,44 +5225,6 @@
                 ]
               },
               {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "AI CRM",
-                "attrs": {
-                  "poster": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
-                "c": [
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.webm",
-                      "type": "video/webm"
-                    }
-                  },
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.mp4",
-                      "type": "video/mp4"
-                    }
-                  }
-                ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "alt": "AI CRM",
-                  "width": "1920",
-                  "height": "1080"
-                }
-              },
-              {
                 "el": "img",
                 "cls": "infographic",
                 "attrs": {
@@ -6803,7 +6613,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "个别机构的职员后台并不等於本产品的官方界面。"
+                      "个别机构的职员后台并不等于本产品的官方界面。"
                     ]
                   }
                 ]

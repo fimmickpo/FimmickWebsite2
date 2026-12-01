@@ -277,6 +277,10 @@ img.still{object-fit:contain;background:#f5f5f4}
 img.motion-fallback{display:none}
 @media (prefers-reduced-motion:reduce){video.motion-plate{display:none}img.motion-fallback{display:block}}
 :lang(zh-Hant) :is(.v52-page,.v52-chrome),:lang(zh-Hans) :is(.v52-page,.v52-chrome){line-break:strict}
+@media (min-width:901px){
+:lang(zh-Hant) :is(.v52-page) :is(h1,h2,h3),:lang(zh-Hans) :is(.v52-page) :is(h1,h2,h3){text-wrap:wrap;word-break:keep-all;overflow-wrap:normal}
+:lang(zh-Hant) :is(.v52-page) .sec-head,:lang(zh-Hans) :is(.v52-page) .sec-head{max-width:42rem}
+}
 
 /* Services hub: from 1024 px each service is one editorial row (number · name and promise · scope ·
    deliverables · link) instead of a 4-column card grid that left single-service groups 80 % empty. */

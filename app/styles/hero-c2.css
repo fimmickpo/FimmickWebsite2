@@ -9,16 +9,16 @@
 .c2-copy{position:absolute;left:var(--m);top:calc(226px - var(--c2-offset));width:720px;z-index:4}
 .c2-rule{display:block;background:#8BC540;width:120px;height:16px;margin-bottom:40px}
 .c2-hero h1{font-family:inherit;color:#fff;font-size:72px;line-height:1;font-weight:700;letter-spacing:-.036em;margin:0;font-feature-settings:"kern" 1}
-.c2-hero[data-lang="zh"] h1{font-size:64px;line-height:1.18;letter-spacing:0}
+.c2-hero[data-lang^="zh"] h1{font-size:64px;line-height:1.18;letter-spacing:0}
 .c2-ai{color:#EB008B}
 .c2-sub{margin:32px 0 0;font-size:26px;line-height:1.4;font-weight:400;color:#CFCFCD;letter-spacing:-.004em;text-wrap:balance}
-.c2-hero[data-lang="zh"] .c2-sub{line-height:1.6;letter-spacing:0}
+.c2-hero[data-lang^="zh"] .c2-sub{line-height:1.6;letter-spacing:0}
 .c2-ctas{margin-top:48px;display:flex;gap:32px;align-items:center}
 .c2-hero .c2-call{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:60px;padding:0 30px;border-radius:999px;border:0;background:#C4007A;color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1;letter-spacing:.005em;text-decoration:none;white-space:nowrap}
 .c2-call svg{width:18px;height:18px}
 .c2-scan{color:#fff;font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.5px;text-decoration-color:#CFCFCD;display:inline-flex;align-items:center;height:60px}
 .c2-disc{font-size:15px;line-height:1.55;font-weight:400;color:#CFCFCD;margin:20px 0 0;max-width:640px}
-.c2-hero[data-lang="zh"] :is(.c2-call,.c2-scan,.c2-disc){letter-spacing:0}
+.c2-hero[data-lang^="zh"] :is(.c2-call,.c2-scan,.c2-disc){letter-spacing:0}
 .c2-scroll{position:absolute;left:var(--m);bottom:40px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;z-index:4;box-shadow:inset 0 0 0 1px #424241;color:#CFCFCD;font-size:24px}
 .c2-ticks{position:absolute;left:var(--m);right:var(--m);bottom:0;height:10px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);z-index:1;pointer-events:none}.c2-ticks i{border-left:1px solid #2A2A29;height:10px}.c2-ticks i:last-child{border-right:1px solid #2A2A29}
 /* MP4s are full-comp recordings, NOT transparent plates. The controller maps them to the live circle; masks exclude their baked nav, copy, scene labels and controls. All functional copy stays native. */
@@ -27,7 +27,7 @@
 .c2-scene{position:absolute;--sw:clamp(420px,calc(2 * (100vw - 80px - var(--cx))),500px);width:var(--sw);left:min(calc(var(--cx) - var(--sw)/2),calc(100vw - 80px - var(--sw)));top:calc(var(--ct) + var(--cd) + 16px - var(--c2-offset));height:48px;margin:0;color:#fff;background:#000;font-size:24px;line-height:48px;font-weight:700;text-align:center;white-space:pre;z-index:4;visibility:hidden}
 .c2-controls{position:absolute;left:calc(var(--m) + (100% - 2*var(--m) + var(--g))/3);bottom:40px;display:flex;gap:12px;z-index:5}.c2-controls[hidden]{display:none}
 .c2-controls button{min-width:44px;height:44px;padding:0 14px;border-radius:999px;border:0;background:#000;color:#fff;box-shadow:inset 0 0 0 1.5px #6B6B6A;font:700 15px/1 C2Roboto,C2TC,sans-serif;cursor:pointer}
-.c2-hero[data-lang="zh"] .c2-controls button{padding:0 18px}
+.c2-hero[data-lang^="zh"] .c2-controls button{padding:0 18px}
 .c2-hero :is(button,a):focus-visible{outline:3px solid #8BC540;outline-offset:3px;box-shadow:0 0 0 9px #000}.c2-hero:focus{outline:none}
 @media(max-height:799px){.c2-ticks{display:none}}
 @media(min-width:601px) and (max-height:743px){.c2-scroll{display:none}}
@@ -37,7 +37,7 @@
 .c2-copy{top:calc(100px - var(--c2-origin));width:calc(100vw - 40px)}
 .c2-rule{width:64px;height:10px;margin-bottom:22px}
 .c2-hero h1{font-size:clamp(2.75rem,15vw,4.5rem);line-height:1.02}
-.c2-hero[data-lang="zh"] h1{font-size:clamp(2.25rem,11.5vw,4rem);line-height:1.22}
+.c2-hero[data-lang^="zh"] h1{font-size:clamp(2.25rem,11.5vw,4rem);line-height:1.22}
 .c2-sub{font-size:18px;margin-top:14px}
 .c2-ctas{margin-top:24px;gap:4px;flex-direction:column;align-items:stretch}
 .c2-hero .c2-call{height:56px;width:100%;font-size:17px}
@@ -55,9 +55,14 @@
 .c2-hero[data-orb="v2"] #c2-field,.c2-hero[data-orb="v2"] .c2-circle,.c2-hero[data-orb="v2"] .c2-scene{display:none}
 .c2-hero[data-orb="v2"] .c2-copy{width:min(420px,26vw);max-width:420px;z-index:4}
 .c2-hero[data-orb="v2"] h1{font-size:clamp(40px,3.2vw,56px);line-height:1.16;letter-spacing:0}
+/* Chinese copy keeps whole words together from 901px up. The column widens toward the solid disk (plate x 760) and stops short of it. */
+@media (min-width:901px){
+.c2-hero[data-orb="v2"][data-lang^="zh"] .c2-copy{width:min(540px,calc(50vw - 200px * max(100vw / 1920px,(100vh - 106px) / 1080px) - 112px));max-width:none}
+.c2-hero[data-orb="v2"][data-lang^="zh"] :is(h1,.c2-sub,.c2-disc,.c2-scan,.c2-call){word-break:keep-all;line-break:strict;text-wrap:wrap;overflow-wrap:normal}
+}
 @media(max-width:900px){
 .c2-hero[data-orb="v2"]{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}
-.c2-hero[data-orb="v2"] .c2-copy{position:relative;left:auto;top:auto;width:auto;max-width:40rem;padding:36px var(--m) 8px}
+.c2-hero[data-orb="v2"] .c2-copy,.c2-hero[data-orb="v2"][data-lang^="zh"] .c2-copy{position:relative;left:auto;top:auto;width:auto;max-width:40rem;padding:36px var(--m) 8px}
 .c2-hero[data-orb="v2"] .c2-video{position:relative;order:2;width:100%;height:auto;aspect-ratio:16/9}
 .c2-hero[data-orb="v2"] .c2-scroll,.c2-hero[data-orb="v2"] .c2-ticks{display:none}
 }

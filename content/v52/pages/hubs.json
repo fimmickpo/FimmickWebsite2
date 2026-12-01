@@ -58,44 +58,6 @@
                 }
               },
               {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "Human in the loop",
-                "attrs": {
-                  "poster": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
-                "c": [
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.webm",
-                      "type": "video/webm"
-                    }
-                  },
-                  {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.mp4",
-                      "type": "video/mp4"
-                    }
-                  }
-                ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "alt": "Human in the loop",
-                  "width": "1920",
-                  "height": "1080"
-                }
-              },
-              {
                 "el": "div",
                 "cls": "cards c3",
                 "c": [
@@ -976,7 +938,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Pains"
+                  "常見痛點"
                 ]
               },
               {
@@ -1006,7 +968,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "How we help"
+                  "我們如何協助"
                 ]
               },
               {
@@ -1469,7 +1431,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Pains"
+                  "常见痛点"
                 ]
               },
               {
@@ -1499,7 +1461,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "How we help"
+                  "我们如何协助"
                 ]
               },
               {
@@ -5649,7 +5611,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Pains"
+                  "常見痛點"
                 ]
               },
               {
@@ -5679,7 +5641,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "How we help"
+                  "我們如何協助"
                 ]
               },
               {
@@ -6601,7 +6563,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Pains"
+                  "常见痛点"
                 ]
               },
               {
@@ -6631,7 +6593,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "How we help"
+                  "我们如何协助"
                 ]
               },
               {
