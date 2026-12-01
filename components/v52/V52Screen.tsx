@@ -56,10 +56,12 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   // floated resource hint and again inside the layout head. preload() is the
   // single hint, the same call next/font uses. Traditional home keeps the
   // existing :lang(zh-Hant) family override, so it does not request this face.
-  if (id === "home" && locale !== "zh-hant") {
-    preload(HERO_WOFF2, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
-  }
   if (id === "home") preload(HERO_POSTER, { as: "image", fetchPriority: "high" });
+  // The poster is the English LCP. The hero face still preloads, at a lower priority, so it does not
+  // take the first packets from that image. Simplified keeps the bold CJK face at high priority.
+  if (id === "home" && locale !== "zh-hant") {
+    preload(HERO_WOFF2, { as: "font", type: "font/woff2", crossOrigin: "anonymous", fetchPriority: locale === "en" ? "low" : "high" });
+  }
   // Without this the browser finds the C2TC bold face only after the first layout (about 1.9 s on a
   // throttled phone), so the Simplified H1 stays blank until about 3.7 s. Traditional uses the site Noto.
   if (id === "home" && locale === "zh-hans") {

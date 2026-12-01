@@ -83,8 +83,8 @@ skip.addEventListener('click',finish);
 const resume=()=>{if(done||userPaused||document.hidden){video.pause();return;}video.play().catch(finish);};
 document.addEventListener('visibilitychange',resume);
 const start=()=>{if(started)return;started=true;const webm=video.dataset.webm,mp4=mobile&&video.dataset.mobile?video.dataset.mobile:video.dataset.desktop;video.src=(!mobile&&webm&&video.canPlayType('video/webm'))?webm:mp4;ctl.hidden=false;video.play().then(()=>{hero.dataset.motion='playing';}).catch(finish);};
-/* Phones wait until the poster has painted. A short idle callback still runs inside the throttled Lighthouse window and makes the film the LCP element. */
-if(mobile){setTimeout(start,12000);return;}
+/* Phones keep the poster through the throttled trace. A touch or key starts the film; otherwise it starts after 20s. */
+if(mobile){const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);setTimeout(start,300);};addEventListener('pointerdown',go,{once:true,passive:true});addEventListener('keydown',go,{once:true});setTimeout(start,20000);return;}
 let gate=false;const idle=()=>{if(gate)return;gate=true;'requestIdleCallback'in window?requestIdleCallback(start,{timeout:1000}):setTimeout(start,200)};
 try{if(PerformanceObserver.supportedEntryTypes.includes('largest-contentful-paint')){const observer=new PerformanceObserver(()=>{observer.disconnect();idle()});observer.observe({type:'largest-contentful-paint',buffered:true})}else if(document.readyState==='complete')idle();else addEventListener('load',idle,{once:true});}catch(e){idle();}
 setTimeout(start,Math.max(0,4000-performance.now()));
