@@ -180,7 +180,7 @@ test.describe("navigation", () => {
   test("a mobile drawer section opens on one tap and lists the grouped products", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     for (const [route, section, group, product] of [
-      ["/en", "Products", "Get Found", "GEO / AI SEO"],
+      ["/en", "Products", "Get found", "GEO / AI SEO"],
       ["/zh-hant", "產品", "被搜尋", "GEO / AI SEO"],
       ["/zh-hans", "产品", "被搜索", "GEO / AI SEO"],
     ]) {

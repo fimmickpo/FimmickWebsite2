@@ -66,7 +66,7 @@
                     "el": "h2",
                     "cls": "who-ghead",
                     "c": [
-                      "Get Found"
+                      "Get found"
                     ]
                   },
                   {
@@ -190,7 +190,7 @@
                     "el": "h2",
                     "cls": "who-ghead",
                     "c": [
-                      "Create Content"
+                      "Create content"
                     ]
                   },
                   {
@@ -326,7 +326,7 @@
                     "el": "h2",
                     "cls": "who-ghead",
                     "c": [
-                      "Ads & Insight"
+                      "Ads and insight"
                     ]
                   },
                   {
@@ -459,7 +459,7 @@
                     "el": "h2",
                     "cls": "who-ghead",
                     "c": [
-                      "Customers & Operations"
+                      "Sales and operations"
                     ]
                   },
                   {
@@ -583,7 +583,7 @@
                     "el": "h2",
                     "cls": "who-ghead",
                     "c": [
-                      "Platform"
+                      "Core platform"
                     ]
                   },
                   {
@@ -660,6 +660,13 @@
                 "cls": "prod-group",
                 "id": "concept",
                 "c": [
+                  {
+                    "el": "h2",
+                    "cls": "who-ghead",
+                    "c": [
+                      "Start with a workshop"
+                    ]
+                  },
                   {
                     "el": "div",
                     "cls": "cards c3",
@@ -1286,7 +1293,7 @@
                     "el": "h2",
                     "cls": "who-ghead",
                     "c": [
-                      "客戶及營運"
+                      "銷售及營運"
                     ]
                   },
                   {
@@ -1410,7 +1417,7 @@
                     "el": "h2",
                     "cls": "who-ghead",
                     "c": [
-                      "平台"
+                      "核心平台"
                     ]
                   },
                   {
@@ -1487,6 +1494,13 @@
                 "cls": "prod-group",
                 "id": "concept",
                 "c": [
+                  {
+                    "el": "h2",
+                    "cls": "who-ghead",
+                    "c": [
+                      "由工作坊開始"
+                    ]
+                  },
                   {
                     "el": "div",
                     "cls": "cards c3",
@@ -2109,7 +2123,7 @@
                     "el": "h2",
                     "cls": "who-ghead",
                     "c": [
-                      "客户及营运"
+                      "销售及运营"
                     ]
                   },
                   {
@@ -2233,7 +2247,7 @@
                     "el": "h2",
                     "cls": "who-ghead",
                     "c": [
-                      "平台"
+                      "核心平台"
                     ]
                   },
                   {
@@ -2307,6 +2321,13 @@
                 "cls": "prod-group",
                 "id": "concept",
                 "c": [
+                  {
+                    "el": "h2",
+                    "cls": "who-ghead",
+                    "c": [
+                      "由工作坊开始"
+                    ]
+                  },
                   {
                     "el": "div",
                     "cls": "cards c3",

@@ -75,7 +75,7 @@
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
-                                  "Get Found"
+                                  "Get found"
                                 ]
                               },
                               {
@@ -103,6 +103,13 @@
                                         "lang": "en",
                                         "c": [
                                           "GEO / AI SEO"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "Get your website ready for AI search"
                                         ]
                                       }
                                     ]
@@ -135,6 +142,13 @@
                                         "c": [
                                           "AI Website / AI eCommerce Site"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "A website built around how your customers decide"
+                                        ]
                                       }
                                     ]
                                   }
@@ -144,7 +158,7 @@
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
-                                  "Create Content"
+                                  "Create content"
                                 ]
                               },
                               {
@@ -172,6 +186,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI Content Studio"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "Campaign visuals without starting from zero"
                                         ]
                                       }
                                     ]
@@ -204,6 +225,13 @@
                                         "c": [
                                           "AI Content Calendar"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "Every post on one calendar, checked before it goes out"
+                                        ]
                                       }
                                     ]
                                   }
@@ -213,7 +241,7 @@
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
-                                  "Ads & Insight"
+                                  "Ads and insight"
                                 ]
                               },
                               {
@@ -241,6 +269,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI Ad Copilot"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "Ask your ad accounts what changed"
                                         ]
                                       }
                                     ]
@@ -273,6 +308,13 @@
                                         "c": [
                                           "AI Social Listening / Insight Discovery"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "Turn public conversation into decisions"
+                                        ]
                                       }
                                     ]
                                   }
@@ -288,7 +330,7 @@
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
-                                  "Customers & Operations"
+                                  "Sales and operations"
                                 ]
                               },
                               {
@@ -316,6 +358,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI CRM"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "Every lead, renewal and task in one place"
                                         ]
                                       }
                                     ]
@@ -348,6 +397,13 @@
                                         "c": [
                                           "AI Ops"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "One back office; people approve what runs"
+                                        ]
                                       }
                                     ]
                                   }
@@ -357,7 +413,7 @@
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
-                                  "Platform"
+                                  "Core platform"
                                 ]
                               },
                               {
@@ -384,18 +440,25 @@
                                         "cls": "dd-title",
                                         "lang": "en",
                                         "c": [
-                                          "FIMMICK AI Platform"
+                                          "FIMMICK AI Platform"
                                         ]
                                       },
                                       {
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "Core platform for the FIMMICK products"
+                                          "AI agents prepare the work; your team decides"
                                         ]
                                       }
                                     ]
                                   }
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "cls": "dd-ghead",
+                                "c": [
+                                  "Start with a workshop"
                                 ]
                               },
                               {
@@ -423,6 +486,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI Buyer OS"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "For buying and merchandising teams"
                                         ]
                                       }
                                     ]
@@ -455,6 +525,13 @@
                                         "c": [
                                           "AI SME Solution"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "For small and medium-sized businesses"
+                                        ]
                                       }
                                     ]
                                   }
@@ -485,6 +562,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI Creator Studio"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "For creator and KOC programme work"
                                         ]
                                       }
                                     ]
@@ -1086,13 +1170,6 @@
                                     ]
                                   }
                                 ]
-                              },
-                              {
-                                "el": "p",
-                                "cls": "dd-ghead",
-                                "c": [
-                                  "Serve and keep customers"
-                                ]
                               }
                             ]
                           },
@@ -1100,13 +1177,6 @@
                             "el": "div",
                             "cls": "dd-col",
                             "c": [
-                              {
-                                "el": "p",
-                                "cls": "dd-ghead",
-                                "c": [
-                                  "See what is happening and why"
-                                ]
-                              },
                               {
                                 "el": "p",
                                 "cls": "dd-ghead",
@@ -1317,7 +1387,7 @@
                         "el": "li",
                         "cls": "mm-note",
                         "c": [
-                          "Get Found"
+                          "Get found"
                         ]
                       },
                       {
@@ -1327,138 +1397,14 @@
                             "el": "a",
                             "href": "/en/products/geo",
                             "c": [
-                              "GEO / AI SEO "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/en/products/ai-website",
-                            "c": [
-                              "AI Website / AI eCommerce Site "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "cls": "mm-note",
-                        "c": [
-                          "Create Content"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/en/products/aip#creativemax",
-                            "c": [
-                              "AI Content Studio "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/en/products/content-calendar",
-                            "c": [
-                              "AI Content Calendar "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "cls": "mm-note",
-                        "c": [
-                          "Ads & Insight"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/en/products/ad-copilot",
-                            "c": [
-                              "AI Ad Copilot "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/en/products/social-listening",
-                            "c": [
-                              "AI Social Listening / Insight Discovery "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "cls": "mm-note",
-                        "c": [
-                          "Customers & Operations"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/en/products/crm-ops",
-                            "c": [
-                              "AI CRM "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/en/products/property-tools",
-                            "c": [
-                              "AI Ops "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "cls": "mm-note",
-                        "c": [
-                          "Platform"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/en/products/aip",
-                            "c": [
-                              "FIMMICK AI Platform ",
+                              "GEO / AI SEO ",
                               {
                                 "el": "br"
                               },
                               {
                                 "el": "small",
                                 "c": [
-                                  "Core platform for the FIMMICK products"
+                                  "Get your website ready for AI search"
                                 ]
                               }
                             ]
@@ -1470,9 +1416,221 @@
                         "c": [
                           {
                             "el": "a",
+                            "href": "/en/products/ai-website",
+                            "c": [
+                              "AI Website / AI eCommerce Site ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "A website built around how your customers decide"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "mm-note",
+                        "c": [
+                          "Create content"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/products/aip#creativemax",
+                            "c": [
+                              "AI Content Studio ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "Campaign visuals without starting from zero"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/products/content-calendar",
+                            "c": [
+                              "AI Content Calendar ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "Every post on one calendar, checked before it goes out"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "mm-note",
+                        "c": [
+                          "Ads and insight"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/products/ad-copilot",
+                            "c": [
+                              "AI Ad Copilot ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "Ask your ad accounts what changed"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/products/social-listening",
+                            "c": [
+                              "AI Social Listening / Insight Discovery ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "Turn public conversation into decisions"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "mm-note",
+                        "c": [
+                          "Sales and operations"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/products/crm-ops",
+                            "c": [
+                              "AI CRM ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "Every lead, renewal and task in one place"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/products/property-tools",
+                            "c": [
+                              "AI Ops ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "One back office; people approve what runs"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "mm-note",
+                        "c": [
+                          "Core platform"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "AI agents prepare the work; your team decides"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "mm-note",
+                        "c": [
+                          "Start with a workshop"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
                             "href": "/en/products#ai-buyer-os",
                             "c": [
-                              "AI Buyer OS "
+                              "AI Buyer OS ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "For buying and merchandising teams"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -1484,7 +1642,16 @@
                             "el": "a",
                             "href": "/en/products#ai-sme-solution",
                             "c": [
-                              "AI SME Solution "
+                              "AI SME Solution ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "For small and medium-sized businesses"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -1496,7 +1663,16 @@
                             "el": "a",
                             "href": "/en/products#ai-creator-studio",
                             "c": [
-                              "AI Creator Studio "
+                              "AI Creator Studio ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "For creator and KOC programme work"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -2355,6 +2531,13 @@
                                         "c": [
                                           "GEO / AI SEO"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "令網站為 AI 搜尋做好準備"
+                                        ]
                                       }
                                     ]
                                   }
@@ -2385,6 +2568,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI Website / AI eCommerce Site"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "按顧客的決定方式，度身建造網站"
                                         ]
                                       }
                                     ]
@@ -2424,6 +2614,13 @@
                                         "c": [
                                           "AI Content Studio"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "製作活動圖文，不必由零開始"
+                                        ]
                                       }
                                     ]
                                   }
@@ -2454,6 +2651,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI Content Calendar"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "在同一日曆看清每篇帖文，發出前先檢查"
                                         ]
                                       }
                                     ]
@@ -2493,6 +2697,13 @@
                                         "c": [
                                           "AI Ad Copilot"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "直接問廣告帳戶有何變化"
+                                        ]
                                       }
                                     ]
                                   }
@@ -2524,6 +2735,13 @@
                                         "c": [
                                           "AI Social Listening / Insight Discovery"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "把網上公開討論化為決定"
+                                        ]
                                       }
                                     ]
                                   }
@@ -2539,7 +2757,7 @@
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
-                                  "客戶及營運"
+                                  "銷售及營運"
                                 ]
                               },
                               {
@@ -2567,6 +2785,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI CRM"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "線索、續約及任務集中一處"
                                         ]
                                       }
                                     ]
@@ -2599,6 +2824,13 @@
                                         "c": [
                                           "AI Ops"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "一個員工後台，經批准才執行"
+                                        ]
                                       }
                                     ]
                                   }
@@ -2608,7 +2840,7 @@
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
-                                  "平台"
+                                  "核心平台"
                                 ]
                               },
                               {
@@ -2635,18 +2867,25 @@
                                         "cls": "dd-title",
                                         "lang": "en",
                                         "c": [
-                                          "FIMMICK AI Platform"
+                                          "FIMMICK AI Platform"
                                         ]
                                       },
                                       {
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "核心平台，供各項 FIMMICK 產品使用"
+                                          "AI 代理準備工作，由您的團隊決定"
                                         ]
                                       }
                                     ]
                                   }
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "cls": "dd-ghead",
+                                "c": [
+                                  "由工作坊開始"
                                 ]
                               },
                               {
@@ -2674,6 +2913,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI Buyer OS"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "為採購及商品團隊而設"
                                         ]
                                       }
                                     ]
@@ -2706,6 +2952,13 @@
                                         "c": [
                                           "AI SME Solution"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "為中小企業而設"
+                                        ]
                                       }
                                     ]
                                   }
@@ -2736,6 +2989,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI Creator Studio"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "為創作者及 KOC 計劃而設"
                                         ]
                                       }
                                     ]
@@ -3337,13 +3597,6 @@
                                     ]
                                   }
                                 ]
-                              },
-                              {
-                                "el": "p",
-                                "cls": "dd-ghead",
-                                "c": [
-                                  "服務及留住客戶"
-                                ]
                               }
                             ]
                           },
@@ -3351,13 +3604,6 @@
                             "el": "div",
                             "cls": "dd-col",
                             "c": [
-                              {
-                                "el": "p",
-                                "cls": "dd-ghead",
-                                "c": [
-                                  "了解發生甚麼及原因"
-                                ]
-                              },
                               {
                                 "el": "p",
                                 "cls": "dd-ghead",
@@ -3578,7 +3824,16 @@
                             "el": "a",
                             "href": "/zh-hant/products/geo",
                             "c": [
-                              "GEO / AI SEO "
+                              "GEO / AI SEO ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "令網站為 AI 搜尋做好準備"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -3590,7 +3845,16 @@
                             "el": "a",
                             "href": "/zh-hant/products/ai-website",
                             "c": [
-                              "AI Website / AI eCommerce Site "
+                              "AI Website / AI eCommerce Site ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "按顧客的決定方式，度身建造網站"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -3609,7 +3873,16 @@
                             "el": "a",
                             "href": "/zh-hant/products/aip#creativemax",
                             "c": [
-                              "AI Content Studio "
+                              "AI Content Studio ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "製作活動圖文，不必由零開始"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -3621,7 +3894,16 @@
                             "el": "a",
                             "href": "/zh-hant/products/content-calendar",
                             "c": [
-                              "AI Content Calendar "
+                              "AI Content Calendar ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "在同一日曆看清每篇帖文，發出前先檢查"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -3640,76 +3922,14 @@
                             "el": "a",
                             "href": "/zh-hant/products/ad-copilot",
                             "c": [
-                              "AI Ad Copilot "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hant/products/social-listening",
-                            "c": [
-                              "AI Social Listening / Insight Discovery "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "cls": "mm-note",
-                        "c": [
-                          "客戶及營運"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hant/products/crm-ops",
-                            "c": [
-                              "AI CRM "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hant/products/property-tools",
-                            "c": [
-                              "AI Ops "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "cls": "mm-note",
-                        "c": [
-                          "平台"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hant/products/aip",
-                            "c": [
-                              "FIMMICK AI Platform ",
+                              "AI Ad Copilot ",
                               {
                                 "el": "br"
                               },
                               {
                                 "el": "small",
                                 "c": [
-                                  "核心平台，供各項 FIMMICK 產品使用"
+                                  "直接問廣告帳戶有何變化"
                                 ]
                               }
                             ]
@@ -3721,9 +3941,123 @@
                         "c": [
                           {
                             "el": "a",
+                            "href": "/zh-hant/products/social-listening",
+                            "c": [
+                              "AI Social Listening / Insight Discovery ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "把網上公開討論化為決定"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "mm-note",
+                        "c": [
+                          "銷售及營運"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/crm-ops",
+                            "c": [
+                              "AI CRM ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "線索、續約及任務集中一處"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/property-tools",
+                            "c": [
+                              "AI Ops ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "一個員工後台，經批准才執行"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "mm-note",
+                        "c": [
+                          "核心平台"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "AI 代理準備工作，由您的團隊決定"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "mm-note",
+                        "c": [
+                          "由工作坊開始"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
                             "href": "/zh-hant/products#ai-buyer-os",
                             "c": [
-                              "AI Buyer OS "
+                              "AI Buyer OS ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "為採購及商品團隊而設"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -3735,7 +4069,16 @@
                             "el": "a",
                             "href": "/zh-hant/products#ai-sme-solution",
                             "c": [
-                              "AI SME Solution "
+                              "AI SME Solution ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "為中小企業而設"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -3747,7 +4090,16 @@
                             "el": "a",
                             "href": "/zh-hant/products#ai-creator-studio",
                             "c": [
-                              "AI Creator Studio "
+                              "AI Creator Studio ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "為創作者及 KOC 計劃而設"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -4636,6 +4988,13 @@
                                         "c": [
                                           "GEO / AI SEO"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "令网站为 AI 搜索做好准备"
+                                        ]
                                       }
                                     ]
                                   }
@@ -4666,6 +5025,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI Website / AI eCommerce Site"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "按顾客的决定方式，量身打造网站"
                                         ]
                                       }
                                     ]
@@ -4705,6 +5071,13 @@
                                         "c": [
                                           "AI Content Studio"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "制作活动图文，不必由零开始"
+                                        ]
                                       }
                                     ]
                                   }
@@ -4735,6 +5108,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI Content Calendar"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "在同一日历看清每篇帖子，发出前先检查"
                                         ]
                                       }
                                     ]
@@ -4774,6 +5154,13 @@
                                         "c": [
                                           "AI Ad Copilot"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "直接问广告账户有何变化"
+                                        ]
                                       }
                                     ]
                                   }
@@ -4805,6 +5192,13 @@
                                         "c": [
                                           "AI Social Listening / Insight Discovery"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "把网上公开讨论化为决定"
+                                        ]
                                       }
                                     ]
                                   }
@@ -4820,7 +5214,7 @@
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
-                                  "客户及营运"
+                                  "销售及运营"
                                 ]
                               },
                               {
@@ -4848,6 +5242,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI CRM"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "线索、续约及任务集中一处"
                                         ]
                                       }
                                     ]
@@ -4880,6 +5281,13 @@
                                         "c": [
                                           "AI Ops"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "一个员工后台，经批准才执行"
+                                        ]
                                       }
                                     ]
                                   }
@@ -4889,7 +5297,7 @@
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
-                                  "平台"
+                                  "核心平台"
                                 ]
                               },
                               {
@@ -4916,18 +5324,25 @@
                                         "cls": "dd-title",
                                         "lang": "en",
                                         "c": [
-                                          "FIMMICK AI Platform"
+                                          "FIMMICK AI Platform"
                                         ]
                                       },
                                       {
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "核心平台，供各项 FIMMICK 产品使用"
+                                          "AI 智能体准备工作，由您的团队决定"
                                         ]
                                       }
                                     ]
                                   }
+                                ]
+                              },
+                              {
+                                "el": "p",
+                                "cls": "dd-ghead",
+                                "c": [
+                                  "由工作坊开始"
                                 ]
                               },
                               {
@@ -4955,6 +5370,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI Buyer OS"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "为采购及商品团队而设"
                                         ]
                                       }
                                     ]
@@ -4987,6 +5409,13 @@
                                         "c": [
                                           "AI SME Solution"
                                         ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "为中小企业而设"
+                                        ]
                                       }
                                     ]
                                   }
@@ -5017,6 +5446,13 @@
                                         "lang": "en",
                                         "c": [
                                           "AI Creator Studio"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "为创作者及 KOC 计划而设"
                                         ]
                                       }
                                     ]
@@ -5618,13 +6054,6 @@
                                     ]
                                   }
                                 ]
-                              },
-                              {
-                                "el": "p",
-                                "cls": "dd-ghead",
-                                "c": [
-                                  "服务并留住客户"
-                                ]
                               }
                             ]
                           },
@@ -5632,13 +6061,6 @@
                             "el": "div",
                             "cls": "dd-col",
                             "c": [
-                              {
-                                "el": "p",
-                                "cls": "dd-ghead",
-                                "c": [
-                                  "了解情况及其原因"
-                                ]
-                              },
                               {
                                 "el": "p",
                                 "cls": "dd-ghead",
@@ -5859,7 +6281,16 @@
                             "el": "a",
                             "href": "/zh-hans/products/geo",
                             "c": [
-                              "GEO / AI SEO "
+                              "GEO / AI SEO ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "令网站为 AI 搜索做好准备"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -5871,7 +6302,16 @@
                             "el": "a",
                             "href": "/zh-hans/products/ai-website",
                             "c": [
-                              "AI Website / AI eCommerce Site "
+                              "AI Website / AI eCommerce Site ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "按顾客的决定方式，量身打造网站"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -5890,7 +6330,16 @@
                             "el": "a",
                             "href": "/zh-hans/products/aip#creativemax",
                             "c": [
-                              "AI Content Studio "
+                              "AI Content Studio ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "制作活动图文，不必由零开始"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -5902,7 +6351,16 @@
                             "el": "a",
                             "href": "/zh-hans/products/content-calendar",
                             "c": [
-                              "AI Content Calendar "
+                              "AI Content Calendar ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "在同一日历看清每篇帖子，发出前先检查"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -5921,76 +6379,14 @@
                             "el": "a",
                             "href": "/zh-hans/products/ad-copilot",
                             "c": [
-                              "AI Ad Copilot "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hans/products/social-listening",
-                            "c": [
-                              "AI Social Listening / Insight Discovery "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "cls": "mm-note",
-                        "c": [
-                          "客户及营运"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hans/products/crm-ops",
-                            "c": [
-                              "AI CRM "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hans/products/property-tools",
-                            "c": [
-                              "AI Ops "
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "cls": "mm-note",
-                        "c": [
-                          "平台"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hans/products/aip",
-                            "c": [
-                              "FIMMICK AI Platform ",
+                              "AI Ad Copilot ",
                               {
                                 "el": "br"
                               },
                               {
                                 "el": "small",
                                 "c": [
-                                  "核心平台，供各项 FIMMICK 产品使用"
+                                  "直接问广告账户有何变化"
                                 ]
                               }
                             ]
@@ -6002,9 +6398,123 @@
                         "c": [
                           {
                             "el": "a",
+                            "href": "/zh-hans/products/social-listening",
+                            "c": [
+                              "AI Social Listening / Insight Discovery ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "把网上公开讨论化为决定"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "mm-note",
+                        "c": [
+                          "销售及运营"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/crm-ops",
+                            "c": [
+                              "AI CRM ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "线索、续约及任务集中一处"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/property-tools",
+                            "c": [
+                              "AI Ops ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "一个员工后台，经批准才执行"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "mm-note",
+                        "c": [
+                          "核心平台"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "AI 智能体准备工作，由您的团队决定"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "cls": "mm-note",
+                        "c": [
+                          "由工作坊开始"
+                        ]
+                      },
+                      {
+                        "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
                             "href": "/zh-hans/products#ai-buyer-os",
                             "c": [
-                              "AI Buyer OS "
+                              "AI Buyer OS ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "为采购及商品团队而设"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -6016,7 +6526,16 @@
                             "el": "a",
                             "href": "/zh-hans/products#ai-sme-solution",
                             "c": [
-                              "AI SME Solution "
+                              "AI SME Solution ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "为中小企业而设"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -6028,7 +6547,16 @@
                             "el": "a",
                             "href": "/zh-hans/products#ai-creator-studio",
                             "c": [
-                              "AI Creator Studio "
+                              "AI Creator Studio ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "为创作者及 KOC 计划而设"
+                                ]
+                              }
                             ]
                           }
                         ]
