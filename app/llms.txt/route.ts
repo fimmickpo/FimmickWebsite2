@@ -39,7 +39,7 @@ Create Content
 Ads & Insight
 
 - [AI Ad Copilot](${origin}/en/products/ad-copilot): Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace. Your team reviews the recommendations; the tool does not automatically create, change or publish ads.
-- [AI Social Listening / Insight Discovery](${origin}/en/products/social-listening): FIMMICK operates the social listening platform; your team views dashboard insights and decides what to do next. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections.
+- [AI Social Listening / Insight Discovery](${origin}/en/products/social-listening): FIMMICK runs the platform for you; your team reviews brand performance, trend comparisons and consumer topics, and decides what to do next.
 
 Customers & Operations
 
@@ -92,7 +92,7 @@ Platform
 廣告及洞察
 
 - [AI Ad Copilot](${origin}/zh-hant/products/ad-copilot)：在同一工作空間檢視廣告分析、帳戶快照及 Google Ads 週報。您的團隊審閱建議；工具不會自動建立、更改或發布廣告。
-- [AI Social Listening / Insight Discovery](${origin}/zh-hant/products/social-listening)：FIMMICK 代為營運社交聆聽平台；您的團隊查看儀表板上的洞察，再決定下一步。公開來源範圍按項目評估，並以許可、平台規則及已確認接駁為前提。
+- [AI Social Listening / Insight Discovery](${origin}/zh-hant/products/social-listening)：由 FIMMICK 代為運作平台；您的團隊查看品牌表現、趨勢比較及消費者話題，再決定下一步。
 
 客戶及營運
 

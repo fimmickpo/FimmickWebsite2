@@ -25,14 +25,14 @@
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "How a management team could use FIMMICK for an AI pivot"
+                      "Lead your company’s move to AI with a plan your teams can run."
                     ]
                   },
                   {
                     "el": "p",
                     "cls": "cp-client",
                     "c": [
-                      "How our advisory and training services form a starting set for leaders."
+                      "For leadership teams: a readiness review, a prioritised roadmap and role-based training, so AI moves from scattered trials to work your people own."
                     ]
                   }
                 ]
@@ -59,7 +59,7 @@
                       {
                         "el": "h2",
                         "c": [
-                          "Challenge"
+                          "The challenge"
                         ]
                       },
                       {
@@ -77,13 +77,13 @@
                       {
                         "el": "h2",
                         "c": [
-                          "What this package includes"
+                          "What we do"
                         ]
                       },
                       {
                         "el": "p",
                         "c": [
-                          "In this scenario, existing advisory and training services form a starting set. Advisory through AI Transformation: readiness, roadmap, workflow design and governance, delivered as a leadership programme. Training through AI Training & Enablement, so each team is ready to run AI work."
+                          "Two services work together. Advisory through AI Transformation: readiness, roadmap, workflow design and governance, delivered as a leadership programme. Training through AI Training & Enablement, so each team is ready to run AI work."
                         ]
                       }
                     ]
@@ -95,7 +95,7 @@
                       {
                         "el": "h2",
                         "c": [
-                          "Outputs"
+                          "What you get"
                         ]
                       },
                       {
@@ -286,7 +286,7 @@
                     "el": "p",
                     "cls": "pk-p",
                     "c": [
-                      "FIMMICK AI Platform is our core platform, where AI agents prepare research, drafts and reports for your team to review.   It includes team and organisation workspaces with member permissions, history and a file cabinet. Research topics and draft on-brand posts in one place. Your team decides whether every post goes out. This scenario is services-led. "
+                      "FIMMICK AI Platform is our core platform, where AI agents prepare research, drafts and reports for your team to review.   It includes team and organisation workspaces with member permissions, history and a file cabinet. Research topics and draft on-brand posts in one place. Your team decides whether every post goes out."
                     ]
                   },
                   {
@@ -427,14 +427,14 @@
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "管理層團隊如何運用 FIMMICK 推動 AI 轉型"
+                      "帶領公司轉型至 AI，並訂出團隊可以執行的計劃。"
                     ]
                   },
                   {
                     "el": "p",
                     "cls": "cp-client",
                     "c": [
-                      "如何以顧問及培訓服務，組成管理層的起步方案。"
+                      "為管理層而設：就緒程度檢視、按優先次序排列的路線圖及按角色設計的培訓，讓 AI 由零散試用，變成由同事負責的實際工作。"
                     ]
                   }
                 ]
@@ -461,7 +461,7 @@
                       {
                         "el": "h2",
                         "c": [
-                          "挑戰"
+                          "挑戰所在"
                         ]
                       },
                       {
@@ -479,13 +479,13 @@
                       {
                         "el": "h2",
                         "c": [
-                          "此組合包括"
+                          "我們的做法"
                         ]
                       },
                       {
                         "el": "p",
                         "c": [
-                          "在此情境中，以 AI Transformation 提供顧問服務，並以 AI Training & Enablement 提供培訓。服務名稱、副標題、描述及要點均保留以下英文原文。"
+                          "兩項服務配合進行：以 AI Transformation 提供顧問服務，涵蓋就緒程度、路線圖、工作流程設計及管治，以管理層課程形式進行；並以 AI Training & Enablement 提供培訓，讓每個團隊都準備好執行 AI 工作。服務名稱、副標題、描述及要點均保留以下英文原文。"
                         ]
                       }
                     ]
@@ -497,7 +497,7 @@
                       {
                         "el": "h2",
                         "c": [
-                          "情境中的決策"
+                          "由誰決定"
                         ]
                       },
                       {
@@ -688,7 +688,7 @@
                     "el": "p",
                     "cls": "pk-p",
                     "c": [
-                      "FIMMICK AI Platform 是我們的核心平台：AI 代理準備研究、草稿及報告，交您的團隊審閱。 平台設有團隊及組織工作區，可設定成員權限，並提供歷史紀錄及檔案櫃。研究題目、起草符合品牌的 post，由您的團隊決定。 此情境以服務為主。"
+                      "FIMMICK AI Platform 是我們的核心平台：AI 代理準備研究、草稿及報告，交您的團隊審閱。 平台設有團隊及組織工作區，可設定成員權限，並提供歷史紀錄及檔案櫃。研究題目、起草符合品牌的 post，由您的團隊決定。"
                     ]
                   },
                   {
@@ -822,21 +822,21 @@
                     "cls": "eyebrow",
                     "style": "margin-left:12px",
                     "c": [
-                      "解决方案 · 管理层团队"
+                      "方案 · 管理层团队"
                     ]
                   },
                   {
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "管理层团队如何借助 FIMMICK 推动 AI 转型"
+                      "带领公司转型至 AI，并订出团队可以执行的计划。"
                     ]
                   },
                   {
                     "el": "p",
                     "cls": "cp-client",
                     "c": [
-                      "如何以顾问及培训服务，组成管理层的起步方案。"
+                      "为管理层而设：就绪程度检视、按优先次序排列的路线图及按角色设计的培训，让 AI 由零散试用，变成由同事负责的实际工作。"
                     ]
                   }
                 ]
@@ -863,13 +863,13 @@
                       {
                         "el": "h2",
                         "c": [
-                          "挑战"
+                          "挑战所在"
                         ]
                       },
                       {
                         "el": "p",
                         "c": [
-                          "管理层需要清楚决定 AI 转型从哪里开始、哪些环节需要批准，以及同事如何学习负责新的工作。缺乏共同计划时，尝试容易零散开展，决策责任也不明确。"
+                          "管理层需要一个清晰的方法转型至 AI：由哪里开始、团队应审阅哪些环节，以及同事如何学会执行新的工作。若欠缺共同计划，AI 只会零散试用，由谁决定亦不清晰。"
                         ]
                       }
                     ]
@@ -881,13 +881,13 @@
                       {
                         "el": "h2",
                         "c": [
-                          "起步组合包括什么"
+                          "我们的做法"
                         ]
                       },
                       {
                         "el": "p",
                         "c": [
-                          "以现有顾问及培训服务，组成起步方案。顾问服务经由 AI Transformation 进行：准备度、路线图、流程设计与治理，以管理层课程交付。培训经由 AI Training & Enablement，让各团队做好运行 AI 工作的准备。"
+                          "两项服务配合进行：以 AI Transformation 提供顾问服务，涵盖就绪程度、路线图、工作流程设计及管治，以管理层课程形式进行；并以 AI Training & Enablement 提供培训，让每个团队都准备好执行 AI 工作。服务名称、副标题、描述及要点均保留以下英文原文。"
                         ]
                       }
                     ]
@@ -899,13 +899,13 @@
                       {
                         "el": "h2",
                         "c": [
-                          "产出"
+                          "由谁决定"
                         ]
                       },
                       {
                         "el": "p",
                         "c": [
-                          "管理层可讨论准备度概览和优先路线图，团队可讨论按角色制定的培训计划与实作工作坊。改变什么、批准什么由管理层及团队决定。"
+                          "优先处理哪些工作、须由人审阅哪些环节，均由管理层及您的团队决定。"
                         ]
                       }
                     ]
@@ -921,14 +921,21 @@
                     "el": "h2",
                     "id": "h-pk",
                     "c": [
-                      "组合内容：顾问与培训"
+                      "组合内容：顾问及培训"
                     ]
                   },
                   {
                     "el": "p",
                     "cls": "pk-p",
                     "c": [
-                      "以下为现有顾问与培训服务，具体内容可参阅服务页。请先与团队商讨工作、所需资料和审核责任；起步范围与相关产品要求将在开展前确认。 "
+                      "现有顾问及培训服务，内容与服务页相同（保留英文原文）。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "pk-p",
+                    "c": [
+                      "与我们的团队商讨工作、所需资料及审阅责任。开展前会先确认起步范围与相关产品要求。"
                     ]
                   },
                   {
@@ -957,34 +964,34 @@
                           },
                           {
                             "el": "h3",
-                            "lang": "zh-Hans",
+                            "lang": "en",
                             "c": [
-                              "规划并带领转型"
+                              "Plan and lead the change"
                             ]
                           },
                           {
                             "el": "p",
                             "cls": "svc-desc",
-                            "lang": "zh-Hans",
+                            "lang": "en",
                             "c": [
-                              "以管理层计划形式，探讨准备度、路线图、流程设计及治理。"
+                              "Readiness, roadmap, workflow design and governance — delivered as a leadership programme."
                             ]
                           },
                           {
                             "el": "ul",
                             "cls": "svc-bul",
-                            "lang": "zh-Hans",
+                            "lang": "en",
                             "c": [
                               {
                                 "el": "li",
                                 "c": [
-                                  "准备度概览"
+                                  "Readiness heatmap"
                                 ]
                               },
                               {
                                 "el": "li",
                                 "c": [
-                                  "按优先级排列的路线图"
+                                  "Prioritised roadmap"
                                 ]
                               }
                             ]
@@ -1021,34 +1028,34 @@
                           },
                           {
                             "el": "h3",
-                            "lang": "zh-Hans",
+                            "lang": "en",
                             "c": [
-                              "让团队准备好负责 AI 工作"
+                              "Teams ready to run AI work"
                             ]
                           },
                           {
                             "el": "p",
                             "cls": "svc-desc",
-                            "lang": "zh-Hans",
+                            "lang": "en",
                             "c": [
-                              "按参与对象商定学习目标、形式、实务产出及应用支持。"
+                              "Audience, learning objectives, format, practical outputs and adoption support."
                             ]
                           },
                           {
                             "el": "ul",
                             "cls": "svc-bul",
-                            "lang": "zh-Hans",
+                            "lang": "en",
                             "c": [
                               {
                                 "el": "li",
                                 "c": [
-                                  "按角色制定的培训计划"
+                                  "Training plan by role"
                                 ]
                               },
                               {
                                 "el": "li",
                                 "c": [
-                                  "实作工作坊"
+                                  "Hands-on workshops"
                                 ]
                               }
                             ]
@@ -1083,7 +1090,7 @@
                     "el": "p",
                     "cls": "pk-p",
                     "c": [
-                      "FIMMICK AI Platform 是我们的核心平台：AI 智能体准备研究、草稿和报告，交由您的团队审核。   平台设有团队及组织工作区，可设置成员权限，并提供历史记录及文件柜。 研究题目、起草符合品牌的帖子，由您的团队决定。此场景以服务为主。 "
+                      "FIMMICK AI Platform 是我们的核心平台：AI 智能体准备研究、草稿和报告，交由您的团队审核。 平台设有团队及组织工作区，可设定成员权限，并提供历史纪录及文件柜。研究题目、起草符合品牌的 post，由您的团队决定。"
                     ]
                   },
                   {
@@ -1153,7 +1160,7 @@
                   {
                     "el": "h2",
                     "c": [
-                      "通过 20 分钟咨询，讨论您的 AI 转型。"
+                      "通过 20 分钟咨询，与我们探讨您的 AI 转型。"
                     ]
                   },
                   {
@@ -1189,7 +1196,7 @@
                     "cls": "link-arrow",
                     "href": "/zh-hans/solutions",
                     "c": [
-                      "← 解决方案"
+                      "← 方案"
                     ]
                   }
                 ]
@@ -1226,14 +1233,14 @@
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "How property businesses could use FIMMICK"
+                      "Market every listing faster, and follow up every enquiry."
                     ]
                   },
                   {
                     "el": "p",
                     "cls": "cp-client",
                     "c": [
-                      "How property businesses use AI Ops, AI CRM and our free GEO scan together."
+                      "For property agencies: listing marketing, enquiry follow-up and AI-search readiness in one set of tools, with your agents deciding at each step."
                     ]
                   }
                 ]
@@ -1260,7 +1267,7 @@
                       {
                         "el": "h2",
                         "c": [
-                          "Challenge"
+                          "The challenge"
                         ]
                       },
                       {
@@ -1284,7 +1291,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "In this scenario, AI Ops lets an agent paste a listing link, pick a layout and get poster and social images to check against the listing before download. AI CRM brings enquiries into one workflow so the team can see which remain open. A free GEO scan shows what to fix first so the site is better prepared for AI search."
+                          "AI Ops lets an agent paste a listing link, pick a layout and get poster and social images to check against the listing before download. AI CRM brings enquiries into one workflow so the team can see which remain open. A free GEO scan shows what to fix first so the site is better prepared for AI search; it measures readiness, it does not track AI mentions or guarantee citations."
                         ]
                       }
                     ]
@@ -1296,7 +1303,7 @@
                       {
                         "el": "h2",
                         "c": [
-                          "Proposed process"
+                          "How we start"
                         ]
                       },
                       {
@@ -1306,7 +1313,7 @@
                             "el": "span",
                             "id": "industry-i02-body",
                             "c": [
-                              "As proposed work, assess how district and estate information, listing presentation, viewing material and common questions could be organised for visitors. Evaluate the processes and connections needed for listing-data preparation and enquiry follow-up per project; actual delivery is agreed separately. People decide the information, permissions and follow-up responsibilities. "
+                              "We start from your listings and enquiries: how district and estate information, listing presentation, viewing material and common questions are organised for visitors, and which processes and connections listing preparation and enquiry follow-up need. Delivery is agreed per project, and your people decide the information, permissions and follow-up responsibilities. "
                             ]
                           }
                         ]
@@ -1324,7 +1331,7 @@
                     "el": "h2",
                     "id": "h-prod",
                     "c": [
-                      "Products in this scenario"
+                      "The products involved"
                     ]
                   },
                   {
@@ -1409,12 +1416,43 @@
               },
               {
                 "el": "section",
+                "cls": "cp-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "In client work"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Working through a partner, we are deploying our property poster generator for an agency’s agents: paste a listing link, pick a layout, check the poster and social images against the listing, then download."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "link-arrow",
+                        "href": "/en/cases/property",
+                        "c": [
+                          "Read the case →"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
                 "cls": "final cp-cta",
                 "c": [
                   {
                     "el": "h2",
                     "c": [
-                      "Talk through your own workflow on a 20-minute call."
+                      "Talk through your listings and enquiries on a 20-minute call."
                     ]
                   },
                   {
@@ -1485,14 +1523,14 @@
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "地產業務可如何運用 FIMMICK"
+                      "更快推廣每個盤源，跟進每個查詢。"
                     ]
                   },
                   {
                     "el": "p",
                     "cls": "cp-client",
                     "c": [
-                      "地產業務如何結合 AI Ops、AI CRM 及免費 GEO 體檢。"
+                      "為地產代理而設：盤源推廣、查詢跟進及 AI 搜尋就緒，集中在同一套工具，每一步都由您的代理決定。"
                     ]
                   }
                 ]
@@ -1519,7 +1557,7 @@
                       {
                         "el": "h2",
                         "c": [
-                          "挑戰"
+                          "挑戰所在"
                         ]
                       },
                       {
@@ -1543,7 +1581,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "在此情境中，AI Ops 讓代理貼上盤源連結、選擇版面，取得海報及社交媒體圖片，對照盤源資料檢查後下載。AI CRM 將查詢納入同一流程，讓團隊清楚掌握尚未處理的查詢。免費的 GEO 體檢列出應優先修正的項目，讓網站更有準備迎接 AI 搜尋。"
+                          "AI Ops 讓代理貼上盤源連結、選擇版面，取得海報及社交媒體圖片，對照盤源資料檢查後下載。AI CRM 將查詢納入同一流程，讓團隊清楚掌握尚未處理的查詢。免費的 GEO 體檢列出應優先修正的項目，讓網站更有準備迎接 AI 搜尋；體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
                         ]
                       }
                     ]
@@ -1555,7 +1593,7 @@
                       {
                         "el": "h2",
                         "c": [
-                          "建議流程"
+                          "如何開始"
                         ]
                       },
                       {
@@ -1565,7 +1603,7 @@
                             "el": "span",
                             "id": "industry-i02-body",
                             "c": [
-                              "作為擬議工作，可評估地區與屋苑資訊、放盤展示、睇樓素材及常見問題如何配合訪客需要。可按項目評估放盤資料整理及查詢跟進所需流程與接駁；實際交付另行議定。資訊、許可及跟進責任由人員決定。"
+                              "我們由您的盤源及查詢開始：地區與屋苑資訊、放盤展示、睇樓素材及常見問題如何配合訪客需要，以及放盤資料整理及查詢跟進需要哪些流程與接駁。交付按項目議定，資訊、許可及跟進責任由您的團隊決定。"
                             ]
                           }
                         ]
@@ -1583,7 +1621,7 @@
                     "el": "h2",
                     "id": "h-prod",
                     "c": [
-                      "此情境涉及的產品"
+                      "涉及的產品"
                     ]
                   },
                   {
@@ -1668,12 +1706,43 @@
               },
               {
                 "el": "section",
+                "cls": "cp-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "客戶實例"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "我們正經合作夥伴，為一家地產代理的代理部署物業海報生成工具：貼上盤源連結、選擇版面，對照盤源資料檢查海報及社交媒體圖片，然後下載。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "link-arrow",
+                        "href": "/zh-hant/cases/property",
+                        "c": [
+                          "閱讀個案 →"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
                 "cls": "final cp-cta",
                 "c": [
                   {
                     "el": "h2",
                     "c": [
-                      "透過 20 分鐘諮詢，與我們談談您的工作流程。"
+                      "預約 20 分鐘諮詢，商討您的盤源及查詢跟進。"
                     ]
                   },
                   {
@@ -1721,138 +1790,267 @@
     ],
     "zh-hans": [
       {
-        "el": "div",
-        "cls": "tess-body",
+        "el": "section",
+        "cls": "sec cp",
         "c": [
           {
-            "el": "section",
-            "cls": "sec",
+            "el": "div",
+            "cls": "container",
             "c": [
               {
                 "el": "div",
-                "cls": "container",
+                "cls": "cp-hero",
                 "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "style": "margin-left:12px",
+                    "c": [
+                      "方案 · 地产"
+                    ]
+                  },
                   {
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "被找到、形象专业、查询有人跟进——专为地产团队而设。"
+                      "更快推广每个房源，跟进每个查询。"
                     ]
                   },
                   {
                     "el": "p",
+                    "cls": "cp-client",
                     "c": [
-                      " 地产业务讲求速度与形象。我们为代理团队提供 AI 工具，处理三个关键时刻：被客户找到、妥善展示每个房源，以及跟进每一个查询。"
+                      "为地产代理而设：房源推广、查询跟进及 AI 搜索就绪，集中在同一套工具，每一步都由您的代理决定。"
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "sec",
-            "c": [
+              },
               {
                 "el": "div",
-                "cls": "container",
+                "cls": "ph cp-visual",
+                "label": "图片位",
+                "role": "img",
+                "c": [
+                  {
+                    "slot": "photo-property-gallery"
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "sc-three",
                 "c": [
                   {
                     "el": "div",
-                    "cls": "sec-head",
+                    "cls": "sc-col",
                     "c": [
                       {
                         "el": "h2",
                         "c": [
-                          "2. 行业挑战"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "ul",
-                    "cls": "bul",
-                    "c": [
-                      {
-                        "el": "li",
-                        "c": [
-                          "当客人向 AI 查询某一地区应找哪间代理，您的房源及网站应准备就绪，能被找到。"
+                          "挑战所在"
                         ]
                       },
                       {
-                        "el": "li",
+                        "el": "p",
                         "c": [
-                          "每个房源都需要快速而一致的宣传物料。"
+                          "代理需要快速而一致地推广每个新房源；人手制作海报及社交媒体图片占用对客时间，品牌呈现亦容易因人而异。查询经多个渠道而来，部分未能跟进。当买家向 AI 搜索查询该区代理时，公司网站尚未准备就绪、能被找到。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "sc-col",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          "运作方式"
                         ]
                       },
                       {
-                        "el": "li",
+                        "el": "p",
                         "c": [
-                          "查询经不同渠道而来，容易出现无人回复的情况。"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "sec",
-            "c": [
-              {
-                "el": "div",
-                "cls": "container",
-                "c": [
-                  {
-                    "el": "div",
-                    "cls": "sec-head",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "3. 产品组合与人工检查"
+                          "AI Ops 让代理贴上房源链接、选择版面，取得海报及社交媒体图片，对照房源资料检查后下载。AI CRM 将查询纳入同一流程，让团队清楚掌握尚未处理的查询。免费的 GEO 体检列出应优先修正的项目，让网站更有准备迎接 AI 搜索；体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
                         ]
                       }
                     ]
                   },
                   {
-                    "el": "p",
-                    "c": [
-                      " 所有 AI 生成的内容均须经您的团队检查后方可使用；房源资料准确性的责任仍由代理承担。"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "sec",
-            "c": [
-              {
-                "el": "div",
-                "cls": "container",
-                "c": [
-                  {
                     "el": "div",
-                    "cls": "sec-head",
+                    "cls": "sc-col",
                     "c": [
                       {
                         "el": "h2",
                         "c": [
-                          "5. 讲座安排"
+                          "如何开始"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "span",
+                            "id": "industry-i02-body",
+                            "c": [
+                              "我们由您的房源及查询开始：地区与小区信息、放盘展示、睇楼素材及常见问题如何配合访客需要，以及放盘资料整理及查询跟进需要哪些流程与接驳。交付按项目议定，信息、许可及跟进责任由您的团队决定。"
+                            ]
+                          }
                         ]
                       }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "labelledby": "h-prod",
+                "c": [
+                  {
+                    "el": "h2",
+                    "id": "h-prod",
+                    "c": [
+                      "涉及的产品"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ptags",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hans/products/property-tools",
+                        "lang": "en",
+                        "c": [
+                          "AI Ops"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hans/products/crm-ops",
+                        "lang": "en",
+                        "c": [
+                          "AI CRM"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hans/products/geo",
+                        "lang": "en",
+                        "c": [
+                          "GEO / AI SEO"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "相关服务"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ptags",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hans/services#seo-geo-and-aeo",
+                        "lang": "en",
+                        "c": [
+                          "SEO, GEO & AEO"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hans/services#crm-and-sales-automation",
+                        "lang": "en",
+                        "c": [
+                          "CRM & Sales Automation"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "ptag",
+                        "href": "/zh-hans/services#marketing-automation",
+                        "lang": "en",
+                        "c": [
+                          "Marketing Automation"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "cp-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "客户实例"
                     ]
                   },
                   {
                     "el": "p",
                     "c": [
-                      " 免费讲座：GEO 入门——了解 AI 搜索如何影响客户寻找代理。→ ",
+                      "我们正经合作伙伴，为一家地产代理的代理部署物业海报生成工具：贴上房源链接、选择版面，对照房源资料检查海报及社交媒体图片，然后下载。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
                       {
-                        "el": "strong",
+                        "el": "a",
+                        "cls": "link-arrow",
+                        "href": "/zh-hans/cases/property",
+                        "c": [
+                          "阅读个案 →"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "final cp-cta",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "预约 20 分钟咨询，商讨您的房源及查询跟进。"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "ctas",
+                    "c": [
+                      {
+                        "el": "a",
+                        "cls": "btn btn-primary btn-lg",
+                        "book": true,
+                        "c": [
+                          "预约 20 分钟咨询"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary btn-ondark btn-lg",
+                        "href": "/zh-hans/seminars",
                         "c": [
                           "报名讲座"
                         ]
@@ -1860,23 +2058,17 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "final",
-            "c": [
+              },
               {
-                "el": "div",
-                "cls": "container",
+                "el": "p",
+                "cls": "note",
                 "c": [
                   {
                     "el": "a",
-                    "cls": "btn btn-primary btn-lg",
-                    "book": true,
+                    "cls": "link-arrow",
+                    "href": "/zh-hans/solutions",
                     "c": [
-                      "预约 20 分钟咨询"
+                      "← 方案"
                     ]
                   }
                 ]

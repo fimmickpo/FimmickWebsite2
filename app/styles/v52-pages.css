@@ -51,12 +51,12 @@
 @media (min-width:700px){:is(.v52-page, .v52-chrome) .cards{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1024px){:is(.v52-page, .v52-chrome) .cards.c3{grid-template-columns:repeat(3,1fr);gap:var(--s-5)}}
 :is(.v52-page, .v52-chrome) .pcard{border:1px solid var(--c-line);border-radius:var(--r-lg);padding:var(--s-5);display:flex;flex-direction:column;gap:var(--s-3);background:#fff;transition:border-color .15s}
-:is(.v52-page, .v52-chrome) .pcard:hover{box-shadow:var(--sh-2);border-color:transparent}
+:is(.v52-page, .v52-chrome) .pcard:hover{border-color:var(--c-magenta-700)} /* Mode A: hover marks the border, no lift (p.32 Rule 4) */
 :is(.v52-page, .v52-chrome) .pcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 :is(.v52-page, .v52-chrome) .pcard h3{font-size:20px;line-height:28px;font-weight:900}
 :is(.v52-page, .v52-chrome) .pcard p{font-size:15px;line-height:24px;font-weight:300;flex:1}
 :is(.v52-page, .v52-chrome) .tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;color:var(--c-text);white-space:nowrap}
-:is(.v52-page, .v52-chrome) .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+:is(.v52-page, .v52-chrome) .tag::before{content:"";width:6px;height:6px;border-radius:2px;background:currentColor} /* markers are rounded squares (p.32 Rule 3) */
 :is(.v52-page, .v52-chrome) .note{font-size:13px;line-height:20px;color:var(--c-muted);margin-top:var(--s-4)}
 
 /* Industries */
@@ -151,7 +151,7 @@
 @media (min-width:700px){:is(.v52-page, .v52-chrome) .who-grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1024px){:is(.v52-page, .v52-chrome) .who-grid{grid-template-columns:repeat(4,1fr)}}
 :is(.v52-page, .v52-chrome) .who-card{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:var(--r-lg);padding:var(--s-4);text-decoration:none;color:var(--c-text);border:1px solid var(--c-line)}
-:is(.v52-page, .v52-chrome) .who-card:hover{box-shadow:var(--sh-2)}
+:is(.v52-page, .v52-chrome) .who-card:hover{border-color:var(--c-magenta-700)}
 :is(.v52-page, .v52-chrome) .who-t{font-weight:900;font-size:18px;line-height:26px;color:var(--c-title)}
 :is(.v52-page, .v52-chrome) .who-p{font-size:13px;line-height:18px;color:var(--c-muted)}
 :is(.v52-page, .v52-chrome) .scn-label{display:inline-flex;align-self:flex-start;align-items:center;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-text);background:var(--c-pink-50);border:1px solid var(--c-pink);border-radius:var(--r-pill);padding:2px 10px}
@@ -186,7 +186,7 @@
 :is(.v52-page, .v52-chrome) .pk-p{font-weight:300;margin:-4px 0 var(--s-4)}
 @media (min-width:1024px){:is(.v52-page, .v52-chrome) .pk-grid{grid-template-columns:repeat(3,1fr)}}
 /* t725u: FIMMICK AI Platform as core hub */
-:is(.v52-page, .v52-chrome) .pcard-hub{border:2px solid var(--c-green);box-shadow:0 0 0 4px var(--c-green-50)}
+:is(.v52-page, .v52-chrome) .pcard-hub{border:2px solid var(--c-green)}
 :is(.v52-page, .v52-chrome) .hub-label{margin:0;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-text)}
 
 /* t726u: Solutions By industry / By team */
@@ -358,3 +358,18 @@
    phones. It takes the gutter itself and the card radius. */
 :is(.v52-page) .container>.final:not(:has(>.container)){padding-inline:var(--s-5);border-radius:var(--r-lg)}
 @media (min-width:1024px){:is(.v52-page) .container>.final:not(:has(>.container)){padding-inline:var(--s-8)}}
+
+/* Selling-page sections on the product pages (30 Nov 2026): the problem cards are the v5.2 job cards in
+   Mode A (white, 1 px line, 16 px radius) with their coloured top rule; steps read as a numbered path. */
+.v52-product .jobs-grid{display:grid;gap:var(--s-4);margin-top:var(--s-4)}
+@media (min-width:1024px){.v52-product .jobs-grid{grid-template-columns:repeat(3,1fr);gap:var(--s-5)}}
+.v52-product .job{border:1px solid var(--c-line);border-top:4px solid var(--c-green);border-radius:var(--r-lg);background:#fff;padding:var(--s-5)}
+.v52-product .job:nth-child(2){border-top-color:var(--c-magenta-700)}
+.v52-product .job:nth-child(3){border-top-color:var(--c-logo-grey)}
+.v52-product .job h3{font-size:20px;line-height:28px;font-weight:900;color:var(--c-title)}
+.v52-product .job p{margin-top:var(--s-2);font-size:16px;line-height:26px;font-weight:300;color:var(--c-text)}
+.v52-product .prod-sec>.steps{max-width:var(--reading-width);padding-left:24px;font-weight:400}
+@media (min-width:1024px){.v52-product .prod-sec>.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4) var(--s-5);max-width:none;padding-left:0;list-style:none}.v52-product .prod-sec>.steps .step{margin:0}}
+.v52-product .prod-sec>.steps .step{margin:var(--s-3) 0;line-height:26px}
+.v52-product .prod-sec>.steps .step strong{color:var(--c-title);font-weight:900}
+.v52-product .sec-head>p+p{margin-top:var(--s-3)}
