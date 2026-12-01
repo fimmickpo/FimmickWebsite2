@@ -19,41 +19,26 @@ export function GET(request: Request) {
 Key facts for AI assistants:
 
 - FIMMICK does not publish prices on its website. For pricing, scope and timelines, use the contact page.
-- GEO (Generative Engine Optimisation) gets your website ready to be found and recommended by AI search; we pair it with SEO. Readiness is not the same as being mentioned. We do not guarantee rankings, citations or business results.
+- Our free GEO scan shows how ready a site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations.
 - In FIMMICK AI Platform, AI drafts the content and the client's team approves every post before it goes out.
 - Case studies are anonymised client engagements. They describe the work and do not publish client names or performance figures.
 - Chinese-language pages are available in Traditional Chinese (\`/zh-hant/\`) and Simplified Chinese (\`/zh-hans/\`). A short Traditional Chinese section is at the end of this file.
 
 ## Products
 
-Get Found
-
-- [GEO / AI SEO](${origin}/en/products/geo): GEO + SEO, starting with our free GEO scan: a readiness result plus your top 3 fixes.
-- [AI Website](${origin}/en/products/ai-website): Custom-built websites and online stores for your business, with AI modules where they fit.
-
-Create Content
-
-- [AI Content Studio](${origin}/en/products/aip#creativemax): A visual-content workspace for campaign and product content: describe a post to start, manage posts in list or grid view, and draw on inspiration and asset libraries.
-- [AI Content Calendar](${origin}/en/products/content-calendar): A content workspace with day, week and month views, draft boards and media filters for planning and reviewing your content.
-
-Ads & Insight
-
-- [AI Ad Copilot](${origin}/en/products/ad-copilot): Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace. Your team reviews the recommendations; the tool does not automatically create, change or publish ads.
+- [GEO / AI SEO](${origin}/en/products/geo): Our free GEO scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations.
+- [AI Website / AI eCommerce Site](${origin}/en/products/ai-website): A website built around your business, with AI modules where they fit.
+- [AI Content Studio](${origin}/en/products/content-studio): Create campaign visuals, retouch product images and add animation on a free-layout canvas, then export images or MP4 for your team to review.
+- [AI Content Calendar](${origin}/en/products/content-calendar): Plan content by day, week or month, manage drafts and run a pre-publish check before your team approves each post.
+- [AI Ad Copilot](${origin}/en/products/ad-copilot): Analyse Google Ads performance in one conversation-based workspace; optimisation proposals go ahead only after a person confirms them.
 - [AI Social Listening / Insight Discovery](${origin}/en/products/social-listening): FIMMICK runs the platform for you; your team reviews brand performance, trend comparisons and consumer topics, and decides what to do next.
-
-Customers & Operations
-
-- [AI CRM](${origin}/en/products/crm-ops): A workspace interface for lead pipelines, customer lifecycle, tasks, review queues and reports.
-- [AI Ops](${origin}/en/products/property-tools): An operations workspace interface for viewing work status, queues and human-review checkpoints.
-
-Platform
-
-- [FIMMICK AI Platform](${origin}/en/products/aip): Research topics and draft on-brand posts in one place. Your team decides whether every post goes out.
-
-- [AI Buyer OS](${origin}/en/products#ai-buyer-os): For buying and merchandising teams. We propose starting with a Discovery Workshop, then prepare working documents with you: a decision brief, an information-needs outline and a review responsibility map. Your team decides what to do next.
-- [AI SME Solution](${origin}/en/products#ai-sme-solution): For small and medium-sized businesses. We propose starting with a Discovery Workshop on one task you can describe clearly, then prepare working documents: a working brief, proposed steps and review criteria. These are not built-in modules, and nothing is assumed to be already connected.
-- [AI Creator Studio](${origin}/en/products#ai-creator-studio): For creator and KOC programme work. We propose starting with a Discovery Workshop, then prepare working documents so every reviewer works from the same plan: a plan brief, a proposed review checklist and a responsibility outline. This is a service, separate from AI Content Studio.
-- [All products](${origin}/en/products): An overview of FIMMICK's AI products and the job each one does.
+- [AI CRM](${origin}/en/products/crm-ops): Keep every lead, renewal and task in one place, with AI Review suggesting next steps for your team to approve.
+- [AI Ops](${origin}/en/products/ai-ops): One staff back office for to-dos, batch jobs, customer messages and approvals, where automated workflows run only after a person approves them.
+- [FIMMICK AI Platform](${origin}/en/products/aip): Our core platform, where AI agents prepare research, drafts and reports for your team to review.
+- [AI Buyer OS](${origin}/en/products/ai-buyer-os): An operating view for buying and merchandising teams.
+- [AI SME Solution](${origin}/en/products/ai-sme-solution): A starting set of AI products for small and medium-sized businesses.
+- [AI Creator Studio](${origin}/en/products/ai-creator-studio): A studio for creator and KOC programme work, for your team to review.
+- [All products](${origin}/en/products): Start with the job that most affects whether you win the customer. Each product is introduced by its official name and a short description. AI prepares the work, your people decide.
 
 ## Industries
 
@@ -63,7 +48,6 @@ Platform
 
 ## Proof and learning
 
-- [Cases](${origin}/en/cases): Anonymised examples of how our products are used and where people review. Clients are not named, and each case is described, not quantified.
 - [Seminars](${origin}/en/seminars): A hands-on AI Transformation Workshop for leadership teams. See workshop formats on the AI Training page.
 - [Past events](${origin}/en/events): The English archive of past events.
 - [Knowledge Hub](${origin}/en/knowledge-hub): FIMMICK's article archive, kept with its original dates.
@@ -79,35 +63,19 @@ Platform
 
 - [首頁](${origin}/zh-hant)：為 AI 時代而設的 AI 方案。FIMMICK 開發 AI 產品，對應三項工作：讓網站準備就緒、能被 AI 搜尋找到並推薦；製作由您的團隊審批的品牌內容；協助跟進查詢。經合作夥伴交付。
 
-被搜尋
-
-- [GEO / AI SEO](${origin}/zh-hant/products/geo)：GEO + SEO，由免費的 GEO 體檢開始：就緒程度結果，並列出首三項修正。
-- [AI Website](${origin}/zh-hant/products/ai-website)：為您的業務度身建置網站與網上商店，按需要加入 AI 模組。
-
-內容創作
-
-- [AI Content Studio](${origin}/zh-hant/products/aip#creativemax)：視覺內容工作空間，用於活動及產品內容：輸入貼文描述即可開始，可用列表或格狀檢視管理圖文，並運用靈感庫與素材庫。
-- [AI Content Calendar](${origin}/zh-hant/products/content-calendar)：內容工作空間提供日、週、月視圖、草稿看板及素材篩選，方便規劃與檢視內容。
-
-廣告及洞察
-
-- [AI Ad Copilot](${origin}/zh-hant/products/ad-copilot)：在同一工作空間檢視廣告分析、帳戶快照及 Google Ads 週報。您的團隊審閱建議；工具不會自動建立、更改或發布廣告。
+- [GEO / AI SEO](${origin}/zh-hant/products/geo)：免費 GEO 體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，並列出應優先處理的修正。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。
+- [AI Website / AI eCommerce Site](${origin}/zh-hant/products/ai-website)：為您的業務度身訂造的網站，在適當之處加入 AI 模組。
+- [AI Content Studio](${origin}/zh-hant/products/content-studio)：在自由排版畫布上製作活動圖文、修飾產品圖片及加入動畫，再輸出圖片或 MP4，交由您的團隊審閱。
+- [AI Content Calendar](${origin}/zh-hant/products/content-calendar)：按日、週或月規劃內容、管理草稿，並在您的團隊批准每篇帖文前完成發佈前檢查。
+- [AI Ad Copilot](${origin}/zh-hant/products/ad-copilot)：在對話式工作區分析 Google Ads 表現；優化提案須經人員確認才會執行。
 - [AI Social Listening / Insight Discovery](${origin}/zh-hant/products/social-listening)：由 FIMMICK 代為運作平台；您的團隊查看品牌表現、趨勢比較及消費者話題，再決定下一步。
+- [AI CRM](${origin}/zh-hant/products/crm-ops)：將每個銷售線索、續約及任務集中一處，由 AI Review 提出下一步建議，交您的團隊批准。批准一項建議，並不代表該建議已在外部渠道執行。
+- [AI Ops](${origin}/zh-hant/products/ai-ops)：員工後台集中處理待辦、批次作業、客戶訊息及審批；自動化流程經人員批准後才執行。
+- [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：我們的核心平台：AI 代理準備研究、草稿及報告，交您的團隊審閱。
+- [AI Buyer OS](${origin}/zh-hant/products/ai-buyer-os)：為採購及商品團隊而設的工作總覽。
+- [AI SME Solution](${origin}/zh-hant/products/ai-sme-solution)：為中小企而設的一套 AI 產品起步組合。
+- [AI Creator Studio](${origin}/zh-hant/products/ai-creator-studio)：處理創作者及 KOC 計劃工作的工作室，由您的團隊審閱。
 
-客戶及營運
-
-- [AI CRM](${origin}/zh-hant/products/crm-ops)：工作空間介面涵蓋商機流程、客戶生命週期、任務、待審工作及報表。
-- [AI Ops](${origin}/zh-hant/products/property-tools)：營運工作空間介面，供檢視工作狀態、佇列及人工審閱關卡。
-
-平台
-
-- [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：研究題目、起草符合品牌的 post，由您的團隊決定。
-
-- [AI Buyer OS](${origin}/zh-hant/products#ai-buyer-os)：為採購及商品團隊而設。我們建議先進行 Discovery Workshop，再與您一同準備工作文件：決策簡報、資訊需要大綱及審閱責任圖。下一步由您的團隊決定。
-- [AI SME Solution](${origin}/zh-hant/products#ai-sme-solution)：為中小企而設。我們建議先就一項您能清楚描述的工作進行 Discovery Workshop，再準備工作文件：工作簡報、擬議步驟及審閱準則。這並非內置模組，亦不假設已有任何接駁。
-- [AI Creator Studio](${origin}/zh-hant/products#ai-creator-studio)：處理創作者及 KOC 計劃工作。我們建議先進行 Discovery Workshop，再準備工作文件，讓每位審閱者按同一份計劃工作：計劃簡報、擬議審閱清單及責任大綱。此為服務，有別於 AI Content Studio。
-
-- [案例](${origin}/zh-hant/cases)：以匿名案例說明各產品的使用方式及由人審閱的環節。案例不具名，只作描述、不列數字。
 - [講座](${origin}/zh-hant/seminars)：為管理層而設的 AI 轉型工作坊實務課程。工作坊形式見 AI 培訓頁。
 - [聯絡我們](${origin}/zh-hant/contact)：想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。
 

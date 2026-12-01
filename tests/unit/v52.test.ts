@@ -16,12 +16,12 @@ describe("v5.2 public catalog", () => {
     expect(publishedChrome("en").header).toContain(">Products<");
     expect(publishedChrome("en").header).toContain(">Solutions<");
     expect(publishedChrome("en").header).toContain(">Services<");
-    expect(publishedChrome("en").header).toContain(">Cases<");
+    expect(publishedChrome("en").header).not.toContain(">Cases<");
     expect(publishedChrome("en").header).toContain(">About<");
     expect(publishedChrome("zh-hant").header).toContain(">產品<");
     expect(publishedChrome("zh-hant").header).toContain(">方案<");
     expect(publishedChrome("zh-hant").header).toContain(">服務<");
-    expect(publishedChrome("zh-hant").header).toContain(">案例<");
+    expect(publishedChrome("zh-hant").header).not.toContain(">案例<");
     expect(publishedChrome("zh-hant").header).toContain(">關於<");
     expect(publishedChrome("zh-hans").header).toContain(">产品<");
     expect(publishedChrome("zh-hans").header).toContain("预约 20 分钟咨询");
@@ -35,9 +35,10 @@ describe("v5.2 public catalog", () => {
     expect(home).toContain("AI Social Listening / Insight Discovery");
     expect(home).toContain("AI Website");
     expect(home).not.toContain("AIMax");
-    expect(home).toContain("On a 20-minute call, discuss the AI Content Studio editing and output your project needs.");
-    expect(home).toContain("Public-source scope is assessed per project");
-    expect(home).toContain("does not automatically create, change or publish ads");
+    expect(home).toContain("AI prepares the work, your people decide.");
+    expect(home).toContain("It measures readiness; it does not track AI mentions or guarantee citations.");
+    expect(home).toContain("Create campaign visuals, retouch product images and add animation on a free-layout canvas, then export images or MP4 for your team to review.");
+    expect(home).not.toContain("/cases");
   });
 
   // v5.2 catalog; R2.5 SEM-01 n=344–346 (Willy t1081u item 6).

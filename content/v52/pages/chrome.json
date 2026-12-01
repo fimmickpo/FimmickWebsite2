@@ -164,7 +164,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/en/products/aip#creativemax",
+                                "href": "/en/products/content-studio",
                                 "c": [
                                   {
                                     "el": "span",
@@ -374,7 +374,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/en/products/property-tools",
+                                "href": "/en/products/ai-ops",
                                 "c": [
                                   {
                                     "el": "span",
@@ -464,7 +464,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/en/products#ai-buyer-os",
+                                "href": "/en/products/ai-buyer-os",
                                 "c": [
                                   {
                                     "el": "span",
@@ -502,7 +502,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/en/products#ai-sme-solution",
+                                "href": "/en/products/ai-sme-solution",
                                 "c": [
                                   {
                                     "el": "span",
@@ -540,7 +540,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/en/products#ai-creator-studio",
+                                "href": "/en/products/ai-creator-studio",
                                 "c": [
                                   {
                                     "el": "span",
@@ -1260,20 +1260,6 @@
                       {
                         "el": "a",
                         "cls": "nav-link",
-                        "href": "/en/cases",
-                        "c": [
-                          "Cases"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "nav-item",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "nav-link",
                         "href": "/en/about",
                         "c": [
                           "About"
@@ -1444,7 +1430,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/en/products/aip#creativemax",
+                            "href": "/en/products/content-studio",
                             "c": [
                               "AI Content Studio ",
                               {
@@ -1563,7 +1549,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/en/products/property-tools",
+                            "href": "/en/products/ai-ops",
                             "c": [
                               "AI Ops ",
                               {
@@ -1619,7 +1605,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/en/products#ai-buyer-os",
+                            "href": "/en/products/ai-buyer-os",
                             "c": [
                               "AI Buyer OS ",
                               {
@@ -1640,7 +1626,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/en/products#ai-sme-solution",
+                            "href": "/en/products/ai-sme-solution",
                             "c": [
                               "AI SME Solution ",
                               {
@@ -1661,7 +1647,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/en/products#ai-creator-studio",
+                            "href": "/en/products/ai-creator-studio",
                             "c": [
                               "AI Creator Studio ",
                               {
@@ -2055,20 +2041,6 @@
                           }
                         ]
                       }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "div",
-                "cls": "mm-group",
-                "c": [
-                  {
-                    "el": "a",
-                    "cls": "mm-row",
-                    "href": "/en/cases",
-                    "c": [
-                      "Cases"
                     ]
                   }
                 ]
@@ -2591,7 +2563,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hant/products/aip#creativemax",
+                                "href": "/zh-hant/products/content-studio",
                                 "c": [
                                   {
                                     "el": "span",
@@ -2801,7 +2773,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hant/products/property-tools",
+                                "href": "/zh-hant/products/ai-ops",
                                 "c": [
                                   {
                                     "el": "span",
@@ -2891,7 +2863,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hant/products#ai-buyer-os",
+                                "href": "/zh-hant/products/ai-buyer-os",
                                 "c": [
                                   {
                                     "el": "span",
@@ -2929,7 +2901,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hant/products#ai-sme-solution",
+                                "href": "/zh-hant/products/ai-sme-solution",
                                 "c": [
                                   {
                                     "el": "span",
@@ -2967,7 +2939,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hant/products#ai-creator-studio",
+                                "href": "/zh-hant/products/ai-creator-studio",
                                 "c": [
                                   {
                                     "el": "span",
@@ -3687,20 +3659,6 @@
                       {
                         "el": "a",
                         "cls": "nav-link",
-                        "href": "/zh-hant/cases",
-                        "c": [
-                          "案例"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "nav-item",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "nav-link",
                         "href": "/zh-hant/about",
                         "c": [
                           "關於"
@@ -3871,7 +3829,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hant/products/aip#creativemax",
+                            "href": "/zh-hant/products/content-studio",
                             "c": [
                               "AI Content Studio ",
                               {
@@ -3990,7 +3948,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hant/products/property-tools",
+                            "href": "/zh-hant/products/ai-ops",
                             "c": [
                               "AI Ops ",
                               {
@@ -4046,7 +4004,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hant/products#ai-buyer-os",
+                            "href": "/zh-hant/products/ai-buyer-os",
                             "c": [
                               "AI Buyer OS ",
                               {
@@ -4067,7 +4025,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hant/products#ai-sme-solution",
+                            "href": "/zh-hant/products/ai-sme-solution",
                             "c": [
                               "AI SME Solution ",
                               {
@@ -4088,7 +4046,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hant/products#ai-creator-studio",
+                            "href": "/zh-hant/products/ai-creator-studio",
                             "c": [
                               "AI Creator Studio ",
                               {
@@ -4482,20 +4440,6 @@
                           }
                         ]
                       }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "div",
-                "cls": "mm-group",
-                "c": [
-                  {
-                    "el": "a",
-                    "cls": "mm-row",
-                    "href": "/zh-hant/cases",
-                    "c": [
-                      "案例"
                     ]
                   }
                 ]
@@ -5048,7 +4992,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hans/products/aip#creativemax",
+                                "href": "/zh-hans/products/content-studio",
                                 "c": [
                                   {
                                     "el": "span",
@@ -5258,7 +5202,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hans/products/property-tools",
+                                "href": "/zh-hans/products/ai-ops",
                                 "c": [
                                   {
                                     "el": "span",
@@ -5348,7 +5292,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hans/products#ai-buyer-os",
+                                "href": "/zh-hans/products/ai-buyer-os",
                                 "c": [
                                   {
                                     "el": "span",
@@ -5386,7 +5330,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hans/products#ai-sme-solution",
+                                "href": "/zh-hans/products/ai-sme-solution",
                                 "c": [
                                   {
                                     "el": "span",
@@ -5424,7 +5368,7 @@
                               {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hans/products#ai-creator-studio",
+                                "href": "/zh-hans/products/ai-creator-studio",
                                 "c": [
                                   {
                                     "el": "span",
@@ -6144,20 +6088,6 @@
                       {
                         "el": "a",
                         "cls": "nav-link",
-                        "href": "/zh-hans/cases",
-                        "c": [
-                          "案例"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "nav-item",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "nav-link",
                         "href": "/zh-hans/about",
                         "c": [
                           "关于"
@@ -6328,7 +6258,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hans/products/aip#creativemax",
+                            "href": "/zh-hans/products/content-studio",
                             "c": [
                               "AI Content Studio ",
                               {
@@ -6447,7 +6377,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hans/products/property-tools",
+                            "href": "/zh-hans/products/ai-ops",
                             "c": [
                               "AI Ops ",
                               {
@@ -6503,7 +6433,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hans/products#ai-buyer-os",
+                            "href": "/zh-hans/products/ai-buyer-os",
                             "c": [
                               "AI Buyer OS ",
                               {
@@ -6524,7 +6454,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hans/products#ai-sme-solution",
+                            "href": "/zh-hans/products/ai-sme-solution",
                             "c": [
                               "AI SME Solution ",
                               {
@@ -6545,7 +6475,7 @@
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hans/products#ai-creator-studio",
+                            "href": "/zh-hans/products/ai-creator-studio",
                             "c": [
                               "AI Creator Studio ",
                               {
@@ -6939,20 +6869,6 @@
                           }
                         ]
                       }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "div",
-                "cls": "mm-group",
-                "c": [
-                  {
-                    "el": "a",
-                    "cls": "mm-row",
-                    "href": "/zh-hans/cases",
-                    "c": [
-                      "案例"
                     ]
                   }
                 ]

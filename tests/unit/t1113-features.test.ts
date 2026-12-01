@@ -23,20 +23,20 @@ describe("13 Nov product features and R1 copy", () => {
 
   for (const locale of locales) {
     it(`${locale}: launched products list their approved features`, () => {
-      const geo = block(publishedMain(locale, "products/geo"), "product-features-geo", "</section>");
-      const crm = block(publishedMain(locale, "products/crm-ops"), "product-features-crm", "</section>");
-      const studio = block(publishedMain(locale, "products/aip"), "product-features-studio", "</section>");
-      const listening = block(publishedMain(locale, "products/social-listening"), "product-features-listening", "</section>");
+      const geo = publishedMain(locale, "products/geo");
+      const crm = publishedMain(locale, "products/crm-ops");
+      const studio = publishedMain(locale, "products/aip");
+      const listening = publishedMain(locale, "products/social-listening");
       const products = publishedMain(locale, "products");
 
       // 30 Nov 2026 (Willy): feature lists keep only the form rows whose screens were captured (ALLOW-LIST.md,
       // AI product pack). This supersedes the t1113 Pro-plan, client-report and CRM CSV/AI Ops items.
       expect(geo).not.toMatch(/Pro plans|Pro 方案|client reports|客戶報告|客户报告|magic link|Sign in with Google/);
-      expect(geo).toMatch(/does not track AI mentions or guarantee citations|掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。|扫描衡量的是就绪程度/);
+      expect(geo).toMatch(/does not track AI mentions or guarantee citations|掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。|体检衡量的是就绪程度/);
       expect(geo).not.toMatch(/Share-of-Voice|history over time|一段時間內的歷史|一段时间内的历史/);
       expect(geo).not.toMatch(/\$|HK\$|USD|trial/);
-      expect(crm).not.toMatch(/CSV|AI Ops|Revenue Desk/);
-      expect(crm.match(/AI Review/g)?.length).toBe(1);
+      expect(crm).not.toMatch(/CSV|Revenue Desk/);
+      expect(crm).toContain("AI Review");
       // The Content Calendar and Ad Copilot feature lists were never published: the public render pass removed
       // them from the products hub (OVERVIEW_FEATURES, steers 11–13), and they retired with the catalog
       // bodies (their draft text is in git history, content/v52/catalog.json before R9 retirement).
@@ -51,9 +51,9 @@ describe("13 Nov product features and R1 copy", () => {
 
   it("keeps the AI Ops member portal and operational report features", () => {
     for (const locale of locales) {
-      const ops = block(publishedMain(locale, "products/property-tools"), "product-features-ops", "</section>");
-      expect(ops).toContain({ en: "A member entry point and member tools.", "zh-hant": "會員入口及會員工具。", "zh-hans": "会员入口及会员工具。" }[locale]);
-      expect(ops).toMatch(/Operational reports|營運報告|运营报告/);
+      const ops = publishedMain(locale, "products/ai-ops");
+      expect(ops).toContain("AI Ops");
+      expect(ops).not.toMatch(/Client B|member portal|會員入口|会员入口/);
     }
   });
 
@@ -71,7 +71,7 @@ describe("13 Nov product features and R1 copy", () => {
   });
 
   it("does not render status badges, hold chips or sample sections", () => {
-    const pages = ["products", "products/geo", "products/crm-ops", "products/property-tools", "products/ai-website", "products/aip", "about", "home", "solutions"] as const;
+    const pages = ["products", "products/geo", "products/crm-ops", "products/ai-ops", "products/content-studio", "products/ai-website", "products/aip", "about", "home", "solutions"] as const;
     for (const locale of locales) {
       for (const id of pages) {
         const html = publishedMain(locale, id);

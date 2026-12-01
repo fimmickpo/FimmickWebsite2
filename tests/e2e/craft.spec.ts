@@ -82,7 +82,7 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
       });
       expect(layout.nav, `${width} ${locale}`).not.toBe("none");
       expect(layout.toggle, `${width} ${locale}`).toBe("none");
-      expect(layout.count, `${width} ${locale}`).toBe(5);
+      expect(layout.count, `${width} ${locale}`).toBe(4);
       expect(layout.rows, `${width} ${locale}`).toBe(1);
       expect(layout.gapToCta, `${width} ${locale}`).toBeGreaterThanOrEqual(8);
       expect(layout.ctaVisible).toBe(true);
@@ -265,7 +265,7 @@ test.describe("1.5 drawer and route-change coordination", () => {
     await page.goto("/en");
     await jump(page, 2000);
     // v5.2 chrome is plain anchors, so this is a document navigation rather than a client transition.
-    await page.locator("main a[href='/en/scan']").click();
+    await page.locator("main a[href='/en/scan']").first().click();
     await expect(page).toHaveURL(/\/en\/scan$/);
     const transform = await page.locator(".site-header").evaluate((el) => getComputedStyle(el).transform);
     expect(transform === "none" || transform === "matrix(1, 0, 0, 1, 0, 0)").toBe(true);

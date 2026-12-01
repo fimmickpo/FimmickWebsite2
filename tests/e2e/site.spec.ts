@@ -41,8 +41,11 @@ test.describe("routes, redirects and indexing", () => {
       ["/zh-hans/cases-and-demos", "/zh-hans/cases", 308],
       ["/en/products/website-cms", "/en/products/ai-website", 308],
       ["/zh-hant/products/customer-ops", "/zh-hant/products/crm-ops", 308],
-      ["/en/products/creativemax", "/en/products/aip#creativemax", 308],
-      ["/zh-hans/products/creativemax", "/zh-hans/products/aip#creativemax", 308],
+      ["/en/products/creativemax", "/en/products/content-studio", 308],
+      ["/zh-hans/products/creativemax", "/zh-hans/products/content-studio", 308],
+      ["/en/products/property-tools", "/en/products/ai-ops", 301],
+      ["/zh-hant/products/property-tools", "/zh-hant/products/ai-ops", 301],
+      ["/zh-hans/products/property-tools", "/zh-hans/products/ai-ops", 301],
       ["/zh-hk/products/website-cms", "/zh-hant/products/ai-website", 308],
       ["/zh-cn/case-studies", "/zh-hans/cases", 308],
       ["/zh-hk/contact", "/zh-hant/contact", 308],
@@ -61,7 +64,7 @@ test.describe("routes, redirects and indexing", () => {
       const res = await request.get(from, { maxRedirects: 0 });
       expect(res.status(), from).toBe(status);
       const target = new URL(res.headers().location, "http://x");
-      // A section target keeps its fragment (/products/creativemax → /products/aip#creativemax).
+      // A section target keeps its fragment when the redirect has one.
       expect(target.pathname + target.hash, from).toBe(to);
       const final = await request.get(target.pathname, { maxRedirects: 0 });
       expect(final.status(), `${to} should not redirect again`).toBe(200);
@@ -116,8 +119,8 @@ for (const width of [360, 390, 768, 1024, 1440]) {
 const CORE_ROUTES = [
   "", "/products", "/solutions", "/services", "/cases", "/about", "/contact", "/partners", "/seminars", "/scan",
   "/ai-transformation", "/privacy", "/terms", "/cookies", "/data-deletion",
-  "/products/geo", "/products/ai-website", "/products/social-listening", "/products/aip", "/products/crm-ops", "/products/property-tools",
-  "/solutions/property", "/solutions/management",
+  "/products/geo", "/products/ai-website", "/products/content-studio", "/products/content-calendar", "/products/ad-copilot", "/products/social-listening", "/products/aip", "/products/crm-ops", "/products/ai-ops", "/products/ai-buyer-os", "/products/ai-sme-solution", "/products/ai-creator-studio",
+  "/solutions/property", "/solutions/management", "/solutions/content-production", "/solutions/customer-engagement", "/solutions/market-intelligence", "/solutions/website-operations",
   ...["digitalmarketing", "seo-aeo", "koc-community", "content-creative", "crm-sales", "ecommerce-growth", "digital-experience",
     "customer-experience", "whatsapp-automation", "social-listening", "business-intelligence", "marketing-automation",
     "workflow-automation", "data-hub"].map((id) => `/services/${id}`),
@@ -168,10 +171,8 @@ test.describe("navigation", () => {
     for (const label of ["Products", "Solutions", "Services"]) {
       await expect(drawer.getByRole("button", { name: label, exact: true })).toBeVisible();
     }
-    // Cases and About are direct links; they have no submenu.
-    for (const label of ["Cases", "About"]) {
-      await expect(drawer.getByRole("link", { name: label, exact: true })).toBeVisible();
-    }
+    await expect(drawer.getByRole("link", { name: "About", exact: true })).toBeVisible();
+    await expect(drawer.getByRole("link", { name: "Cases", exact: true })).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(drawer).toBeHidden();
     await expect(toggle).toBeFocused();

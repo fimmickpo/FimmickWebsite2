@@ -17,7 +17,7 @@ export function photoSlots(locale: Locale, page?: string): Record<string, ReactN
   return Object.fromEntries(
     (Object.keys(photos) as PhotoId[]).map((id) => [
       `photo-${id}`,
-      <Photo key={id} id={id} locale={locale} className={styles.fill} sizes="(min-width: 1000px) 600px, 100vw" priority={id === first} />,
+      <Photo key={id} id={id} locale={locale} className={styles.fill} sizes="(min-width: 1000px) 600px, 100vw" priority={id === first} label="none" />,
     ]),
   );
 }

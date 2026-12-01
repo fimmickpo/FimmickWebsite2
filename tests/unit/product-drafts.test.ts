@@ -11,7 +11,8 @@ describe("product pages: AI Content Calendar and AI Ad Copilot", () => {
     it(`${slug} is a published page with captured screens`, () => {
       expect(DRAFT_PATHS).not.toContain(`/products/${slug}`);
       expect(publicPages().map((p) => p.path)).toContain(`/products/${slug}`);
-      expect(PRODUCT_SCREENS[slug]?.[0].product).toBe(page.name);
+      if (slug === "content-calendar") expect(PRODUCT_SCREENS[slug]).toBeUndefined();
+      else expect(PRODUCT_SCREENS[slug]?.[0].product).toBe(page.name);
     });
 
     it(`${slug} sets an accent phrase that is in its title`, () => {

@@ -17,8 +17,8 @@ export function productSlug(id: ProductId): string {
   return productSlugs[id] ?? id;
 }
 
-/** AI Content Studio has no page of its own: it is a section of the platform page (D13). */
-export const CONTENT_STUDIO_PATH = "/products/aip#creativemax";
+/** AI Content Studio is a standalone product page. */
+export const CONTENT_STUDIO_PATH = "/products/content-studio";
 
 /** Locale-neutral canonical paths for each record type. */
 export const paths = {

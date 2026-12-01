@@ -49,3 +49,16 @@
 .c2-video{clip-path:none;mask-image:url('/assets/hero/video-mask-mobile.svg');mask-size:100% 100%;mask-repeat:no-repeat}
 }
 @media(prefers-reduced-motion:reduce){.c2-hero .c2-video,.c2-hero .c2-controls{display:none!important}.c2-scene{visibility:hidden!important}}
+/* Hero Orb v2: centred 1920×1080 plate. Copy stays in a narrow left column so it does not cover the solid disk (about x 760–1158 on the plate). */
+.c2-hero[data-orb="v2"]{background:#000}
+.c2-hero[data-orb="v2"] .c2-video{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;background:#000;clip-path:none;mask-image:none;z-index:1}
+.c2-hero[data-orb="v2"] #c2-field,.c2-hero[data-orb="v2"] .c2-circle,.c2-hero[data-orb="v2"] .c2-scene{display:none}
+.c2-hero[data-orb="v2"] .c2-copy{width:min(420px,26vw);max-width:420px;z-index:4}
+.c2-hero[data-orb="v2"] h1{font-size:clamp(40px,3.2vw,56px);line-height:1.16;letter-spacing:0}
+@media(max-width:900px){
+.c2-hero[data-orb="v2"]{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}
+.c2-hero[data-orb="v2"] .c2-copy{position:relative;left:auto;top:auto;width:auto;max-width:40rem;padding:36px var(--m) 8px}
+.c2-hero[data-orb="v2"] .c2-video{position:relative;order:2;width:100%;height:auto;aspect-ratio:16/9}
+.c2-hero[data-orb="v2"] .c2-scroll,.c2-hero[data-orb="v2"] .c2-ticks{display:none}
+}
+@media(prefers-reduced-motion:reduce){.c2-hero[data-orb="v2"] .c2-video{display:block!important}}

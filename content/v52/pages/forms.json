@@ -24,7 +24,7 @@
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "Free AI-readiness scan: a readiness result and your top 3 fixes."
+                      "Free GEO scan: see readiness, and which fixes should come first."
                     ]
                   },
                   {
@@ -105,7 +105,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "Your top 3 issues. The three gaps that deserve attention first."
+                      "Enter the address to see how ready the site is for AI search, and which fixes should come first. Your team decides whether to apply any fix. Our free GEO scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations."
                     ]
                   },
                   {
@@ -328,7 +328,7 @@
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "免費 AI 搜尋就緒度體檢：就緒程度結果及首三項修正。"
+                      "免費 GEO 體檢：查看就緒程度，以及應優先處理的修正。"
                     ]
                   },
                   {
@@ -406,7 +406,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "首三項問題。最值得優先處理的三項不足。"
+                      "輸入網址，即可查看網站對 AI 搜尋的就緒程度，以及應優先處理的修正。是否套用修正，由您的團隊決定。免費 GEO 體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，並列出應優先處理的修正。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
                     ]
                   },
                   {
@@ -641,7 +641,7 @@
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "免费 AI 搜索就绪度体检：就绪程度结果及首三项修正。"
+                      "免费 GEO 体检：查看就绪程度，以及应优先处理的修正。"
                     ]
                   },
                   {
@@ -746,7 +746,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "首三项问题。"
+                          "输入网址，即可查看网站对 AI 搜索的就绪程度，以及应优先处理的修正。是否套用修正，由您的团队决定。免费 GEO 体检显示您的网站是否已准备就绪、能被 AI 搜索找到并推荐，并列出应优先处理的修正。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
                         ]
                       },
                       " 最值得优先处理的三项不足。"

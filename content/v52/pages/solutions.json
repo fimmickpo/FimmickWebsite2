@@ -1,384 +1,194 @@
 {
-  "management": {
+  "property": {
     "en": [
       {
         "el": "section",
-        "cls": "sec cp",
+        "cls": "sec",
         "c": [
           {
             "el": "div",
             "cls": "container",
             "c": [
               {
-                "el": "div",
-                "cls": "cp-hero",
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "Property"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "When a buyer asks AI which agent to call in your area, can they find you — and can your team follow up?"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "A property business faces urgent work at once: whether the site is ready; whether the team can see open items after an enquiry arrives; and whether staff to-dos and external actions run only after a person approves them. FIMMICK uses official products to prepare a scan result, suggestions awaiting review, and back-office to-dos. Your team decides what to apply and what is done externally. It measures readiness; it does not track AI mentions or guarantee citations."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
                 "c": [
                   {
-                    "el": "span",
-                    "cls": "eyebrow",
-                    "style": "margin-left:12px",
+                    "el": "li",
                     "c": [
-                      "Solutions · Management teams"
+                      "When a buyer asks AI which agent to call, a site that is not ready may not be readable."
                     ]
                   },
                   {
-                    "el": "h1",
-                    "cls": "scan-h1",
+                    "el": "li",
                     "c": [
-                      "Lead your company’s move to AI with a plan your teams can run."
+                      "If enquiries arrive through different channels and are not held as follow-up work, some will have no owner."
                     ]
                   },
                   {
-                    "el": "p",
-                    "cls": "cp-client",
+                    "el": "li",
                     "c": [
-                      "For leadership teams: a readiness review, a prioritised roadmap and role-based training, so AI moves from scattered trials to work your people own."
+                      "If staff to-dos, messages and automated workflows have no approval control, external actions are hard to account for."
                     ]
                   }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Three official products correspond to this work. AI prepares the scan, the suggestion and the back-office item awaiting review; your team decides which fixes to apply, what to approve, and what is done externally. Before work starts, we confirm with you which job to handle first. It measures readiness; it does not track AI mentions or guarantee citations."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "Related official products are introduced by their public short descriptions. The public name for the back office is AI Ops, at `/products/ai-ops`."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Sample data, for illustration only."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/infographics/solutions-6-pillars-map-en.svg",
+                  "alt": "Solutions",
+                  "width": "1200",
+                  "height": "800"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Questions"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "Is this a fixed property package?",
+                    "a": "No. This page describes this situation and points to three official products. Before work starts, we confirm which job to handle first."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "To discuss site readiness, how enquiries are followed up, and which steps staff must approve, book a call."
                 ]
               },
               {
                 "el": "div",
-                "cls": "ph cp-visual",
-                "label": "Image slot",
-                "role": "img",
+                "cls": "ctas",
                 "c": [
                   {
-                    "slot": "photo-night-table"
-                  }
-                ]
-              },
-              {
-                "el": "div",
-                "cls": "sc-three",
-                "c": [
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
                     "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "The challenge"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "Leaders need a clear way to pivot to AI: where to start, what the team should review, and how people learn to run the new work. Without a shared plan, AI is tried in pockets, and it is unclear who decides."
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "What we do"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "Two services work together. Advisory through AI Transformation: readiness, roadmap, workflow design and governance, delivered as a leadership programme. Training through AI Training & Enablement, so each team is ready to run AI work."
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "What you get"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "A readiness heatmap and a prioritised roadmap for leaders to agree, and a training plan by role with hands-on workshops for the teams. Leaders and their teams decide what changes and what to review. "
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "labelledby": "h-pk",
-                "c": [
-                  {
-                    "el": "h2",
-                    "id": "h-pk",
-                    "c": [
-                      "The package: advisory and training"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "pk-p",
-                    "c": [
-                      "Existing advisory and training services, described as on our Services page. "
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "pk-p",
-                    "c": [
-                      "Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding."
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "svc-grid pk-grid",
-                    "c": [
-                      {
-                        "el": "article",
-                        "cls": "svc-card",
-                        "id": "pk-ai-transformation",
-                        "c": [
-                          {
-                            "el": "span",
-                            "cls": "scn-label",
-                            "c": [
-                              "Advisory"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-name",
-                            "lang": "en",
-                            "c": [
-                              "AI Transformation"
-                            ]
-                          },
-                          {
-                            "el": "h3",
-                            "lang": "en",
-                            "c": [
-                              "Plan and lead the change"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-desc",
-                            "lang": "en",
-                            "c": [
-                              "Readiness, roadmap, workflow design and governance — delivered as a leadership programme."
-                            ]
-                          },
-                          {
-                            "el": "ul",
-                            "cls": "svc-bul",
-                            "lang": "en",
-                            "c": [
-                              {
-                                "el": "li",
-                                "c": [
-                                  "Readiness heatmap"
-                                ]
-                              },
-                              {
-                                "el": "li",
-                                "c": [
-                                  "Prioritised roadmap"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "el": "a",
-                            "cls": "link-arrow",
-                            "href": "/en/services#ai-transformation",
-                            "c": [
-                              "Services →"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "article",
-                        "cls": "svc-card",
-                        "id": "pk-ai-training-and-enablement",
-                        "c": [
-                          {
-                            "el": "span",
-                            "cls": "scn-label",
-                            "c": [
-                              "Training"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-name",
-                            "lang": "en",
-                            "c": [
-                              "AI Training & Enablement"
-                            ]
-                          },
-                          {
-                            "el": "h3",
-                            "lang": "en",
-                            "c": [
-                              "Teams ready to run AI work"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-desc",
-                            "lang": "en",
-                            "c": [
-                              "Audience, learning objectives, format, practical outputs and adoption support."
-                            ]
-                          },
-                          {
-                            "el": "ul",
-                            "cls": "svc-bul",
-                            "lang": "en",
-                            "c": [
-                              {
-                                "el": "li",
-                                "c": [
-                                  "Training plan by role"
-                                ]
-                              },
-                              {
-                                "el": "li",
-                                "c": [
-                                  "Hands-on workshops"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "el": "a",
-                            "cls": "link-arrow",
-                            "href": "/en/services#ai-training-and-enablement",
-                            "c": [
-                              "Services →"
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec hub-sec",
-                "labelledby": "h-hub",
-                "c": [
-                  {
-                    "el": "h2",
-                    "id": "h-hub",
-                    "c": [
-                      "Where FIMMICK AI Platform fits"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "pk-p",
-                    "c": [
-                      "FIMMICK AI Platform is our core platform, where AI agents prepare research, drafts and reports for your team to review.   It includes team and organisation workspaces with member permissions, history and a file cabinet. Research topics and draft on-brand posts in one place. Your team decides whether every post goes out."
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "scn-pl",
-                    "c": [
-                      "Core platform"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ptags",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/en/products/aip",
-                        "lang": "en",
-                        "c": [
-                          "FIMMICK AI Platform"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "Related services"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ptags",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/en/services#ai-transformation",
-                        "lang": "en",
-                        "c": [
-                          "AI Transformation"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/en/services#ai-training-and-enablement",
-                        "lang": "en",
-                        "c": [
-                          "AI Training & Enablement"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "final cp-cta",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "Talk through your AI pivot on a 20-minute call."
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ctas",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "btn btn-primary btn-lg",
-                        "book": true,
-                        "c": [
-                          "Book a 20-minute call"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "btn btn-secondary btn-ondark btn-lg",
-                        "href": "/en/seminars",
-                        "c": [
-                          "Join a seminar"
-                        ]
-                      }
+                      "Book a 20-minute call"
                     ]
                   }
                 ]
@@ -387,14 +197,7 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  {
-                    "el": "a",
-                    "cls": "link-arrow",
-                    "href": "/en/solutions",
-                    "c": [
-                      "← Solutions"
-                    ]
-                  }
+                  "business@fimmick.com · fimmick.com"
                 ]
               }
             ]
@@ -405,382 +208,192 @@
     "zh-hant": [
       {
         "el": "section",
-        "cls": "sec cp",
+        "cls": "sec",
         "c": [
           {
             "el": "div",
             "cls": "container",
             "c": [
               {
-                "el": "div",
-                "cls": "cp-hero",
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "地產"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "當買家向 AI 查詢該區應找哪一家時，您能否被見到，查詢又能否被跟進？"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "地產業務同時面對急切工作：網站是否準備就緒；查詢進來之後，團隊能否看清尚未處理的項目；職員的待辦與對外動作，是否須經人批准才執行。FIMMICK 按官方產品為您準備體檢結果、待審建議與後台待辦；是否套用、是否對外執行，由您的團隊決定。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。批准一項建議，並不代表該建議已在外部渠道執行。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
                 "c": [
                   {
-                    "el": "span",
-                    "cls": "eyebrow",
-                    "style": "margin-left:12px",
+                    "el": "li",
                     "c": [
-                      "方案 · 管理層團隊"
+                      "當買家向 AI 查詢該區代理時，尚未準備就緒的網站可能不會被讀懂。"
                     ]
                   },
                   {
-                    "el": "h1",
-                    "cls": "scan-h1",
+                    "el": "li",
                     "c": [
-                      "帶領公司轉型至 AI，並訂出團隊可以執行的計劃。"
+                      "查詢若經不同渠道進來，又沒有集中為可跟進的工作，部分查詢會無人處理。"
                     ]
                   },
                   {
-                    "el": "p",
-                    "cls": "cp-client",
+                    "el": "li",
                     "c": [
-                      "為管理層而設：就緒程度檢視、按優先次序排列的路線圖及按角色設計的培訓，讓 AI 由零散試用，變成由同事負責的實際工作。"
+                      "職員的待辦、訊息與自動化流程，若沒有審批把關，對外動作將難以交代。"
                     ]
                   }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "以三項官方產品對應上述工作。AI 準備體檢、建議與後台待審項目；您的團隊決定修正、批准與是否對外執行。開展前會與您確認要先處理的工作。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "相關官方產品以其公開簡介說明。後台產品的公開名稱是 AI Ops，路徑為 `/products/ai-ops`。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "示範資料，僅供示意。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/infographics/solutions-6-pillars-map-zh-hant.svg",
+                  "alt": "Solutions",
+                  "width": "1200",
+                  "height": "800"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常見問題"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "這是否一套固定的地產套餐？",
+                    "a": "不是。本頁說明這項處境，並指向三項官方產品。開展前會與您確認要先處理的工作。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "如需商討網站就緒程度、查詢如何跟進，以及哪些步驟須由職員批准，歡迎預約諮詢。"
                 ]
               },
               {
                 "el": "div",
-                "cls": "ph cp-visual",
-                "label": "圖片位",
-                "role": "img",
+                "cls": "ctas",
                 "c": [
                   {
-                    "slot": "photo-night-table"
-                  }
-                ]
-              },
-              {
-                "el": "div",
-                "cls": "sc-three",
-                "c": [
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
                     "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "挑戰所在"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "管理層需要一個清晰的方法轉型至 AI：由哪裡開始、團隊應審閱哪些環節，以及同事如何學會執行新的工作。若欠缺共同計劃，AI 只會零散試用，由誰決定亦不清晰。"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "我們的做法"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "兩項服務配合進行：以 AI Transformation 提供顧問服務，涵蓋就緒程度、路線圖、工作流程設計及管治，以管理層課程形式進行；並以 AI Training & Enablement 提供培訓，讓每個團隊都準備好執行 AI 工作。服務名稱、副標題、描述及要點均保留以下英文原文。"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "由誰決定"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "優先處理哪些工作、須由人審閱哪些環節，均由管理層及您的團隊決定。"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "labelledby": "h-pk",
-                "c": [
-                  {
-                    "el": "h2",
-                    "id": "h-pk",
-                    "c": [
-                      "組合內容：顧問及培訓"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "pk-p",
-                    "c": [
-                      "現有顧問及培訓服務，內容與服務頁相同（保留英文原文）。"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "pk-p",
-                    "c": [
-                      "與我們的團隊商討工作、所需資料及審閱責任。開展前會先確認起步範圍與相關產品要求。"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "svc-grid pk-grid",
-                    "c": [
-                      {
-                        "el": "article",
-                        "cls": "svc-card",
-                        "id": "pk-ai-transformation",
-                        "c": [
-                          {
-                            "el": "span",
-                            "cls": "scn-label",
-                            "c": [
-                              "顧問"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-name",
-                            "lang": "en",
-                            "c": [
-                              "AI Transformation"
-                            ]
-                          },
-                          {
-                            "el": "h3",
-                            "lang": "en",
-                            "c": [
-                              "Plan and lead the change"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-desc",
-                            "lang": "en",
-                            "c": [
-                              "Readiness, roadmap, workflow design and governance — delivered as a leadership programme."
-                            ]
-                          },
-                          {
-                            "el": "ul",
-                            "cls": "svc-bul",
-                            "lang": "en",
-                            "c": [
-                              {
-                                "el": "li",
-                                "c": [
-                                  "Readiness heatmap"
-                                ]
-                              },
-                              {
-                                "el": "li",
-                                "c": [
-                                  "Prioritised roadmap"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "el": "a",
-                            "cls": "link-arrow",
-                            "href": "/zh-hant/services#ai-transformation",
-                            "c": [
-                              "服務 →"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "article",
-                        "cls": "svc-card",
-                        "id": "pk-ai-training-and-enablement",
-                        "c": [
-                          {
-                            "el": "span",
-                            "cls": "scn-label",
-                            "c": [
-                              "培訓"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-name",
-                            "lang": "en",
-                            "c": [
-                              "AI Training & Enablement"
-                            ]
-                          },
-                          {
-                            "el": "h3",
-                            "lang": "en",
-                            "c": [
-                              "Teams ready to run AI work"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-desc",
-                            "lang": "en",
-                            "c": [
-                              "Audience, learning objectives, format, practical outputs and adoption support."
-                            ]
-                          },
-                          {
-                            "el": "ul",
-                            "cls": "svc-bul",
-                            "lang": "en",
-                            "c": [
-                              {
-                                "el": "li",
-                                "c": [
-                                  "Training plan by role"
-                                ]
-                              },
-                              {
-                                "el": "li",
-                                "c": [
-                                  "Hands-on workshops"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "el": "a",
-                            "cls": "link-arrow",
-                            "href": "/zh-hant/services#ai-training-and-enablement",
-                            "c": [
-                              "服務 →"
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec hub-sec",
-                "labelledby": "h-hub",
-                "c": [
-                  {
-                    "el": "h2",
-                    "id": "h-hub",
-                    "c": [
-                      "FIMMICK AI Platform 的角色"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "pk-p",
-                    "c": [
-                      "FIMMICK AI Platform 是我們的核心平台：AI 代理準備研究、草稿及報告，交您的團隊審閱。 平台設有團隊及組織工作區，可設定成員權限，並提供歷史紀錄及檔案櫃。研究題目、起草符合品牌的 post，由您的團隊決定。"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "scn-pl",
-                    "c": [
-                      "核心平台"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ptags",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hant/products/aip",
-                        "lang": "en",
-                        "c": [
-                          "FIMMICK AI Platform"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "相關服務"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ptags",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hant/services#ai-transformation",
-                        "lang": "en",
-                        "c": [
-                          "AI Transformation"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hant/services#ai-training-and-enablement",
-                        "lang": "en",
-                        "c": [
-                          "AI Training & Enablement"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "final cp-cta",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "透過 20 分鐘諮詢，與我們探討您的 AI 轉型。"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ctas",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "btn btn-primary btn-lg",
-                        "book": true,
-                        "c": [
-                          "預約 20 分鐘諮詢"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "btn btn-secondary btn-ondark btn-lg",
-                        "href": "/zh-hant/seminars",
-                        "c": [
-                          "報名講座"
-                        ]
-                      }
+                      "預約 20 分鐘諮詢"
                     ]
                   }
                 ]
@@ -789,14 +402,7 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  {
-                    "el": "a",
-                    "cls": "link-arrow",
-                    "href": "/zh-hant/solutions",
-                    "c": [
-                      "← 方案"
-                    ]
-                  }
+                  "business@fimmick.com · fimmick.com"
                 ]
               }
             ]
@@ -807,382 +413,170 @@
     "zh-hans": [
       {
         "el": "section",
-        "cls": "sec cp",
+        "cls": "sec",
         "c": [
           {
             "el": "div",
             "cls": "container",
             "c": [
               {
-                "el": "div",
-                "cls": "cp-hero",
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "地产"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "当买家向 AI 查询该区应找哪一家时，您能否被见到，查询又能否被跟进？"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "地产业务同时面对急切工作：网站是否已准备就绪；查询进来之后，团队能否看清尚未处理的项目；职员的待办与对外动作，是否须经人批准才执行。FIMMICK 按官方产品为您准备体检结果、待审建议与后台待办；是否套用、是否对外执行，由您的团队决定。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
                 "c": [
                   {
-                    "el": "span",
-                    "cls": "eyebrow",
-                    "style": "margin-left:12px",
+                    "el": "li",
                     "c": [
-                      "方案 · 管理层团队"
+                      "当买家向 AI 查询该区代理时，尚未准备就绪的网站可能不会被读懂。"
                     ]
                   },
                   {
-                    "el": "h1",
-                    "cls": "scan-h1",
+                    "el": "li",
                     "c": [
-                      "带领公司转型至 AI，并订出团队可以执行的计划。"
+                      "查询若经不同渠道进来，又没有集中为可跟进的工作，部分查询会无人处理。"
                     ]
                   },
                   {
-                    "el": "p",
-                    "cls": "cp-client",
+                    "el": "li",
                     "c": [
-                      "为管理层而设：就绪程度检视、按优先次序排列的路线图及按角色设计的培训，让 AI 由零散试用，变成由同事负责的实际工作。"
+                      "职员的待办、消息与自动化流程，若没有审批把关，对外动作将难以交代。"
                     ]
                   }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "以三项官方产品对应上述工作。AI 准备体检、建议与后台待审项目；您的团队决定修正、批准与是否对外执行。开展前会与您确认要先处理的工作。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "相关官方产品以其公开简介说明。后台产品的公开名称是 AI Ops，路径为 `/products/ai-ops`。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "示范资料，仅供示意。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常见问题"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "这是否一套固定的地产套餐？",
+                    "a": "不是。本页说明这项处境，并指向三项官方产品。开展前会与您确认要先处理的工作。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "如需商讨网站就绪程度、查询如何跟进，以及哪些步骤须由职员批准，欢迎预约咨询。"
                 ]
               },
               {
                 "el": "div",
-                "cls": "ph cp-visual",
-                "label": "图片位",
-                "role": "img",
+                "cls": "ctas",
                 "c": [
                   {
-                    "slot": "photo-night-table"
-                  }
-                ]
-              },
-              {
-                "el": "div",
-                "cls": "sc-three",
-                "c": [
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
                     "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "挑战所在"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "管理层需要一个清晰的方法转型至 AI：由哪里开始、团队应审阅哪些环节，以及同事如何学会执行新的工作。若欠缺共同计划，AI 只会零散试用，由谁决定亦不清晰。"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "我们的做法"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "两项服务配合进行：以 AI Transformation 提供顾问服务，涵盖就绪程度、路线图、工作流程设计及管治，以管理层课程形式进行；并以 AI Training & Enablement 提供培训，让每个团队都准备好执行 AI 工作。服务名称、副标题、描述及要点均保留以下英文原文。"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "由谁决定"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "优先处理哪些工作、须由人审阅哪些环节，均由管理层及您的团队决定。"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "labelledby": "h-pk",
-                "c": [
-                  {
-                    "el": "h2",
-                    "id": "h-pk",
-                    "c": [
-                      "组合内容：顾问及培训"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "pk-p",
-                    "c": [
-                      "现有顾问及培训服务，内容与服务页相同（保留英文原文）。"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "pk-p",
-                    "c": [
-                      "与我们的团队商讨工作、所需资料及审阅责任。开展前会先确认起步范围与相关产品要求。"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "svc-grid pk-grid",
-                    "c": [
-                      {
-                        "el": "article",
-                        "cls": "svc-card",
-                        "id": "pk-ai-transformation",
-                        "c": [
-                          {
-                            "el": "span",
-                            "cls": "scn-label",
-                            "c": [
-                              "顾问"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-name",
-                            "lang": "en",
-                            "c": [
-                              "AI Transformation"
-                            ]
-                          },
-                          {
-                            "el": "h3",
-                            "lang": "en",
-                            "c": [
-                              "Plan and lead the change"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-desc",
-                            "lang": "en",
-                            "c": [
-                              "Readiness, roadmap, workflow design and governance — delivered as a leadership programme."
-                            ]
-                          },
-                          {
-                            "el": "ul",
-                            "cls": "svc-bul",
-                            "lang": "en",
-                            "c": [
-                              {
-                                "el": "li",
-                                "c": [
-                                  "Readiness heatmap"
-                                ]
-                              },
-                              {
-                                "el": "li",
-                                "c": [
-                                  "Prioritised roadmap"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "el": "a",
-                            "cls": "link-arrow",
-                            "href": "/zh-hans/services#ai-transformation",
-                            "c": [
-                              "服务 →"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "article",
-                        "cls": "svc-card",
-                        "id": "pk-ai-training-and-enablement",
-                        "c": [
-                          {
-                            "el": "span",
-                            "cls": "scn-label",
-                            "c": [
-                              "培训"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-name",
-                            "lang": "en",
-                            "c": [
-                              "AI Training & Enablement"
-                            ]
-                          },
-                          {
-                            "el": "h3",
-                            "lang": "en",
-                            "c": [
-                              "Teams ready to run AI work"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-desc",
-                            "lang": "en",
-                            "c": [
-                              "Audience, learning objectives, format, practical outputs and adoption support."
-                            ]
-                          },
-                          {
-                            "el": "ul",
-                            "cls": "svc-bul",
-                            "lang": "en",
-                            "c": [
-                              {
-                                "el": "li",
-                                "c": [
-                                  "Training plan by role"
-                                ]
-                              },
-                              {
-                                "el": "li",
-                                "c": [
-                                  "Hands-on workshops"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "el": "a",
-                            "cls": "link-arrow",
-                            "href": "/zh-hans/services#ai-training-and-enablement",
-                            "c": [
-                              "服务 →"
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec hub-sec",
-                "labelledby": "h-hub",
-                "c": [
-                  {
-                    "el": "h2",
-                    "id": "h-hub",
-                    "c": [
-                      "FIMMICK AI Platform 的角色"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "pk-p",
-                    "c": [
-                      "FIMMICK AI Platform 是我们的核心平台：AI 智能体准备研究、草稿和报告，交由您的团队审核。 平台设有团队及组织工作区，可设定成员权限，并提供历史纪录及文件柜。研究题目、起草符合品牌的 post，由您的团队决定。"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "scn-pl",
-                    "c": [
-                      "核心平台"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ptags",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hans/products/aip",
-                        "lang": "en",
-                        "c": [
-                          "FIMMICK AI Platform"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "相关服务"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ptags",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hans/services#ai-transformation",
-                        "lang": "en",
-                        "c": [
-                          "AI Transformation"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hans/services#ai-training-and-enablement",
-                        "lang": "en",
-                        "c": [
-                          "AI Training & Enablement"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "final cp-cta",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "通过 20 分钟咨询，与我们探讨您的 AI 转型。"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ctas",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "btn btn-primary btn-lg",
-                        "book": true,
-                        "c": [
-                          "预约 20 分钟咨询"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "btn btn-secondary btn-ondark btn-lg",
-                        "href": "/zh-hans/seminars",
-                        "c": [
-                          "报名讲座"
-                        ]
-                      }
+                      "预约 20 分钟咨询"
                     ]
                   }
                 ]
@@ -1191,14 +585,7 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  {
-                    "el": "a",
-                    "cls": "link-arrow",
-                    "href": "/zh-hans/solutions",
-                    "c": [
-                      "← 方案"
-                    ]
-                  }
+                  "business@fimmick.com · fimmick.com"
                 ]
               }
             ]
@@ -1207,274 +594,178 @@
       }
     ]
   },
-  "property": {
+  "management": {
     "en": [
       {
         "el": "section",
-        "cls": "sec cp",
+        "cls": "sec",
         "c": [
           {
             "el": "div",
             "cls": "container",
             "c": [
               {
-                "el": "div",
-                "cls": "cp-hero",
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "Management teams"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "Before moving work to AI, decide where to start and which steps a person must review."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Management needs a starting point it can explain internally: which job to handle first, which steps a person must review, and how colleagues will take responsibility for that work. Without a shared plan, trials scatter and ownership is unclear. FIMMICK first narrows the scope with you. AI prepares the work, your people decide."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
                 "c": [
                   {
-                    "el": "span",
-                    "cls": "eyebrow",
-                    "style": "margin-left:12px",
+                    "el": "li",
                     "c": [
-                      "Solutions · Property"
+                      "If you have not yet decided which job to start with, AI trials become scattered tool tests."
                     ]
                   },
                   {
-                    "el": "h1",
-                    "cls": "scan-h1",
+                    "el": "li",
                     "c": [
-                      "Market every listing faster, and follow up every enquiry."
+                      "If you have not said which steps a person must review, a prepared draft or suggestion may be mistaken for something already in force externally."
                     ]
                   },
                   {
-                    "el": "p",
-                    "cls": "cp-client",
+                    "el": "li",
                     "c": [
-                      "For property agencies: listing marketing, enquiry follow-up and AI-search readiness in one set of tools, with your agents deciding at each step."
+                      "If colleagues are not yet ready to own the new work, the plan cannot run inside the team."
                     ]
                   }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "First agree with management the starting job, the material required, and who reviews it. FIMMICK uses on-site advisory and training service names to discuss how to lead the change and how teams learn to run it; and uses FIMMICK AI Platform as the core platform, where AI agents prepare research, drafts and reports for your team to review. What changes, and what is confirmed, is decided by management and your team."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "If a service must be named in this situation, use only on-site names: AI Transformation, AI Training & Enablement."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Detailed scope, format and deliverables remain on the service pages and must be confirmed separately."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Before work starts, the starting scope and any related product requirements are confirmed."
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Questions"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "Do we have to take every product, or AI SME Solution, at once?",
+                    "a": "No. This page first helps management decide where to start and which steps a person must review. It is not a built-in module of AI SME Solution, and it is not an approved standard package."
+                  },
+                  {
+                    "q": "What do advisory and training deliver?",
+                    "a": "This page uses only service names already listed on the site. Detailed scope and outputs remain on the service pages and must be confirmed separately."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "To discuss which job to start with, and which steps a person must review, book a call."
                 ]
               },
               {
                 "el": "div",
-                "cls": "ph cp-visual",
-                "label": "Image slot",
-                "role": "img",
+                "cls": "ctas",
                 "c": [
                   {
-                    "slot": "photo-property-gallery"
-                  }
-                ]
-              },
-              {
-                "el": "div",
-                "cls": "sc-three",
-                "c": [
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
                     "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "The challenge"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "Agents need to market each new listing quickly and consistently, but producing posters and social images by hand takes time away from clients, and branding varies between agents. Enquiries arrive through several channels, so some are not followed up. When buyers ask AI search about the area, the agency’s site is not ready to be found."
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "How it works"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "AI Ops lets an agent paste a listing link, pick a layout and get poster and social images to check against the listing before download. AI CRM brings enquiries into one workflow so the team can see which remain open. A free GEO scan shows what to fix first so the site is better prepared for AI search; it measures readiness, it does not track AI mentions or guarantee citations."
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "How we start"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          {
-                            "el": "span",
-                            "id": "industry-i02-body",
-                            "c": [
-                              "We start from your listings and enquiries: how district and estate information, listing presentation, viewing material and common questions are organised for visitors, and which processes and connections listing preparation and enquiry follow-up need. Delivery is agreed per project, and your people decide the information, permissions and follow-up responsibilities. "
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "labelledby": "h-prod",
-                "c": [
-                  {
-                    "el": "h2",
-                    "id": "h-prod",
-                    "c": [
-                      "The products involved"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ptags",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/en/products/property-tools",
-                        "lang": "en",
-                        "c": [
-                          "AI Ops"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/en/products/crm-ops",
-                        "lang": "en",
-                        "c": [
-                          "AI CRM"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/en/products/geo",
-                        "lang": "en",
-                        "c": [
-                          "GEO / AI SEO"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "Related services"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ptags",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/en/services#seo-geo-and-aeo",
-                        "lang": "en",
-                        "c": [
-                          "SEO, GEO & AEO"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/en/services#crm-and-sales-automation",
-                        "lang": "en",
-                        "c": [
-                          "CRM & Sales Automation"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/en/services#marketing-automation",
-                        "lang": "en",
-                        "c": [
-                          "Marketing Automation"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "In client work"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      "Working through a partner, we are deploying our property poster generator for an agency’s agents: paste a listing link, pick a layout, check the poster and social images against the listing, then download."
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "link-arrow",
-                        "href": "/en/cases/property",
-                        "c": [
-                          "Read the case →"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "final cp-cta",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "Talk through your listings and enquiries on a 20-minute call."
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ctas",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "btn btn-primary btn-lg",
-                        "book": true,
-                        "c": [
-                          "Book a 20-minute call"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "btn btn-secondary btn-ondark btn-lg",
-                        "href": "/en/seminars",
-                        "c": [
-                          "Join a seminar"
-                        ]
-                      }
+                      "Book a 20-minute call"
                     ]
                   }
                 ]
@@ -1483,14 +774,7 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  {
-                    "el": "a",
-                    "cls": "link-arrow",
-                    "href": "/en/solutions",
-                    "c": [
-                      "← Solutions"
-                    ]
-                  }
+                  "business@fimmick.com · fimmick.com"
                 ]
               }
             ]
@@ -1501,270 +785,174 @@
     "zh-hant": [
       {
         "el": "section",
-        "cls": "sec cp",
+        "cls": "sec",
         "c": [
           {
             "el": "div",
             "cls": "container",
             "c": [
               {
-                "el": "div",
-                "cls": "cp-hero",
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "管理層團隊"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "轉型至 AI 之前，須先決定從哪裡開始、哪些環節必須由人審閱。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "管理層需要一個可向內部交代的起點：先處理哪一項工作、哪些步驟必須由人審閱，以及同事如何學會負責這些工作。若沒有共同計劃，嘗試會零散展開，決策責任也不清楚。FIMMICK 先與您收窄範圍；AI 負責準備，決定權在您的團隊。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
                 "c": [
                   {
-                    "el": "span",
-                    "cls": "eyebrow",
-                    "style": "margin-left:12px",
+                    "el": "li",
                     "c": [
-                      "方案 · 地產"
+                      "若尚未決定從哪一項工作開始，AI 嘗試會變成分散的工具試用。"
                     ]
                   },
                   {
-                    "el": "h1",
-                    "cls": "scan-h1",
+                    "el": "li",
                     "c": [
-                      "更快推廣每個盤源，跟進每個查詢。"
+                      "若未訂明哪些環節必須由人審閱，準備好的草稿或建議可能被誤認為已經對外生效。"
                     ]
                   },
                   {
-                    "el": "p",
-                    "cls": "cp-client",
+                    "el": "li",
                     "c": [
-                      "為地產代理而設：盤源推廣、查詢跟進及 AI 搜尋就緒，集中在同一套工具，每一步都由您的代理決定。"
+                      "若同事尚未準備好負責新的工作，計劃難以在團隊內執行。"
                     ]
                   }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "先與管理層商定起步工作、所需資料及審閱責任。FIMMICK 以已在站上的顧問與培訓服務名稱，協助討論如何帶領轉變、以及團隊如何學會執行；同時以 FIMMICK AI Platform 為核心平台，由 AI 代理準備研究、草稿及報告，交您的團隊審閱。改變什麼、確認什麼，由管理層及您的團隊決定。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "本處境如需提到服務，只使用站上已有名稱：AI Transformation、AI Training & Enablement。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "服務的詳細範圍、形式與產出以服務頁為準，須另行確認。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "開展前會先確認起步範圍與相關產品要求。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常見問題"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "是否必須一次採用所有產品，或一併採用 AI SME Solution？",
+                    "a": "不是。本頁先幫管理層決定從哪裡開始、哪些環節必須由人審閱。開展前會與您確認起步範圍。"
+                  },
+                  {
+                    "q": "顧問與培訓會交付什麼？",
+                    "a": "本頁只使用站上已列的服務名稱。詳細範圍與產出以服務頁為準，須另行確認。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "如需商討應從哪一項工作開始、哪些環節必須由人審閱，歡迎預約諮詢。"
                 ]
               },
               {
                 "el": "div",
-                "cls": "ph cp-visual",
-                "label": "圖片位",
-                "role": "img",
+                "cls": "ctas",
                 "c": [
                   {
-                    "slot": "photo-property-gallery"
-                  }
-                ]
-              },
-              {
-                "el": "div",
-                "cls": "sc-three",
-                "c": [
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
                     "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "挑戰所在"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "代理需要快速而一致地推廣每個新盤源；人手製作海報及社交媒體圖片佔用對客時間，品牌呈現亦容易因人而異。查詢經多個渠道而來，部分未能跟進。當買家向 AI 搜尋查詢該區代理時，公司網站尚未準備就緒、能被找到。"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "運作方式"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "AI Ops 讓代理貼上盤源連結、選擇版面，取得海報及社交媒體圖片，對照盤源資料檢查後下載。AI CRM 將查詢納入同一流程，讓團隊清楚掌握尚未處理的查詢。免費的 GEO 體檢列出應優先修正的項目，讓網站更有準備迎接 AI 搜尋；體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "如何開始"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          {
-                            "el": "span",
-                            "id": "industry-i02-body",
-                            "c": [
-                              "我們由您的盤源及查詢開始：地區與屋苑資訊、放盤展示、睇樓素材及常見問題如何配合訪客需要，以及放盤資料整理及查詢跟進需要哪些流程與接駁。交付按項目議定，資訊、許可及跟進責任由您的團隊決定。"
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "labelledby": "h-prod",
-                "c": [
-                  {
-                    "el": "h2",
-                    "id": "h-prod",
-                    "c": [
-                      "涉及的產品"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ptags",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hant/products/property-tools",
-                        "lang": "en",
-                        "c": [
-                          "AI Ops"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hant/products/crm-ops",
-                        "lang": "en",
-                        "c": [
-                          "AI CRM"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hant/products/geo",
-                        "lang": "en",
-                        "c": [
-                          "GEO / AI SEO"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "相關服務"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ptags",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hant/services#seo-geo-and-aeo",
-                        "lang": "en",
-                        "c": [
-                          "SEO, GEO & AEO"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hant/services#crm-and-sales-automation",
-                        "lang": "en",
-                        "c": [
-                          "CRM & Sales Automation"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hant/services#marketing-automation",
-                        "lang": "en",
-                        "c": [
-                          "Marketing Automation"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "客戶實例"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      "我們正經合作夥伴，為一家地產代理的代理部署物業海報生成工具：貼上盤源連結、選擇版面，對照盤源資料檢查海報及社交媒體圖片，然後下載。"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "link-arrow",
-                        "href": "/zh-hant/cases/property",
-                        "c": [
-                          "閱讀個案 →"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "final cp-cta",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "預約 20 分鐘諮詢，商討您的盤源及查詢跟進。"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ctas",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "btn btn-primary btn-lg",
-                        "book": true,
-                        "c": [
-                          "預約 20 分鐘諮詢"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "btn btn-secondary btn-ondark btn-lg",
-                        "href": "/zh-hant/seminars",
-                        "c": [
-                          "報名講座"
-                        ]
-                      }
+                      "預約 20 分鐘諮詢"
                     ]
                   }
                 ]
@@ -1773,14 +961,7 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  {
-                    "el": "a",
-                    "cls": "link-arrow",
-                    "href": "/zh-hant/solutions",
-                    "c": [
-                      "← 方案"
-                    ]
-                  }
+                  "business@fimmick.com · fimmick.com"
                 ]
               }
             ]
@@ -1791,270 +972,174 @@
     "zh-hans": [
       {
         "el": "section",
-        "cls": "sec cp",
+        "cls": "sec",
         "c": [
           {
             "el": "div",
             "cls": "container",
             "c": [
               {
-                "el": "div",
-                "cls": "cp-hero",
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "管理层团队"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "转型至 AI 之前，须先决定从哪里开始、哪些环节必须由人审阅。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "管理层需要一个可向内部交代的起点：先处理哪一项工作、哪些步骤必须由人审阅，以及同事如何学会负责这些工作。若没有共同计划，尝试会零散展开，决策责任也不清楚。FIMMICK 先与您收窄范围；AI 负责准备，决定权在您的团队。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
                 "c": [
                   {
-                    "el": "span",
-                    "cls": "eyebrow",
-                    "style": "margin-left:12px",
+                    "el": "li",
                     "c": [
-                      "方案 · 地产"
+                      "若尚未决定从哪一项工作开始，AI 尝试会变成分散的工具试用。"
                     ]
                   },
                   {
-                    "el": "h1",
-                    "cls": "scan-h1",
+                    "el": "li",
                     "c": [
-                      "更快推广每个房源，跟进每个查询。"
+                      "若未订明哪些环节必须由人审阅，准备好的草稿或建议可能被误认为已经对外生效。"
                     ]
                   },
                   {
-                    "el": "p",
-                    "cls": "cp-client",
+                    "el": "li",
                     "c": [
-                      "为地产代理而设：房源推广、查询跟进及 AI 搜索就绪，集中在同一套工具，每一步都由您的代理决定。"
+                      "若同事尚未准备好负责新的工作，计划难以在团队内执行。"
                     ]
                   }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "先与管理层商定起步工作、所需资料及审阅责任。FIMMICK 以已在站上的顾问与培训服务名称，协助讨论如何带领转变、以及团队如何学会执行；同时以 FIMMICK AI Platform 为核心平台，由 AI 智能体准备研究、草稿及报告，交由您的团队审阅。改变什么、确认什么，由管理层及您的团队决定。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "本处境如需提到服务，只使用站上已有名称：AI Transformation、AI Training & Enablement。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "服务的详细范围、形式与产出以服务页为准，须另行确认。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "开展前会先确认起步范围与相关产品要求。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常见问题"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "是否必须一次采用所有产品，或一并采用 AI SME Solution？",
+                    "a": "不是。本页先帮管理层决定从哪里开始、哪些环节必须由人审阅。开展前会与您确认起步范围。"
+                  },
+                  {
+                    "q": "顾问与培训会交付什么？",
+                    "a": "本页只使用站上已列的服务名称。详细范围与产出以服务页为准，须另行确认。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "如需商讨应从哪一项工作开始、哪些环节必须由人审阅，欢迎预约咨询。"
                 ]
               },
               {
                 "el": "div",
-                "cls": "ph cp-visual",
-                "label": "图片位",
-                "role": "img",
+                "cls": "ctas",
                 "c": [
                   {
-                    "slot": "photo-property-gallery"
-                  }
-                ]
-              },
-              {
-                "el": "div",
-                "cls": "sc-three",
-                "c": [
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
                     "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "挑战所在"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "代理需要快速而一致地推广每个新房源；人手制作海报及社交媒体图片占用对客时间，品牌呈现亦容易因人而异。查询经多个渠道而来，部分未能跟进。当买家向 AI 搜索查询该区代理时，公司网站尚未准备就绪、能被找到。"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "运作方式"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          "AI Ops 让代理贴上房源链接、选择版面，取得海报及社交媒体图片，对照房源资料检查后下载。AI CRM 将查询纳入同一流程，让团队清楚掌握尚未处理的查询。免费的 GEO 体检列出应优先修正的项目，让网站更有准备迎接 AI 搜索；体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "sc-col",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "如何开始"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "c": [
-                          {
-                            "el": "span",
-                            "id": "industry-i02-body",
-                            "c": [
-                              "我们由您的房源及查询开始：地区与小区信息、放盘展示、睇楼素材及常见问题如何配合访客需要，以及放盘资料整理及查询跟进需要哪些流程与接驳。交付按项目议定，信息、许可及跟进责任由您的团队决定。"
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "labelledby": "h-prod",
-                "c": [
-                  {
-                    "el": "h2",
-                    "id": "h-prod",
-                    "c": [
-                      "涉及的产品"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ptags",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hans/products/property-tools",
-                        "lang": "en",
-                        "c": [
-                          "AI Ops"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hans/products/crm-ops",
-                        "lang": "en",
-                        "c": [
-                          "AI CRM"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hans/products/geo",
-                        "lang": "en",
-                        "c": [
-                          "GEO / AI SEO"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "相关服务"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ptags",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hans/services#seo-geo-and-aeo",
-                        "lang": "en",
-                        "c": [
-                          "SEO, GEO & AEO"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hans/services#crm-and-sales-automation",
-                        "lang": "en",
-                        "c": [
-                          "CRM & Sales Automation"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "ptag",
-                        "href": "/zh-hans/services#marketing-automation",
-                        "lang": "en",
-                        "c": [
-                          "Marketing Automation"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "cp-sec",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "客户实例"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      "我们正经合作伙伴，为一家地产代理的代理部署物业海报生成工具：贴上房源链接、选择版面，对照房源资料检查海报及社交媒体图片，然后下载。"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "link-arrow",
-                        "href": "/zh-hans/cases/property",
-                        "c": [
-                          "阅读个案 →"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "section",
-                "cls": "final cp-cta",
-                "c": [
-                  {
-                    "el": "h2",
-                    "c": [
-                      "预约 20 分钟咨询，商讨您的房源及查询跟进。"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "ctas",
-                    "c": [
-                      {
-                        "el": "a",
-                        "cls": "btn btn-primary btn-lg",
-                        "book": true,
-                        "c": [
-                          "预约 20 分钟咨询"
-                        ]
-                      },
-                      {
-                        "el": "a",
-                        "cls": "btn btn-secondary btn-ondark btn-lg",
-                        "href": "/zh-hans/seminars",
-                        "c": [
-                          "报名讲座"
-                        ]
-                      }
+                      "预约 20 分钟咨询"
                     ]
                   }
                 ]
@@ -2063,14 +1148,2247 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
+                  "business@fimmick.com · fimmick.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "content-production": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "Content & Creative Production"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "If copy and visuals are not one reviewable draft, brand facts drift from channel to channel."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "If every campaign starts from a blank page, product facts drift between versions; if review lives only in chat, later no one can trace the decision. FIMMICK uses official products to prepare campaign visuals and product images on a canvas, and to manage drafts by day, week or month. Your team reviews the work before it is used or published."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
                   {
-                    "el": "a",
-                    "cls": "link-arrow",
-                    "href": "/zh-hans/solutions",
+                    "el": "li",
                     "c": [
-                      "← 方案"
+                      "If brand facts are not held in one reviewable draft, the wording starts to differ from channel to channel."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "If review lives only in chat threads, it is hard to see later who confirmed which version."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "An unreviewed generation should not be treated as finished work that can already go out."
                     ]
                   }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "AI helps prepare campaign visuals, product-image retouching and animation on a free-layout canvas, and can help plan drafts and a pre-publish check. Your team reviews the work, then decides whether to use or publish it."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "The official products below correspond to this work."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Sample data, for illustration only."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Questions"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "Will the content be published automatically?",
+                    "a": "No. Exports or drafts are handed to your team to review. Your team decides whether to use or publish them."
+                  },
+                  {
+                    "q": "Is this the same product as AI Creator Studio?",
+                    "a": "No. This situation points to AI Content Studio (campaign visuals and product images, for the team to review), and may also refer to AI Content Calendar. AI Creator Studio is a separate official product for creator and KOC programme work."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "To discuss which job in this situation should be handled first, book a call."
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "Book a 20-minute call"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "business@fimmick.com · fimmick.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "內容創作與品牌素材"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "文案與視覺版本若沒有同一份可審閱的稿，品牌資料就容易在各渠道走樣。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "每次宣傳若由零開始，產品資料便容易在不同版本之間走樣；審閱若只留在聊天記錄，事後也無從追查。FIMMICK 以官方產品，在畫布上準備活動圖文與產品圖片，並可按日、週或月管理草稿；輸出或發佈前，由您的團隊審閱。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "品牌資料若沒有同一份可審閱的稿，各渠道的說法會逐漸不同。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "審閱若散落在聊天記錄中，難以回溯誰確認了哪一個版本。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "尚未審閱的生成結果，不應視為已可發出的成品。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "AI 在自由排版畫布上協助準備活動圖文、產品圖片修飾及動畫，亦可協助規劃草稿與發佈前檢查。您的團隊審閱後，才決定是否採用或發出。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "下列官方產品對應這項工作。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "示範資料，僅供示意。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常見問題"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "內容會不會自動發佈？",
+                    "a": "不會。輸出或草稿交由您的團隊審閱；是否採用或發出，由您決定。"
+                  },
+                  {
+                    "q": "這與 AI Creator Studio 是否同一樣產品？",
+                    "a": "不是。本處境指向的是 AI Content Studio（活動圖文與產品圖片，交團隊審閱），必要時可參閱 AI Content Calendar。AI Creator Studio 是處理創作者及 KOC 計劃工作的另一項官方產品。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "如需商討這個處境裡應先處理的工作，歡迎預約諮詢。"
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "預約 20 分鐘諮詢"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "business@fimmick.com · fimmick.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "内容创作与品牌素材"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "文案与视觉版本若没有同一份可审阅的稿，品牌资料就容易在各渠道走样。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "每次宣传若由零开始，产品资料便容易在不同版本之间走样；审阅若只留在聊天记录，事后也无从追查。FIMMICK 以官方产品，在画布上准备活动图文与产品图片，并可按日、周或月管理草稿；导出或发布前，由您的团队审阅。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "品牌资料若没有同一份可审阅的稿，各渠道的说法会逐渐不同。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "审阅若散落在聊天记录中，难以回溯谁确认了哪一个版本。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "尚未审阅的生成结果，不应视为已可发出的成品。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "AI 在自由排版画布上协助准备活动图文、产品图片修饰及动画，亦可协助规划草稿与发布前检查。您的团队审阅后，才决定是否采用或发出。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "下列官方产品对应这项工作。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "示范资料，仅供示意。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常见问题"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "内容会不会自动发布？",
+                    "a": "不会。导出或草稿交由您的团队审阅；是否采用或发出，由您决定。"
+                  },
+                  {
+                    "q": "这与 AI Creator Studio 是否同一样产品？",
+                    "a": "不是。本处境指向的是 AI Content Studio（活动图文与产品图片，交团队审阅），必要时可参阅 AI Content Calendar。AI Creator Studio 是处理创作者及 KOC 计划工作的另一项官方产品。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "如需商讨这个处境里应先处理的工作，欢迎预约咨询。"
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "business@fimmick.com · fimmick.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "customer-engagement": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "Customer Engagement & Follow-up"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "Every enquiry should have an owner and a next step; delay lets opportunities go cold."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "When enquiries arrive through different channels, some are answered twice, some have no owner, and managers cannot see what happened. Good leads go cold this way. FIMMICK uses AI CRM to keep leads, renewals and tasks in one place. AI Review suggests the next step for your team."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "If an enquiry has no owner, it is easily lost to delay."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "If replies and next steps are not held in one place, work is repeated or missed."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Handling a suggestion inside the system is not the same as completing it in an external channel."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "AI Review prepares the next-step suggestion. After your team approves it, a person still carries it out in the external channel and records it. This situation is not a fixed weekly-review package, and does not sell unverified scope figures such as “one channel and one set of approved answers”."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "The official products below correspond to this work."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Sample data, for illustration only."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Questions"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "If the team approves a suggestion, has the customer already been answered?",
+                    "a": "No. Approving a suggestion does not automatically execute it in an external channel; your team handles and records external actions separately."
+                  },
+                  {
+                    "q": "Will AI reply to enquiries on its own?",
+                    "a": "A suggestion is not treated as already executed outside the system. Your team decides whether to reply, and how."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "To discuss which job in this situation should be handled first, book a call."
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "Book a 20-minute call"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "business@fimmick.com · fimmick.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "客戶互動與商機跟進"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "每個查詢都應有負責人與下一步；延誤會讓商機流失。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "查詢來自不同渠道時，有些被重複回覆，有些無人跟進，管理層亦難以看清實況。好的線索就是這樣變冷。FIMMICK 以 AI CRM 把線索、續約及任務集中一處，由 AI Review 提出下一步建議，交您的團隊處理。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "查詢若沒有負責人，就容易在延誤中流失。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "回覆與下一步若沒有集中，就難以避免重複或遺漏。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "系統內對一項建議的處理，並不等於已在外部渠道完成。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "AI Review 準備下一步建議；您的團隊批准後，仍須由人員在外部渠道執行並作記錄。批准一項建議，並不代表該建議已在外部渠道執行。開展前會與您確認範圍。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "下列官方產品對應這項工作。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "示範資料，僅供示意。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常見問題"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "批准建議是否等於已經回覆客戶？",
+                    "a": "批准一項建議，並不代表該建議已在外部渠道執行。實際對外執行仍須由人員完成並作記錄。"
+                  },
+                  {
+                    "q": "AI 會不會自動回覆查詢？",
+                    "a": "不會把建議當成已在外部渠道執行。是否回覆、如何回覆，由您的團隊決定。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "如需商討這個處境裡應先處理的工作，歡迎預約諮詢。"
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "預約 20 分鐘諮詢"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "business@fimmick.com · fimmick.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "客户互动与商机跟进"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "每个查询都应有负责人与下一步；延误会让商机流失。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "查询来自不同渠道时，有些被重复回复，有些无人跟进，管理层亦难以看清实况。好的线索就是这样变冷。FIMMICK 以 AI CRM 把线索、续约及任务集中一处，由 AI Review 提出下一步建议，交由您的团队处理。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "查询若没有负责人，就容易在延误中流失。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "回复与下一步若没有集中，就难以避免重复或遗漏。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "系统内对一项建议的处理，并不等于已在外部渠道完成。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "AI Review 准备下一步建议；您的团队批准后，仍须由人员在外部渠道执行并作记录。开展前会与您确认范围。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "下列官方产品对应这项工作。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "示范资料，仅供示意。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常见问题"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "批准建议是否等于已经回复客户？",
+                    "a": "不等于。批准一项建议，并不代表该建议会自动在外部渠道执行；对外执行仍须由您的团队完成并作记录。"
+                  },
+                  {
+                    "q": "AI 会不会自动回复查询？",
+                    "a": "不会把建议当成已在外部渠道执行。是否回复、如何回复，由您的团队决定。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "如需商讨这个处境里应先处理的工作，欢迎预约咨询。"
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "business@fimmick.com · fimmick.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "market-intelligence": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "Market Intelligence & AI Search Readiness"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "Public conversation and your site’s AI-search readiness should be clear to your team before you decide what to do next. It measures readiness; it does not track AI mentions or guarantee citations."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "If conversation sits only in screenshots and exports, the team cannot judge whether to act. Whether the site is ready for AI search is a separate readiness scan, and must not be mixed up with mention counts. FIMMICK uses official products to prepare performance, trends and a readiness result for your team to review. You decide whether to act. It measures readiness; it does not track AI mentions or guarantee citations."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "If public conversation is not prepared, action is easy to base on an incomplete impression."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Describing “how AI answers talk about you” as something already measurable goes beyond what the scan can measure."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "An unconfirmed source scope should not be treated as complete coverage."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Social listening helps your team review brand performance, trend comparisons and consumer topics. The GEO scan shows site readiness and which fixes should come first. The two are different sources and do not replace each other. There are no automatic replies. It measures readiness; it does not track AI mentions or guarantee citations."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "The official products below correspond to this work."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Sample data, for illustration only."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Questions"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "Can the scan tell us how often AI mentions us?",
+                    "a": "No. It measures readiness; it does not track AI mentions or guarantee citations."
+                  },
+                  {
+                    "q": "Will it reply automatically to public conversation?",
+                    "a": "No. Your team reviews the work and decides whether to act."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "To discuss which job in this situation should be handled first, book a call."
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "Book a 20-minute call"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "business@fimmick.com · fimmick.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "市場洞察與 AI 搜尋就緒"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "公開討論與網站的 AI 搜尋就緒程度，應先整理給您的團隊看清楚，再決定下一步。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "社交討論若只散落在截圖和匯出檔之中，團隊便難以判斷該不該行動；網站對 AI 搜尋是否準備就緒，也需要另作體檢，而不能與提及次數混為一談。FIMMICK 以官方產品，為您的團隊準備可審閱的表現、趨勢與就緒結果；是否行動，由您決定。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "公開討論若未經整理，行動容易建基於不完整的印象。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "若把「AI 答案如何談論您」寫成已能量度的成果，會超出體檢所能量度的範圍。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "來源範圍若尚未商定，就不應當成已經完整覆蓋。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "社交聆聽協助您的團隊查看品牌表現、趨勢比較及消費者話題；GEO 體檢顯示網站就緒程度，並列出應優先處理的修正。兩者資料不同，不能互相替代。不設自動回覆。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "下列官方產品對應這項工作。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "示範資料，僅供示意。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常見問題"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "體檢能否告訴我 AI 提及了我們多少次？",
+                    "a": "不能。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                  },
+                  {
+                    "q": "會不會自動回覆網上討論？",
+                    "a": "不會。公開討論的內容交給您的團隊審閱；是否行動，由您決定。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "如需商討這個處境裡應先處理的工作，歡迎預約諮詢。"
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "預約 20 分鐘諮詢"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "business@fimmick.com · fimmick.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "市场洞察与 AI 搜索就绪"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "公开讨论与网站的 AI 搜索就绪程度，应先整理给您的团队看清楚，再决定下一步。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "社交讨论若只散落在截图和导出文件之中，团队便难以判断该不该行动；网站对 AI 搜索是否已准备就绪，也需要另作体检，而不能与提及次数混为一谈。FIMMICK 以官方产品，为您的团队准备可审阅的表现、趋势与就绪结果；是否行动，由您决定。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "公开讨论若未经整理，行动容易建立在不完整的印象上。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "若把「AI 答案如何谈论您」写成已能衡量的成果，会超出体检所能衡量的范围。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "来源范围若尚未商定，就不应当成已经完整覆盖。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "社交聆听协助您的团队查看品牌表现、趋势对比及消费者话题；GEO 体检显示网站就绪程度，并列出应优先处理的修正。两者资料不同，不能互相替代。不设自动回复。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "下列官方产品对应这项工作。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "示范资料，仅供示意。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常见问题"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "体检能否告诉我 AI 提及了我们多少次？",
+                    "a": "不能。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                  },
+                  {
+                    "q": "会不会自动回复网上讨论？",
+                    "a": "不会。公开讨论的内容交给您的团队审阅；是否行动，由您决定。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "如需商讨这个处境里应先处理的工作，欢迎预约咨询。"
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "business@fimmick.com · fimmick.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "website-operations": {
+    "en": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "Website & Operations"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "When internal records have changed but the website has not been reviewed and updated, visitors may see outdated or incorrect content."
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Product, property or service facts often change first in internal records, while the website lags — sometimes with mistakes nobody reviewed. FIMMICK builds the site in the agreed scope and adds AI modules only where they fit. Public content goes live only after your team reviews and confirms it."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "Internal records may already have changed, while visitors still see outdated content."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "If an unreviewed change goes live, the error is handed to the public."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "If an unconfirmed store capability is written into this situation, it creates the wrong expectation."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "The site is built in the agreed scope, with AI modules where they fit. AI may help prepare content for review. Public content goes live only after your team reviews and confirms it."
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "The official products below correspond to this work."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Sample data, for illustration only."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Questions"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "Will a website update go live without our confirmation?",
+                    "a": "No. Public content goes live only after your team reviews and confirms it."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "To discuss which job in this situation should be handled first, book a call."
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "Book a 20-minute call"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "business@fimmick.com · fimmick.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hant": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "網站與日常營運"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "資料已在內部更新，網站卻未同步、又未經審閱時，訪客看到的便可能是過時或錯誤的內容。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "產品、物業或服務資料往往先在內部紀錄中更新，網站卻可能落後，有時更出現未經審閱的錯誤。FIMMICK 按與您議定的範圍建置網站，並只在適當之處加入 AI 模組；公開內容須經您的團隊審閱並確認後，才視為可上線。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "內部紀錄已更新，訪客卻仍可能看到過時內容。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "未經審閱的修改一旦上線，錯誤會直接交給公眾。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "若把尚未確認的商店能力寫進本處境，會造成錯誤預期。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "按議定範圍建置網站，並在適當之處加入 AI 模組。AI 可協助準備待審內容；公開內容須經您的團隊審閱並確認後，才視為可上線。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "下列官方產品對應這項工作。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "示範資料，僅供示意。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常見問題"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "網站更新會不會不經我們確認就上線？",
+                    "a": "不會。公開內容須經您的團隊審閱並確認後，才視為可上線。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "如需商討這個處境裡應先處理的工作，歡迎預約諮詢。"
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "預約 20 分鐘諮詢"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "business@fimmick.com · fimmick.com"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "span",
+                "cls": "eyebrow",
+                "c": [
+                  "网站与日常营运"
+                ]
+              },
+              {
+                "el": "h1",
+                "cls": "scan-h1",
+                "c": [
+                  "资料已在内部更新，网站却未同步、又未经审阅时，访客看到的便可能是过时或错误的内容。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "产品、物业或服务资料往往先在内部纪录中更新，网站却可能落后，有时更出现未经审阅的错误。FIMMICK 按与您议定的范围建置网站，并只在合适之处加入 AI 模块；公开内容须经您的团队审阅并确认后，才视为可上线。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Pains"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "内部纪录已更新，访客却仍可能看到过时内容。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "未经审阅的修改一旦上线，错误会直接交给公众。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "若把尚未确认的商店能力写进本处境，会造成错误预期。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How we help"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "按议定范围建置网站，并在合适之处加入 AI 模块。AI 可协助准备待审内容；公开内容须经您的团队审阅并确认后，才视为可上线。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Process"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "下列官方产品对应这项工作。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Caption"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "示范资料，仅供示意。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常见问题"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "网站更新会不会不经我们确认就上线？",
+                    "a": "不会。公开内容须经您的团队审阅并确认后，才视为可上线。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "如需商讨这个处境里应先处理的工作，欢迎预约咨询。"
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ctas",
+                "c": [
+                  {
+                    "el": "a",
+                    "cls": "btn btn-primary btn-lg",
+                    "book": true,
+                    "c": [
+                      "预约 20 分钟咨询"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "business@fimmick.com · fimmick.com"
                 ]
               }
             ]

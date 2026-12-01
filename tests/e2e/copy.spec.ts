@@ -15,7 +15,7 @@ test("the hero states the idea in each language", async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator("h1")).toHaveText(/AI Solutions\s*for the AI Age/);
   await expect(page.locator(".c2-hero")).toContainText("AI prepares the work, your people decide.");
-  await expect(page.locator("main")).toContainText("Public-source scope is assessed per project");
+  await expect(page.locator("main")).toContainText("It measures readiness; it does not track AI mentions or guarantee citations.");
   await page.goto("/zh-hant");
   await expect(page.locator("h1")).toHaveText(/為 AI 時代而設的\s*AI 方案/);
   await expect(page.locator(".c2-hero")).toContainText("AI 負責準備，決定權在您的團隊。");

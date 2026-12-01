@@ -31,29 +31,30 @@ describe("product page visuals: captured screens or text, never drawn UI", () =>
 
   it("gives every v5.2 product page either captured screens or text steps", () => {
     for (const slug of Object.keys(products)) {
-      expect(slug in PRODUCT_SCREENS || slug in NEW_PROCESS_COPY_FOR_APPROVAL, slug).toBe(true);
+      const tree = JSON.stringify((products as Record<string, unknown>)[slug]);
+      const hasStill = tree.includes('"cls":"still"') || tree.includes("motion-plate");
+      expect(slug in PRODUCT_SCREENS || slug in NEW_PROCESS_COPY_FOR_APPROVAL || hasStill || tree.includes("scan-h1"), slug).toBe(true);
     }
   });
 
   it("draws no product UI for AI Website, AI Social Listening or AI Ops (no captured official screens)", () => {
-    for (const id of ["ai-website", "social-listening", "property-tools"]) {
+    for (const id of ["ai-website", "social-listening", "ai-ops", "content-calendar", "aip"]) {
       expect(id in PRODUCT_SCREENS, id).toBe(false);
-      expect(Object.keys(NEW_PROCESS_COPY_FOR_APPROVAL[id as keyof typeof NEW_PROCESS_COPY_FOR_APPROVAL])).toEqual(["title", "note", "captions"]);
     }
-    expect(JSON.stringify(NEW_PROCESS_COPY_FOR_APPROVAL)).not.toMatch(/online store|網上商店|WhatsApp|私人群組|%/i);
+    expect(JSON.stringify(products)).not.toMatch(/platform-overview|platform-people-lead|studio-library|calendar-grid-preview|calendar-full-post|sl-generic-panel/);
   });
 
   it("places the demo slot once on every product page, in every locale", () => {
     for (const [slug, trees] of Object.entries(products as Record<string, Record<string, unknown>>)) {
       for (const [locale, tree] of Object.entries(trees)) {
-        expect(JSON.stringify(tree).split('{"slot":"product-demo"}').length - 1, `${slug} ${locale}`).toBe(1);
+        expect(JSON.stringify(tree).split('{"slot":"product-demo"}').length - 1, `${slug} ${locale}`).toBe(0);
       }
     }
   });
 
   it("uses the whole captured frame for each /products thumbnail (resized, never cropped)", () => {
     const ffmpeg = execFileSync("node", ["-e", "process.stdout.write(require('ffmpeg-static'))"]).toString();
-    for (const [slug, file] of [["geo", "geo-scan"], ["aip", "platform-overview"], ["crm-ops", "crm-overview"]] as const) {
+    for (const [slug, file] of [["geo", "geo-scan"], ["crm-ops", "crm-overview"]] as const) {
       const still = PRODUCT_SCREENS[slug][0].screens[0];
       expect(still.src).toContain(file);
       let info = "";

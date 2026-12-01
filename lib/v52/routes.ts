@@ -4,15 +4,25 @@ import { stripLocale, type Locale } from "@/lib/i18n";
 export const v52ProductIds: Record<string, string> = {
   geo: "products/geo",
   "ai-website": "products/ai-website",
+  "content-studio": "products/content-studio",
+  "content-calendar": "products/content-calendar",
+  "ad-copilot": "products/ad-copilot",
   "social-listening": "products/social-listening",
-  aip: "products/aip",
   "crm-ops": "products/crm-ops",
-  "property-tools": "products/property-tools",
+  "ai-ops": "products/ai-ops",
+  aip: "products/aip",
+  "ai-buyer-os": "products/ai-buyer-os",
+  "ai-sme-solution": "products/ai-sme-solution",
+  "ai-creator-studio": "products/ai-creator-studio",
 };
 
 export const v52SolutionIds: Record<string, string> = {
   property: "solutions/property",
   management: "solutions/management",
+  "content-production": "solutions/content-production",
+  "customer-engagement": "solutions/customer-engagement",
+  "market-intelligence": "solutions/market-intelligence",
+  "website-operations": "solutions/website-operations",
 };
 
 export const v52ServiceIds: Record<string, string> = {
@@ -50,12 +60,22 @@ const EXACT = new Set([
   "/ai-transformation",
   "/products/geo",
   "/products/ai-website",
+  "/products/content-studio",
+  "/products/content-calendar",
+  "/products/ad-copilot",
   "/products/social-listening",
-  "/products/aip",
   "/products/crm-ops",
-  "/products/property-tools",
+  "/products/ai-ops",
+  "/products/aip",
+  "/products/ai-buyer-os",
+  "/products/ai-sme-solution",
+  "/products/ai-creator-studio",
   "/solutions/property",
   "/solutions/management",
+  "/solutions/content-production",
+  "/solutions/customer-engagement",
+  "/solutions/market-intelligence",
+  "/solutions/website-operations",
 ]);
 
 // Only these Wave A service documents have Simplified Chinese catalog entries.

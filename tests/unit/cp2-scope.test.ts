@@ -45,7 +45,7 @@ describe("scan overflow stays outside the hero", () => {
 });
 
 describe("protected Hans property-tools hero", () => {
-  const html = publishedMain("zh-hans", "products/property-tools");
+  const html = publishedMain("zh-hans", "products/ai-ops");
   const hero = html.slice(html.indexOf('class="hero-ctas"'), html.indexOf("</div>", html.indexOf('class="hero-ctas"')));
 
   // HELD: property-tools hero link requires a decision (Willy decision pending)
@@ -57,7 +57,7 @@ describe("protected Hans property-tools hero", () => {
   it("keeps the approved non-hero links and the privacy repair", () => {
     // 30 Nov 2026 selling-page rewrite (Willy): the AI Ops page no longer offers the GEO scan; any scan link stays on /zh-hans.
     expect(html).not.toContain('href="/en/scan"');
-    expect(html).toContain('href="/zh-hans/products"');
+    expect(html).toContain('href="/zh-hans/contact#book"');
     expect(publishedMain("zh-hans", "data-deletion")).toContain('href="/zh-hans/privacy"');
   });
 });

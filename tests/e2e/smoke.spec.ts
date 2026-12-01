@@ -28,7 +28,7 @@ async function navigationWorks(page: Page) {
     await expect(drawer).toBeHidden();
   } else {
     await expect(page.locator(".nav-desktop .nav-link").first()).toBeVisible();
-    await expect(page.locator(".nav-desktop .nav-link")).toHaveCount(5);
+    await expect(page.locator(".nav-desktop .nav-link")).toHaveCount(4);
   }
 }
 
