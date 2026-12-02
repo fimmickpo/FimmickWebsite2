@@ -248,12 +248,21 @@
 /* Scan widget: the long English button label wraps on narrow phones instead of widening the page. */
 :is(.v52-page, .v52-chrome) .scan-widget .btn{white-space:normal;max-width:100%;text-align:center}
 
-/* Steers 11–13: one product per row, feature cards, no concept treatment, 16px body. */
+/* Steers 11–13: feature rows stay one column. The twelve-product index is a grid. */
 .v52-products{overflow-x:hidden}
 .v52-products .container{max-width:1200px}
-:is(.v52-page) .v52-products .cards,
-:is(.v52-page) .v52-products .cards.c3,
+.v52-products > .sec:first-child{padding-top:calc(var(--s-7) + 32px)}
 :is(.v52-page) .v52-products .product-job-grid{grid-template-columns:1fr}
+@media (min-width:768px){:is(.v52-page) .v52-products .cards.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){
+  .v52-products > .sec:first-child{padding-top:calc(var(--s-8) + 32px)}
+  :is(.v52-page) .v52-products .cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){:is(.v52-page) .cards.sol-grid{grid-template-columns:1fr}}
+@media (min-width:901px){:is(.v52-page) .cards.sol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(.v52-page) .sol-grid .pcard{min-width:0}
+:is(.v52-page) .sol-grid .pcard h3{margin:0}
+:is(.v52-page) .sol-grid .pcard p{margin:0}
 .v52-products .pcard,.v52-products .pcard-concept,.v52-products .pcard-hub{background:#fff;border:1px solid var(--c-line);border-style:solid;padding:24px 32px}
 .v52-products .pcard p,.v52-products .who-ghead,.v52-products .pcard .dd-icon{font-size:16px;line-height:1.6;color:#2A2A29}
 .v52-products .who-ghead{font-size:14px;line-height:1.5;font-weight:700}

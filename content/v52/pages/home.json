@@ -4451,6 +4451,87 @@
                 ]
               },
               {
+                "el": "div",
+                "cls": "hitl-layout",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
+                      "alt": "",
+                      "width": "1600",
+                      "height": "900",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "eyebrow",
+                        "c": [
+                          "审阅流程"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "由草稿到执行"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "hitl-flow",
+                        "c": [
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "01 AI 准备草稿"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "02 团队审阅"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "03 团队决定并执行"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-loop",
+                            "c": [
+                              "提出修订要求"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI 负责准备，决定权在您的团队。"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "faq": [
                   {
                     "q": "十二项产品要由哪一样开始？是否必须用整个 Platform？",
