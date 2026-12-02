@@ -1,0 +1,117 @@
+import { expect, test } from "@playwright/test";
+
+// Long-form runs (product, solution and solutions-hub pages from the 1 Dec 2026 content) and the
+// single-sheet pages (round 2). Layout: app/styles/v52-pages.css.
+
+const RUN = ".v52-page :is(.sec,.prod-sec)>.container:has(>h2~h2)";
+
+for (const path of ["/en/products/aip", "/zh-hant/products/geo", "/en/solutions", "/en/solutions/property"]) {
+  test(`${path}: each heading starts level with its content at 1440px, and headings never overlap`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
+    const rows = await page.locator(RUN).first().evaluate((run) => {
+      const out: { h2: DOMRect; next: DOMRect }[] = [];
+      for (const h2 of run.querySelectorAll(":scope>h2")) {
+        const next = h2.nextElementSibling;
+        if (next) out.push({ h2: h2.getBoundingClientRect().toJSON(), next: next.getBoundingClientRect().toJSON() });
+      }
+      return out;
+    });
+    expect(rows.length).toBeGreaterThan(1);
+    for (const [i, { h2, next }] of rows.entries()) {
+      expect(Math.abs(h2.top - next.top), `heading ${i + 1} vs its content`).toBeLessThanOrEqual(2);
+      expect(h2.right, `heading ${i + 1} stays in the label column`).toBeLessThanOrEqual(next.left);
+      if (i > 0) expect(h2.top, `heading ${i + 1} below heading ${i}`).toBeGreaterThanOrEqual(rows[i - 1].h2.bottom);
+    }
+    // Scrolled: the headings are not sticky, so none can pile up over another.
+    await page.mouse.wheel(0, 1500);
+    const positions = await page.locator(`${RUN}>h2`).evaluateAll((hs) => hs.map((h) => getComputedStyle(h).position));
+    expect(positions.every((p) => p !== "sticky" && p !== "fixed")).toBe(true);
+  });
+}
+
+test("product pages number the steps and keep the run in one column on phones", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/en/products/aip");
+  const steps = page.locator(".v52-product .prod-sec>.container>.bul:nth-of-type(2)>li");
+  expect(await steps.count()).toBeGreaterThan(1);
+  expect(await steps.first().evaluate((li) => getComputedStyle(li, "::before").content)).toMatch(/counter|0?1/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+});
+
+test("hub product links read as product names, not paths", async ({ page }) => {
+  for (const path of ["/en/solutions", "/zh-hant/solutions"]) {
+    await page.goto(path);
+    const texts = await page.locator("main a[href*='/products/']").allInnerTexts();
+    expect(texts.length).toBeGreaterThan(0);
+    for (const t of texts) expect(t.trim()).not.toMatch(/^\//);
+  }
+});
+
+// Round 2 (single-sheet pages: about, contact, partners, seminars, scan, /cases/*).
+
+const SHEETS = ["/about", "/partners", "/scan", "/contact", "/seminars", "/cases/property", "/cases/food-and-beverage", "/cases/hospitality", "/cases/education"];
+
+for (const locale of ["zh-hant", "zh-hans"]) {
+  test(`${locale}: single-sheet headlines never start a line with punctuation or overflow`, async ({ page }) => {
+    for (const width of [320, 390, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of SHEETS) {
+        await page.goto(`/${locale}${path}`);
+        const { lines, overflow } = await page.locator("main h1").first().evaluate((h) => {
+          const rows = new Map<number, string>();
+          const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode() as Text | null; n; n = walker.nextNode() as Text | null) {
+            for (let i = 0; i < n.length; i++) {
+              const r = document.createRange();
+              r.setStart(n, i);
+              r.setEnd(n, i + 1);
+              const rect = r.getClientRects()[0];
+              if (rect) rows.set(Math.round(rect.top), (rows.get(Math.round(rect.top)) ?? "") + n.data[i]);
+            }
+          }
+          return { lines: [...rows.values()].map((s) => s.trim()).filter(Boolean), overflow: h.scrollWidth - h.clientWidth };
+        });
+        for (const line of lines) expect(line, `${locale}${path} at ${width}px: ${JSON.stringify(lines)}`).not.toMatch(/^[\p{P}\s]+$/u);
+        expect(overflow, `${locale}${path} at ${width}px`).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+}
+
+test("zh-Hans case pages print no Markdown asterisks and no empty headings", async ({ page }) => {
+  for (const path of ["/zh-hans/cases/property", "/zh-hans/scan"]) {
+    await page.goto(path);
+    await expect(page.locator("main")).not.toContainText("*");
+    const empty = await page.locator("main section").evaluateAll((secs) =>
+      secs.filter((s) => getComputedStyle(s).display !== "none" && s.querySelector("h2") && !(s.textContent ?? "").replace(s.querySelector("h2")!.textContent ?? "", "").trim()).length,
+    );
+    expect(empty).toBe(0);
+  }
+});
+
+test("zh-Hans scan keeps its Save PDF note inside the page, beside the result it describes", async ({ page }) => {
+  await page.goto("/zh-hans/scan");
+  const note = page.locator("main p", { hasText: "Save PDF" });
+  await expect(note).toHaveCount(1);
+  expect(await note.evaluate((p) => !!p.closest(".tess-body .container"))).toBe(true);
+});
+
+test("single-sheet sections set the heading beside its content at 1440px", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ["/en/about", "/en/cases/property", "/zh-hans/about"]) {
+    await page.goto(path);
+    const pairs = await page.locator("main section.prod-sec, main .tess-body>.sec+.sec").evaluateAll((secs) =>
+      secs
+        .filter((s) => getComputedStyle(s).display !== "none")
+        .map((s) => {
+          const h = (s.querySelector(":scope>h2") ?? s.querySelector(":scope>.container>.sec-head"))!;
+          const next = h.nextElementSibling;
+          return next ? { h: h.getBoundingClientRect().right, n: next.getBoundingClientRect().left } : null;
+        })
+        .filter(Boolean),
+    );
+    expect(pairs.length, path).toBeGreaterThan(1);
+    for (const p of pairs) expect(p!.h, path).toBeLessThanOrEqual(p!.n);
+  }
+});

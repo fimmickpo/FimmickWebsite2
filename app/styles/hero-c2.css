@@ -70,3 +70,10 @@
 .c2-hero[data-orb="v2"] .c2-scroll,.c2-hero[data-orb="v2"] .c2-ticks{display:none}
 }
 @media(prefers-reduced-motion:reduce){.c2-hero[data-orb="v2"] .c2-video{display:none!important}}
+/* Orb v2, desktop: the copy column is 26vw (374px at 1440), narrower than button + gap + scan link, so
+   "Scan your site for free" broke over two lines beside the button. The link now keeps one line and, when
+   the pair does not fit, drops under the button, above the disclaimer that qualifies it. */
+@media (min-width:901px){
+.c2-hero[data-orb="v2"] .c2-ctas{flex-wrap:wrap;row-gap:4px}
+.c2-hero[data-orb="v2"] .c2-scan{white-space:nowrap}
+}
