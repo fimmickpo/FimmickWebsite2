@@ -19,14 +19,15 @@ export function CaseDetail({ content, locale }: { content: CaseDetailContent; lo
             </div>
           </div>
         </section>
-        {content.sections.map((section, i) => (
+        {/* A heading with nothing under it (zh-Hans "所用产品及能力", "预约 20 分钟咨询") is not printed. */}
+        {content.sections.filter((section) => section.paragraphs.some((text) => text.trim())).map((section, i) => (
           <section className="sec" key={i}>
             <div className="container">
               <div className="sec-head">
                 <h2>{section.heading}</h2>
               </div>
               {section.paragraphs.map((text, j) => (
-                <p key={j}>{text}</p>
+                <TessParagraph key={j} text={text} />
               ))}
             </div>
           </section>
@@ -71,6 +72,22 @@ export function CaseDetail({ content, locale }: { content: CaseDetailContent; lo
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * The zh-Hans paragraphs carry their lead-in as Markdown emphasis ("*例子一：地产代理。* 前线代理…"), which
+ * printed the asterisks. The lead-in is set as <em>, as the en / zh-Hant "lead" is.
+ */
+function TessParagraph({ text }: { text: string }) {
+  const lead = /^(\s*)\*([^*]+)\*(.*)$/s.exec(text);
+  if (!lead) return <p>{text}</p>;
+  return (
+    <p>
+      {lead[1]}
+      <em>{lead[2]}</em>
+      {lead[3]}
+    </p>
   );
 }
 

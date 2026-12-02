@@ -464,3 +464,56 @@ img.motion-fallback{display:none}
 :is(.v52-page) section>.container:has(>h2+.infographic-frame+.faq){display:flex;flex-direction:column}
 :is(.v52-page) section>.container:has(>h2+.infographic-frame+.faq)>.infographic-frame{order:-1;margin-bottom:var(--s-8)}
 :is(.v52-page) section>.container:has(>h2+.infographic-frame+.faq)>h2+.infographic-frame+.faq{margin-top:var(--s-5)}
+
+/* Single-sheet pages (about, contact, partners, seminars, scan, the /cases records): a .sec-head hero,
+   then one nested section.prod-sec per heading. They set a 40 px headline over 16 px text in a 65ch
+   column with 60 % of the row empty, and browser-default round bullets. Round 2 review, 2 Dec 2026. */
+:is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1{font-size:clamp(40px,4.4vw,62px);line-height:1.06;letter-spacing:-.02em;max-width:18ch}
+:is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1)>p:not(.note){max-width:var(--reading-width);font-size:20px;line-height:32px;font-weight:300;color:var(--c-text)}
+:is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1)>.brandline-hero{padding-left:var(--s-3);border-left:4px solid var(--c-green);font-size:18px;line-height:28px;font-weight:700;color:var(--c-title)}
+:is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1)~p{max-width:var(--reading-width);font-size:17px;line-height:28px}
+:is(.v52-page) .sec>.container :is(>.bul,section.prod-sec>.bul){list-style:none;padding-left:0}
+:is(.v52-page) .sec>.container :is(>.bul,section.prod-sec>.bul)>li{position:relative;padding-left:22px}
+:is(.v52-page) .sec>.container :is(>.bul,section.prod-sec>.bul)>li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--c-green)}
+:is(.v52-page) .sec>.container section.prod-sec>h2{font-size:24px;line-height:32px;letter-spacing:-.01em}
+@media (min-width:1024px){
+  :is(.v52-page) .sec>.container section.prod-sec:has(>h2){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--s-7);align-items:start}
+  :is(.v52-page) .sec>.container section.prod-sec:has(>h2)>*{grid-column:2;min-width:0}
+  :is(.v52-page) .sec>.container section.prod-sec:has(>h2)>h2{grid-column:1;grid-row:span 40;margin:0;font-size:28px;line-height:36px}
+  :is(.v52-page) .sec>.container section.prod-sec:has(>h2)>h2+*{margin-top:0}
+}
+/* Chinese headlines keep whole words (keep-all, above), so a ch cap or a 62 px size leaves runs that
+   cannot break: "將 AI / 產品帶給您的客戶 / 。" on phones, and a 17-character clause runs past the column on
+   desktop. These headlines take the rule unified.css already uses for Chinese headings (normal CJK
+   breaking, strict line-break, so punctuation never starts a line), sized for phones and balanced from
+   700 px. */
+:lang(zh-Hant) :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1,
+:lang(zh-Hans) :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1{font-size:clamp(30px,8.4vw,40px);line-height:1.2;letter-spacing:0;max-width:none;word-break:normal;line-break:strict;overflow-wrap:anywhere}
+@media (min-width:700px){
+  :lang(zh-Hant) :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1,
+  :lang(zh-Hans) :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1{font-size:clamp(40px,3.6vw,52px);text-wrap:balance}
+}
+/* The zh-Hans versions of the same pages are built differently (.tess-body: the headline straight in the
+   first section, then one .sec per heading with its own .sec-head), so the rules above missed them.
+   Same treatment: headline and lead, a label column from 1024 px, sections closed up under a rule. */
+:lang(zh-Hans) .tess-body>.sec:first-child>.container>.scan-h1{font-size:clamp(30px,8.4vw,40px);line-height:1.2;letter-spacing:0;word-break:normal;line-break:strict;overflow-wrap:anywhere}
+@media (min-width:700px){:lang(zh-Hans) .tess-body>.sec:first-child>.container>.scan-h1{font-size:clamp(40px,3.6vw,52px);text-wrap:balance}}
+.tess-body>.sec:first-child>.container>.scan-h1+p{max-width:var(--reading-width);font-size:20px;line-height:34px;font-weight:300;color:var(--c-text);margin-top:var(--s-4)}
+.tess-body>.sec:has(+.sec){padding-bottom:0}
+.tess-body>.sec+.sec{padding-top:var(--s-6)}
+.tess-body>.sec+.sec>.container>.sec-head:first-child{padding-top:var(--s-5);border-top:1px solid var(--c-line)}
+.tess-body>.sec+.sec>.container>.sec-head:first-child h2{font-size:24px;line-height:32px}
+.tess-body>.sec>.container>.bul{list-style:none;padding-left:0}
+.tess-body>.sec>.container>.bul>li{position:relative;padding-left:22px}
+.tess-body>.sec>.container>.bul>li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;background:var(--c-green)}
+@media (min-width:1024px){
+  .tess-body>.sec+.sec>.container:has(>.sec-head:first-child){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--s-7);align-items:start}
+  .tess-body>.sec+.sec>.container:has(>.sec-head:first-child)>*{grid-column:2;min-width:0}
+  .tess-body>.sec+.sec>.container:has(>.sec-head:first-child)>.sec-head:first-child{grid-column:1;grid-row:span 40;margin:0}
+  .tess-body>.sec+.sec>.container:has(>.sec-head:first-child)>.sec-head:first-child+*{margin-top:0;padding-top:calc(var(--s-5) + 6px);border-top:1px solid var(--c-line)}
+  .tess-body>.sec+.sec>.container>.sec-head:first-child h2{font-size:28px;line-height:36px}
+}
+/* zh-Hans content trees with a heading and nothing under it (scan: 可见结果, 7. 常见问题) do not print it. */
+.tess-body>.sec:not(:first-child):has(>.container>.sec-head:only-child){display:none}
+/* Chinese has no true italic: a lead-in set as <em> (case pages) is bold, not a synthesised slant. */
+:lang(zh-Hant) :is(.v52-page) :is(.prod-sec,.tess-body) em,:lang(zh-Hans) :is(.v52-page) :is(.prod-sec,.tess-body) em{font-style:normal;font-weight:700;color:var(--c-title)}

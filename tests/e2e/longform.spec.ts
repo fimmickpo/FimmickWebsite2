@@ -77,3 +77,71 @@ test("hub product links read as product names, not paths", async ({ page }) => {
     for (const t of texts) expect(t.trim()).not.toMatch(/^\//);
   }
 });
+
+// Round 2 (single-sheet pages: about, contact, partners, seminars, scan, /cases/*).
+
+const SHEETS = ["/about", "/partners", "/scan", "/contact", "/seminars", "/cases/property", "/cases/food-and-beverage", "/cases/hospitality", "/cases/education"];
+
+for (const locale of ["zh-hant", "zh-hans"]) {
+  test(`${locale}: single-sheet headlines never start a line with punctuation or overflow`, async ({ page }) => {
+    for (const width of [320, 390, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of SHEETS) {
+        await page.goto(`/${locale}${path}`);
+        const { lines, overflow } = await page.locator("main h1").first().evaluate((h) => {
+          const rows = new Map<number, string>();
+          const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode() as Text | null; n; n = walker.nextNode() as Text | null) {
+            for (let i = 0; i < n.length; i++) {
+              const r = document.createRange();
+              r.setStart(n, i);
+              r.setEnd(n, i + 1);
+              const rect = r.getClientRects()[0];
+              if (rect) rows.set(Math.round(rect.top), (rows.get(Math.round(rect.top)) ?? "") + n.data[i]);
+            }
+          }
+          return { lines: [...rows.values()].map((s) => s.trim()).filter(Boolean), overflow: h.scrollWidth - h.clientWidth };
+        });
+        for (const line of lines) expect(line, `${locale}${path} at ${width}px: ${JSON.stringify(lines)}`).not.toMatch(/^[\p{P}\s]+$/u);
+        expect(overflow, `${locale}${path} at ${width}px`).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+}
+
+test("zh-Hans case pages print no Markdown asterisks and no empty headings", async ({ page }) => {
+  for (const path of ["/zh-hans/cases/property", "/zh-hans/scan"]) {
+    await page.goto(path);
+    await expect(page.locator("main")).not.toContainText("*");
+    const empty = await page.locator("main section").evaluateAll((secs) =>
+      secs.filter((s) => getComputedStyle(s).display !== "none" && s.querySelector("h2") && !(s.textContent ?? "").replace(s.querySelector("h2")!.textContent ?? "", "").trim()).length,
+    );
+    expect(empty).toBe(0);
+  }
+});
+
+test("zh-Hans scan keeps its Save PDF note inside the page, beside the result it describes", async ({ page }) => {
+  await page.goto("/zh-hans/scan");
+  const note = page.locator("main p", { hasText: "Save PDF" });
+  await expect(note).toHaveCount(1);
+  expect(await note.evaluate((p) => !!p.closest(".tess-body .container"))).toBe(true);
+});
+
+test("single-sheet sections set the heading beside its content at 1440px", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ["/en/about", "/en/cases/property", "/zh-hans/about"]) {
+    await page.goto(path);
+    const pairs = await page.locator("main section.prod-sec, main .tess-body>.sec+.sec").evaluateAll((secs) =>
+      secs
+        .filter((s) => getComputedStyle(s).display !== "none")
+        .map((s) => {
+          const h = (s.querySelector(":scope>h2") ?? s.querySelector(":scope>.container>.sec-head"))!;
+          const next = h.nextElementSibling;
+          return next ? { h: h.getBoundingClientRect().right, n: next.getBoundingClientRect().left } : null;
+        })
+        .filter(Boolean),
+    );
+    expect(pairs.length, path).toBeGreaterThan(1);
+    for (const p of pairs) expect(p!.h, path).toBeLessThanOrEqual(p!.n);
+  }
+});
