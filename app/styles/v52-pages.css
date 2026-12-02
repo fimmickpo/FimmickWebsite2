@@ -12,15 +12,15 @@
 :is(.v52-page, .v52-chrome) .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--c-text)}
 :is(.v52-page, .v52-chrome) .eyebrow::before{content:"";width:4px;height:18px;background:var(--c-green);border-radius:2px}
 :is(.v52-page, .v52-chrome) .sec-head{max-width:720px;margin-bottom:var(--s-6)}
-:is(.v52-page, .v52-chrome) .sec-head h2{font-size:28px;line-height:36px;font-weight:900;margin-top:var(--s-2)}
+:is(.v52-page, .v52-chrome) .sec-head h2{font-size:var(--fs-title);line-height:var(--lh-title);letter-spacing:-.015em;font-weight:900;margin-top:var(--s-2)}
 :is(.v52-page, .v52-chrome) .sec-head p{margin-top:var(--s-3);font-size:16px;line-height:26px;font-weight:300;color:var(--c-text)}
-@media (min-width:1024px){:is(.v52-page, .v52-chrome) .sec-head h2{font-size:40px;line-height:48px}:is(.v52-page, .v52-chrome) .sec-head p{font-size:18px;line-height:28px}:is(.v52-page, .v52-chrome) .sec-head{margin-bottom:var(--s-7)}}
+@media (min-width:1024px){:is(.v52-page, .v52-chrome) .sec-head p{font-size:18px;line-height:28px}:is(.v52-page, .v52-chrome) .sec-head{margin-bottom:var(--s-7)}}
 :is(.v52-page, .v52-chrome) .stripe{height:6px;background:linear-gradient(90deg,var(--c-g1) 0 16.6%,var(--c-g2) 0 33.3%,var(--c-g3) 0 50%,var(--c-g4) 0 66.6%,var(--c-g5) 0 83.3%,var(--c-g6) 0)}
 
 /* Hero */
 :is(.v52-page, .v52-chrome) .hero{padding:var(--s-7) 0 var(--s-8)}
 :is(.v52-page, .v52-chrome) .hero-grid{display:grid;gap:var(--s-6)}
-:is(.v52-page, .v52-chrome) .hero h1{font-size:36px;line-height:44px;font-weight:900;margin-top:var(--s-4);letter-spacing:-.01em}
+:is(.v52-page, .v52-chrome) .hero h1{font-size:var(--fs-display);line-height:var(--lh-display);font-weight:900;margin-top:var(--s-4);letter-spacing:var(--ls-display)}
 :is(.v52-page, .v52-chrome) .hero .lede{font-size:17px;line-height:28px;font-weight:300;margin-top:var(--s-4);max-width:560px}
 :is(.v52-page, .v52-chrome) .hero-ctas{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-5)}
 :is(.v52-page, .v52-chrome) .ph{background:var(--c-pink-50);border-radius:var(--r-lg);position:relative}
@@ -28,7 +28,6 @@
 @media (min-width:1024px){
   :is(.v52-page, .v52-chrome) .hero{padding:var(--s-9) 0}
   :is(.v52-page, .v52-chrome) .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:var(--s-8)}
-  :is(.v52-page, .v52-chrome) .hero h1{font-size:60px;line-height:68px}
   :is(.v52-page, .v52-chrome) .hero .lede{font-size:20px;line-height:32px}
   :is(.v52-page, .v52-chrome) .hero-ctas{flex-direction:row}
   :is(.v52-page, .v52-chrome) .hero-visual{aspect-ratio:1/1}
@@ -116,8 +115,7 @@
 :is(.v52-page, .v52-chrome) .form-foot{display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:center;margin-top:var(--s-6)}
 @media (max-width:699px){:is(.v52-page, .v52-chrome) .form-foot .btn{width:100%;white-space:normal}}
 :is(.v52-page, .v52-chrome) .pcard-top{align-items:flex-start}
-:is(.v52-page, .v52-chrome) .scan-h1{font-size:32px;line-height:40px;font-weight:900;margin-top:8px}
-@media (min-width:1024px){:is(.v52-page, .v52-chrome) .scan-h1{font-size:40px;line-height:48px}}
+:is(.v52-page, .v52-chrome) .scan-h1{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--ls-display);font-weight:900;margin-top:8px}
 :is(.v52-page, .v52-chrome) .case-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 :is(.v52-page, .v52-chrome) .ptag{display:inline-flex;align-items:center;min-height:24px;padding:2px 10px;border-radius:var(--r-pill);background:var(--c-surface);border:1px solid var(--c-line);font-size:12px;line-height:18px;font-weight:700;color:var(--c-text)}
 :is(.v52-page, .v52-chrome) .ptags{display:flex;flex-wrap:wrap;gap:6px}
@@ -341,8 +339,7 @@ img.motion-fallback{display:none}
 :is(.v52-page) .detail-wrap{max-width:var(--maxw);margin:0 auto;padding:var(--s-7) var(--gutter) var(--s-8)}
 @media (min-width:1024px){:is(.v52-page) .detail-wrap{padding-top:var(--s-8);padding-bottom:var(--s-9)}}
 :is(.v52-page) #service-body{max-width:760px;margin-top:var(--s-4)}
-:is(.v52-page) #service-body>h1{font-size:32px;line-height:40px;font-weight:900;letter-spacing:-.025em;margin:var(--s-5) 0 var(--s-4);max-width:22ch}
-@media (min-width:1024px){:is(.v52-page) #service-body>h1{font-size:40px;line-height:48px}}
+:is(.v52-page) #service-body>h1{font-size:var(--fs-display);line-height:var(--lh-display);font-weight:900;letter-spacing:var(--ls-display);margin:var(--s-5) 0 var(--s-4);max-width:18ch}
 :is(.v52-page) #service-body>h1+p{font-size:18px;line-height:28px;font-weight:300}
 :is(.v52-page) #service-body>p,
 :is(.v52-page) #service-body>ul{max-width:var(--reading-width);font-size:16px;line-height:26px}
@@ -448,7 +445,7 @@ img.motion-fallback{display:none}
 /* Single-sheet pages (about, contact, partners, seminars, scan, the /cases records): a .sec-head hero,
    then one nested section.prod-sec per heading. They set a 40 px headline over 16 px text in a 65ch
    column with 60 % of the row empty, and browser-default round bullets. Round 2 review, 2 Dec 2026. */
-:is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1{font-size:clamp(40px,4.4vw,62px);line-height:1.06;letter-spacing:-.02em;max-width:18ch}
+:is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1{max-width:18ch}
 :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1)>p:not(.note){max-width:var(--reading-width);font-size:20px;line-height:32px;font-weight:300;color:var(--c-text)}
 :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1)>.brandline-hero{padding-left:var(--s-3);border-left:4px solid var(--c-green);font-size:18px;line-height:28px;font-weight:700;color:var(--c-title)}
 :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1)~p{max-width:var(--reading-width);font-size:17px;line-height:28px}
@@ -468,16 +465,16 @@ img.motion-fallback{display:none}
    breaking, strict line-break, so punctuation never starts a line), sized for phones and balanced from
    700 px. */
 :lang(zh-Hant) :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1,
-:lang(zh-Hans) :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1{font-size:clamp(30px,8.4vw,40px);line-height:1.2;letter-spacing:0;max-width:none;word-break:normal;line-break:strict;overflow-wrap:anywhere}
+:lang(zh-Hans) :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1{max-width:none;word-break:normal;line-break:strict;overflow-wrap:anywhere}
 @media (min-width:700px){
   :lang(zh-Hant) :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1,
-  :lang(zh-Hans) :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1{font-size:clamp(40px,3.6vw,52px);text-wrap:balance}
+  :lang(zh-Hans) :is(.v52-page) .sec>.container>.sec-head:has(>.scan-h1) .scan-h1{text-wrap:balance}
 }
 /* The zh-Hans versions of the same pages are built differently (.tess-body: the headline straight in the
    first section, then one .sec per heading with its own .sec-head), so the rules above missed them.
    Same treatment: headline and lead, a label column from 1024 px, sections closed up under a rule. */
-:lang(zh-Hans) .tess-body>.sec:first-child>.container>.scan-h1{font-size:clamp(30px,8.4vw,40px);line-height:1.2;letter-spacing:0;word-break:normal;line-break:strict;overflow-wrap:anywhere}
-@media (min-width:700px){:lang(zh-Hans) .tess-body>.sec:first-child>.container>.scan-h1{font-size:clamp(40px,3.6vw,52px);text-wrap:balance}}
+:lang(zh-Hans) .tess-body>.sec:first-child>.container>.scan-h1{word-break:normal;line-break:strict;overflow-wrap:anywhere}
+@media (min-width:700px){:lang(zh-Hans) .tess-body>.sec:first-child>.container>.scan-h1{text-wrap:balance}}
 .tess-body>.sec:first-child>.container>.scan-h1+p{max-width:var(--reading-width);font-size:20px;line-height:34px;font-weight:300;color:var(--c-text);margin-top:var(--s-4)}
 .tess-body>.sec:has(+.sec){padding-bottom:0}
 .tess-body>.sec+.sec{padding-top:var(--s-6)}
@@ -497,3 +494,46 @@ img.motion-fallback{display:none}
 .tess-body>.sec:not(:first-child):has(>.container>.sec-head:only-child){display:none}
 /* Chinese has no true italic: a lead-in set as <em> (case pages) is bold, not a synthesised slant. */
 :lang(zh-Hant) :is(.v52-page) :is(.prod-sec,.tess-body) em,:lang(zh-Hans) :is(.v52-page) :is(.prod-sec,.tess-body) em{font-style:normal;font-weight:700;color:var(--c-title)}
+
+/* ── Design audit, 2 Dec 2026: one system across the templates ─────────────────────────────────────── */
+/* Standalone section titles ("Questions", the products catalogue) take the shared title size; long-form
+   runs keep their own label style (a more specific rule above). */
+:is(.v52-page) .sec>.container>h2{font-size:var(--fs-title);line-height:var(--lh-title);letter-spacing:-.015em;font-weight:900}
+:lang(zh-Hant) :is(.v52-page) .sec>.container>h2,:lang(zh-Hans) :is(.v52-page) .sec>.container>h2{letter-spacing:0}
+
+/* Solution pages: the product pages' split hero. Every solution hero repeats its name as the eyebrow and
+   the headline (18 of 18 pages), so the eyebrow is hidden; the name is the title, the promise the display line. */
+:is(.v52-page) .sec:first-child>.container:has(>.eyebrow+.scan-h1+h2+img.infographic){display:grid;row-gap:var(--s-4)}
+:is(.v52-page) .sec:first-child>.container:has(>.eyebrow+.scan-h1+h2+img.infographic)>.eyebrow{display:none}
+:is(.v52-page) .sec:first-child>.container:has(>.eyebrow+.scan-h1+h2+img.infographic)>.scan-h1{display:flex;align-items:center;gap:12px;margin:0;font-size:18px;line-height:1.35;letter-spacing:.01em;color:var(--c-magenta-700)}
+:is(.v52-page) .sec:first-child>.container:has(>.eyebrow+.scan-h1+h2+img.infographic)>.scan-h1::before{content:"";flex:none;width:24px;height:4px;background:var(--c-green)}
+:is(.v52-page) .sec:first-child>.container:has(>.eyebrow+.scan-h1+h2+img.infographic)>h2{margin:0;max-width:22ch;font-size:clamp(30px,1.1rem + 2.3vw,52px);line-height:1.1;letter-spacing:var(--ls-display);font-weight:900;color:var(--c-title)}
+:lang(zh-Hant) :is(.v52-page) .sec:first-child>.container:has(>.eyebrow+.scan-h1+h2+img.infographic)>h2,:lang(zh-Hans) :is(.v52-page) .sec:first-child>.container:has(>.eyebrow+.scan-h1+h2+img.infographic)>h2{max-width:none;word-break:normal;line-break:strict;overflow-wrap:anywhere;text-wrap:balance}
+:is(.v52-page) .sec:first-child>.container:has(>.eyebrow+.scan-h1+h2+img.infographic)>img.infographic{border-radius:var(--r-lg)}
+:is(.v52-page) .sec:first-child>.container:has(>.eyebrow+.scan-h1+h2+img.infographic)>p{max-width:34em;margin:0;font-size:20px;line-height:32px;font-weight:300;color:var(--c-text)}
+@media (min-width:1024px){
+  :is(.v52-page) .sec:first-child>.container:has(>.eyebrow+.scan-h1+h2+img.infographic){grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--s-7);align-content:center}
+  :is(.v52-page) .sec:first-child>.container:has(>.eyebrow+.scan-h1+h2+img.infographic)>*{grid-column:1}
+  :is(.v52-page) .sec:first-child>.container:has(>.eyebrow+.scan-h1+h2+img.infographic)>img.infographic{grid-column:2;grid-row:1 / span 4;align-self:center}
+}
+
+/* Service detail pages: the label column the other long-form pages use, from 1024 px. Before the first
+   section heading (scope note, headline, lead) and the closing panel run full width. */
+@media (min-width:1024px){
+  :is(.v52-page) #service-body:has(>h2~h2){max-width:none;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--s-7);align-items:start}
+  :is(.v52-page) #service-body:has(>h2~h2)>*{grid-column:1 / -1}
+  :is(.v52-page) #service-body:has(>h2~h2)>h2{grid-column:1;grid-row:span 40;margin:var(--s-7) 0 0}
+  :is(.v52-page) #service-body:has(>h2~h2)>h2~:not(h2):not(.service-cta){grid-column:2;max-width:var(--reading-width)}
+  :is(.v52-page) #service-body:has(>h2~h2)>h2+*{margin-top:var(--s-7);padding-top:calc(var(--s-5) + 4px);border-top:1px solid var(--c-line)}
+  :is(.v52-page) #service-body:has(>h2~h2)>h1+p{max-width:var(--reading-width)}
+}
+
+/* Entrance: cards and steps rise 24 px as they scroll into view. CSS only, transform only (text never
+   fades, so contrast never dips), and only where the browser supports scroll timelines and the visitor
+   has not asked for reduced motion. Nothing loops, nothing is scroll-jacked. */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    :is(.v52-page) :is(.pcard,.svc-card,.ccard,.job,#p-problem .bul>li,#p-how .step,#p-does .bul>li,.prod-group,figure.still-figure){animation:v52-rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+  }
+}
+@keyframes v52-rise{from{transform:translateY(24px)}to{transform:none}}
