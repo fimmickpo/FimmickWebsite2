@@ -86,7 +86,7 @@ export default async function MemberPage({ params }: SlugParams) {
               <p>
                 <Link className="text-link" href={href(locale, m.canonicalInternal)}>{en ? "Full platform explanation" : zh("完整平台介紹", locale)} →</Link>
                 {" · "}
-                <Link className="text-link" href={href(locale, "/products")}>{en ? "Five products" : zh("五個產品", locale)} →</Link>
+                <Link className="text-link" href={href(locale, "/products")}>{en ? "All products" : zh("所有產品", locale)} →</Link>
               </p>
             ) : null}
           </div>

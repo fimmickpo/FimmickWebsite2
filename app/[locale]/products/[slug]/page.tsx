@@ -2,6 +2,7 @@
 import "@/app/styles/v52-pages.css";
 import "@/app/styles/diagrams.css";
 import "@/app/styles/examples.css";
+import "@/app/styles/products.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";

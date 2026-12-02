@@ -1,0 +1,119 @@
+/* Products: the /products hub and the twelve product pages (redesign, 2 Dec 2026). Loaded only by those
+   two routes, so it adds nothing to any other page's CSS budget. Product page sections are matched by id
+   (p-who, p-problem, p-how, p-does, p-team, p-screens; tests/unit/product-longform-shape.test.ts). */
+
+/* ───────────────────────── Product page ───────────────────────── */
+.v52-product{--pp-band:#1d1d1c;--pp-ring:#C4007A}
+
+/* Hero: the copy beside the product's brand plate from 1024 px; stacked on phones. */
+.v52-product>.sec:first-child{padding:var(--s-7) 0 var(--s-8)}
+.v52-product>.sec:first-child>.container{display:grid;row-gap:var(--s-4)}
+.v52-product>.sec:first-child .scan-h1{font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.025em;margin:0;max-width:14ch}
+.v52-product>.sec:first-child .infographic{border-radius:var(--r-lg);margin:var(--s-2) 0}
+.v52-product>.sec:first-child .scan-h1~p{max-width:34em;margin:0;font-size:20px;line-height:32px;font-weight:300;color:var(--c-text)}
+.v52-product>.sec:first-child .scan-h1~p+p{padding-left:var(--s-3);border-left:4px solid var(--c-green);font-size:17px;line-height:26px;font-weight:700;color:var(--c-title)}
+.v52-product>.sec:first-child .ctas{margin-top:var(--s-3)}
+@media (min-width:1024px){
+  .v52-product>.sec:first-child{padding:var(--s-8) 0 var(--s-9)}
+  .v52-product>.sec:first-child>.container{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--s-8);align-content:center}
+  .v52-product>.sec:first-child>.container>*{grid-column:1}
+  .v52-product>.sec:first-child>.container>.infographic{grid-column:2;grid-row:1 / span 6;align-self:center;margin:0}
+}
+
+/* Shared section frame: a small labelled heading (green bar), generous rhythm. */
+.v52-product>.prod-sec{padding:var(--s-8) 0;border:0}
+@media (min-width:1024px){.v52-product>.prod-sec{padding:var(--s-9) 0}}
+.v52-product>.prod-sec>.container>h2{display:flex;align-items:center;gap:12px;margin:0 0 var(--s-5);font-size:13px;line-height:20px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted)}
+.v52-product>.prod-sec>.container>h2::before{content:"";flex:none;width:24px;height:4px;background:var(--c-green)}
+:lang(zh-Hant) .v52-product>.prod-sec>.container>h2,:lang(zh-Hans) .v52-product>.prod-sec>.container>h2{letter-spacing:.06em;font-size:14px}
+.v52-product .prod-sec .bul{list-style:none;padding:0;margin:0}
+
+/* Who it's for: one display sentence. */
+.v52-product #p-who{border-top:1px solid var(--c-line)}
+.v52-product #p-who p{max-width:24em;margin:0;font-size:clamp(24px,2.7vw,38px);line-height:1.3;font-weight:500;letter-spacing:-.01em;color:var(--c-title)}
+
+/* The problem it solves: problems as cards on a tinted band. */
+.v52-product #p-problem{background:var(--c-surface)}
+.v52-product #p-problem .bul{display:grid;gap:var(--s-4)}
+@media (min-width:768px){.v52-product #p-problem .bul{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+.v52-product #p-problem .bul>li{margin:0;padding:var(--s-6) var(--s-5);background:#fff;border-radius:var(--r-lg);border-top:4px solid var(--c-magenta-700);font-size:19px;line-height:1.45;font-weight:500;color:var(--c-title)}
+
+/* How it works: numbered steps — across the row from 1024 px, down a rail on phones. */
+.v52-product #p-how .steps{list-style:none;padding:0;margin:0;counter-reset:pstep;display:grid;gap:var(--s-6)}
+/* components.css draws every .steps > li as a bordered card; these steps are open, on a rail. */
+.v52-product #p-how .step{position:relative;counter-increment:pstep;margin:0;padding:0 0 0 72px;border:0;border-radius:0;background:none;font-size:16px;line-height:1.6;color:var(--c-text)}
+.v52-product #p-how .step::before{content:counter(pstep,decimal-leading-zero);position:absolute;left:0;top:0;display:grid;place-items:center;width:48px;height:48px;border:2px solid var(--pp-ring);border-radius:50%;font-size:15px;font-weight:900;color:var(--pp-ring);background:#fff}
+.v52-product #p-how .step:not(:last-child)::after{content:"";position:absolute;left:23px;top:56px;bottom:calc(-1 * var(--s-6) + 8px);width:2px;background:var(--c-line)}
+.v52-product #p-how .step strong{display:block;margin:10px 0 var(--s-2);font-size:21px;line-height:1.3;font-weight:900;color:var(--c-title)}
+@media (min-width:1024px){
+  .v52-product #p-how .steps{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--s-6)}
+  .v52-product #p-how .step{padding:72px 0 0}
+  .v52-product #p-how .step:not(:last-child)::after{left:60px;right:calc(-1 * var(--s-6) + 12px);top:23px;bottom:auto;width:auto;height:2px}
+  .v52-product #p-how .step strong{margin-top:0}
+}
+
+/* What it does: a two-column list with check marks. */
+.v52-product #p-does{border-top:1px solid var(--c-line)}
+.v52-product #p-does .bul{display:grid;column-gap:var(--s-7)}
+@media (min-width:768px){.v52-product #p-does .bul{grid-template-columns:1fr 1fr}}
+.v52-product #p-does .bul>li{position:relative;margin:0;padding:var(--s-4) 0 var(--s-4) 44px;border-bottom:1px solid var(--c-line);font-size:18px;line-height:1.45;font-weight:500;color:var(--c-title)}
+.v52-product #p-does .bul>li::before{content:"";position:absolute;left:0;top:calc(var(--s-4) + 1px);width:26px;height:26px;border-radius:50%;background:var(--c-green-50)}
+.v52-product #p-does .bul>li::after{content:"";position:absolute;left:9px;top:calc(var(--s-4) + 7px);width:7px;height:12px;border:solid #4f7d1f;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+
+/* What stays with your team: the brand promise, set as a dark panel. */
+.v52-product #p-team{padding-top:0;padding-bottom:var(--s-9)}
+.v52-product #p-team>.container{background:var(--pp-band);color:#fff;border-radius:24px;padding:var(--s-7) var(--s-5)}
+.v52-product #p-team>.container>h2{color:#fff;font-size:clamp(24px,2.4vw,32px);line-height:1.2;letter-spacing:-.01em;text-transform:none;font-weight:900}
+.v52-product #p-team>.container>h2::before{width:8px;height:32px;border-radius:2px}
+.v52-product #p-team .bul{display:grid;gap:var(--s-3)}
+.v52-product #p-team .bul>li{position:relative;margin:0;padding-left:28px;font-size:18px;line-height:1.55;color:#ececea}
+.v52-product #p-team .bul>li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;background:var(--c-green)}
+@media (min-width:1024px){
+  .v52-product #p-team>.container{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:var(--s-8);padding:var(--s-8)}
+  .v52-product #p-team>.container>h2{margin:0;align-self:start;align-items:flex-start}
+}
+
+/* Screens: the captured screens as framed plates. */
+.v52-product #p-screens{background:var(--c-surface)}
+.v52-product #p-screens>.container{display:grid;gap:var(--s-6);align-items:start}
+@media (min-width:1024px){.v52-product #p-screens>.container:has(>.still-figure+.still-figure){grid-template-columns:1fr 1fr}}
+.v52-product #p-screens .still-figure{margin:0}
+.v52-product #p-screens img.still{border-radius:12px;border:1px solid var(--c-line);box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.08);background:#fff}
+.v52-product #p-screens figcaption{margin-top:var(--s-3);font-size:14px;line-height:1.5;color:var(--c-muted)}
+.v52-product #p-screens>.container>img.still{max-height:720px;object-fit:cover;object-position:top}
+
+/* ───────────────────────── /products hub ───────────────────────── */
+.v52-products>.sec:first-child .scan-h1{font-size:clamp(40px,5vw,76px);line-height:1.02;letter-spacing:-.025em;max-width:17ch;margin-top:var(--s-3)}
+.v52-products>.sec:first-child .scan-h1+p{max-width:36em;margin-top:var(--s-5);font-size:20px;line-height:32px;font-weight:300;color:var(--c-text)}
+:lang(zh-Hant) .v52-products>.sec:first-child .scan-h1,:lang(zh-Hans) .v52-products>.sec:first-child .scan-h1{font-size:clamp(32px,4vw,56px);line-height:1.2;letter-spacing:0;max-width:none;text-wrap:balance}
+.v52-products>.sec:first-child .ptags{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-6)}
+.v52-products>.sec:first-child a.ptag{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-4);border:1px solid var(--c-line);border-radius:999px;background:#fff;font-size:15px;font-weight:700;color:var(--c-title);text-decoration:none;transition:border-color .15s,color .15s}
+.v52-products>.sec:first-child a.ptag:hover,.v52-products>.sec:first-child a.ptag:focus-visible{border-color:var(--c-magenta-700);color:var(--c-magenta-700)}
+
+/* The catalogue: six job groups, each numbered, its name beside its cards from 1024 px. */
+.v52-products .container:has(>.prod-group){counter-reset:pgroup}
+.v52-products .container:has(>.prod-group)>h2{font-size:clamp(28px,3vw,40px);line-height:1.15;letter-spacing:-.015em;margin-bottom:var(--s-4)}
+.v52-products .prod-group{counter-increment:pgroup;margin:0;padding:var(--s-6) 0 var(--s-7);border-top:1px solid var(--c-line);scroll-margin-top:96px}
+.v52-products .prod-group>h3{display:flex;align-items:baseline;gap:var(--s-3);margin:0 0 var(--s-5);font-size:24px;line-height:1.25;font-weight:900;color:var(--c-title)}
+.v52-products .prod-group>h3::before{content:counter(pgroup,decimal-leading-zero);font-size:14px;font-weight:900;color:var(--c-magenta-700);letter-spacing:.04em}
+.v52-products .prod-group>.cards.c3{display:grid;gap:var(--s-4);grid-template-columns:1fr;margin:0}
+@media (min-width:700px){.v52-products .prod-group>.cards.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){
+  .v52-products .prod-group{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:var(--s-7);align-items:start}
+  .v52-products .prod-group>h3{position:sticky;top:112px;flex-direction:column;gap:var(--s-2);margin:0}
+  .v52-products .prod-group>.cards.c3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+}
+/* Cards: emblem, name, the promise (the menu's benefit line), the description; the whole card is the link. */
+.v52-products .prod-group .pcard{position:relative;display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-5);border:1px solid var(--c-line);border-radius:var(--r-lg);background:#fff;transition:border-color .15s,box-shadow .15s}
+.v52-products .prod-group .pcard:hover{border-color:var(--c-magenta-700);box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.v52-products .prod-group .pcard:focus-within{border-color:var(--c-magenta-700);outline:3px solid var(--c-magenta-700);outline-offset:3px}
+.v52-products .prod-group .pcard img.infographic{width:64px;height:64px;border-radius:14px;margin-bottom:var(--s-2)}
+.v52-products .prod-group .pcard h3{margin:0;font-size:20px;line-height:1.3;font-weight:900}
+.v52-products .prod-group .pcard .card-title{display:inline;min-height:0;color:var(--c-title);text-decoration:none}
+.v52-products .prod-group .pcard .card-title:focus-visible{outline:none}
+.v52-products .prod-group .pcard .card-title::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.v52-products .prod-group .pcard .svc-name{margin:0;font-size:16px;line-height:1.45;font-weight:700;color:var(--c-magenta-700);flex:none}
+.v52-products .prod-group .pcard .svc-desc{margin:0;font-size:15px;line-height:1.6;font-weight:300;color:var(--c-text);flex:1}
+.v52-products .prod-group .pcard::after{content:"\2192";align-self:flex-end;margin-top:var(--s-2);font-size:20px;line-height:1;color:var(--c-muted);transition:transform .2s ease,color .2s ease}
+.v52-products .prod-group .pcard:hover::after{transform:translateX(4px);color:var(--c-magenta-700)}
+@media (prefers-reduced-motion:reduce){.v52-products .prod-group .pcard,.v52-products .prod-group .pcard::after{transition:none}}

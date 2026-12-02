@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 
 const RUN = ".v52-page :is(.sec,.prod-sec)>.container:has(>h2~h2)";
 
-for (const path of ["/en/products/aip", "/zh-hant/products/geo", "/en/solutions", "/en/solutions/property"]) {
+for (const path of ["/en/solutions", "/en/solutions/property", "/zh-hant/solutions"]) {
   test(`${path}: each heading starts level with its content at 1440px, and headings never overlap`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
@@ -30,13 +30,50 @@ for (const path of ["/en/products/aip", "/zh-hant/products/geo", "/en/solutions"
   });
 }
 
-test("product pages number the steps and keep the run in one column on phones", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/en/products/aip");
-  const steps = page.locator(".v52-product .prod-sec>.container>.bul:nth-of-type(2)>li");
-  expect(await steps.count()).toBeGreaterThan(1);
-  expect(await steps.first().evaluate((li) => getComputedStyle(li, "::before").content)).toMatch(/counter|0?1/);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+// Products redesign (2 Dec 2026, app/styles/products.css).
+for (const path of ["/en/products/aip", "/zh-hant/products/geo", "/zh-hans/products/ad-copilot"]) {
+  test(`${path}: numbered steps run across the row at 1440px and down a rail on phones`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
+    const steps = page.locator("#p-how .step");
+    const n = await steps.count();
+    expect(n).toBeGreaterThan(1);
+    const boxes = await steps.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+    for (let i = 1; i < n; i++) {
+      expect(Math.abs(boxes[i].top - boxes[0].top), `step ${i + 1} on the first step's row`).toBeLessThanOrEqual(1);
+      expect(boxes[i].left).toBeGreaterThan(boxes[i - 1].right - 1);
+    }
+    expect(await steps.first().evaluate((li) => getComputedStyle(li).borderTopWidth)).toBe("0px");
+    expect(await steps.first().evaluate((li) => getComputedStyle(li, "::before").content)).toMatch(/counter|0?1/);
+    // hero: the copy beside the brand plate
+    const h1 = await page.locator("main h1").boundingBox();
+    const plate = await page.locator("main > div > section:first-child img.infographic").boundingBox();
+    expect(plate!.x).toBeGreaterThan(h1!.x + h1!.width - 1);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    const stacked = await page.locator("#p-how .step").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+    for (let i = 1; i < stacked.length; i++) expect(stacked[i]).toBeGreaterThan(stacked[i - 1]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+  });
+}
+
+test("the products hub groups the twelve products by job, with a working jump index", async ({ page }) => {
+  for (const locale of ["en", "zh-hant", "zh-hans"]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/${locale}/products`);
+    await expect(page.locator(".prod-group")).toHaveCount(6);
+    await expect(page.locator(".prod-group .pcard")).toHaveCount(12);
+    await expect(page.locator(".prod-group .pcard .svc-name")).toHaveCount(12);
+    const jumps = page.locator("main .ptags a.ptag");
+    await expect(jumps).toHaveCount(6);
+    for (const a of await jumps.all()) await expect(page.locator((await a.getAttribute("href"))!)).toHaveCount(1);
+    // each card is one link (the whole card is its hit area)
+    const card = page.locator(".prod-group .pcard").first();
+    await card.scrollIntoViewIfNeeded();
+    const box = (await card.boundingBox())!;
+    await page.mouse.click(box.x + box.width - 12, box.y + box.height - 12);
+    await expect(page).toHaveURL(/\/products\/geo$/);
+  }
 });
 
 test("hub product links read as product names, not paths", async ({ page }) => {

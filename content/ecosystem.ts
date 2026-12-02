@@ -23,7 +23,7 @@ export const members: EcosystemMember[] = [
     relationship: { en: "Built and operated by FIMMICK.", zh: "由 FIMMICK 建立及營運。" },
     audience: { en: "Business teams in marketing, content, customer follow-up and website operations.", zh: "市場推廣、內容、客戶跟進及網站營運的業務團隊。" },
     need: { en: "Teams want AI to do real, reviewable work — connected to their data, tools and approvals — rather than another standalone tool.", zh: "團隊希望 AI 能完成真正、可審閱的工作，並連接其資料、工具及批核流程，而不是多一個獨立工具。" },
-    offers: { en: ["Four platform layers: data, tasks, approvals, records", "Five named products across four business jobs", "Configuration and managed support"], zh: ["四個平台層：資料、任務、批核、記錄", "涵蓋四項業務工作的五個產品", "配置及託管支援"] },
+    offers: { en: ["Four platform layers: data, tasks, approvals, records", "Twelve products, grouped by the job they do", "Configuration and managed support"], zh: ["四個平台層：資料、任務、批核、記錄", "十二項產品，按工作分組", "配置及託管支援"] },
     scope: { en: "The full product and platform specification lives on the Platform and Products pages; this entry explains its place in the ecosystem.", zh: "完整的產品及平台說明見「平台」及「產品」頁面；此處說明其在生態系統中的角色。" },
     activity: { en: ["Powers the sample workflows shown on this site", "Grew out of FIMMICK’s own delivery work"], zh: ["支援本網站展示的示例流程", "源自 FIMMICK 自身的交付工作"] },
     why: { en: "It turns years of campaign, content and customer operations experience into repeatable workflows.", zh: "把多年宣傳、內容及顧客營運經驗，轉化為可重複運作的流程。" },

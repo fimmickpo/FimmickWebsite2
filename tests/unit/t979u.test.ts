@@ -86,8 +86,11 @@ describe("t979u product names, order and groups", () => {
 
     it(`${locale}: /products overview uses the same groups and order`, () => {
       const main = publishedMain(locale, "products");
-      const names = [...main.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
+      // 2 Dec 2026 (approved content fixes, products redesign): the cards sit under the menu's own groups.
+      const names = [...main.matchAll(/<article class="pcard"[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
       expect(names).toEqual(MENU_ORDER);
+      const groups = [...main.matchAll(/<div class="prod-group"[^>]*><h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
+      expect(groups).toEqual(GROUPS[locale]);
       for (const slug of ["geo", "content-studio", "ai-ops", "ai-buyer-os", "ai-sme-solution", "ai-creator-studio"]) {
         expect(main).toContain(`/${locale}/products/${slug}`);
       }
@@ -102,7 +105,7 @@ describe("t979u product names, order and groups", () => {
       // 11/13 decision: neither cards nor menu display status pills.
       const menu = [...desktop.matchAll(/class="dd-title" lang="en">([^<]+)</g)].map((m) => plain(m[1]));
       const main = publishedMain(locale, "products");
-      const cards = [...main.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
+      const cards = [...main.matchAll(/<article class="pcard"[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
       expect(menu).toEqual(MENU_ORDER);
       // deck-v2 WEB-CARD-NAME-products n=102–104.
       expect(cards).toEqual(MENU_ORDER);
@@ -118,8 +121,9 @@ describe("t979u product names, order and groups", () => {
     const card = publishedMain("en", "products");
     expect(card).toContain("Analyse Google Ads performance in one conversation-based workspace; optimisation proposals go ahead only after a person confirms them.");
     const page = publishedMain("en", "products/ad-copilot");
-    expect(page).toContain("Meta Ads is read-only analysis only");
-    expect(page).toContain("does not raise proposals for Meta Ads");
+    // 2 Dec 2026 approved rewrite: the same boundary, in the page's "What stays with your team" list.
+    expect(page).toContain("Meta Ads is analysis only: no proposals and no account changes.");
+    expect(page).toContain("verification mode");
   });
 
   it("zh-Hans footer carries the tagline and brand line the zh-Hans home hero publishes", () => {

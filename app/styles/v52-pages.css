@@ -444,31 +444,6 @@ img.motion-fallback{display:none}
   :is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>h2:first-child+h3{margin-top:0}
 }
 
-/* Product pages (12 products x 3 locales share one order: who it is for, pain points, how it works,
-   capabilities, boundaries; tests/unit/product-longform-shape.test.ts holds it). */
-.v52-product>.sec:first-child{padding-bottom:var(--s-7)}
-.v52-product>.sec:first-child .scan-h1{font-size:clamp(40px,5.2vw,68px);line-height:1.04;letter-spacing:-.02em;max-width:14ch;margin-top:var(--s-3)}
-.v52-product>.sec:first-child .scan-h1~p{max-width:var(--reading-width);font-size:20px;line-height:32px;font-weight:300;color:var(--c-text);margin-top:var(--s-4)}
-.v52-product>.sec:first-child .scan-h1~p+p{margin-top:var(--s-3);padding-left:var(--s-3);border-left:4px solid var(--c-green);font-size:18px;line-height:28px;font-weight:700;color:var(--c-title)}
-.v52-product>.sec:first-child .ctas{margin-top:var(--s-6)}
-.v52-product>.prod-sec{padding:var(--s-8) 0;border-top:1px solid var(--c-line)}
-.v52-product .prod-sec>.container>h2:first-child+p{font-size:20px;line-height:32px;font-weight:400;color:var(--c-title)}
-/* How it works: numbered steps. */
-.v52-product .prod-sec>.container>.bul:nth-of-type(2){counter-reset:step}
-.v52-product .prod-sec>.container>.bul:nth-of-type(2)>li{counter-increment:step;padding:var(--s-4) 0 var(--s-4) 64px;margin:0;border-bottom:1px solid var(--c-line)}
-.v52-product .prod-sec>.container>.bul:nth-of-type(2)>li:first-child{padding-top:0}
-.v52-product .prod-sec>.container>.bul:nth-of-type(2)>li::before{content:counter(step,decimal-leading-zero);width:auto;height:auto;background:none;top:var(--s-4);font-size:24px;line-height:28px;font-weight:900;color:var(--c-magenta-700)}
-.v52-product .prod-sec>.container>.bul:nth-of-type(2)>li:first-child::before{top:0}
-.v52-product .prod-sec>.container>.bul:nth-of-type(2)>li:last-child{border-bottom:0}
-/* Capabilities: a two-column set of tiles from 700 px. */
-.v52-product .prod-sec>.container>.bul:nth-of-type(3){display:grid;gap:var(--s-3);max-width:none}
-.v52-product .prod-sec>.container>.bul:nth-of-type(3)>li{margin:0;padding:var(--s-4) var(--s-5) var(--s-4) calc(var(--s-5) + 18px);background:var(--c-surface);border-radius:var(--r-md);font-weight:400}
-.v52-product .prod-sec>.container>.bul:nth-of-type(3)>li::before{left:var(--s-5);top:calc(var(--s-4) + .62em)}
-@media (min-width:700px){.v52-product .prod-sec>.container>.bul:nth-of-type(3){grid-template-columns:1fr 1fr}}
-/* Boundaries: the fine print, set quieter than the selling content above it. */
-.v52-product .prod-sec>.container>.bul:nth-of-type(4){font-size:15px;line-height:24px;color:var(--c-muted)}
-.v52-product .prod-sec>.container>.bul:nth-of-type(4)>li::before{background:var(--c-muted);width:6px;height:6px}
-
 
 /* Single-sheet pages (about, contact, partners, seminars, scan, the /cases records): a .sec-head hero,
    then one nested section.prod-sec per heading. They set a 40 px headline over 16 px text in a 65ch
