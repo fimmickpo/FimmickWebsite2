@@ -85,7 +85,7 @@ export default async function PlatformPage({ params }: LocaleParams) {
       </section>
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow={en ? "What runs on the platform" : zh("平台上運作的工作", locale)} title={en ? "What runs on the platform" : zh("在平台上運作的工作", locale)} />
+          <SectionHead eyebrow={en ? "What runs on the platform" : zh("平台上運作的工作", locale)} title={en ? "Each business job, and the products behind it" : zh("每項業務工作，以及背後的產品", locale)} />
           <EditorialList
             rows={solutions.map((s) => ({
               id: s.id,
