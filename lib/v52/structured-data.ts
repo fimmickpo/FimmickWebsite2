@@ -49,12 +49,13 @@ export function faqJsonLdFromItems(locale: Locale, path: string, items: { questi
 
 /** Catalog ids that describe something FIMMICK provides. */
 export function isServicePage(id: string) {
-  return /^(products|services)\/[^/]+$/.test(id) || id === "ai-transformation" || id === "scan";
+  return /^(products|services|solutions)\/[^/]+$/.test(id) || id === "ai-transformation" || id === "scan";
 }
 
 const SERVICE_TYPE: Record<string, string> = {
   products: "AI product",
   services: "Specialist service",
+  solutions: "Solution",
   "ai-transformation": "AI transformation advisory",
   scan: "AI search readiness scan",
 };
@@ -78,5 +79,23 @@ export function serviceJsonLd(locale: Locale, id: string, path: string, title: s
     availableLanguage: ["en", "zh-Hant", "zh-Hans"],
     inLanguage: localeMeta[locale].htmlLang,
     ...(id === "scan" ? { isAccessibleForFree: true } : {}),
+  };
+}
+
+/** Product pages also name the official product as software. No price and no rating. */
+export function softwareApplicationJsonLd(locale: Locale, id: string, path: string, title: string, description: string) {
+  if (!/^products\/[^/]+$/.test(id)) return null;
+  const name = title.replace(/\s*[|｜—–-]\s*FIMMICK\s*$/, "").split(/\s+—\s+|——/)[0].trim();
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${localeUrl(locale, path)}#software`,
+    name,
+    description,
+    applicationCategory: "BusinessApplication",
+    brand: { "@type": "Brand", name: "FIMMICK" },
+    url: localeUrl(locale, path),
+    provider: { "@id": organizationId },
+    inLanguage: localeMeta[locale].htmlLang,
   };
 }

@@ -5,7 +5,7 @@ import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
 import { treeFaqItems } from "@/lib/v52/pages/tree";
-import { faqJsonLdFromItems, serviceJsonLd } from "@/lib/v52/structured-data";
+import { faqJsonLdFromItems, serviceJsonLd, softwareApplicationJsonLd } from "@/lib/v52/structured-data";
 import { hasV52ShareImage } from "@/lib/og-v52";
 import { V52PageBody, v52RenderedTree } from "@/components/v52/V52PageBody";
 
@@ -35,7 +35,7 @@ function v52Crumbs(locale: Locale, id: string, title: string) {
 export function v52Metadata(locale: Locale, id: string): Metadata {
   const doc = v52MetaDoc(locale, id);
   // Pages whose route draws its own share card (lib/og-v52.ts) leave og:image to that file.
-  const meta = pageMetadata({ locale, path: v52Route(id), title: doc.title, description: v52Description(doc), generatedImage: hasV52ShareImage(id) });
+  const meta = pageMetadata({ locale, path: v52Route(id), title: doc.title, description: v52Description(doc), generatedImage: hasV52ShareImage(id) || id === "home" || id === "scan" });
   if (id === "home") return { ...meta, title: { absolute: doc.title.length <= 65 ? doc.title : doc.title.slice(0, 64) + "…" } };
   return meta;
 }
@@ -51,6 +51,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const tree = v52RenderedTree(id, locale);
   const meta = v52MetaDoc(locale, id);
   const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);
+  const software = softwareApplicationJsonLd(locale, id, v52Route(id), meta.title, meta.description);
   const faq = tree ? faqJsonLdFromItems(locale, v52Route(id), treeFaqItems(tree)) : null;
   // A JSX preload is emitted twice on this Next/React SSR path: once as the
   // floated resource hint and again inside the layout head. preload() is the
@@ -71,6 +72,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
     <>
       {crumbs ? <JsonLd data={crumbs} /> : null}
       {service ? <JsonLd data={service} /> : null}
+      {software ? <JsonLd data={software} /> : null}
       {faq ? <JsonLd data={faq} /> : null}
       <V52PageBody id={id} locale={locale} />
     </>

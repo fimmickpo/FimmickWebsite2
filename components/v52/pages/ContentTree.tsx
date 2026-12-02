@@ -63,25 +63,5 @@ function renderNode(node: TreeNode, locale: Locale, slots: Slots, key: number): 
   if (node.style) props.style = styleObject(node.style);
   for (const [k, v] of Object.entries(node.attrs ?? {})) props[REACT_NAME[k] ?? k] = BOOLEAN.has(k) ? true : v;
   if (node.el === "a") props.href = node.book ? `/${locale}/contact#book` : node.href!;
-  if (node.el === "img" && node.cls?.split(" ").includes("infographic")) return infographic(props, locale, key);
   return createElement(node.el, props, ...(node.c ? renderNodes(node.c, locale, slots) : []));
-}
-
-const OPEN_DIAGRAM: Record<Locale, string> = { en: "Open the full-size diagram", "zh-hant": "查看完整圖表", "zh-hans": "查看完整图表" };
-
-/**
- * An infographic is a 1200-unit SVG whose body text is 20 units, so in a narrow column or on a phone it
- * renders at 6–8 px. It links to its own file (readable and zoomable at any size) and, while the frame
- * is too narrow to read, says so under the picture (a container query in v52-pages.css hides the line
- * once the frame is wide enough). The image keeps its alt text; the link's name is the alt plus the cue.
- */
-function infographic(props: Record<string, unknown>, locale: Locale, key: number): ReactNode {
-  const { key: _key, ...img } = props;
-  void _key;
-  return (
-    <a className="infographic-frame" href={String(img.src)} key={key}>
-      {createElement("img", { ...img, loading: "lazy", decoding: "async" })}
-      <span className="infographic-open">{OPEN_DIAGRAM[locale]}</span>
-    </a>
-  );
 }

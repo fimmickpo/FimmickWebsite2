@@ -48,16 +48,6 @@
                 ]
               },
               {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/products-12-overview-en.svg",
-                  "alt": "Twelve products",
-                  "width": "1200",
-                  "height": "1554"
-                }
-              },
-              {
                 "el": "div",
                 "cls": "cards c3",
                 "c": [
@@ -65,6 +55,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/01-geo-ai-seo.svg",
+                          "alt": "GEO / AI SEO",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -92,6 +93,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/02-ai-website.svg",
+                          "alt": "AI Website / AI eCommerce Site",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -117,6 +129,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/03-ai-content-studio.svg",
+                          "alt": "AI Content Studio",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -144,6 +167,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/04-ai-content-calendar.svg",
+                          "alt": "AI Content Calendar",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -169,6 +203,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/05-ai-ad-copilot.svg",
+                          "alt": "AI Ad Copilot",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -196,6 +241,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/06-ai-social-listening.svg",
+                          "alt": "AI Social Listening / Insight Discovery",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -221,6 +277,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/07-ai-crm.svg",
+                          "alt": "AI CRM",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -248,6 +315,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/08-ai-ops.svg",
+                          "alt": "AI Ops",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -273,6 +351,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/09-fimmick-ai-platform.svg",
+                          "alt": "FIMMICK AI Platform",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -300,6 +389,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/10-ai-buyer-os.svg",
+                          "alt": "AI Buyer OS",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -326,6 +426,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/11-ai-sme-solution.svg",
+                          "alt": "AI SME Solution",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -351,6 +462,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/12-ai-creator-studio.svg",
+                          "alt": "AI Creator Studio",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -551,52 +673,93 @@
                 ]
               },
               {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/products-12-overview-zh-hant.svg",
-                  "alt": "十二項產品",
-                  "width": "1200",
-                  "height": "1494"
-                }
-              },
-              {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "由人決定",
-                "attrs": {
-                  "poster": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
+                "el": "div",
+                "cls": "hitl-layout",
                 "c": [
                   {
-                    "el": "source",
+                    "el": "img",
+                    "cls": "infographic",
                     "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.webm",
-                      "type": "video/webm"
+                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
+                      "alt": "",
+                      "width": "1600",
+                      "height": "900",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
                     }
                   },
                   {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.mp4",
-                      "type": "video/mp4"
-                    }
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "eyebrow",
+                        "c": [
+                          "審閱流程"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "由草稿到執行"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "hitl-flow",
+                        "c": [
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "01 AI 準備草稿"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "02 團隊審閱"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "03 團隊決定並執行"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-loop",
+                            "c": [
+                              "提出修訂要求"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI 負責準備，決定權在您的團隊。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "disclaimer",
+                        "c": [
+                          "批准一項建議，並不代表該建議已在外部渠道執行。"
+                        ]
+                      }
+                    ],
+                    "cls": "lead"
                   }
                 ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "alt": "由人決定",
-                  "width": "1920",
-                  "height": "1080"
-                }
               },
               {
                 "el": "div",
@@ -606,6 +769,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/01-geo-ai-seo.svg",
+                          "alt": "GEO / AI SEO",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -633,6 +807,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/02-ai-website.svg",
+                          "alt": "AI Website / AI eCommerce Site",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -658,6 +843,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/03-ai-content-studio.svg",
+                          "alt": "AI Content Studio",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -685,6 +881,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/04-ai-content-calendar.svg",
+                          "alt": "AI Content Calendar",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -710,6 +917,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/05-ai-ad-copilot.svg",
+                          "alt": "AI Ad Copilot",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -737,6 +955,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/06-ai-social-listening.svg",
+                          "alt": "AI Social Listening / Insight Discovery",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -762,6 +991,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/07-ai-crm.svg",
+                          "alt": "AI CRM",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -796,6 +1036,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/08-ai-ops.svg",
+                          "alt": "AI Ops",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -821,6 +1072,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/09-fimmick-ai-platform.svg",
+                          "alt": "FIMMICK AI Platform",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -848,6 +1110,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/10-ai-buyer-os.svg",
+                          "alt": "AI Buyer OS",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -874,6 +1147,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/11-ai-sme-solution.svg",
+                          "alt": "AI SME Solution",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -899,6 +1183,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/12-ai-creator-studio.svg",
+                          "alt": "AI Creator Studio",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1100,12 +1395,105 @@
               },
               {
                 "el": "div",
+                "cls": "hitl-layout",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
+                      "alt": "",
+                      "width": "1600",
+                      "height": "900",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "eyebrow",
+                        "c": [
+                          "审阅流程"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "由草稿到执行"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "hitl-flow",
+                        "c": [
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "01 AI 准备草稿"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "02 团队审阅"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "03 团队决定并执行"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-loop",
+                            "c": [
+                              "提出修订要求"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI 负责准备，决定权在您的团队。"
+                        ]
+                      }
+                    ],
+                    "cls": "lead"
+                  }
+                ]
+              },
+              {
+                "el": "div",
                 "cls": "cards c3",
                 "c": [
                   {
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/01-geo-ai-seo.svg",
+                          "alt": "GEO / AI SEO",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1133,6 +1521,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/02-ai-website.svg",
+                          "alt": "AI Website / AI eCommerce Site",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -1158,6 +1557,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/03-ai-content-studio.svg",
+                          "alt": "AI Content Studio",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1185,6 +1595,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/04-ai-content-calendar.svg",
+                          "alt": "AI Content Calendar",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -1210,6 +1631,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/05-ai-ad-copilot.svg",
+                          "alt": "AI Ad Copilot",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1237,6 +1669,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/06-ai-social-listening.svg",
+                          "alt": "AI Social Listening / Insight Discovery",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -1262,6 +1705,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/07-ai-crm.svg",
+                          "alt": "AI CRM",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1289,6 +1743,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/08-ai-ops.svg",
+                          "alt": "AI Ops",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -1314,6 +1779,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/09-fimmick-ai-platform.svg",
+                          "alt": "FIMMICK AI Platform",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1341,6 +1817,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/10-ai-buyer-os.svg",
+                          "alt": "AI Buyer OS",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -1367,6 +1854,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/11-ai-sme-solution.svg",
+                          "alt": "AI SME Solution",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -1392,6 +1890,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/12-ai-creator-studio.svg",
+                          "alt": "AI Creator Studio",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -4613,28 +5122,6 @@
             "cls": "container",
             "c": [
               {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/solutions-6-pillars-map-en.svg",
-                  "alt": "Six solutions",
-                  "width": "1200",
-                  "height": "1356"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "el": "section",
-        "cls": "sec",
-        "c": [
-          {
-            "el": "div",
-            "cls": "container",
-            "c": [
-              {
                 "el": "h2",
                 "c": [
                   "Pains"
@@ -4689,83 +5176,153 @@
                 ]
               },
               {
-                "el": "h3",
+                "el": "div",
+                "cls": "cards sol-grid",
                 "c": [
-                  "Content & Creative Production"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/en/solutions/content-production",
-                "c": [
-                  "Content & Creative Production"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "If copy and visuals are not one reviewable draft, brand facts drift from channel to channel. Related products: AI Content Studio; see also AI Content Calendar."
-                ]
-              },
-              {
-                "el": "h3",
-                "c": [
-                  "Customer Engagement & Follow-up"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/en/solutions/customer-engagement",
-                "c": [
-                  "Customer Engagement & Follow-up"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "Every enquiry should have an owner and a next step; delay lets opportunities go cold. Related product: AI CRM."
-                ]
-              },
-              {
-                "el": "h3",
-                "c": [
-                  "Market Intelligence & AI Search Readiness"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/en/solutions/market-intelligence",
-                "c": [
-                  "Market Intelligence & AI Search Readiness"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "Public conversation and your site’s AI-search readiness should be clear to your team before you decide what to do next. It measures readiness; it does not track AI mentions or guarantee citations. Related products: AI Social Listening / Insight Discovery; GEO / AI SEO."
-                ]
-              },
-              {
-                "el": "h3",
-                "c": [
-                  "Website & Operations"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/en/solutions/website-operations",
-                "c": [
-                  "Website & Operations"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "When internal records have changed but the website has not been reviewed and updated, visitors may see outdated or incorrect content. Related product: AI Website / AI eCommerce Site."
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/01-content-production.svg",
+                          "alt": "Content & Creative Production",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/solutions/content-production",
+                            "c": [
+                              "Content & Creative Production"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "If copy and visuals are not one reviewable draft, brand facts drift from channel to channel. Related products: AI Content Studio; see also AI Content Calendar."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/02-customer-engagement.svg",
+                          "alt": "Customer Engagement & Follow-up",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/solutions/customer-engagement",
+                            "c": [
+                              "Customer Engagement & Follow-up"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Every enquiry should have an owner and a next step; delay lets opportunities go cold. Related product: AI CRM."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/03-market-intelligence.svg",
+                          "alt": "Market Intelligence & AI Search Readiness",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/solutions/market-intelligence",
+                            "c": [
+                              "Market Intelligence & AI Search Readiness"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Public conversation and your site’s AI-search readiness should be clear to your team before you decide what to do next. It measures readiness; it does not track AI mentions or guarantee citations. Related products: AI Social Listening / Insight Discovery; GEO / AI SEO."
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/04-website-operations.svg",
+                          "alt": "Website & Operations",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/solutions/website-operations",
+                            "c": [
+                              "Website & Operations"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "When internal records have changed but the website has not been reviewed and updated, visitors may see outdated or incorrect content. Related product: AI Website / AI eCommerce Site."
+                        ]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -4775,23 +5332,45 @@
                 ]
               },
               {
-                "el": "h3",
+                "el": "div",
+                "cls": "cards sol-grid",
                 "c": [
-                  "Property"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/en/solutions/property",
-                "c": [
-                  "Property"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "When a buyer asks AI which agent to call in your area, can they find you — and can your team follow up?"
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/05-property.svg",
+                          "alt": "Property",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/solutions/property",
+                            "c": [
+                              "Property"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "When a buyer asks AI which agent to call in your area, can they find you — and can your team follow up?"
+                        ]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -5272,23 +5851,45 @@
                 ]
               },
               {
-                "el": "h3",
+                "el": "div",
+                "cls": "cards sol-grid",
                 "c": [
-                  "Management teams"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/en/solutions/management",
-                "c": [
-                  "Management teams"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "Before moving work to AI, decide where to start and which steps a person must review."
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/06-management.svg",
+                          "alt": "Management teams",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/solutions/management",
+                            "c": [
+                              "Management teams"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Before moving work to AI, decide where to start and which steps a person must review."
+                        ]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -5587,28 +6188,6 @@
             "cls": "container",
             "c": [
               {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/solutions-6-pillars-map-zh-hant.svg",
-                  "alt": "Six solutions",
-                  "width": "1200",
-                  "height": "1356"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "el": "section",
-        "cls": "sec",
-        "c": [
-          {
-            "el": "div",
-            "cls": "container",
-            "c": [
-              {
                 "el": "h2",
                 "c": [
                   "常見痛點"
@@ -5663,83 +6242,153 @@
                 ]
               },
               {
-                "el": "h3",
+                "el": "div",
+                "cls": "cards sol-grid",
                 "c": [
-                  "內容創作與品牌素材"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/zh-hant/solutions/content-production",
-                "c": [
-                  "內容創作與品牌素材"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "文案與視覺版本若沒有同一份可審閱的稿，品牌資料就容易在各渠道走樣。 相關產品：AI Content Studio；可參閱 AI Content Calendar。"
-                ]
-              },
-              {
-                "el": "h3",
-                "c": [
-                  "客戶互動與商機跟進"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/zh-hant/solutions/customer-engagement",
-                "c": [
-                  "客戶互動與商機跟進"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "每個查詢都應有負責人與下一步；延誤會讓商機流失。 相關產品：AI CRM。"
-                ]
-              },
-              {
-                "el": "h3",
-                "c": [
-                  "市場洞察與 AI 搜尋就緒"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/zh-hant/solutions/market-intelligence",
-                "c": [
-                  "市場洞察與 AI 搜尋就緒"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "公開討論與網站的 AI 搜尋就緒程度，應先整理給您的團隊看清楚，再決定下一步。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。 相關產品：AI Social Listening / Insight Discovery；GEO / AI SEO。"
-                ]
-              },
-              {
-                "el": "h3",
-                "c": [
-                  "網站與日常營運"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/zh-hant/solutions/website-operations",
-                "c": [
-                  "網站與日常營運"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "資料已在內部更新，網站卻未同步、又未經審閱時，訪客看到的便可能是過時或錯誤的內容。 相關產品：AI Website / AI eCommerce Site。"
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/01-content-production.svg",
+                          "alt": "內容創作與品牌素材",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/solutions/content-production",
+                            "c": [
+                              "內容創作與品牌素材"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "文案與視覺版本若沒有同一份可審閱的稿，品牌資料就容易在各渠道走樣。 相關產品：AI Content Studio；可參閱 AI Content Calendar。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/02-customer-engagement.svg",
+                          "alt": "客戶互動與商機跟進",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/solutions/customer-engagement",
+                            "c": [
+                              "客戶互動與商機跟進"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "每個查詢都應有負責人與下一步；延誤會讓商機流失。 相關產品：AI CRM。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/03-market-intelligence.svg",
+                          "alt": "市場洞察與 AI 搜尋就緒",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/solutions/market-intelligence",
+                            "c": [
+                              "市場洞察與 AI 搜尋就緒"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "公開討論與網站的 AI 搜尋就緒程度，應先整理給您的團隊看清楚，再決定下一步。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。 相關產品：AI Social Listening / Insight Discovery；GEO / AI SEO。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/04-website-operations.svg",
+                          "alt": "網站與日常營運",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/solutions/website-operations",
+                            "c": [
+                              "網站與日常營運"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "資料已在內部更新，網站卻未同步、又未經審閱時，訪客看到的便可能是過時或錯誤的內容。 相關產品：AI Website / AI eCommerce Site。"
+                        ]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -5749,23 +6398,45 @@
                 ]
               },
               {
-                "el": "h3",
+                "el": "div",
+                "cls": "cards sol-grid",
                 "c": [
-                  "地產"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/zh-hant/solutions/property",
-                "c": [
-                  "地產"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "當買家向 AI 查詢該區應找哪一家時，您能否被見到，查詢又能否被跟進？"
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/05-property.svg",
+                          "alt": "地產",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/solutions/property",
+                            "c": [
+                              "地產"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "當買家向 AI 查詢該區應找哪一家時，您能否被見到，查詢又能否被跟進？"
+                        ]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -6246,23 +6917,45 @@
                 ]
               },
               {
-                "el": "h3",
+                "el": "div",
+                "cls": "cards sol-grid",
                 "c": [
-                  "管理層團隊"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/zh-hant/solutions/management",
-                "c": [
-                  "管理層團隊"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "轉型至 AI 之前，須先決定從哪裡開始、哪些環節必須由人審閱。"
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/06-management.svg",
+                          "alt": "管理層團隊",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/solutions/management",
+                            "c": [
+                              "管理層團隊"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "轉型至 AI 之前，須先決定從哪裡開始、哪些環節必須由人審閱。"
+                        ]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -6561,28 +7254,6 @@
             "cls": "container",
             "c": [
               {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/solutions-6-pillars-map-zh-hans.svg",
-                  "alt": "六项官方方案",
-                  "width": "1200",
-                  "height": "1356"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "el": "section",
-        "cls": "sec",
-        "c": [
-          {
-            "el": "div",
-            "cls": "container",
-            "c": [
-              {
                 "el": "h2",
                 "c": [
                   "常见痛点"
@@ -6637,83 +7308,153 @@
                 ]
               },
               {
-                "el": "h3",
+                "el": "div",
+                "cls": "cards sol-grid",
                 "c": [
-                  "内容创作与品牌素材"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/zh-hans/solutions/content-production",
-                "c": [
-                  "内容创作与品牌素材"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "文案与视觉版本若没有同一份可审阅的稿，品牌资料就容易在各渠道走样。 相关产品：AI Content Studio；可参阅 AI Content Calendar。"
-                ]
-              },
-              {
-                "el": "h3",
-                "c": [
-                  "客户互动与商机跟进"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/zh-hans/solutions/customer-engagement",
-                "c": [
-                  "客户互动与商机跟进"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "每个查询都应有负责人与下一步；延误会让商机流失。 相关产品：AI CRM。"
-                ]
-              },
-              {
-                "el": "h3",
-                "c": [
-                  "市场洞察与 AI 搜索就绪"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/zh-hans/solutions/market-intelligence",
-                "c": [
-                  "市场洞察与 AI 搜索就绪"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "公开讨论与网站的 AI 搜索就绪程度，应先整理给您的团队看清楚，再决定下一步。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。 相关产品：AI Social Listening / Insight Discovery；GEO / AI SEO。"
-                ]
-              },
-              {
-                "el": "h3",
-                "c": [
-                  "网站与日常营运"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/zh-hans/solutions/website-operations",
-                "c": [
-                  "网站与日常营运"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "资料已在内部更新，网站却未同步、又未经审阅时，访客看到的便可能是过时或错误的内容。 相关产品：AI Website / AI eCommerce Site。"
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/01-content-production.svg",
+                          "alt": "内容创作与品牌素材",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/solutions/content-production",
+                            "c": [
+                              "内容创作与品牌素材"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "文案与视觉版本若没有同一份可审阅的稿，品牌资料就容易在各渠道走样。 相关产品：AI Content Studio；可参阅 AI Content Calendar。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/02-customer-engagement.svg",
+                          "alt": "客户互动与商机跟进",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/solutions/customer-engagement",
+                            "c": [
+                              "客户互动与商机跟进"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "每个查询都应有负责人与下一步；延误会让商机流失。 相关产品：AI CRM。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/03-market-intelligence.svg",
+                          "alt": "市场洞察与 AI 搜索就绪",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/solutions/market-intelligence",
+                            "c": [
+                              "市场洞察与 AI 搜索就绪"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "公开讨论与网站的 AI 搜索就绪程度，应先整理给您的团队看清楚，再决定下一步。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。 相关产品：AI Social Listening / Insight Discovery；GEO / AI SEO。"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/04-website-operations.svg",
+                          "alt": "网站与日常营运",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/solutions/website-operations",
+                            "c": [
+                              "网站与日常营运"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "资料已在内部更新，网站却未同步、又未经审阅时，访客看到的便可能是过时或错误的内容。 相关产品：AI Website / AI eCommerce Site。"
+                        ]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -6723,23 +7464,45 @@
                 ]
               },
               {
-                "el": "h3",
+                "el": "div",
+                "cls": "cards sol-grid",
                 "c": [
-                  "地产"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/zh-hans/solutions/property",
-                "c": [
-                  "地产"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "当买家向 AI 查询该区应找哪一家时，您能否被见到，查询又能否被跟进？"
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/05-property.svg",
+                          "alt": "地产",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/solutions/property",
+                            "c": [
+                              "地产"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "当买家向 AI 查询该区应找哪一家时，您能否被见到，查询又能否被跟进？"
+                        ]
+                      }
+                    ]
+                  }
                 ]
               },
               {
@@ -7220,23 +7983,45 @@
                 ]
               },
               {
-                "el": "h3",
+                "el": "div",
+                "cls": "cards sol-grid",
                 "c": [
-                  "管理层团队"
-                ]
-              },
-              {
-                "el": "a",
-                "cls": "link-arrow",
-                "href": "/zh-hans/solutions/management",
-                "c": [
-                  "管理层团队"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "转型至 AI 之前，须先决定从哪里开始、哪些环节必须由人审阅。"
+                  {
+                    "el": "article",
+                    "cls": "pcard",
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/solutions/emblems/06-management.svg",
+                          "alt": "管理层团队",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/solutions/management",
+                            "c": [
+                              "管理层团队"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "转型至 AI 之前，须先决定从哪里开始、哪些环节必须由人审阅。"
+                        ]
+                      }
+                    ]
+                  }
                 ]
               },
               {
