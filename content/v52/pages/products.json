@@ -24,6 +24,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/01-geo-ai-seo.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "Our free GEO scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations."
@@ -249,24 +261,50 @@
                 ]
               },
               {
-                "el": "img",
-                "cls": "still",
-                "attrs": {
-                  "src": "/media/product-screens/geo-scan.png",
-                  "alt": "GEO scan page with an unpressed scan button. The score on screen is an illustration, not a result.",
-                  "width": "1920",
-                  "height": "1072"
-                }
+                "el": "figure",
+                "cls": "still-figure",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "still",
+                    "attrs": {
+                      "src": "/media/product-screens/geo-scan.png",
+                      "alt": "GEO scan page with an unpressed scan button. The score on screen is an illustration, not a result.",
+                      "width": "1920",
+                      "height": "1072",
+                      "loading": "lazy"
+                    }
+                  },
+                  {
+                    "el": "figcaption",
+                    "c": [
+                      "GEO scan page with an unpressed scan button. The score on screen is an illustration, not a result."
+                    ]
+                  }
+                ]
               },
               {
-                "el": "img",
-                "cls": "still",
-                "attrs": {
-                  "src": "/media/product-screens/geo-sample-report.png",
-                  "alt": "Full-height synthetic GEO sample report. Figures on screen are not a result.",
-                  "width": "1905",
-                  "height": "2407"
-                }
+                "el": "figure",
+                "cls": "still-figure",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "still",
+                    "attrs": {
+                      "src": "/media/product-screens/geo-sample-report.png",
+                      "alt": "Full-height synthetic GEO sample report. Figures on screen are not a result.",
+                      "width": "1905",
+                      "height": "2407",
+                      "loading": "lazy"
+                    }
+                  },
+                  {
+                    "el": "figcaption",
+                    "c": [
+                      "Full-height synthetic GEO sample report. Figures on screen are not a result."
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -328,6 +366,18 @@
                 "c": [
                   "GEO / AI SEO"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/01-geo-ai-seo.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -555,62 +605,62 @@
                 ]
               },
               {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "GEO / AI SEO",
+                "el": "img",
+                "cls": "infographic",
                 "attrs": {
-                  "poster": "/media/motion/geo-readiness-scan-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
+                  "src": "/media/brand/dark/16x9/03-geo-readiness-scan.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
+                "el": "figure",
+                "cls": "still-figure",
                 "c": [
                   {
-                    "el": "source",
+                    "el": "img",
+                    "cls": "still",
                     "attrs": {
-                      "src": "/media/motion/geo-readiness-scan-motion.webm",
-                      "type": "video/webm"
+                      "src": "/media/product-screens/geo-scan.png",
+                      "alt": "GEO scan page with an unpressed scan button. The score on screen is an illustration, not a result.",
+                      "width": "1920",
+                      "height": "1072",
+                      "loading": "lazy"
                     }
                   },
                   {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/geo-readiness-scan-motion.mp4",
-                      "type": "video/mp4"
-                    }
+                    "el": "figcaption",
+                    "c": [
+                      "GEO scan page with an unpressed scan button. The score on screen is an illustration, not a result."
+                    ]
                   }
                 ]
               },
               {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/geo-readiness-scan-motion-poster.png",
-                  "alt": "GEO / AI SEO",
-                  "width": "1920",
-                  "height": "1080"
-                }
-              },
-              {
-                "el": "img",
-                "cls": "still",
-                "attrs": {
-                  "src": "/media/product-screens/geo-scan.png",
-                  "alt": "GEO scan page with an unpressed scan button. The score on screen is an illustration, not a result.",
-                  "width": "1920",
-                  "height": "1072"
-                }
-              },
-              {
-                "el": "img",
-                "cls": "still",
-                "attrs": {
-                  "src": "/media/product-screens/geo-sample-report.png",
-                  "alt": "Full-height synthetic GEO sample report. Figures on screen are not a result.",
-                  "width": "1905",
-                  "height": "2407"
-                }
+                "el": "figure",
+                "cls": "still-figure",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "still",
+                    "attrs": {
+                      "src": "/media/product-screens/geo-sample-report.png",
+                      "alt": "Full-height synthetic GEO sample report. Figures on screen are not a result.",
+                      "width": "1905",
+                      "height": "2407",
+                      "loading": "lazy"
+                    }
+                  },
+                  {
+                    "el": "figcaption",
+                    "c": [
+                      "Full-height synthetic GEO sample report. Figures on screen are not a result."
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -672,6 +722,18 @@
                 "c": [
                   "GEO / AI SEO"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/01-geo-ai-seo.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -899,24 +961,50 @@
                 ]
               },
               {
-                "el": "img",
-                "cls": "still",
-                "attrs": {
-                  "src": "/media/product-screens/geo-scan.png",
-                  "alt": "GEO scan page with an unpressed scan button. The score on screen is an illustration, not a result.",
-                  "width": "1920",
-                  "height": "1072"
-                }
+                "el": "figure",
+                "cls": "still-figure",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "still",
+                    "attrs": {
+                      "src": "/media/product-screens/geo-scan.png",
+                      "alt": "GEO scan page with an unpressed scan button. The score on screen is an illustration, not a result.",
+                      "width": "1920",
+                      "height": "1072",
+                      "loading": "lazy"
+                    }
+                  },
+                  {
+                    "el": "figcaption",
+                    "c": [
+                      "GEO scan page with an unpressed scan button. The score on screen is an illustration, not a result."
+                    ]
+                  }
+                ]
               },
               {
-                "el": "img",
-                "cls": "still",
-                "attrs": {
-                  "src": "/media/product-screens/geo-sample-report.png",
-                  "alt": "Full-height synthetic GEO sample report. Figures on screen are not a result.",
-                  "width": "1905",
-                  "height": "2407"
-                }
+                "el": "figure",
+                "cls": "still-figure",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "still",
+                    "attrs": {
+                      "src": "/media/product-screens/geo-sample-report.png",
+                      "alt": "Full-height synthetic GEO sample report. Figures on screen are not a result.",
+                      "width": "1905",
+                      "height": "2407",
+                      "loading": "lazy"
+                    }
+                  },
+                  {
+                    "el": "figcaption",
+                    "c": [
+                      "Full-height synthetic GEO sample report. Figures on screen are not a result."
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -980,6 +1068,18 @@
                 "c": [
                   "AI Website / AI eCommerce Site"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/02-ai-website.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -1226,6 +1326,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/02-ai-website.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "為您的業務度身訂造的網站，在適當之處加入 AI 模組。"
@@ -1468,6 +1580,18 @@
                 "c": [
                   "AI Website / AI eCommerce Site"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/02-ai-website.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -1716,6 +1840,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/03-ai-content-studio.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "Create campaign visuals, retouch product images and add animation on a free-layout canvas, then export images or MP4 for your team to review."
@@ -1917,7 +2053,8 @@
                   "src": "/media/product-screens/studio-home.png",
                   "alt": "AI Content Studio home screen with an empty post description.",
                   "width": "1905",
-                  "height": "1307"
+                  "height": "1307",
+                  "loading": "lazy"
                 }
               },
               {
@@ -1927,7 +2064,8 @@
                   "src": "/media/product-screens/studio-posts.png",
                   "alt": "AI Content Studio post management with one sample post.",
                   "width": "1920",
-                  "height": "1072"
+                  "height": "1072",
+                  "loading": "lazy"
                 }
               },
               {
@@ -1937,7 +2075,8 @@
                   "src": "/media/product-screens/studio-inspiration.png",
                   "alt": "AI Content Studio inspiration centre with sample ideas.",
                   "width": "1905",
-                  "height": "1661"
+                  "height": "1661",
+                  "loading": "lazy"
                 }
               }
             ]
@@ -2000,6 +2139,18 @@
                 "c": [
                   "AI Content Studio"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/03-ai-content-studio.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -2197,42 +2348,93 @@
                 ]
               },
               {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "AI Content Studio",
-                "attrs": {
-                  "poster": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
+                "el": "div",
+                "cls": "hitl-layout",
                 "c": [
                   {
-                    "el": "source",
+                    "el": "img",
+                    "cls": "infographic",
                     "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.webm",
-                      "type": "video/webm"
+                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
+                      "alt": "",
+                      "width": "1600",
+                      "height": "900",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
                     }
                   },
                   {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.mp4",
-                      "type": "video/mp4"
-                    }
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "eyebrow",
+                        "c": [
+                          "審閱流程"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "由草稿到執行"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "hitl-flow",
+                        "c": [
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "01 AI 準備草稿"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "02 團隊審閱"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "03 團隊決定並執行"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-loop",
+                            "c": [
+                              "提出修訂要求"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI 負責準備，決定權在您的團隊。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "disclaimer",
+                        "c": [
+                          "批准一項建議，並不代表該建議已在外部渠道執行。"
+                        ]
+                      }
+                    ],
+                    "cls": "lead"
                   }
                 ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "alt": "AI Content Studio",
-                  "width": "1920",
-                  "height": "1080"
-                }
               },
               {
                 "el": "img",
@@ -2241,7 +2443,8 @@
                   "src": "/media/product-screens/studio-home.png",
                   "alt": "AI Content Studio home screen with an empty post description.",
                   "width": "1905",
-                  "height": "1307"
+                  "height": "1307",
+                  "loading": "lazy"
                 }
               },
               {
@@ -2251,7 +2454,8 @@
                   "src": "/media/product-screens/studio-posts.png",
                   "alt": "AI Content Studio post management with one sample post.",
                   "width": "1920",
-                  "height": "1072"
+                  "height": "1072",
+                  "loading": "lazy"
                 }
               },
               {
@@ -2261,7 +2465,8 @@
                   "src": "/media/product-screens/studio-inspiration.png",
                   "alt": "AI Content Studio inspiration centre with sample ideas.",
                   "width": "1905",
-                  "height": "1661"
+                  "height": "1661",
+                  "loading": "lazy"
                 }
               }
             ]
@@ -2324,6 +2529,18 @@
                 "c": [
                   "AI Content Studio"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/03-ai-content-studio.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -2527,7 +2744,8 @@
                   "src": "/media/product-screens/studio-home.png",
                   "alt": "AI Content Studio home screen with an empty post description.",
                   "width": "1905",
-                  "height": "1307"
+                  "height": "1307",
+                  "loading": "lazy"
                 }
               },
               {
@@ -2537,7 +2755,8 @@
                   "src": "/media/product-screens/studio-posts.png",
                   "alt": "AI Content Studio post management with one sample post.",
                   "width": "1920",
-                  "height": "1072"
+                  "height": "1072",
+                  "loading": "lazy"
                 }
               },
               {
@@ -2547,7 +2766,8 @@
                   "src": "/media/product-screens/studio-inspiration.png",
                   "alt": "AI Content Studio inspiration centre with sample ideas.",
                   "width": "1905",
-                  "height": "1661"
+                  "height": "1661",
+                  "loading": "lazy"
                 }
               }
             ]
@@ -2612,6 +2832,18 @@
                 "c": [
                   "AI Content Calendar"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/04-ai-content-calendar.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -2882,6 +3114,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/04-ai-content-calendar.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "按日、週或月規劃內容、管理草稿，並在您的團隊批准每篇帖文前完成發佈前檢查。"
@@ -3089,42 +3333,93 @@
                 ]
               },
               {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "AI Content Calendar",
-                "attrs": {
-                  "poster": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
+                "el": "div",
+                "cls": "hitl-layout",
                 "c": [
                   {
-                    "el": "source",
+                    "el": "img",
+                    "cls": "infographic",
                     "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.webm",
-                      "type": "video/webm"
+                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
+                      "alt": "",
+                      "width": "1600",
+                      "height": "900",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
                     }
                   },
                   {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.mp4",
-                      "type": "video/mp4"
-                    }
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "eyebrow",
+                        "c": [
+                          "審閱流程"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "由草稿到執行"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "hitl-flow",
+                        "c": [
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "01 AI 準備草稿"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "02 團隊審閱"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "03 團隊決定並執行"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-loop",
+                            "c": [
+                              "提出修訂要求"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI 負責準備，決定權在您的團隊。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "disclaimer",
+                        "c": [
+                          "批准一項建議，並不代表該建議已在外部渠道執行。"
+                        ]
+                      }
+                    ],
+                    "cls": "lead"
                   }
                 ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "alt": "AI Content Calendar",
-                  "width": "1920",
-                  "height": "1080"
-                }
               }
             ]
           }
@@ -3186,6 +3481,18 @@
                 "c": [
                   "AI Content Calendar"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/04-ai-content-calendar.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -3458,6 +3765,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/05-ai-ad-copilot.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "Analyse Google Ads performance in one conversation-based workspace; optimisation proposals go ahead only after a person confirms them."
@@ -3671,7 +3990,8 @@
                   "src": "/media/product-screens/ads-overview.png",
                   "alt": "AI Ad Copilot sample workspace overview. Figures are sample data.",
                   "width": "1920",
-                  "height": "1072"
+                  "height": "1072",
+                  "loading": "lazy"
                 }
               },
               {
@@ -3681,7 +4001,8 @@
                   "src": "/media/product-screens/ads-analysis.png",
                   "alt": "AI Ad Copilot conversation. The permission mode on screen is confirm each time.",
                   "width": "1920",
-                  "height": "1072"
+                  "height": "1072",
+                  "loading": "lazy"
                 }
               }
             ]
@@ -3744,6 +4065,18 @@
                 "c": [
                   "AI Ad Copilot"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/05-ai-ad-copilot.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -3953,42 +4286,93 @@
                 ]
               },
               {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "AI Ad Copilot",
-                "attrs": {
-                  "poster": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
+                "el": "div",
+                "cls": "hitl-layout",
                 "c": [
                   {
-                    "el": "source",
+                    "el": "img",
+                    "cls": "infographic",
                     "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.webm",
-                      "type": "video/webm"
+                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
+                      "alt": "",
+                      "width": "1600",
+                      "height": "900",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
                     }
                   },
                   {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.mp4",
-                      "type": "video/mp4"
-                    }
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "eyebrow",
+                        "c": [
+                          "審閱流程"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "由草稿到執行"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "hitl-flow",
+                        "c": [
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "01 AI 準備草稿"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "02 團隊審閱"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "03 團隊決定並執行"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-loop",
+                            "c": [
+                              "提出修訂要求"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI 負責準備，決定權在您的團隊。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "disclaimer",
+                        "c": [
+                          "批准一項建議，並不代表該建議已在外部渠道執行。"
+                        ]
+                      }
+                    ],
+                    "cls": "lead"
                   }
                 ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "alt": "AI Ad Copilot",
-                  "width": "1920",
-                  "height": "1080"
-                }
               },
               {
                 "el": "img",
@@ -3997,7 +4381,8 @@
                   "src": "/media/product-screens/ads-overview.png",
                   "alt": "AI Ad Copilot sample workspace overview. Figures are sample data.",
                   "width": "1920",
-                  "height": "1072"
+                  "height": "1072",
+                  "loading": "lazy"
                 }
               },
               {
@@ -4007,7 +4392,8 @@
                   "src": "/media/product-screens/ads-analysis.png",
                   "alt": "AI Ad Copilot conversation. The permission mode on screen is confirm each time.",
                   "width": "1920",
-                  "height": "1072"
+                  "height": "1072",
+                  "loading": "lazy"
                 }
               }
             ]
@@ -4070,6 +4456,18 @@
                 "c": [
                   "AI Ad Copilot"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/05-ai-ad-copilot.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -4285,7 +4683,8 @@
                   "src": "/media/product-screens/ads-overview.png",
                   "alt": "AI Ad Copilot sample workspace overview. Figures are sample data.",
                   "width": "1920",
-                  "height": "1072"
+                  "height": "1072",
+                  "loading": "lazy"
                 }
               },
               {
@@ -4295,7 +4694,8 @@
                   "src": "/media/product-screens/ads-analysis.png",
                   "alt": "AI Ad Copilot conversation. The permission mode on screen is confirm each time.",
                   "width": "1920",
-                  "height": "1072"
+                  "height": "1072",
+                  "loading": "lazy"
                 }
               }
             ]
@@ -4360,6 +4760,18 @@
                 "c": [
                   "AI Social Listening / Insight Discovery"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/06-ai-social-listening.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -4582,6 +4994,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/06-ai-social-listening.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "由 FIMMICK 代為運作平台；您的團隊查看品牌表現、趨勢比較及消費者話題，再決定下一步。"
@@ -4800,6 +5224,18 @@
                 "c": [
                   "AI Social Listening / Insight Discovery"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/06-ai-social-listening.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -5024,6 +5460,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/07-ai-crm.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "Keep every lead, renewal and task in one place, with AI Review suggesting next steps for your team to approve."
@@ -5225,34 +5673,132 @@
                 ]
               },
               {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/human-in-the-loop-flow-en.svg",
-                  "alt": "Human in the loop",
-                  "width": "1200",
-                  "height": "800"
-                }
+                "el": "div",
+                "cls": "hitl-layout",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
+                      "alt": "",
+                      "width": "1600",
+                      "height": "900",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "eyebrow",
+                        "c": [
+                          "Review process"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "From draft to execution"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "hitl-flow",
+                        "c": [
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "01 AI drafts"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "02 Your team reviews"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "03 Your team decides and acts"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-loop",
+                            "c": [
+                              "Request revisions."
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI prepares the work, your people decide."
+                        ]
+                      }
+                    ],
+                    "cls": "lead"
+                  }
+                ]
               },
               {
-                "el": "img",
-                "cls": "still",
-                "attrs": {
-                  "src": "/media/product-screens/crm-overview.png",
-                  "alt": "AI CRM work overview with fictional sample figures.",
-                  "width": "1920",
-                  "height": "1072"
-                }
+                "el": "figure",
+                "cls": "still-figure",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "still",
+                    "attrs": {
+                      "src": "/media/product-screens/crm-overview.png",
+                      "alt": "AI CRM work overview with fictional sample figures.",
+                      "width": "1920",
+                      "height": "1072",
+                      "loading": "lazy"
+                    }
+                  },
+                  {
+                    "el": "figcaption",
+                    "c": [
+                      "AI CRM work overview with fictional sample figures."
+                    ]
+                  }
+                ]
               },
               {
-                "el": "img",
-                "cls": "still",
-                "attrs": {
-                  "src": "/media/product-screens/crm-ai-review.png",
-                  "alt": "AI CRM review queue. Request changes, Reject and Approve are not pressed.",
-                  "width": "1905",
-                  "height": "1410"
-                }
+                "el": "figure",
+                "cls": "still-figure",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "still",
+                    "attrs": {
+                      "src": "/media/product-screens/crm-ai-review.png",
+                      "alt": "AI CRM review queue. Request changes, Reject and Approve are not pressed.",
+                      "width": "1905",
+                      "height": "1410",
+                      "loading": "lazy"
+                    }
+                  },
+                  {
+                    "el": "figcaption",
+                    "c": [
+                      "AI CRM review queue. Request changes, Reject and Approve are not pressed."
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -5314,6 +5860,18 @@
                 "c": [
                   "AI CRM"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/07-ai-crm.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -5517,72 +6075,139 @@
                 ]
               },
               {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "AI CRM",
-                "attrs": {
-                  "poster": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
+                "el": "div",
+                "cls": "hitl-layout",
                 "c": [
                   {
-                    "el": "source",
+                    "el": "img",
+                    "cls": "infographic",
                     "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.webm",
-                      "type": "video/webm"
+                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
+                      "alt": "",
+                      "width": "1600",
+                      "height": "900",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
                     }
                   },
                   {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.mp4",
-                      "type": "video/mp4"
-                    }
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "eyebrow",
+                        "c": [
+                          "審閱流程"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "由草稿到執行"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "hitl-flow",
+                        "c": [
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "01 AI 準備草稿"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "02 團隊審閱"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "03 團隊決定並執行"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-loop",
+                            "c": [
+                              "提出修訂要求"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI 負責準備，決定權在您的團隊。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "disclaimer",
+                        "c": [
+                          "批准一項建議，並不代表該建議已在外部渠道執行。"
+                        ]
+                      }
+                    ],
+                    "cls": "lead"
                   }
                 ]
               },
               {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "alt": "AI CRM",
-                  "width": "1920",
-                  "height": "1080"
-                }
+                "el": "figure",
+                "cls": "still-figure",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "still",
+                    "attrs": {
+                      "src": "/media/product-screens/crm-overview.png",
+                      "alt": "AI CRM work overview with fictional sample figures.",
+                      "width": "1920",
+                      "height": "1072",
+                      "loading": "lazy"
+                    }
+                  },
+                  {
+                    "el": "figcaption",
+                    "c": [
+                      "AI CRM work overview with fictional sample figures."
+                    ]
+                  }
+                ]
               },
               {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/human-in-the-loop-flow-zh-hant.svg",
-                  "alt": "Human in the loop",
-                  "width": "1200",
-                  "height": "800"
-                }
-              },
-              {
-                "el": "img",
-                "cls": "still",
-                "attrs": {
-                  "src": "/media/product-screens/crm-overview.png",
-                  "alt": "AI CRM work overview with fictional sample figures.",
-                  "width": "1920",
-                  "height": "1072"
-                }
-              },
-              {
-                "el": "img",
-                "cls": "still",
-                "attrs": {
-                  "src": "/media/product-screens/crm-ai-review.png",
-                  "alt": "AI CRM review queue. Request changes, Reject and Approve are not pressed.",
-                  "width": "1905",
-                  "height": "1410"
-                }
+                "el": "figure",
+                "cls": "still-figure",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "still",
+                    "attrs": {
+                      "src": "/media/product-screens/crm-ai-review.png",
+                      "alt": "AI CRM review queue. Request changes, Reject and Approve are not pressed.",
+                      "width": "1905",
+                      "height": "1410",
+                      "loading": "lazy"
+                    }
+                  },
+                  {
+                    "el": "figcaption",
+                    "c": [
+                      "AI CRM review queue. Request changes, Reject and Approve are not pressed."
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -5644,6 +6269,18 @@
                 "c": [
                   "AI CRM"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/07-ai-crm.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -5847,24 +6484,50 @@
                 ]
               },
               {
-                "el": "img",
-                "cls": "still",
-                "attrs": {
-                  "src": "/media/product-screens/crm-overview.png",
-                  "alt": "AI CRM work overview with fictional sample figures.",
-                  "width": "1920",
-                  "height": "1072"
-                }
+                "el": "figure",
+                "cls": "still-figure",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "still",
+                    "attrs": {
+                      "src": "/media/product-screens/crm-overview.png",
+                      "alt": "AI CRM work overview with fictional sample figures.",
+                      "width": "1920",
+                      "height": "1072",
+                      "loading": "lazy"
+                    }
+                  },
+                  {
+                    "el": "figcaption",
+                    "c": [
+                      "AI CRM work overview with fictional sample figures."
+                    ]
+                  }
+                ]
               },
               {
-                "el": "img",
-                "cls": "still",
-                "attrs": {
-                  "src": "/media/product-screens/crm-ai-review.png",
-                  "alt": "AI CRM review queue. Request changes, Reject and Approve are not pressed.",
-                  "width": "1905",
-                  "height": "1410"
-                }
+                "el": "figure",
+                "cls": "still-figure",
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "still",
+                    "attrs": {
+                      "src": "/media/product-screens/crm-ai-review.png",
+                      "alt": "AI CRM review queue. Request changes, Reject and Approve are not pressed.",
+                      "width": "1905",
+                      "height": "1410",
+                      "loading": "lazy"
+                    }
+                  },
+                  {
+                    "el": "figcaption",
+                    "c": [
+                      "AI CRM review queue. Request changes, Reject and Approve are not pressed."
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -5928,6 +6591,18 @@
                 "c": [
                   "AI Ops"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/08-ai-ops.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -6180,6 +6855,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/08-ai-ops.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "員工後台集中處理待辦、批次作業、客戶訊息及審批；自動化流程經人員批准後才執行。"
@@ -6428,6 +7115,18 @@
                 "c": [
                   "AI Ops"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/08-ai-ops.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -6682,6 +7381,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/09-fimmick-ai-platform.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "Our core platform, where AI agents prepare research, drafts and reports for your team to review."
@@ -6912,6 +7623,18 @@
                 "c": [
                   "FIMMICK AI Platform"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/09-fimmick-ai-platform.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -7146,6 +7869,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/09-fimmick-ai-platform.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "我们的核心平台：AI 智能体准备研究、草稿和报告，交由您的团队审核。"
@@ -7378,6 +8113,18 @@
                 "c": [
                   "AI Buyer OS"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/10-ai-buyer-os.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -7618,6 +8365,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/10-ai-buyer-os.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "為採購及商品團隊而設的工作總覽。"
@@ -7854,6 +8613,18 @@
                 "c": [
                   "AI Buyer OS"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/10-ai-buyer-os.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -8096,6 +8867,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/11-ai-sme-solution.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "A starting set of AI products for small and medium-sized businesses."
@@ -8334,6 +9117,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/11-ai-sme-solution.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "為中小企而設的一套 AI 產品起步組合。"
@@ -8570,6 +9365,18 @@
                 "c": [
                   "AI SME Solution"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/11-ai-sme-solution.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -8812,6 +9619,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/12-ai-creator-studio.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "A studio for creator and KOC programme work, for your team to review."
@@ -9050,6 +9869,18 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/12-ai-creator-studio.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
+              },
+              {
                 "el": "p",
                 "c": [
                   "處理創作者及 KOC 計劃工作的工作室，由您的團隊審閱。"
@@ -9286,6 +10117,18 @@
                 "c": [
                   "AI Creator Studio"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/products/banners/12-ai-creator-studio.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",

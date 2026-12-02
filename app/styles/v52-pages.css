@@ -83,7 +83,7 @@
 @media (min-width:1024px){:is(.v52-page, .v52-chrome) .sem-box{grid-template-columns:1fr auto;align-items:center;padding:var(--s-7) var(--s-8)}:is(.v52-page, .v52-chrome) .sem-box h2{font-size:36px;line-height:44px}}
 
 /* Final CTA */
-:is(.v52-page, .v52-chrome) .final{background:var(--c-logo-grey);color:#fff;text-align:center}
+:is(.v52-page, .v52-chrome) .final{background-color:#141414;background-image:url("/media/brand/dark/wide/01-cta-footer-band.svg");background-size:cover;background-position:right center;color:#fff;text-align:center}
 :is(.v52-page, .v52-chrome) .final h2{color:#fff;font-size:30px;line-height:38px;font-weight:900;max-width:760px;margin:0 auto}
 :is(.v52-page, .v52-chrome) .final p{margin:var(--s-3) auto 0;max-width:620px;font-weight:300;font-size:17px;line-height:28px;color:#fff}
 :is(.v52-page, .v52-chrome) .final .ctas{display:flex;flex-direction:column;gap:var(--s-3);justify-content:center;margin-top:var(--s-6)}
@@ -248,12 +248,21 @@
 /* Scan widget: the long English button label wraps on narrow phones instead of widening the page. */
 :is(.v52-page, .v52-chrome) .scan-widget .btn{white-space:normal;max-width:100%;text-align:center}
 
-/* Steers 11–13: one product per row, feature cards, no concept treatment, 16px body. */
+/* Steers 11–13: feature rows stay one column. The twelve-product index is a grid. */
 .v52-products{overflow-x:hidden}
 .v52-products .container{max-width:1200px}
-:is(.v52-page) .v52-products .cards,
-:is(.v52-page) .v52-products .cards.c3,
+.v52-products > .sec:first-child{padding-top:calc(var(--s-7) + 32px)}
 :is(.v52-page) .v52-products .product-job-grid{grid-template-columns:1fr}
+@media (min-width:768px){:is(.v52-page) .v52-products .cards.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){
+  .v52-products > .sec:first-child{padding-top:calc(var(--s-8) + 32px)}
+  :is(.v52-page) .v52-products .cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){:is(.v52-page) .cards.sol-grid{grid-template-columns:1fr}}
+@media (min-width:901px){:is(.v52-page) .cards.sol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(.v52-page) .sol-grid .pcard{min-width:0}
+:is(.v52-page) .sol-grid .pcard h3{margin:0}
+:is(.v52-page) .sol-grid .pcard p{margin:0}
 .v52-products .pcard,.v52-products .pcard-concept,.v52-products .pcard-hub{background:#fff;border:1px solid var(--c-line);border-style:solid;padding:24px 32px}
 .v52-products .pcard p,.v52-products .who-ghead,.v52-products .pcard .dd-icon{font-size:16px;line-height:1.6;color:#2A2A29}
 .v52-products .who-ghead{font-size:14px;line-height:1.5;font-weight:700}
@@ -273,6 +282,16 @@
 :is(.v52-page, .v52-chrome) .card-title{display:inline-block;min-height:44px;padding:8px 0}
 video.motion-plate{display:block;width:100%;height:auto;background:#000}
 img.infographic,img.still,img.motion-fallback{display:block;width:100%;height:auto}
+img.infographic[width="96"]{width:96px;height:96px}
+figure.still-figure{margin:var(--s-4) 0}
+figure.still-figure figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:#343434}
+ol.jobs-flow,ol.hitl-flow{list-style:none;margin:0;padding:0}
+p.disclaimer{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #8BC540;color:#2A2A29}
+.hitl-layout{display:grid;gap:var(--s-5);align-items:center;margin-top:var(--s-5)}
+ol.hitl-flow{display:grid;gap:.75rem;margin-top:var(--s-4)}
+ol.hitl-flow li{padding-top:.75rem;border-top:1px solid #8BC540}
+ol.hitl-flow li.hitl-loop{border-top-style:dashed}
+@media (min-width:900px){.hitl-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
 img.still{object-fit:contain;background:#f5f5f4}
 img.motion-fallback{display:none}
 @media (prefers-reduced-motion:reduce){video.motion-plate{display:none}img.motion-fallback{display:block}}

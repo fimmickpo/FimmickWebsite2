@@ -88,6 +88,17 @@ export function publicPages(): PublicPage[] {
   }
   // The legacy events exist in English only; their Chinese URLs point their canonical at English (8.1.6).
   for (const event of legacyEvents) list.push(page(`/events/${event.id}`, "event", REBUILD_DATE, ["en"]));
+  const refreshed = new Set([
+    "/",
+    "/products",
+    "/solutions",
+    "/services",
+    "/about",
+    "/scan",
+    ...["geo", "ai-website", "content-studio", "content-calendar", "ad-copilot", "social-listening", "crm-ops", "ai-ops", "aip", "ai-buyer-os", "ai-sme-solution", "ai-creator-studio"].map((slug) => `/products/${slug}`),
+    ...["content-production", "customer-engagement", "market-intelligence", "website-operations", "property", "management"].map((slug) => `/solutions/${slug}`),
+  ]);
+  for (const item of list) if (refreshed.has(item.path)) item.lastModified = "2026-12-02";
   return list;
 }
 
