@@ -38,3 +38,23 @@ test("buttons, corners and headlines stay on the shared scale at 1440px", async 
   // English and Chinese each have one display size.
   expect([...headlineSizes].length, `headline sizes: ${[...headlineSizes].join(", ")}`).toBeLessThanOrEqual(2);
 });
+
+// Round 3: every page ends on the same closing panel: inside the page grid (not full bleed), rounded,
+// with white space between it and the footer.
+test("pages end on one closing panel, separated from the footer", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ["/en/products", "/en/products/geo", "/en/solutions/property", "/en/services", "/en/about", "/en/cases", "/en/platform", "/en/case-studies/hotel-guest-experience-recovery"]) {
+    await page.goto(path);
+    const r = await page.evaluate(() => {
+      const panels = [...document.querySelectorAll("main section.final>.container, main .container>section.final:not(:has(>.container)), main .cta-band")];
+      const panel = panels.at(-1)!;
+      const box = panel.getBoundingClientRect();
+      const footer = document.querySelector(".site-footer")!.getBoundingClientRect();
+      return { left: box.left, width: box.width, radius: parseFloat(getComputedStyle(panel).borderTopLeftRadius), gap: footer.top - box.bottom };
+    });
+    expect(r.left, `${path}: panel inside the grid`).toBeGreaterThan(100);
+    expect(r.width, path).toBeLessThan(1300);
+    expect(r.radius, path).toBe(16);
+    expect(r.gap, `${path}: space before the footer`).toBeGreaterThanOrEqual(40);
+  }
+});

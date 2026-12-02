@@ -127,3 +127,7 @@
 .u-v52 :is(.photo, .cine-eco__photo) { border-radius: var(--r-card); }
 .u-v52 .page-hero__photo.photo { border-radius: var(--r-card) var(--r-card) 0 0; }
 .u-v52 :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) { border-radius: var(--r-field); }
+
+/* Round 3: the legacy closing band on the same panel as the v5.2 pages (dark, brand line art, 16 px). */
+.u-v52 .cta-band { background-color: #141414; background-image: url("/media/brand/dark/wide/01-cta-footer-band.svg"); background-size: cover; background-position: right center; border-radius: var(--r-card); }
+.u-v52 .cta-band h2 { font-size: var(--fs-title); line-height: var(--lh-title); }

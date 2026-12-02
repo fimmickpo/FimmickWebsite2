@@ -190,3 +190,6 @@ html[data-scroll] .v52-chrome > .site-header{transform:none !important}
   .v52-chrome .sticky-bar,
   .v52-chrome .mobile-menu{display:none !important}
 }
+
+/* Round 3: on phones the footer's decorative line art ran through the link text ("Partners"); it stays on wider screens. */
+@media (max-width:699px){:is(.v52-page, .v52-chrome) .site-footer{background-image:none}}

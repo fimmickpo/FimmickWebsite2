@@ -542,3 +542,36 @@ img.motion-fallback{display:none}
    share the corner set (tokens.css). */
 :is(.v52-page) :is(.final, .service-cta, .form-foot, .lead) .btn:not(.btn-sm){min-height:var(--btn-h-lg);padding:14px 28px;font-size:18px}
 :is(.v52-page) :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]){border-radius:var(--r-field)}
+
+/* ── Round 3 (2 Dec 2026): one closing panel on every page ──────────────────────────────────────────
+   Pages ended four ways: a boxed centred panel (About), a boxed split band (Platform, case studies), a
+   full-bleed band with a headline (Services) and a full-bleed band with only a sentence and a button
+   (Products, solutions, product pages), which ran straight into the dark footer. Now: one dark panel
+   inside the page grid, white space before the footer; the heading (or the closing sentence, where
+   there is no heading) and its text on the left, the actions on the right from 1024 px. */
+:is(.v52-page) section.final:has(>.container){background:none;padding:var(--s-6) 0 var(--s-8);text-align:left}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))){display:grid;row-gap:var(--s-4);align-items:center;background-color:#141414;background-image:url("/media/brand/dark/wide/01-cta-footer-band.svg");background-size:cover;background-position:right center;color:#fff;border-radius:var(--r-card);padding:var(--s-7) var(--s-5);text-align:left}
+:is(.v52-page) .container>section.final:not(:has(>.container)){margin-top:var(--s-6)}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>*{margin:0;max-width:34em}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>h2{font-size:var(--fs-title);line-height:var(--lh-title);letter-spacing:-.015em;color:#fff}
+/* No heading: the closing sentence is the panel's title. */
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))):not(:has(>h2))>p:first-child{font-size:clamp(22px,1rem + .9vw,30px);line-height:1.3;font-weight:700;color:#fff}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>p:not(:first-child){font-size:17px;line-height:28px;font-weight:300;color:#e4e4e2}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>.note{font-size:15px;color:#cfcfcd}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))) .ctas{justify-content:flex-start;margin:var(--s-2) 0 0}
+/* Long labels wrap inside the panel instead of widening a 320 px page; on phones the actions fill the row. */
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))) .ctas .btn{white-space:normal;max-width:100%;text-align:center}
+@media (max-width:1023px){:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))) .ctas{flex-direction:column;align-items:stretch}}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))) .svc-contact a{color:#fff}
+:lang(zh-Hant) :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>h2,:lang(zh-Hans) :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>h2{letter-spacing:0}
+@media (min-width:1024px){
+  :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))){grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s-8);padding:var(--s-8)}
+  :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>*{grid-column:1}
+  :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>.ctas{grid-column:2;grid-row:1 / span 4;align-self:center;flex-direction:column;align-items:stretch;margin:0}
+  /* A panel holding only actions and a note (product pages) keeps them together on the left. */
+  :is(.v52-page) section.final>.container:not(:has(>h2,>p:not(.note))){grid-template-columns:auto minmax(0,1fr)}
+  :is(.v52-page) section.final>.container:not(:has(>h2,>p:not(.note)))>.ctas{grid-column:1;grid-row:1}
+  :is(.v52-page) section.final>.container:not(:has(>h2,>p:not(.note)))>.note{grid-column:2;grid-row:1}
+}
+/* Service detail pages: the same panel. */
+:is(.v52-page) #service-body>.service-cta{background-color:#141414;background-image:url("/media/brand/dark/wide/01-cta-footer-band.svg");background-size:cover;background-position:right center;border-radius:var(--r-card)}

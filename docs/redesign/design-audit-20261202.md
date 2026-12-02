@@ -40,6 +40,18 @@ Inventory across 18 pages (v5.2 and legacy) from computed styles. Hover was alre
 
 The Platform and Industries selector cards (73–95 px tall) are tab lists, not buttons, and keep their card shape on the 16 px radius. `tests/e2e/system.spec.ts` holds the scale on 15 pages (button heights, boxed-surface radii, one headline size per script); it was shown to fail when the old 52 px padding and a 28 px radius are injected.
 
+## Round 3: page endings, menus and footer (same day)
+
+Captured the header menus (desktop dropdowns, phone drawer), the footer and the last screen of six templates.
+
+| Finding (before) | Fix |
+| --- | --- |
+| Pages ended four ways: a boxed centred panel (About), a boxed split band (Platform, case studies), a full-bleed band with a headline (Services), and a full-bleed band with only a sentence and a button (Products, solutions, product pages). The full-bleed bands ran straight into the dark footer, so the call to action and the footer read as one slab. | One closing panel on every page: dark with the brand line art, 16 px corners, inside the page grid, with white space before the footer. The heading (or, where there is none, the closing sentence as the title) on the left; the actions on the right from 1024 px, stacked full width on phones. The legacy band and the service-detail panel use the same panel. |
+| Phone footer: the decorative line art ran through the link text (a magenta stroke across "Partners"). | No line art in the footer below 700 px; it stays on wider screens. |
+| Header dropdowns and the phone drawer. | Checked; consistent, no change. |
+
+The 320 px fit test caught one regression during the change (the "Get your free AI-readiness scan" label widening /en/cases by 20 px); panel buttons now wrap. `tests/e2e/system.spec.ts` also holds the closing panel (inside the grid, 16 px, at least 40 px before the footer) on eight templates.
+
 ## Verification
 
 Production build; CP1 build-output and CP1b baseline (html and 404) gates; `npm test` (914 passed); Chromium Playwright 274 passed, 1 skipped, including the CSS budget, first-scroll drift and axe specs; after items 1 and 2, 275 passed with the new system spec, and every gate re-run. Screens checked in EN, 繁 and 简 at 1440 and 390 px.
