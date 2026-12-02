@@ -58,3 +58,32 @@ test("pages end on one closing panel, separated from the footer", async ({ page 
     expect(r.gap, `${path}: space before the footer`).toBeGreaterThanOrEqual(40);
   }
 });
+
+// Round 5: the hero spec keeps the copy column clear of Orb v2's solid disk (plate x 760-1158). On tall
+// windows the plate scaled up and the disk slid under the copy (69 px at 1024x1366); it is now anchored
+// at 40 % there. Checked at tall, tablet and desktop sizes in both scripts.
+test("the homepage hero copy stays clear of the solid disk at every window shape", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [w, h] of [[901, 1000], [1024, 768], [1024, 1366], [1180, 900], [1440, 900], [1920, 1080]]) {
+    await page.setViewportSize({ width: w, height: h });
+    for (const locale of ["en", "zh-hant"]) {
+      await page.goto(`/${locale}`);
+      const r = await page.evaluate(() => {
+        const hero = document.querySelector(".c2-hero")!;
+        const img = hero.querySelector(".c2-poster") as HTMLElement;
+        const box = img.getBoundingClientRect();
+        const posX = parseFloat(getComputedStyle(img).objectPosition.split(" ")[0]) / 100;
+        const s = Math.max(box.width / 1920, box.height / 1080);
+        const discLeft = box.left + (box.width - 1920 * s) * posX + 760 * s;
+        let copyRight = 0;
+        for (const e of hero.querySelectorAll(".c2-copy h1, .c2-copy p, .c2-copy .c2-ctas a")) {
+          const range = document.createRange();
+          range.selectNodeContents(e);
+          for (const rect of range.getClientRects()) copyRight = Math.max(copyRight, rect.right);
+        }
+        return { discLeft, copyRight };
+      });
+      expect(r.discLeft - r.copyRight, `${locale} ${w}x${h}`).toBeGreaterThanOrEqual(16);
+    }
+  }
+});

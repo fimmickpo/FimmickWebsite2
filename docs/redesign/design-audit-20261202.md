@@ -62,6 +62,18 @@ Captured the article template (about 1,000 pages across three languages), the Kn
 | Homepage: the review-process diagram (rebuilt in #62) sat between "Questions" and its questions. | Shown above the heading (CSS order; content order unchanged). |
 | Article sidebar. | Checked: it already stays in view while reading; no change. |
 
+## Round 5: tablets, tall windows and keyboard focus (same day)
+
+Captured eight templates at 820 and 1024 px; measured the homepage hero at ten window shapes; tabbed through eight templates.
+
+| Finding (before) | Fix |
+| --- | --- |
+| Homepage hero, tall windows: the Orb v2 plate covers the hero by its height, so on windows narrower than 4:3 it scaled up and its centred solid disk slid under the copy: 69 px at 1024×1366 (iPad Pro portrait), 24–37 px at 901×1000. The hero spec's one rule for v2 is that the copy does not cover the solid disk. | From 901 px on windows narrower than 4:3, the plate (poster and film together) is anchored at 40 % instead of 50 %. After: the copy clears the disk by 39–86 px at every tall and tablet size measured; windows wider than 4:3 (1280×800, 1440×900, 1920×1080 …) are unchanged. **Hero owner to confirm**: this changes the plate's position on tall windows only. |
+| Tablet layouts (820, 1024) for home, products, a product page, a solution page, a service page, About, Platform, Contact. | Checked; split heroes stack below 1024, the label columns start at 1024, no overflow. No change. |
+| Keyboard focus: every focusable element across eight templates (header, menus, cards, forms, FAQ, footer). | Checked: all 41 tab stops on the sampled pages change visibly on focus (the check flags every one when focus styles are stripped). No change. |
+
+`tests/e2e/system.spec.ts` now also holds the hero clearance (≥ 16 px) at six window shapes in EN and 繁.
+
 ## Verification
 
 Production build; CP1 build-output and CP1b baseline (html and 404) gates; `npm test` (914 passed); Chromium Playwright 274 passed, 1 skipped, including the CSS budget, first-scroll drift and axe specs; after items 1 and 2, 275 passed with the new system spec, and every gate re-run. Screens checked in EN, 繁 and 简 at 1440 and 390 px.
