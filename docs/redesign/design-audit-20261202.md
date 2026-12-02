@@ -25,11 +25,21 @@ The brand system is strong: a single magenta, a green marker, Roboto at weight 9
 
 ## Still open (bigger than a CSS pass)
 
-1. **Platform, Industries, Functions and the 21 case studies** still use the older `u-v52` components: tabs, before/after toggles and editorial rows with their own card styles (radius 6/8/16/999, five button heights). They now share the type scale, but their components should move onto the v5.2 card and button set.
-2. **Buttons:** primary buttons are 60 px on v5.2 pages, 52 px on contact, 48/44 px on the older templates. One size per context (hero 60, inline 48) would finish the consistency work.
+1. ~~Older templates' components~~ and 2. ~~button sizes~~: done, see "Items 1 and 2" below.
 3. **Photography** appears only on Services and the case studies; Products, Solutions, About and Contact are illustration-only. A small set of real team or workshop photographs on About and Contact would add the human proof the copy promises.
 4. **About and Contact** are the shortest pages on the site (about 2,000 and 1,500 px) and carry little proof: no faces, numbers or client names. That needs content, not layout.
 
+## Items 1 and 2: controls and corners (follow-up, same day)
+
+Inventory across 18 pages (v5.2 and legacy) from computed styles. Hover was already unified (border to magenta, no lift). What differed:
+
+| Before | After |
+| --- | --- |
+| Base button heights 60, 56, 52, 48 and 44 px: v5.2 heroes 60, contact and service-detail CTAs 52, legacy heroes and closing bands 48, demo controls 44. | Three sizes as tokens (`tokens.css`): **56** for the page's primary action (hero, closing band, form submit, service CTA), **48** default, **44** compact controls inside demos and filters. The homepage hero's 60 px pill is spec-locked and unchanged. |
+| Corner radii 6, 8, 10, 12, 16, 24 and 28 px: photographs 28, form fields 10 (some 8), notes and tiles 10, product screens 12, the product team panel 24. | Three values: **8** (`--r-field`: fields, FAQ rows, small notes and tiles), **16** (`--r-card`: cards, panels, photographs, screens), and a pill only for chips and toggles. Twelve hard-coded 10 px radii moved to the token. |
+
+The Platform and Industries selector cards (73–95 px tall) are tab lists, not buttons, and keep their card shape on the 16 px radius. `tests/e2e/system.spec.ts` holds the scale on 15 pages (button heights, boxed-surface radii, one headline size per script); it was shown to fail when the old 52 px padding and a 28 px radius are injected.
+
 ## Verification
 
-Production build; CP1 build-output and CP1b baseline (html and 404) gates; `npm test` (914 passed); Chromium Playwright 274 passed, 1 skipped, including the CSS budget, first-scroll drift and axe specs. Screens checked in EN, 繁 and 简 at 1440 and 390 px.
+Production build; CP1 build-output and CP1b baseline (html and 404) gates; `npm test` (914 passed); Chromium Playwright 274 passed, 1 skipped, including the CSS budget, first-scroll drift and axe specs; after items 1 and 2, 275 passed with the new system spec, and every gate re-run. Screens checked in EN, 繁 and 简 at 1440 and 390 px.

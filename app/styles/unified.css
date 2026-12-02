@@ -117,3 +117,13 @@
       var(--white);
   }
 }
+
+/* Design audit item 2 (2 Dec 2026): the legacy-layout templates (Platform, Industries, Functions, case
+   studies) on the same control and corner set as the v5.2 pages (tokens.css). */
+.u-v52 .btn { min-height: var(--btn-h); padding: 10px 22px; line-height: 24px; }
+.u-v52 :is(.page-hero, .cta-band) .btn-row .btn:not(.btn--small) { min-height: var(--btn-h-lg); padding: 14px 28px; font-size: 18px; }
+.u-v52 .btn--small { min-height: var(--btn-h-sm); padding: 8px 18px; line-height: 24px; }
+.u-v52 .page-hero__photo { border-radius: var(--r-card) var(--r-card) 0 0; }
+.u-v52 :is(.photo, .cine-eco__photo) { border-radius: var(--r-card); }
+.u-v52 .page-hero__photo.photo { border-radius: var(--r-card) var(--r-card) 0 0; }
+.u-v52 :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) { border-radius: var(--r-field); }

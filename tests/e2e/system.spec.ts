@@ -1,0 +1,40 @@
+import { expect, test } from "@playwright/test";
+
+// One control and corner set across every template (design audit items 1–2, 2 Dec 2026; tokens in
+// app/styles/tokens.css). Buttons: 56 (primary action), 48, 44 (compact controls in demos and filters);
+// the homepage hero's 60 px pill is spec-locked. Boxed surfaces: 8 (fields, small tiles), 16 (cards,
+// panels, photographs) or a pill (chips, toggles). Headlines: one display size per width.
+
+const PAGES = ["/en", "/en/products", "/en/products/geo", "/en/solutions/property", "/en/services", "/en/services/crm-sales", "/en/about", "/en/contact", "/en/cases", "/en/platform", "/en/industries/retail-ecommerce", "/en/functions/growth", "/en/case-studies/hotel-guest-experience-recovery", "/zh-hant/platform", "/zh-hans/contact"];
+
+test("buttons, corners and headlines stay on the shared scale at 1440px", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const headlineSizes = new Set<number>();
+  for (const path of PAGES) {
+    await page.goto(path);
+    const found = await page.evaluate(() => {
+      const main = document.querySelector("main")!;
+      const visible = (e: Element) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+      const buttons = [...main.querySelectorAll("a.btn, button.btn")].filter(visible).filter((e) => !e.closest(".c2-hero"))
+        .map((e) => ({ h: Math.round(e.getBoundingClientRect().height), what: e.className }));
+      const radii: { r: number; what: string }[] = [];
+      for (const e of main.querySelectorAll("*")) {
+        if (!visible(e) || e.closest(".c2-hero")) continue;
+        const c = getComputedStyle(e);
+        const r = parseFloat(c.borderTopLeftRadius);
+        const boxed = parseFloat(c.borderTopWidth) > 0 || c.backgroundColor !== "rgba(0, 0, 0, 0)";
+        const { width, height } = e.getBoundingClientRect();
+        if (r > 0 && boxed && width > 120 && height > 40 && !e.matches("button.btn, a.btn")) radii.push({ r, what: `${e.tagName}.${e.className}` });
+      }
+      const h1 = main.querySelector("h1");
+      return { buttons, radii, h1: h1 ? parseFloat(getComputedStyle(h1).fontSize) : 0 };
+    });
+    for (const b of found.buttons) expect([44, 48, 56], `${path}: ${b.what} is ${b.h}px`).toContain(b.h);
+    for (const x of found.radii) expect(x.r === 8 || x.r === 16 || x.r >= 999, `${path}: ${x.what} radius ${x.r}`).toBe(true);
+    // Solution pages set the name as a small h1 label and the promise as the display line (see v52-pages.css).
+    if (path !== "/en" && !path.startsWith("/en/solutions/") && found.h1 > 30) headlineSizes.add(Math.round(found.h1));
+  }
+  // English and Chinese each have one display size.
+  expect([...headlineSizes].length, `headline sizes: ${[...headlineSizes].join(", ")}`).toBeLessThanOrEqual(2);
+});

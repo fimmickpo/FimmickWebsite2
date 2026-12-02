@@ -155,3 +155,16 @@
   --fs-cine: clamp(2.6rem, 1.3rem + 3.5vw, 4.6rem);
   --fs-cine-h2: clamp(2rem, 1.35rem + 2.5vw, 3.3rem);
 }
+
+/* Controls and corners, one set for every template (design audit item 2, 2 Dec 2026).
+   Buttons: 56 px for the page's primary action (hero, closing band, form submit), 48 px everywhere
+   else, 44 px only for compact controls inside demos and filters. The homepage hero's 60 px pill is
+   spec-locked and keeps its own size. Corners: 8 px for form fields and small tiles, 16 px for every
+   card, panel and photograph, a pill only for chips and toggles. */
+:root {
+  --btn-h-lg: 56px;
+  --btn-h: 48px;
+  --btn-h-sm: 44px;
+  --r-field: 8px;
+  --r-card: 16px;
+}
