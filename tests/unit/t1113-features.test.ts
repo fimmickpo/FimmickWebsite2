@@ -32,7 +32,7 @@ describe("13 Nov product features and R1 copy", () => {
       // 30 Nov 2026 (Willy): feature lists keep only the form rows whose screens were captured (ALLOW-LIST.md,
       // AI product pack). This supersedes the t1113 Pro-plan, client-report and CRM CSV/AI Ops items.
       expect(geo).not.toMatch(/Pro plans|Pro 方案|client reports|客戶報告|客户报告|magic link|Sign in with Google/);
-      expect(geo).toMatch(/does not track AI mentions or guarantee citations|掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。|体检衡量的是就绪程度/);
+      expect(geo).toMatch(/does not track AI mentions or guarantee citations|(?:掃描|體檢)量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用|体检衡量的是就绪程度/);
       expect(geo).not.toMatch(/Share-of-Voice|history over time|一段時間內的歷史|一段时间内的历史/);
       expect(geo).not.toMatch(/\$|HK\$|USD|trial/);
       expect(crm).not.toMatch(/CSV|Revenue Desk/);

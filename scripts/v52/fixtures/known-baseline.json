@@ -1,6 +1,6 @@
 {
   "provenance": {
-    "note": "Exact CP1b baseline. 2xx rows are separate from raw 404 rows. The 73 KHM title/meta_desc fields are not the 20-page allowlist and do not include og/twitter. Unified v3 removed NAP-003, NAP-006, NAP-007, TID-001 and TID-002 because the Phase 1 solutions pages no longer emit those phrases or the t789u id.",
+    "note": "Exact CP1b baseline. 2xx rows are separate from raw 404 rows. The 73 KHM title/meta_desc fields are not the 20-page allowlist and do not include og/twitter.",
     "occurrencesAreExact": true,
     "wildcards": false
   },
@@ -32,6 +32,18 @@
     {
       "kind": "marker",
       "httpClass": "2xx",
+      "route": "/zh-hans/products/aip",
+      "location": "main",
+      "marker": "未经批准",
+      "value": "批准、修改或拒绝；未经批准，不会对外发出",
+      "count": 1,
+      "owner": "Fiona",
+      "resolvingCp": "true limitation retained; baseline only, not a deletion",
+      "id": "NAP-003"
+    },
+    {
+      "kind": "marker",
+      "httpClass": "2xx",
       "route": "/zh-hant/platform/agents",
       "location": "main",
       "marker": "未經批准",
@@ -52,6 +64,18 @@
       "owner": "Fiona",
       "resolvingCp": "true limitation retained; baseline only, not a deletion",
       "id": "NAP-005"
+    },
+    {
+      "kind": "marker",
+      "httpClass": "2xx",
+      "route": "/zh-hant/products/aip",
+      "location": "main",
+      "marker": "未經批准",
+      "value": "批准、修改或拒絕；未經批准，不會對外發出",
+      "count": 1,
+      "owner": "Fiona",
+      "resolvingCp": "true limitation retained; baseline only, not a deletion",
+      "id": "NAP-006"
     },
     {
       "kind": "kh-fallback",

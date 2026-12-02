@@ -1,46 +1,52 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import products from "@/content/v52/pages/products.json";
 
 /**
- * The product-page layout (app/styles/v52-pages.css, "Product pages") styles the run's lists by
- * position: 1 pain points, 2 how it works (numbered), 3 capabilities (tiles), 4 boundaries (fine print).
- * If a product's run changes order, the wrong list would be numbered or tiled, so the order is held here.
+ * Product pages (content fixes approved 2 Dec 2026): each page is five sections the layout in
+ * app/styles/v52-pages.css ("Product pages") styles by id — who it's for, the problem, how it works,
+ * what it does, what stays with your team — then its screens, if it has any. The test holds that
+ * shape, and keeps out the writing-team notes the rewrite removed.
  */
-type Node = { el?: string; cls?: string; c?: Node[] } | string;
+type El = { el?: string; cls?: string; id?: string; c?: Node[] };
+type Node = El | string;
+const isEl = (n: Node | undefined): n is El => typeof n === "object" && n !== null && !!n.el;
+const SHAPE: [string, string[]][] = [
+  ["p-who", ["h2", "p"]],
+  ["p-problem", ["h2", "ul.bul"]],
+  ["p-how", ["h2", "ol.steps"]],
+  ["p-does", ["h2", "ul.bul"]],
+  ["p-team", ["h2", "ul.bul"]],
+];
+const kids = (s: El) => (s.c?.find((c): c is El => isEl(c) && c.cls === "container")?.c ?? []).filter(isEl);
 
-function prodSecRun(tree: Node[]): string[] | undefined {
-  for (const node of tree) {
-    if (typeof node === "string" || !node) continue;
-    if (node.el === "section" && node.cls === "prod-sec") {
-      const container = node.c?.find((c): c is Exclude<Node, string> => typeof c === "object" && c.cls === "container");
-      return container?.c?.filter((c): c is Exclude<Node, string> => typeof c === "object" && !!c.el).map((c) => c.el + (c.cls ? `.${c.cls}` : ""));
-    }
-    if (node.c) {
-      const found = prodSecRun(node.c);
-      if (found) return found;
-    }
-  }
-  return undefined;
-}
-
-describe("product pages keep the long-form run the layout is keyed on", () => {
-  for (const [slug, locales] of Object.entries(products as Record<string, Record<string, Node[]>>)) {
+describe("product pages keep the sectioned layout", () => {
+  for (const [slug, locales] of Object.entries(products as unknown as Record<string, Record<string, Node[]>>)) {
     for (const [locale, tree] of Object.entries(locales)) {
-      it(`${slug} (${locale}) opens with h2, p, then four h2 + list pairs`, () => {
-        const run = prodSecRun(tree);
-        expect(run, "no .prod-sec run").toBeDefined();
-        expect(run!.slice(0, 10)).toEqual(["h2", "p", "h2", "ul.bul", "h2", "ul.bul", "h2", "ul.bul", "h2", "ul.bul"]);
-        // Anything after the run (a diagram, stills) is media, never another heading or list.
-        for (const el of run!.slice(10)) expect(el).not.toMatch(/^(h2|ul|ol)/);
+      it(`${slug} (${locale}): who, problem, how, does, team, then screens`, () => {
+        const runs = tree.filter((n): n is El => isEl(n) && n.cls === "prod-sec");
+        expect(runs.map((s) => s.id)).toEqual([...SHAPE.map(([id]) => id), ...(runs.length > 5 ? ["p-screens"] : [])]);
+        for (const [i, [, shape]] of SHAPE.entries()) expect(kids(runs[i]).map((n) => n.el + (n.cls ? `.${n.cls}` : ""))).toEqual(shape);
+        // every step opens with its bold title
+        const steps = kids(runs[2])[1].c!.filter(isEl);
+        expect(steps.length).toBeGreaterThan(1);
+        for (const step of steps) expect(isEl(step.c?.[0]) && (step.c![0] as El).el === "strong").toBe(true);
       });
     }
   }
 });
 
+describe("product pages do not publish notes to the writing team", () => {
+  const NOTES = [/display name is/i, /this public copy/i, /official product interface/i, /built-in module/i, /not verified product facts/i, /顯示名稱/, /显示名称/, /官方介面/, /官方界面/];
+  it("no product page carries a removed note", () => {
+    const text = JSON.stringify(products);
+    for (const re of NOTES) expect(text, String(re)).not.toMatch(re);
+  });
+});
+
 describe("hub links never show a raw path as their text", () => {
-  it("every on-site link in the page content trees reads as words", async () => {
-    const fs = await import("node:fs");
-    const path = await import("node:path");
+  it("every on-site link in the page content trees reads as words", () => {
     const dir = path.resolve("content/v52/pages");
     const offenders: string[] = [];
     const walk = (node: unknown, file: string) => {
