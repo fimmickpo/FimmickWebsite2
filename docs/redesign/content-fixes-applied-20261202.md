@@ -26,7 +26,7 @@ The content-fixes doc (drafts for the content owner, 2 Dec) was approved in full
 - **Chinese for Seminars was translated here.** The doc drafted Seminars in English only; the 繁 lines are a translation of the approved English and need a native check.
 - **zh-Hans for all new copy is machine conversion** of the approved zh-Hant with `lib/hans.ts` (the repo's route for new Chinese copy). The previous zh-Hans product pages had been edited natively; the new ones need the native review the release runbook (B3) calls for.
 - **The FAQ "case examples" mention is not a link.** FAQ answers are plain text in the content model; the sentence is kept.
-- **Platform: the new heading repeats its eyebrow.** The approved heading "What runs on the platform" is also the section's existing eyebrow, so the two read the same. Suggest changing one of them.
+- **Platform heading: new wording, not in the doc.** The approved "What runs on the platform" was already the section's eyebrow, so the heading was changed to "Each business job, and the products behind it" (繁 每項業務工作，以及背後的產品). Needs the content owner's approval.
 - **Simplified hero:** the line-break hint (option A, no wording change) was applied to zh-Hans as well, which had the same lone-word break.
 - **Release baseline:** the AI Platform's 繁/简 limit "未經批准，不會對外發出" contains a watched phrase; it was added to the CP1b baseline as a retained limitation (NAP), like the four existing Platform rows, with the generator.
 
