@@ -35,7 +35,7 @@ const missingKnowledgePages = knowledgeLocales.flatMap((locale) => {
   return pages;
 });
 /** Moved pages; the two retired case studies answer 410 from their own route instead. */
-const moved = localeMoves.filter((move) => !move.gone);
+const moved = localeMoves.filter((move) => !move.gone && move.from !== "/products/property-tools");
 
 const indexable = process.env.SITE_ENV === "production";
 
@@ -148,7 +148,16 @@ const nextConfig: NextConfig = {
     });
     // Rules run in order and the first match wins, so the specific single-hop rules come first and
     // no old link takes two redirects to reach its page (8.1.5).
+    const aiOps301 = ["en", "zh-hant", "zh-hans"].flatMap((locale) => [
+      { source: `/${locale}/products/property-tools`, destination: `/${locale}/products/ai-ops`, statusCode: 301 as const },
+      { source: `/${locale}/products/property-tools/:path*`, destination: `/${locale}/products/ai-ops`, statusCode: 301 as const },
+    ]);
     return [
+      ...aiOps301,
+      { source: "/zh-hk/products/property-tools", destination: "/zh-hant/products/ai-ops", statusCode: 301 as const },
+      { source: "/zh-hk/products/property-tools/:path*", destination: "/zh-hant/products/ai-ops", statusCode: 301 as const },
+      { source: "/zh-cn/products/property-tools", destination: "/zh-hans/products/ai-ops", statusCode: 301 as const },
+      { source: "/zh-cn/products/property-tools/:path*", destination: "/zh-hans/products/ai-ops", statusCode: 301 as const },
       // "/" is redirected in proxy.ts, by Accept-Language (audit S6); next.config redirects run first,
       // so it cannot live here.
       // An old locale prefix on a moved path goes straight to the final URL.

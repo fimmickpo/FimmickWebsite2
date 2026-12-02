@@ -20,10 +20,10 @@ import { CaseCards, EnquirySection, ExampleBlock, FlowStrip, IndustryCards, Rela
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return localeSlugParams([...pageProducts.map((p) => productSlug(p.id)), "aip", "property-tools"]);
+  return localeSlugParams([...new Set([...pageProducts.map((p) => productSlug(p.id)), ...Object.keys(v52ProductIds)])]);
 }
 
-/** AI Content Studio is the #creativemax section of /products/aip; /products/creativemax redirects there. */
+/** Legacy creativemax and property-tools URLs redirect; they are not pages. */
 const pageProducts = products.filter((p) => p.id !== "creativemax");
 const find = (slug: string) => pageProducts.find((p) => productSlug(p.id) === slug);
 

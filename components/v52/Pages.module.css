@@ -11,6 +11,23 @@
   text-wrap: balance;
 }
 
+/* Chinese Section 2: keep-all would paint the whole sentence over the job cards.
+   Natural breaks stay inside the left column; 客戶 / 客户 stay on one line. */
+.screen :global(.jobs > .container > .sec-head) {
+  min-width: 0;
+}
+
+.screen :global(.jobs) :global(.sec-head) h2:lang(zh-Hant),
+.screen :global(.jobs) :global(.sec-head) h2:lang(zh-Hans) {
+  min-width: 0;
+  max-inline-size: 100%;
+  font-size: min(var(--section-display), 62px);
+  word-break: normal;
+  line-break: strict;
+  overflow-wrap: normal;
+  text-wrap: wrap;
+}
+
 .screen :global(.jobs .jobs-grid) {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;

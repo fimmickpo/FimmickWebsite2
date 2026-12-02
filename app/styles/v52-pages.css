@@ -271,6 +271,18 @@
 /* Award pass 3 (30 Nov 2026). Card titles wrap with their arrow: the title flows inline so a wrapped
    name keeps its arrow after the last word (an inline-flex title floated the arrow beside the block). */
 :is(.v52-page, .v52-chrome) .card-title{display:inline-block;min-height:44px;padding:8px 0}
+video.motion-plate{display:block;width:100%;height:auto;background:#000}
+img.infographic,img.still,img.motion-fallback{display:block;width:100%;height:auto}
+img.still{object-fit:contain;background:#f5f5f4}
+img.motion-fallback{display:none}
+@media (prefers-reduced-motion:reduce){video.motion-plate{display:none}img.motion-fallback{display:block}}
+:lang(zh-Hant) :is(.v52-page,.v52-chrome),:lang(zh-Hans) :is(.v52-page,.v52-chrome){line-break:strict}
+@media (min-width:901px){
+:lang(zh-Hant) :is(.v52-page) :is(h1,h2,h3),:lang(zh-Hans) :is(.v52-page) :is(h1,h2,h3){text-wrap:wrap;word-break:keep-all;overflow-wrap:normal}
+:lang(zh-Hant) :is(.v52-page) .jobs .sec-head h2,:lang(zh-Hans) :is(.v52-page) .jobs .sec-head h2{word-break:normal;overflow-wrap:normal;text-wrap:wrap;min-width:0;max-width:100%}
+:is(.v52-page) .nowrap{white-space:nowrap}
+:lang(zh-Hant) :is(.v52-page) .sec-head,:lang(zh-Hans) :is(.v52-page) .sec-head{max-width:42rem}
+}
 
 /* Services hub: from 1024 px each service is one editorial row (number · name and promise · scope ·
    deliverables · link) instead of a 4-column card grid that left single-service groups 80 % empty. */

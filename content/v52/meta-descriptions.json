@@ -62,36 +62,6 @@
     "en": "This Privacy Policy describes how Fimmick Limited (FIMMICK) handles personal data in connection with the FIMMICK website, FIMMICK services, and the FIMMICK Content Calendar application.",
     "zh-hant": "本隱私政策說明 Fimmick Limited（FIMMICK）如何處理與 FIMMICK 網站、FIMMICK 服務，以及 FIMMICK Content Calendar 應用程式有關的個人資料。"
   },
-  "products/aip": {
-    "en": "FIMMICK AI Platform is our core platform, where AI agents prepare research, drafts and reports for your team to review. Nothing is published, sent or applied without a named person’s sign-off.",
-    "zh-hant": "FIMMICK AI Platform 是我們的核心平台：AI 代理準備研究、草稿及報告，交您的團隊審閱。沒有指定人員明確簽批，不會發佈、寄出或套用任何內容。",
-    "zh-hans": "FIMMICK AI Platform 是我们的核心平台：AI 智能体准备研究、草稿和报告，交由您的团队审核。没有指定人员明确签批，不会发布、寄出或套用任何内容。"
-  },
-  "products/crm-ops": {
-    "en": "AI CRM keeps every lead, renewal and task in one place, with AI Review suggesting next steps for your team to approve; messages, quotes and other sensitive actions need human confirmation.",
-    "zh-hant": "AI CRM 將每個銷售線索、續約及任務集中一處，由 AI Review 提出下一步建議，交您的團隊批准。訊息、報價及其他敏感操作均須由人確認。",
-    "zh-hans": "AI CRM 将每条销售线索、续约和任务集中在一处，由 AI Review 提出下一步建议，交由您的团队批准。消息、报价及其他敏感操作均须由人确认。"
-  },
-  "products/property-tools": {
-    "en": "AI Ops is one staff back office for to-dos, batch jobs, customer messages and approvals, where automated workflows run only after a person approves them.",
-    "zh-hant": "AI Ops：員工後台集中處理待辦、批次作業、客戶訊息及審批；自動化流程經人員批准後才執行。",
-    "zh-hans": "AI Ops：员工后台集中处理待办、批量作业、客户消息和审批；自动化流程经人员批准后才执行。"
-  },
-  "products/social-listening": {
-    "en": "FIMMICK runs the platform for you; your team reviews brand performance, trend comparisons and consumer topics, and decides what to do next.",
-    "zh-hant": "由 FIMMICK 代為運作平台；您的團隊查看品牌表現、趨勢比較及消費者話題，再決定下一步。",
-    "zh-hans": "由 FIMMICK 为您运营平台；您的团队查看品牌表现、趋势对比和消费者话题，再决定下一步。"
-  },
-  "products": {
-    "en": "Each product does one job well. Your team decides whether to use the output. Start with the job that matters most today.",
-    "zh-hant": "每項產品專注做好一項工作，是否採用成果由您的團隊決定。請從對您業務當前最重要的工作開始。",
-    "zh-hans": "每项产品专注做好一项工作，是否采用成果由您的团队决定。请从对您业务当前最重要的工作开始。"
-  },
-  "scan": {
-    "en": "Our GEO (Generative Engine Optimisation) scan shows how ready your website is to be found and recommended by AI search, and which three changes to make first.",
-    "zh-hant": "我們的 GEO（生成式引擎優化）體檢會顯示您的網站是否準備就緒，能被 AI 搜尋找到並推薦，以及應優先處理的三項修改。",
-    "zh-hans": "我们的 GEO（生成式引擎优化）体检会显示您的网站是否准备就绪，能被 AI 搜索找到并推荐，以及应优先处理的三项修改。"
-  },
   "services/ai-training": {
     "en": "Knowing how to produce a draft is different from knowing whether to use it.",
     "zh-hant": "懂得產生草稿，與懂得判斷是否應使用草稿，是兩回事。實務學習應連接工作、所需資料，以及人員進行下一步前必須完成的檢查。"
@@ -170,20 +140,6 @@
     "en": "We combine AI transformation, digital marketing, marketing automation, CRM and sales, and search to help your team work with fewer manual steps.",
     "zh-hant": "我們結合 AI 轉型、數碼營銷、營銷自動化、CRM 與銷售及搜尋優化，協助您的團隊減少人手步驟。每項合作都由一個問題開始，訂明由人審閱的環節，並在開展前確認範圍。",
     "zh-hans": "当产品需要专业支持方能顺利推出时，我们的团队会提供协助。服务范围与您共同确定，并由您的团队决定。"
-  },
-  "solutions/management": {
-    "en": "For leadership teams: a readiness review, a prioritised roadmap and role-based training, so AI moves from scattered trials to work your people own.",
-    "zh-hant": "為管理層而設：就緒程度檢視、按優先次序排列的路線圖及按角色設計的培訓，讓 AI 由零散試用，變成由同事負責的實際工作。",
-    "zh-hans": "为管理层而设：就绪程度检视、按优先次序排列的路线图及按角色设计的培训，让 AI 由零散试用，变成由同事负责的实际工作。"
-  },
-  "solutions/property": {
-    "en": "For property agencies: listing marketing, enquiry follow-up and AI-search readiness in one set of tools, with your agents deciding at each step.",
-    "zh-hant": "為地產代理而設：盤源推廣、查詢跟進及 AI 搜尋就緒，集中在同一套工具，每一步都由您的代理決定。",
-    "zh-hans": "为地产代理而设：房源推广、查询跟进及 AI 搜索就绪，集中在同一套工具，每一步都由您的代理决定。"
-  },
-  "solutions": {
-    "zh-hans": "我们专注于熟悉其工作模式及规范的行业，并一律以免费 AI 搜索就绪度体检作为起点。",
-    "en": "How FIMMICK products support different industries and teams. Each card shows how our products can support a type of industry or team."
   },
   "terms": {
     "en": "These Terms & Conditions are issued by Fimmick Limited (FIMMICK). You do not need an account, and you do not need to log in, to read them.",

@@ -41,6 +41,7 @@ export function v52Metadata(locale: Locale, id: string): Metadata {
 }
 
 const HERO_WOFF2 = "/assets/hero/Roboto-VariableFont_wdth,wght.woff2";
+const HERO_POSTER = "/media/motion/hero-orb-v2-poster.webp";
 /** The Simplified hero H1 (bold, font-display: block) is the LCP element; this face draws it. */
 const HERO_TC_BOLD_WOFF2 = "/assets/hero/NotoSansTC-Bold-hero-v0.2.3.woff2";
 /** Renders one locked v5.2 page body. The route shell supplies the nav and footer. */
@@ -55,8 +56,11 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   // floated resource hint and again inside the layout head. preload() is the
   // single hint, the same call next/font uses. Traditional home keeps the
   // existing :lang(zh-Hant) family override, so it does not request this face.
+  if (id === "home") preload(HERO_POSTER, { as: "image", fetchPriority: "high" });
+  // The poster is the English LCP. The hero face still preloads, at a lower priority, so it does not
+  // take the first packets from that image. Simplified keeps the bold CJK face at high priority.
   if (id === "home" && locale !== "zh-hant") {
-    preload(HERO_WOFF2, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+    preload(HERO_WOFF2, { as: "font", type: "font/woff2", crossOrigin: "anonymous", fetchPriority: locale === "en" ? "low" : "high" });
   }
   // Without this the browser finds the C2TC bold face only after the first layout (about 1.9 s on a
   // throttled phone), so the Simplified H1 stays blank until about 3.7 s. Traditional uses the site Noto.

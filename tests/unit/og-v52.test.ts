@@ -9,7 +9,7 @@ describe("v5.2 share cards", () => {
     for (const id of ["home", "contact", "privacy", "scan"]) expect(hasV52ShareImage(id)).toBe(false);
   });
   it("splits Name — subtitle into eyebrow and headline", () => {
-    expect(v52ShareCard("en", "products/geo")).toEqual({ eyebrow: "Products · GEO / AI SEO", title: "Ready to be found and recommended by AI search" });
+    expect(v52ShareCard("en", "products/geo")).toEqual({ eyebrow: "Products", title: "GEO / AI SEO" });
     expect(v52ShareCard("en", "cases")).toEqual({ eyebrow: "Cases", title: "How the work gets done" });
   });
   it.each(locales)("every %s card has text and no brand suffix", (locale) => {

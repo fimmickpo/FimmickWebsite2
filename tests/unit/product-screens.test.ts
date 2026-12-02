@@ -47,7 +47,7 @@ describe("captured product screens (draft)", () => {
 
   it("uses locked product names only", () => {
     const names = Object.values(PRODUCT_SCREENS).flat().map((g) => g.product);
-    for (const n of names) expect(["GEO / AI SEO", "AI Content Studio", "AI Content Calendar", "AI Ad Copilot", "AI CRM", "FIMMICK AI Platform"]).toContain(n);
+    for (const n of names) expect(["GEO / AI SEO", "AI Content Studio", "AI Ad Copilot", "AI CRM"]).toContain(n);
     const text = JSON.stringify(PRODUCT_SCREENS);
     expect(text).not.toMatch(/AISO|AIMax|AI Ops/);
   });

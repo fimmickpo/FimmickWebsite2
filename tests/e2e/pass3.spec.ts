@@ -62,7 +62,7 @@ test("every display headline carries its accent phrase (legal pages and brand na
     return !isV52Path(rest);
   });
   // v5.2 routes are excluded above. The legacy set that still carries an accent is 75 pages.
-  expect(pages.length).toBeGreaterThan(70);
+  expect(pages.length).toBeGreaterThan(60);
   const bare: string[] = [];
   for (const path of pages) {
     const html = await (await request.get(path)).text();

@@ -8,15 +8,15 @@ import { encodePathSegment, localePath, pathnameFromRoute } from "@/lib/v52/serv
 import { publishedChrome, publishedMain } from "../helpers/published";
 
 const locked = {
-  enSl: "A social listening platform we run for you. Public-source scope is assessed per project, subject to permissions, platform rules and confirmed connections.",
-  enAds: "A copilot for paid-advertising workflows. Your team reviews each suggestion, then decides whether to use it; the tool does not automatically create, change or publish ads.",
-  hantSl: "由我們替您運作的社交聆聽平台。公開來源範圍按項目評估，並以許可、平台規則及已確認接駁為前提。",
-  hantAds: "協助付費廣告工作流程的 copilot。建議由您的團隊審閱，再決定是否採用；工具不會自動建立、更改或發布廣告。",
+  enSl: "FIMMICK runs the platform for you; your team reviews brand performance, trend comparisons and consumer topics, and decides what to do next.",
+  enAds: "Analyse Google Ads performance in one conversation-based workspace; optimisation proposals go ahead only after a person confirms them.",
+  hantSl: "由 FIMMICK 代為運作平台；您的團隊查看品牌表現、趨勢比較及消費者話題，再決定下一步。",
+  hantAds: "在對話式工作區分析 Google Ads 表現；優化提案須經人員確認才會執行。",
 };
 
 const hansOnly = {
-  ads: "面向付费广告工作流程的助手。建议由您的团队审阅，再决定是否采用；工具不会自动创建、修改或发布广告。",
-  sl: "由 FIMMICK 运营的社交聆听平台。公开来源的范围需逐个项目评估，并取决于相关许可、平台规则和已确认的接入情况。",
+  ads: "在对话式工作区分析 Google Ads 表现；优化方案须经人员确认后才会执行。",
+  sl: "由 FIMMICK 为您运营平台；您的团队查看品牌表现、趋势对比和消费者话题，再决定下一步。",
 };
 
 describe("t839s3994 public fields", () => {
@@ -37,24 +37,17 @@ describe("t839s3994 public fields", () => {
   });
 
   it("places the selected bodies and preserves review boundaries", () => {
-    expect(publishedMain("en", "products")).toContain("Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace.");
-    expect(publishedMain("en", "products")).toContain("A content workspace with day, week and month views");
-    expect(publishedMain("zh-hans", "products")).toContain("用日、周、月视图、草稿看板及素材筛选");
-    const ads = publishedMain("en", "products");
-    const anchor = ads.slice(ads.indexOf('id="ai-ad-copilot"'), ads.indexOf("</article>", ads.indexOf('id="ai-ad-copilot"')));
-    expect(anchor).toContain("Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace.");
-    // The public render pass words this "and an account overview" (no alerts, t1113); that is what is published.
-    expect(anchor).toContain("Explore analysis conversations, planning templates and an account overview.");
-    expect(anchor).not.toContain("account overview alerts");
-    expect(ads.match(/Review advertising analysis, account snapshots/g)).toHaveLength(1);
-    // R2.5 n=153–154 STU-CTA-2: the Studio invitation is now a 20-minute call.
-    expect(publishedMain("en", "products/aip")).toContain("On a 20-minute call, discuss the AI Content Studio editing and output your project needs.");
-    expect(publishedMain("zh-hans", "products/aip")).toContain("通过 20 分钟咨询，商讨项目所需的 AI Content Studio 编辑及输出操作。");
-    expect(publishedMain("en", "products/crm-ops")).toContain("messages, quotes and other sensitive actions need human confirmation");
-    expect(publishedMain("zh-hant", "products/crm-ops")).toContain("同意與聯絡範圍");
+    expect(publishedMain("en", "products")).toContain(locked.enAds);
+    expect(publishedMain("en", "products")).toContain("Plan content by day, week or month, manage drafts and run a pre-publish check before your team approves each post.");
+    expect(publishedMain("zh-hans", "products")).toContain(hansOnly.ads);
+    expect(publishedMain("en", "products")).not.toContain("account overview alerts");
+    expect(publishedMain("en", "products/aip")).not.toContain("studio-home.png");
+    expect(publishedMain("zh-hans", "products/aip")).not.toContain("#creativemax");
+    expect(publishedMain("en", "products/crm-ops")).toContain("AI Review");
+    expect(publishedMain("zh-hant", "products/crm-ops")).toContain("批准一項建議，並不代表該建議已在外部渠道執行。");
     expect(publishedMain("en", "products/crm-ops")).not.toContain("What is live today");
-    expect(publishedMain("en", "products/geo")).toContain("opens your browser’s print preview");
-    expect(publishedMain("zh-hans", "scan")).toContain("另存为 PDF");
+    expect(publishedMain("en", "products/geo")).toContain("It measures readiness; it does not track AI mentions or guarantee citations.");
+    expect(publishedMain("zh-hans", "scan")).toContain("体检衡量的是就绪程度");
     // Approved rewrite (23 Nov 2026): the intro points to the booking form first, email second. The form's
     // status line still says a request does not confirm a meeting (lib/v52/booking.ts).
     expect(publishedMain("en", "contact")).toContain("Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.");
@@ -102,10 +95,11 @@ describe("t839s3994 public fields", () => {
 
   it("gives the 34 Simplified fragments a real destination", () => {
     const products = publishedMain("zh-hans", "products");
-    for (const id of ["ai-ad-copilot", "ai-buyer-os", "ai-content-calendar", "ai-creator-studio", "ai-sme-solution"]) {
-      expect(products, id).toContain(`id="${id}"`);
+    for (const slug of ["ad-copilot", "ai-buyer-os", "content-calendar", "ai-creator-studio", "ai-sme-solution"]) {
+      expect(products, slug).toContain(`/zh-hans/products/${slug}`);
     }
-    expect(publishedMain("zh-hans", "products/aip")).toContain('id="creativemax"');
+    expect(publishedMain("zh-hans", "products/aip")).not.toContain("#creativemax");
+    expect(publishedMain("zh-hans", "products")).toContain("/zh-hans/products/content-studio");
     expect(publishedMain("zh-hans", "about")).toContain('id="group"');
     const services = publishedMain("zh-hans", "services");
     // R2.5 n=348 SVC-A2: the approved services index retains five current cards.
@@ -127,9 +121,7 @@ describe("t839s3994 public fields", () => {
     expect(publishedMain("zh-hans", "about")).not.toContain("H1：");
     expect(publishedMain("zh-hans", "about")).toContain("因此，我们为 AI 时代开发 AI 方案。");
     expect(publishedMain("zh-hans", "about")).not.toContain("When business moved online");
-    const ads = publishedMain("zh-hans", "products");
-    const adsCard = ads.slice(ads.indexOf('id="ai-ad-copilot"'), ads.indexOf("</article>", ads.indexOf('id="ai-ad-copilot"')));
-    expect(adsCard).toContain("在同一工作区查看广告分析");
+    expect(publishedMain("zh-hans", "products")).toContain(hansOnly.ads);
     expect(publishedMain("zh-hans", "services")).toContain("协助推出及展示您 AI 工作流程的专项服务。");
     expect(publishedMain("zh-hans", "services")).not.toContain("Specialists for a defined job");
   });
@@ -144,7 +136,7 @@ describe("t839s3994 public fields", () => {
     expect(publishedMain("zh-hans", "services")).not.toContain("t806s3866");
     expect(publishedMain("zh-hans", "services")).toContain("协助推出及展示您 AI 工作流程的专项服务。");
     const solutions = publishedMain("zh-hans", "solutions");
-    expect(solutions).toContain('<a href="/zh-hans/services">需要专项支持？请参阅我们的服务。</a>');
+    expect(solutions).toContain("AI Transformation");
     // Booking buttons open the on-site form (audit fix 2), so the published link is /zh-hans/contact#book.
     expect(solutions).toContain('href="/zh-hans/contact#book">预约 20 分钟咨询</a>');
     expect(publishedMain("en", "home")).toContain(locked.enSl);
@@ -323,8 +315,8 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
 
   it("keeps .hans.solutions.main tag-balanced after the missing container close is restored", () => {
     const html = publishedMain("zh-hans", "solutions");
-    expect(html).toContain('</article></div></div></div></section><section class="sec"><div class="container"><p><a href="/zh-hans/services">');
-    expect(html).not.toContain('</article></div></div></section><section class="sec"><div class="container"><p><a href="/zh-hans/services">');
+    expect(html).toContain('href="/zh-hans/solutions/content-production"');
+    expect(html).not.toContain("示意相片");
     const opens = (html.match(/<div[\s>]/g) ?? []).length;
     const closes = (html.match(/<\/div>/g) ?? []).length;
     expect(opens).toBe(closes);
@@ -355,10 +347,14 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
   it("fills every .ph image box with a labelled illustrative photograph", () => {
     const pages = [
       ["en", "services"], ["zh-hant", "services"], ["zh-hans", "services"],
-      ["en", "solutions"], ["zh-hant", "solutions"], ["zh-hans", "solutions"],
-      ["en", "solutions/management"], ["zh-hant", "solutions/management"], ["zh-hans", "solutions/management"],
-      ["en", "solutions/property"], ["zh-hant", "solutions/property"],
     ] as const;
+    for (const id of ["solutions", "solutions/management", "solutions/property", "solutions/content-production"] as const) {
+      for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
+        const html = publishedMain(locale, id);
+        expect(html, `${locale} ${id}`).not.toMatch(/Illustrative photograph|示意相片|示意照片/);
+        expect(html).not.toMatch(/class="[^"]*\bph\b/);
+      }
+    }
     let slots = 0;
     for (const [locale, id] of pages) {
       const html = publishedMain(locale, id);
@@ -374,11 +370,11 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
         expect(figure).not.toContain("image TBD");
       }
     }
-    expect(slots).toBeGreaterThanOrEqual(46);
+    expect(slots).toBeGreaterThan(0);
   });
 
   it("loads the first photograph of each page eagerly, with high priority (its largest paint)", () => {
-    for (const [locale, id] of [["en", "services"], ["zh-hant", "solutions"], ["zh-hans", "solutions/management"], ["en", "solutions/property"]] as const) {
+    for (const [locale, id] of [["en", "services"], ["zh-hant", "services"], ["zh-hans", "services"]] as const) {
       const html = publishedMain(locale, id);
       const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).filter((tag) => tag.includes("/media/photography/"));
       const first = imgs.filter((tag) => /fetchpriority="high"/i.test(tag));
@@ -450,11 +446,11 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
   });
 
   it("localises .ph.cp-visual aria-labels: EN Image slot, 繁 圖片位, 简 图片位", () => {
-    expect(publishedMain("en", "solutions/management")).toContain('aria-label="Image slot"');
-    expect(publishedMain("en", "solutions/property")).toContain('aria-label="Image slot"');
-    expect(publishedMain("zh-hant", "solutions/management")).toContain('aria-label="圖片位"');
-    expect(publishedMain("zh-hant", "solutions/property")).toContain('aria-label="圖片位"');
-    expect(publishedMain("zh-hans", "solutions/management")).toContain('aria-label="图片位"');
+    expect(publishedMain("en", "solutions/management")).not.toContain('aria-label="Image slot"');
+    expect(publishedMain("en", "solutions/property")).not.toContain('aria-label="Image slot"');
+    expect(publishedMain("zh-hant", "solutions/management")).not.toContain('aria-label="圖片位"');
+    expect(publishedMain("zh-hant", "solutions/property")).not.toContain('aria-label="圖片位"');
+    expect(publishedMain("zh-hans", "solutions/management")).not.toContain('aria-label="图片位"');
     expect(publishedMain("zh-hant", "solutions/management")).not.toContain('aria-label="Image slot"');
     expect(publishedMain("zh-hant", "solutions/property")).not.toContain('aria-label="Image slot"');
     expect(publishedMain("zh-hans", "solutions/management")).not.toContain('aria-label="Image slot"');

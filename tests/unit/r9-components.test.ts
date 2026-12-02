@@ -28,7 +28,7 @@ describe("R9 components", () => {
 
   it.each(locales)("home (%s) keeps the locked C2 hero hooks hero-c2.js needs", (locale) => {
     const html = publishedMain(locale, "home");
-    for (const hook of ['id="c2-hero"', 'id="c2-field"', 'id="c2-circle"', 'class="c2-video"', "muted=", 'data-poster-desktop="assets/hero/poster-desktop-en.webp"', 'class="c2-pause"', 'class="c2-skip"', 'id="hero-cta"']) expect(html).toContain(hook);
+    for (const hook of ['id="c2-hero"', 'data-orb="v2"', 'class="c2-video"', "muted=", 'class="c2-poster"', 'src="/media/motion/hero-orb-v2-poster.webp"', 'fetchPriority="high"', 'decoding="sync"', 'preload="none"', 'data-desktop="/media/motion/hero-orb-v2-1080p.mp4"', 'data-webm="/media/motion/hero-orb-v2-1080p.webm"', 'class="c2-pause"', 'class="c2-skip"', 'id="hero-cta"']) expect(html).toContain(hook);
     expect(html).toMatch(/class="c2-controls"[^>]*hidden=""/);
   });
 

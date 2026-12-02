@@ -125,7 +125,7 @@ describe("content-file check against the published site", () => {
 
   it("finds the hero and CTA strings, flags a capitalisation difference and a missing string", () => {
     expect(rows("brand").every((r) => r.status === "exact")).toBe(true);
-    expect(rows("home").map((r) => r.status)).toEqual(["exact", "exact", "missing", "missing", "case"]);
+    expect(rows("home").map((r) => r.status)).toEqual(["missing", "missing", "missing", "missing", "case"]);
   });
 
   it("finds no banned term on the site", () => {

@@ -23,7 +23,19 @@
     "products-overview": {
       "check": "present",
       "pages": [
-        "products"
+        "products",
+        "products/geo",
+        "products/ai-website",
+        "products/content-studio",
+        "products/content-calendar",
+        "products/ad-copilot",
+        "products/social-listening",
+        "products/crm-ops",
+        "products/ai-ops",
+        "products/aip",
+        "products/ai-buyer-os",
+        "products/ai-sme-solution",
+        "products/ai-creator-studio"
       ]
     },
     "products-geo": {
@@ -70,9 +82,9 @@
     "products-property-tools": {
       "check": "present",
       "pages": [
-        "products/property-tools",
         "products",
-        "home"
+        "home",
+        "products/ai-ops"
       ]
     },
     "products-ads": {
@@ -92,7 +104,11 @@
       "pages": [
         "solutions",
         "solutions/property",
-        "solutions/management"
+        "solutions/management",
+        "solutions/content-production",
+        "solutions/customer-engagement",
+        "solutions/market-intelligence",
+        "solutions/website-operations"
       ]
     },
     "services": {

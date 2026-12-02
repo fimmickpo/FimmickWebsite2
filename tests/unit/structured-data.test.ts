@@ -19,7 +19,7 @@ describe("FAQPage from visible questions only", () => {
         expect(text).toContain(answer);
       }
     }
-    expect(faqJsonLd("en", "/products/geo", publishedMain("en", "products/geo"))?.mainEntity.length).toBeGreaterThan(0);
+    expect(faqJsonLd("en", "/", publishedMain("en", "home"))?.mainEntity.length).toBeGreaterThan(0);
   });
 });
 

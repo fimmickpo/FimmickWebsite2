@@ -14,7 +14,7 @@ const translator = (locale: Locale): Tr => (text) => (locale === "en" ? text.en 
  */
 const THUMBS: Record<string, string> = {
   geo: "/media/product-screens/thumbs/geo-scan-920.webp",
-  aip: "/media/product-screens/thumbs/platform-overview-920.webp",
+  "content-studio": "/media/product-screens/studio-home.png",
   "crm-ops": "/media/product-screens/thumbs/crm-overview-920.webp",
 };
 export const THUMB_PRODUCTS = Object.keys(THUMBS);

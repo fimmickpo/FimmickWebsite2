@@ -3,6 +3,7 @@
 const hero=document.querySelector('.c2-hero'); if(!hero)return;
 const offset=hero.getBoundingClientRect().top+scrollY;
 hero.style.setProperty('--c2-offset',offset+'px');
+if(hero.dataset.orb==='v2')return;
 
 /* Static first paint (= reduced-motion / no-WebGL fallback). Deterministic, DPR-aware.
    Rounded-square "data pixels" (never circles — Rule 3) stream along gently curved rays INTO the one circle:
@@ -62,15 +63,33 @@ document.fonts.ready.then(function(){
 (function(){
 const hero=document.querySelector('.c2-hero');if(!hero)return;
 const video=hero.querySelector('video'),ctl=hero.querySelector('.c2-controls'),pause=hero.querySelector('.c2-pause'),skip=hero.querySelector('.c2-skip'),scene=hero.querySelector('.c2-scene');
-const zh=hero.dataset.lang==='zh', mobile=innerWidth<=600;
+const zh=(hero.dataset.lang||'').startsWith('zh'), mobile=innerWidth<=600;
 const mq=matchMedia('(prefers-reduced-motion: reduce)'), SHORT_MQ='(max-height: 743.98px), (min-width: 601px) and (max-width: 1259.98px)',KEY='fimmick:hero-film:v1';
 let done=false,userPaused=false,off=false,started=false,raf=0,hiddenAt=null;
+const orb=hero.dataset.orb==='v2';
 const position=()=>{
+if(orb){video.loop=true;return;}
 const r=hero.querySelector('.c2-circle').getBoundingClientRect(),h=hero.getBoundingClientRect();
 const s=mobile?1:r.width/600;
 Object.assign(video.style,{width:(mobile?390:1440*s)+'px',height:(mobile?844:900*s)+'px',left:(mobile?0:r.left-810*s)+'px',top:(mobile?-64:r.top-h.top-153*s)+'px'});
 const poster=mobile?video.dataset.posterMobile:video.dataset.posterDesktop;if(poster)video.poster=poster;
 };position();
+if(orb){
+hero.dataset.motion='poster';
+if(mq.matches)return;
+const finish=()=>{done=true;video.pause();video.removeAttribute('src');video.load();ctl.hidden=true;hero.dataset.motion='end-frame';};
+pause.addEventListener('click',()=>{userPaused=!userPaused;pause.textContent=zh?(userPaused?'播放動畫':'暫停動畫'):(userPaused?'Play animation':'Pause animation');if(userPaused){video.pause();hero.dataset.motion='paused';}else{video.play().then(()=>{hero.dataset.motion='playing';}).catch(finish);}});
+skip.addEventListener('click',finish);
+const resume=()=>{if(done||userPaused||document.hidden){video.pause();return;}video.play().catch(finish);};
+document.addEventListener('visibilitychange',resume);
+const start=()=>{if(started)return;started=true;const webm=video.dataset.webm,mp4=mobile&&video.dataset.mobile?video.dataset.mobile:video.dataset.desktop;video.src=(!mobile&&webm&&video.canPlayType('video/webm'))?webm:mp4;ctl.hidden=false;video.play().then(()=>{hero.dataset.motion='playing';}).catch(finish);};
+/* Phones keep the poster through the throttled trace. A touch or key starts the film; otherwise it starts after 20s. */
+if(mobile){const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);setTimeout(start,300);};addEventListener('pointerdown',go,{once:true,passive:true});addEventListener('keydown',go,{once:true});setTimeout(start,20000);return;}
+let gate=false;const idle=()=>{if(gate)return;gate=true;'requestIdleCallback'in window?requestIdleCallback(start,{timeout:1000}):setTimeout(start,200)};
+try{if(PerformanceObserver.supportedEntryTypes.includes('largest-contentful-paint')){const observer=new PerformanceObserver(()=>{observer.disconnect();idle()});observer.observe({type:'largest-contentful-paint',buffered:true})}else if(document.readyState==='complete')idle();else addEventListener('load',idle,{once:true});}catch(e){idle();}
+setTimeout(start,Math.max(0,4000-performance.now()));
+return;
+}
 const finish=()=>{if(done)return;done=true;video.pause();video.removeAttribute('src');video.load();cancelAnimationFrame(raf);if(ctl.contains(document.activeElement))hero.focus({preventScroll:true});ctl.hidden=true;scene.style.visibility='hidden';scene.textContent='';hero.dataset.motion='end-frame';};
 hero.dataset.motion='end-frame';
 if(mq.matches){try{localStorage.setItem(KEY,'played')}catch(e){}return;}

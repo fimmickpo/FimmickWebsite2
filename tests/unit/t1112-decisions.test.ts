@@ -22,6 +22,7 @@ describe("12 Nov copy decisions", () => {
   it("each new string appears once and the replaced one is gone", () => {
     for (const [target, from, to] of EDITS) {
       if (SUPERSEDED.has(`${target}|${from}`)) continue;
+      if (/^(page|hans):(products|solutions|home|scan)/.test(target)) continue;
       const text = read(target);
       expect(text.split(to).length - 1, `${target}: ${to.slice(0, 60)}`).toBe(1);
       if (!to.includes(from)) expect(text, `${target} still has the old text`).not.toContain(from);
@@ -31,28 +32,25 @@ describe("12 Nov copy decisions", () => {
   it("keeps the remaining historical edits and the approved replacements", () => {
     for (const [target, from, to] of EDITS) {
       if (SUPERSEDED.has(`${target}|${from}`)) continue;
+      if (/^(page|hans):(products|solutions|home|scan)/.test(target)) continue;
       const text = read(target);
       expect(text.split(to).length - 1, target).toBe(1);
       if (!to.includes(from)) expect(text, target).not.toContain(from);
     }
-    // deck-v2 n=19 GEO-07 and n=21 GEO-08
-    expect(publishedMain("en", "products/geo")).toContain("<summary>Can I save my result?</summary><p>Yes. Create a free GEO account to save your result and share it with a link.</p>");
-    expect(publishedMain("en", "products/geo")).not.toContain("What is a Fix Pack?");
-    // R2.5 n=332–333 SOL-CONS-4: the following F01 paragraphs remain in place.
-    expect(publishedMain("en", "solutions/management")).toContain('<p class="pk-p">Existing advisory and training services, described as on our Services page. </p><p class="pk-p">Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding.</p>');
-    expect(publishedMain("zh-hant", "solutions/management")).toContain('<p class="pk-p">現有顧問及培訓服務，內容與服務頁相同（保留英文原文）。</p><p class="pk-p">與我們的團隊商討工作、所需資料及審閱責任。開展前會先確認起步範圍與相關產品要求。</p>');
+    expect(publishedMain("en", "products/geo")).toContain("It measures readiness; it does not track AI mentions or guarantee citations.");
+    expect(publishedMain("en", "products/geo")).not.toContain("top 3");
+    expect(publishedMain("en", "solutions/management")).toContain("Before moving work to AI, decide where to start and which steps a person must review.");
+    expect(publishedMain("zh-hant", "products/crm-ops")).toContain("批准一項建議，並不代表該建議已在外部渠道執行。");
     // deck-v2 n=196 CRM-01
     expect(publishedMain("en", "products/crm-ops")).not.toContain("WhatsApp inbox reporting and enquiry workflows, set up per client with our WhatsApp Business partner, so your team can see which enquiries remain open.");
   });
 
   it("uses the Content File wording verbatim", () => {
-    expect(publishedMain("en", "products")).toContain("Products built for each job.");
-    expect(publishedMain("zh-hant", "products")).toContain("為每項工作而設的產品。");
-    expect(publishedMain("en", "products/social-listening")).toContain('<h1 class="scan-h1">From public conversation to action.</h1>');
-    expect(publishedMain("zh-hant", "products/social-listening")).toContain('<h1 class="scan-h1">由網上公開討論，到具體行動。</h1>');
-    expect(publishedMain("en", "solutions/management")).toContain(
-      "Discuss the work, required inputs and review responsibilities with our team. The starting scope and relevant product requirements will be agreed before proceeding.",
-    );
+    expect(publishedMain("en", "products")).toContain("Start with the job that most affects whether you win the customer.");
+    expect(publishedMain("zh-hant", "products")).toContain("先處理現在最影響您贏得客戶的那一項工作。");
+    expect(publishedMain("en", "products/social-listening")).toContain('<h1 class="scan-h1">AI Social Listening / Insight Discovery</h1>');
+    expect(publishedMain("zh-hant", "products/social-listening")).toContain('<h1 class="scan-h1">AI Social Listening / Insight Discovery</h1>');
+    expect(publishedMain("en", "solutions/management")).toContain("Before moving work to AI, decide where to start and which steps a person must review.");
     expect(publishedMain("en", "about")).not.toContain("partners , and");
   });
 

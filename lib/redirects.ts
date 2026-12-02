@@ -43,7 +43,8 @@ export const localeMoves: LegacyMove[] = [
   { from: "/cases-and-demos", to: "/cases", reason: "D13 information architecture: one case hub at /cases", evidence: "production-sitemap" },
   { from: "/products/website-cms", to: "/products/ai-website", reason: "D13 information architecture: product path follows the public name AI Website", evidence: "production-sitemap" },
   { from: "/products/customer-ops", to: "/products/crm-ops", reason: "D13 information architecture: product path follows the public names AI CRM and AI Ops", evidence: "production-sitemap" },
-  { from: "/products/creativemax", to: "/products/aip#creativemax", reason: "D13 information architecture: AI Content Studio is a section of the platform page", evidence: "production-sitemap" },
+  { from: "/products/creativemax", to: "/products/content-studio", reason: "AI Content Studio is its own product page. The retired anchor is not a public href.", evidence: "production-sitemap" },
+  { from: "/products/property-tools", to: "/products/ai-ops", reason: "AI Ops canonical path. The legacy property-tools URL redirects and is not a public name.", evidence: "production-nav" },
   { from: "/case-studies/regional-beauty-loyalty-orchestration", to: "/cases", reason: "Reference-only case with unverified metrics; case library", evidence: "reference-repo", gone: true },
   { from: "/case-studies/asia-operating-footprint", to: "/cases", reason: "Reference-only portfolio claim with unverified figures; case library", evidence: "reference-repo", gone: true },
   {
