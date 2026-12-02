@@ -385,3 +385,82 @@ img.motion-fallback{display:none}
 .v52-product .prod-sec>.steps .step{margin:var(--s-3) 0;line-height:26px}
 .v52-product .prod-sec>.steps .step strong{color:var(--c-title);font-weight:900}
 .v52-product .sec-head>p+p{margin-top:var(--s-3)}
+
+/* Long-form runs (product, solution and solutions-hub pages from the 1 Dec 2026 content). Each section
+   is a flat run of h2 / p / list / h3 inside one container, so the per-section .prod-sec rules above
+   never matched and the headings stacked with no rhythm. The run is matched by its shape: a container
+   with two or more direct h2s (20 routes per locale; tests/e2e/longform.spec.ts). Phones: one column,
+   a rule above each heading. From 1024 px: the heading in a 4/12 label column, its content beside it
+   (the heading spans enough rows that a two-line heading never pushes its content apart). */
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2){--run-gap:var(--s-7)}
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>h2{font-size:26px;line-height:34px;font-weight:900;letter-spacing:-.01em;color:var(--c-title);padding-top:var(--s-4);border-top:2px solid var(--c-title);margin:var(--run-gap) 0 var(--s-4)}
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>h2:first-child{margin-top:0}
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>:is(p,.bul){max-width:var(--reading-width);font-size:17px;line-height:28px;font-weight:300;color:var(--c-text)}
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>h3{font-size:21px;line-height:28px;font-weight:900;color:var(--c-title);margin-top:var(--s-6)}
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>h2+h3{margin-top:0}
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>h3+:is(p,a){margin-top:var(--s-2)}
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>a.link-arrow{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--c-magenta-700)}
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>a.link-arrow::after{content:"\2192";transition:transform .2s ease}
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>a.link-arrow:hover::after{transform:translateX(3px)}
+/* Square markers, the brand's list mark (legacy pages carry the same). */
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>.bul{list-style:none;padding-left:0}
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>.bul>li{position:relative;padding-left:22px;margin:0 0 var(--s-3)}
+:is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>.bul>li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--c-green)}
+/* Products named under a situation (an h3, its line, its link) sit indented on a green rule, so a
+   situation and the products that answer it no longer read as one flat list of equal headings. */
+:is(.v52-page) .sec>.container:has(>h2~h2)>h3:has(+p+a[href*="/products/"]),
+:is(.v52-page) .sec>.container:has(>h2~h2)>h3:has(+p+a[href*="/products/"])+p,
+:is(.v52-page) .sec>.container:has(>h2~h2)>h3:has(+p+a[href*="/products/"])+p+a{margin-left:var(--s-4);padding-left:var(--s-4);border-left:2px solid var(--c-green)}
+:is(.v52-page) .sec>.container:has(>h2~h2)>h3:has(+p+a[href*="/products/"]){margin-top:var(--s-4);padding-top:var(--s-1);font-size:17px;line-height:24px}
+:is(.v52-page) .sec>.container:has(>h2~h2)>h3:has(+p+a[href*="/products/"])+p{margin-top:0;font-size:15px;line-height:24px}
+:is(.v52-page) .sec>.container:has(>h2~h2)>h3:has(+p+a[href*="/products/"])+p+a{margin-top:0;font-size:15px}
+@media (min-width:1024px){
+  :is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--s-7);align-items:start}
+  :is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>*{grid-column:2;min-width:0}
+  :is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>h2{grid-column:1;grid-row:span 80;align-self:start;font-size:30px;line-height:38px;margin-bottom:0}
+  /* The first block beside each heading carries the same rule and top offset, so the pair reads as one row. */
+  :is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>h2+*{margin-top:var(--run-gap);padding-top:calc(var(--s-4) + 6px);border-top:1px solid var(--c-line)}
+  :is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>h2:first-child+*{margin-top:0}
+  :is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>h2+h3{margin-top:var(--run-gap);padding-top:calc(var(--s-4) + 6px)}
+  :is(.v52-page) :is(.sec,.prod-sec)>.container:has(>h2~h2)>h2:first-child+h3{margin-top:0}
+}
+
+/* Product pages (12 products x 3 locales share one order: who it is for, pain points, how it works,
+   capabilities, boundaries; tests/unit/product-longform-shape.test.ts holds it). */
+.v52-product>.sec:first-child{padding-bottom:var(--s-7)}
+.v52-product>.sec:first-child .scan-h1{font-size:clamp(40px,5.2vw,68px);line-height:1.04;letter-spacing:-.02em;max-width:14ch;margin-top:var(--s-3)}
+.v52-product>.sec:first-child .scan-h1~p{max-width:var(--reading-width);font-size:20px;line-height:32px;font-weight:300;color:var(--c-text);margin-top:var(--s-4)}
+.v52-product>.sec:first-child .scan-h1~p+p{margin-top:var(--s-3);padding-left:var(--s-3);border-left:4px solid var(--c-green);font-size:18px;line-height:28px;font-weight:700;color:var(--c-title)}
+.v52-product>.sec:first-child .ctas{margin-top:var(--s-6)}
+.v52-product>.prod-sec{padding:var(--s-8) 0;border-top:1px solid var(--c-line)}
+.v52-product .prod-sec>.container>h2:first-child+p{font-size:20px;line-height:32px;font-weight:400;color:var(--c-title)}
+/* How it works: numbered steps. */
+.v52-product .prod-sec>.container>.bul:nth-of-type(2){counter-reset:step}
+.v52-product .prod-sec>.container>.bul:nth-of-type(2)>li{counter-increment:step;padding:var(--s-4) 0 var(--s-4) 64px;margin:0;border-bottom:1px solid var(--c-line)}
+.v52-product .prod-sec>.container>.bul:nth-of-type(2)>li:first-child{padding-top:0}
+.v52-product .prod-sec>.container>.bul:nth-of-type(2)>li::before{content:counter(step,decimal-leading-zero);width:auto;height:auto;background:none;top:var(--s-4);font-size:24px;line-height:28px;font-weight:900;color:var(--c-magenta-700)}
+.v52-product .prod-sec>.container>.bul:nth-of-type(2)>li:first-child::before{top:0}
+.v52-product .prod-sec>.container>.bul:nth-of-type(2)>li:last-child{border-bottom:0}
+/* Capabilities: a two-column set of tiles from 700 px. */
+.v52-product .prod-sec>.container>.bul:nth-of-type(3){display:grid;gap:var(--s-3);max-width:none}
+.v52-product .prod-sec>.container>.bul:nth-of-type(3)>li{margin:0;padding:var(--s-4) var(--s-5) var(--s-4) calc(var(--s-5) + 18px);background:var(--c-surface);border-radius:var(--r-md);font-weight:400}
+.v52-product .prod-sec>.container>.bul:nth-of-type(3)>li::before{left:var(--s-5);top:calc(var(--s-4) + .62em)}
+@media (min-width:700px){.v52-product .prod-sec>.container>.bul:nth-of-type(3){grid-template-columns:1fr 1fr}}
+/* Boundaries: the fine print, set quieter than the selling content above it. */
+.v52-product .prod-sec>.container>.bul:nth-of-type(4){font-size:15px;line-height:24px;color:var(--c-muted)}
+.v52-product .prod-sec>.container>.bul:nth-of-type(4)>li::before{background:var(--c-muted);width:6px;height:6px}
+
+/* Infographics (ContentTree wraps each in a link to its own SVG). The cue shows only while the frame is
+   too narrow for the 20-unit body text to read (under 900 px it is 15 px or less). */
+:is(.v52-page) .infographic-frame{display:block;container-type:inline-size;color:inherit;text-decoration:none;border-radius:var(--r-md)}
+:is(.v52-page) .infographic-frame>img{transition:opacity .2s ease}
+:is(.v52-page) .infographic-frame:hover>img{opacity:.88}
+:is(.v52-page) .infographic-frame:focus-visible{outline:3px solid var(--c-magenta-700);outline-offset:4px}
+:is(.v52-page) .infographic-open{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:var(--s-2);font-size:15px;line-height:20px;font-weight:700;color:var(--c-magenta-700);text-decoration:underline;text-underline-offset:3px}
+:is(.v52-page) .infographic-open::after{content:"\2197";text-decoration:none}
+@container (min-width:900px){:is(.v52-page) .infographic-open{display:none}}
+/* A diagram placed between a section's heading and its FAQ is shown above the heading, so "Questions"
+   sits on its questions (homepage, EN and zh-Hant). */
+:is(.v52-page) section>.container:has(>h2+.infographic-frame+.faq){display:flex;flex-direction:column}
+:is(.v52-page) section>.container:has(>h2+.infographic-frame+.faq)>.infographic-frame{order:-1;margin-bottom:var(--s-8)}
+:is(.v52-page) section>.container:has(>h2+.infographic-frame+.faq)>h2+.infographic-frame+.faq{margin-top:var(--s-5)}
