@@ -575,3 +575,9 @@ img.motion-fallback{display:none}
 }
 /* Service detail pages: the same panel. */
 :is(.v52-page) #service-body>.service-cta{background-color:#141414;background-image:url("/media/brand/dark/wide/01-cta-footer-band.svg");background-size:cover;background-position:right center;border-radius:var(--r-card)}
+
+/* Round 4: on the homepage the review-process diagram sat between "Questions" and its questions. It is
+   shown above the heading (CSS order; the content order is unchanged), so the heading sits on its FAQ. */
+:is(.v52-page) section>.container:has(>h2+.hitl-layout+.faq){display:flex;flex-direction:column}
+:is(.v52-page) section>.container:has(>h2+.hitl-layout+.faq)>.hitl-layout{order:-1;margin:0 0 var(--s-8)}
+:is(.v52-page) section>.container:has(>h2+.hitl-layout+.faq)>.faq{margin-top:var(--s-5)}

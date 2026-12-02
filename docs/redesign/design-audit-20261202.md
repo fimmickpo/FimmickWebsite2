@@ -52,6 +52,16 @@ Captured the header menus (desktop dropdowns, phone drawer), the footer and the 
 
 The 320 px fit test caught one regression during the change (the "Get your free AI-readiness scan" label widening /en/cases by 20 px); panel buttons now wrap. `tests/e2e/system.spec.ts` also holds the closing panel (inside the grid, 16 px, at least 40 px before the footer) on eight templates.
 
+## Round 4: articles and the homepage FAQ (same day)
+
+Captured the article template (about 1,000 pages across three languages), the Knowledge Hub and the homepage below the hero.
+
+| Finding (before) | Fix |
+| --- | --- |
+| Articles: some section headings printed as body text ("What Is an AI Agent?" two lines above a real heading): the WordPress export flattened them to paragraphs. | Promoted to headings at render (`isFlattenedHeading` in `lib/resources.ts`; the stored archive stays verbatim): a paragraph is a heading when the article has real headings, it is followed by body text or a list, and it reads as a title (≤ 80 characters, ≤ 12 words, Title Case, no sentence-ending punctuation but "?"). Every match was listed and read: 46 paragraphs in 31 of 344 English articles, all headings. The test holds the count and a set of non-headings. |
+| Homepage: the review-process diagram (rebuilt in #62) sat between "Questions" and its questions. | Shown above the heading (CSS order; content order unchanged). |
+| Article sidebar. | Checked: it already stays in view while reading; no change. |
+
 ## Verification
 
 Production build; CP1 build-output and CP1b baseline (html and 404) gates; `npm test` (914 passed); Chromium Playwright 274 passed, 1 skipped, including the CSS budget, first-scroll drift and axe specs; after items 1 and 2, 275 passed with the new system spec, and every gate re-run. Screens checked in EN, 繁 and 简 at 1440 and 390 px.
