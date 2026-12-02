@@ -87,3 +87,35 @@ test("the homepage hero copy stays clear of the solid disk at every window shape
     }
   }
 });
+
+// Round 7: forms. The required consent sits above the actions on its own row (it read after the submit
+// button in the two-column grid), and after a submit attempt every failing field is marked, not only the
+// one the browser's bubble points at. The closing panel's email is a link.
+test("lead forms put consent before the actions and mark failing fields after a submit attempt", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ["/en/contact", "/en/scan", "/zh-hant/contact"]) {
+    await page.goto(path);
+    const form = page.locator("form[data-lead-form]").first();
+    const layout = await form.evaluate((f) => {
+      const consent = f.querySelector(".consents")!.getBoundingClientRect();
+      const submit = f.querySelector("button[type=submit]")!.getBoundingClientRect();
+      return { consentBottom: consent.bottom, submitTop: submit.top, consentWidth: consent.width, formWidth: f.getBoundingClientRect().width };
+    });
+    expect(layout.consentBottom, `${path}: consent above the submit button`).toBeLessThanOrEqual(layout.submitTop);
+    expect(layout.consentWidth, `${path}: consent spans the form`).toBeGreaterThan(layout.formWidth * 0.9);
+    const red = (sel: string) => form.locator(sel).first().evaluate((e) => getComputedStyle(e).borderTopColor);
+    const before = await red("input[name=company]");
+    await form.locator("input[type=email]").fill("not-an-email");
+    await form.locator("button[type=submit]").click();
+    await expect.poll(() => red("input[name=company]"), `${path}: untouched required field marked after submit`).toBe("rgb(161, 27, 58)");
+    await expect.poll(() => red("input[type=email]"), `${path}: bad email marked`).toBe("rgb(161, 27, 58)");
+    expect(await red("input[name=phone]"), `${path}: optional field not marked`).toBe(before);
+  }
+});
+
+test("the closing panel's email is a link", async ({ page }) => {
+  for (const path of ["/en/products/geo", "/en/solutions/property", "/zh-hant/products", "/zh-hans"]) {
+    await page.goto(path);
+    await expect(page.locator("main section.final .note a[href='mailto:business@fimmick.com']").last(), path).toBeVisible();
+  }
+});

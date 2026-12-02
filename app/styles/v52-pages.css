@@ -139,8 +139,18 @@
 :is(.v52-page, .v52-chrome) .cp .ptags a.ptag{min-height:44px;font-size:14px;padding:8px 16px;text-decoration:none}
 :is(.v52-page, .v52-chrome) .wl-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
 :is(.v52-page, .v52-chrome) .field textarea{width:100%;min-height:112px;padding:12px 14px;font:400 16px/22px var(--font-en);color:var(--c-text);background:#fff;border:1px solid #767675;border-radius:var(--r-md);resize:vertical}
-:is(.v52-page, .v52-chrome) .field textarea:focus-visible,:is(.v52-page, .v52-chrome) .field input:focus-visible{outline:3px solid var(--c-magenta-700);outline-offset:1px}
+:is(.v52-page, .v52-chrome) .field textarea:focus-visible,:is(.v52-page, .v52-chrome) .field input:focus-visible,:is(.v52-page, .v52-chrome) .field select:focus-visible{outline:3px solid var(--c-magenta-700);outline-offset:1px}
 :is(.v52-page, .v52-chrome) .wl-form .form-foot{margin-top:8px}
+/* Round 7 (2 Dec 2026). In the two-column form the consents took the left cell and the actions the right,
+   so the required consent read after the submit button. Both span the row: consent first, then actions. */
+:is(.v52-page, .v52-chrome) .wl-form>:is(.consents,.form-foot){grid-column:1 / -1}
+/* After a submit attempt (or once a field is left wrong), a field that fails shows it: a red edge and
+   label, besides the browser's own message. :user-invalid never marks a field before the visitor acts.
+   (form[data-lead-form] matches the specificity of the base field rule in pages.css.) */
+:is(.v52-page, .v52-chrome) form[data-lead-form] .field :is(input,select,textarea):user-invalid{border-color:#a11b3a;box-shadow:inset 0 0 0 1px #a11b3a}
+:is(.v52-page, .v52-chrome) .field:has(>:is(input,select,textarea):user-invalid)>label{color:#a11b3a}
+:is(.v52-page, .v52-chrome) .chk:has(input:user-invalid){color:#a11b3a}
+:is(.v52-page, .v52-chrome) .chk input:user-invalid{outline:2px solid #a11b3a;outline-offset:2px}
 @media (max-width:699px){:is(.v52-page, .v52-chrome) .wl-form{grid-template-columns:1fr}}
 :is(.v52-page, .v52-chrome) .pcard-concept{background:var(--c-surface);border-style:dashed}
 :is(.v52-page, .v52-chrome) .brandline-hero{font-size:20px;line-height:28px;font-weight:500;color:var(--c-title);margin-top:12px}
@@ -563,6 +573,9 @@ img.motion-fallback{display:none}
 :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))) .ctas .btn{white-space:normal;max-width:100%;text-align:center}
 @media (max-width:1023px){:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))) .ctas{flex-direction:column;align-items:stretch}}
 :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))) .svc-contact a{color:#fff}
+/* Round 7: the closing email on 21 pages was plain text; it is a mailto link now (same words). */
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>.note a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>.note a:hover{text-decoration-color:var(--c-green)}
 :lang(zh-Hant) :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>h2,:lang(zh-Hans) :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>h2{letter-spacing:0}
 @media (min-width:1024px){
   :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))){grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s-8);padding:var(--s-8)}

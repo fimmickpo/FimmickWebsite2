@@ -863,7 +863,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -1830,7 +1837,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -2783,7 +2797,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -6642,7 +6663,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -7474,7 +7502,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -8306,7 +8341,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]

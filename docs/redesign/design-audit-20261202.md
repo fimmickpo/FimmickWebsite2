@@ -86,6 +86,21 @@ Measured cold loads at 390 px with 4× CPU slowdown and a 1.6 Mbps, 150 ms link 
 
 `tests/unit/first-screen-loading.test.ts` holds both: no page lazy-loads the image in its first section, and the v5.2 stacks start with the next/font variable.
 
+## Round 7: forms, the closing contact line, section rhythm (same day)
+
+Submitted the booking and scan forms empty and with a bad email (EN and 繁, 1440 and 390 px); measured the white space between sections on 13 templates; captured every closing panel.
+
+| Finding (before) | Fix |
+| --- | --- |
+| Forms: after a failed submit only the field the browser's bubble pointed at looked different; the other empty required fields and the unticked consent looked untouched. | After a submit attempt (or once a field is left wrong) every failing field shows a red edge and red label, and an unticked required consent turns red (`:user-invalid`, so nothing is marked before the visitor acts). Optional fields stay neutral. The select menus now take the same magenta focus ring as the text fields. |
+| Desktop forms: in the two-column grid the consents took the left cell and the buttons the right, so the required consent read after the submit button. | Consents and actions each span the row: consent first, then the buttons (as on phones). |
+| The closing line "business@fimmick.com · fimmick.com" on 21 pages (home, hubs, 12 products, solutions; three languages) was plain text. | The address is a `mailto:` link with the same words, underlined on the dark panel. |
+| Section rhythm: gaps between sections run about 128 px on the older templates (Platform, Industries, case studies) and 190–260 px on the v5.2 pages. | Checked; no change. The older templates are dense reference pages (tab lists, numbered rows) and read well at that spacing; widening them adds length, not clarity. |
+
+**Needs copy approval:** the 12 product pages are the only pages whose closing panel has no sentence (just the button and the email line), so the page ends without saying what the call is for. Every solution page has one, in the pattern "To discuss …, book a call." Suggested for GEO / AI SEO: "To go through your scan result and the fixes to start with, book a call." One line per product in three languages, drafted for approval on request.
+
+`tests/e2e/system.spec.ts` holds the form order and marking on /en/contact, /en/scan and /zh-hant/contact (it failed while the red edge was being out-ranked by an older rule), and the closing email link on four pages.
+
 ## Verification
 
 Production build; CP1 build-output and CP1b baseline (html and 404) gates; `npm test` (914 passed); Chromium Playwright 274 passed, 1 skipped, including the CSS budget, first-scroll drift and axe specs; after items 1 and 2, 275 passed with the new system spec, and every gate re-run. Screens checked in EN, 繁 and 简 at 1440 and 390 px.
