@@ -4,13 +4,6 @@ import { publishedChrome, publishedMain } from "../helpers/published";
 
 const locales = ["en", "zh-hant", "zh-hans"] as const;
 
-function block(html: string, id: string, end: string) {
-  const start = html.indexOf(`id="${id}"`);
-  expect(start, id).toBeGreaterThanOrEqual(0);
-  const stop = html.indexOf(end, start);
-  return html.slice(start, stop);
-}
-
 describe("13 Nov product features and R1 copy", () => {
   it("uses an R1 service label verbatim on the Traditional services page", () => {
     expect(publishedMain("zh-hant", "services")).toContain("統籌各渠道推廣");

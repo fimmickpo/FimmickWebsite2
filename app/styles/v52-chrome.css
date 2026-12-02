@@ -7,8 +7,11 @@
   --c-g1:#7FB53A; --c-g2:#8DC63F; --c-g3:#A6CE3A; --c-g4:#BFD732; --c-g5:#D7DF26; --c-g6:#EEE81A;
   --c-text:#343434; --c-title:#000000; --c-muted:#6B6B6A; --c-line:#E6E6E4; --c-surface:#F5F5F4;
   --c-white:#FFFFFF; --c-footer:#2A2A29; --c-footer-text:#CFCFCD;
-  --font-en:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --font-zh:"Roboto","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
+  /* var(--font-roboto) is next/font's "roboto, roboto Fallback": the fallback is Arial with Roboto's metrics, so
+     text does not re-wrap when the web font arrives (round 6: a 36 px jump, CLS 0.147 on /en/platform under
+     throttling). Without it the swap was from system-ui (Segoe UI, SF Pro), whose metrics differ. */
+  --font-en:var(--font-roboto,"Roboto"),"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-zh:var(--font-roboto,"Roboto"),"Roboto","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
   --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;
   --r-sm:4px;--r-md:8px;--r-lg:16px;--r-pill:999px;
   --sh-1:0 1px 2px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.08);

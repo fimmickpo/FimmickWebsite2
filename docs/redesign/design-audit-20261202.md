@@ -74,6 +74,18 @@ Captured eight templates at 820 and 1024 px; measured the homepage hero at ten w
 
 `tests/e2e/system.spec.ts` now also holds the hero clearance (≥ 16 px) at six window shapes in EN and 繁.
 
+## Round 6: how the first screen arrives on a phone (same day)
+
+Measured cold loads at 390 px with 4× CPU slowdown and a 1.6 Mbps, 150 ms link (median of three): largest paint (LCP), layout shift (CLS), bytes, with each shift traced to the elements that moved.
+
+| Finding (before) | Fix |
+| --- | --- |
+| The headline block jumped 36 px when Roboto arrived (CLS 0.147 on Platform, 0.045 on Products, 0.044 on Services). The v5.2 font stacks named "Roboto" first: that matches the web font but skips next/font's metric-matched "roboto Fallback" (Arial with Roboto's metrics), so text was first set in Segoe UI or San Francisco and re-wrapped on the swap. | The stacks start with the next/font variable, which carries both names. With Arial-metric fallback emulated (this test machine has no Arial; Mac and Windows do): CLS 0 on Platform and Services, 0.012 on Products. |
+| The banner art at the top of every product and solution page (and the readiness scan) was lazy-loaded, so the browser fetched it only after layout: LCP 1.52 s on /en/products/geo. | Eager (57 trees in three languages); React now also preloads it. LCP 0.65 s. |
+| Everything else: LCP 0.6–0.8 s on Products, Platform, solution and Chinese pages; Services 1.4 s (its photograph, already eager and high priority, 37 KB). | No change. The Chinese pages carry about 550 KB of Noto Sans TC subsets; that is the existing font strategy and a separate decision. |
+
+`tests/unit/first-screen-loading.test.ts` holds both: no page lazy-loads the image in its first section, and the v5.2 stacks start with the next/font variable.
+
 ## Verification
 
 Production build; CP1 build-output and CP1b baseline (html and 404) gates; `npm test` (914 passed); Chromium Playwright 274 passed, 1 skipped, including the CSS budget, first-scroll drift and axe specs; after items 1 and 2, 275 passed with the new system spec, and every gate re-run. Screens checked in EN, 繁 and 简 at 1440 and 390 px.
