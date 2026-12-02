@@ -48,16 +48,6 @@
                 ]
               },
               {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/products-12-overview-en.svg",
-                  "alt": "Twelve products",
-                  "width": "1200",
-                  "height": "800"
-                }
-              },
-              {
                 "el": "div",
                 "cls": "cards c3",
                 "c": [
@@ -65,6 +55,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/01-geo-ai-seo.svg",
+                          "alt": "GEO / AI SEO",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -92,6 +93,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/02-ai-website.svg",
+                          "alt": "AI Website / AI eCommerce Site",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -117,6 +129,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/03-ai-content-studio.svg",
+                          "alt": "AI Content Studio",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -144,6 +167,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/04-ai-content-calendar.svg",
+                          "alt": "AI Content Calendar",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -169,6 +203,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/05-ai-ad-copilot.svg",
+                          "alt": "AI Ad Copilot",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -196,6 +241,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/06-ai-social-listening.svg",
+                          "alt": "AI Social Listening / Insight Discovery",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -221,6 +277,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/07-ai-crm.svg",
+                          "alt": "AI CRM",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -248,6 +315,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/08-ai-ops.svg",
+                          "alt": "AI Ops",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -273,6 +351,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/09-fimmick-ai-platform.svg",
+                          "alt": "FIMMICK AI Platform",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -300,6 +389,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/10-ai-buyer-os.svg",
+                          "alt": "AI Buyer OS",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -326,6 +426,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/11-ai-sme-solution.svg",
+                          "alt": "AI SME Solution",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -351,6 +462,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/12-ai-creator-studio.svg",
+                          "alt": "AI Creator Studio",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -551,52 +673,93 @@
                 ]
               },
               {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/products-12-overview-zh-hant.svg",
-                  "alt": "十二項產品",
-                  "width": "1200",
-                  "height": "800"
-                }
-              },
-              {
-                "el": "video",
-                "cls": "motion-plate",
-                "label": "由人決定",
-                "attrs": {
-                  "poster": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "muted": "",
-                  "playsinline": "",
-                  "loop": "",
-                  "preload": "metadata"
-                },
+                "el": "div",
+                "cls": "hitl-layout",
                 "c": [
                   {
-                    "el": "source",
+                    "el": "img",
+                    "cls": "infographic",
                     "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.webm",
-                      "type": "video/webm"
+                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
+                      "alt": "",
+                      "width": "1600",
+                      "height": "900",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
                     }
                   },
                   {
-                    "el": "source",
-                    "attrs": {
-                      "src": "/media/motion/human-in-the-loop-motion.mp4",
-                      "type": "video/mp4"
-                    }
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "span",
+                        "cls": "eyebrow",
+                        "c": [
+                          "審閱流程"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "b",
+                            "c": [
+                              "由草稿到執行"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "hitl-flow",
+                        "c": [
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "01 AI 準備草稿"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "02 團隊審閱"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-step",
+                            "c": [
+                              "03 團隊決定並執行"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "cls": "hitl-loop",
+                            "c": [
+                              "提出修訂要求"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI 負責準備，決定權在您的團隊。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "disclaimer",
+                        "c": [
+                          "批准一項建議，並不代表該建議已在外部渠道執行。"
+                        ]
+                      }
+                    ],
+                    "cls": "lead"
                   }
                 ]
-              },
-              {
-                "el": "img",
-                "cls": "motion-fallback",
-                "attrs": {
-                  "src": "/media/motion/human-in-the-loop-motion-poster.png",
-                  "alt": "由人決定",
-                  "width": "1920",
-                  "height": "1080"
-                }
               },
               {
                 "el": "div",
@@ -606,6 +769,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/01-geo-ai-seo.svg",
+                          "alt": "GEO / AI SEO",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -633,6 +807,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/02-ai-website.svg",
+                          "alt": "AI Website / AI eCommerce Site",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -658,6 +843,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/03-ai-content-studio.svg",
+                          "alt": "AI Content Studio",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -685,6 +881,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/04-ai-content-calendar.svg",
+                          "alt": "AI Content Calendar",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -710,6 +917,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/05-ai-ad-copilot.svg",
+                          "alt": "AI Ad Copilot",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -737,6 +955,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/06-ai-social-listening.svg",
+                          "alt": "AI Social Listening / Insight Discovery",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -762,6 +991,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/07-ai-crm.svg",
+                          "alt": "AI CRM",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -796,6 +1036,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/08-ai-ops.svg",
+                          "alt": "AI Ops",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -821,6 +1072,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/09-fimmick-ai-platform.svg",
+                          "alt": "FIMMICK AI Platform",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -848,6 +1110,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/10-ai-buyer-os.svg",
+                          "alt": "AI Buyer OS",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -874,6 +1147,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/11-ai-sme-solution.svg",
+                          "alt": "AI SME Solution",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -899,6 +1183,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/12-ai-creator-studio.svg",
+                          "alt": "AI Creator Studio",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1107,6 +1402,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/01-geo-ai-seo.svg",
+                          "alt": "GEO / AI SEO",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -1132,6 +1438,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/02-ai-website.svg",
+                          "alt": "AI Website / AI eCommerce Site",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1159,6 +1476,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/03-ai-content-studio.svg",
+                          "alt": "AI Content Studio",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -1184,6 +1512,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/04-ai-content-calendar.svg",
+                          "alt": "AI Content Calendar",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1211,6 +1550,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/05-ai-ad-copilot.svg",
+                          "alt": "AI Ad Copilot",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -1236,6 +1586,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/06-ai-social-listening.svg",
+                          "alt": "AI Social Listening / Insight Discovery",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1263,6 +1624,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/07-ai-crm.svg",
+                          "alt": "AI CRM",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -1288,6 +1660,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/08-ai-ops.svg",
+                          "alt": "AI Ops",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1315,6 +1698,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/09-fimmick-ai-platform.svg",
+                          "alt": "FIMMICK AI Platform",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -1340,6 +1734,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/10-ai-buyer-os.svg",
+                          "alt": "AI Buyer OS",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1367,6 +1772,17 @@
                     "cls": "pcard",
                     "c": [
                       {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/11-ai-sme-solution.svg",
+                          "alt": "AI SME Solution",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
+                      {
                         "el": "h3",
                         "c": [
                           {
@@ -1392,6 +1808,17 @@
                     "el": "article",
                     "cls": "pcard",
                     "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/products/emblems/12-ai-creator-studio.svg",
+                          "alt": "AI Creator Studio",
+                          "width": "96",
+                          "height": "96",
+                          "loading": "lazy"
+                        }
+                      },
                       {
                         "el": "h3",
                         "c": [
@@ -1601,6 +2028,63 @@
                 "c": [
                   {
                     "slot": "photo-workshop-wall"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "cards c3",
+                "attrs": {
+                  "aria-hidden": "true"
+                },
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/services/emblems/01-ai-strategy-readiness.svg",
+                      "alt": "",
+                      "width": "96",
+                      "height": "96",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
+                  },
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/services/emblems/02-custom-ai-build-integration.svg",
+                      "alt": "",
+                      "width": "96",
+                      "height": "96",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
+                  },
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/services/emblems/03-managed-ai-operations.svg",
+                      "alt": "",
+                      "width": "96",
+                      "height": "96",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
                   }
                 ]
               }
@@ -2147,6 +2631,63 @@
                 "c": [
                   {
                     "slot": "photo-workshop-wall"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "cards c3",
+                "attrs": {
+                  "aria-hidden": "true"
+                },
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/services/emblems/01-ai-strategy-readiness.svg",
+                      "alt": "",
+                      "width": "96",
+                      "height": "96",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
+                  },
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/services/emblems/02-custom-ai-build-integration.svg",
+                      "alt": "",
+                      "width": "96",
+                      "height": "96",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
+                  },
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/services/emblems/03-managed-ai-operations.svg",
+                      "alt": "",
+                      "width": "96",
+                      "height": "96",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
                   }
                 ]
               }
@@ -2725,6 +3266,63 @@
                 "c": [
                   {
                     "slot": "photo-workshop-wall"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "cards c3",
+                "attrs": {
+                  "aria-hidden": "true"
+                },
+                "c": [
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/services/emblems/01-ai-strategy-readiness.svg",
+                      "alt": "",
+                      "width": "96",
+                      "height": "96",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
+                  },
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/services/emblems/02-custom-ai-build-integration.svg",
+                      "alt": "",
+                      "width": "96",
+                      "height": "96",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
+                  },
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/services/emblems/03-managed-ai-operations.svg",
+                      "alt": "",
+                      "width": "96",
+                      "height": "96",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
                   }
                 ]
               }
@@ -4611,18 +5209,7 @@
           {
             "el": "div",
             "cls": "container",
-            "c": [
-              {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/solutions-6-pillars-map-en.svg",
-                  "alt": "Six solutions",
-                  "width": "1200",
-                  "height": "800"
-                }
-              }
-            ]
+            "c": []
           }
         ]
       },
@@ -4689,6 +5276,17 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/01-content-production.svg",
+                  "alt": "Content & Creative Production",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
+              },
+              {
                 "el": "h3",
                 "c": [
                   "Content & Creative Production"
@@ -4707,6 +5305,17 @@
                 "c": [
                   "If copy and visuals are not one reviewable draft, brand facts drift from channel to channel. Related products: AI Content Studio; see also AI Content Calendar."
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/02-customer-engagement.svg",
+                  "alt": "Customer Engagement & Follow-up",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
               },
               {
                 "el": "h3",
@@ -4729,6 +5338,17 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/03-market-intelligence.svg",
+                  "alt": "Market Intelligence & AI Search Readiness",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
+              },
+              {
                 "el": "h3",
                 "c": [
                   "Market Intelligence & AI Search Readiness"
@@ -4747,6 +5367,17 @@
                 "c": [
                   "Public conversation and your site’s AI-search readiness should be clear to your team before you decide what to do next. It measures readiness; it does not track AI mentions or guarantee citations. Related products: AI Social Listening / Insight Discovery; GEO / AI SEO."
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/04-website-operations.svg",
+                  "alt": "Website & Operations",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
               },
               {
                 "el": "h3",
@@ -4773,6 +5404,17 @@
                 "c": [
                   "By industry"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/05-property.svg",
+                  "alt": "Property",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
               },
               {
                 "el": "h3",
@@ -5272,6 +5914,17 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/06-management.svg",
+                  "alt": "Management teams",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
+              },
+              {
                 "el": "h3",
                 "c": [
                   "Management teams"
@@ -5585,18 +6238,7 @@
           {
             "el": "div",
             "cls": "container",
-            "c": [
-              {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/solutions-6-pillars-map-zh-hant.svg",
-                  "alt": "Six solutions",
-                  "width": "1200",
-                  "height": "800"
-                }
-              }
-            ]
+            "c": []
           }
         ]
       },
@@ -5663,6 +6305,17 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/01-content-production.svg",
+                  "alt": "內容創作與品牌素材",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
+              },
+              {
                 "el": "h3",
                 "c": [
                   "內容創作與品牌素材"
@@ -5681,6 +6334,17 @@
                 "c": [
                   "文案與視覺版本若沒有同一份可審閱的稿，品牌資料就容易在各渠道走樣。 相關產品：AI Content Studio；可參閱 AI Content Calendar。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/02-customer-engagement.svg",
+                  "alt": "客戶互動與商機跟進",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
               },
               {
                 "el": "h3",
@@ -5703,6 +6367,17 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/03-market-intelligence.svg",
+                  "alt": "市場洞察與 AI 搜尋就緒",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
+              },
+              {
                 "el": "h3",
                 "c": [
                   "市場洞察與 AI 搜尋就緒"
@@ -5721,6 +6396,17 @@
                 "c": [
                   "公開討論與網站的 AI 搜尋就緒程度，應先整理給您的團隊看清楚，再決定下一步。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。 相關產品：AI Social Listening / Insight Discovery；GEO / AI SEO。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/04-website-operations.svg",
+                  "alt": "網站與日常營運",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
               },
               {
                 "el": "h3",
@@ -5747,6 +6433,17 @@
                 "c": [
                   "按行業"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/05-property.svg",
+                  "alt": "地產",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
               },
               {
                 "el": "h3",
@@ -6246,6 +6943,17 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/06-management.svg",
+                  "alt": "管理層團隊",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
+              },
+              {
                 "el": "h3",
                 "c": [
                   "管理層團隊"
@@ -6559,18 +7267,7 @@
           {
             "el": "div",
             "cls": "container",
-            "c": [
-              {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/solutions-6-pillars-map-zh-hans.svg",
-                  "alt": "六项官方方案",
-                  "width": "1200",
-                  "height": "800"
-                }
-              }
-            ]
+            "c": []
           }
         ]
       },
@@ -6637,6 +7334,17 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/01-content-production.svg",
+                  "alt": "内容创作与品牌素材",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
+              },
+              {
                 "el": "h3",
                 "c": [
                   "内容创作与品牌素材"
@@ -6655,6 +7363,17 @@
                 "c": [
                   "文案与视觉版本若没有同一份可审阅的稿，品牌资料就容易在各渠道走样。 相关产品：AI Content Studio；可参阅 AI Content Calendar。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/02-customer-engagement.svg",
+                  "alt": "客户互动与商机跟进",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
               },
               {
                 "el": "h3",
@@ -6677,6 +7396,17 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/03-market-intelligence.svg",
+                  "alt": "市场洞察与 AI 搜索就绪",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
+              },
+              {
                 "el": "h3",
                 "c": [
                   "市场洞察与 AI 搜索就绪"
@@ -6695,6 +7425,17 @@
                 "c": [
                   "公开讨论与网站的 AI 搜索就绪程度，应先整理给您的团队看清楚，再决定下一步。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。 相关产品：AI Social Listening / Insight Discovery；GEO / AI SEO。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/04-website-operations.svg",
+                  "alt": "网站与日常营运",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
               },
               {
                 "el": "h3",
@@ -6721,6 +7462,17 @@
                 "c": [
                   "按行业"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/05-property.svg",
+                  "alt": "地产",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
               },
               {
                 "el": "h3",
@@ -7220,6 +7972,17 @@
                 ]
               },
               {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/emblems/06-management.svg",
+                  "alt": "管理层团队",
+                  "width": "96",
+                  "height": "96",
+                  "loading": "lazy"
+                }
+              },
+              {
                 "el": "h3",
                 "c": [
                   "管理层团队"
@@ -7523,6 +8286,63 @@
                     ]
                   },
                   {
+                    "el": "div",
+                    "cls": "cards c3",
+                    "attrs": {
+                      "aria-hidden": "true"
+                    },
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/services/banners/01-ai-strategy-readiness.svg",
+                          "alt": "",
+                          "width": "1600",
+                          "height": "900",
+                          "loading": "lazy",
+                          "aria-hidden": "true"
+                        }
+                      },
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/services/banners/02-custom-ai-build-integration.svg",
+                          "alt": "",
+                          "width": "1600",
+                          "height": "900",
+                          "loading": "lazy",
+                          "aria-hidden": "true"
+                        }
+                      },
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/services/banners/03-managed-ai-operations.svg",
+                          "alt": "",
+                          "width": "1600",
+                          "height": "900",
+                          "loading": "lazy",
+                          "aria-hidden": "true"
+                        }
+                      },
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
+                          "alt": "",
+                          "width": "1600",
+                          "height": "900",
+                          "loading": "lazy",
+                          "aria-hidden": "true"
+                        }
+                      }
+                    ]
+                  },
+                  {
                     "el": "p",
                     "cls": "brandline-hero",
                     "c": [
@@ -7732,6 +8552,63 @@
                     ]
                   },
                   {
+                    "el": "div",
+                    "cls": "cards c3",
+                    "attrs": {
+                      "aria-hidden": "true"
+                    },
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/services/banners/01-ai-strategy-readiness.svg",
+                          "alt": "",
+                          "width": "1600",
+                          "height": "900",
+                          "loading": "lazy",
+                          "aria-hidden": "true"
+                        }
+                      },
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/services/banners/02-custom-ai-build-integration.svg",
+                          "alt": "",
+                          "width": "1600",
+                          "height": "900",
+                          "loading": "lazy",
+                          "aria-hidden": "true"
+                        }
+                      },
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/services/banners/03-managed-ai-operations.svg",
+                          "alt": "",
+                          "width": "1600",
+                          "height": "900",
+                          "loading": "lazy",
+                          "aria-hidden": "true"
+                        }
+                      },
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
+                          "alt": "",
+                          "width": "1600",
+                          "height": "900",
+                          "loading": "lazy",
+                          "aria-hidden": "true"
+                        }
+                      }
+                    ]
+                  },
+                  {
                     "el": "p",
                     "cls": "brandline-hero",
                     "c": [
@@ -7931,6 +8808,63 @@
                     "cls": "scan-h1",
                     "c": [
                       "为 AI 时代而设的 AI 方案"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "cls": "cards c3",
+                    "attrs": {
+                      "aria-hidden": "true"
+                    },
+                    "c": [
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/services/banners/01-ai-strategy-readiness.svg",
+                          "alt": "",
+                          "width": "1600",
+                          "height": "900",
+                          "loading": "lazy",
+                          "aria-hidden": "true"
+                        }
+                      },
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/services/banners/02-custom-ai-build-integration.svg",
+                          "alt": "",
+                          "width": "1600",
+                          "height": "900",
+                          "loading": "lazy",
+                          "aria-hidden": "true"
+                        }
+                      },
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/services/banners/03-managed-ai-operations.svg",
+                          "alt": "",
+                          "width": "1600",
+                          "height": "900",
+                          "loading": "lazy",
+                          "aria-hidden": "true"
+                        }
+                      },
+                      {
+                        "el": "img",
+                        "cls": "infographic",
+                        "attrs": {
+                          "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
+                          "alt": "",
+                          "width": "1600",
+                          "height": "900",
+                          "loading": "lazy",
+                          "aria-hidden": "true"
+                        }
+                      }
                     ]
                   },
                   {

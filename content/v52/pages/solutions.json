@@ -20,8 +20,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "Property"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "When a buyer asks AI which agent to call in your area, can they find you — and can your team follow up?"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/05-property.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -124,18 +142,7 @@
           {
             "el": "div",
             "cls": "container",
-            "c": [
-              {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/solutions-6-pillars-map-en.svg",
-                  "alt": "Solutions",
-                  "width": "1200",
-                  "height": "800"
-                }
-              }
-            ]
+            "c": []
           }
         ]
       },
@@ -225,8 +232,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "地產"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "當買家向 AI 查詢該區應找哪一家時，您能否被見到，查詢又能否被跟進？"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/05-property.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -329,18 +354,7 @@
           {
             "el": "div",
             "cls": "container",
-            "c": [
-              {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/infographics/solutions-6-pillars-map-zh-hant.svg",
-                  "alt": "Solutions",
-                  "width": "1200",
-                  "height": "800"
-                }
-              }
-            ]
+            "c": []
           }
         ]
       },
@@ -430,8 +444,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "地产"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "当买家向 AI 查询该区应找哪一家时，您能否被见到，查询又能否被跟进？"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/05-property.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -615,8 +647,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "Management teams"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "Before moving work to AI, decide where to start and which steps a person must review."
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/06-management.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -802,8 +852,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "管理層團隊"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "轉型至 AI 之前，須先決定從哪裡開始、哪些環節必須由人審閱。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/06-management.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -989,8 +1057,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "管理层团队"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "转型至 AI 之前，须先决定从哪里开始、哪些环节必须由人审阅。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/06-management.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -1178,8 +1264,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "Content & Creative Production"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "If copy and visuals are not one reviewable draft, brand facts drift from channel to channel."
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/01-content-production.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -1365,8 +1469,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "內容創作與品牌素材"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "文案與視覺版本若沒有同一份可審閱的稿，品牌資料就容易在各渠道走樣。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/01-content-production.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -1552,8 +1674,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "内容创作与品牌素材"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "文案与视觉版本若没有同一份可审阅的稿，品牌资料就容易在各渠道走样。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/01-content-production.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -1741,8 +1881,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "Customer Engagement & Follow-up"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "Every enquiry should have an owner and a next step; delay lets opportunities go cold."
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/02-customer-engagement.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -1928,8 +2086,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "客戶互動與商機跟進"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "每個查詢都應有負責人與下一步；延誤會讓商機流失。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/02-customer-engagement.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -2115,8 +2291,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "客户互动与商机跟进"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "每个查询都应有负责人与下一步；延误会让商机流失。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/02-customer-engagement.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -2304,8 +2498,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "Market Intelligence & AI Search Readiness"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "Public conversation and your site’s AI-search readiness should be clear to your team before you decide what to do next. It measures readiness; it does not track AI mentions or guarantee citations."
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/03-market-intelligence.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -2491,8 +2703,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "市場洞察與 AI 搜尋就緒"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "公開討論與網站的 AI 搜尋就緒程度，應先整理給您的團隊看清楚，再決定下一步。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/03-market-intelligence.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -2678,8 +2908,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "市场洞察与 AI 搜索就绪"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "公开讨论与网站的 AI 搜索就绪程度，应先整理给您的团队看清楚，再决定下一步。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/03-market-intelligence.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -2867,8 +3115,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "Website & Operations"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "When internal records have changed but the website has not been reviewed and updated, visitors may see outdated or incorrect content."
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/04-website-operations.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -3050,8 +3316,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "網站與日常營運"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "資料已在內部更新，網站卻未同步、又未經審閱時，訪客看到的便可能是過時或錯誤的內容。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/04-website-operations.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",
@@ -3233,8 +3517,26 @@
                 "el": "h1",
                 "cls": "scan-h1",
                 "c": [
+                  "网站与日常营运"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
                   "资料已在内部更新，网站却未同步、又未经审阅时，访客看到的便可能是过时或错误的内容。"
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/solutions/banners/04-website-operations.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               },
               {
                 "el": "p",

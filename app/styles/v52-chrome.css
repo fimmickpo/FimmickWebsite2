@@ -104,7 +104,7 @@
 @media (min-width:1024px){:is(.v52-page, .v52-chrome) .sticky-bar{display:none}}
 
 /* Footer */
-:is(.v52-page, .v52-chrome) .site-footer{background:var(--c-footer);color:var(--c-footer-text);padding:var(--s-8) 0 var(--s-6);font-size:15px}
+:is(.v52-page, .v52-chrome) .site-footer{background-color:var(--c-footer);background-image:url("/media/brand/dark/wide/01-cta-footer-band.svg");background-size:cover;background-position:right center;color:var(--c-footer-text);padding:var(--s-8) 0 var(--s-6);font-size:15px}
 :is(.v52-page, .v52-chrome) .footer-grid{display:grid;gap:var(--s-6);grid-template-columns:1fr 1fr}
 :is(.v52-page, .v52-chrome) .footer-brand{grid-column:1/-1}
 :is(.v52-page, .v52-chrome) .logo-chip{display:inline-flex;background:#fff;border-radius:var(--r-md);padding:10px 14px}

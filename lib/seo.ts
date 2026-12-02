@@ -82,6 +82,12 @@ export function pageMetadata({ locale, path, title: rawTitle, description: rawDe
   const fitted = fitTitle(rawTitle);
   const title = typeof fitted === "string" ? fitted : (fitted as { absolute: string }).absolute;
   const description = fitDescription(rawDescription);
+  // Share cards always name the public site. A preview host cannot be fetched by social crawlers,
+  // and a file-based opengraph-image URL would otherwise follow the request host.
+  const shareUrl = generatedImage
+    ? `https://www.fimmick.com/${locale}${path === "/" ? "" : path}/opengraph-image`
+    : new URL(image, "https://www.fimmick.com").href;
+  const shareImage = { url: shareUrl, width: 1200, height: 630, alt: title };
   return {
     title: fitted,
     description,
@@ -94,11 +100,10 @@ export function pageMetadata({ locale, path, title: rawTitle, description: rawDe
       url: localeUrl(locale, path),
       locale: localeMeta[locale].ogLocale,
       alternateLocale: alternates.filter((alt) => alt !== locale).map((alt) => localeMeta[alt].ogLocale),
-      ...(generatedImage ? {} : { images: [{ url: image, width: 1200, height: 630, alt: "AI Solutions for the AI Age" }] }),
+      images: [shareImage],
       ...(type === "article" ? { publishedTime, modifiedTime } : {}),
     },
-    // No twitter:image: X falls back to og:image, so a template's own share image reaches X too.
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: shareUrl, alt: title }] },
     robots: isProduction() ? { index: true, follow: true } : { index: false, follow: false },
   };
 }

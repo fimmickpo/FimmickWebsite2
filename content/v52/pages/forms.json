@@ -28,6 +28,18 @@
                     ]
                   },
                   {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/dark/16x9/03-geo-readiness-scan.svg",
+                      "alt": "",
+                      "width": "1600",
+                      "height": "900",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
+                  },
+                  {
                     "el": "p",
                     "c": [
                       "Our GEO (Generative Engine Optimisation) scan shows how ready your website is to be found and recommended by AI search, and which three changes to make first. No sign-up needed for the scan."
@@ -330,6 +342,18 @@
                     "c": [
                       "免費 GEO 體檢：查看就緒程度，以及應優先處理的修正。"
                     ]
+                  },
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/dark/16x9/03-geo-readiness-scan.svg",
+                      "alt": "",
+                      "width": "1600",
+                      "height": "900",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
                   },
                   {
                     "el": "p",
@@ -643,6 +667,18 @@
                     "c": [
                       "免费 GEO 体检：查看就绪程度，以及应优先处理的修正。"
                     ]
+                  },
+                  {
+                    "el": "img",
+                    "cls": "infographic",
+                    "attrs": {
+                      "src": "/media/brand/dark/16x9/03-geo-readiness-scan.svg",
+                      "alt": "",
+                      "width": "1600",
+                      "height": "900",
+                      "loading": "lazy",
+                      "aria-hidden": "true"
+                    }
                   },
                   {
                     "el": "p",
@@ -1012,6 +1048,34 @@
                         "c": [
                           "7. 常见问题"
                         ]
+                      }
+                    ]
+                  },
+                  {
+                    "faq": [
+                      {
+                        "q": "进行体检是否需要帐户？",
+                        "a": "不需要。扫描毋须注册，查看一页结果亦毋须填表。"
+                      },
+                      {
+                        "q": "留下联络资料有何得益？",
+                        "a": "20 分钟咨询，我们会与您逐一讲解体检结果及修正清单。"
+                      },
+                      {
+                        "q": "合作伙伴可否使用体检？",
+                        "a": "可以。体检免费开放予所有人。"
+                      },
+                      {
+                        "q": "体检是否涵盖整个网站？",
+                        "a": "不会逐一检查每一页。体检由您输入的网址开始，并会检查 robots.txt、llms.txt 及网站地图等全站档案。"
+                      },
+                      {
+                        "q": "分数愈高，是否代表 AI 会推荐我们？",
+                        "a": "不是。分数反映就绪程度，有助改善被找到的条件，但并非保证。"
+                      },
+                      {
+                        "q": "由谁套用修正？",
+                        "a": "由您的网站团队审阅及套用。如需协助，欢迎预约 20 分钟咨询。"
                       }
                     ]
                   }

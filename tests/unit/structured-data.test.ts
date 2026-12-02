@@ -27,6 +27,7 @@ describe("Service", () => {
   it("covers product, service, transformation and scan pages, without an Offer", () => {
     expect(isServicePage("products/geo")).toBe(true);
     expect(isServicePage("services/seo-aeo")).toBe(true);
+    expect(isServicePage("solutions/content-production")).toBe(true);
     expect(isServicePage("cases/property")).toBe(false);
     const node = serviceJsonLd("en", "products/geo", "/products/geo", "GEO / AI SEO — Ready to be found ｜ FIMMICK", "Description.");
     expect(node).toMatchObject({ "@type": "Service", name: "GEO / AI SEO", url: "https://www.fimmick.com/en/products/geo", provider: { "@id": "https://www.fimmick.com/#organization" } });

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1024" height="1024" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="19" y="19" width="986" height="986" rx="112" fill="#F5F5F4" stroke="#E6E6E4" stroke-width="2"/>
+<g transform="translate(512 512) scale(2.25)">
+<path d="M-179 -52.12 C-114 -52.12 -102 -108 -35 -108 H112l19 20 -19 20H-35 C-102 -68 -114 -34.12 -179 -34.12Z" fill="#FDE6F3" stroke="#F8A6D7" stroke-width="1.6"/>
+<path d="M-179 -43.12 C-114 -43.12 -102 -88 -35 -88H120" fill="none" stroke="#C4007A" stroke-width="1.8"/>
+<circle cx="-179" cy="-43.12" r="11" fill="#FFFFFF" stroke="#C4007A" stroke-width="2"/>
+<circle cx="-179" cy="-43.12" r="5" fill="#EB008B" stroke="none" stroke-width="1"/>
+<g transform="translate(-5 -88)">
+<path d="M-23 -19h43l-10 38h-43Z" fill="#F8A6D7" stroke="#C4007A" stroke-width="1.4"/>
+<path d="M-17 -13h25" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+</g>
+<g transform="translate(135 -88)">
+<path d="M-19 -14h15l12 14 -12 14h-15l12 -14Z" fill="#EAF5DC" stroke="#8BC540" stroke-width="2.5"/>
+</g>
+<path d="M-179 -9.0 C-114 -9.0 -89 -20 -22 -20 H127l19 20 -19 20H-22 C-89 20 -114 9.0 -179 9.0Z" fill="#FDE6F3" stroke="#F8A6D7" stroke-width="1.6"/>
+<path d="M-179 0.0 C-114 0.0 -89 0 -22 0H135" fill="none" stroke="#C4007A" stroke-width="1.8"/>
+<circle cx="-179" cy="0.0" r="11" fill="#FFFFFF" stroke="#C4007A" stroke-width="2"/>
+<circle cx="-179" cy="0.0" r="5" fill="#EB008B" stroke="none" stroke-width="1"/>
+<g transform="translate(8 0)">
+<path d="M-23 -19h43l-10 38h-43Z" fill="#EB008B" stroke="#C4007A" stroke-width="1.4"/>
+<path d="M-17 -13h25" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+</g>
+<g transform="translate(150 0)">
+<path d="M-19 -14h15l12 14 -12 14h-15l12 -14Z" fill="#EAF5DC" stroke="#8BC540" stroke-width="2.5"/>
+</g>
+<path d="M-179 34.12 C-114 34.12 -76 68 -9 68 H142l19 20 -19 20H-9 C-76 108 -114 52.12 -179 52.12Z" fill="#FDE6F3" stroke="#F8A6D7" stroke-width="1.6"/>
+<path d="M-179 43.12 C-114 43.12 -76 88 -9 88H150" fill="none" stroke="#C4007A" stroke-width="1.8"/>
+<circle cx="-179" cy="43.12" r="11" fill="#FFFFFF" stroke="#C4007A" stroke-width="2"/>
+<circle cx="-179" cy="43.12" r="5" fill="#EB008B" stroke="none" stroke-width="1"/>
+<g transform="translate(21 88)">
+<path d="M-23 -19h43l-10 38h-43Z" fill="#F8A6D7" stroke="#C4007A" stroke-width="1.4"/>
+<path d="M-17 -13h25" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+</g>
+<g transform="translate(165 88)">
+<path d="M-19 -14h15l12 14 -12 14h-15l12 -14Z" fill="#EAF5DC" stroke="#8BC540" stroke-width="2.5"/>
+</g>
+</g>
+</svg>
