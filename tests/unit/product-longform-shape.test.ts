@@ -60,3 +60,20 @@ describe("hub links never show a raw path as their text", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+// Closing lines approved 2 Dec 2026 (round 7): every product page ends on a panel whose first line says what
+// the call is for, as the solution pages do, then the booking button and the email line.
+describe("product pages close with a sentence before the booking button", () => {
+  for (const [slug, locales] of Object.entries(products as unknown as Record<string, Record<string, Node[]>>)) {
+    for (const [locale, tree] of Object.entries(locales)) {
+      it(`${slug} (${locale})`, () => {
+        const final = tree.filter(isEl).at(-1)!;
+        expect(final.cls).toBe("final");
+        const panel = kids(final);
+        expect(panel.map((n) => n.el + (n.cls ? `.${n.cls}` : ""))).toEqual(["p", "div.ctas", "p.note"]);
+        const line = panel[0].c?.join("") ?? "";
+        expect(line).toMatch(locale === "en" ? /^To .+, book a call\.$/ : /^如需.+，(歡迎預約諮詢|欢迎预约咨询)。$/);
+      });
+    }
+  }
+});

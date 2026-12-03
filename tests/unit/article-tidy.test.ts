@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import en from "@/content/legacy/articles-en.json";
 import zhHant from "@/content/legacy/articles-zh-hant.json";
 import zhHans from "@/content/legacy/articles-zh-hans.json";
-import { articleBySlug, tidyArticleBlocks, type Block } from "@/lib/resources";
+import { articleBySlug, isFlattenedHeading, tidyArticleBlocks, type Block } from "@/lib/resources";
 import type { LegacyLocale } from "@/lib/i18n";
 
 // Award pass 3: the WordPress export's "Explore Further" remnants and the retired company blurb.
@@ -86,5 +86,35 @@ describe("tidyArticleBlocks", () => {
       { t: "p", x: "Book." },
     ];
     expect(tidyArticleBlocks(blocks, "x", "en")).toEqual(blocks.slice(0, 2));
+  });
+});
+
+// Design round 4: section headings the export flattened to paragraphs are headings again at render.
+describe("flattened article headings", () => {
+  const data = en as unknown as Record<string, Block[]>;
+  const promoted = () => {
+    const rows: string[] = [];
+    for (const [slug, blocks] of Object.entries(data)) {
+      const hasReal = blocks.some((b) => b.t === "h");
+      blocks.forEach((b, i) => { if (b.t === "p" && isFlattenedHeading(b.x, blocks[i + 1], hasReal)) rows.push(`${slug}: ${b.x}`); });
+    }
+    return rows;
+  };
+  it("promotes the 46 audited headings in 31 English articles, and nothing else", () => {
+    const rows = promoted();
+    expect(rows.length).toBe(46);
+    expect(new Set(rows.map((r) => r.split(":")[0])).size).toBe(31);
+  });
+  it("renders the known flattened headings as headings", () => {
+    const body = tidyArticleBlocks(data["what-is-an-ai-agent-platform"], "what-is-an-ai-agent-platform", "en");
+    for (const h of ["What Is an AI Agent?", "What Is an AI Agent Platform?"]) expect(body.find((b) => b.t !== "rel" && "x" in b && b.x === h)?.t).toBe("h");
+  });
+  it("leaves body sentences, lead-ins and short labels as paragraphs", () => {
+    const p = (x: string): Block => ({ t: "p", x });
+    for (const s of ["It acts.", "Key questions:", "What does this mean for your team? It depends on the brief.", "Note: figures are illustrative", "Why", "the platform layer matters most"]) {
+      expect(isFlattenedHeading(s, p("Body text follows."), true), s).toBe(false);
+    }
+    expect(isFlattenedHeading("What Is a KOL?", p("Body"), false), "article without real headings").toBe(false);
+    expect(isFlattenedHeading("What Is a KOL?", undefined, true), "last block").toBe(false);
   });
 });

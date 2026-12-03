@@ -82,3 +82,10 @@
    link takes its own line under the button with its disclaimer below it, as in English. */
 .c2-hero[data-lang^="zh"] #c2-h1>span{display:inline-block}
 @media (min-width:901px){.c2-hero[data-orb="v2"][data-lang^="zh"] .c2-scan{flex-basis:100%}}
+/* Orb v2 on tall windows (round 5, 2 Dec 2026): the plate covers the hero by its height, so on a window
+   narrower than 4:3 it scales up and its centred disk slid left under the copy (69 px at 1024x1366,
+   24-37 px at 901x1000). Anchoring the plate at 40 % keeps the disk clear of the copy column, as the spec
+   above requires; poster and film move together. Landscape windows wider than 4:3 are unchanged. */
+@media (min-width:901px) and (max-aspect-ratio:4/3){
+.c2-hero[data-orb="v2"] :is(.c2-poster,.c2-video){object-position:40% 50%}
+}

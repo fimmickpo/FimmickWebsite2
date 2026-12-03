@@ -23,8 +23,7 @@
 /* Hero: plain white, no gradient wash, no rule. */
 .u-v52 .page-hero { background: var(--white); border-bottom: 0; padding-block: 48px 32px; }
 @media (min-width: 1024px) { .u-v52 .page-hero { padding-block: 64px 48px; } }
-.u-v52 .page-hero h1 { font-size: 32px; line-height: 40px; font-weight: 900; letter-spacing: -0.025em; max-width: 22ch; margin-top: 8px; }
-@media (min-width: 1024px) { .u-v52 .page-hero h1 { font-size: 40px; line-height: 48px; } }
+.u-v52 .page-hero h1 { font-size: var(--fs-display); line-height: var(--lh-display); font-weight: 900; letter-spacing: var(--ls-display); max-width: 18ch; margin-top: 8px; }
 .u-v52 .page-hero .lead { font-size: 16px; line-height: 26px; font-weight: 300; color: var(--text); margin-top: 12px; max-width: 60ch; }
 @media (min-width: 1024px) { .u-v52 .page-hero .lead { font-size: 18px; line-height: 28px; } }
 .u-v52 .accent { color: var(--magenta-700); font-style: normal; }
@@ -38,8 +37,7 @@
 .u-v52 .section-head { max-width: 720px; margin-bottom: 32px; }
 @media (min-width: 1024px) { .u-v52 .section-head { margin-bottom: 48px; } }
 .u-v52 .section-head h2,
-.u-v52 .split h2 { font-size: 28px; line-height: 36px; font-weight: 900; letter-spacing: -0.02em; margin-top: 8px; }
-@media (min-width: 1024px) { .u-v52 .section-head h2, .u-v52 .split h2 { font-size: 40px; line-height: 48px; } }
+.u-v52 .split h2 { font-size: var(--fs-title); line-height: var(--lh-title); font-weight: 900; letter-spacing: -0.015em; margin-top: 8px; }
 .u-v52 .section-head .lead { font-size: 16px; line-height: 26px; font-weight: 300; color: var(--text); margin-top: 12px; }
 @media (min-width: 1024px) { .u-v52 .section-head .lead { font-size: 18px; line-height: 28px; } }
 :is(:lang(zh-Hant-HK), :lang(zh-Hans)) .u-v52 :is(.page-hero h1, .section-head h2, .split h2) { letter-spacing: 0; }
@@ -119,3 +117,17 @@
       var(--white);
   }
 }
+
+/* Design audit item 2 (2 Dec 2026): the legacy-layout templates (Platform, Industries, Functions, case
+   studies) on the same control and corner set as the v5.2 pages (tokens.css). */
+.u-v52 .btn { min-height: var(--btn-h); padding: 10px 22px; line-height: 24px; }
+.u-v52 :is(.page-hero, .cta-band) .btn-row .btn:not(.btn--small) { min-height: var(--btn-h-lg); padding: 14px 28px; font-size: 18px; }
+.u-v52 .btn--small { min-height: var(--btn-h-sm); padding: 8px 18px; line-height: 24px; }
+.u-v52 .page-hero__photo { border-radius: var(--r-card) var(--r-card) 0 0; }
+.u-v52 :is(.photo, .cine-eco__photo) { border-radius: var(--r-card); }
+.u-v52 .page-hero__photo.photo { border-radius: var(--r-card) var(--r-card) 0 0; }
+.u-v52 :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) { border-radius: var(--r-field); }
+
+/* Round 3: the legacy closing band on the same panel as the v5.2 pages (dark, brand line art, 16 px). */
+.u-v52 .cta-band { background-color: #141414; background-image: url("/media/brand/dark/wide/01-cta-footer-band.svg"); background-size: cover; background-position: right center; border-radius: var(--r-card); }
+.u-v52 .cta-band h2 { font-size: var(--fs-title); line-height: var(--lh-title); }

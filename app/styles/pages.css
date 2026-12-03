@@ -49,7 +49,7 @@
 @media (max-width: 699px) { .player__play { left: 80%; top: 44%; width: 60px; height: 60px; margin: -30px 0 0 -30px; } }
 .player__meta { position: absolute; left: 16px; bottom: 14px; right: 16px; padding: 6px 10px; border-radius: 8px; background: rgb(42 42 41 / 72%); color: #fff; font-size: var(--fs-micro); font-weight: 700; text-align: left; }
 .player__video { width: 100%; height: 100%; background: #000; }
-.player__error { position: absolute; left: 12px; right: 12px; top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--amber-soft); color: var(--amber-ink); font-size: var(--fs-small); font-weight: 700; }
+.player__error { position: absolute; left: 12px; right: 12px; top: 12px; padding: 10px 12px; border-radius: var(--r-field); background: var(--amber-soft); color: var(--amber-ink); font-size: var(--fs-small); font-weight: 700; }
 .transcript { padding: 24px; border-radius: var(--radius-l); background: var(--card); border: 1px solid var(--line); }
 .transcript ol { list-style: none; display: grid; gap: 12px; }
 .transcript li { display: grid; grid-template-columns: 70px 1fr; gap: 12px; }
@@ -147,7 +147,7 @@
   pointer-events: none;
 }
 .artifact { display: grid; gap: 10px; font-size: 0.9rem; line-height: 1.45; color: var(--text); }
-.diff { display: grid; gap: 4px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+.diff { display: grid; gap: 4px; padding: 10px 12px; border-radius: var(--r-field); background: var(--surface-2); }
 .diff del { color: var(--subtle); }
 .diff ins { text-decoration: none; background: var(--lime-soft); color: var(--ink); font-weight: 650; padding: 1px 4px; border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .fact-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -168,7 +168,7 @@
    .is-shown is set by ChromeBehavior after a fetch.
 ================================================================ */
 .lead-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.lead-status { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 10px; border-left: 4px solid #2e7d32; background: #eef7ee; color: #1b3d1d; font-weight: 600; }
+.lead-status { display: none; margin-top: 16px; padding: 14px 16px; border-radius: var(--r-field); border-left: 4px solid #2e7d32; background: #eef7ee; color: #1b3d1d; font-weight: 600; }
 .lead-status-error { border-left-color: #a11b3a; background: #fbeef1; color: #5c0f21; }
 .lead-status a { color: inherit; text-decoration: underline; }
 .lead-status:target, .lead-status.is-shown { display: block; }
@@ -178,7 +178,7 @@ form[data-lead-form][aria-busy="true"] { opacity: 0.7; }
 /* Contact (audit fix 2 and U4): the booking form spans the row, and the email and phone links get a
    gap instead of running together. */
 .wl-form .field-wide { grid-column: 1 / -1; }
-.wl-form textarea { width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid var(--c-line, #cfcfcd); border-radius: 10px; font: inherit; resize: vertical; }
+.wl-form textarea { width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid var(--c-line, #cfcfcd); border-radius: var(--r-field); font: inherit; resize: vertical; }
 .contact-intents { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
@@ -187,7 +187,7 @@ form[data-lead-form][aria-busy="true"] { opacity: 0.7; }
 form[data-lead-form] { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
 @media (max-width: 700px) { form[data-lead-form] { grid-template-columns: 1fr; } }
 form[data-lead-form] .field label:not(.chk) { display: block; font-size: 14px; line-height: 20px; font-weight: 700; margin-bottom: 6px; }
-form[data-lead-form] .field input:not([type="checkbox"]):not([type="hidden"]), form[data-lead-form] .field select { width: 100%; min-height: 48px; padding: 12px 14px; font: inherit; font-size: 16px; color: inherit; background: #fff; border: 1px solid #767675; border-radius: 10px; }
+form[data-lead-form] .field input:not([type="checkbox"]):not([type="hidden"]), form[data-lead-form] .field select { width: 100%; min-height: 48px; padding: 12px 14px; font: inherit; font-size: 16px; color: inherit; background: #fff; border: 1px solid #767675; border-radius: var(--r-field); }
 form[data-lead-form] .consents { display: grid; gap: 10px; }
 form[data-lead-form] .chk { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; }
 form[data-lead-form] .chk input { width: 20px; height: 20px; margin-top: 2px; flex: none; }

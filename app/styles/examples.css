@@ -38,7 +38,7 @@
 
 .field { display: grid; gap: 6px; }
 .field > span, .field > label { font-size: var(--fs-micro); font-weight: 750; color: var(--muted); }
-.field select, .field textarea, .field input[type="text"] { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--subtle); border-radius: 10px; background: var(--card); }
+.field select, .field textarea, .field input[type="text"] { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--subtle); border-radius: var(--r-field); background: var(--card); }
 .field textarea { min-height: 170px; resize: vertical; line-height: 1.55; font-size: var(--fs-small); }
 .radio-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .radio-row label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: var(--fs-small); font-weight: 700; cursor: pointer; }
@@ -47,7 +47,7 @@
 .radio-row label:has(input:focus-visible) { box-shadow: var(--focus); }
 
 .evidence { list-style: none; display: grid; gap: 8px; }
-.evidence li { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); font-size: var(--fs-small); }
+.evidence li { padding: 10px 12px; border-radius: var(--r-field); border: 1px solid var(--line); font-size: var(--fs-small); }
 .evidence .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 0.72rem; font-weight: 700; color: var(--subtle); }
 .tone-positive { color: var(--lime-ink) !important; }
 .tone-negative { color: #a11b3a !important; }
@@ -81,7 +81,7 @@
 .page-preview { border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; background: #fff; }
 .page-preview .pp-bar { padding: 6px 10px; background: var(--surface-2); font-size: 0.7rem; color: var(--subtle); font-weight: 700; }
 .page-preview .pp-body { padding: 14px; }
-.page-preview .pp-img { height: 70px; border-radius: 10px; margin-bottom: 10px; background: linear-gradient(135deg, #1b4d7a, #2c77b3); }
+.page-preview .pp-img { height: 70px; border-radius: var(--r-field); margin-bottom: 10px; background: linear-gradient(135deg, #1b4d7a, #2c77b3); }
 .page-preview[data-variant="stone"] .pp-img { background: linear-gradient(135deg, #8b8a84, #b9b7ad); }
 .page-preview[data-variant="lime"] .pp-img { background: linear-gradient(135deg, #7fb832, #b5dd7a); }
 .page-preview h4 { font-size: 1rem; margin-bottom: 4px; }

@@ -195,8 +195,30 @@ function relatedSlug(text: string, self: string): string | null {
  *   "Founded 2008 … $980/month" sentence is gone from the archive. The remaining block is omitted
  *   at render; the page's own aside and footer carry the call to action instead.
  */
+/**
+ * Design round 4 (2 Dec 2026): the WordPress export flattened some section headings to paragraphs, so
+ * "What Is an AI Agent?" printed as body text two lines above a real heading. A paragraph is a heading
+ * when the article also has real headings, it is followed by body text or a list, and it reads as a title:
+ * at most 80 characters and 12 words, Title Case, and no sentence-ending punctuation other than "?".
+ * Checked against every English article: 46 paragraphs in 31 of 344, all headings
+ * (tests/unit/article-tidy.test.ts keeps that count and a set of non-headings).
+ */
+const TITLE_SMALL_WORDS = new Set(["a", "an", "the", "and", "or", "but", "for", "nor", "of", "on", "in", "to", "at", "by", "vs", "via", "with", "from", "into", "is", "are", "be", "it", "its", "as", "your", "you", "do", "does", "why", "what", "how", "can"]);
+export function isFlattenedHeading(text: string, next: Block | undefined, hasRealHeadings: boolean): boolean {
+  const s = text.trim();
+  if (!hasRealHeadings || !next || !["p", "ul"].includes(next.t)) return false;
+  if (s.length < 6 || s.length > 80) return false;
+  if (/[.:;,!…"”)]$/.test(s)) return false;
+  if (/^(note|tip|example|source)\b/i.test(s)) return false;
+  const words = s.replace(/[?()"“”'’]/g, "").split(/\s+/).filter(Boolean);
+  if (words.length < 2 || words.length > 12) return false;
+  if (!/^[A-Z0-9]/.test(words[0])) return false;
+  return words.every((w) => /^[A-Z0-9]/.test(w) || TITLE_SMALL_WORDS.has(w.toLowerCase()));
+}
+
 export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyLocale): ArticleBlock[] {
   let body: Block[] = blocks;
+  const hasRealHeadings = blocks.some((b) => b.t === "h");
   const n = body.length;
   const heading = (b: Block | undefined, text: string) => b?.t === "h" && b.x.trim() === text;
   if (n >= 4 && heading(body[n - 4], "About FIMMICK") && heading(body[n - 2], "Get Started")) body = body.slice(0, n - 4);
@@ -215,6 +237,10 @@ export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyL
       i += 1;
       const after = body[i + 1];
       if (after?.t === "p" && /^[?？]$/.test(after.x.trim())) i += 1;
+      continue;
+    }
+    if (b.t === "p" && isFlattenedHeading(b.x, next, hasRealHeadings)) {
+      out.push({ t: "h", x: b.x.trim() });
       continue;
     }
     out.push(b);

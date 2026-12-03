@@ -31,7 +31,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -383,6 +382,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "To go through your scan result and decide which fixes to start with, book a call."
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -400,7 +405,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -439,7 +451,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -803,6 +814,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需與我們逐項檢視體檢結果、決定先處理哪些修正，歡迎預約諮詢。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -820,7 +837,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -859,7 +883,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -1211,6 +1234,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需与我们逐项检视体检结果、决定先处理哪些修正，欢迎预约咨询。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -1228,7 +1257,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -1269,7 +1305,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -1531,6 +1566,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "To discuss what your site needs to do, and where an AI module would fit, book a call."
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -1548,7 +1589,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -1587,7 +1635,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -1849,6 +1896,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商討網站要做到的事，以及 AI 模組適合放在哪裡，歡迎預約諮詢。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -1866,7 +1919,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -1905,7 +1965,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -2167,6 +2226,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商讨网站要做到的事，以及 AI 模组适合放在哪里，欢迎预约咨询。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -2184,7 +2249,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -2225,7 +2297,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -2539,6 +2610,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "To discuss which campaign visuals to start with, and who on your team reviews them, book a call."
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -2556,7 +2633,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -2595,7 +2679,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -2998,6 +3081,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商討應先製作哪些活動圖文、由團隊中哪位審閱，歡迎預約諮詢。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -3015,7 +3104,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -3054,7 +3150,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -3368,6 +3463,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商讨应先制作哪些活动图文、由团队中哪位审阅，欢迎预约咨询。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -3385,7 +3486,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -3426,7 +3534,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -3725,6 +3832,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "To discuss how your team plans, checks and approves posts today, book a call."
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -3742,7 +3855,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -3781,7 +3901,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -4182,6 +4301,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商討您的團隊現時如何規劃、檢查及批准帖文，歡迎預約諮詢。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -4199,7 +4324,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -4238,7 +4370,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -4537,6 +4668,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商讨您的团队现时如何规划、检查及批准帖文，欢迎预约咨询。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -4554,7 +4691,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -4595,7 +4739,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -4905,6 +5048,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "To discuss which Google Ads accounts to start with, and who confirms each change, book a call."
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -4922,7 +5071,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -4961,7 +5117,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -5360,6 +5515,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商討應從哪些 Google Ads 帳戶開始、每項調整由誰確認，歡迎預約諮詢。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -5377,7 +5538,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -5416,7 +5584,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -5726,6 +5893,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商讨应从哪些 Google Ads 帐户开始、每项调整由谁确认，欢迎预约咨询。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -5743,7 +5916,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -5784,7 +5964,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -6026,6 +6205,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "To discuss which brands, trends and consumer topics to follow first, book a call."
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -6043,7 +6228,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -6082,7 +6274,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -6324,6 +6515,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商討應先追蹤哪些品牌、趨勢及消費者話題，歡迎預約諮詢。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -6341,7 +6538,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -6380,7 +6584,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -6622,6 +6825,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商讨应先追踪哪些品牌、趋势及消费者话题，欢迎预约咨询。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -6639,7 +6848,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -6680,7 +6896,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -7102,6 +7317,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "To discuss where your leads and renewals sit today, and who approves each next step, book a call."
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -7119,7 +7340,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -7158,7 +7386,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -7587,6 +7814,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商討現時銷售線索及續約存放於何處、每個下一步由誰批准，歡迎預約諮詢。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -7604,7 +7837,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -7643,7 +7883,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -7983,6 +8222,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商讨现时销售线索及续约存放于何处、每个下一步由谁批准，欢迎预约咨询。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -8000,7 +8245,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -8041,7 +8293,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -8316,6 +8567,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "To discuss which back-office jobs to bring together first, and who approves each workflow, book a call."
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -8333,7 +8590,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -8372,7 +8636,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -8647,6 +8910,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商討應先集中處理哪些後台工作、每項流程由誰批准，歡迎預約諮詢。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -8664,7 +8933,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -8703,7 +8979,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -8978,6 +9253,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商讨应先集中处理哪些后台工作、每项流程由谁批准，欢迎预约咨询。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -8995,7 +9276,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -9036,7 +9324,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -9286,6 +9573,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "To discuss which research, drafts or reports to hand to AI agents first, book a call."
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -9303,7 +9596,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -9342,7 +9642,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -9592,6 +9891,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商討應先交由 AI 代理準備哪些研究、草稿或報告，歡迎預約諮詢。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -9609,7 +9914,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -9648,7 +9960,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -9898,6 +10209,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商讨应先交由 AI 代理准备哪些研究、草稿或报告，欢迎预约咨询。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -9915,7 +10232,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -9956,7 +10280,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -10213,6 +10536,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "To discuss what your buying and merchandising team needs to see in one view, book a call."
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -10230,7 +10559,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -10269,7 +10605,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -10526,6 +10861,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商討採購及商品團隊需要在同一總覽中看到甚麼，歡迎預約諮詢。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -10543,7 +10884,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -10582,7 +10930,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -10839,6 +11186,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商讨采购及商品团队需要在同一总览中看到什么，欢迎预约咨询。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -10856,7 +11209,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -10897,7 +11257,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -11141,6 +11500,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "To discuss which AI products a business your size should start with, book a call."
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -11158,7 +11523,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -11197,7 +11569,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -11441,6 +11812,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商討您這個規模的企業應從哪些 AI 產品開始，歡迎預約諮詢。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -11458,7 +11835,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -11497,7 +11881,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -11741,6 +12124,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商讨您这个规模的企业应从哪些 AI 产品开始，欢迎预约咨询。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -11758,7 +12147,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -11799,7 +12195,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -12055,6 +12450,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "To discuss your creator and KOC programme, and which steps your team reviews, book a call."
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -12072,7 +12473,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -12111,7 +12519,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -12367,6 +12774,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商討您的創作者及 KOC 計劃，以及哪些步驟由團隊審閱，歡迎預約諮詢。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -12384,7 +12797,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
@@ -12423,7 +12843,6 @@
                   "alt": "",
                   "width": "1600",
                   "height": "900",
-                  "loading": "lazy",
                   "aria-hidden": "true"
                 }
               },
@@ -12679,6 +13098,12 @@
             "cls": "container",
             "c": [
               {
+                "el": "p",
+                "c": [
+                  "如需商讨您的创作者及 KOC 计划，以及哪些步骤由团队审阅，欢迎预约咨询。"
+                ]
+              },
+              {
                 "el": "div",
                 "cls": "ctas",
                 "c": [
@@ -12696,7 +13121,14 @@
                 "el": "p",
                 "cls": "note",
                 "c": [
-                  "business@fimmick.com · fimmick.com"
+                  {
+                    "el": "a",
+                    "href": "mailto:business@fimmick.com",
+                    "c": [
+                      "business@fimmick.com"
+                    ]
+                  },
+                  " · fimmick.com"
                 ]
               }
             ]
