@@ -101,6 +101,19 @@ Submitted the booking and scan forms empty and with a bad email (EN and 繁, 144
 
 `tests/e2e/system.spec.ts` holds the form order and marking on /en/contact, /en/scan and /zh-hant/contact (it failed while the red edge was being out-ranked by an older rule), and the closing email link on four pages.
 
+## Round 8: the pages outside the main menus (3 Dec)
+
+Captured Partners, Seminars, the Knowledge Hub, Industries, Privacy and the 404 page at 1440 and 390 px.
+
+| Finding (before) | Fix |
+| --- | --- |
+| Partners ended on a white outlined "Apply" box, the one page left that did not end on the closing panel. | The same dark panel (a form-less `.lead` with a button joins the panel's selector list): heading and sentence left, button right from 1024 px, stacked on phones. The first build showed it 558 px wide with its text one word per line (the `.lead` paragraph cap); it now spans the panel width. |
+| Seminars (the AI Transformation Workshop): the hero copy took the left half and the right half of the first screen was empty. | The split hero the product and service pages use, with the workshop-wall photograph (the only workshop scene in the library; it also appears on Services). Eager and high priority, as the first photograph on the page. |
+| Knowledge Hub, Industries, the 404 page. | Checked; no change. |
+| Privacy: about 5,000 px of numbered sections in one column with the right half empty, and no way to see the sections or jump to one ("Your Rights", 7.6 "How to request deletion"). | **Proposed, not done:** a section index beside the text from 1024 px, built at render from the existing headings (no copy change). It changes the markup of the policy pages that Meta's app review links to, so it needs the policy owner's go-ahead. |
+
+`tests/e2e/system.spec.ts` adds Partners (EN and 繁) to the closing-panel check, with a minimum width; it failed at 557 px with the old cap injected.
+
 ## Verification
 
 Production build; CP1 build-output and CP1b baseline (html and 404) gates; `npm test` (914 passed); Chromium Playwright 274 passed, 1 skipped, including the CSS budget, first-scroll drift and axe specs; after items 1 and 2, 275 passed with the new system spec, and every gate re-run. Screens checked in EN, 繁 and 简 at 1440 and 390 px.

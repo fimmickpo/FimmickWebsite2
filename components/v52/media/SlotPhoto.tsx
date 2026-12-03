@@ -29,6 +29,7 @@ export function photoSlots(locale: Locale, page?: string): Record<string, ReactN
  */
 const FIRST_PHOTO: Record<string, PhotoId> = {
   services: "workshop-wall",
+  seminars: "workshop-wall",
   solutions: "property-gallery",
   "solutions/management": "night-table",
   "solutions/property": "property-gallery",

@@ -10076,91 +10076,105 @@
         "c": [
           {
             "el": "div",
-            "cls": "container",
+            "cls": "container hero-grid",
             "c": [
               {
                 "el": "div",
-                "cls": "sec-head",
                 "c": [
                   {
-                    "el": "span",
-                    "cls": "eyebrow",
-                    "c": [
-                      "Seminars"
-                    ]
-                  },
-                  {
-                    "el": "h1",
-                    "cls": "scan-h1",
-                    "c": [
-                      "AI Transformation Workshop"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      "Our AI Transformation Workshop is a hands-on session for leadership teams, not a trend talk. In half a day to a few weeks, depending on the format, your team identifies the first AI workflows to build, where people review and what data to connect, and leaves with a clear starting plan."
-                    ]
-                  },
-                  {
-                    "el": "ul",
-                    "cls": "bul",
-                    "c": [
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "b",
-                            "c": [
-                              "Who it's for"
-                            ]
-                          },
-                          " ",
-                          "Leadership teams deciding where AI should start."
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "b",
-                            "c": [
-                              "Formats"
-                            ]
-                          },
-                          " ",
-                          "Half-day session · multi-week programme"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "b",
-                            "c": [
-                              "You leave with"
-                            ]
-                          },
-                          " ",
-                          "The first AI workflows to build, where people review, what data to connect, and a starting plan."
-                        ]
-                      }
-                    ]
-                  },
-                  {
                     "el": "div",
-                    "cls": "hero-ctas",
+                    "cls": "sec-head",
                     "c": [
                       {
-                        "el": "a",
-                        "cls": "btn btn-primary btn-lg",
-                        "href": "mailto:business@fimmick.com",
-                        "id": "hero-cta",
+                        "el": "span",
+                        "cls": "eyebrow",
                         "c": [
-                          "Ask about a workshop"
+                          "Seminars"
+                        ]
+                      },
+                      {
+                        "el": "h1",
+                        "cls": "scan-h1",
+                        "c": [
+                          "AI Transformation Workshop"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Our AI Transformation Workshop is a hands-on session for leadership teams, not a trend talk. In half a day to a few weeks, depending on the format, your team identifies the first AI workflows to build, where people review and what data to connect, and leaves with a clear starting plan."
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "cls": "bul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "Who it's for"
+                                ]
+                              },
+                              " ",
+                              "Leadership teams deciding where AI should start."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "Formats"
+                                ]
+                              },
+                              " ",
+                              "Half-day session · multi-week programme"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "You leave with"
+                                ]
+                              },
+                              " ",
+                              "The first AI workflows to build, where people review, what data to connect, and a starting plan."
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "hero-ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "href": "mailto:business@fimmick.com",
+                            "id": "hero-cta",
+                            "c": [
+                              "Ask about a workshop"
+                            ]
+                          }
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ph hero-visual",
+                "c": [
+                  {
+                    "slot": "photo-workshop-wall"
                   }
                 ]
               }
@@ -10176,91 +10190,105 @@
         "c": [
           {
             "el": "div",
-            "cls": "container",
+            "cls": "container hero-grid",
             "c": [
               {
                 "el": "div",
-                "cls": "sec-head",
                 "c": [
                   {
-                    "el": "span",
-                    "cls": "eyebrow",
-                    "c": [
-                      "講座"
-                    ]
-                  },
-                  {
-                    "el": "h1",
-                    "cls": "scan-h1",
-                    "c": [
-                      "AI 轉型工作坊"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      "AI 轉型工作坊是為管理層而設的實務課程，而非趨勢講座。視乎形式，由半天至數星期不等，您的團隊會找出最先建立的 AI 工作流程、由人審閱的環節及需要連接的資料，並帶著清晰的起步計劃離開。"
-                    ]
-                  },
-                  {
-                    "el": "ul",
-                    "cls": "bul",
-                    "c": [
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "b",
-                            "c": [
-                              "適用對象"
-                            ]
-                          },
-                          " ",
-                          "正在決定 AI 從哪裡開始的管理團隊。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "b",
-                            "c": [
-                              "形式"
-                            ]
-                          },
-                          " ",
-                          "半天工作坊 · 多星期課程"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "b",
-                            "c": [
-                              "完成後您會得到"
-                            ]
-                          },
-                          " ",
-                          "最先建立的 AI 工作流程、由人審閱的環節、需要連接的資料，以及起步計劃。"
-                        ]
-                      }
-                    ]
-                  },
-                  {
                     "el": "div",
-                    "cls": "hero-ctas",
+                    "cls": "sec-head",
                     "c": [
                       {
-                        "el": "a",
-                        "cls": "btn btn-primary btn-lg",
-                        "href": "mailto:business@fimmick.com",
-                        "id": "hero-cta",
+                        "el": "span",
+                        "cls": "eyebrow",
                         "c": [
-                          "查詢工作坊"
+                          "講座"
+                        ]
+                      },
+                      {
+                        "el": "h1",
+                        "cls": "scan-h1",
+                        "c": [
+                          "AI 轉型工作坊"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI 轉型工作坊是為管理層而設的實務課程，而非趨勢講座。視乎形式，由半天至數星期不等，您的團隊會找出最先建立的 AI 工作流程、由人審閱的環節及需要連接的資料，並帶著清晰的起步計劃離開。"
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "cls": "bul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "適用對象"
+                                ]
+                              },
+                              " ",
+                              "正在決定 AI 從哪裡開始的管理團隊。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "形式"
+                                ]
+                              },
+                              " ",
+                              "半天工作坊 · 多星期課程"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "完成後您會得到"
+                                ]
+                              },
+                              " ",
+                              "最先建立的 AI 工作流程、由人審閱的環節、需要連接的資料，以及起步計劃。"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "hero-ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "href": "mailto:business@fimmick.com",
+                            "id": "hero-cta",
+                            "c": [
+                              "查詢工作坊"
+                            ]
+                          }
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ph hero-visual",
+                "c": [
+                  {
+                    "slot": "photo-workshop-wall"
                   }
                 ]
               }
@@ -10276,91 +10304,105 @@
         "c": [
           {
             "el": "div",
-            "cls": "container",
+            "cls": "container hero-grid",
             "c": [
               {
                 "el": "div",
-                "cls": "sec-head",
                 "c": [
                   {
-                    "el": "span",
-                    "cls": "eyebrow",
-                    "c": [
-                      "讲座"
-                    ]
-                  },
-                  {
-                    "el": "h1",
-                    "cls": "scan-h1",
-                    "c": [
-                      "AI 转型工作坊"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      "AI 转型工作坊是为管理层设计的实操课程，而不是趋势讲座。根据形式不同，时长从半天到数周不等，您的团队将找出最先搭建的 AI 工作流程、由人审阅的环节及需要接入的数据，并带着清晰的起步计划离开。"
-                    ]
-                  },
-                  {
-                    "el": "ul",
-                    "cls": "bul",
-                    "c": [
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "b",
-                            "c": [
-                              "适用对象"
-                            ]
-                          },
-                          " ",
-                          "正在决定 AI 从哪里开始的管理团队。"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "b",
-                            "c": [
-                              "形式"
-                            ]
-                          },
-                          " ",
-                          "半天工作坊 · 多星期课程"
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "b",
-                            "c": [
-                              "完成后您会得到"
-                            ]
-                          },
-                          " ",
-                          "最先建立的 AI 工作流程、由人审阅的环节、需要连接的资料，以及起步计划。"
-                        ]
-                      }
-                    ]
-                  },
-                  {
                     "el": "div",
-                    "cls": "hero-ctas",
+                    "cls": "sec-head",
                     "c": [
                       {
-                        "el": "a",
-                        "cls": "btn btn-primary btn-lg",
-                        "href": "mailto:business@fimmick.com",
-                        "id": "hero-cta",
+                        "el": "span",
+                        "cls": "eyebrow",
                         "c": [
-                          "查询工作坊"
+                          "讲座"
+                        ]
+                      },
+                      {
+                        "el": "h1",
+                        "cls": "scan-h1",
+                        "c": [
+                          "AI 转型工作坊"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI 转型工作坊是为管理层设计的实操课程，而不是趋势讲座。根据形式不同，时长从半天到数周不等，您的团队将找出最先搭建的 AI 工作流程、由人审阅的环节及需要接入的数据，并带着清晰的起步计划离开。"
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "cls": "bul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "适用对象"
+                                ]
+                              },
+                              " ",
+                              "正在决定 AI 从哪里开始的管理团队。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "形式"
+                                ]
+                              },
+                              " ",
+                              "半天工作坊 · 多星期课程"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "完成后您会得到"
+                                ]
+                              },
+                              " ",
+                              "最先建立的 AI 工作流程、由人审阅的环节、需要连接的资料，以及起步计划。"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "hero-ctas",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "btn btn-primary btn-lg",
+                            "href": "mailto:business@fimmick.com",
+                            "id": "hero-cta",
+                            "c": [
+                              "查询工作坊"
+                            ]
+                          }
                         ]
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "ph hero-visual",
+                "c": [
+                  {
+                    "slot": "photo-workshop-wall"
                   }
                 ]
               }
