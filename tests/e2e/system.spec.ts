@@ -40,13 +40,14 @@ test("buttons, corners and headlines stay on the shared scale at 1440px", async 
 });
 
 // Round 3: every page ends on the same closing panel: inside the page grid (not full bleed), rounded,
-// with white space between it and the footer.
+// with white space between it and the footer. Round 8: Partners' "Apply" box joins it, at full panel width
+// (it first rendered 558 px wide, its text one word per line, under the .lead paragraph cap).
 test("pages end on one closing panel, separated from the footer", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  for (const path of ["/en/products", "/en/products/geo", "/en/solutions/property", "/en/services", "/en/about", "/en/cases", "/en/platform", "/en/case-studies/hotel-guest-experience-recovery"]) {
+  for (const path of ["/en/products", "/en/products/geo", "/en/solutions/property", "/en/services", "/en/about", "/en/cases", "/en/platform", "/en/case-studies/hotel-guest-experience-recovery", "/en/partners", "/zh-hant/partners"]) {
     await page.goto(path);
     const r = await page.evaluate(() => {
-      const panels = [...document.querySelectorAll("main section.final>.container, main .container>section.final:not(:has(>.container)), main .cta-band")];
+      const panels = [...document.querySelectorAll("main section.final>.container, main .container>section.final:not(:has(>.container)), main .cta-band, main div.lead:has(>a.btn):not(:has(form))")];
       const panel = panels.at(-1)!;
       const box = panel.getBoundingClientRect();
       const footer = document.querySelector(".site-footer")!.getBoundingClientRect();
@@ -54,6 +55,7 @@ test("pages end on one closing panel, separated from the footer", async ({ page 
     });
     expect(r.left, `${path}: panel inside the grid`).toBeGreaterThan(100);
     expect(r.width, path).toBeLessThan(1300);
+    expect(r.width, `${path}: full panel width`).toBeGreaterThan(1000);
     expect(r.radius, path).toBe(16);
     expect(r.gap, `${path}: space before the footer`).toBeGreaterThanOrEqual(40);
   }
