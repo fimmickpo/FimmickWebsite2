@@ -107,9 +107,12 @@ jobs:
       - name: End-to-end, accessibility and craft tests
         run: npx playwright test
       # Lighthouse mobile /en, median of 5 (10 when under the floor), against the CI baseline in
-      # docs/redesign/award-2/quality-baseline.json: fails on a drop of more than 2 points.
+      # docs/redesign/award-2/quality-baseline.json: fails on a drop of more than 2 points. When the
+      # floor is still missed, the base commit is built and measured on this same runner: the gate
+      # then passes only if the base misses the floor too and this build is within 2 points of it
+      # (a slow runner, not a slow change; scripts/award-2/lighthouse-judge.mjs).
       - name: Lighthouse gate
-        run: node scripts/award-2/quality-gate.mjs --only=lighthouse --env=ci --no-write
+        run: node scripts/award-2/quality-gate.mjs --only=lighthouse --env=ci --no-write --compare=${{ github.event.pull_request.base.sha || github.event.before }}
       # The exact baseline passes only when the known rows still match. New rows
       # fail and resolved rows fail. The upload is the full inventory.
       - name: Locale 404 exact baseline

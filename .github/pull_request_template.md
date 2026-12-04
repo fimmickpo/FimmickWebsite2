@@ -14,7 +14,7 @@
 - [ ] the `award.css` cascade test (`site.spec.ts`, "award styles win the cascade")
 - [ ] hans table current (`node scripts/i18n/build-hans-table.mjs --check`, part of `npm test`)
 - [ ] production-build assertion (`scripts/award-2/assert-production-build.mjs`, in CI)
-- [ ] Lighthouse mobile `/en` within 2 points of the baseline (CI "Lighthouse gate"; locally an interleaved A/B against `main`)
+- [ ] Lighthouse mobile `/en` within 2 points of the baseline (CI "Lighthouse gate", which measures the base on the same runner when a slow runner misses the floor; locally `node scripts/award-2/quality-gate.mjs --only=lighthouse --ab --compare=origin/main`, an interleaved A/B against `main`)
 - [ ] every new regression test was run red against the unfixed code first; the failing run is linked
 - [ ] before/after evidence linked (`docs/redesign/award-2/before/…`, `after/…`)
 - [ ] a row added to `docs/redesign/award-2/README.md`
