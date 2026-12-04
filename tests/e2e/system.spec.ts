@@ -121,3 +121,38 @@ test("the closing panel's email is a link", async ({ page }) => {
     await expect(page.locator("main section.final .note a[href='mailto:business@fimmick.com']").last(), path).toBeVisible();
   }
 });
+
+// Round 8: Privacy's section index, built from its own headings (lib/v52/pages/section-index.ts).
+test("privacy lists its sections beside the text and each entry jumps to its heading", async ({ page }) => {
+  for (const locale of ["en", "zh-hant"]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/${locale}/privacy`);
+    const index = page.locator("main #legal-body > nav.legal-index");
+    await expect(index.locator("a"), locale).toHaveCount(14);
+    const h2s = await page.locator("main #legal-body > h2").evaluateAll((hs) => hs.map((h) => `#${h.id}`));
+    expect(await index.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href"))), locale).toEqual(h2s);
+    // beside the text from 1024 px
+    const nav = (await index.boundingBox())!;
+    const text = (await page.locator("main #legal-body > h2").first().boundingBox())!;
+    expect(nav.x, `${locale}: index right of the text`).toBeGreaterThanOrEqual(text.x + text.width);
+    // an entry far down the page lands its heading below the header
+    await index.locator("a[href='#s7-6']").click();
+    await expect(page).toHaveURL(/#s7-6$/);
+    // (smooth scrolling: wait for the heading to arrive)
+    await expect.poll(() => page.locator("#s7-6").evaluate((h) => { const t = h.getBoundingClientRect().top; return t >= 0 && t < 300; }), `${locale}: heading near the top`).toBe(true);
+    const target = await page.locator("#s7-6").evaluate((h) => ({ top: h.getBoundingClientRect().top, header: document.querySelector(".site-header")!.getBoundingClientRect().bottom }));
+    expect(target.top, `${locale}: heading clear of the header`).toBeGreaterThanOrEqual(target.header);
+    // mid-page, the index stays in view (near the end it leaves with the end of the text, as sticky does)
+    await index.locator("a[href='#s4']").click();
+    await expect.poll(() => page.locator("#s4").evaluate((h) => { const t = h.getBoundingClientRect().top; return t >= 0 && t < 300; }), `${locale}: back to section 4`).toBe(true);
+    const after = (await index.boundingBox())!;
+    expect(after.y, `${locale}: index sticks in view`).toBeGreaterThanOrEqual(0);
+    expect(after.y + after.height, `${locale}: index fits the window`).toBeLessThanOrEqual(900);
+    // phones: the index comes before the first section, inside the page width
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/${locale}/privacy`);
+    const order = await page.locator("main #legal-body").evaluate((b) => [...b.children].map((c) => c.tagName));
+    expect(order.indexOf("NAV"), locale).toBe(order.indexOf("H2") - 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+  }
+});

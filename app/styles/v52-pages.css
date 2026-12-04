@@ -390,6 +390,23 @@ img.motion-fallback{display:none}
 :is(.v52-page) #legal-body{overflow-wrap:anywhere}
 :is(.v52-page) #legal-body section{padding:0;margin:0}
 :is(:lang(zh-Hant-HK), :lang(zh-Hans)) :is(.v52-page) #legal-body :is(h1,h2){letter-spacing:0}
+/* Round 8: Privacy's section index (components/v52/pages/SectionIndex.tsx), built from its headings. On
+   phones it sits before the first section; from 1024 px the body becomes two columns and the index stays
+   beside the text while it scrolls. Its row span (60) must exceed the body's child count
+   (tests/e2e/system.spec.ts checks it). */
+:is(.v52-page) #legal-body .legal-index{margin:var(--s-6) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--c-line);border-radius:var(--r-card);background:var(--c-surface);max-width:none}
+:is(.v52-page) #legal-body .legal-index-label{margin:0 0 var(--s-2);font-size:13px;line-height:20px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--c-title)}
+:is(:lang(zh-Hant-HK), :lang(zh-Hans)) :is(.v52-page) #legal-body .legal-index-label{letter-spacing:.04em}
+:is(.v52-page) #legal-body .legal-index ol{list-style:none;margin:0;padding:0;max-width:none}
+:is(.v52-page) #legal-body .legal-index li{margin:0;font-size:15px;line-height:22px}
+:is(.v52-page) #legal-body .legal-index li.sub{padding-left:var(--s-4);font-size:14px}
+:is(.v52-page) #legal-body .legal-index a{display:block;padding:5px 0;color:var(--c-text);text-decoration:none}
+:is(.v52-page) #legal-body .legal-index a:hover{color:var(--c-magenta-700);text-decoration:underline}
+@media (min-width:1024px){
+  :is(.v52-page) #legal-body:has(>.legal-index){max-width:none;display:grid;grid-template-columns:minmax(0,760px) minmax(0,280px);column-gap:var(--s-8);justify-content:space-between;align-items:start}
+  :is(.v52-page) #legal-body:has(>.legal-index)>*{grid-column:1}
+  :is(.v52-page) #legal-body>.legal-index{grid-column:2;grid-row:1 / span 60;align-self:start;position:sticky;top:calc(var(--header-h) + var(--s-5));margin:0;max-height:calc(100vh - var(--header-h) - var(--s-7));overflow-y:auto}
+}
 
 /* A closing panel placed inside the page container (About) is a boxed card, not a full-bleed band, and
    has no inner .container to supply the gutter: its text and buttons ran flush to the panel's edges on
