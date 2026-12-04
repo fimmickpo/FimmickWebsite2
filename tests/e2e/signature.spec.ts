@@ -6,7 +6,7 @@ test("the hero offers the consultation (to the booking form) and the scan, with 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en");
   await expect(page.locator(".c2-hero a[href$='/contact#book']")).toContainText("Book a 20-minute call");
-  await expect(page.locator("main")).toContainText("optimisation proposals go ahead only after a person confirms them");
+  await expect(page.locator("main")).toContainText("Google Ads proposals go ahead only after a person confirms them");
   await expect(page.locator("body")).not.toContainText(/calendly/i);
   await expect(page.locator(".hero-card")).toHaveCount(0);
 });

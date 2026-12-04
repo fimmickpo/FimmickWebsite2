@@ -11,7 +11,7 @@ export const v52ProductIds: Record<string, string> = {
   "crm-ops": "products/crm-ops",
   "ai-ops": "products/ai-ops",
   aip: "products/aip",
-  "ai-buyer-os": "products/ai-buyer-os",
+  "ai-gtm-os": "products/ai-gtm-os",
   "ai-sme-solution": "products/ai-sme-solution",
   "ai-creator-studio": "products/ai-creator-studio",
 };
@@ -67,7 +67,7 @@ const EXACT = new Set([
   "/products/crm-ops",
   "/products/ai-ops",
   "/products/aip",
-  "/products/ai-buyer-os",
+  "/products/ai-gtm-os",
   "/products/ai-sme-solution",
   "/products/ai-creator-studio",
   "/solutions/property",

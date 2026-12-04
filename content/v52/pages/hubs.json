@@ -68,17 +68,96 @@
                   {
                     "el": "a",
                     "cls": "ptag",
-                    "href": "#pg-core-platform",
+                    "href": "#pg-platform-growth",
                     "c": [
-                      "Core platform"
+                      "Platform and growth"
                     ]
                   },
                   {
                     "el": "a",
                     "cls": "ptag",
-                    "href": "#pg-workshop",
+                    "href": "#pg-start",
                     "c": [
-                      "Start with a workshop"
+                      "Start here"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "id": "pg-start",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Two ways in"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "You can start on either track. Neither track is a required path, and FIMMICK AI Platform is not a prerequisite."
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "SME fast track. Begin with AI SME Solution, a standalone simplified all-in-one acquisition workspace designed for lightweight onboarding, then add a single official product later if you need it. Heavy back-office AI Ops is not part of this starting workspace."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Enterprise track. Begin with one high-value product, extend into a closed loop when the job is clear, and — if you need unified billing, access, token allocation and API or MCP connections — use FIMMICK AI Platform as the enterprise foundation. AI GTM OS can be added in parallel for new markets, B2B and going global."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Three high-value business loops"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "These combinations are guides, not fixed packages. Each official product can be purchased on its own."
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "Acquisition and going-global loop: GEO / AI SEO → AI Website / AI eCommerce Site → AI GTM OS → AI CRM"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Brand, reputation and content loop: AI Social Listening / Insight Discovery → GEO / AI SEO → AI Content Studio + AI Content Calendar (add AI Creator Studio for creator or KOC programmes)"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Governed operations upgrade: start with AI Ops or AI Ad Copilot, then extend to FIMMICK AI Platform when you need a single place for permissions, billing, token allocation and API or MCP connections"
                     ]
                   }
                 ]
@@ -155,7 +234,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "Our free GEO scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations."
+                              "Turn your website into a structured source that AI search engines can accurately read and evaluate, with weekly AI-agent monitoring and optimisation. It measures readiness; it does not track AI mentions or guarantee citations."
                             ]
                           }
                         ]
@@ -199,7 +278,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "A website built around your business, with AI modules where they fit."
+                              "Purpose-built websites and eCommerce storefronts engineered for both human conversion and AI search discovery, with ongoing AI-assisted maintenance."
                             ]
                           }
                         ]
@@ -262,7 +341,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "Create campaign visuals, retouch product images and add animation on a free-layout canvas, then export images or MP4 for your team to review."
+                              "Produce multi-platform copy, campaign visuals, and short-form video drafts locked to your brand guidelines, with mandatory human sign-off before release."
                             ]
                           }
                         ]
@@ -306,7 +385,51 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "Plan content by day, week or month, manage drafts and run a pre-publish check before your team approves each post."
+                              "A visual multi-channel publishing calendar with built-in AI compliance checks, cross-team approvals, and guided self-operation for lean brands."
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "article",
+                        "cls": "pcard",
+                        "c": [
+                          {
+                            "el": "img",
+                            "cls": "infographic",
+                            "attrs": {
+                              "src": "/media/brand/products/emblems/12-ai-creator-studio.svg",
+                              "alt": "AI Creator Studio",
+                              "width": "96",
+                              "height": "96",
+                              "loading": "lazy"
+                            }
+                          },
+                          {
+                            "el": "h3",
+                            "c": [
+                              {
+                                "el": "a",
+                                "cls": "card-title",
+                                "href": "/en/products/ai-creator-studio",
+                                "c": [
+                                  "AI Creator Studio"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-name",
+                            "c": [
+                              "Brand-Side KOC Programme Studio"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-desc",
+                            "c": [
+                              "A dedicated brand-side workflow studio for external creator briefs, tailored script drafts, compliance review, and multi-creator launch schedules."
                             ]
                           }
                         ]
@@ -369,7 +492,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "Analyse Google Ads performance in one conversation-based workspace; optimisation proposals go ahead only after a person confirms them."
+                              "Continuous Google Ads and Meta Ads diagnostics in a ready-to-use AI chat workspace. The product provides bid and budget optimisation recommendations; every change is approved by your team. Meta remains read-only analysis and does not automatically change the ad account."
                             ]
                           }
                         ]
@@ -413,7 +536,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "FIMMICK runs the platform for you; your team reviews brand performance, trend comparisons and consumer topics, and decides what to do next."
+                              "Managed social intelligence calibrated for Hong Kong Cantonese nuance, with source-traceable insights linked back to monitored public posts, to inform risk response and content strategy."
                             ]
                           }
                         ]
@@ -476,7 +599,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "Keep every lead, renewal and task in one place, with AI Review suggesting next steps for your team to approve."
+                              "A lightweight sales workspace with a built-in AI Review centre, helping lean teams follow up on every lead without sacrificing personal judgement. AI Review is a module of AI CRM, not a separate product."
                             ]
                           }
                         ]
@@ -520,7 +643,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "One staff back office for to-dos, batch jobs, customer messages and approvals, where automated workflows run only after a person approves them."
+                              "A unified internal operations and approval back-office where AI prepares documents, reconciliations, and workflows for authorised staff sign-off. It is kept strictly separate from AI CRM."
                             ]
                           }
                         ]
@@ -532,12 +655,12 @@
               {
                 "el": "div",
                 "cls": "prod-group",
-                "id": "pg-core-platform",
+                "id": "pg-platform-growth",
                 "c": [
                   {
                     "el": "h3",
                     "c": [
-                      "Core platform"
+                      "Platform and growth"
                     ]
                   },
                   {
@@ -576,37 +699,18 @@
                             "el": "p",
                             "cls": "svc-name",
                             "c": [
-                              "AI agents prepare the work; your team decides"
+                              "Enterprise billing, access, tokens and review in one place"
                             ]
                           },
                           {
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "Our core platform, where AI agents prepare research, drafts and reports for your team to review."
+                              "Consolidate fragmented AI tools into a single, permissioned platform with unified billing, per-staff access and token controls, shared brand memory, and API and MCP readiness. Work is published, sent or applied only after a person signs it off."
                             ]
                           }
                         ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "div",
-                "cls": "prod-group",
-                "id": "pg-workshop",
-                "c": [
-                  {
-                    "el": "h3",
-                    "c": [
-                      "Start with a workshop"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "cards c3",
-                    "c": [
+                      },
                       {
                         "el": "article",
                         "cls": "pcard",
@@ -616,7 +720,7 @@
                             "cls": "infographic",
                             "attrs": {
                               "src": "/media/brand/products/emblems/10-ai-buyer-os.svg",
-                              "alt": "AI Buyer OS",
+                              "alt": "AI GTM OS",
                               "width": "96",
                               "height": "96",
                               "loading": "lazy"
@@ -628,9 +732,9 @@
                               {
                                 "el": "a",
                                 "cls": "card-title",
-                                "href": "/en/products/ai-buyer-os",
+                                "href": "/en/products/ai-gtm-os",
                                 "c": [
-                                  "AI Buyer OS"
+                                  "AI GTM OS"
                                 ]
                               }
                             ]
@@ -639,14 +743,14 @@
                             "el": "p",
                             "cls": "svc-name",
                             "c": [
-                              "For buying and merchandising teams"
+                              "For new markets, B2B and going global"
                             ]
                           },
                           {
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "An operating view for buying and merchandising teams."
+                              "An upstream go-to-market command layer for B2B growth, new-market entry, and Chinese companies going global — connecting positioning, content, media, and sales follow-up."
                             ]
                           }
                         ]
@@ -690,51 +794,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "A starting set of AI products for small and medium-sized businesses."
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "article",
-                        "cls": "pcard",
-                        "c": [
-                          {
-                            "el": "img",
-                            "cls": "infographic",
-                            "attrs": {
-                              "src": "/media/brand/products/emblems/12-ai-creator-studio.svg",
-                              "alt": "AI Creator Studio",
-                              "width": "96",
-                              "height": "96",
-                              "loading": "lazy"
-                            }
-                          },
-                          {
-                            "el": "h3",
-                            "c": [
-                              {
-                                "el": "a",
-                                "cls": "card-title",
-                                "href": "/en/products/ai-creator-studio",
-                                "c": [
-                                  "AI Creator Studio"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-name",
-                            "c": [
-                              "For creator and KOC programme work"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-desc",
-                            "c": [
-                              "A studio for creator and KOC programme work, for your team to review."
+                              "A standalone, all-in-one SME growth workspace bringing website, search readiness and content workflows together, with lightweight onboarding. It does not include heavy back-office AI Ops."
                             ]
                           }
                         ]
@@ -758,43 +818,13 @@
               {
                 "el": "h2",
                 "c": [
-                  "Pains"
-                ]
-              },
-              {
-                "el": "ul",
-                "cls": "bul",
-                "c": [
-                  {
-                    "el": "li",
-                    "c": [
-                      "When there are many products, buyers drift into comparing features before deciding which job to solve."
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "If an introduction describes more than the work that can actually be done, teams may think those steps can already run externally."
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "Some products are currently introduced by a short description only; on a call we look at them in light of the job you need to solve."
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h2",
-                "c": [
                   "How we help"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "Each product corresponds to one job. AI prepares research, drafts, suggestions or a scan result; your team reviews it, then decides whether to use it."
+                  "Each product corresponds to one job. AI prepares research, drafts, suggestions or a scan result; your team reviews it, then decides whether to use it. Start with the job, then pick the product. Use a loop only when it matches the work you need to do."
                 ]
               }
             ]
@@ -819,11 +849,15 @@
                 "faq": [
                   {
                     "q": "Where should we start? Do we need the whole Platform?",
-                    "a": "Start with the job that most affects whether you win the customer. A call first narrows the scope; you are not asked to take every product. FIMMICK AI Platform is a standalone official product, not a prerequisite module for the others."
+                    "a": "Start with the job that most affects whether you win the customer. A call first narrows the scope; you are not asked to take every product. Small and medium-sized teams can start with AI SME Solution. Mid-sized and larger organisations can start with one product. FIMMICK AI Platform is a standalone official product, not a prerequisite module for the others. AI GTM OS can be added in parallel when you are entering a new market or going global."
                   },
                   {
                     "q": "What is the difference between AI Content Studio and AI Creator Studio?",
-                    "a": "They are different official products. AI Content Studio creates campaign visuals, retouches product images and adds animation on a free-layout canvas, then exports the work for the team to review. AI Creator Studio is a studio for creator and KOC programme work, for your team to review."
+                    "a": "They are different official products. AI Content Studio creates campaign visuals, retouches product images and adds animation on a free-layout canvas, then exports the work for the team to review. AI Creator Studio is the Brand-Side KOC Programme Studio, for creator and KOC programme work, for your team to review."
+                  },
+                  {
+                    "q": "What is the difference between AI CRM and AI Ops?",
+                    "a": "AI CRM is the customer and opportunity layer, including the built-in AI Review module. AI Ops is the internal staff back office. They are separate official products."
                   }
                 ]
               }
@@ -855,6 +889,14 @@
                     "book": true,
                     "c": [
                       "Book a 20-minute call"
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary btn-ondark btn-lg",
+                    "href": "/en/scan",
+                    "c": [
+                      "Start a GEO readiness scan"
                     ]
                   }
                 ]
@@ -946,17 +988,96 @@
                   {
                     "el": "a",
                     "cls": "ptag",
-                    "href": "#pg-core-platform",
+                    "href": "#pg-platform-growth",
                     "c": [
-                      "核心平台"
+                      "平台與增長"
                     ]
                   },
                   {
                     "el": "a",
                     "cls": "ptag",
-                    "href": "#pg-workshop",
+                    "href": "#pg-start",
                     "c": [
-                      "由工作坊開始"
+                      "由這裡開始"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "id": "pg-start",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "兩條起步路徑"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "您可以由其中一條路徑開始。兩條都不是必經之路，FIMMICK AI Platform 也不是使用其他產品的前提。"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "中小企快軌。先使用 AI SME Solution，這是獨立簡化版的一體化獲客工作區，以輕量化導入為方向；其後如有需要再加購單項官方產品。重型後台 AI Ops 並不包括在此起步工作區內。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "企業專軌。先由一項高價值產品開始，待工作明確後再延伸為閉環組合；若需要統一帳單、權限、Token 配額及 API 或 MCP 接駁，再以 FIMMICK AI Platform 作為企業底座。若您正在進入新市場、開拓 B2B 或出海，可平行加購 AI GTM OS。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "三套高價值業務閉環"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "這些組合是起步指引，並不是固定套餐。每項官方產品均可獨立購買。"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "獲客與出海閉環：GEO / AI SEO → AI Website / AI eCommerce Site → AI GTM OS → AI CRM"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "品牌聲譽與內容閉環：AI Social Listening / Insight Discovery → GEO / AI SEO → AI Content Studio + AI Content Calendar（若屬創作者或 KOC 計劃，再加上 AI Creator Studio）"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "治理型營運升級：先由 AI Ops 或 AI Ad Copilot 開始，當需要統一權限、帳單、Token 配額及 API 或 MCP 接駁時，再延伸至 FIMMICK AI Platform"
                     ]
                   }
                 ]
@@ -1122,7 +1243,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "免費 GEO 體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，並列出應優先處理的修正。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                              "將企業網站轉化為 AI 搜尋引擎易於讀取與評估的結構化資料源，並由 AI agents 每週持續監察及優化。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
                             ]
                           }
                         ]
@@ -1166,7 +1287,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "為您的業務度身訂造的網站，在適當之處加入 AI 模組。"
+                              "專為 AI 時代而設的品牌官網與電商店面，內置 GEO / SEO 結構、全天候對話式導購及 AI 持續托管優化。"
                             ]
                           }
                         ]
@@ -1229,7 +1350,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "在自由排版畫布上製作活動圖文、修飾產品圖片及加入動畫，再輸出圖片或 MP4，交由您的團隊審閱。"
+                              "鎖定企業品牌指引，高效率準備跨平台圖文、商品視覺變體與短片初稿，全程由您的團隊審閱把關。"
                             ]
                           }
                         ]
@@ -1273,7 +1394,51 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "按日、週或月規劃內容、管理草稿，並在您的團隊批准每篇帖文前完成發佈前檢查。"
+                              "集可視化排程、發文前 AI 語氣合規檢查、跨部門審批與品牌靈感於一身，兼顧企業治理與精簡團隊自助營運。"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "article",
+                        "cls": "pcard",
+                        "c": [
+                          {
+                            "el": "img",
+                            "cls": "infographic",
+                            "attrs": {
+                              "src": "/media/brand/products/emblems/12-ai-creator-studio.svg",
+                              "alt": "AI Creator Studio",
+                              "width": "96",
+                              "height": "96",
+                              "loading": "lazy"
+                            }
+                          },
+                          {
+                            "el": "h3",
+                            "c": [
+                              {
+                                "el": "a",
+                                "cls": "card-title",
+                                "href": "/zh-hant/products/ai-creator-studio",
+                                "c": [
+                                  "AI Creator Studio"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-name",
+                            "c": [
+                              "品牌端 KOC 計劃管理工作室"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-desc",
+                            "c": [
+                              "專責品牌端外部創作者與 KOC 協作的工作室，一站式管理活動簡報、差異化腳本起草、合規審閱與大檔期排程。"
                             ]
                           }
                         ]
@@ -1336,7 +1501,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "在對話式工作區分析 Google Ads 表現；優化提案須經人員確認才會執行。"
+                              "全天候監測 Google Ads 與 Meta Ads 表現，並提供出價與預算優化建議；每項變更經您的團隊確認後才執行。Meta 維持唯讀分析，不自動修改廣告帳戶。"
                             ]
                           }
                         ]
@@ -1380,7 +1545,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "由 FIMMICK 代為運作平台；您的團隊查看品牌表現、趨勢比較及消費者話題，再決定下一步。"
+                              "專為香港粵語語境與口語表達而設的代管社群洞察服務，每條摘要均可回溯至受監察的公開原文，助企業及早掌握風險與選題方向。"
                             ]
                           }
                         ]
@@ -1443,7 +1608,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "將每個銷售線索、續約及任務集中一處，由 AI Review 提出下一步建議，交您的團隊批准。"
+                              "輕量易上手的銷售工作台，內置 AI Review 審批中心，協助精簡團隊跟進每條線索而不放棄人手判斷。AI Review 是 AI CRM 的模組，並非獨立產品。"
                             ]
                           },
                           {
@@ -1494,7 +1659,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "員工後台集中處理待辦、批次作業、客戶訊息及審批；自動化流程經人員批准後才執行。"
+                              "統一內部營運與分權審批後台——由 AI 預先備妥單據、對數與表單草稿，經授權人員審批後有序執行。與 AI CRM 嚴格分開。"
                             ]
                           }
                         ]
@@ -1506,12 +1671,12 @@
               {
                 "el": "div",
                 "cls": "prod-group",
-                "id": "pg-core-platform",
+                "id": "pg-platform-growth",
                 "c": [
                   {
                     "el": "h3",
                     "c": [
-                      "核心平台"
+                      "平台與增長"
                     ]
                   },
                   {
@@ -1550,37 +1715,18 @@
                             "el": "p",
                             "cls": "svc-name",
                             "c": [
-                              "AI 代理準備工作，由您的團隊決定"
+                              "在同一處管理企業帳單、權限、Token 與審閱"
                             ]
                           },
                           {
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "我們的核心平台：AI 代理準備研究、草稿及報告，交您的團隊審閱。"
+                              "整合零散 AI 工具於統一平台底座，涵蓋集中帳單、員工個別權限與 Token 配額管控、共享知識記憶，以及 API 與 MCP 企業接駁能力。須經人員簽批，才可發佈、寄出或套用。"
                             ]
                           }
                         ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "div",
-                "cls": "prod-group",
-                "id": "pg-workshop",
-                "c": [
-                  {
-                    "el": "h3",
-                    "c": [
-                      "由工作坊開始"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "cards c3",
-                    "c": [
+                      },
                       {
                         "el": "article",
                         "cls": "pcard",
@@ -1590,7 +1736,7 @@
                             "cls": "infographic",
                             "attrs": {
                               "src": "/media/brand/products/emblems/10-ai-buyer-os.svg",
-                              "alt": "AI Buyer OS",
+                              "alt": "AI GTM OS",
                               "width": "96",
                               "height": "96",
                               "loading": "lazy"
@@ -1602,9 +1748,9 @@
                               {
                                 "el": "a",
                                 "cls": "card-title",
-                                "href": "/zh-hant/products/ai-buyer-os",
+                                "href": "/zh-hant/products/ai-gtm-os",
                                 "c": [
-                                  "AI Buyer OS"
+                                  "AI GTM OS"
                                 ]
                               }
                             ]
@@ -1613,14 +1759,14 @@
                             "el": "p",
                             "cls": "svc-name",
                             "c": [
-                              "為採購及商品團隊而設"
+                              "為新市場、B2B 及出海而設"
                             ]
                           },
                           {
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "為採購及商品團隊而設的工作總覽。"
+                              "專為拓展新市場、B2B 業務增長及中企出海打造的 GTM 上游指揮台，串聯定位研究、銷售物料與多渠道啟動閉環。"
                             ]
                           }
                         ]
@@ -1664,51 +1810,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "為中小企而設的一套 AI 產品起步組合。"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "article",
-                        "cls": "pcard",
-                        "c": [
-                          {
-                            "el": "img",
-                            "cls": "infographic",
-                            "attrs": {
-                              "src": "/media/brand/products/emblems/12-ai-creator-studio.svg",
-                              "alt": "AI Creator Studio",
-                              "width": "96",
-                              "height": "96",
-                              "loading": "lazy"
-                            }
-                          },
-                          {
-                            "el": "h3",
-                            "c": [
-                              {
-                                "el": "a",
-                                "cls": "card-title",
-                                "href": "/zh-hant/products/ai-creator-studio",
-                                "c": [
-                                  "AI Creator Studio"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-name",
-                            "c": [
-                              "為創作者及 KOC 計劃而設"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-desc",
-                            "c": [
-                              "處理創作者及 KOC 計劃工作的工作室，由您的團隊審閱。"
+                              "獨立精簡的一站式中小企增長工作區，整合建站、AI 搜尋就緒與品牌內容核心能力，以輕量化導入為方向。不含重型後台 AI Ops。"
                             ]
                           }
                         ]
@@ -1732,43 +1834,13 @@
               {
                 "el": "h2",
                 "c": [
-                  "常見痛點"
-                ]
-              },
-              {
-                "el": "ul",
-                "cls": "bul",
-                "c": [
-                  {
-                    "el": "li",
-                    "c": [
-                      "產品一多，買家容易先比較功能，而不是先決定要解決哪一項工作。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "介紹若寫得比實際可做的工作更廣，團隊會誤以為那些步驟已經可以對外執行。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "有些產品目前只以一句簡介說明；選型時我們會按您要解決的工作，在諮詢中一齊看。"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h2",
-                "c": [
                   "我們如何協助"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "每項產品對應一項工作。AI 準備研究、草稿、建議或體檢結果；您的團隊審閱後，才決定是否採用。"
+                  "每項產品對應一項工作。AI 準備研究、草稿、建議或體檢結果；您的團隊審閱後，才決定是否採用。請先選定工作，再配對產品。只有在組合符合您要處理的工作時，才使用閉環指引。"
                 ]
               }
             ]
@@ -1793,11 +1865,15 @@
                 "faq": [
                   {
                     "q": "要由哪一項開始？是否必須用整個 Platform？",
-                    "a": "先處理現在最影響您贏得客戶的那一項工作。諮詢先收窄範圍；您不必一次採用所有產品。FIMMICK AI Platform 是獨立官方產品，不是使用其他產品的前提。"
+                    "a": "先處理現在最影響您贏得客戶的那一項工作。諮詢先收窄範圍；您不必一次採用所有產品。中小企團隊可以 AI SME Solution 開始。中大型機構可由單項產品開始。FIMMICK AI Platform 是獨立官方產品，不是使用其他產品的前提。若您正在進入新市場或出海，亦可平行加購 AI GTM OS。"
                   },
                   {
                     "q": "AI Content Studio 與 AI Creator Studio 有何分別？",
-                    "a": "兩者是不同官方產品。AI Content Studio 是在自由排版畫布上製作活動圖文、修飾產品圖片及加入動畫，再輸出交由團隊審閱。AI Creator Studio 是處理創作者及 KOC 計劃工作的工作室，由您的團隊審閱。"
+                    "a": "兩者是不同官方產品。AI Content Studio 是在自由排版畫布上製作活動圖文、修飾產品圖片及加入動畫，再輸出交由團隊審閱。AI Creator Studio 是品牌端 KOC 計劃管理工作室，處理創作者及 KOC 計劃工作，由您的團隊審閱。"
+                  },
+                  {
+                    "q": "AI CRM 與 AI Ops 有何分別？",
+                    "a": "AI CRM 是客戶關係與商機跟進層，包括內置的 AI Review 模組。AI Ops 是內部職員後台。兩者是不同的官方產品。"
                   }
                 ]
               }
@@ -1816,7 +1892,7 @@
               {
                 "el": "p",
                 "c": [
-                  "如果暫時未能確定從哪一項工作開始，預約諮詢時我們會先幫您收窄範圍。"
+                  "如尚未確定由哪一項工作起步，我們會先在諮詢中協助您收窄範圍。"
                 ]
               },
               {
@@ -1829,6 +1905,14 @@
                     "book": true,
                     "c": [
                       "預約 20 分鐘諮詢"
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary btn-ondark btn-lg",
+                    "href": "/zh-hant/scan",
+                    "c": [
+                      "開始 GEO 就緒度體檢"
                     ]
                   }
                 ]
@@ -1920,17 +2004,96 @@
                   {
                     "el": "a",
                     "cls": "ptag",
-                    "href": "#pg-core-platform",
+                    "href": "#pg-platform-growth",
                     "c": [
-                      "核心平台"
+                      "平台与增长"
                     ]
                   },
                   {
                     "el": "a",
                     "cls": "ptag",
-                    "href": "#pg-workshop",
+                    "href": "#pg-start",
                     "c": [
-                      "由工作坊开始"
+                      "由这里开始"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "id": "pg-start",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "两条起步路径"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "您可以由其中一条路径开始。两条都不是必经之路，FIMMICK AI Platform 也不是使用其他产品的前提。"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "中小企快轨。先使用 AI SME Solution，这是独立简化版的一体化获客工作区，以轻量化导入为方向；其后如有需要再加购单项官方产品。重型后台 AI Ops 并不包括在此起步工作区内。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "企业专轨。先由一项高价值产品开始，待工作明确后再延伸为闭环组合；若需要统一帐单、权限、Token 配额及 API 或 MCP 接驳，再以 FIMMICK AI Platform 作为企业底座。若您正在进入新市场、开拓 B2B 或出海，可平行加购 AI GTM OS。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "三套高价值业务闭环"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "这些组合是起步指引，并不是固定套餐。每项官方产品均可独立购买。"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "获客与出海闭环：GEO / AI SEO → AI Website / AI eCommerce Site → AI GTM OS → AI CRM"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "品牌声誉与内容闭环：AI Social Listening / Insight Discovery → GEO / AI SEO → AI Content Studio + AI Content Calendar（若属创作者或 KOC 计划，再加上 AI Creator Studio）"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "治理型营运升级：先由 AI Ops 或 AI Ad Copilot 开始，当需要统一权限、帐单、Token 配额及 API 或 MCP 接驳时，再延伸至 FIMMICK AI Platform"
                     ]
                   }
                 ]
@@ -2029,6 +2192,13 @@
                         "c": [
                           "AI 负责准备，决定权在您的团队。"
                         ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "disclaimer",
+                        "c": [
+                          "批准一项建议，并不代表该建议已在外部渠道执行。"
+                        ]
                       }
                     ],
                     "cls": "lead"
@@ -2089,7 +2259,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "免费 GEO 体检显示您的网站是否已准备就绪、能被 AI 搜索找到并推荐，并列出应优先处理的修正。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                              "将企业网站转化为 AI 搜索引擎易于读取与评估的结构化资料源，并由 AI agents 每周持续监察及优化。体检量度的是就绪程度，并非 AI 实际提及次数，亦不保证被引用。"
                             ]
                           }
                         ]
@@ -2133,7 +2303,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "为您的业务量身打造的网站，在合适之处加入 AI 模块。"
+                              "专为 AI 时代而设的品牌官网与电商店面，内置 GEO / SEO 结构、全天候对话式导购及 AI 持续托管优化。"
                             ]
                           }
                         ]
@@ -2196,7 +2366,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "在自由排版画布上制作活动图文、修饰产品图片并添加动画，再导出图片或 MP4，交由您的团队审核。"
+                              "锁定企业品牌指引，高效率准备跨平台图文、商品视觉变体与短片初稿，全程由您的团队审阅把关。"
                             ]
                           }
                         ]
@@ -2240,7 +2410,51 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "按日、周或月规划内容、管理草稿，并在您的团队批准每篇帖子前完成发布前检查。"
+                              "集可视化排程、发文前 AI 语气合规检查、跨部门审批与品牌灵感于一身，兼顾企业治理与精简团队自助营运。"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "article",
+                        "cls": "pcard",
+                        "c": [
+                          {
+                            "el": "img",
+                            "cls": "infographic",
+                            "attrs": {
+                              "src": "/media/brand/products/emblems/12-ai-creator-studio.svg",
+                              "alt": "AI Creator Studio",
+                              "width": "96",
+                              "height": "96",
+                              "loading": "lazy"
+                            }
+                          },
+                          {
+                            "el": "h3",
+                            "c": [
+                              {
+                                "el": "a",
+                                "cls": "card-title",
+                                "href": "/zh-hans/products/ai-creator-studio",
+                                "c": [
+                                  "AI Creator Studio"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-name",
+                            "c": [
+                              "品牌端 KOC 计划管理工作室"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-desc",
+                            "c": [
+                              "专责品牌端外部创作者与 KOC 协作的工作室，一站式管理活动简报、差异化脚本起草、合规审阅与大档期排程。"
                             ]
                           }
                         ]
@@ -2303,7 +2517,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "在对话式工作区分析 Google Ads 表现；优化方案须经人员确认后才会执行。"
+                              "全天候监测 Google Ads 与 Meta Ads 表现，并提供出价与预算优化建议；每项变更经您的团队确认后才执行。Meta 维持唯读分析，不自动修改广告帐户。"
                             ]
                           }
                         ]
@@ -2347,7 +2561,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "由 FIMMICK 为您运营平台；您的团队查看品牌表现、趋势对比和消费者话题，再决定下一步。"
+                              "专为香港粤语语境与口语表达而设的代管社群洞察服务，每条摘要均可回溯至受监察的公开原文，助企业及早掌握风险与选题方向。"
                             ]
                           }
                         ]
@@ -2410,7 +2624,14 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "将每条销售线索、续约和任务集中在一处，由 AI Review 提出下一步建议，交由您的团队批准。"
+                              "轻量易上手的销售工作台，内置 AI Review 审批中心，协助精简团队跟进每条线索而不放弃人手判断。AI Review 是 AI CRM 的模组，并非独立产品。"
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "cls": "svc-desc",
+                            "c": [
+                              "批准一项建议，并不代表该建议已在外部渠道执行。"
                             ]
                           }
                         ]
@@ -2454,7 +2675,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "员工后台集中处理待办、批量作业、客户消息和审批；自动化流程经人员批准后才执行。"
+                              "统一内部营运与分权审批后台——由 AI 预先备妥单据、对数与表单草稿，经授权人员审批后有序执行。与 AI CRM 严格分开。"
                             ]
                           }
                         ]
@@ -2466,12 +2687,12 @@
               {
                 "el": "div",
                 "cls": "prod-group",
-                "id": "pg-core-platform",
+                "id": "pg-platform-growth",
                 "c": [
                   {
                     "el": "h3",
                     "c": [
-                      "核心平台"
+                      "平台与增长"
                     ]
                   },
                   {
@@ -2510,37 +2731,18 @@
                             "el": "p",
                             "cls": "svc-name",
                             "c": [
-                              "AI 智能体准备工作，由您的团队决定"
+                              "在同一处管理企业帐单、权限、Token 与审阅"
                             ]
                           },
                           {
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "我们的核心平台：AI 智能体准备研究、草稿和报告，交由您的团队审核。"
+                              "整合零散 AI 工具于统一平台底座，涵盖集中帐单、员工个别权限与 Token 配额管控、共享知识记忆，以及 API 与 MCP 企业接驳能力。须经人员签批，才可发布、寄出或套用。"
                             ]
                           }
                         ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "div",
-                "cls": "prod-group",
-                "id": "pg-workshop",
-                "c": [
-                  {
-                    "el": "h3",
-                    "c": [
-                      "由工作坊开始"
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "cards c3",
-                    "c": [
+                      },
                       {
                         "el": "article",
                         "cls": "pcard",
@@ -2550,7 +2752,7 @@
                             "cls": "infographic",
                             "attrs": {
                               "src": "/media/brand/products/emblems/10-ai-buyer-os.svg",
-                              "alt": "AI Buyer OS",
+                              "alt": "AI GTM OS",
                               "width": "96",
                               "height": "96",
                               "loading": "lazy"
@@ -2562,9 +2764,9 @@
                               {
                                 "el": "a",
                                 "cls": "card-title",
-                                "href": "/zh-hans/products/ai-buyer-os",
+                                "href": "/zh-hans/products/ai-gtm-os",
                                 "c": [
-                                  "AI Buyer OS"
+                                  "AI GTM OS"
                                 ]
                               }
                             ]
@@ -2573,14 +2775,14 @@
                             "el": "p",
                             "cls": "svc-name",
                             "c": [
-                              "为采购及商品团队而设"
+                              "为新市场、B2B 及出海而设"
                             ]
                           },
                           {
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "面向采购及商品团队的工作总览。"
+                              "专为拓展新市场、B2B 业务增长及中企出海打造的 GTM 上游指挥台，串联定位研究、销售物料与多渠道启动闭环。"
                             ]
                           }
                         ]
@@ -2624,51 +2826,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "面向中小企业的一套 AI 产品起步组合。"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "article",
-                        "cls": "pcard",
-                        "c": [
-                          {
-                            "el": "img",
-                            "cls": "infographic",
-                            "attrs": {
-                              "src": "/media/brand/products/emblems/12-ai-creator-studio.svg",
-                              "alt": "AI Creator Studio",
-                              "width": "96",
-                              "height": "96",
-                              "loading": "lazy"
-                            }
-                          },
-                          {
-                            "el": "h3",
-                            "c": [
-                              {
-                                "el": "a",
-                                "cls": "card-title",
-                                "href": "/zh-hans/products/ai-creator-studio",
-                                "c": [
-                                  "AI Creator Studio"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-name",
-                            "c": [
-                              "为创作者及 KOC 计划而设"
-                            ]
-                          },
-                          {
-                            "el": "p",
-                            "cls": "svc-desc",
-                            "c": [
-                              "用于创作者及 KOC 计划工作的工作室，由您的团队审核。"
+                              "独立精简的一站式中小企增长工作区，整合建站、AI 搜索就绪与品牌内容核心能力，以轻量化导入为方向。不含重型后台 AI Ops。"
                             ]
                           }
                         ]
@@ -2692,43 +2850,13 @@
               {
                 "el": "h2",
                 "c": [
-                  "常见痛点"
-                ]
-              },
-              {
-                "el": "ul",
-                "cls": "bul",
-                "c": [
-                  {
-                    "el": "li",
-                    "c": [
-                      "产品一多，买家容易先比较功能，而不是先决定要解决哪一项工作。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "介绍若写得比实际可做的工作更广，团队会误以为那些步骤已经可以对外执行。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "有些产品目前只以一句简介说明；选型时我们会按您要解决的工作，在咨询中一起看。"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h2",
-                "c": [
                   "我们如何协助"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "每项产品对应一项工作。AI 准备研究、草稿、建议或体检结果；您的团队审阅后，才决定是否采用。"
+                  "每项产品对应一项工作。AI 准备研究、草稿、建议或体检结果；您的团队审阅后，才决定是否采用。请先选定工作，再配对产品。只有在组合符合您要处理的工作时，才使用闭环指引。"
                 ]
               }
             ]
@@ -2753,11 +2881,15 @@
                 "faq": [
                   {
                     "q": "要由哪一项开始？是否必须用整个 Platform？",
-                    "a": "先处理现在最影响您赢得客户的那一项工作。咨询先收窄范围；您不必一次采用所有产品。FIMMICK AI Platform 是独立官方产品，不是使用其他产品的前提。"
+                    "a": "先处理现在最影响您赢得客户的那一项工作。咨询先收窄范围；您不必一次采用所有产品。中小企团队可以 AI SME Solution 开始。中大型机构可由单项产品开始。FIMMICK AI Platform 是独立官方产品，不是使用其他产品的前提。若您正在进入新市场或出海，亦可平行加购 AI GTM OS。"
                   },
                   {
                     "q": "AI Content Studio 与 AI Creator Studio 有何分别？",
-                    "a": "两者是不同官方产品。AI Content Studio 是在自由排版画布上制作活动图文、修饰产品图片并添加动画，再导出交由团队审阅。AI Creator Studio 是用于创作者及 KOC 计划工作的工作室，由您的团队审阅。"
+                    "a": "两者是不同官方产品。AI Content Studio 是在自由排版画布上制作活动图文、修饰产品图片及加入动画，再输出交由团队审阅。AI Creator Studio 是品牌端 KOC 计划管理工作室，处理创作者及 KOC 计划工作，由您的团队审阅。"
+                  },
+                  {
+                    "q": "AI CRM 与 AI Ops 有何分别？",
+                    "a": "AI CRM 是客户关系与商机跟进层，包括内置的 AI Review 模组。AI Ops 是内部职员后台。两者是不同的官方产品。"
                   }
                 ]
               }
@@ -2776,7 +2908,7 @@
               {
                 "el": "p",
                 "c": [
-                  "如果暂时未能确定从哪一项工作开始，预约咨询时我们会先帮您收窄范围。"
+                  "如尚未确定由哪一项工作起步，我们会先在咨询中协助您收窄范围。"
                 ]
               },
               {
@@ -2789,6 +2921,14 @@
                     "book": true,
                     "c": [
                       "预约 20 分钟咨询"
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary btn-ondark btn-lg",
+                    "href": "/zh-hans/scan",
+                    "c": [
+                      "开始 GEO 就绪度体检"
                     ]
                   }
                 ]
@@ -5037,7 +5177,7 @@
                     "cls": "btn btn-secondary btn-ondark btn-lg",
                     "href": "/en/scan",
                     "c": [
-                      "Get your free AI-readiness scan"
+                      "Start a GEO readiness scan"
                     ]
                   }
                 ]
@@ -5600,7 +5740,7 @@
                     "cls": "btn btn-secondary btn-ondark btn-lg",
                     "href": "/zh-hant/scan",
                     "c": [
-                      "免費 AI 搜尋就緒度體檢"
+                      "開始 GEO 就緒度體檢"
                     ]
                   }
                 ]
@@ -5612,17 +5752,24 @@
     ],
     "zh-hans": [
       {
-        "el": "div",
-        "cls": "tess-body",
+        "el": "section",
+        "cls": "sec",
         "c": [
           {
-            "el": "section",
-            "cls": "sec",
+            "el": "div",
+            "cls": "container",
             "c": [
               {
                 "el": "div",
-                "cls": "container",
+                "cls": "sec-head",
                 "c": [
+                  {
+                    "el": "span",
+                    "cls": "eyebrow",
+                    "c": [
+                      "案例"
+                    ]
+                  },
                   {
                     "el": "h1",
                     "cls": "scan-h1",
@@ -5633,131 +5780,218 @@
                   {
                     "el": "p",
                     "c": [
-                      " 以匿名案例说明各产品的使用方式及由人审阅的环节。案例不具名，只作描述、不列数字。"
+                      "以匿名案例说明各产品的使用方式及由人审阅的环节。案例不具名，只作描述、不列数字。"
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "sec",
-            "c": [
+              },
               {
                 "el": "div",
-                "cls": "container",
+                "cls": "filters",
                 "c": [
                   {
                     "el": "div",
-                    "cls": "sec-head",
+                    "cls": "filter",
+                    "label": "产品",
+                    "role": "group",
                     "c": [
                       {
-                        "el": "h2",
+                        "el": "span",
+                        "cls": "flbl",
                         "c": [
-                          "2. 筛选条件"
+                          "产品:"
+                        ]
+                      },
+                      {
+                        "el": "button",
+                        "cls": "fchip",
+                        "attrs": {
+                          "aria-pressed": "true",
+                          "disabled": "",
+                          "type": "button"
+                        },
+                        "c": [
+                          "全部"
+                        ]
+                      },
+                      {
+                        "el": "button",
+                        "cls": "fchip",
+                        "attrs": {
+                          "aria-pressed": "false",
+                          "disabled": "",
+                          "type": "button"
+                        },
+                        "c": [
+                          "AI Ops"
+                        ]
+                      },
+                      {
+                        "el": "button",
+                        "cls": "fchip",
+                        "attrs": {
+                          "aria-pressed": "false",
+                          "disabled": "",
+                          "type": "button"
+                        },
+                        "c": [
+                          "GEO / AI SEO"
                         ]
                       }
                     ]
                   },
                   {
-                    "el": "p",
-                    "c": [
-                      "- 产品：全部／地产工具／GEO · 行业：全部／地产／B2B／餐饮／酒店／电子商务／教育"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "sec",
-            "c": [
-              {
-                "el": "div",
-                "cls": "container",
-                "c": [
-                  {
                     "el": "div",
-                    "cls": "sec-head",
+                    "cls": "filter",
+                    "label": "行业",
+                    "role": "group",
                     "c": [
                       {
-                        "el": "h2",
+                        "el": "span",
+                        "cls": "flbl",
                         "c": [
-                          "案例"
+                          "行业:"
                         ]
                       },
                       {
-                        "el": "ul",
-                        "cls": "case-list",
+                        "el": "button",
+                        "cls": "fchip",
+                        "attrs": {
+                          "aria-pressed": "true",
+                          "disabled": "",
+                          "type": "button"
+                        },
+                        "c": [
+                          "全部"
+                        ]
+                      },
+                      {
+                        "el": "button",
+                        "cls": "fchip",
+                        "attrs": {
+                          "aria-pressed": "false",
+                          "disabled": "",
+                          "type": "button"
+                        },
+                        "c": [
+                          "地产"
+                        ]
+                      },
+                      {
+                        "el": "button",
+                        "cls": "fchip",
+                        "attrs": {
+                          "aria-pressed": "false",
+                          "disabled": "",
+                          "type": "button"
+                        },
+                        "c": [
+                          "B2B"
+                        ]
+                      },
+                      {
+                        "el": "button",
+                        "cls": "fchip",
+                        "attrs": {
+                          "aria-pressed": "false",
+                          "disabled": "",
+                          "type": "button"
+                        },
+                        "c": [
+                          "餐饮"
+                        ]
+                      },
+                      {
+                        "el": "button",
+                        "cls": "fchip",
+                        "attrs": {
+                          "aria-pressed": "false",
+                          "disabled": "",
+                          "type": "button"
+                        },
+                        "c": [
+                          "酒店"
+                        ]
+                      },
+                      {
+                        "el": "button",
+                        "cls": "fchip",
+                        "attrs": {
+                          "aria-pressed": "false",
+                          "disabled": "",
+                          "type": "button"
+                        },
+                        "c": [
+                          "电子商务"
+                        ]
+                      },
+                      {
+                        "el": "button",
+                        "cls": "fchip",
+                        "attrs": {
+                          "aria-pressed": "false",
+                          "disabled": "",
+                          "type": "button"
+                        },
+                        "c": [
+                          "教育"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "div",
+                "cls": "cards c3",
+                "c": [
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
                         "c": [
                           {
-                            "el": "li",
+                            "el": "div",
+                            "cls": "case-top",
                             "c": [
-                              " 推行初期，代理在使用前检查每张海报；一个物业管理团队以单一查询处理流程，更早完成住户事项的分类处理。 ",
                               {
                                 "el": "span",
+                                "cls": "meta",
                                 "c": [
-                                  "匿名客户项目。"
+                                  "Case 01 · 地产"
+                                ]
+                              },
+                              {
+                                "el": "span",
+                                "cls": "ptag",
+                                "c": [
+                                  "AI Ops"
                                 ]
                               }
                             ]
                           },
                           {
-                            "el": "li",
+                            "el": "p",
                             "c": [
-                              " 以 GEO / AI SEO 进行的基线 GEO 扫描、技术修正及结构化产品资料（GEO + SEO），令网站更有准备，能被 AI 搜索找到并推荐。 ",
                               {
-                                "el": "span",
+                                "el": "b",
                                 "c": [
-                                  "匿名客户项目。"
+                                  "地产团队如何运用 FIMMICK。"
                                 ]
-                              }
+                              },
+                              " 一家处于推行初期的香港地产代理，代理在使用前检查每张海报及社交媒体图片。一个香港物业管理团队以单一查询处理流程，更早完成住户要求的分类处理。"
                             ]
                           },
                           {
-                            "el": "li",
+                            "el": "div",
+                            "cls": "signoff",
                             "c": [
-                              " 为各分店起草评论回复并设共用内容日程，每则回复均由分店经理批准。 ",
                               {
                                 "el": "span",
-                                "c": [
-                                  "匿名客户项目。"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              " 宾客意见经分类处理，补救回复能更早送达宾客，并须经经理批准方会发出。 ",
-                              {
-                                "el": "span",
-                                "c": [
-                                  "匿名客户项目。"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              " 定期就该企业销售所及市场的竞争对手、搜索需求及本地化提供简报，由策略团队作出每项决定。 ",
-                              {
-                                "el": "span",
-                                "c": [
-                                  "匿名客户项目。"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "el": "li",
-                            "c": [
-                              " 查询处理流程以已确认的资料起草回复，敏感个案交由职员处理，职员撰写回复所需的时间因而减少。 ",
-                              {
-                                "el": "span",
+                                "cls": "basis",
                                 "c": [
                                   "匿名客户项目。"
                                 ]
@@ -5769,58 +6003,292 @@
                     ]
                   },
                   {
-                    "el": "p",
-                    "c": [
-                      " 匿名客户项目。"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      " 其他案例将于客户同意刊登后陆续加入。"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "sec",
-            "c": [
-              {
-                "el": "div",
-                "cls": "container",
-                "c": [
-                  {
-                    "el": "div",
-                    "cls": "sec-head",
+                    "el": "article",
+                    "cls": "ccard",
                     "c": [
                       {
-                        "el": "h2",
+                        "el": "div",
+                        "cls": "ccard-body",
                         "c": [
-                          "通过 20 分钟咨询，与我们探讨您团队的工作流程。"
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "Case 02 · B2B"
+                                ]
+                              },
+                              {
+                                "el": "span",
+                                "cls": "ptag",
+                                "c": [
+                                  "GEO / AI SEO"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "一家 B2B 工业产品出口商。"
+                                ]
+                              },
+                              " GEO（生成式引擎优化）+ SEO：先以 GEO 体检建立基线，再进行技术修正及加入结构化产品资料，令网站更有准备，能被 AI 搜索找到并推荐。"
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "匿名客户项目。"
+                                ]
+                              }
+                            ]
+                          }
                         ]
                       }
                     ]
                   },
                   {
-                    "el": "p",
+                    "el": "article",
+                    "cls": "ccard",
                     "c": [
-                      "- 通过 20 分钟咨询，与我们探讨您团队的工作流程。"
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "Case 20 · 餐饮"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "一家香港餐饮集团。"
+                                ]
+                              },
+                              " 为各分店起草评论回复并设共用内容日程；每则回复均由分店经理批准。"
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "匿名客户项目。"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "Case 13 · 酒店"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "一家日本酒店营运商。"
+                                ]
+                              },
+                              " 宾客意见经分类处理，补救回复能更早送达宾客，并须经经理批准方会发出。"
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "匿名客户项目。"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "Case 23 · 电子商务"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "一家跨境电商企业。"
+                                ]
+                              },
+                              " 定期就该企业销售所及市场的竞争对手、搜索需求及本地化提供简报，由策略团队作出每项决定。"
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "匿名客户项目。"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "ccard",
+                    "c": [
+                      {
+                        "el": "div",
+                        "cls": "ccard-body",
+                        "c": [
+                          {
+                            "el": "div",
+                            "cls": "case-top",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "meta",
+                                "c": [
+                                  "Case 15 · 教育"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "p",
+                            "c": [
+                              {
+                                "el": "b",
+                                "c": [
+                                  "一家香港教育机构。"
+                                ]
+                              },
+                              " 查询处理流程以已确认的资料起草回复，敏感个案交由职员处理，职员撰写回复所需的时间因而减少。"
+                            ]
+                          },
+                          {
+                            "el": "div",
+                            "cls": "signoff",
+                            "c": [
+                              {
+                                "el": "span",
+                                "cls": "basis",
+                                "c": [
+                                  "匿名客户项目。"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   }
                 ]
+              },
+              {
+                "el": "p",
+                "cls": "note",
+                "c": [
+                  "其他案例将于客户同意刊登后陆续加入。"
+                ]
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "final",
+        "c": [
           {
-            "el": "section",
-            "cls": "final",
+            "el": "div",
+            "cls": "container",
             "c": [
               {
+                "el": "h2",
+                "c": [
+                  "透过 20 分钟咨询，与我们探讨您团队的工作流程。"
+                ]
+              },
+              {
                 "el": "div",
-                "cls": "container",
+                "cls": "ctas",
                 "c": [
                   {
                     "el": "a",
@@ -5828,6 +6296,14 @@
                     "book": true,
                     "c": [
                       "预约 20 分钟咨询"
+                    ]
+                  },
+                  {
+                    "el": "a",
+                    "cls": "btn btn-secondary btn-ondark btn-lg",
+                    "href": "/zh-hans/scan",
+                    "c": [
+                      "开始 GEO 就绪度体检"
                     ]
                   }
                 ]
@@ -6580,7 +7056,7 @@
                 "el": "h3",
                 "id": "scenario-buying",
                 "c": [
-                  "Buying and merchandising teams"
+                  "Teams entering a new market or going global"
                 ]
               },
               {
@@ -6590,9 +7066,9 @@
                   "Related products: ",
                   {
                     "el": "a",
-                    "href": "/en/products/ai-buyer-os",
+                    "href": "/en/products/ai-gtm-os",
                     "c": [
-                      "AI Buyer OS"
+                      "AI GTM OS"
                     ]
                   }
                 ]
@@ -7419,7 +7895,7 @@
                 "el": "h3",
                 "id": "scenario-buying",
                 "c": [
-                  "採購及商品團隊"
+                  "進入新市場或出海的團隊"
                 ]
               },
               {
@@ -7429,9 +7905,9 @@
                   "相關產品：",
                   {
                     "el": "a",
-                    "href": "/zh-hant/products/ai-buyer-os",
+                    "href": "/zh-hant/products/ai-gtm-os",
                     "c": [
-                      "AI Buyer OS"
+                      "AI GTM OS"
                     ]
                   }
                 ]
@@ -8258,7 +8734,7 @@
                 "el": "h3",
                 "id": "scenario-buying",
                 "c": [
-                  "采购及商品团队"
+                  "进入新市场或出海的团队"
                 ]
               },
               {
@@ -8268,9 +8744,9 @@
                   "相关产品：",
                   {
                     "el": "a",
-                    "href": "/zh-hans/products/ai-buyer-os",
+                    "href": "/zh-hans/products/ai-gtm-os",
                     "c": [
-                      "AI Buyer OS"
+                      "AI GTM OS"
                     ]
                   }
                 ]
@@ -8506,6 +8982,18 @@
                     "c": [
                       "FIMMICK is part of a group of separately run businesses, including FIMMICK CRM, Adfocate and KOCmax, 50 Add Oil and Eldage. Each has its own site. "
                     ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Belonging to the FIMMICK ecosystem does not mean automatic sharing of audiences, personal data, CRM records or accounts. Each business is run separately, and data is not transferred between them unless you have agreed to that in writing."
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "FIMMICK CRM is a separately run sister brand. It is not the official product AI CRM described in this website's product pages."
+                    ]
                   }
                 ]
               },
@@ -8522,7 +9010,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "For product enquiries, book a 20-minute call, or start with the free AI-readiness scan. For anything else, email us at business@fimmick.com."
+                      "For product enquiries, book a 20-minute call, or start with a GEO readiness scan. For anything else, email us at business@fimmick.com."
                     ]
                   },
                   {
@@ -8542,7 +9030,7 @@
                         "cls": "btn btn-secondary btn-ondark btn-lg",
                         "href": "/en/scan",
                         "c": [
-                          "Get your free AI-readiness scan"
+                          "Start a GEO readiness scan"
                         ]
                       }
                     ]
@@ -8650,7 +9138,7 @@
                               "由人決定。"
                             ]
                           },
-                          " 每一個 post 及 campaign 由您的團隊決定是否發出。"
+                          " 每一篇帖文及每一項宣傳活動，都由您的團隊決定是否發出。"
                         ]
                       },
                       {
@@ -8715,6 +9203,18 @@
                     "c": [
                       "FIMMICK 隸屬一個由多家獨立營運業務組成的集團，包括 FIMMICK CRM、Adfocate 及 KOCmax、50 Add Oil（50+友）及 Eldage（傳耆），各自設有網站。"
                     ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "屬於 FIMMICK 生態圈，並不表示會自動共用受眾、個人資料、客戶關係紀錄或帳戶。各業務獨立營運；除非您已另行書面同意，否則資料不會在其間轉移。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "FIMMICK CRM 是獨立營運的姊妹品牌，並不是本網站產品頁所述的官方產品 AI CRM。"
+                    ]
                   }
                 ]
               },
@@ -8731,7 +9231,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "如有產品查詢，可預約 20 分鐘諮詢，或以免費 AI 搜尋就緒度體檢開始。其他事宜，請電郵至 business@fimmick.com。"
+                      "如有產品查詢，可預約 20 分鐘諮詢，或以 GEO 就緒度體檢開始。其他事宜，請電郵至 business@fimmick.com。"
                     ]
                   },
                   {
@@ -8751,7 +9251,7 @@
                         "cls": "btn btn-secondary btn-ondark btn-lg",
                         "href": "/zh-hant/scan",
                         "c": [
-                          "免費 AI 搜尋就緒度體檢"
+                          "開始 GEO 就緒度體檢"
                         ]
                       }
                     ]
@@ -8952,6 +9452,18 @@
                     "c": [
                       " FIMMICK 隶属一个由多家独立运营业务组成的集团，包括 FIMMICK CRM、Adfocate 及 KOCmax、50 Add Oil（50+友）及 Eldage（传耆），各自设有网站。"
                     ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "属于 FIMMICK 生态圈，并不表示会自动共用受众、个人资料、客户关系纪录或帐户。各业务独立营运；除非您已另行书面同意，否则资料不会在其间转移。"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "FIMMICK CRM 是独立营运的姊妹品牌，并不是本网站产品页所述的官方产品 AI CRM。"
+                    ]
                   }
                 ]
               }
@@ -8980,7 +9492,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "如有产品查询，可先进行免费 AI 搜索就绪度体检，或预约 20 分钟咨询。其他事宜，请发送电子邮件至 business@fimmick.com。"
+                      "如有产品查询，可先进行 GEO 就绪度体检，或预约 20 分钟咨询。其他事宜，请发送电子邮件至 business@fimmick.com。"
                     ]
                   },
                   {
@@ -9095,10 +9607,10 @@
                       {
                         "el": "b",
                         "c": [
-                          "Free AI-readiness scan for your clients."
+                          "GEO readiness scan for your clients."
                         ]
                       },
-                      " The scan is free for everyone, including partners. You can run the free scan for your own clients. "
+                      " You can run the GEO readiness scan for your own clients."
                     ]
                   },
                   {
@@ -9110,7 +9622,7 @@
                           "Co-hosted seminars."
                         ]
                       },
-                      " We run free seminars with you for your customers, agreed in writing in advance."
+                      " We run seminars with you for your customers, agreed in writing in advance."
                     ]
                   },
                   {
@@ -9140,7 +9652,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "Products your customers can start with quickly, beginning with the free AI-readiness scan. Sector focus includes property and healthcare: tools for property teams, and AI-readiness work for healthcare. We will walk you through how delivery works. "
+                      "Products your customers can start with quickly, beginning with the GEO readiness scan. Sector focus includes property and healthcare: tools for property teams, and AI-readiness work for healthcare. We will walk you through how delivery works."
                     ]
                   }
                 ]
@@ -9245,10 +9757,10 @@
                       {
                         "el": "b",
                         "c": [
-                          "為客戶進行免費 AI 搜尋就緒度體檢。"
+                          "為客戶進行 GEO 就緒度體檢。"
                         ]
                       },
-                      " 體檢免費開放予所有人，包括合作夥伴。您可為客戶進行免費體檢。"
+                      "您可為客戶進行 GEO 就緒度體檢。"
                     ]
                   },
                   {
@@ -9260,7 +9772,7 @@
                           "合辦講座。"
                         ]
                       },
-                      " 與您合辦為客戶而設的免費講座，須事先以書面協議確定。"
+                      " 與您合辦為客戶而設的講座，須事先以書面協議確定。"
                     ]
                   },
                   {
@@ -9290,7 +9802,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "客戶可迅速上手的產品，並以免費 AI 搜尋就緒度體檢作為起點。行業重點包括地產及醫療：為地產團隊提供工具，並為醫療機構提供 AI 搜尋就緒度工作。我們會向您講解交付安排。"
+                      "客戶可迅速上手的產品，並以 GEO 就緒度體檢作為起點。行業重點包括地產及醫療：為地產團隊提供工具，並為醫療機構提供 AI 搜尋就緒度工作。我們會向您講解交付安排。"
                     ]
                   }
                 ]
@@ -9410,10 +9922,10 @@
                           {
                             "el": "strong",
                             "c": [
-                              "为客户进行免费 AI 搜索就绪度体检。"
+                              "为客户进行 GEO 就绪度体检。"
                             ]
                           },
-                          " 体检免费开放予所有人，包括合作伙伴。您可为客户进行免费体检。"
+                          "您可为客户进行 GEO 就绪度体检。"
                         ]
                       },
                       {
@@ -9425,7 +9937,7 @@
                               "合办讲座。"
                             ]
                           },
-                          " 与您合办为客户而设的免费讲座，须事先以书面协议确定。"
+                          " 与您合办为客户而设的讲座，须事先以书面协议确定。"
                         ]
                       },
                       {
@@ -9467,7 +9979,7 @@
                       {
                         "el": "li",
                         "c": [
-                          "客户可迅速上手的产品，并以免费 AI 搜索就绪度体检作为起点。"
+                          "客户可迅速上手的产品，并以 GEO 就绪度体检作为起点。"
                         ]
                       },
                       {

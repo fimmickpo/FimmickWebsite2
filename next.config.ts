@@ -35,7 +35,15 @@ const missingKnowledgePages = knowledgeLocales.flatMap((locale) => {
   return pages;
 });
 /** Moved pages; the two retired case studies answer 410 from their own route instead. */
-const moved = localeMoves.filter((move) => !move.gone && move.from !== "/products/property-tools");
+const moved = localeMoves.filter((move) => !move.gone && move.from !== "/products/property-tools" && !move.status301);
+/** Moves that must answer 301 (lib/redirects.ts status301), in each locale and from the old zh-hk / zh-cn prefixes. */
+const strict301 = localeMoves
+  .filter((move) => !move.gone && move.status301)
+  .flatMap((move) => [
+    ...["en", "zh-hant", "zh-hans"].map((locale) => ({ source: `/${locale}${move.from}`, destination: `/${locale}${move.to}`, statusCode: 301 as const })),
+    { source: `/zh-hk${move.from}`, destination: `/zh-hant${move.to}`, statusCode: 301 as const },
+    { source: `/zh-cn${move.from}`, destination: `/zh-hans${move.to}`, statusCode: 301 as const },
+  ]);
 
 const indexable = process.env.SITE_ENV === "production";
 
@@ -154,6 +162,7 @@ const nextConfig: NextConfig = {
     ]);
     return [
       ...aiOps301,
+      ...strict301,
       { source: "/zh-hk/products/property-tools", destination: "/zh-hant/products/ai-ops", statusCode: 301 as const },
       { source: "/zh-hk/products/property-tools/:path*", destination: "/zh-hant/products/ai-ops", statusCode: 301 as const },
       { source: "/zh-cn/products/property-tools", destination: "/zh-hans/products/ai-ops", statusCode: 301 as const },

@@ -25,7 +25,7 @@ describe("13 Nov product features and R1 copy", () => {
       // 30 Nov 2026 (Willy): feature lists keep only the form rows whose screens were captured (ALLOW-LIST.md,
       // AI product pack). This supersedes the t1113 Pro-plan, client-report and CRM CSV/AI Ops items.
       expect(geo).not.toMatch(/Pro plans|Pro 方案|client reports|客戶報告|客户报告|magic link|Sign in with Google/);
-      expect(geo).toMatch(/does not track AI mentions or guarantee citations|(?:掃描|體檢)量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用|体检衡量的是就绪程度/);
+      expect(geo).toMatch(/does not track AI mentions or guarantee citations|(?:掃描|體檢)量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用|体检(?:衡量|量度)的是就绪程度/);
       expect(geo).not.toMatch(/Share-of-Voice|history over time|一段時間內的歷史|一段时间内的历史/);
       expect(geo).not.toMatch(/\$|HK\$|USD|trial/);
       expect(crm).not.toMatch(/CSV|Revenue Desk/);
@@ -38,7 +38,9 @@ describe("13 Nov product features and R1 copy", () => {
       expect(products).not.toMatch(/keyword-plan template|Keyword plan 模板|account overview alerts/);
       expect(studio).not.toMatch(/canvas|畫布|画布|MP4|animation|動畫|动画|music|音樂|音乐/i);
       expect(studio).not.toMatch(/not claimed|不聲稱|不声称|successfully generated|export succeeded|已成功生成|已成功匯出|已成功导出/);
-      expect(listening).not.toMatch(/WhatsApp|whatsapp|私人群|private group|私人訊息|私人消息/i);
+      // The sales-pass corpus (4 Dec 2026) adds the limit line "does not monitor private messages" (zh: 不會監察私人訊息).
+      // Only that negated wording is allowed; any other mention of private channels still fails.
+      expect(listening.replace(/(?:亦)?不會監察私人訊息|(?:亦)?不会监察私人讯息|(?:亦)?不会监察私人信息/g, "")).not.toMatch(/WhatsApp|whatsapp|私人群|private group|私人訊息|私人消息|私人讯息/i);
     });
   }
 

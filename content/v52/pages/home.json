@@ -272,7 +272,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "When prospective customers ask an AI tool which brand or provider to choose, a site that is not ready risks missing the shortlist before a conversation even begins. Our free GEO scan checks how ready your brand and website are for AI search and highlights which fixes should come first, so your team can decide what to address."
+                          "When prospective customers ask an AI tool which brand or provider to choose, a site that is not ready risks missing the shortlist before a conversation even begins. The GEO readiness scan checks how ready your brand and website are for AI search and highlights which fixes should come first, so your team can decide what to address."
                         ]
                       },
                       {
@@ -298,7 +298,7 @@
                       {
                         "el": "h3",
                         "c": [
-                          "Create compelling, high-value content with ease using AI."
+                          "Scale On-Brand Creative Production Without Expanding Headcount"
                         ]
                       },
                       {
@@ -332,6 +332,108 @@
                           "When enquiries are scattered across channels and no one owns the next step, warm leads quickly turn into dead leads. FIMMICK brings enquiries, leads and follow-up tasks into one place, with AI organising the context and preparing suggested next steps efficiently; your team decides how to follow up and when to reach out."
                         ]
                       }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "jobs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Two ways in"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "You do not need every product, and you do not need FIMMICK AI Platform to start."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "SME fast track. Small and medium-sized teams can begin with AI SME Solution, a standalone simplified all-in-one acquisition workspace designed for lightweight onboarding. Online Pay-Now is a future onboarding direction; this website does not yet offer fully independent self-serve activation. It excludes heavy backend AI Ops. They can add a single product later if they need it."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Enterprise track. Mid-sized and larger organisations can start with one high-value product, then extend into a closed loop, and — if they choose — use FIMMICK AI Platform as the enterprise foundation. AI GTM OS is a parallel line for new markets, B2B and going global; it is not a step that has to come after the platform."
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "jobs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Three high-value business loops"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "These are starting combinations, not fixed packages. Each official product can also be used on its own."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "Acquisition and going-global loop. GEO / AI SEO, then AI Website / AI eCommerce Site, then AI GTM OS, then AI CRM."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Brand, reputation and content loop. AI Social Listening / Insight Discovery, then GEO / AI SEO, then AI Content Studio and AI Content Calendar, with AI Creator Studio when the work is a creator or KOC programme."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Governed operations upgrade. Start with one product such as AI Ops or AI Ad Copilot, then, if you need unified permissions, billing, token allocation and API or MCP connections, extend to FIMMICK AI Platform."
                     ]
                   }
                 ]
@@ -426,7 +528,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Our free GEO scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations."
+                          "The GEO readiness scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. AI agents then help your team monitor and improve that readiness each week. It measures readiness; it does not track AI mentions or guarantee citations."
                         ]
                       }
                     ]
@@ -487,7 +589,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "A website built around your business, with AI modules where they fit."
+                          "A website built around your business, with GEO-ready structure and AI modules where they fit."
                         ]
                       }
                     ]
@@ -609,7 +711,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Plan content by day, week or month, manage drafts and run a pre-publish check before your team approves each post."
+                          "Plan on-brand content by day, week or month, including inspiration and drafts for teams with little social-media experience, and run a pre-publish check before your team approves each post."
                         ]
                       }
                     ]
@@ -670,7 +772,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Analyse Google Ads performance in one conversation-based workspace; optimisation proposals go ahead only after a person confirms them."
+                          "In a ready-to-use AI chat workspace with Skill and MCP, analyse Google Ads and Meta Ads; Google Ads proposals go ahead only after a person confirms them. Meta Ads is analysis only, with no write access."
                         ]
                       }
                     ]
@@ -792,7 +894,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Keep every lead, renewal and task in one place, with AI Review suggesting next steps for your team to approve."
+                          "Keep every lead, renewal and task in one place, with AI Review — a built-in module of AI CRM — suggesting next steps for your team to approve."
                         ]
                       }
                     ]
@@ -853,7 +955,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "One staff back office for to-dos, batch jobs, customer messages and approvals, where automated workflows run only after a person approves them."
+                          "One staff back office for to-dos, batch jobs, customer messages and approvals, kept separate from AI CRM, where automated workflows run only after a person approves them."
                         ]
                       }
                     ]
@@ -884,7 +986,7 @@
                               "aria-hidden": "true"
                             },
                             "c": [
-                              "AIP"
+                              "PLT"
                             ]
                           }
                         ]
@@ -914,7 +1016,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Our core platform, where AI agents prepare research, drafts and reports for your team to review."
+                          "The enterprise workspace for multiple AI agents, with unified billing, per-staff access and history, token allocation, Team Access, and API and MCP readiness. Your team signs off before work is published, sent or applied."
                         ]
                       }
                     ]
@@ -928,7 +1030,7 @@
                         "cls": "infographic",
                         "attrs": {
                           "src": "/media/brand/products/emblems/10-ai-buyer-os.svg",
-                          "alt": "AI Buyer OS",
+                          "alt": "AI GTM OS",
                           "width": "96",
                           "height": "96",
                           "loading": "lazy"
@@ -945,7 +1047,7 @@
                               "aria-hidden": "true"
                             },
                             "c": [
-                              "BUY"
+                              "GTM"
                             ]
                           }
                         ]
@@ -953,29 +1055,13 @@
                       {
                         "el": "h3",
                         "c": [
-                          {
-                            "el": "a",
-                            "cls": "card-title",
-                            "href": "/en/products/ai-buyer-os",
-                            "c": [
-                              "AI Buyer OS ",
-                              {
-                                "el": "span",
-                                "attrs": {
-                                  "aria-hidden": "true"
-                                },
-                                "c": [
-                                  "→"
-                                ]
-                              }
-                            ]
-                          }
+                          "AI GTM OS →"
                         ]
                       },
                       {
                         "el": "p",
                         "c": [
-                          "An operating view for buying and merchandising teams."
+                          "A go-to-market command layer for new markets, B2B growth and teams taking a business global."
                         ]
                       }
                     ]
@@ -1036,7 +1122,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "A starting set of AI products for small and medium-sized businesses."
+                          "A standalone, simplified all-in-one acquisition workspace for small and medium-sized businesses, designed for lightweight onboarding. Online Pay-Now is a future onboarding direction; this website does not yet offer fully independent self-serve activation. It does not include heavy back-office AI Ops."
                         ]
                       }
                     ]
@@ -1097,7 +1183,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "A studio for creator and KOC programme work, for your team to review."
+                          "Brand-Side KOC Programme Studio — a studio for creator and KOC programme work, for your team to review."
                         ]
                       }
                     ]
@@ -1458,11 +1544,11 @@
                 "faq": [
                   {
                     "q": "Which of the twelve products should we start with? Do we need the whole Platform?",
-                    "a": "Start with the job that most affects whether you win the customer. A call first narrows the scope; you do not need to take every product at once. FIMMICK AI Platform is a standalone official product, not a prerequisite for using the others."
+                    "a": "Start with the job that most affects whether you win the customer. A call first narrows the scope; you do not need to take every product at once. Small and medium-sized teams can start with AI SME Solution. Mid-sized and larger organisations can start with one product. FIMMICK AI Platform is a standalone official product, not a prerequisite for using the others. AI GTM OS can be added in parallel when you are entering a new market or going global."
                   },
                   {
-                    "q": "What does the free scan actually measure?",
-                    "a": "Our free GEO scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations. “Free” refers to the scan itself."
+                    "q": "What does the GEO readiness scan actually measure?",
+                    "a": "The GEO readiness scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations."
                   }
                 ]
               }
@@ -1501,7 +1587,7 @@
                     "cls": "btn btn-secondary btn-lg",
                     "href": "/en/scan",
                     "c": [
-                      "Scan your site for free"
+                      "Start a GEO readiness scan"
                     ]
                   }
                 ]
@@ -1817,7 +1903,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "當潛在客戶向 AI 查詢應選擇哪一家品牌或公司時，網站若未準備就緒，連進入考慮名單的機會亦可能白白流失。FIMMICK 免費 GEO 體檢會評估您的品牌／網站對 AI 搜尋的就緒情況，並列出應優先處理的修正項目，交由您的團隊決定如何跟進。"
+                          "當潛在客戶向 AI 查詢應選擇哪一家品牌或公司時，網站若未準備就緒，連進入考慮名單的機會亦可能白白流失。GEO 就緒度體檢會評估您的品牌及網站對 AI 搜尋的就緒情況，並列出應優先處理的修正項目，交由您的團隊決定如何跟進。"
                         ]
                       },
                       {
@@ -1843,7 +1929,7 @@
                       {
                         "el": "h3",
                         "c": [
-                          "用 AI 輕鬆製作出有感染力的高價值內容。"
+                          "無須增加人手，穩步放大符合品牌規範的內容產量"
                         ]
                       },
                       {
@@ -1877,6 +1963,108 @@
                           "查詢散落不同渠道、無人接手下一步，原本有意合作的線索很快便會變成無效。FIMMICK 將查詢、線索與跟進記錄集中於同一處，由 AI 高效整理背景資料並準備下一步建議；如何跟進及何時對外聯絡，始終由您的團隊決定。"
                         ]
                       }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "jobs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "兩條起步路徑"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "您不必一次採用所有產品，亦不必先使用 FIMMICK AI Platform 才能開始。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "中小企快軌。中小企團隊可以 AI SME Solution 開始，這是獨立簡化版的一體化獲客工作區，以輕量化導入為方向。Online Pay-Now 僅為未來開通方向；本網站尚未提供完全獨立的自助啟用。不含重型後台 AI Ops。其後如有需要再加購單項產品。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "企業專軌。中大型機構可由一項高價值產品開始，再延伸為閉環組合，並可按需要以 FIMMICK AI Platform 作為企業底座。AI GTM OS 是面向新市場、B2B 及出海的平行支線，並不是必須先完成平台才可加購的步驟。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "jobs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "三套高價值業務閉環"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "以下是起步組合，並不是固定套餐。每項官方產品亦可獨立使用。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "獲客與出海閉環。GEO / AI SEO，再到 AI Website / AI eCommerce Site，再到 AI GTM OS，再到 AI CRM。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "品牌聲譽與內容閉環。AI Social Listening / Insight Discovery，再到 GEO / AI SEO，再到 AI Content Studio 與 AI Content Calendar；若工作屬創作者或 KOC 計劃，再加上 AI Creator Studio。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "治理型營運升級。先由單項產品開始，例如 AI Ops 或 AI Ad Copilot；若需要統一權限、帳單、Token 配額及 API 或 MCP 接駁，再延伸至 FIMMICK AI Platform。"
                     ]
                   }
                 ]
@@ -1971,7 +2159,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "免費 GEO 體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，並列出應優先處理的修正。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                          "GEO 就緒度體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，並列出應優先處理的修正。其後由 AI agents 每週協助監察與優化。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
                         ]
                       }
                     ]
@@ -2032,7 +2220,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "為您的業務度身訂造的網站，在適當之處加入 AI 模組。"
+                          "為您的業務度身訂造的網站，內置 GEO 就緒結構，並在適當之處加入 AI 模組。"
                         ]
                       }
                     ]
@@ -2154,7 +2342,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "按日、週或月規劃內容、管理草稿，並在您的團隊批准每篇帖文前完成發佈前檢查。"
+                          "按日、週或月規劃符合品牌的內容，即使缺乏社群營運經驗亦可取得靈感與草稿，並在您的團隊批准每篇帖文前完成發佈前檢查。"
                         ]
                       }
                     ]
@@ -2215,7 +2403,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "在對話式工作區分析 Google Ads 表現；優化提案須經人員確認才會執行。"
+                          "在即開即用、可接駁 Skill 與 MCP 的 AI 對話工作區，分析 Google Ads 與 Meta Ads；Google Ads 優化提案須經人員確認才套用。Meta Ads 只作分析、不會寫入帳戶。"
                         ]
                       }
                     ]
@@ -2337,7 +2525,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "將每個銷售線索、續約及任務集中一處，由 AI Review 提出下一步建議，交您的團隊批准。"
+                          "將每個銷售線索、續約及任務集中一處，由 AI Review（AI CRM 的內置模組）提出下一步建議，交您的團隊批准。"
                         ]
                       },
                       {
@@ -2404,7 +2592,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "員工後台集中處理待辦、批次作業、客戶訊息及審批；自動化流程經人員批准後才執行。"
+                          "員工後台集中處理待辦、批次作業、客戶訊息及審批，並與 AI CRM 分開；自動化流程經人員批准後才執行。"
                         ]
                       }
                     ]
@@ -2435,7 +2623,7 @@
                               "aria-hidden": "true"
                             },
                             "c": [
-                              "AIP"
+                              "PLT"
                             ]
                           }
                         ]
@@ -2465,7 +2653,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "我們的核心平台：AI 代理準備研究、草稿及報告，交您的團隊審閱。"
+                          "企業級多 Agent 工作入口，統一帳單、員工個別存取權限與紀錄、Token 配額、Team Access，以及 API 與 MCP 接駁準備。須經您的團隊簽批，才可發佈、寄出或套用。"
                         ]
                       }
                     ]
@@ -2479,7 +2667,7 @@
                         "cls": "infographic",
                         "attrs": {
                           "src": "/media/brand/products/emblems/10-ai-buyer-os.svg",
-                          "alt": "AI Buyer OS",
+                          "alt": "AI GTM OS",
                           "width": "96",
                           "height": "96",
                           "loading": "lazy"
@@ -2496,7 +2684,7 @@
                               "aria-hidden": "true"
                             },
                             "c": [
-                              "BUY"
+                              "GTM"
                             ]
                           }
                         ]
@@ -2504,29 +2692,13 @@
                       {
                         "el": "h3",
                         "c": [
-                          {
-                            "el": "a",
-                            "cls": "card-title",
-                            "href": "/zh-hant/products/ai-buyer-os",
-                            "c": [
-                              "AI Buyer OS ",
-                              {
-                                "el": "span",
-                                "attrs": {
-                                  "aria-hidden": "true"
-                                },
-                                "c": [
-                                  "→"
-                                ]
-                              }
-                            ]
-                          }
+                          "AI GTM OS →"
                         ]
                       },
                       {
                         "el": "p",
                         "c": [
-                          "為採購及商品團隊而設的工作總覽。"
+                          "面向新市場、B2B 增長及企業出海的市場啟動指揮層。"
                         ]
                       }
                     ]
@@ -2587,7 +2759,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "為中小企而設的一套 AI 產品起步組合。"
+                          "為中小企而設的獨立簡化版一體化獲客工作區，以輕量化導入為方向。Online Pay-Now 僅為未來開通方向；本網站尚未提供完全獨立的自助啟用。不含重型後台 AI Ops。"
                         ]
                       }
                     ]
@@ -2648,7 +2820,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "處理創作者及 KOC 計劃工作的工作室，由您的團隊審閱。"
+                          "品牌端 KOC 計劃管理工作室——處理創作者及 KOC 計劃工作，由您的團隊審閱。"
                         ]
                       }
                     ]
@@ -2876,7 +3048,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "市場上的公開討論與網站的 AI 搜尋就緒情況，應先整理清晰交由您的團隊掌握，再決定下一步。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                          "市場上的公開討論與網站的 AI 搜尋就緒情況，應先整理清晰交由您的團隊掌握，再決定下一步。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
                         ]
                       }
                     ]
@@ -3028,11 +3200,11 @@
                 "faq": [
                   {
                     "q": "十二項產品應由哪一項開始？是否必須採用整個 Platform？",
-                    "a": "建議先處理眼前最影響您贏得客戶的那一項工作。諮詢會先協助您釐清重點、收窄範圍，您毋須一次過採用所有產品。FIMMICK AI Platform 是獨立官方產品，並非使用其他產品的前提。"
+                    "a": "建議先處理眼前最影響您贏得客戶的那一項工作。諮詢會先協助您釐清重點、收窄範圍，您毋須一次過採用所有產品。中小企團隊可以 AI SME Solution 開始。中大型機構可由單項產品開始。FIMMICK AI Platform 是獨立官方產品，並非使用其他產品的前提。若您正在進入新市場或出海，亦可平行加購 AI GTM OS。"
                   },
                   {
-                    "q": "免費體檢實際量度什麼？",
-                    "a": "免費 GEO 體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，並列出應優先處理的修正。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。免費是指體檢本身。"
+                    "q": "GEO 就緒度體檢實際量度甚麼？",
+                    "a": "GEO 就緒度體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，並列出應優先處理的修正。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
                   }
                 ]
               }
@@ -3071,7 +3243,7 @@
                     "cls": "btn btn-secondary btn-lg",
                     "href": "/zh-hant/scan",
                     "c": [
-                      "免費體檢您的網站"
+                      "開始 GEO 就緒度體檢"
                     ]
                   }
                 ]
@@ -3387,7 +3559,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "当潜在客户向 AI 查询该选择哪一家品牌或服务商时，网站若未准备就绪，连进入考虑名单的机会都可能流失。FIMMICK 免费 GEO 体检会检视您的品牌／网站是否具备 AI 搜索就绪条件，并指出应优先处理的修正项目，交由您的团队决定如何部署。"
+                          "当潜在客户向 AI 查询应选择哪一家品牌或公司时，网站若未准备就绪，连进入考虑名单的机会亦可能白白流失。GEO 就绪度体检会评估您的品牌及网站对 AI 搜索的就绪情况，并列出应优先处理的修正项目，交由您的团队决定如何跟进。"
                         ]
                       },
                       {
@@ -3413,7 +3585,7 @@
                       {
                         "el": "h3",
                         "c": [
-                          "用 AI 轻松制作出有感染力的高价值内容。"
+                          "无须增加人手，稳步放大符合品牌规范的内容产量"
                         ]
                       },
                       {
@@ -3447,6 +3619,108 @@
                           "查询散落不同渠道、无人接手下一步，原本有意合作的线索很快便会变成无效。FIMMICK 将查询、线索与跟进记录集中在同一处，由 AI 高效整理脉络并准备下一步建议；如何跟进及何时对外联络，始终由您的团队决定。"
                         ]
                       }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "jobs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "两条起步路径"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "您不必一次采用所有产品，亦不必先使用 FIMMICK AI Platform 才能开始。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "中小企快轨。中小企团队可以 AI SME Solution 开始，这是独立简化版的一体化获客工作区，以轻量化导入为方向。Online Pay-Now 仅为未来开通方向；本网站尚未提供完全独立的自助启用。不含重型后台 AI Ops。其后如有需要再加购单项产品。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "企业专轨。中大型机构可由一项高价值产品开始，再延伸为闭环组合，并可按需要以 FIMMICK AI Platform 作为企业底座。AI GTM OS 是面向新市场、B2B 及出海的平行支线，并不是必须先完成平台才可加购的步骤。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "jobs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "三套高价值业务闭环"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "以下是起步组合，并不是固定套餐。每项官方产品亦可独立使用。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "获客与出海闭环。GEO / AI SEO，再到 AI Website / AI eCommerce Site，再到 AI GTM OS，再到 AI CRM。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "品牌声誉与内容闭环。AI Social Listening / Insight Discovery，再到 GEO / AI SEO，再到 AI Content Studio 与 AI Content Calendar；若工作属创作者或 KOC 计划，再加上 AI Creator Studio。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "治理型营运升级。先由单项产品开始，例如 AI Ops 或 AI Ad Copilot；若需要统一权限、帐单、Token 配额及 API 或 MCP 接驳，再延伸至 FIMMICK AI Platform。"
                     ]
                   }
                 ]
@@ -3541,7 +3815,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "免费 GEO 体检显示您的网站是否已准备就绪、能被 AI 搜索找到并推荐，并列出应优先处理的修正。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                          "GEO 就绪度体检显示您的网站是否准备就绪、能被 AI 搜索找到并推荐，并列出应优先处理的修正。其后由 AI agents 每周协助监察与优化。体检量度的是就绪程度，并非 AI 实际提及次数，亦不保证被引用。"
                         ]
                       }
                     ]
@@ -3602,7 +3876,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "为您的业务量身打造的网站，在合适之处加入 AI 模块。"
+                          "为您的业务度身订造的网站，内置 GEO 就绪结构，并在适当之处加入 AI 模组。"
                         ]
                       }
                     ]
@@ -3724,7 +3998,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "按日、周或月规划内容、管理草稿，并在您的团队批准每篇帖子前完成发布前检查。"
+                          "按日、周或月规划符合品牌的内容，即使缺乏社群营运经验亦可取得灵感与草稿，并在您的团队批准每篇帖文前完成发布前检查。"
                         ]
                       }
                     ]
@@ -3785,7 +4059,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "在对话式工作区分析 Google Ads 表现；优化方案须经人员确认后才会执行。"
+                          "在即开即用、可接驳 Skill 与 MCP 的 AI 对话工作区，分析 Google Ads 与 Meta Ads；Google Ads 优化提案须经人员确认才套用。Meta Ads 只作分析、不会写入帐户。"
                         ]
                       }
                     ]
@@ -3907,7 +4181,13 @@
                       {
                         "el": "p",
                         "c": [
-                          "将每条销售线索、续约和任务集中在一处，由 AI Review 提出下一步建议，交由您的团队批准。"
+                          "将每个销售线索、续约及任务集中一处，由 AI Review（AI CRM 的内置模组）提出下一步建议，交您的团队批准。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "批准一项建议，并不代表该建议已在外部渠道执行。"
                         ]
                       }
                     ]
@@ -3968,7 +4248,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "员工后台集中处理待办、批量作业、客户消息和审批；自动化流程经人员批准后才执行。"
+                          "员工后台集中处理待办、批次作业、客户讯息及审批，并与 AI CRM 分开；自动化流程经人员批准后才执行。"
                         ]
                       }
                     ]
@@ -3999,7 +4279,7 @@
                               "aria-hidden": "true"
                             },
                             "c": [
-                              "AIP"
+                              "PLT"
                             ]
                           }
                         ]
@@ -4029,7 +4309,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "我们的核心平台：AI 智能体准备研究、草稿和报告，交由您的团队审核。"
+                          "企业级多 Agent 工作入口，统一帐单、员工个别访问权限与纪录、Token 配额、Team Access，以及 API 与 MCP 接驳准备。须经您的团队签批，才可发布、寄出或套用。"
                         ]
                       }
                     ]
@@ -4043,7 +4323,7 @@
                         "cls": "infographic",
                         "attrs": {
                           "src": "/media/brand/products/emblems/10-ai-buyer-os.svg",
-                          "alt": "AI Buyer OS",
+                          "alt": "AI GTM OS",
                           "width": "96",
                           "height": "96",
                           "loading": "lazy"
@@ -4060,7 +4340,7 @@
                               "aria-hidden": "true"
                             },
                             "c": [
-                              "BUY"
+                              "GTM"
                             ]
                           }
                         ]
@@ -4068,29 +4348,13 @@
                       {
                         "el": "h3",
                         "c": [
-                          {
-                            "el": "a",
-                            "cls": "card-title",
-                            "href": "/zh-hans/products/ai-buyer-os",
-                            "c": [
-                              "AI Buyer OS ",
-                              {
-                                "el": "span",
-                                "attrs": {
-                                  "aria-hidden": "true"
-                                },
-                                "c": [
-                                  "→"
-                                ]
-                              }
-                            ]
-                          }
+                          "AI GTM OS →"
                         ]
                       },
                       {
                         "el": "p",
                         "c": [
-                          "面向采购及商品团队的工作总览。"
+                          "面向新市场、B2B 增长及企业出海的市场启动指挥层。"
                         ]
                       }
                     ]
@@ -4151,7 +4415,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "面向中小企业的一套 AI 产品起步组合。"
+                          "为中小企而设的独立简化版一体化获客工作区，以轻量化导入为方向。Online Pay-Now 仅为未来开通方向；本网站尚未提供完全独立的自助启用。不含重型后台 AI Ops。"
                         ]
                       }
                     ]
@@ -4212,12 +4476,24 @@
                       {
                         "el": "p",
                         "c": [
-                          "用于创作者及 KOC 计划工作的工作室，由您的团队审核。"
+                          "品牌端 KOC 计划管理工作室——处理创作者及 KOC 计划工作，由您的团队审阅。"
                         ]
                       }
                     ]
                   }
                 ]
+              },
+              {
+                "el": "img",
+                "cls": "infographic",
+                "attrs": {
+                  "src": "/media/brand/dark/16x9/03-geo-readiness-scan.svg",
+                  "alt": "",
+                  "width": "1600",
+                  "height": "900",
+                  "loading": "lazy",
+                  "aria-hidden": "true"
+                }
               }
             ]
           }
@@ -4428,7 +4704,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "公开讨论与网站的 AI 搜索就绪程度，应先整理给您的团队看清楚，再决定下一步。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                          "市场上的公开讨论与网站的 AI 搜索就绪情况，应先整理清晰交由您的团队掌握，再决定下一步。体检量度的是就绪程度，并非 AI 实际提及次数，亦不保证被引用。"
                         ]
                       }
                     ]
@@ -4564,6 +4840,13 @@
                         "c": [
                           "AI 负责准备，决定权在您的团队。"
                         ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "disclaimer",
+                        "c": [
+                          "批准一项建议，并不代表该建议已在外部渠道执行。"
+                        ]
                       }
                     ]
                   }
@@ -4572,12 +4855,12 @@
               {
                 "faq": [
                   {
-                    "q": "十二项产品要由哪一样开始？是否必须用整个 Platform？",
-                    "a": "先处理现在最影响您赢得客户的那一项工作。咨询会先收窄范围；您不必一次采用所有产品。FIMMICK AI Platform 是独立官方产品，不是使用其他产品的前提。"
+                    "q": "十二项产品应由哪一项开始？是否必须采用整个 Platform？",
+                    "a": "建议先处理眼前最影响您赢得客户的那一项工作。咨询会先协助您厘清重点、收窄范围，您毋须一次过采用所有产品。中小企团队可以 AI SME Solution 开始。中大型机构可由单项产品开始。FIMMICK AI Platform 是独立官方产品，并非使用其他产品的前提。若您正在进入新市场或出海，亦可平行加购 AI GTM OS。"
                   },
                   {
-                    "q": "免费体检实际衡量到什么？",
-                    "a": "免费 GEO 体检显示您的网站是否已准备就绪、能被 AI 搜索找到并推荐，并列出应优先处理的修正。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。免费是指体检本身。"
+                    "q": "GEO 就绪度体检实际量度什么？",
+                    "a": "GEO 就绪度体检显示您的网站是否准备就绪、能被 AI 搜索找到并推荐，并列出应优先处理的修正。体检量度的是就绪程度，并非 AI 实际提及次数，亦不保证被引用。"
                   }
                 ]
               }
@@ -4616,7 +4899,7 @@
                     "cls": "btn btn-secondary btn-lg",
                     "href": "/zh-hans/scan",
                     "c": [
-                      "免费体检您的网站"
+                      "开始 GEO 就绪度体检"
                     ]
                   }
                 ]

@@ -1,6 +1,7 @@
 /* Products: the /products hub and the twelve product pages (redesign, 2 Dec 2026). Loaded only by those
    two routes, so it adds nothing to any other page's CSS budget. Product page sections are matched by id
-   (p-who, p-problem, p-how, p-does, p-team, p-screens; tests/unit/product-longform-shape.test.ts). */
+   (p-overview, p-who, p-problem, p-how, p-does, p-value, p-team, p-screens;
+   tests/unit/product-longform-shape.test.ts). */
 
 /* ───────────────────────── Product page ───────────────────────── */
 .v52-product{--pp-band:#1d1d1c;--pp-ring:#C4007A}
@@ -27,6 +28,11 @@
 .v52-product>.prod-sec>.container>h2::before{content:"";flex:none;width:24px;height:4px;background:var(--c-green)}
 :lang(zh-Hant) .v52-product>.prod-sec>.container>h2,:lang(zh-Hans) .v52-product>.prod-sec>.container>h2{letter-spacing:.06em;font-size:14px}
 .v52-product .prod-sec .bul{list-style:none;padding:0;margin:0}
+
+/* Overview (sales pass, 4 Dec 2026): two plain paragraphs under the hero, no heading. */
+.v52-product #p-overview{padding-top:0}
+.v52-product #p-overview>.container>p{max-width:44em;margin:0;font-size:18px;line-height:1.7;color:var(--c-text)}
+.v52-product #p-overview>.container>p+p{margin-top:var(--s-4)}
 
 /* Who it's for: one display sentence. */
 .v52-product #p-who{border-top:1px solid var(--c-line)}
@@ -59,6 +65,13 @@
 .v52-product #p-does .bul>li{position:relative;margin:0;padding:var(--s-4) 0 var(--s-4) 44px;border-bottom:1px solid var(--c-line);font-size:18px;line-height:1.45;font-weight:500;color:var(--c-title)}
 .v52-product #p-does .bul>li::before{content:"";position:absolute;left:0;top:calc(var(--s-4) + 1px);width:26px;height:26px;border-radius:50%;background:var(--c-green-50)}
 .v52-product #p-does .bul>li::after{content:"";position:absolute;left:9px;top:calc(var(--s-4) + 7px);width:7px;height:12px;border:solid #4f7d1f;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+
+/* Commercial value and ideal fit: a plain list, then the best-fit line set off with the green bar. */
+.v52-product #p-value{border-top:1px solid var(--c-line)}
+.v52-product #p-value .bul{display:grid;gap:var(--s-3);max-width:52em}
+.v52-product #p-value .bul>li{position:relative;margin:0;padding-left:28px;font-size:18px;line-height:1.55;color:var(--c-title)}
+.v52-product #p-value .bul>li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;background:var(--c-green)}
+.v52-product #p-value .bul+p{max-width:52em;margin:var(--s-6) 0 0;padding-left:var(--s-3);border-left:4px solid var(--c-green);font-size:17px;line-height:1.6;font-weight:700;color:var(--c-title)}
 
 /* What stays with your team: the brand promise, set as a dark panel. */
 .v52-product #p-team{padding-top:0;padding-bottom:var(--s-9)}

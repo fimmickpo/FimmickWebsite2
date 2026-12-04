@@ -69,11 +69,11 @@ const LABELS: Record<Locale, { name: string; email: string; company: string; pho
   "zh-hans": { name: "姓名", email: "工作邮箱", company: "公司", phone: "WhatsApp／电话（选填）", updates: "本人愿意接收 FIMMICK 不定期发出的 AI 及 AI 搜索资讯。" },
 };
 
-/** The approved secondary action next to the booking button (labels as published). */
+/** The secondary action next to the booking button. Sales-pass decision D3 (open): the scan is not called free. */
 const SCAN_CTA: Record<Locale, { href: string; label: string }> = {
-  en: { href: "/en/scan", label: "Get your free AI-readiness scan" },
-  "zh-hant": { href: "/zh-hant/scan", label: "免費 AI 搜尋就緒度體檢" },
-  "zh-hans": { href: "/zh-hans/scan", label: "免费体检您的网站" },
+  en: { href: "/en/scan", label: "Start a GEO readiness scan" },
+  "zh-hant": { href: "/zh-hant/scan", label: "開始 GEO 就緒度體檢" },
+  "zh-hans": { href: "/zh-hans/scan", label: "开始 GEO 就绪度体检" },
 };
 
 /** Everything the booking form shows, for components/v52/forms/BookingForm.tsx (the React form). */

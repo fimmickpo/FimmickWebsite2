@@ -24,7 +24,7 @@
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "Free GEO scan: see readiness, and which fixes should come first."
+                      "GEO readiness scan: see readiness, and which fixes should come first."
                     ]
                   },
                   {
@@ -82,7 +82,7 @@
                     },
                     "id": "hero-cta",
                     "c": [
-                      "Get your free AI-readiness scan"
+                      "Start a GEO readiness scan"
                     ]
                   },
                   {
@@ -101,7 +101,7 @@
                   {
                     "el": "h2",
                     "c": [
-                      "Your one-page result, free and immediate"
+                      "Your one-page result, immediate and with no form"
                     ]
                   },
                   {
@@ -116,7 +116,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "Enter the address to see how ready the site is for AI search, and which fixes should come first. Your team decides whether to apply any fix. Our free GEO scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations."
+                      "Enter the address to see how ready the site is for AI search, and which fixes should come first. Your team decides whether to apply any fix. The GEO readiness scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations."
                     ]
                   },
                   {
@@ -128,7 +128,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "The scan is free and needs no account. “Save PDF” opens your browser’s print preview for the visible scan results, where you can choose “Save as PDF”."
+                      "The scan needs no account. “Save PDF” opens your browser’s print preview for the visible scan results, where you can choose “Save as PDF”."
                     ]
                   },
                   {
@@ -182,7 +182,7 @@
                     },
                     "role": "link",
                     "c": [
-                      "Open your free GEO account for the full report"
+                      "linkOpen your GEO account for the full report"
                     ]
                   }
                 ]
@@ -229,7 +229,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "The scan is free for everyone, including partners. Partners can run the free scan for their own clients. "
+                      "Partners can run the GEO readiness scan for their own clients."
                     ]
                   }
                 ]
@@ -292,7 +292,7 @@
                       },
                       {
                         "q": "Can partners use the scan?",
-                        "a": "Yes. The scan is free and open to everyone."
+                        "a": "Yes. Partners can run the GEO readiness scan for their own clients."
                       },
                       {
                         "q": "Does the scan cover my whole website?",
@@ -339,7 +339,7 @@
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "免費 GEO 體檢：查看就緒程度，以及應優先處理的修正。"
+                      "GEO 就緒度體檢：查看就緒程度，以及應優先處理的修正。"
                     ]
                   },
                   {
@@ -397,7 +397,7 @@
                     },
                     "id": "hero-cta",
                     "c": [
-                      "免費 AI 搜尋就緒度體檢"
+                      "開始 GEO 就緒度體檢"
                     ]
                   },
                   {
@@ -416,7 +416,7 @@
                   {
                     "el": "h2",
                     "c": [
-                      "立即顯示的一頁結果，免費且毋須填表"
+                      "立即顯示的一頁結果，毋須填表"
                     ]
                   },
                   {
@@ -428,7 +428,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "輸入網址，即可查看網站對 AI 搜尋的就緒程度，以及應優先處理的修正。是否套用修正，由您的團隊決定。免費 GEO 體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，並列出應優先處理的修正。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                      "輸入網址，即可查看網站對 AI 搜尋的就緒程度，以及應優先處理的修正。是否套用修正，由您的團隊決定。GEO 就緒度體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，並列出應優先處理的修正。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
                     ]
                   },
                   {
@@ -440,7 +440,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "掃描免費，毋須帳戶。「Save PDF」會開啟瀏覽器的列印預覽，供您就目前可見的掃描結果選擇「另存為 PDF」。"
+                      "掃描毋須帳戶。「Save PDF」會開啟瀏覽器的列印預覽，供您就目前可見的掃描結果選擇「另存為 PDF」。"
                     ]
                   },
                   {
@@ -494,14 +494,7 @@
                     },
                     "role": "link",
                     "c": [
-                      "開設免費 GEO 帳戶，查看完整報告"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "note",
-                    "c": [
-                      "改名期間，下一頁或會顯示其他名稱。"
+                      "link開設 GEO 帳戶，查看完整報告"
                     ]
                   }
                 ]
@@ -548,7 +541,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "體檢免費開放予所有人，包括合作夥伴。合作夥伴可為其客戶進行免費體檢。"
+                      "合作夥伴可為其客戶進行 GEO 就緒度體檢。"
                     ]
                   }
                 ]
@@ -611,7 +604,7 @@
                       },
                       {
                         "q": "合作夥伴可否使用體檢？",
-                        "a": "可以。體檢免費開放予所有人。"
+                        "a": "可以。合作夥伴可為其客戶進行 GEO 就緒度體檢。"
                       },
                       {
                         "q": "體檢是否涵蓋整個網站？",
@@ -636,35 +629,29 @@
     ],
     "zh-hans": [
       {
-        "el": "div",
-        "cls": "tess-body",
+        "el": "section",
+        "cls": "sec",
         "c": [
           {
-            "el": "section",
-            "cls": "sec",
+            "el": "div",
+            "cls": "container",
             "c": [
               {
                 "el": "div",
-                "cls": "container",
+                "cls": "sec-head",
                 "c": [
                   {
-                    "el": "div",
-                    "cls": "sec-head",
+                    "el": "span",
+                    "cls": "eyebrow",
                     "c": [
-                      {
-                        "el": "span",
-                        "cls": "eyebrow",
-                        "c": [
-                          "GEO"
-                        ]
-                      }
+                      "GEO"
                     ]
                   },
                   {
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "免费 GEO 体检：查看就绪程度，以及应优先处理的修正。"
+                      "GEO 就绪度体检：查看就绪程度，以及应优先处理的修正。"
                     ]
                   },
                   {
@@ -683,125 +670,89 @@
                     "c": [
                       "我们的 GEO（生成式引擎优化）体检会显示您的网站是否准备就绪，能被 AI 搜索找到并推荐，以及应优先处理的三项修改。扫描无需注册。"
                     ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "lead scan-widget",
-                    "c": [
-                      {
-                        "el": "div",
-                        "cls": "field",
-                        "c": [
-                          {
-                            "el": "label",
-                            "attrs": {
-                              "for": "scan-url"
-                            },
-                            "c": [
-                              "您的网址"
-                            ]
-                          },
-                          {
-                            "el": "input",
-                            "id": "scan-url",
-                            "attrs": {
-                              "placeholder": "https://www.yourcompany.com",
-                              "type": "url"
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "el": "button",
-                        "cls": "btn btn-primary btn-lg",
-                        "attrs": {
-                          "disabled": "",
-                          "type": "button"
-                        },
-                        "id": "hero-cta",
-                        "c": [
-                          "免费 AI 搜索就绪度体检"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "cls": "hint",
-                        "c": [
-                          "体检由您输入的网址开始，并会检查 robots.txt、llms.txt 及网站地图等全站文件，但不会逐一检查网站每一页。"
-                        ]
-                      }
-                    ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "sec",
-            "c": [
+              },
               {
                 "el": "div",
-                "cls": "container",
+                "cls": "lead scan-widget",
                 "c": [
                   {
                     "el": "div",
-                    "cls": "sec-head",
+                    "cls": "field",
                     "c": [
                       {
-                        "el": "h2",
+                        "el": "label",
+                        "attrs": {
+                          "for": "scan-url"
+                        },
                         "c": [
-                          "立即显示的一页结果"
+                          "您的网址"
                         ]
+                      },
+                      {
+                        "el": "input",
+                        "id": "scan-url",
+                        "attrs": {
+                          "placeholder": "https://www.yourcompany.com",
+                          "type": "url"
+                        }
                       }
                     ]
                   },
                   {
-                    "el": "p",
+                    "el": "button",
+                    "cls": "btn btn-primary btn-lg",
+                    "attrs": {
+                      "disabled": "",
+                      "type": "button"
+                    },
+                    "id": "hero-cta",
                     "c": [
-                      "立即显示的一页结果，免费且无需填表"
+                      "开始 GEO 就绪度体检"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "cls": "hint",
+                    "c": [
+                      "体检由您输入的网址开始，并会检查 robots.txt、llms.txt 及网站地图等全站文件，但不会逐一检查网站每一页。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "立即显示的一页结果，毋须填表"
                     ]
                   },
                   {
                     "el": "p",
                     "c": [
-                      {
-                        "el": "strong",
-                        "c": [
-                          "就绪程度结果。"
-                        ]
-                      },
-                      " 清楚反映您的网站对 AI 搜索的就绪程度。"
+                      "就绪程度结果。清楚反映您的网站对 AI 搜索的就绪程度。"
                     ]
                   },
                   {
                     "el": "p",
                     "c": [
-                      {
-                        "el": "strong",
-                        "c": [
-                          "输入网址，即可查看网站对 AI 搜索的就绪程度，以及应优先处理的修正。是否套用修正，由您的团队决定。免费 GEO 体检显示您的网站是否已准备就绪、能被 AI 搜索找到并推荐，并列出应优先处理的修正。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
-                        ]
-                      },
-                      " 最值得优先处理的三项不足。"
+                      "输入网址，即可查看网站对 AI 搜索的就绪程度，以及应优先处理的修正。是否套用修正，由您的团队决定。GEO 就绪度体检显示您的网站是否准备就绪、能被 AI 搜索找到并推荐，并列出应优先处理的修正。体检量度的是就绪程度，并非 AI 实际提及次数，亦不保证被引用。"
                     ]
                   },
                   {
                     "el": "p",
                     "c": [
-                      "扫描无需注册，查看此结果亦无需填写任何表格。"
+                      "扫描毋须注册，查看此结果亦毋须填写任何表格。"
                     ]
                   },
                   {
                     "el": "p",
                     "c": [
-                      "扫描免费，无需账户。注册免费账户即可保存结果，并通过链接分享。"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      "点击“Save PDF”会打开浏览器打印预览，您可针对当前可见的扫描结果选择“另存为 PDF”。"
+                      "扫描毋须帐户。「Save PDF」会开启浏览器的列印预览，供您就目前可见的扫描结果选择「另存为 PDF」。"
                     ]
                   },
                   {
@@ -812,7 +763,7 @@
                         "el": "li",
                         "c": [
                           {
-                            "el": "strong",
+                            "el": "b",
                             "c": [
                               "新增 llms.txt 文件。"
                             ]
@@ -824,7 +775,7 @@
                         "el": "li",
                         "c": [
                           {
-                            "el": "strong",
+                            "el": "b",
                             "c": [
                               "让 AI 爬虫读取您的网站。"
                             ]
@@ -836,7 +787,7 @@
                         "el": "li",
                         "c": [
                           {
-                            "el": "strong",
+                            "el": "b",
                             "c": [
                               "加入 FAQ 结构化数据。"
                             ]
@@ -855,38 +806,20 @@
                     },
                     "role": "link",
                     "c": [
-                      "开设免费 GEO 账户，查看完整报告"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "cls": "note",
-                    "c": [
-                      "免费 GEO 体检由 GEO / AI SEO 执行；"
+                      "link开设 GEO 帐户，查看完整报告"
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "sec",
-            "c": [
+              },
               {
                 "el": "div",
-                "cls": "container",
+                "cls": "lead",
+                "id": "results-call",
                 "c": [
                   {
-                    "el": "div",
-                    "cls": "sec-head",
+                    "el": "h2",
                     "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "与我们一同解读结果"
-                        ]
-                      }
+                      "与我们一同解读结果"
                     ]
                   },
                   {
@@ -906,99 +839,51 @@
                     "slot": "scan-form"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "sec",
-            "c": [
+              },
               {
-                "el": "div",
-                "cls": "container",
+                "el": "section",
+                "cls": "prod-sec",
                 "c": [
                   {
-                    "el": "div",
-                    "cls": "sec-head",
+                    "el": "p",
                     "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "合作伙伴"
-                        ]
-                      }
+                      "20 分钟咨询会与您逐一讲解结果及应先处理的修正。"
                     ]
                   },
                   {
                     "el": "p",
                     "c": [
-                      " 体检免费开放予所有人，包括合作伙伴。合作伙伴可为其客户进行免费体检。"
+                      "合作伙伴可为其客户进行 GEO 就绪度体检。"
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "sec",
-            "c": [
+              },
               {
-                "el": "div",
-                "cls": "container",
+                "el": "section",
+                "cls": "prod-sec",
                 "c": [
                   {
-                    "el": "div",
-                    "cls": "sec-head",
+                    "el": "h2",
                     "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "隐私与同意"
-                        ]
-                      }
+                      "我们如何处理您的资料"
                     ]
                   },
                   {
                     "el": "p",
                     "c": [
-                      "体检只读取您所输入网址的公开资料。"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      "查看一页结果无需留下任何资料。如您为预约 20 分钟咨询而留下联系资料，我们只会用于就体检结果与您联系；除非您另行同意，否则不会向您发送推广信息。"
-                    ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      "两项同意分开处理。除非您勾选，否则不会收到推广信息。"
+                      "体检只读取您所输入网址的公开资料。查看一页结果毋须留下任何资料。如您为预约 20 分钟咨询而留下联络资料，我们只会用于就体检结果与您联络；除非您另行同意，否则不会向您发送推广信息。两项同意分开处理。"
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "sec",
-            "c": [
+              },
               {
-                "el": "div",
-                "cls": "container",
+                "el": "section",
+                "cls": "prod-sec",
                 "c": [
                   {
-                    "el": "div",
-                    "cls": "sec-head",
+                    "el": "h2",
                     "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "就绪度说明"
-                        ]
-                      }
+                      "体检量度的范围"
                     ]
                   },
                   {
@@ -1008,27 +893,15 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "sec",
-            "c": [
+              },
               {
-                "el": "div",
-                "cls": "container",
+                "el": "section",
+                "cls": "prod-sec",
                 "c": [
                   {
-                    "el": "div",
-                    "cls": "sec-head",
+                    "el": "h2",
                     "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          "常见问题"
-                        ]
-                      }
+                      "FAQ"
                     ]
                   },
                   {
@@ -1043,7 +916,7 @@
                       },
                       {
                         "q": "合作伙伴可否使用体检？",
-                        "a": "可以。体检免费开放予所有人。"
+                        "a": "可以。合作伙伴可为其客户进行 GEO 就绪度体检。"
                       },
                       {
                         "q": "体检是否涵盖整个网站？",
@@ -1057,26 +930,6 @@
                         "q": "由谁套用修正？",
                         "a": "由您的网站团队审阅及套用。如需协助，欢迎预约 20 分钟咨询。"
                       }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "el": "section",
-            "cls": "final",
-            "c": [
-              {
-                "el": "div",
-                "cls": "container",
-                "c": [
-                  {
-                    "el": "a",
-                    "cls": "btn btn-primary btn-lg",
-                    "book": true,
-                    "c": [
-                      "预约 20 分钟咨询"
                     ]
                   }
                 ]

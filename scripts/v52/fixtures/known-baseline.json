@@ -32,14 +32,26 @@
     {
       "kind": "marker",
       "httpClass": "2xx",
-      "route": "/zh-hans/products/aip",
+      "route": "/zh-hans/products/ai-gtm-os",
       "location": "main",
       "marker": "未经批准",
-      "value": "批准、修改或拒绝；未经批准，不会对外发出",
+      "value": "未经批准，不会寄出或发布。",
       "count": 1,
       "owner": "Fiona",
       "resolvingCp": "true limitation retained; baseline only, not a deletion",
       "id": "NAP-003"
+    },
+    {
+      "kind": "marker",
+      "httpClass": "2xx",
+      "route": "/zh-hans/products/content-calendar",
+      "location": "main",
+      "marker": "未经批准",
+      "value": "降低未经批准或不符合品牌的帖文出街的机会",
+      "count": 1,
+      "owner": "Fiona",
+      "resolvingCp": "true limitation retained; baseline only, not a deletion",
+      "id": "NAP-004"
     },
     {
       "kind": "marker",
@@ -51,7 +63,7 @@
       "count": 1,
       "owner": "Fiona",
       "resolvingCp": "true limitation retained; baseline only, not a deletion",
-      "id": "NAP-004"
+      "id": "NAP-005"
     },
     {
       "kind": "marker",
@@ -63,19 +75,31 @@
       "count": 1,
       "owner": "Fiona",
       "resolvingCp": "true limitation retained; baseline only, not a deletion",
-      "id": "NAP-005"
+      "id": "NAP-006"
     },
     {
       "kind": "marker",
       "httpClass": "2xx",
-      "route": "/zh-hant/products/aip",
+      "route": "/zh-hant/products/ai-gtm-os",
       "location": "main",
       "marker": "未經批准",
-      "value": "批准、修改或拒絕；未經批准，不會對外發出",
+      "value": "未經批准，不會寄出或發佈。",
       "count": 1,
       "owner": "Fiona",
       "resolvingCp": "true limitation retained; baseline only, not a deletion",
-      "id": "NAP-006"
+      "id": "NAP-007"
+    },
+    {
+      "kind": "marker",
+      "httpClass": "2xx",
+      "route": "/zh-hant/products/content-calendar",
+      "location": "main",
+      "marker": "未經批准",
+      "value": "降低未經批准或不符合品牌的帖文出街的機會",
+      "count": 1,
+      "owner": "Fiona",
+      "resolvingCp": "true limitation retained; baseline only, not a deletion",
+      "id": "NAP-008"
     },
     {
       "kind": "kh-fallback",

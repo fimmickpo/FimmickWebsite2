@@ -24,6 +24,11 @@ export type LegacyMove = {
    * `/:path*` catch-alls, so a prefixed subpath does not chain through `/products/aiso`.
    */
   subpaths?: true;
+  /**
+   * Answer 301 rather than Next's default 308 for `permanent` redirects, in every locale and from the old
+   * zh-hk / zh-cn prefixes (next.config.ts). The sales pass (4 Dec 2026) requires a 301 for the AI GTM OS rename.
+   */
+  status301?: true;
 };
 
 export const localeMoves: LegacyMove[] = [
@@ -44,6 +49,7 @@ export const localeMoves: LegacyMove[] = [
   { from: "/products/website-cms", to: "/products/ai-website", reason: "D13 information architecture: product path follows the public name AI Website", evidence: "production-sitemap" },
   { from: "/products/customer-ops", to: "/products/crm-ops", reason: "D13 information architecture: product path follows the public names AI CRM and AI Ops", evidence: "production-sitemap" },
   { from: "/products/creativemax", to: "/products/content-studio", reason: "AI Content Studio is its own product page. The retired anchor is not a public href.", evidence: "production-sitemap" },
+  { from: "/products/ai-buyer-os", to: "/products/ai-gtm-os", reason: "Sales pass (4 Dec 2026): the product's public name is AI GTM OS; the old AI Buyer OS path answers 301 in every locale", evidence: "production-nav", status301: true },
   { from: "/products/property-tools", to: "/products/ai-ops", reason: "AI Ops canonical path. The legacy property-tools URL redirects and is not a public name.", evidence: "production-nav" },
   { from: "/case-studies/regional-beauty-loyalty-orchestration", to: "/cases", reason: "Reference-only case with unverified metrics; case library", evidence: "reference-repo", gone: true },
   { from: "/case-studies/asia-operating-footprint", to: "/cases", reason: "Reference-only portfolio claim with unverified figures; case library", evidence: "reference-repo", gone: true },
