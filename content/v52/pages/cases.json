@@ -57,7 +57,7 @@
       ],
       "cta": {
         "href": "/en/scan",
-        "label": "Get your free AI-readiness scan"
+        "label": "Start a GEO readiness scan"
       },
       "back": {
         "href": "/en/cases",
@@ -121,7 +121,7 @@
       ],
       "cta": {
         "href": "/zh-hant/scan",
-        "label": "免費 AI 搜尋就緒度體檢"
+        "label": "開始 GEO 就緒度體檢"
       },
       "back": {
         "href": "/zh-hant/cases",
@@ -167,7 +167,7 @@
         {
           "heading": "下一步",
           "paragraphs": [
-            " 免费 AI 搜索就绪度体检"
+            " 开始 GEO 就绪度体检"
           ]
         }
       ],
@@ -223,7 +223,7 @@
       ],
       "cta": {
         "href": "/en/scan",
-        "label": "Get your free AI-readiness scan"
+        "label": "Start a GEO readiness scan"
       },
       "back": {
         "href": "/en/cases",
@@ -275,7 +275,7 @@
       ],
       "cta": {
         "href": "/zh-hant/scan",
-        "label": "免費 AI 搜尋就緒度體檢"
+        "label": "開始 GEO 就緒度體檢"
       },
       "back": {
         "href": "/zh-hant/cases",
@@ -314,7 +314,7 @@
         {
           "heading": "下一步",
           "paragraphs": [
-            " 免费 AI 搜索就绪度体检"
+            " 开始 GEO 就绪度体检"
           ]
         }
       ],

@@ -7,15 +7,18 @@ import { notFoundDocument } from "@/lib/v52/not-found-document";
 import { encodePathSegment, localePath, pathnameFromRoute } from "@/lib/v52/server-pathname";
 import { publishedChrome, publishedMain } from "../helpers/published";
 
+// Sales pass (4 Dec 2026): the Home Ad Copilot card takes the corpus sentence; Social Listening is unchanged.
 const locked = {
   enSl: "FIMMICK runs the platform for you; your team reviews brand performance, trend comparisons and consumer topics, and decides what to do next.",
-  enAds: "Analyse Google Ads performance in one conversation-based workspace; optimisation proposals go ahead only after a person confirms them.",
+  enAds: "In a ready-to-use AI chat workspace with Skill and MCP, analyse Google Ads and Meta Ads; Google Ads proposals go ahead only after a person confirms them. Meta Ads is analysis only, with no write access.",
   hantSl: "由 FIMMICK 代為運作平台；您的團隊查看品牌表現、趨勢比較及消費者話題，再決定下一步。",
-  hantAds: "在對話式工作區分析 Google Ads 表現；優化提案須經人員確認才會執行。",
+  hantAds: "在即開即用、可接駁 Skill 與 MCP 的 AI 對話工作區，分析 Google Ads 與 Meta Ads；Google Ads 優化提案須經人員確認才套用。Meta Ads 只作分析、不會寫入帳戶。",
 };
 
+// zh-Hans: the Ad Copilot card is converted from the approved zh-Hant by lib/hans.ts (sales pass); the Social
+// Listening card keeps its approved Simplified wording.
 const hansOnly = {
-  ads: "在对话式工作区分析 Google Ads 表现；优化方案须经人员确认后才会执行。",
+  ads: "在即开即用、可接驳 Skill 与 MCP 的 AI 对话工作区，分析 Google Ads 与 Meta Ads；Google Ads 优化提案须经人员确认才套用。Meta Ads 只作分析、不会写入帐户。",
   sl: "由 FIMMICK 为您运营平台；您的团队查看品牌表现、趋势对比和消费者话题，再决定下一步。",
 };
 
@@ -37,17 +40,18 @@ describe("t839s3994 public fields", () => {
   });
 
   it("places the selected bodies and preserves review boundaries", () => {
-    expect(publishedMain("en", "products")).toContain(locked.enAds);
-    expect(publishedMain("en", "products")).toContain("Plan content by day, week or month, manage drafts and run a pre-publish check before your team approves each post.");
-    expect(publishedMain("zh-hans", "products")).toContain(hansOnly.ads);
+    // Products hub cards (sales-pass corpus, 4 Dec 2026): Google Ads changes need your team's approval; Meta stays read-only.
+    expect(publishedMain("en", "products")).toContain("every change is approved by your team. Meta remains read-only analysis and does not automatically change the ad account.");
+    expect(publishedMain("en", "products")).toContain("A visual multi-channel publishing calendar with built-in AI compliance checks, cross-team approvals, and guided self-operation for lean brands.");
+    expect(publishedMain("zh-hans", "products")).toContain("每项变更经您的团队确认后才执行。Meta 维持唯读分析，不自动修改广告帐户。");
     expect(publishedMain("en", "products")).not.toContain("account overview alerts");
     expect(publishedMain("en", "products/aip")).not.toContain("studio-home.png");
     expect(publishedMain("zh-hans", "products/aip")).not.toContain("#creativemax");
     expect(publishedMain("en", "products/crm-ops")).toContain("AI Review");
     expect(publishedMain("zh-hant", "products/crm-ops")).toContain("批准一項建議，並不代表該建議已在外部渠道執行。");
     expect(publishedMain("en", "products/crm-ops")).not.toContain("What is live today");
-    expect(publishedMain("en", "products/geo")).toContain("It measures readiness; it does not track AI mentions or guarantee citations.");
-    expect(publishedMain("zh-hans", "scan")).toContain("体检衡量的是就绪程度");
+    expect(publishedMain("en", "products/geo")).toContain("measures readiness; it does not track AI mentions or guarantee citations.");
+    expect(publishedMain("zh-hans", "scan")).toContain("体检量度的是就绪程度");
     // Approved rewrite (23 Nov 2026): the intro points to the booking form first, email second. The form's
     // status line still says a request does not confirm a meeting (lib/v52/booking.ts).
     expect(publishedMain("en", "contact")).toContain("Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.");
@@ -80,7 +84,8 @@ describe("t839s3994 public fields", () => {
       }
     }
     const products = publishedMain("en", "products");
-    expect(products).toContain("AI Buyer OS");
+    expect(products).toContain("AI GTM OS");
+    expect(products).not.toContain("AI Buyer OS");
     expect(products).toContain("AI Creator Studio");
     expect(products).not.toContain("Join waitlist");
     expect(publishedChrome("en").header).not.toContain("Live public name");
@@ -95,7 +100,7 @@ describe("t839s3994 public fields", () => {
 
   it("gives the 34 Simplified fragments a real destination", () => {
     const products = publishedMain("zh-hans", "products");
-    for (const slug of ["ad-copilot", "ai-buyer-os", "content-calendar", "ai-creator-studio", "ai-sme-solution"]) {
+    for (const slug of ["ad-copilot", "ai-gtm-os", "content-calendar", "ai-creator-studio", "ai-sme-solution"]) {
       expect(products, slug).toContain(`/zh-hans/products/${slug}`);
     }
     expect(publishedMain("zh-hans", "products/aip")).not.toContain("#creativemax");
@@ -121,7 +126,7 @@ describe("t839s3994 public fields", () => {
     expect(publishedMain("zh-hans", "about")).not.toContain("H1：");
     expect(publishedMain("zh-hans", "about")).toContain("因此，我们为 AI 时代开发 AI 方案。");
     expect(publishedMain("zh-hans", "about")).not.toContain("When business moved online");
-    expect(publishedMain("zh-hans", "products")).toContain(hansOnly.ads);
+    expect(publishedMain("zh-hans", "products")).toContain("每项变更经您的团队确认后才执行。");
     expect(publishedMain("zh-hans", "services")).toContain("协助推出及展示您 AI 工作流程的专项服务。");
     expect(publishedMain("zh-hans", "services")).not.toContain("Specialists for a defined job");
   });

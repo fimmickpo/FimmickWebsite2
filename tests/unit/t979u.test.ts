@@ -22,31 +22,34 @@ const ORDER = [
   "AI CRM",
   "AI Ops",
   "FIMMICK AI Platform",
-  "AI Buyer OS",
+  "AI GTM OS",
   "AI SME Solution",
   "AI Creator Studio",
 ];
+// Sales pass (4 Dec 2026, corpus products.md): AI Creator Studio sits with the content products, and AI GTM OS
+// and AI SME Solution join FIMMICK AI Platform under "Platform and growth".
 const MENU_ORDER = [
   "GEO / AI SEO",
   "AI Website / AI eCommerce Site",
   "AI Content Studio",
   "AI Content Calendar",
+  "AI Creator Studio",
   "AI Ad Copilot",
   "AI Social Listening / Insight Discovery",
   "AI CRM",
   "AI Ops",
   "FIMMICK AI Platform",
-  "AI Buyer OS",
+  "AI GTM OS",
   "AI SME Solution",
-  "AI Creator Studio",
 ];
 // 11/13 product-card decision: no status labels. 1 Dec 2026 (Willy, "reorganise the product" menu): groups in
 // sentence case, "Sales and operations" and "Core platform", and the three workshop-led offers under their own
 // heading (they used to sit headless under Platform). Order is unchanged.
+// 4 Dec 2026 (sales-pass corpus): five groups; "Core platform" and "Start with a workshop" become "Platform and growth".
 const GROUPS = {
-  en: ["Get found", "Create content", "Ads and insight", "Sales and operations", "Core platform", "Start with a workshop"],
-  "zh-hant": ["被搜尋", "內容創作", "廣告及洞察", "銷售及營運", "核心平台", "由工作坊開始"],
-  "zh-hans": ["被搜索", "内容创作", "广告及洞察", "销售及运营", "核心平台", "由工作坊开始"],
+  en: ["Get found", "Create content", "Ads and insight", "Sales and operations", "Platform and growth"],
+  "zh-hant": ["被搜尋", "內容創作", "廣告及洞察", "銷售及營運", "平台與增長"],
+  "zh-hans": ["被搜索", "内容创作", "广告及洞察", "销售及运营", "平台与增长"],
 };
 const plain = (text: string) => text.replace(/ /g, " ").replace(/<[^>]+>/g, "").replace(/\s*→\s*$/, "").trim();
 
@@ -91,7 +94,7 @@ describe("t979u product names, order and groups", () => {
       expect(names).toEqual(MENU_ORDER);
       const groups = [...main.matchAll(/<div class="prod-group"[^>]*><h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
       expect(groups).toEqual(GROUPS[locale]);
-      for (const slug of ["geo", "content-studio", "ai-ops", "ai-buyer-os", "ai-sme-solution", "ai-creator-studio"]) {
+      for (const slug of ["geo", "content-studio", "ai-ops", "ai-gtm-os", "ai-sme-solution", "ai-creator-studio"]) {
         expect(main).toContain(`/${locale}/products/${slug}`);
       }
       expect(main).not.toMatch(/#ai-buyer-os|#ai-sme-solution|#ai-creator-studio|#creativemax|\/products\/property-tools/);
@@ -119,10 +122,12 @@ describe("t979u product names, order and groups", () => {
 
   it("keeps the AI Ad Copilot claim boundary", () => {
     const card = publishedMain("en", "products");
-    expect(card).toContain("Analyse Google Ads performance in one conversation-based workspace; optimisation proposals go ahead only after a person confirms them.");
+    // Sales-pass corpus (4 Dec 2026): Google Ads changes need your team's approval; Meta stays read-only.
+    expect(card).toContain("every change is approved by your team. Meta remains read-only analysis and does not automatically change the ad account.");
     const page = publishedMain("en", "products/ad-copilot");
     // 2 Dec 2026 approved rewrite: the same boundary, in the page's "What stays with your team" list.
-    expect(page).toContain("Meta Ads is analysis only: no proposals and no account changes.");
+    // Sales-pass corpus wording of the same boundary (4 Dec 2026).
+    expect(page).toContain("Meta Ads is analysis only: no proposals are written into the account, and no account changes are made.");
     expect(page).toContain("verification mode");
   });
 
@@ -144,7 +149,7 @@ describe("t979u D13 routes", () => {
     expect(v52Route("products/crm-ops")).toBe("/products/crm-ops");
     const known = new Set(knownLocalePaths());
     for (const locale of locales) {
-      for (const path of ["/products/geo", "/products/ai-website", "/products/content-studio", "/products/ai-ops", "/products/ai-buyer-os", "/products/social-listening", "/products/aip", "/products/crm-ops", "/seminars", "/events"]) {
+      for (const path of ["/products/geo", "/products/ai-website", "/products/content-studio", "/products/ai-ops", "/products/ai-gtm-os", "/products/social-listening", "/products/aip", "/products/crm-ops", "/seminars", "/events"]) {
         expect(known.has(`/${locale}${path}`), `${locale}${path}`).toBe(true);
       }
       expect(known.has(`/${locale}/products/property-tools`), `${locale} property-tools`).toBe(false);
@@ -164,6 +169,7 @@ describe("t979u D13 routes", () => {
       ["/workshop", "/seminars"],
       ["/ai-workshop", "/seminars"],
       ["/services/ai-training", "/seminars"],
+      ["/products/ai-buyer-os", "/products/ai-gtm-os"],
     ];
     const known = new Set(knownLocalePaths());
     const targets = new Set(localeMoves.filter((move) => !move.gone).map((move) => move.from));
@@ -231,9 +237,10 @@ describe("t979u Content File metadata (9 Nov 2026)", () => {
   });
 
   it("uses the approved GEO descriptions", () => {
-    // deck-v2 GEO-01 n=3 and n=1.
-    expect(v52Doc("en", "products/geo").description).toBe("Our free GEO scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations.");
-    expect(v52Doc("zh-hant", "products/geo").description).toBe("免費 GEO 體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，並列出應優先處理的修正。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。");
+    // Sales-pass corpus (4 Dec 2026) meta_description; D3 is open, so the scan is not called free.
+    expect(v52Doc("en", "products/geo").description).toBe("Turn your website into a structured source that AI search engines can accurately read and evaluate, backed by weekly AI-agent monitoring and optimisation. The GEO readiness scan measures readiness; it does not track AI mentions or guarantee citations.");
+    expect(v52Doc("zh-hant", "products/geo").description).toBe("將企業網站轉化為 AI 搜尋引擎易於讀取與評估的結構化資料源，並由 AI agents 每週持續監察及優化。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。");
+    for (const locale of ["en", "zh-hant"] as const) expect(v52Doc(locale, "products/geo").description).not.toMatch(/free|免費/i);
     expect(v52Doc("en", "products/geo").description).not.toMatch(/top 3|首三項/);
   });
 

@@ -4,19 +4,22 @@ import { describe, expect, it } from "vitest";
 import products from "@/content/v52/pages/products.json";
 
 /**
- * Product pages (content fixes approved 2 Dec 2026): each page is five sections the layout in
- * app/styles/v52-pages.css ("Product pages") styles by id — who it's for, the problem, how it works,
- * what it does, what stays with your team — then its screens, if it has any. The test holds that
- * shape, and keeps out the writing-team notes the rewrite removed.
+ * Product pages (content fixes approved 2 Dec 2026; sales-pass corpus 4 Dec 2026): each page is seven
+ * sections the layout in app/styles/products.css styles by id — the overview under the hero, who it's
+ * for, the problem, how it works, what it does, commercial value and ideal fit, what stays with your
+ * team — then its screens, if it has any. The test holds that shape, and keeps out the writing-team
+ * notes the rewrite removed.
  */
 type El = { el?: string; cls?: string; id?: string; c?: Node[] };
 type Node = El | string;
 const isEl = (n: Node | undefined): n is El => typeof n === "object" && n !== null && !!n.el;
 const SHAPE: [string, string[]][] = [
+  ["p-overview", ["p", "p"]],
   ["p-who", ["h2", "p"]],
   ["p-problem", ["h2", "ul.bul"]],
   ["p-how", ["h2", "ol.steps"]],
   ["p-does", ["h2", "ul.bul"]],
+  ["p-value", ["h2", "ul.bul", "p"]],
   ["p-team", ["h2", "ul.bul"]],
 ];
 const kids = (s: El) => (s.c?.find((c): c is El => isEl(c) && c.cls === "container")?.c ?? []).filter(isEl);
@@ -24,12 +27,16 @@ const kids = (s: El) => (s.c?.find((c): c is El => isEl(c) && c.cls === "contain
 describe("product pages keep the sectioned layout", () => {
   for (const [slug, locales] of Object.entries(products as unknown as Record<string, Record<string, Node[]>>)) {
     for (const [locale, tree] of Object.entries(locales)) {
-      it(`${slug} (${locale}): who, problem, how, does, team, then screens`, () => {
+      it(`${slug} (${locale}): overview, who, problem, how, does, value, team, then screens`, () => {
         const runs = tree.filter((n): n is El => isEl(n) && n.cls === "prod-sec");
-        expect(runs.map((s) => s.id)).toEqual([...SHAPE.map(([id]) => id), ...(runs.length > 5 ? ["p-screens"] : [])]);
-        for (const [i, [, shape]] of SHAPE.entries()) expect(kids(runs[i]).map((n) => n.el + (n.cls ? `.${n.cls}` : ""))).toEqual(shape);
+        expect(runs.map((s) => s.id)).toEqual([...SHAPE.map(([id]) => id), ...(runs.length > SHAPE.length ? ["p-screens"] : [])]);
+        for (const [i, [id, shape]] of SHAPE.entries()) {
+          const got = kids(runs[i]).map((n) => n.el + (n.cls ? `.${n.cls}` : ""));
+          // AI GTM OS closes its feature list with one "built for" line (sales-pass corpus, 4 Dec 2026).
+          expect(id === "p-does" && got.length === shape.length + 1 && got.at(-1) === "p" ? got.slice(0, -1) : got).toEqual(shape);
+        }
         // every step opens with its bold title
-        const steps = kids(runs[2])[1].c!.filter(isEl);
+        const steps = kids(runs[SHAPE.findIndex(([id]) => id === "p-how")])[1].c!.filter(isEl);
         expect(steps.length).toBeGreaterThan(1);
         for (const step of steps) expect(isEl(step.c?.[0]) && (step.c![0] as El).el === "strong").toBe(true);
       });

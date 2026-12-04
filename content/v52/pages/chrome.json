@@ -238,6 +238,44 @@
                                 ]
                               },
                               {
+                                "el": "a",
+                                "cls": "dd-link",
+                                "href": "/en/products/ai-creator-studio",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "cls": "dd-icon",
+                                    "attrs": {
+                                      "aria-hidden": "true"
+                                    },
+                                    "c": [
+                                      "CR"
+                                    ]
+                                  },
+                                  {
+                                    "el": "span",
+                                    "cls": "dd-txt",
+                                    "c": [
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-title",
+                                        "lang": "en",
+                                        "c": [
+                                          "AI Creator Studio"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "Brand-Side KOC Programme Studio"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
@@ -413,7 +451,7 @@
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
-                                  "Core platform"
+                                  "Platform and growth"
                                 ]
                               },
                               {
@@ -447,7 +485,7 @@
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "AI agents prepare the work; your team decides"
+                                          "Enterprise billing, access, tokens and review in one place"
                                         ]
                                       }
                                     ]
@@ -455,16 +493,9 @@
                                 ]
                               },
                               {
-                                "el": "p",
-                                "cls": "dd-ghead",
-                                "c": [
-                                  "Start with a workshop"
-                                ]
-                              },
-                              {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/en/products/ai-buyer-os",
+                                "href": "/en/products/ai-gtm-os",
                                 "c": [
                                   {
                                     "el": "span",
@@ -473,7 +504,7 @@
                                       "aria-hidden": "true"
                                     },
                                     "c": [
-                                      "BUY"
+                                      "GTM"
                                     ]
                                   },
                                   {
@@ -485,14 +516,14 @@
                                         "cls": "dd-title",
                                         "lang": "en",
                                         "c": [
-                                          "AI Buyer OS"
+                                          "AI GTM OS"
                                         ]
                                       },
                                       {
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "For buying and merchandising teams"
+                                          "For new markets, B2B and going global"
                                         ]
                                       }
                                     ]
@@ -531,44 +562,6 @@
                                         "cls": "dd-desc",
                                         "c": [
                                           "For small and medium-sized businesses"
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              {
-                                "el": "a",
-                                "cls": "dd-link",
-                                "href": "/en/products/ai-creator-studio",
-                                "c": [
-                                  {
-                                    "el": "span",
-                                    "cls": "dd-icon",
-                                    "attrs": {
-                                      "aria-hidden": "true"
-                                    },
-                                    "c": [
-                                      "CR"
-                                    ]
-                                  },
-                                  {
-                                    "el": "span",
-                                    "cls": "dd-txt",
-                                    "c": [
-                                      {
-                                        "el": "span",
-                                        "cls": "dd-title",
-                                        "lang": "en",
-                                        "c": [
-                                          "AI Creator Studio"
-                                        ]
-                                      },
-                                      {
-                                        "el": "span",
-                                        "cls": "dd-desc",
-                                        "c": [
-                                          "For creator and KOC programme work"
                                         ]
                                       }
                                     ]
@@ -1469,6 +1462,27 @@
                       },
                       {
                         "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/products/ai-creator-studio",
+                            "c": [
+                              "AI Creator Studio ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "Brand-Side KOC Programme Studio"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
                         "cls": "mm-note",
                         "c": [
                           "Ads and insight"
@@ -1569,7 +1583,7 @@
                         "el": "li",
                         "cls": "mm-note",
                         "c": [
-                          "Core platform"
+                          "Platform and growth"
                         ]
                       },
                       {
@@ -1586,7 +1600,7 @@
                               {
                                 "el": "small",
                                 "c": [
-                                  "AI agents prepare the work; your team decides"
+                                  "Enterprise billing, access, tokens and review in one place"
                                 ]
                               }
                             ]
@@ -1595,26 +1609,19 @@
                       },
                       {
                         "el": "li",
-                        "cls": "mm-note",
-                        "c": [
-                          "Start with a workshop"
-                        ]
-                      },
-                      {
-                        "el": "li",
                         "c": [
                           {
                             "el": "a",
-                            "href": "/en/products/ai-buyer-os",
+                            "href": "/en/products/ai-gtm-os",
                             "c": [
-                              "AI Buyer OS ",
+                              "AI GTM OS ",
                               {
                                 "el": "br"
                               },
                               {
                                 "el": "small",
                                 "c": [
-                                  "For buying and merchandising teams"
+                                  "For new markets, B2B and going global"
                                 ]
                               }
                             ]
@@ -1636,27 +1643,6 @@
                                 "el": "small",
                                 "c": [
                                   "For small and medium-sized businesses"
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/en/products/ai-creator-studio",
-                            "c": [
-                              "AI Creator Studio ",
-                              {
-                                "el": "br"
-                              },
-                              {
-                                "el": "small",
-                                "c": [
-                                  "For creator and KOC programme work"
                                 ]
                               }
                             ]
@@ -2637,6 +2623,44 @@
                                 ]
                               },
                               {
+                                "el": "a",
+                                "cls": "dd-link",
+                                "href": "/zh-hant/products/ai-creator-studio",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "cls": "dd-icon",
+                                    "attrs": {
+                                      "aria-hidden": "true"
+                                    },
+                                    "c": [
+                                      "CR"
+                                    ]
+                                  },
+                                  {
+                                    "el": "span",
+                                    "cls": "dd-txt",
+                                    "c": [
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-title",
+                                        "lang": "en",
+                                        "c": [
+                                          "AI Creator Studio"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "品牌端 KOC 計劃管理工作室"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
@@ -2812,7 +2836,7 @@
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
-                                  "核心平台"
+                                  "平台與增長"
                                 ]
                               },
                               {
@@ -2846,7 +2870,7 @@
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "AI 代理準備工作，由您的團隊決定"
+                                          "在同一處管理企業帳單、權限、Token 與審閱"
                                         ]
                                       }
                                     ]
@@ -2854,16 +2878,9 @@
                                 ]
                               },
                               {
-                                "el": "p",
-                                "cls": "dd-ghead",
-                                "c": [
-                                  "由工作坊開始"
-                                ]
-                              },
-                              {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hant/products/ai-buyer-os",
+                                "href": "/zh-hant/products/ai-gtm-os",
                                 "c": [
                                   {
                                     "el": "span",
@@ -2872,7 +2889,7 @@
                                       "aria-hidden": "true"
                                     },
                                     "c": [
-                                      "BUY"
+                                      "GTM"
                                     ]
                                   },
                                   {
@@ -2884,14 +2901,14 @@
                                         "cls": "dd-title",
                                         "lang": "en",
                                         "c": [
-                                          "AI Buyer OS"
+                                          "AI GTM OS"
                                         ]
                                       },
                                       {
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "為採購及商品團隊而設"
+                                          "為新市場、B2B 及出海而設"
                                         ]
                                       }
                                     ]
@@ -2930,44 +2947,6 @@
                                         "cls": "dd-desc",
                                         "c": [
                                           "為中小企業而設"
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              {
-                                "el": "a",
-                                "cls": "dd-link",
-                                "href": "/zh-hant/products/ai-creator-studio",
-                                "c": [
-                                  {
-                                    "el": "span",
-                                    "cls": "dd-icon",
-                                    "attrs": {
-                                      "aria-hidden": "true"
-                                    },
-                                    "c": [
-                                      "CR"
-                                    ]
-                                  },
-                                  {
-                                    "el": "span",
-                                    "cls": "dd-txt",
-                                    "c": [
-                                      {
-                                        "el": "span",
-                                        "cls": "dd-title",
-                                        "lang": "en",
-                                        "c": [
-                                          "AI Creator Studio"
-                                        ]
-                                      },
-                                      {
-                                        "el": "span",
-                                        "cls": "dd-desc",
-                                        "c": [
-                                          "為創作者及 KOC 計劃而設"
                                         ]
                                       }
                                     ]
@@ -3868,6 +3847,27 @@
                       },
                       {
                         "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/ai-creator-studio",
+                            "c": [
+                              "AI Creator Studio ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "品牌端 KOC 計劃管理工作室"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
                         "cls": "mm-note",
                         "c": [
                           "廣告及洞察"
@@ -3968,7 +3968,7 @@
                         "el": "li",
                         "cls": "mm-note",
                         "c": [
-                          "核心平台"
+                          "平台與增長"
                         ]
                       },
                       {
@@ -3985,7 +3985,7 @@
                               {
                                 "el": "small",
                                 "c": [
-                                  "AI 代理準備工作，由您的團隊決定"
+                                  "在同一處管理企業帳單、權限、Token 與審閱"
                                 ]
                               }
                             ]
@@ -3994,26 +3994,19 @@
                       },
                       {
                         "el": "li",
-                        "cls": "mm-note",
-                        "c": [
-                          "由工作坊開始"
-                        ]
-                      },
-                      {
-                        "el": "li",
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hant/products/ai-buyer-os",
+                            "href": "/zh-hant/products/ai-gtm-os",
                             "c": [
-                              "AI Buyer OS ",
+                              "AI GTM OS ",
                               {
                                 "el": "br"
                               },
                               {
                                 "el": "small",
                                 "c": [
-                                  "為採購及商品團隊而設"
+                                  "為新市場、B2B 及出海而設"
                                 ]
                               }
                             ]
@@ -4035,27 +4028,6 @@
                                 "el": "small",
                                 "c": [
                                   "為中小企業而設"
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hant/products/ai-creator-studio",
-                            "c": [
-                              "AI Creator Studio ",
-                              {
-                                "el": "br"
-                              },
-                              {
-                                "el": "small",
-                                "c": [
-                                  "為創作者及 KOC 計劃而設"
                                 ]
                               }
                             ]
@@ -5066,6 +5038,44 @@
                                 ]
                               },
                               {
+                                "el": "a",
+                                "cls": "dd-link",
+                                "href": "/zh-hans/products/ai-creator-studio",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "cls": "dd-icon",
+                                    "attrs": {
+                                      "aria-hidden": "true"
+                                    },
+                                    "c": [
+                                      "CR"
+                                    ]
+                                  },
+                                  {
+                                    "el": "span",
+                                    "cls": "dd-txt",
+                                    "c": [
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-title",
+                                        "lang": "en",
+                                        "c": [
+                                          "AI Creator Studio"
+                                        ]
+                                      },
+                                      {
+                                        "el": "span",
+                                        "cls": "dd-desc",
+                                        "c": [
+                                          "品牌端 KOC 计划管理工作室"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
@@ -5241,7 +5251,7 @@
                                 "el": "p",
                                 "cls": "dd-ghead",
                                 "c": [
-                                  "核心平台"
+                                  "平台与增长"
                                 ]
                               },
                               {
@@ -5275,7 +5285,7 @@
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "AI 智能体准备工作，由您的团队决定"
+                                          "在同一处管理企业帐单、权限、Token 与审阅"
                                         ]
                                       }
                                     ]
@@ -5283,16 +5293,9 @@
                                 ]
                               },
                               {
-                                "el": "p",
-                                "cls": "dd-ghead",
-                                "c": [
-                                  "由工作坊开始"
-                                ]
-                              },
-                              {
                                 "el": "a",
                                 "cls": "dd-link",
-                                "href": "/zh-hans/products/ai-buyer-os",
+                                "href": "/zh-hans/products/ai-gtm-os",
                                 "c": [
                                   {
                                     "el": "span",
@@ -5301,7 +5304,7 @@
                                       "aria-hidden": "true"
                                     },
                                     "c": [
-                                      "BUY"
+                                      "GTM"
                                     ]
                                   },
                                   {
@@ -5313,14 +5316,14 @@
                                         "cls": "dd-title",
                                         "lang": "en",
                                         "c": [
-                                          "AI Buyer OS"
+                                          "AI GTM OS"
                                         ]
                                       },
                                       {
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "为采购及商品团队而设"
+                                          "为新市场、B2B 及出海而设"
                                         ]
                                       }
                                     ]
@@ -5359,44 +5362,6 @@
                                         "cls": "dd-desc",
                                         "c": [
                                           "为中小企业而设"
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              {
-                                "el": "a",
-                                "cls": "dd-link",
-                                "href": "/zh-hans/products/ai-creator-studio",
-                                "c": [
-                                  {
-                                    "el": "span",
-                                    "cls": "dd-icon",
-                                    "attrs": {
-                                      "aria-hidden": "true"
-                                    },
-                                    "c": [
-                                      "CR"
-                                    ]
-                                  },
-                                  {
-                                    "el": "span",
-                                    "cls": "dd-txt",
-                                    "c": [
-                                      {
-                                        "el": "span",
-                                        "cls": "dd-title",
-                                        "lang": "en",
-                                        "c": [
-                                          "AI Creator Studio"
-                                        ]
-                                      },
-                                      {
-                                        "el": "span",
-                                        "cls": "dd-desc",
-                                        "c": [
-                                          "为创作者及 KOC 计划而设"
                                         ]
                                       }
                                     ]
@@ -6297,6 +6262,27 @@
                       },
                       {
                         "el": "li",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/ai-creator-studio",
+                            "c": [
+                              "AI Creator Studio ",
+                              {
+                                "el": "br"
+                              },
+                              {
+                                "el": "small",
+                                "c": [
+                                  "品牌端 KOC 计划管理工作室"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "li",
                         "cls": "mm-note",
                         "c": [
                           "广告及洞察"
@@ -6397,7 +6383,7 @@
                         "el": "li",
                         "cls": "mm-note",
                         "c": [
-                          "核心平台"
+                          "平台与增长"
                         ]
                       },
                       {
@@ -6414,7 +6400,7 @@
                               {
                                 "el": "small",
                                 "c": [
-                                  "AI 智能体准备工作，由您的团队决定"
+                                  "在同一处管理企业帐单、权限、Token 与审阅"
                                 ]
                               }
                             ]
@@ -6423,26 +6409,19 @@
                       },
                       {
                         "el": "li",
-                        "cls": "mm-note",
-                        "c": [
-                          "由工作坊开始"
-                        ]
-                      },
-                      {
-                        "el": "li",
                         "c": [
                           {
                             "el": "a",
-                            "href": "/zh-hans/products/ai-buyer-os",
+                            "href": "/zh-hans/products/ai-gtm-os",
                             "c": [
-                              "AI Buyer OS ",
+                              "AI GTM OS ",
                               {
                                 "el": "br"
                               },
                               {
                                 "el": "small",
                                 "c": [
-                                  "为采购及商品团队而设"
+                                  "为新市场、B2B 及出海而设"
                                 ]
                               }
                             ]
@@ -6464,27 +6443,6 @@
                                 "el": "small",
                                 "c": [
                                   "为中小企业而设"
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "li",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hans/products/ai-creator-studio",
-                            "c": [
-                              "AI Creator Studio ",
-                              {
-                                "el": "br"
-                              },
-                              {
-                                "el": "small",
-                                "c": [
-                                  "为创作者及 KOC 计划而设"
                                 ]
                               }
                             ]

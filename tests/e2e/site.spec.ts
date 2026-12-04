@@ -46,6 +46,12 @@ test.describe("routes, redirects and indexing", () => {
       ["/en/products/property-tools", "/en/products/ai-ops", 301],
       ["/zh-hant/products/property-tools", "/zh-hant/products/ai-ops", 301],
       ["/zh-hans/products/property-tools", "/zh-hans/products/ai-ops", 301],
+      // Sales pass (4 Dec 2026): AI Buyer OS was renamed AI GTM OS; the old path answers 301 in every locale.
+      ["/en/products/ai-buyer-os", "/en/products/ai-gtm-os", 301],
+      ["/zh-hant/products/ai-buyer-os", "/zh-hant/products/ai-gtm-os", 301],
+      ["/zh-hans/products/ai-buyer-os", "/zh-hans/products/ai-gtm-os", 301],
+      ["/zh-hk/products/ai-buyer-os", "/zh-hant/products/ai-gtm-os", 301],
+      ["/zh-cn/products/ai-buyer-os", "/zh-hans/products/ai-gtm-os", 301],
       ["/zh-hk/products/website-cms", "/zh-hant/products/ai-website", 308],
       ["/zh-cn/case-studies", "/zh-hans/cases", 308],
       ["/zh-hk/contact", "/zh-hant/contact", 308],
@@ -119,7 +125,7 @@ for (const width of [360, 390, 768, 1024, 1440]) {
 const CORE_ROUTES = [
   "", "/products", "/solutions", "/services", "/cases", "/about", "/contact", "/partners", "/seminars", "/scan",
   "/ai-transformation", "/privacy", "/terms", "/cookies", "/data-deletion",
-  "/products/geo", "/products/ai-website", "/products/content-studio", "/products/content-calendar", "/products/ad-copilot", "/products/social-listening", "/products/aip", "/products/crm-ops", "/products/ai-ops", "/products/ai-buyer-os", "/products/ai-sme-solution", "/products/ai-creator-studio",
+  "/products/geo", "/products/ai-website", "/products/content-studio", "/products/content-calendar", "/products/ad-copilot", "/products/social-listening", "/products/aip", "/products/crm-ops", "/products/ai-ops", "/products/ai-gtm-os", "/products/ai-sme-solution", "/products/ai-creator-studio",
   "/solutions/property", "/solutions/management", "/solutions/content-production", "/solutions/customer-engagement", "/solutions/market-intelligence", "/solutions/website-operations",
   ...["digitalmarketing", "seo-aeo", "koc-community", "content-creative", "crm-sales", "ecommerce-growth", "digital-experience",
     "customer-experience", "whatsapp-automation", "social-listening", "business-intelligence", "marketing-automation",

@@ -75,7 +75,7 @@ export function publicPages(): PublicPage[] {
     page("/products/content-studio", "product", "2026-12-02"),
     page("/products/content-calendar", "product", "2026-11-30"),
     page("/products/ad-copilot", "product", "2026-11-30"),
-    page("/products/ai-buyer-os", "product", "2026-12-02"),
+    page("/products/ai-gtm-os", "product", "2026-12-04"),
     page("/products/ai-sme-solution", "product", "2026-12-02"),
     page("/products/ai-creator-studio", "product", "2026-12-02"),
     page("/solutions/property", "solution", "2026-11-07"),
@@ -95,7 +95,7 @@ export function publicPages(): PublicPage[] {
     "/services",
     "/about",
     "/scan",
-    ...["geo", "ai-website", "content-studio", "content-calendar", "ad-copilot", "social-listening", "crm-ops", "ai-ops", "aip", "ai-buyer-os", "ai-sme-solution", "ai-creator-studio"].map((slug) => `/products/${slug}`),
+    ...["geo", "ai-website", "content-studio", "content-calendar", "ad-copilot", "social-listening", "crm-ops", "ai-ops", "aip", "ai-gtm-os", "ai-sme-solution", "ai-creator-studio"].map((slug) => `/products/${slug}`),
     ...["content-production", "customer-engagement", "market-intelligence", "website-operations", "property", "management"].map((slug) => `/solutions/${slug}`),
   ]);
   for (const item of list) if (refreshed.has(item.path)) item.lastModified = "2026-12-02";

@@ -1,0 +1,8 @@
+id,decision,recommended,agent_may_use_default,answer,answered_by,answered_date
+D1,Home hero option (A buyer risk / B heritage / C three jobs),A,No: WP-2 waits (hero is locked),,,
+D2,"Prices: anchors, budget bands, or fixed-fee line only",Fixed-fee line,"Yes: agents may use 'Fixed fee, quoted after a 20-minute call'",,,
+D3,"GEO readiness scan as primary CTA site-wide, call secondary (owner still to confirm any no-charge wording)",Yes,No: CTA order changes wait for the owner; enhanced pack CTAs use GEO readiness scan without a free promise,,,
+D4,Readiness line once per page + methodology page instead of 15 repetitions,Yes,No: WP-3 opens as draft until answered,,,
+D5,"Which clients account leads will ask for logo/testimonial/figure permission, and by when",-,No,,,
+D6,"Starter offer names (EN, 繁中), scope and durations",Review §7.4 names,No: WP-4 waits,,,
+D7,Group companies shown as capabilities or kept as footer list,Footer list,Yes,,,

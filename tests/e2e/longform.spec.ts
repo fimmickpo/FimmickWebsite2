@@ -61,7 +61,8 @@ test("the products hub groups the twelve products by job, with a working jump in
   for (const locale of ["en", "zh-hant", "zh-hans"]) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`/${locale}/products`);
-    await expect(page.locator(".prod-group")).toHaveCount(6);
+    // Sales pass (4 Dec 2026): five job groups per the corpus; the sixth jump is "Start here" (#pg-start).
+    await expect(page.locator(".prod-group")).toHaveCount(5);
     await expect(page.locator(".prod-group .pcard")).toHaveCount(12);
     await expect(page.locator(".prod-group .pcard .svc-name")).toHaveCount(12);
     const jumps = page.locator("main .ptags a.ptag");
@@ -127,11 +128,15 @@ test("zh-Hans case pages print no Markdown asterisks and no empty headings", asy
   }
 });
 
-test("zh-Hans scan keeps its Save PDF note inside the page, beside the result it describes", async ({ page }) => {
-  await page.goto("/zh-hans/scan");
-  const note = page.locator("main p", { hasText: "Save PDF" });
-  await expect(note).toHaveCount(1);
-  expect(await note.evaluate((p) => !!p.closest(".tess-body .container"))).toBe(true);
+// Sales pass (4 Dec 2026): zh-Hans scan is converted from zh-Hant (npm run i18n:hans), so it shares the
+// en / zh-Hant structure (.sec > .container > .prod-sec) instead of its old separate .tess-body layout.
+test("scan keeps its Save PDF note inside the page, beside the result it describes", async ({ page }) => {
+  for (const locale of ["en", "zh-hant", "zh-hans"]) {
+    await page.goto(`/${locale}/scan`);
+    const note = page.locator("main p", { hasText: "Save PDF" });
+    await expect(note).toHaveCount(1);
+    expect(await note.evaluate((p) => !!p.closest(".sec .container .prod-sec"))).toBe(true);
+  }
 });
 
 test("single-sheet sections set the heading beside its content at 1440px", async ({ page }) => {
