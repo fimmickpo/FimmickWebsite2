@@ -18,6 +18,8 @@ import { ProofSection } from "@/components/v52/proof/ProofSection";
 import { ContentTree } from "@/components/v52/pages/ContentTree";
 import { ScanLeadForm } from "@/components/v52/forms/ScanLeadForm";
 import { BookingForm } from "@/components/v52/forms/BookingForm";
+import { SectionIndex } from "@/components/v52/pages/SectionIndex";
+import { SECTION_INDEX_PAGES, SECTION_INDEX_SLOT, withSectionIndex } from "@/lib/v52/pages/section-index";
 
 /** The content tree of a v5.2 page (null for the fixed-schema families: services and cases). */
 export function v52PageTree(id: string, locale: Locale): TreeNode[] | null {
@@ -63,7 +65,12 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
   if (home) return <div className={styles.screen}><ContentTree content={home} locale={locale} slots={{ proof: <ProofSection locale={locale} /> }} /></div>;
   const form = formPageDetail(id, from);
   if (form) return <div><ContentTree content={form} locale={locale} slots={{ "scan-form": <ScanLeadForm locale={locale} />, "booking-form": <BookingForm locale={locale} /> }} /></div>;
-  const tree = solutionDetail(id, from) ?? legalDetail(id, from) ?? hubDetail(id, from);
+  const legal = legalDetail(id, from);
+  if (legal && SECTION_INDEX_PAGES.has(id)) {
+    const { tree: indexed, entries } = withSectionIndex(legal);
+    return <div><ContentTree content={indexed} locale={locale} slots={{ [SECTION_INDEX_SLOT]: <SectionIndex entries={entries} locale={locale} /> }} /></div>;
+  }
+  const tree = solutionDetail(id, from) ?? legal ?? hubDetail(id, from);
   if (tree) return <div className={id === "products" ? "v52-products" : undefined}><ContentTree content={tree} locale={locale} slots={{ ...photoSlots(locale, id), ...(id === "products" ? productPreviews() : {}) }} /></div>;
   throw new Error(`V52PageBody: no typed content for "${id}" (${locale})`);
 }

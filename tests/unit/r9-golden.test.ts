@@ -19,11 +19,9 @@ process.env.SITE_ENV = "production";
 const catalog = v52Catalog();
 const entries: [string, () => string][] = [];
 for (const id of Object.keys(catalog.pages)) {
-  // zh-Hans routes render through V52Screen too (English content where there is no override), except the
-  // privacy, terms and cookies pages, which app/[locale]/[legal] renders from content/legal.ts.
-  const zhHans = Boolean(catalog.hans[id]) || !["privacy", "terms", "cookies"].includes(id);
-  const locales: Locale[] = zhHans ? ["en", "zh-hant", "zh-hans"] : ["en", "zh-hant"];
-  for (const locale of locales) entries.push([`page ${id} ${locale}`, () => publishedMain(locale, id)]);
+  // zh-Hans routes render through V52Screen too (English content where there is no override). The privacy,
+  // terms and cookies pages joined on 4 Dec 2026; they rendered content/legal.ts before.
+  for (const locale of ["en", "zh-hant", "zh-hans"] as Locale[]) entries.push([`page ${id} ${locale}`, () => publishedMain(locale, id)]);
 }
 for (const locale of ["en", "zh-hant", "zh-hans"] as Locale[]) {
   entries.push([`chrome header ${locale}`, () => publishedChrome(locale).header], [`chrome footer ${locale}`, () => publishedChrome(locale).footer]);

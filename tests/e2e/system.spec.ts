@@ -40,13 +40,14 @@ test("buttons, corners and headlines stay on the shared scale at 1440px", async 
 });
 
 // Round 3: every page ends on the same closing panel: inside the page grid (not full bleed), rounded,
-// with white space between it and the footer.
+// with white space between it and the footer. Round 8: Partners' "Apply" box joins it, at full panel width
+// (it first rendered 558 px wide, its text one word per line, under the .lead paragraph cap).
 test("pages end on one closing panel, separated from the footer", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  for (const path of ["/en/products", "/en/products/geo", "/en/solutions/property", "/en/services", "/en/about", "/en/cases", "/en/platform", "/en/case-studies/hotel-guest-experience-recovery"]) {
+  for (const path of ["/en/products", "/en/products/geo", "/en/solutions/property", "/en/services", "/en/about", "/en/cases", "/en/platform", "/en/case-studies/hotel-guest-experience-recovery", "/en/partners", "/zh-hant/partners"]) {
     await page.goto(path);
     const r = await page.evaluate(() => {
-      const panels = [...document.querySelectorAll("main section.final>.container, main .container>section.final:not(:has(>.container)), main .cta-band")];
+      const panels = [...document.querySelectorAll("main section.final>.container, main .container>section.final:not(:has(>.container)), main .cta-band, main div.lead:has(>a.btn):not(:has(form))")];
       const panel = panels.at(-1)!;
       const box = panel.getBoundingClientRect();
       const footer = document.querySelector(".site-footer")!.getBoundingClientRect();
@@ -54,6 +55,7 @@ test("pages end on one closing panel, separated from the footer", async ({ page 
     });
     expect(r.left, `${path}: panel inside the grid`).toBeGreaterThan(100);
     expect(r.width, path).toBeLessThan(1300);
+    expect(r.width, `${path}: full panel width`).toBeGreaterThan(1000);
     expect(r.radius, path).toBe(16);
     expect(r.gap, `${path}: space before the footer`).toBeGreaterThanOrEqual(40);
   }
@@ -117,5 +119,56 @@ test("the closing panel's email is a link", async ({ page }) => {
   for (const path of ["/en/products/geo", "/en/solutions/property", "/zh-hant/products", "/zh-hans"]) {
     await page.goto(path);
     await expect(page.locator("main section.final .note a[href='mailto:business@fimmick.com']").last(), path).toBeVisible();
+  }
+});
+
+// Round 8: Privacy's section index, built from its own headings (lib/v52/pages/section-index.ts).
+// zh-Hans shows the current English policy (as /zh-hans/data-deletion does), not the older content/legal.ts text.
+test("privacy lists its sections beside the text and each entry jumps to its heading", async ({ page }) => {
+  for (const locale of ["en", "zh-hant", "zh-hans"]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/${locale}/privacy`);
+    const index = page.locator("main #legal-body > nav.legal-index");
+    await expect(index.locator("a"), locale).toHaveCount(14);
+    await expect(index.locator(".legal-index-label"), locale).toHaveText({ en: "On this page", "zh-hant": "本頁內容", "zh-hans": "本页内容" }[locale]!);
+    const h2s = await page.locator("main #legal-body > h2").evaluateAll((hs) => hs.map((h) => `#${h.id}`));
+    expect(await index.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href"))), locale).toEqual(h2s);
+    // beside the text from 1024 px
+    const nav = (await index.boundingBox())!;
+    const text = (await page.locator("main #legal-body > h2").first().boundingBox())!;
+    expect(nav.x, `${locale}: index right of the text`).toBeGreaterThanOrEqual(text.x + text.width);
+    // an entry far down the page lands its heading below the header
+    await index.locator("a[href='#s7-6']").click();
+    await expect(page).toHaveURL(/#s7-6$/);
+    // (smooth scrolling: wait for the heading to arrive)
+    await expect.poll(() => page.locator("#s7-6").evaluate((h) => { const t = h.getBoundingClientRect().top; return t >= 0 && t < 300; }), `${locale}: heading near the top`).toBe(true);
+    const target = await page.locator("#s7-6").evaluate((h) => ({ top: h.getBoundingClientRect().top, header: document.querySelector(".site-header")!.getBoundingClientRect().bottom }));
+    expect(target.top, `${locale}: heading clear of the header`).toBeGreaterThanOrEqual(target.header);
+    // mid-page, the index stays in view (near the end it leaves with the end of the text, as sticky does)
+    await index.locator("a[href='#s4']").click();
+    await expect.poll(() => page.locator("#s4").evaluate((h) => { const t = h.getBoundingClientRect().top; return t >= 0 && t < 300; }), `${locale}: back to section 4`).toBe(true);
+    const after = (await index.boundingBox())!;
+    expect(after.y, `${locale}: index sticks in view`).toBeGreaterThanOrEqual(0);
+    expect(after.y + after.height, `${locale}: index fits the window`).toBeLessThanOrEqual(900);
+    // phones: the index comes before the first section, inside the page width
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/${locale}/privacy`);
+    const order = await page.locator("main #legal-body").evaluate((b) => [...b.children].map((c) => c.tagName));
+    expect(order.indexOf("NAV"), locale).toBe(order.indexOf("H2") - 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+  }
+});
+
+// 4 Dec 2026: zh-Hans policies show the current English policy (as /zh-hans/data-deletion does), not the
+// older text in content/legal.ts (terms had 9 sections against 10; privacy had no section 7).
+test("zh-Hans policies show the current policy, styled like the other locales", async ({ page }) => {
+  for (const id of ["privacy", "terms", "cookies"]) {
+    await page.goto(`/en/${id}`);
+    const en = await page.locator("main #legal-body > h2, main #legal-body h2").allInnerTexts();
+    await page.goto(`/zh-hans/${id}`);
+    await expect(page.locator("html"), id).toHaveAttribute("lang", "zh-Hans");
+    expect(await page.locator("main #legal-body > h2, main #legal-body h2").allInnerTexts(), id).toEqual(en);
+    expect(await page.locator("main #legal-body").evaluate((b) => getComputedStyle(b).fontSize), id).toBe("16px");
+    await expect(page.locator("main .archive-banner"), id).toHaveCount(0);
   }
 });

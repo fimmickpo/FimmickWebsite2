@@ -88,8 +88,9 @@ export const waveAHansServiceSlugs = new Set([
 
 /** zh-hans pages that keep the pre-v5.2 approved text (no Tess file for that page). */
 export function preservedHansPath(rest: string): boolean {
-  // /contact is not listed: its page renders the v5.2 screen in all three locales.
-  if (rest === "/privacy" || rest === "/terms" || rest === "/cookies") return true;
+  // /contact is not listed: its page renders the v5.2 screen in all three locales. Nor are /privacy, /terms
+  // and /cookies (4 Dec 2026): zh-Hans shows the current English policy, as /zh-hans/data-deletion does,
+  // not the older content/legal.ts text.
   if (rest === "/products/whatsapp-aigc") return true;
   if (rest.startsWith("/services/")) return !waveAHansServiceSlugs.has(rest.slice("/services/".length));
   if (rest === "/ai-transformation" || rest.startsWith("/ai-transformation/")) return true;

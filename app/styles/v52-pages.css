@@ -390,6 +390,23 @@ img.motion-fallback{display:none}
 :is(.v52-page) #legal-body{overflow-wrap:anywhere}
 :is(.v52-page) #legal-body section{padding:0;margin:0}
 :is(:lang(zh-Hant-HK), :lang(zh-Hans)) :is(.v52-page) #legal-body :is(h1,h2){letter-spacing:0}
+/* Round 8: Privacy's section index (components/v52/pages/SectionIndex.tsx), built from its headings. On
+   phones it sits before the first section; from 1024 px the body becomes two columns and the index stays
+   beside the text while it scrolls. Its row span (60) must exceed the body's child count
+   (tests/e2e/system.spec.ts checks it). */
+:is(.v52-page) #legal-body .legal-index{margin:var(--s-6) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--c-line);border-radius:var(--r-card);background:var(--c-surface);max-width:none}
+:is(.v52-page) #legal-body .legal-index-label{margin:0 0 var(--s-2);font-size:13px;line-height:20px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--c-title)}
+:is(:lang(zh-Hant-HK), :lang(zh-Hans)) :is(.v52-page) #legal-body .legal-index-label{letter-spacing:.04em}
+:is(.v52-page) #legal-body .legal-index ol{list-style:none;margin:0;padding:0;max-width:none}
+:is(.v52-page) #legal-body .legal-index li{margin:0;font-size:15px;line-height:22px}
+:is(.v52-page) #legal-body .legal-index li.sub{padding-left:var(--s-4);font-size:14px}
+:is(.v52-page) #legal-body .legal-index a{display:block;padding:5px 0;color:var(--c-text);text-decoration:none}
+:is(.v52-page) #legal-body .legal-index a:hover{color:var(--c-magenta-700);text-decoration:underline}
+@media (min-width:1024px){
+  :is(.v52-page) #legal-body:has(>.legal-index){max-width:none;display:grid;grid-template-columns:minmax(0,760px) minmax(0,280px);column-gap:var(--s-8);justify-content:space-between;align-items:start}
+  :is(.v52-page) #legal-body:has(>.legal-index)>*{grid-column:1}
+  :is(.v52-page) #legal-body>.legal-index{grid-column:2;grid-row:1 / span 60;align-self:start;position:sticky;top:calc(var(--header-h) + var(--s-5));margin:0;max-height:calc(100vh - var(--header-h) - var(--s-7));overflow-y:auto}
+}
 
 /* A closing panel placed inside the page container (About) is a boxed card, not a full-bleed band, and
    has no inner .container to supply the gutter: its text and buttons ran flush to the panel's edges on
@@ -560,32 +577,37 @@ img.motion-fallback{display:none}
    inside the page grid, white space before the footer; the heading (or the closing sentence, where
    there is no heading) and its text on the left, the actions on the right from 1024 px. */
 :is(.v52-page) section.final:has(>.container){background:none;padding:var(--s-6) 0 var(--s-8);text-align:left}
-:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))){display:grid;row-gap:var(--s-4);align-items:center;background-color:#141414;background-image:url("/media/brand/dark/wide/01-cta-footer-band.svg");background-size:cover;background-position:right center;color:#fff;border-radius:var(--r-card);padding:var(--s-7) var(--s-5);text-align:left}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form))){display:grid;row-gap:var(--s-4);align-items:center;background-color:#141414;background-image:url("/media/brand/dark/wide/01-cta-footer-band.svg");background-size:cover;background-position:right center;color:#fff;border-radius:var(--r-card);padding:var(--s-7) var(--s-5);text-align:left}
 :is(.v52-page) .container>section.final:not(:has(>.container)){margin-top:var(--s-6)}
-:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>*{margin:0;max-width:34em}
-:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>h2{font-size:var(--fs-title);line-height:var(--lh-title);letter-spacing:-.015em;color:#fff}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form)))>*{margin:0;max-width:34em}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form)))>h2{font-size:var(--fs-title);line-height:var(--lh-title);letter-spacing:-.015em;color:#fff}
 /* No heading: the closing sentence is the panel's title. */
-:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))):not(:has(>h2))>p:first-child{font-size:clamp(22px,1rem + .9vw,30px);line-height:1.3;font-weight:700;color:#fff}
-:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>p:not(:first-child){font-size:17px;line-height:28px;font-weight:300;color:#e4e4e2}
-:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>.note{font-size:15px;color:#cfcfcd}
-:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))) .ctas{justify-content:flex-start;margin:var(--s-2) 0 0}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form))):not(:has(>h2))>p:first-child{font-size:clamp(22px,1rem + .9vw,30px);line-height:1.3;font-weight:700;color:#fff}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form)))>p:not(:first-child){font-size:17px;line-height:28px;font-weight:300;color:#e4e4e2}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form)))>.note{font-size:15px;color:#cfcfcd}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form))) .ctas{justify-content:flex-start;margin:var(--s-2) 0 0}
 /* Long labels wrap inside the panel instead of widening a 320 px page; on phones the actions fill the row. */
-:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))) .ctas .btn{white-space:normal;max-width:100%;text-align:center}
-@media (max-width:1023px){:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))) .ctas{flex-direction:column;align-items:stretch}}
-:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))) .svc-contact a{color:#fff}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form))) .ctas .btn{white-space:normal;max-width:100%;text-align:center}
+@media (max-width:1023px){:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form))) .ctas{flex-direction:column;align-items:stretch}}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form))) .svc-contact a{color:#fff}
 /* Round 7: the closing email on 21 pages was plain text; it is a mailto link now (same words). */
-:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>.note a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>.note a:hover{text-decoration-color:var(--c-green)}
-:lang(zh-Hant) :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>h2,:lang(zh-Hans) :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>h2{letter-spacing:0}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form)))>.note a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+:is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form)))>.note a:hover{text-decoration-color:var(--c-green)}
+:lang(zh-Hant) :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form)))>h2,:lang(zh-Hans) :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form)))>h2{letter-spacing:0}
 @media (min-width:1024px){
-  :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container))){grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s-8);padding:var(--s-8)}
-  :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>*{grid-column:1}
-  :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)))>.ctas{grid-column:2;grid-row:1 / span 4;align-self:center;flex-direction:column;align-items:stretch;margin:0}
+  :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form))){grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s-8);padding:var(--s-8)}
+  :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form)))>*{grid-column:1}
+  :is(.v52-page) :is(section.final>.container, .container>section.final:not(:has(>.container)), div.lead:has(>a.btn):not(:has(form)))>.ctas{grid-column:2;grid-row:1 / span 4;align-self:center;flex-direction:column;align-items:stretch;margin:0}
   /* A panel holding only actions and a note (product pages) keeps them together on the left. */
   :is(.v52-page) section.final>.container:not(:has(>h2,>p:not(.note))){grid-template-columns:auto minmax(0,1fr)}
   :is(.v52-page) section.final>.container:not(:has(>h2,>p:not(.note)))>.ctas{grid-column:1;grid-row:1}
   :is(.v52-page) section.final>.container:not(:has(>h2,>p:not(.note)))>.note{grid-column:2;grid-row:1}
 }
+/* Round 8: Partners ended on its "Apply" box, the white outlined panel the lead forms sit in, holding only
+   an email button. A form-less .lead with a button is the page's closing panel, so it takes the same dark
+   panel (selector lists above); it drops the form panel's outline, and its button sits right from 1024 px. */
+:is(.v52-page) div.lead:has(>a.btn):not(:has(form)){border:0;margin-top:var(--s-8);max-width:none}
+@media (min-width:1024px){:is(.v52-page) div.lead:has(>a.btn):not(:has(form))>a.btn{grid-column:2;grid-row:1 / span 4;align-self:center}}
 /* Service detail pages: the same panel. */
 :is(.v52-page) #service-body>.service-cta{background-color:#141414;background-image:url("/media/brand/dark/wide/01-cta-footer-band.svg");background-size:cover;background-position:right center;border-radius:var(--r-card)}
 
