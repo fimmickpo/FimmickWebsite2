@@ -123,12 +123,14 @@ test("the closing panel's email is a link", async ({ page }) => {
 });
 
 // Round 8: Privacy's section index, built from its own headings (lib/v52/pages/section-index.ts).
+// zh-Hans shows the current English policy (as /zh-hans/data-deletion does), not the older content/legal.ts text.
 test("privacy lists its sections beside the text and each entry jumps to its heading", async ({ page }) => {
-  for (const locale of ["en", "zh-hant"]) {
+  for (const locale of ["en", "zh-hant", "zh-hans"]) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`/${locale}/privacy`);
     const index = page.locator("main #legal-body > nav.legal-index");
     await expect(index.locator("a"), locale).toHaveCount(14);
+    await expect(index.locator(".legal-index-label"), locale).toHaveText({ en: "On this page", "zh-hant": "本頁內容", "zh-hans": "本页内容" }[locale]!);
     const h2s = await page.locator("main #legal-body > h2").evaluateAll((hs) => hs.map((h) => `#${h.id}`));
     expect(await index.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href"))), locale).toEqual(h2s);
     // beside the text from 1024 px

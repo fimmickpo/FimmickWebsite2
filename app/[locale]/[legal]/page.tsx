@@ -2,7 +2,8 @@ import "@/app/styles/v52-pages.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
-import { locales, t, zh } from "@/lib/i18n";
+import { locales, t, zh, type Locale } from "@/lib/i18n";
+import { v52IdFor } from "@/lib/v52/routes";
 import { resolveLocale } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { policies } from "@/content/legal";
@@ -12,6 +13,10 @@ type Props = { params: Promise<{ locale: string; legal: string }> };
 
 /** Only the three preserved policy routes exist; anything else is a 404. */
 export const dynamicParams = false;
+
+/** The v5.2 policy body, or (zh-Hans terms and cookies, lib/v52/routes.ts) the older content/legal.ts text. */
+const usesV52 = (locale: Locale, id: string) => policies.some((x) => x.id === id) && v52IdFor(locale, `/${id}`) !== null;
+
 export function generateStaticParams() {
   return locales.flatMap((locale) => policies.map((p) => ({ locale, legal: p.id })));
 }
@@ -19,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const { legal } = await params;
-  if (locale !== "zh-hans" && policies.some((x) => x.id === legal)) return v52Metadata(locale, legal);
+  if (usesV52(locale, legal)) return v52Metadata(locale, legal);
   const p = policies.find((x) => x.id === legal);
   if (!p) return {};
   return pageMetadata({ locale, path: `/${p.id}`, title: t(p.title, locale), description: `${p.sections[0].body[0]} Last updated ${p.updated}.` });
@@ -28,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PolicyPage({ params }: Props) {
   const locale = await resolveLocale(params);
   const { legal } = await params;
-  if (locale !== "zh-hans" && policies.some((x) => x.id === legal)) return <V52Screen locale={locale} id={legal} />;
+  if (usesV52(locale, legal)) return <V52Screen locale={locale} id={legal} />;
   const p = policies.find((x) => x.id === legal);
   if (!p) notFound();
   const en = locale === "en";

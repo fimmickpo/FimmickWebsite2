@@ -20,8 +20,9 @@ const catalog = v52Catalog();
 const entries: [string, () => string][] = [];
 for (const id of Object.keys(catalog.pages)) {
   // zh-Hans routes render through V52Screen too (English content where there is no override), except the
-  // privacy, terms and cookies pages, which app/[locale]/[legal] renders from content/legal.ts.
-  const zhHans = Boolean(catalog.hans[id]) || !["privacy", "terms", "cookies"].includes(id);
+  // terms and cookies pages, which app/[locale]/[legal] renders from content/legal.ts (privacy joined the
+  // v5.2 route on 4 Dec 2026).
+  const zhHans = Boolean(catalog.hans[id]) || !["terms", "cookies"].includes(id);
   const locales: Locale[] = zhHans ? ["en", "zh-hant", "zh-hans"] : ["en", "zh-hant"];
   for (const locale of locales) entries.push([`page ${id} ${locale}`, () => publishedMain(locale, id)]);
 }
