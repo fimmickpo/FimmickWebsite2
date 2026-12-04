@@ -115,7 +115,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "SME fast track. Begin with AI SME Solution, a standalone simplified all-in-one acquisition workspace designed for lightweight onboarding, then add a single official product later if you need it. Heavy back-office AI Ops is not part of this starting workspace."
+                      "SME fast track. Begin with AI SME Solution, a standalone, single simplified acquisition workspace designed for lightweight onboarding, then add a single official product later if you need it. Heavy back-office AI Ops is not part of this starting workspace."
                     ]
                   },
                   {
@@ -794,7 +794,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "A standalone, all-in-one SME growth workspace bringing website, search readiness and content workflows together, with lightweight onboarding. It does not include heavy back-office AI Ops."
+                              "A standalone, single simplified SME growth workspace bringing website, search readiness and content workflows together, with lightweight onboarding. It does not include heavy back-office AI Ops."
                             ]
                           }
                         ]
