@@ -158,3 +158,17 @@ test("privacy lists its sections beside the text and each entry jumps to its hea
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
   }
 });
+
+// 4 Dec 2026: zh-Hans policies show the current English policy (as /zh-hans/data-deletion does), not the
+// older text in content/legal.ts (terms had 9 sections against 10; privacy had no section 7).
+test("zh-Hans policies show the current policy, styled like the other locales", async ({ page }) => {
+  for (const id of ["privacy", "terms", "cookies"]) {
+    await page.goto(`/en/${id}`);
+    const en = await page.locator("main #legal-body > h2, main #legal-body h2").allInnerTexts();
+    await page.goto(`/zh-hans/${id}`);
+    await expect(page.locator("html"), id).toHaveAttribute("lang", "zh-Hans");
+    expect(await page.locator("main #legal-body > h2, main #legal-body h2").allInnerTexts(), id).toEqual(en);
+    expect(await page.locator("main #legal-body").evaluate((b) => getComputedStyle(b).fontSize), id).toBe("16px");
+    await expect(page.locator("main .archive-banner"), id).toHaveCount(0);
+  }
+});
