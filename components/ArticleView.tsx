@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { href, formatDate, localeMeta, t, zh, type LegacyLocale, type Locale } from "@/lib/i18n";
-import { KNOWLEDGE_PAGE_SIZE, articleBody, articleBySlug, articleCanonical, articleListing, articleLocales, contentLang as langFor, isArchiveArticle, isSummaryFixed, knowledgeArticles } from "@/lib/resources";
+import { KNOWLEDGE_PAGE_SIZE, eventIsoDate, articleBody, articleBySlug, articleCanonical, articleListing, articleLocales, contentLang as langFor, isArchiveArticle, isSummaryFixed, knowledgeArticles } from "@/lib/resources";
 import { resolveLegacyHref } from "@/lib/redirects";
 import { canonicalOrigin } from "@/lib/env";
 import { localeUrl, organizationId } from "@/lib/seo";
@@ -11,6 +11,7 @@ import { workstreamById } from "@/content/transformation";
 import { paths } from "@/lib/routes";
 import { Crumbs, RichText } from "./ui";
 import { JsonLd } from "./JsonLd";
+import { articleEvent, eventNodeId } from "@/lib/event-links";
 
 /**
  * Paginated Knowledge Hub list. Page 1 is the hub itself and page n is the static path
@@ -112,6 +113,8 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
   const bodyLang = body.borrowed ? localeMeta[body.lang].htmlLang : contentLang;
   // The body is shown in another script or language than the page's (a Traditional body on a Simplified page).
   const otherScript = body.borrowed && body.lang !== locale;
+  // The past event this article writes up (same slug); its page is English only.
+  const event = articleEvent(slug);
   return (
     <>
       <JsonLd
@@ -127,6 +130,9 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
           author: { "@type": "Organization", name: meta.author || "FIMMICK" },
           publisher: { "@type": "Organization", "@id": organizationId, name: "FIMMICK", logo: { "@type": "ImageObject", url: `${canonicalOrigin}/brand/fimmick-logo.png` } },
           mainEntityOfPage: canonical,
+          isPartOf: { "@id": `${canonicalOrigin}/#website` },
+          ...(meta.section ? { articleSection: meta.section } : {}),
+          ...(event ? { about: { "@type": "Event", "@id": eventNodeId(event.id), name: event.title } } : {}),
         }}
       />
       {/* The article root carries the content language; the shell (crumbs) keeps the page’s. */}
@@ -200,6 +206,13 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
                   <li><Link href={href(shellLocale, "/resources")}>{en ? "Resource Centre" : hans ? zh("资源中心", locale) : zh("資源中心", locale)} →</Link></li>
                 </ul>
               </div>
+              {event ? (
+                <div className="io-card">
+                  <h2 style={{ fontSize: "1rem", marginBottom: 10 }}>{en ? "The event" : hans ? zh("相关活动", locale) : zh("相關活動", locale)}</h2>
+                  <p className="small muted" style={{ marginBottom: 6 }}>{formatDate(eventIsoDate(event.date), shellLocale)}</p>
+                  <Link className="small" href={href(shellLocale, `/events/${event.id}`)} lang="en">{event.title} →</Link>
+                </div>
+              ) : null}
               {others.length ? (
                 <div className="io-card">
                   <h2 style={{ fontSize: "1rem", marginBottom: 10 }}>{en ? "Also available in" : hans ? zh("其他语言", locale) : zh("其他語言", locale)}</h2>
