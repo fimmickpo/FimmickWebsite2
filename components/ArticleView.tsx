@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { href, formatDate, localeMeta, t, zh, type LegacyLocale, type Locale } from "@/lib/i18n";
-import { KNOWLEDGE_PAGE_SIZE, articleBySlug, articleListing, articleLocales, contentLang as langFor, getArticleBlocks, isArchiveArticle, knowledgeArticles, tidyArticleBlocks } from "@/lib/resources";
+import { KNOWLEDGE_PAGE_SIZE, articleBody, articleBySlug, articleCanonical, articleListing, articleLocales, contentLang as langFor, isArchiveArticle, isSummaryFixed, knowledgeArticles } from "@/lib/resources";
 import { resolveLegacyHref } from "@/lib/redirects";
 import { canonicalOrigin } from "@/lib/env";
 import { localeUrl, organizationId } from "@/lib/seo";
@@ -92,7 +92,8 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
   const found = articleSource(slug, locale);
   if (!found) return null;
   const { entry, source, meta, fallback } = found;
-  const blocks = tidyArticleBlocks((await getArticleBlocks(source, slug)) ?? [], slug, source);
+  const body = await articleBody(slug, source);
+  const blocks = body.blocks;
   const en = locale === "en";
   const hans = locale === "zh-hans";
   const archived = isArchiveArticle(entry.published);
@@ -100,10 +101,17 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
   const topic = resourceTopics.find((tp) => tp.id === entry.topic);
   const rel = topicRelations[entry.topic];
   const others = articleLocales(entry).filter((l) => l !== locale);
-  const canonical = localeUrl(fallback ? source : locale, `/knowledge-hub/${slug}`);
+  const canon = articleCanonical(entry, locale);
+  const canonical = localeUrl(canon.locale, `/knowledge-hub/${canon.slug}`);
   // Article dates are calendar days; schema.org wants a date-time, so they are pinned to Hong Kong time.
   const hk = (date: string) => (date.includes("T") ? date : `${date}T00:00:00+08:00`);
-  const contentLang = meta.contentLanguage === "en" ? "en" : localeMeta[meta.contentLanguage as LegacyLocale]?.htmlLang ?? "en";
+  const recordLang = meta.contentLanguage === "en" ? "en" : localeMeta[meta.contentLanguage as LegacyLocale]?.htmlLang ?? "en";
+  // A record that held no body of its own also misstates its language (a Chinese title tagged "en"), so
+  // its title is tagged by script and the borrowed body by the language it is written in.
+  const contentLang = body.borrowed ? (/[㐀-鿿]/.test(meta.title) ? localeMeta[source === "zh-hans" ? "zh-hans" : "zh-hant"].htmlLang : "en") : recordLang;
+  const bodyLang = body.borrowed ? localeMeta[body.lang].htmlLang : contentLang;
+  // The body is shown in another script or language than the page's (a Traditional body on a Simplified page).
+  const otherScript = body.borrowed && body.lang !== locale;
   return (
     <>
       <JsonLd
@@ -131,7 +139,7 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
             <div>
               {/* The archive note is for articles from before the relaunch; a recent article only
                   gets the banner when it is shown in another language. */}
-              {archived || (fallback && !en) ? (
+              {archived || ((fallback || otherScript) && !en) ? (
                 <div className="archive-banner" role="note">
                   {archived ? (
                     <>
@@ -145,11 +153,11 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
                       </span>
                     </>
                   ) : null}
-                  {fallback && !en ? <span>{hans ? zh("此文章没有简体中文版本，以下以原文显示。", locale) : zh("此文章沒有繁體中文版本，以下以原文（英文）顯示。", locale)}</span> : null}
+                  {(fallback || otherScript) && !en ? <span>{hans ? zh("此文章没有简体中文版本，以下以原文显示。", locale) : zh("此文章沒有繁體中文版本，以下以原文（英文）顯示。", locale)}</span> : null}
                 </div>
               ) : null}
               <h1 lang={contentLang} style={{ fontSize: "clamp(1.9rem, 1.4rem + 2vw, 3rem)", maxWidth: "24ch" }}>{meta.title}</h1>
-              {meta.summary ? <p className="lead" lang={contentLang} style={{ marginTop: 16 }}>{meta.summary}</p> : null}
+              {meta.summary ? <p className="lead" lang={isSummaryFixed(slug, source) && source !== "zh-hans" ? bodyLang : contentLang} style={{ marginTop: 16 }}>{meta.summary}</p> : null}
               <p className="meta-row">
                 <span>{en ? "Published" : hans ? zh("发布日期", locale) : zh("發布日期", locale)}: {formatDate(entry.published, locale)}</span>
                 {entry.modified && entry.modified !== entry.published ? <span>{en ? "Updated" : hans ? zh("更新日期", locale) : zh("更新日期", locale)}: {formatDate(entry.modified, locale)}</span> : null}
@@ -157,7 +165,7 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
                 <span>{meta.author}</span>
                 {meta.section ? <span className="chip">{meta.section}</span> : null}
               </p>
-              <div className="prose" lang={contentLang} style={{ marginTop: 32 }}>
+              <div className="prose" lang={bodyLang} style={{ marginTop: 32 }}>
                 {blocks.map((b, i) =>
                   b.t === "h" ? (
                     <h2 key={i}>{b.x}</h2>
