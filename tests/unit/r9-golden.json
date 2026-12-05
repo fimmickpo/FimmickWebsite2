@@ -162,9 +162,9 @@
   "page products/ai-creator-studio zh-hant": "181:f87d6271c361a3cd7e00c28fabc73d87",
   "page products/ai-creator-studio zh-hans": "181:001e270a257d8dbee99304dd27ccab8c",
   "chrome header en": "771:eb74d74b57907235b10a829ec834e869",
-  "chrome footer en": "120:b30f378aa500019f2a41ea6ef17f7c1b",
+  "chrome footer en": "154:b355283e6616370d0765465c864f06e5",
   "chrome header zh-hant": "771:e7a87ce21ba8ec97bd97721df8295e88",
-  "chrome footer zh-hant": "130:51d0c0b1e8f5a5008a3ef4ea9b1a08bf",
+  "chrome footer zh-hant": "164:25bb71ca815f771fab6d74245debf5d1",
   "chrome header zh-hans": "771:586875d03a2981aa5f0184054c725bea",
-  "chrome footer zh-hans": "130:76aeff3de5438ecf87bd5ec64dd4fe6f"
+  "chrome footer zh-hans": "164:92385054841ceed9784a2ed1357edd66"
 }

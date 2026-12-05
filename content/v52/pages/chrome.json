@@ -2212,6 +2212,88 @@
                         "c": [
                           {
                             "el": "a",
+                            "href": "/en/about",
+                            "c": [
+                              "Company"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/about/how-we-work",
+                                "c": [
+                                  "How we work"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/about/why-fimmick",
+                                "c": [
+                                  "Why FIMMICK"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/about/our-story",
+                                "c": [
+                                  "Our story"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/about/team",
+                                "c": [
+                                  "Leadership"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/cases#case-policy",
+                                "c": [
+                                  "Case policy"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
                             "href": "/en/about#group",
                             "c": [
                               "Group"
@@ -4627,6 +4709,88 @@
                         "c": [
                           {
                             "el": "a",
+                            "href": "/zh-hant/about",
+                            "c": [
+                              "公司"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/about/how-we-work",
+                                "c": [
+                                  "工作方式"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/about/why-fimmick",
+                                "c": [
+                                  "為何是 FIMMICK"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/about/our-story",
+                                "c": [
+                                  "我們的故事"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/about/team",
+                                "c": [
+                                  "領導團隊"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/cases#case-policy",
+                                "c": [
+                                  "案例原則"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
                             "href": "/zh-hant/about#group",
                             "c": [
                               "集團"
@@ -7026,6 +7190,88 @@
                                       "05 AI Transformation"
                                     ]
                                   }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/about",
+                            "c": [
+                              "公司"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/about/how-we-work",
+                                "c": [
+                                  "工作方式"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/about/why-fimmick",
+                                "c": [
+                                  "为何是 FIMMICK"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/about/our-story",
+                                "c": [
+                                  "我们的故事"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/about/team",
+                                "c": [
+                                  "领导团队"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/cases#case-policy",
+                                "c": [
+                                  "案例原则"
                                 ]
                               }
                             ]
