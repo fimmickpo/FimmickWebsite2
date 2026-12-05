@@ -1,5 +1,6 @@
 import { stripLocale, type Locale } from "@/lib/i18n";
-import { chromeAria, localeSwitchCodes, localeSwitchHref, localeSwitchLang, localeSwitchShort } from "@/lib/v52/locale-switch";
+import { chromeAria, localeSwitchCodes, localeSwitchLang, localeSwitchShort } from "@/lib/v52/locale-switch";
+import { localeSwitchTarget } from "@/lib/locale-switch-targets";
 import { chromeContent } from "@/lib/v52/pages/chrome";
 import { ContentTree } from "@/components/v52/pages/ContentTree";
 import { CookieSettingsLink } from "@/components/analytics/Gtm";
@@ -33,7 +34,7 @@ export function LocaleNav({ className, pathname }: { className: string; pathname
   return (
     <nav className={className} aria-label={chromeAria[current].language}>
       {localeSwitchCodes.map((code) => (
-        <a key={code} href={localeSwitchHref(pathname, code)} lang={localeSwitchLang[code]} hrefLang={localeSwitchLang[code]} aria-current={code === current ? "true" : undefined}>
+        <a key={code} href={localeSwitchTarget(pathname, code)} lang={localeSwitchLang[code]} hrefLang={localeSwitchLang[code]} aria-current={code === current ? "true" : undefined}>
           {localeSwitchShort[code]}
         </a>
       ))}
