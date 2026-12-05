@@ -1,5 +1,6 @@
 import articleIndexJson from "@/content/legacy/article-index.json";
 import eventsJson from "@/content/legacy/events.json";
+import summaryFixesJson from "@/content/legacy/summary-fixes.json";
 import { explainerVideo, guides, workshopResource } from "@/content/resources";
 import type { ResourceFormat, ResourceTopic } from "@/content/types";
 import { t, type LegacyLocale, type Locale } from "./i18n";
@@ -38,7 +39,36 @@ export type LegacyEvent = {
   sourceUrl: string;
 };
 
-export const articleIndex = articleIndexJson as ArticleIndexEntry[];
+/**
+ * Archive summaries corrected at load (Dec 2026); the stored index stays verbatim. The WordPress export
+ * gave four articles another article's summary (the Generative AI survey carried the GA4 article's) and
+ * six Chinese records the hub's generic tagline. Each fix is the opening paragraph of the body that page
+ * renders, so no new copy is written; a Simplified record whose page shows a Traditional body gets that
+ * paragraph through OpenCC (hk → cn), since zh-hans metadata must be Simplified (cp1-lib checkHansMetadata).
+ * tests/unit/kh-archive-fixes.test.ts checks both.
+ */
+const summaryFixes = summaryFixesJson as Record<string, Partial<Record<LegacyLocale, string>>>;
+/** Whether a record's summary was replaced by its body's opening paragraph (so it is in the body's language). */
+export const isSummaryFixed = (slug: string, locale: LegacyLocale) => Boolean(summaryFixes[slug]?.[locale]);
+export const articleIndex = (articleIndexJson as ArticleIndexEntry[]).map((entry) => {
+  const fixes = summaryFixes[entry.slug];
+  if (!fixes) return entry;
+  const locales = Object.fromEntries(Object.entries(entry.locales).map(([l, meta]) => [l, fixes[l as LegacyLocale] ? { ...meta, summary: fixes[l as LegacyLocale]! } : meta]));
+  return { ...entry, locales } as ArticleIndexEntry;
+});
+
+/**
+ * Archive duplicates (Dec 2026): the export kept five articles twice, the copy under a "-blog" or "-2"
+ * slug with the same title (or the same article in its other language). The copy stays reachable, names
+ * the original as canonical, and is left out of the sitemap.
+ */
+export const ARCHIVE_DUPLICATE_OF: Record<string, string> = {
+  "ai-free-poe-ai-chatbot-compare-article-blog": "ai-free-poe-ai-chatbot-compare-article",
+  "influencer-marketing-challenges-in-finding-kols-blog": "influencer-marketing-challenges-in-finding-kols",
+  "ai-market-insights-linkedin-ai-trend-blog": "ai-market-insights-linkedin-ai-trend",
+  "smb-what-is-tofu-mofu-bofu-sales-funnel-2": "smb-what-is-tofu-mofu-bofu-sales-funnel",
+  "2022-digital-marketing-trends-hong-kong-2": "2022-digital-marketing-trends-hong-kong",
+};
 export const legacyEvents = eventsJson as LegacyEvent[];
 
 /** The site relaunch: Knowledge Hub articles published before it carry the "Archive article" note. */
@@ -64,6 +94,18 @@ export function articleListing(entry: ArticleIndexEntry, locale: LegacyLocale) {
   const own = locale === "en" ? hasEnglish(entry) : Boolean(entry.locales[locale]);
   const source: LegacyLocale = own ? locale : hasEnglish(entry) ? "en" : entry.locales["zh-hant"] ? "zh-hant" : (Object.keys(entry.locales)[0] as LegacyLocale);
   return { source, meta: entry.locales[source]!, own };
+}
+
+/** Where an article page's canonical points: the page itself, or the original of an archive duplicate. */
+export function articleCanonical(entry: ArticleIndexEntry, locale: LegacyLocale): { locale: LegacyLocale; slug: string; duplicate: boolean } {
+  const originalSlug = ARCHIVE_DUPLICATE_OF[entry.slug];
+  const target = originalSlug ? articleBySlug(originalSlug) : undefined;
+  const page = target ?? entry;
+  // A zh-hans fallback page keeps its source URL as canonical: those pages are pinned by the CP1b gate
+  // (scripts/v52/cp1b-lib.mjs checkKhSourceProtection), and the source page names the original in turn.
+  if (target && locale === "zh-hans" && !entry.locales["zh-hans"]) return { locale: articleListing(entry, locale).source, slug: entry.slug, duplicate: false };
+  const { own, source } = articleListing(page, locale);
+  return { locale: own ? locale : source, slug: page.slug, duplicate: Boolean(target) };
 }
 
 /** The lang attribute for text written in `contentLanguage` on a `locale` page, or undefined when they match. */
@@ -250,3 +292,30 @@ export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyL
 
 export const articleBySlug = (slug: string) => articleIndex.find((a) => a.slug === slug);
 export const eventById = (id: string) => legacyEvents.find((e) => e.id === id);
+
+const BODY_ORDER: Record<LegacyLocale, LegacyLocale[]> = { en: ["en", "zh-hant", "zh-hans"], "zh-hant": ["zh-hant", "en", "zh-hans"], "zh-hans": ["zh-hans", "zh-hant", "en"] };
+const CJK = /[㐀-鿿]/;
+
+/**
+ * The body an article page renders (Dec 2026). In 111 archived articles the export put the Chinese body
+ * under the "en" record, and the zh-hant and zh-hans records hold only the "About FIMMICK" block that is
+ * omitted at render, so those pages showed a title and nothing else (and two English records are the
+ * other way round). A record whose body is empty after tidying borrows the article's first other stored
+ * body, same script first, then the original's when the article is an archive duplicate. The text stays
+ * verbatim; `lang` is the language it is written in, for the lang attribute.
+ */
+export async function articleBody(slug: string, source: LegacyLocale): Promise<{ blocks: ArticleBlock[]; from: LegacyLocale; borrowed: boolean; lang: LegacyLocale }> {
+  const own = tidyArticleBlocks((await getArticleBlocks(source, slug)) ?? [], slug, source);
+  if (own.length) return { blocks: own, from: source, borrowed: false, lang: source };
+  const original = ARCHIVE_DUPLICATE_OF[slug];
+  for (const s of original ? [slug, original] : [slug]) {
+    for (const l of BODY_ORDER[source]) {
+      if (s === slug && l === source) continue;
+      const blocks = tidyArticleBlocks((await getArticleBlocks(l, s)) ?? [], s, l);
+      if (!blocks.length) continue;
+      const text = blocks.map((b) => (b.t === "ul" ? b.items.join(" ") : b.t === "rel" ? b.title : b.x)).join(" ");
+      return { blocks, from: l, borrowed: true, lang: l === "zh-hans" ? "zh-hans" : CJK.test(text) ? "zh-hant" : "en" };
+    }
+  }
+  return { blocks: own, from: source, borrowed: false, lang: source };
+}

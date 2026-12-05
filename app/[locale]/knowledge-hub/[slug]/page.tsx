@@ -3,8 +3,8 @@ import "@/app/styles/article.css";
 import { notFound } from "next/navigation";
 import { resolveLocale, type SlugParams } from "@/lib/page";
 import { applyKhHansPins } from "@/lib/kh-hans-meta";
-import { pageMetadata } from "@/lib/seo";
-import { articleIndex, articleLocales, hasEnglish } from "@/lib/resources";
+import { localeUrl, pageMetadata } from "@/lib/seo";
+import { articleCanonical, articleIndex, articleLocales, hasEnglish } from "@/lib/resources";
 import { ArticleView, articleSource } from "@/components/ArticleView";
 
 /**
@@ -40,8 +40,11 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
     publishedTime: entry.published,
     modifiedTime: entry.modified,
   });
-  if (locale === "zh-hans" && fallback) return applyKhHansPins(`/zh-hans/knowledge-hub/${entry.slug}`, meta, base);
-  return base;
+  const meta2 = locale === "zh-hans" && fallback ? applyKhHansPins(`/zh-hans/knowledge-hub/${entry.slug}`, meta, base) : base;
+  // An archive duplicate points at its original and carries no hreflang set of its own (lib/resources.ts).
+  const canon = articleCanonical(entry, locale);
+  if (!canon.duplicate) return meta2;
+  return { ...meta2, alternates: { canonical: localeUrl(canon.locale, `/knowledge-hub/${canon.slug}`) } };
 }
 
 export default async function ArticlePage({ params }: SlugParams) {
