@@ -9,6 +9,7 @@
 import type { Locale } from "@/lib/i18n";
 import { localeMeta } from "@/lib/i18n";
 import { localeUrl, organizationId } from "@/lib/seo";
+import { canonicalOrigin } from "@/lib/env";
 
 const decode = (text: string) =>
   text
@@ -97,5 +98,44 @@ export function softwareApplicationJsonLd(locale: Locale, id: string, path: stri
     url: localeUrl(locale, path),
     provider: { "@id": organizationId },
     inLanguage: localeMeta[locale].htmlLang,
+  };
+}
+
+/** Hub pages that list a section's pages. */
+const HUBS = new Set(["products", "services", "solutions", "cases"]);
+/** Pages described by a Service node, the home page (FAQPage), About (company pages) and the legal pages carry no page node here. */
+const PAGE_NODE_SKIP = new Set(["home", "about", "privacy", "terms", "cookies", "data-deletion"]);
+
+const pageName = (title: string) =>
+  title
+    .replace(/\s*[|｜—–-]\s*FIMMICK\s*$/, "")
+    .replace(/\s*[|｜]\s*(Case|案例)\s*$/, "")
+    .split(/\s+—\s+|——/)[0]
+    .trim();
+
+/**
+ * The page itself, for catalog pages that are not a Service: ContactPage for contact, CollectionPage
+ * with an ItemList of its pages for a hub, WebPage otherwise (cases, partners, seminars). Name and
+ * description are the page's published title and meta description; a hub lists only pages the
+ * catalog publishes, under their own titles.
+ */
+export function webPageJsonLd(locale: Locale, id: string, path: string, title: string, description: string, children: { name: string; path: string }[] = []) {
+  if (isServicePage(id) || PAGE_NODE_SKIP.has(id)) return null;
+  const url = localeUrl(locale, path);
+  const hub = HUBS.has(id);
+  return {
+    "@context": "https://schema.org",
+    "@type": id === "contact" ? "ContactPage" : hub ? "CollectionPage" : "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: pageName(title),
+    description,
+    inLanguage: localeMeta[locale].htmlLang,
+    isPartOf: { "@id": `${canonicalOrigin}/#website` },
+    publisher: { "@id": organizationId },
+    ...(id === "contact" ? { about: { "@id": organizationId } } : {}),
+    ...(hub && children.length
+      ? { mainEntity: { "@type": "ItemList", itemListElement: children.map((child, index) => ({ "@type": "ListItem", position: index + 1, name: pageName(child.name), url: localeUrl(locale, child.path) })) } }
+      : {}),
   };
 }

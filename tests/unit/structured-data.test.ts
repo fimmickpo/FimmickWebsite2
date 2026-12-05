@@ -43,3 +43,29 @@ describe("Organization", () => {
     expect(org.logo).toEqual({ "@type": "ImageObject", url: "https://www.fimmick.com/logo.png" });
   });
 });
+
+describe("Page nodes for catalog pages that are not a Service", () => {
+  it("types contact, hubs and other pages, and skips Service, home, About and legal pages", async () => {
+    const { webPageJsonLd } = await import("@/lib/v52/structured-data");
+    const node = (id: string) => webPageJsonLd("en", id, `/${id}`, "Title — subtitle | FIMMICK", "Description.");
+    expect(node("contact")?.["@type"]).toBe("ContactPage");
+    expect(node("cases")?.["@type"]).toBe("CollectionPage");
+    expect(node("cases/b2b-exporter")?.["@type"]).toBe("WebPage");
+    expect(node("seminars")?.name).toBe("Title");
+    for (const id of ["products/geo", "services/seo-aeo", "solutions/property", "ai-transformation", "scan", "home", "about", "privacy", "terms", "cookies", "data-deletion"]) expect(node(id), id).toBeNull();
+  });
+
+  it("lists a hub's catalog pages under their published names, with no price, rating or client", async () => {
+    const { webPageJsonLd } = await import("@/lib/v52/structured-data");
+    const { v52Catalog, v52MetaDoc, v52Route } = await import("@/lib/v52/catalog");
+    const children = Object.keys(v52Catalog().pages)
+      .filter((id) => id.startsWith("products/"))
+      .map((id) => ({ name: v52MetaDoc("en", id).title, path: v52Route(id) }));
+    const hub = webPageJsonLd("en", "products", "/products", v52MetaDoc("en", "products").title, v52MetaDoc("en", "products").description, children)!;
+    const items = (hub.mainEntity as { itemListElement: { name: string; url: string }[] }).itemListElement;
+    expect(items).toHaveLength(12);
+    expect(items.map((item) => item.name)).toContain("AI Creator Studio");
+    expect(items.every((item) => item.url.startsWith("https://www.fimmick.com/en/products/"))).toBe(true);
+    expect(JSON.stringify(hub)).not.toMatch(/offers|price|aggregateRating|review/i);
+  });
+});
