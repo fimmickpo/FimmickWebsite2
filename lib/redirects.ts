@@ -7,6 +7,8 @@
  * links, and `docs/redesign/route-migration.csv` is generated from them.
  * Paths are locale-neutral; they apply under `/en`, `/zh-hant` and `/zh-hans`.
  */
+import articleIndex from "../content/legacy/article-index.json";
+
 export type LegacyMove = {
   from: string;
   to: string;
@@ -62,6 +64,13 @@ export const localeMoves: LegacyMove[] = [
   },
 ];
 
+/** Knowledge Hub articles with no genuinely English record, as next.config.ts's Chinese-article redirects. */
+const noEnglishArticles = new Set(
+  (articleIndex as { slug: string; locales: { en?: { contentLanguage?: string }; "zh-hant"?: unknown } }[])
+    .filter((a) => a.locales["zh-hant"] && a.locales.en?.contentLanguage !== "en")
+    .map((a) => a.slug),
+);
+
 /** Resolve a locale-neutral path through the move table (single hop, no chains). */
 export function resolveMove(path: string): string {
   const clean = path.replace(/\/+$/, "") || "/";
@@ -91,6 +100,10 @@ export function resolveLegacyHref(raw: string, locale: string): string {
     rest = localeMatch[2] || "/";
   }
   const moved = resolveMove(rest);
+  // A Chinese-only Knowledge Hub article has no /en page (its /en URL answers 308 to zh-hant), so an
+  // English article links straight to the Traditional Chinese page.
+  const article = moved.match(/^\/knowledge-hub\/([^/]+)$/);
+  if (target === "en" && article && noEnglishArticles.has(decodeURIComponent(article[1]))) target = "zh-hant";
   const suffix = moved === "/" ? "" : moved;
   return `/${target}${suffix}${hash ? `#${hash}` : ""}`;
 }

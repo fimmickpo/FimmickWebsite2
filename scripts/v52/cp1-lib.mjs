@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as OpenCC from "opencc-js";
+import { switchHref } from "./locale-html-artifacts.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const repoRoot = path.resolve(here, "..", "..");
@@ -137,7 +138,9 @@ export function sameRouteTargets(route) {
   const rest = locale ? route.slice(locale.length + 1) : "";
   return LOCALES.map((code) => ({
     code,
-    href: `/${code}${rest}`,
+    // Same route, except EN on a Chinese-only Knowledge Hub article, which goes to the English hub
+    // (its /en URL only redirects back to zh-hant; decided 5 Dec 2026).
+    href: switchHref(code, rest || "/"),
     lang: LINK_LANG[code],
     text: LINK_TEXT[code],
   }));
@@ -181,7 +184,7 @@ export function localeNavFailures(html, routeLabel, expected) {
   return failures;
 }
 
-/** Desktop nav.lang and mobile nav.mm-lang, each with EN / 繁 / 简 same-route links. */
+/** Desktop nav.lang and mobile nav.mm-lang, each with EN / 繁 / 简 same-route links (sameRouteTargets has the one exception). */
 export function checkRouteLocaleNav(html, route) {
   const failures = [];
   const locale = localeOf(route);
