@@ -39,8 +39,8 @@ function noEnglish(slug) {
   return noEnglishArticles.has(slug);
 }
 
-/** The language link for one locale: the same page, except the exception above. */
-function switchHref(code, rest) {
+/** The language link for one locale: the same page, except the exception above. Shared with the CP1 nav gate. */
+export function switchHref(code, rest) {
   const article = rest.match(/^\/knowledge-hub\/([^/]+)$/);
   if (code === "en" && article && noEnglish(decodeURIComponent(article[1]))) return "/en/knowledge-hub";
   return `/${code}${rest === "/" ? "" : rest}`;
@@ -383,7 +383,7 @@ export function resolveHtmlArtifacts(cwd) {
 
 export function expectedHrefs(pathname) {
   const rest = pathname.split("/").filter(Boolean).slice(1).join("/");
-  return LOCALES.map((code) => `/${code}${rest ? `/${rest}` : ""}`);
+  return LOCALES.map((code) => switchHref(code, `/${rest}`));
 }
 
 export function navBlock(html, className) {

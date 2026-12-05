@@ -30,3 +30,22 @@ describe("links to Chinese-only Knowledge Hub articles skip the /en redirect", (
     expect(localeSwitchTarget("/zh-hant/products/geo", "en")).toBe("/en/products/geo");
   });
 });
+
+describe("the CP1 nav gate and the post-build stamp expect the same header links", () => {
+  it("EN goes to the English hub on a Chinese-only article, and stays on the page elsewhere", async () => {
+    // @ts-expect-error untyped build script
+    const { sameRouteTargets } = await import("../../scripts/v52/cp1-lib.mjs");
+    // @ts-expect-error untyped build script
+    const { expectedHrefs } = await import("../../scripts/v52/locale-html-artifacts.mjs");
+    const slug = chineseOnly[0];
+    const zh = `/zh-hant/knowledge-hub/${slug}`;
+    const gate = (route: string) => (sameRouteTargets(route) as { href: string }[]).map((t) => t.href);
+    expect(gate(zh)).toEqual(["/en/knowledge-hub", zh, `/zh-hans/knowledge-hub/${slug}`]);
+    expect(expectedHrefs(zh)).toEqual(gate(zh));
+    for (const route of [`/zh-hant/knowledge-hub/${english[0]}`, "/zh-hant/products/geo", "/en", "/zh-hans/knowledge-hub"]) {
+      expect(expectedHrefs(route)).toEqual(gate(route));
+      expect(gate(route)[0]).toBe(localeSwitchTarget(route, "en"));
+    }
+    expect(gate("/en")).toEqual(["/en", "/zh-hant", "/zh-hans"]);
+  });
+});
