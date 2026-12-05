@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { href, formatDate, zh } from "@/lib/i18n";
+import { href, formatDate, localeMeta, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
 import { localeUrl, organizationId, pageMetadata } from "@/lib/seo";
 import { eventById, eventIsoDate, eventTimes, legacyEvents } from "@/lib/resources";
+import { eventArticle, eventNeighbours } from "@/lib/event-links";
 import { Crumbs } from "@/components/ui";
 import { EnquirySection } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
@@ -57,6 +58,8 @@ export default async function EventPage({ params }: SlugParams) {
   if (!e) notFound();
   const en = locale === "en";
   const iso = eventIsoDate(e.date);
+  const article = eventArticle(e.id, locale);
+  const { newer, earlier } = eventNeighbours(e.id);
   return (
     <>
       <JsonLd
@@ -99,7 +102,33 @@ export default async function EventPage({ params }: SlugParams) {
                 {e.venue ? <div><dt>{en ? "Venue" : zh("地點", locale)}</dt><dd className="small">{e.venue}</dd></div> : null}
                 <div><dt>{en ? "Status" : zh("狀態", locale)}</dt><dd>{en ? `Past · ${formatDate(iso, "en")}` : zh(`已舉行·${formatDate(iso, "zh-hant")}`, locale)}</dd></div>
               </dl>
-              <Link className="text-link" href={href(locale, "/events")}>← {en ? "All events" : zh("全部活動", locale)}</Link>
+              {article ? (
+                <p style={{ marginTop: 20 }}>
+                  <Link className="text-link" href={article.path} hrefLang={article.locale === locale ? undefined : localeMeta[article.locale].hreflang}>
+                    {en ? `Read the article about this event${article.locale === "en" ? "" : " (in Chinese)"}` : zh("閱讀這場活動的文章", locale)} →
+                  </Link>
+                </p>
+              ) : null}
+              <nav aria-label={en ? "More events" : zh("更多活動", locale)} style={{ marginTop: 20 }}>
+                <h2 style={{ fontSize: "1rem", marginBottom: 10 }}>{en ? "More events" : zh("更多活動", locale)}</h2>
+                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 10 }}>
+                  {newer ? (
+                    <li>
+                      <span className="small">{en ? "Newer" : zh("較新", locale)}</span>{" "}
+                      <Link className="text-link" href={href(locale, `/events/${newer.id}`)} lang="en">{newer.title}</Link>
+                    </li>
+                  ) : null}
+                  {earlier ? (
+                    <li>
+                      <span className="small">{en ? "Earlier" : zh("較早", locale)}</span>{" "}
+                      <Link className="text-link" href={href(locale, `/events/${earlier.id}`)} lang="en">{earlier.title}</Link>
+                    </li>
+                  ) : null}
+                  <li>
+                    <Link className="text-link" href={href(locale, "/events")}>← {en ? "All events" : zh("全部活動", locale)}</Link>
+                  </li>
+                </ul>
+              </nav>
             </aside>
           </div>
         </div>
