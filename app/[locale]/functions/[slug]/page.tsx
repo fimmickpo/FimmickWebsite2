@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { href, t, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import type { EnquiryContext } from "@/lib/intent";
 import { businessFunctions, type BusinessFunction } from "@/content/functions";
@@ -43,6 +44,7 @@ export default async function FunctionPage({ params }: SlugParams) {
   const ws = f.workstream ? workstreamById(f.workstream) : undefined;
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: paths.function(f.id), title: zh(`${t(f.name, locale)} — ${locale === "en" ? "AI workflows" : "AI 流程"}`, locale), description: t(f.summary, locale) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: hubLabel, path: "/functions" }, { label: t(f.name, locale) }]}

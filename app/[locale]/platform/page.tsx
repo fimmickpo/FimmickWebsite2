@@ -2,9 +2,10 @@
 import "@/app/styles/diagrams.css";
 import "@/app/styles/examples.css";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { href, t, zh, type L } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { solutions } from "@/content/solutions";
 import { productById, promotedProductIds } from "@/content/products";
@@ -46,6 +47,7 @@ export default async function PlatformPage({ params }: LocaleParams) {
   return (
     <Shell locale={locale} pathname={localePath(locale, "platform")}>
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: "/platform", title: t(copy.title, locale), description: t(copy.lead, locale) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "Platform" : zh("平台", locale) }]}

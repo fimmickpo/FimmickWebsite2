@@ -1,11 +1,12 @@
 // Route sheets (8.2.3), first so they keep their place before component sheets.
 import "@/app/styles/diagrams.css";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { href, t, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { industries } from "@/content/industries";
 import { isPromotedProduct, productById } from "@/content/products";
@@ -39,6 +40,7 @@ export default async function IndustryPage({ params }: SlugParams) {
   const evidence = casesFor({ industry: i.id }, 3);
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: paths.industry(i.id), title: t(i.seoTitle ?? i.name, locale), description: t(i.seoDescription ?? i.problem, locale) })} />
       <PageHero
         locale={locale}
         photo={industryPhotos[i.id]}

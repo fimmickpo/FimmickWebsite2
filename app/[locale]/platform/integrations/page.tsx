@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { integrationNotes, integrationTypes, governanceBoundary } from "@/content/platform";
 import { ui } from "@/content/ui";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
@@ -25,6 +26,7 @@ export default async function IntegrationsPage({ params }: LocaleParams) {
   const en = locale === "en";
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: "/platform/integrations", title: t(copy.title, locale), description: t(copy.lead, locale) })} />
       <PageHero locale={locale} crumbs={[{ label: en ? "Platform" : zh("平台", locale), path: "/platform" }, { label: t(copy.title, locale) }]} eyebrow={en ? "Platform" : zh("平台", locale)} title={t(copy.headline, locale)} accent={t(copy.accent, locale)} lead={t(copy.lead, locale)} actions={<LinkButton to={href(locale, "/contact?intent=deployment")} variant="accent">{en ? "Discuss a connection" : zh("討論系統串接", locale)}</LinkButton>} />
       <section className="section">
         <div className="container">
