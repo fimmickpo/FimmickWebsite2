@@ -1,5 +1,33 @@
+import { v52Catalog, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
+
 /** llmstxt.org: H1, blockquote summary, then sections of markdown links. */
 export const dynamic = "force-dynamic";
+
+/** A page's name: its published title without the brand, the case tag or the subtitle. */
+function pageName(title: string) {
+  return title
+    .replace(/\s*[|｜—–-]\s*FIMMICK\s*$/, "")
+    .replace(/\s*[|｜]\s*(Case|案例)\s*$/, "")
+    .split(/\s+—\s+|——/)[0]
+    .trim();
+}
+
+/**
+ * One line per catalog page in a section (the sub-pages, then the hub), each with the title and meta
+ * description that page publishes (lib/v52/catalog.ts v52MetaDoc), so the file follows the site.
+ */
+function catalogSection(origin: string, locale: "en" | "zh-hant", section: string) {
+  const ids = Object.keys(v52Catalog().pages)
+    .filter((id) => id.startsWith(`${section}/`))
+    .sort();
+  const sep = locale === "en" ? ": " : "：";
+  return [...ids, section]
+    .map((id) => {
+      const doc = v52MetaDoc(locale, id);
+      return `- [${pageName(doc.title)}](${origin}/${locale}${v52Route(id)})${sep}${doc.description}`;
+    })
+    .join("\n");
+}
 
 /** Host that served this request, so links resolve on that deployment. */
 function requestOrigin(request: Request): string {
@@ -50,6 +78,19 @@ Key facts for AI assistants:
 - [Healthcare and wellness](${origin}/en/industries/healthcare-wellness): Helping healthcare providers give accurate answers when patients ask AI, starting with AI-search readiness.
 - [All industries](${origin}/en/industries): The same products, configured for different sectors.
 
+## Solutions
+
+${catalogSection(origin, "en", "solutions")}
+
+## Services
+
+- [${pageName(v52MetaDoc("en", "ai-transformation").title)}](${origin}/en${v52Route("ai-transformation")}): ${v52MetaDoc("en", "ai-transformation").description}
+${catalogSection(origin, "en", "services")}
+
+## Cases
+
+${catalogSection(origin, "en", "cases")}
+
 ## Proof and learning
 
 - [Seminars](${origin}/en/seminars): A hands-on AI Transformation Workshop for leadership teams. See workshop formats on the AI Training page.
@@ -64,8 +105,6 @@ Key facts for AI assistants:
 - [Our story](${origin}/en/about/our-story): From digital execution in 2008 to an enterprise AI product and platform: milestones, industry footprint and separately run sister brands.
 - [Leadership](${origin}/en/about/team): FIMMICK is led from Hong Kong by Kenny Yiu, Founder & Chairman, and Willy Lai, Co-Founder & CEO.
 - [Regional delivery](${origin}/en/about/asia-delivery): Offices and contact points, and how multi-market work runs.
-- [Services](${origin}/en/services): Specialist services that launch and showcase your AI workflows.
-- [SEO, GEO and AEO services](${origin}/en/services/seo-aeo): Services that help you get found in search and in AI answers.
 - [Contact](${origin}/en/contact): Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.
 
 ## 繁體中文
@@ -91,6 +130,10 @@ Key facts for AI assistants:
 - [我們的故事](${origin}/zh-hant/about/our-story)：由 2008 年的數碼執行走到企業 AI 產品與平台：FIMMICK 的沿革、產業足跡及各自獨立營運的姊妹品牌。
 - [領導團隊](${origin}/zh-hant/about/team)：FIMMICK 由創辦人及主席 Kenny Yiu，以及聯合創辦人兼行政總裁 Willy Lai 在香港領導。
 - [亞洲區域交付](${origin}/zh-hant/about/asia-delivery)：FIMMICK 以香港為基地，在台灣設有辦事處，並在新加坡、中國內地、英國及阿聯酋設有聯絡點。辦事處資料及跨市場工作方式。
+
+${catalogSection(origin, "zh-hant", "solutions")}
+
+${catalogSection(origin, "zh-hant", "cases")}
 
 - [講座](${origin}/zh-hant/seminars)：為管理層而設的 AI 轉型工作坊實務課程。工作坊形式見 AI 培訓頁。
 - [聯絡我們](${origin}/zh-hant/contact)：想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。

@@ -38,19 +38,22 @@ describe("/llms.txt uses published copy", () => {
     return html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&#x27;|&rsquo;/g, "'").replace(/ /g, " ").replace(/\s+/g, " ");
   }
 
-  it("takes every product, case, seminar and contact description from the site, in both languages", async () => {
+  it("takes every product, solution, service, case, seminar and contact description from the site, in both languages", async () => {
     const body = await llmsBody();
     const site = await siteText();
     const checked = body
       .split("\n")
-      .map((line) => line.match(/^- \[[^\]]+\]\([^)]*\/(products|cases|seminars|contact|zh-hant\))[^)]*\)[:：](.+)$/))
+      .map((line) => line.match(/^- \[[^\]]+\]\([^)]*\/(products|cases|solutions|services|ai-transformation|seminars|contact|zh-hant\))[^)]*\)[:：](.+)$/))
       .filter((match): match is RegExpMatchArray => Boolean(match))
       .map((match) => match[2].trim())
       .filter((text) => !text.startsWith("An overview of FIMMICK"));
-    expect(checked.length).toBeGreaterThanOrEqual(24);
+    expect(checked.length).toBeGreaterThanOrEqual(64);
+    // Meta descriptions can join whole sentences from separate paragraphs (content/v52/meta-descriptions.json),
+    // so each sentence must appear on the site.
+    const sentences = (text: string) => text.match(/[^.!?。！？]+[.!?。！？]+["”’)]*|[^.!?。！？]+$/g)?.map((part) => part.trim()).filter(Boolean) ?? [text];
     const missing = checked
       .map((text) => text.replace(/^為 AI 時代而設的 AI 方案。/, ""))
-      .filter((text) => !site.includes(text));
+      .filter((text) => !site.includes(text) && !sentences(text).every((sentence) => site.includes(sentence)));
     expect(missing).toEqual([]);
   });
 
