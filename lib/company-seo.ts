@@ -33,3 +33,21 @@ export function visibleFaqJsonLd(locale: Locale, path: string, items: { question
     mainEntity: items.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
   };
 }
+
+/** The leaders shown on Leadership: name, role, bio and LinkedIn, all as the page shows them. */
+export function leadersJsonLd(locale: Locale, path: string, people: { name: string; jobTitle: string; description: string; linkedin?: string }[]) {
+  const url = localeUrl(locale, path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": people.map((person) => ({
+      "@type": "Person",
+      "@id": `${url}#${person.name.toLowerCase().replace(/\s+/g, "-")}`,
+      name: person.name,
+      jobTitle: person.jobTitle,
+      description: person.description,
+      worksFor: { "@id": organizationId },
+      ...(person.linkedin ? { sameAs: [person.linkedin] } : {}),
+      mainEntityOfPage: { "@id": `${url}#webpage` },
+    })),
+  };
+}
