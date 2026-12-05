@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   const slug = (await params).slug as AboutPage;
   const meta = ABOUT_META[`/about/${slug}`];
   if (!meta) return {};
-  return pageMetadata({ locale, path: `/about/${slug}`, title: t(meta.title, locale), description: t(meta.description, locale) });
+  return pageMetadata({ locale, path: `/about/${slug}`, title: t(meta.title, locale), description: t(meta.description, locale), generatedImage: true });
 }
 
 export default async function AboutSubPage({ params }: SlugParams) {
