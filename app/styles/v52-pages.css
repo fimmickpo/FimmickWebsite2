@@ -390,7 +390,7 @@ img.motion-fallback{display:none}
 :is(.v52-page) #legal-body{overflow-wrap:anywhere}
 :is(.v52-page) #legal-body section{padding:0;margin:0}
 :is(:lang(zh-Hant-HK), :lang(zh-Hans)) :is(.v52-page) #legal-body :is(h1,h2){letter-spacing:0}
-/* Round 8: the Privacy and Terms section index (components/v52/pages/SectionIndex.tsx), built from its headings. On
+/* Round 8: the Privacy, Terms and Cookies section index (components/v52/pages/SectionIndex.tsx), built from its headings. On
    phones it sits before the first section; from 1024 px the body becomes two columns and the index stays
    beside the text while it scrolls. Its row span (60) must exceed the body's child count
    (tests/e2e/system.spec.ts checks it). */
@@ -403,9 +403,11 @@ img.motion-fallback{display:none}
 :is(.v52-page) #legal-body .legal-index a{display:block;padding:5px 0;color:var(--c-text);text-decoration:none}
 :is(.v52-page) #legal-body .legal-index a:hover{color:var(--c-magenta-700);text-decoration:underline}
 @media (min-width:1024px){
-  :is(.v52-page) #legal-body:has(>.legal-index){max-width:none;display:grid;grid-template-columns:minmax(0,760px) minmax(0,280px);column-gap:var(--s-8);justify-content:space-between;align-items:start}
-  :is(.v52-page) #legal-body:has(>.legal-index)>*{grid-column:1}
-  :is(.v52-page) #legal-body>.legal-index{grid-column:2;grid-row:1 / span 60;align-self:start;position:sticky;top:calc(var(--header-h) + var(--s-5));margin:0;max-height:calc(100vh - var(--header-h) - var(--s-7));overflow-y:auto}
+  /* The grid is the element that holds the index: the body itself, or (cookies) a container inside it. */
+  :is(.v52-page) #legal-body:has(.legal-index){max-width:none}
+  :is(.v52-page) :is(#legal-body:has(>.legal-index), #legal-body :has(>.legal-index)){display:grid;grid-template-columns:minmax(0,760px) minmax(0,280px);column-gap:var(--s-8);justify-content:space-between;align-items:start}
+  :is(.v52-page) :is(#legal-body:has(>.legal-index), #legal-body :has(>.legal-index))>*{grid-column:1}
+  :is(.v52-page) #legal-body .legal-index{grid-column:2;grid-row:1 / span 60;align-self:start;position:sticky;top:calc(var(--header-h) + var(--s-5));margin:0;max-height:calc(100vh - var(--header-h) - var(--s-7));overflow-y:auto}
 }
 
 /* A closing panel placed inside the page container (About) is a boxed card, not a full-bleed band, and

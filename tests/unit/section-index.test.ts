@@ -34,6 +34,17 @@ describe("policy section index", () => {
     expect(body.length).toBeLessThan(60);
   });
 
+  it("finds the Cookies headings inside their nested container, and puts the index beside them", () => {
+    const { tree, entries } = withSectionIndex(legal.cookies.en);
+    expect(entries.map((e) => e.id)).toEqual(["s1", "s2", "s3", "s4", "s5", "s6"]);
+    expect(withSectionIndex(legal.cookies["zh-hant"]).entries.map((e) => e.id)).toEqual(entries.map((e) => e.id));
+    // article > div > section > div > div holds the headings; the slot sits right before the first one
+    const holder = (((tree[0] as { c: { c: { c: { c: { c: TreeNode[] }[] }[] }[] }[] }).c[0].c[0].c[2].c[0].c[0]) as unknown as { c: TreeNode[] }).c;
+    expect(holder[0]).toEqual({ slot: SECTION_INDEX_SLOT });
+    expect(holder[1]).toMatchObject({ el: "h2", id: "s1" });
+    expect(holder.length).toBeLessThan(60);
+  });
+
   it("puts the index right before the first section and leaves the source tree and its copy untouched", () => {
     const before = JSON.stringify(legal.privacy.en);
     const { tree } = withSectionIndex(legal.privacy.en);

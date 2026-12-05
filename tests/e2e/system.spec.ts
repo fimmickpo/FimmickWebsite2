@@ -122,24 +122,25 @@ test("the closing panel's email is a link", async ({ page }) => {
   }
 });
 
-// Round 8: the Privacy and Terms section index, built from their own headings (lib/v52/pages/section-index.ts).
+// Round 8: the Privacy, Terms and Cookies section index, built from their own headings (lib/v52/pages/section-index.ts).
 // zh-Hans shows the current English policy (as /zh-hans/data-deletion does), not the older content/legal.ts text.
 const INDEXED = [
   { id: "privacy", count: 14, far: "s7-6", mid: "s4" },
   { id: "terms", count: 10, far: "s8", mid: "s3" },
+  { id: "cookies", count: 6, far: "s4", mid: "s2" },
 ];
 for (const { id, count, far, mid } of INDEXED) test(`${id} lists its sections beside the text and each entry jumps to its heading`, async ({ page }) => {
   for (const locale of ["en", "zh-hant", "zh-hans"]) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`/${locale}/${id}`);
-    const index = page.locator("main #legal-body > nav.legal-index");
+    const index = page.locator("main #legal-body nav.legal-index");
     await expect(index.locator("a"), locale).toHaveCount(count);
     await expect(index.locator(".legal-index-label"), locale).toHaveText({ en: "On this page", "zh-hant": "本頁內容", "zh-hans": "本页内容" }[locale]!);
-    const h2s = await page.locator("main #legal-body > h2").evaluateAll((hs) => hs.map((h) => `#${h.id}`));
+    const h2s = await page.locator("main #legal-body h2").evaluateAll((hs) => hs.map((h) => `#${h.id}`));
     expect(await index.locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href"))), locale).toEqual(h2s);
     // beside the text from 1024 px
     const nav = (await index.boundingBox())!;
-    const text = (await page.locator("main #legal-body > h2").first().boundingBox())!;
+    const text = (await page.locator("main #legal-body h2").first().boundingBox())!;
     expect(nav.x, `${locale}: index right of the text`).toBeGreaterThanOrEqual(text.x + text.width);
     // an entry far down the page lands its heading below the header
     await index.locator(`a[href='#${far}']`).click();
@@ -157,7 +158,7 @@ for (const { id, count, far, mid } of INDEXED) test(`${id} lists its sections be
     // phones: the index comes before the first section, inside the page width
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/${locale}/${id}`);
-    const order = await page.locator("main #legal-body").evaluate((b) => [...b.children].map((c) => c.tagName));
+    const order = await page.locator("main #legal-body nav.legal-index").evaluate((n) => [...n.parentElement!.children].map((c) => c.tagName));
     expect(order.indexOf("NAV"), locale).toBe(order.indexOf("H2") - 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
   }
