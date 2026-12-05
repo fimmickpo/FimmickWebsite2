@@ -4,11 +4,11 @@ import { notFound } from "next/navigation";
 import { t, type Locale } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
-import { aboutPages, type AboutPage } from "@/content/company";
+import { aboutPages, leaders, type AboutPage } from "@/content/company";
 import { ABOUT_META } from "@/content/company-meta";
 import { concerns } from "@/content/credential";
 import { JsonLd } from "@/components/JsonLd";
-import { aboutPageJsonLd, visibleFaqJsonLd } from "@/lib/company-seo";
+import { aboutPageJsonLd, leadersJsonLd, visibleFaqJsonLd } from "@/lib/company-seo";
 import { HowWeWork, Leadership, OurStory, RegionalDelivery, WhyFimmick } from "@/components/company/AboutPages";
 
 export const dynamicParams = false;
@@ -52,6 +52,7 @@ export default async function AboutSubPage({ params }: SlugParams) {
     <div className="co-page">
       <JsonLd data={aboutPageJsonLd(locale, path, t(meta.title, locale), t(meta.description, locale))} />
       {faq ? <JsonLd data={faq} /> : null}
+      {slug === "team" ? <JsonLd data={leadersJsonLd(locale, path, leaders.map((l) => ({ name: l.name, jobTitle: t(l.role, locale), description: t(l.bio, locale), linkedin: l.linkedin })))} /> : null}
       <Body locale={locale} />
     </div>
   );
