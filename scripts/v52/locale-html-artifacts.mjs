@@ -7,6 +7,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 export const CHECKED_PAGES = [
   ["en.html", "/en"],
@@ -24,6 +25,26 @@ export const CHECKED_PAGES = [
 ];
 
 const LOCALES = ["en", "zh-hant", "zh-hans"];
+
+/**
+ * Knowledge Hub articles with no genuinely English record. Their /en URL answers 308 back to zh-hant, so the
+ * English language link goes to the English Knowledge Hub instead (lib/locale-switch-targets.ts).
+ */
+let noEnglishArticles;
+function noEnglish(slug) {
+  if (!noEnglishArticles) {
+    const index = JSON.parse(fs.readFileSync(fileURLToPath(new URL("../../content/legacy/article-index.json", import.meta.url)), "utf8"));
+    noEnglishArticles = new Set(index.filter((a) => a.locales?.en?.contentLanguage !== "en").map((a) => a.slug));
+  }
+  return noEnglishArticles.has(slug);
+}
+
+/** The language link for one locale: the same page, except the exception above. */
+function switchHref(code, rest) {
+  const article = rest.match(/^\/knowledge-hub\/([^/]+)$/);
+  if (code === "en" && article && noEnglish(decodeURIComponent(article[1]))) return "/en/knowledge-hub";
+  return `/${code}${rest === "/" ? "" : rest}`;
+}
 const ERROR_PATHS = new Set(["/_not-found", "/_global-error", "/404", "/500", "/_error"]);
 
 export class ArtifactError extends Error {
@@ -393,7 +414,7 @@ export function generatedNav(className, pathname) {
   const locale = LOCALES.includes(parts[0]) ? parts[0] : "en";
   const rest = `/${parts.slice(1).join("/")}`;
   const links = LOCALES.map((code) => {
-    const href = `/${code}${rest === "/" ? "" : rest}`;
+    const href = switchHref(code, rest);
     const current = code === locale ? ' aria-current="true"' : "";
     return `<a href="${href}" lang="${lang[code]}" hreflang="${lang[code]}"${current}>${short[code]}</a>`;
   }).join("");
