@@ -19,12 +19,6 @@ export function ChromeBehavior() {
     const suffix = () => `${safeQueryForLocaleSwitch(window.location.search)}${window.location.hash}`;
     const pathFor = (code: string) => {
       if (rest === "/") return `/${code}`;
-      // A Knowledge Hub article with no English version lists no English alternate; its /en URL only
-      // redirects back, so the English link goes to the English Knowledge Hub (as localeSwitchTarget does).
-      if (code === "en" && /^\/knowledge-hub\/[^/]+$/.test(rest)) {
-        const alternates = [...document.querySelectorAll<HTMLLinkElement>('head link[rel="alternate"][hreflang]')].map((l) => l.hreflang);
-        if (alternates.length && !alternates.includes("en")) return "/en/knowledge-hub";
-      }
       const encoded = rest
         .split("/")
         .map((piece) => (piece ? encodePathSegment(piece) : piece))
