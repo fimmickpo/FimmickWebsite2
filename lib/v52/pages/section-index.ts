@@ -1,13 +1,13 @@
 /**
- * Section index for long policy pages (design round 8, Privacy). Built at render from the headings the
+ * Section index for long policy pages (design round 8: Privacy, then Terms). Built at render from the headings the
  * page already has, so content/v52/pages/legal.json and its copy are untouched: each h2 of the legal body
  * gets an anchor id from its number ("7.6 How to request deletion" → "s7-6", the same in every locale),
  * and a slot before the first h2 holds the index (components/v52/pages/SectionIndex.tsx).
  */
 import type { TreeElementNode, TreeNode } from "@/lib/v52/pages/tree";
 
-/** Pages that render the index. */
-export const SECTION_INDEX_PAGES = new Set(["privacy"]);
+/** Pages that render the index (terms added 5 Dec 2026). */
+export const SECTION_INDEX_PAGES = new Set(["privacy", "terms"]);
 
 export const SECTION_INDEX_SLOT = "section-index";
 

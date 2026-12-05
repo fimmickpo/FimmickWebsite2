@@ -24,6 +24,16 @@ describe("policy section index", () => {
     expect(en.entries[0]).toEqual({ id: "s1", text: "1. Information We Collect", sub: false });
   });
 
+  it("lists the ten Terms headings, with matching anchors in English and Traditional Chinese", () => {
+    const en = withSectionIndex(legal.terms.en);
+    const zh = withSectionIndex(legal.terms["zh-hant"]);
+    expect(en.entries.map((e) => e.id)).toEqual(["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"]);
+    expect(zh.entries.map((e) => e.id)).toEqual(en.entries.map((e) => e.id));
+    expect(en.entries.every((e) => !e.sub)).toBe(true);
+    const body = (withSectionIndex(legal.terms.en).tree[0] as { c: { c: TreeNode[] }[] }).c[0].c;
+    expect(body.length).toBeLessThan(60);
+  });
+
   it("puts the index right before the first section and leaves the source tree and its copy untouched", () => {
     const before = JSON.stringify(legal.privacy.en);
     const { tree } = withSectionIndex(legal.privacy.en);

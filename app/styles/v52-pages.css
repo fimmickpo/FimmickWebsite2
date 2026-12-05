@@ -390,7 +390,7 @@ img.motion-fallback{display:none}
 :is(.v52-page) #legal-body{overflow-wrap:anywhere}
 :is(.v52-page) #legal-body section{padding:0;margin:0}
 :is(:lang(zh-Hant-HK), :lang(zh-Hans)) :is(.v52-page) #legal-body :is(h1,h2){letter-spacing:0}
-/* Round 8: Privacy's section index (components/v52/pages/SectionIndex.tsx), built from its headings. On
+/* Round 8: the Privacy and Terms section index (components/v52/pages/SectionIndex.tsx), built from its headings. On
    phones it sits before the first section; from 1024 px the body becomes two columns and the index stays
    beside the text while it scrolls. Its row span (60) must exceed the body's child count
    (tests/e2e/system.spec.ts checks it). */
