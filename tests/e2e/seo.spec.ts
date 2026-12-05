@@ -23,11 +23,17 @@ test.describe("8.1.1 Chinese articles", () => {
 
   test("its zh-hant page is a real page: Chinese lang, its own canonical, no 'shown in English' note", async ({ page }) => {
     // One of the 33 Chinese articles that had no zh-hant record before.
-    await page.goto("/zh-hant/knowledge-hub/influencer-marketing-challenges-in-finding-kols-blog");
+    await page.goto("/zh-hant/knowledge-hub/ai-how-to-use-ai-to-improve-ads-design-blog");
     await expect(page.locator("article").first()).toHaveAttribute("lang", "zh-Hant-HK");
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/zh-hant\/knowledge-hub\/influencer-marketing-challenges-in-finding-kols-blog$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/zh-hant\/knowledge-hub\/ai-how-to-use-ai-to-improve-ads-design-blog$/);
     await expect(page.locator("main")).not.toContainText("以原文（英文）顯示");
     expect(await page.locator('link[rel="alternate"][hreflang="en"]').count()).toBe(0);
+  });
+
+  test("an archive duplicate names its original as canonical (lib/resources.ts ARCHIVE_DUPLICATE_OF)", async ({ page }) => {
+    await page.goto("/zh-hant/knowledge-hub/influencer-marketing-challenges-in-finding-kols-blog");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/zh-hant\/knowledge-hub\/influencer-marketing-challenges-in-finding-kols$/);
+    expect(await page.locator('link[rel="alternate"][hreflang]').count()).toBe(0);
   });
 });
 
