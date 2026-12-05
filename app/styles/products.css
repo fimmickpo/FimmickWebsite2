@@ -130,3 +130,10 @@
 .v52-products .prod-group .pcard::after{content:"\2192";align-self:flex-end;margin-top:var(--s-2);font-size:20px;line-height:1;color:var(--c-muted);transition:transform .2s ease,color .2s ease}
 .v52-products .prod-group .pcard:hover::after{transform:translateX(4px);color:var(--c-magenta-700)}
 @media (prefers-reduced-motion:reduce){.v52-products .prod-group .pcard,.v52-products .prod-group .pcard::after{transition:none}}
+/* Where it fits (ProductContextSection): links the site already makes to this product, by kind. */
+.v52-product #p-context .ctx-grid{display:grid;gap:var(--s-6)}
+@media (min-width:768px){.v52-product #p-context .ctx-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.v52-product #p-context h3{margin:0 0 var(--s-3);font-size:17px;line-height:1.4;font-weight:800;color:var(--c-title)}
+.v52-product #p-context ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-2)}
+.v52-product #p-context a{font-size:16px;line-height:1.5;color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-underline-offset:3px}
+.v52-product #p-context a:hover{text-decoration-thickness:2px}
