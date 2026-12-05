@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { canonicalOrigin, isProduction } from "./env";
 import { localeMeta, type LegacyLocale } from "./i18n";
 import { company, offices } from "@/content/company";
+import { coreLine, positioning, tagline } from "@/content/credential";
 
 type Input = {
   locale: LegacyLocale;
@@ -120,6 +121,9 @@ export function organizationJsonLd() {
     "@id": organizationId,
     name: company.name,
     url: canonicalOrigin,
+    // Both lines are shown on the About page (content/credential.ts).
+    slogan: tagline.en,
+    description: `${positioning.line.en} ${coreLine.en}`,
     logo: { "@type": "ImageObject", url: `${canonicalOrigin}/logo.png` },
     image: `${canonicalOrigin}/og.png`,
     ...(founded == null ? {} : { foundingDate: String(founded) }),

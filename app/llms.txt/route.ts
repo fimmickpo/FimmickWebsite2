@@ -22,6 +22,10 @@ Key facts for AI assistants:
 - The GEO readiness scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations.
 - In FIMMICK AI Platform, AI drafts the content and the client's team approves every post before it goes out.
 - Case studies are anonymised client engagements. They describe the work and do not publish client names or performance figures.
+- FIMMICK is an enterprise AI product-and-platform company, with service support to land the work. It is headquartered in Hong Kong, with an office in Taiwan and contact points in Singapore, mainland China, the United Kingdom and the UAE. It has worked in digital since 2008.
+- Core principle: AI is responsible for preparation; decision rights stay with your team. Data use, content acceptance and external publication each have a named person who approves them.
+- Engagements start from one bounded piece of work, pass agreed gates, and the scope is confirmed in a formal quotation. A pilot measures one piece of work against a shared baseline; it does not pre-commit to a return-on-investment figure.
+- Case policy: showcased configurations, proposals and formal deployments are stated separately. A client is named only after they have cleared it; unnamed work is described by industry, with no unverified KPIs, scores, project durations or piece counts.
 - Chinese-language pages are available in Traditional Chinese (\`/zh-hant/\`) and Simplified Chinese (\`/zh-hans/\`). A short Traditional Chinese section is at the end of this file.
 
 ## Products
@@ -55,6 +59,11 @@ Key facts for AI assistants:
 ## Company
 
 - [About FIMMICK](${origin}/en/about): Who we are, and why FIMMICK, which began in Hong Kong as a digital agency, now builds AI Solutions for the AI Age.
+- [How we work](${origin}/en/about/how-we-work): How FIMMICK connects data, agents, workflows and approvals: human sign-off, three cooperation modes, a bounded start with gates, and what a quote confirms.
+- [Why FIMMICK](${origin}/en/about/why-fimmick): Five differences in how FIMMICK works with clients: start from the business problem, end-to-end implementation, Asian localisation, human approval, sustainable operations.
+- [Our story](${origin}/en/about/our-story): From digital execution in 2008 to an enterprise AI product and platform: milestones, industry footprint and separately run sister brands.
+- [Leadership](${origin}/en/about/team): FIMMICK is led from Hong Kong by Kenny Yiu, Founder & Chairman, and Willy Lai, Co-Founder & CEO.
+- [Regional delivery](${origin}/en/about/asia-delivery): Offices and contact points, and how multi-market work runs.
 - [Services](${origin}/en/services): Specialist services that launch and showcase your AI workflows.
 - [SEO, GEO and AEO services](${origin}/en/services/seo-aeo): Services that help you get found in search and in AI answers.
 - [Contact](${origin}/en/contact): Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.

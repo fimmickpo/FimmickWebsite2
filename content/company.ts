@@ -64,10 +64,10 @@ export const leaders: { name: string; role: L; bio: L; linkedin?: string }[] = [
   },
   {
     name: "Willy Lai",
-    role: { en: "Co-Founder & CEO", zh: "聯合創辦人及行政總裁" },
+    role: { en: "Co-Founder & CEO", zh: "聯合創辦人兼行政總裁" },
     bio: {
       en: "Willy Lai is FIMMICK’s Co-Founder and CEO, with a background in information technology and digital marketing. He leads FIMMICK’s shift to an AI-native platform and solutions company, leads Kinnso, and serves as Vice Chairman of the Innovation & Creative Industries Council at the Federation of Hong Kong Industries.",
-      zh: "Willy Lai 為 FIMMICK 聯合創辦人及行政總裁，具資訊科技及數碼營銷背景。他帶領 FIMMICK 轉型為以 AI 為本的平台及解決方案公司，同時領導 Kinnso，並出任香港工業總會創新及創意產業委員會副主席。",
+      zh: "Willy Lai 為 FIMMICK 聯合創辦人兼行政總裁，具資訊科技及數碼營銷背景。他帶領 FIMMICK 轉型為以 AI 為本的平台及解決方案公司，同時領導 Kinnso，並出任香港工業總會創新及創意產業委員會副主席。",
     },
     linkedin: "https://www.linkedin.com/in/laichiwilly/",
   },
