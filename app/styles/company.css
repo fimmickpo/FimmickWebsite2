@@ -336,7 +336,22 @@
 .co-page .co-office__contact { margin: 0; font-size: var(--fs-small); }
 .co-page .co-office a { color: var(--magenta-700); }
 
+/* ---------- single-sheet sections: heading beside content from 1100px ---------- */
+.co-page .co-section.prod-sec { padding: var(--section) 0; border-bottom: 0; }
+.co-page .co-section--side .co-head.sec-head { max-width: none; }
+@media (min-width: 1100px) {
+  .co-page .co-section--side > .container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(48px, 6vw, 104px); align-items: start; }
+  .co-page .co-section--side .co-head.sec-head { margin: 0; position: sticky; top: calc(var(--header-h, 72px) + 32px); }
+}
+.co-page .co-side__body .co-split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+
 /* ---------- leaders ---------- */
+.co-page .co-leaders-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.co-page .co-leaders__photo { margin: 0; }
+.co-page .co-leaders__photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+.co-page .co-leaders-wrap .co-leaders { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) { .co-page .co-leaders__photo { position: sticky; top: calc(var(--header-h, 72px) + 32px); } }
+@media (max-width: 820px) { .co-page .co-leaders-wrap { grid-template-columns: minmax(0, 1fr); } }
 .co-page .co-leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
 .co-page .co-leader { padding: clamp(28px, 4vw, 44px); border-radius: var(--radius-lg); background: var(--surface); }
 .co-page .co-leader__initials {
@@ -361,8 +376,14 @@
 .co-page .co-next__list a:hover .co-next__arrow { transform: translateX(3px); }
 
 /* ---------- closer ---------- */
-.co-page .co-closer { position: relative; overflow: hidden; padding: clamp(64px, 9vw, 128px) 0; background: var(--title); color: var(--footer-text); isolation: isolate; }
-.co-page .co-closer::before {
+/* The site's closing panel (tests/e2e/system.spec.ts): inside the page grid, 16px corners, white space before the footer. */
+.co-page section.co-closer { padding: clamp(48px, 6vw, 96px) var(--gutter); background: none; }
+.co-page section.co-closer > .container {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(44px, 6vw, 88px) clamp(28px, 5vw, 72px);
+  border-radius: 16px; background: var(--title); color: var(--footer-text);
+}
+.co-page .co-closer > .container::before {
   content: ""; position: absolute; z-index: -1; left: -8%; bottom: -60%; width: 46vw; aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--magenta) 50%, transparent), transparent 66%);
 }

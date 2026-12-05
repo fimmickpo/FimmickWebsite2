@@ -27,6 +27,7 @@ import {
 import { leaders, offices, deliverySteps } from "@/content/company";
 import { members } from "@/content/ecosystem";
 import { paths } from "@/lib/routes";
+import { Photo } from "@/components/media/Photo";
 import { AboutNext, CoSection, CompanyCloser, CompanyHero, CoreLine, NumberedCards, StepFlow } from "./Company";
 
 const T = (value: L, locale: Locale) => t(value, locale);
@@ -121,13 +122,14 @@ export function AboutOverview({ locale }: { locale: Locale }) {
         crumbs={[{ label: about(locale) }]}
         eyebrow={en ? "About FIMMICK" : zh("關於 FIMMICK", locale)}
         title={T(tagline, locale)}
+        accent={T({ en: "for the AI Age", zh: "AI 時代" }, locale)}
         lead={T(positioning.line, locale)}
         current="/about"
       >
         <CoreLine locale={locale} tone="dark" />
       </CompanyHero>
 
-      <CoSection id="positioning" index={1} eyebrow={en ? "Who we are" : zh("我們是誰", locale)} title={T(positioning.title, locale)}>
+      <CoSection id="positioning" index={1} eyebrow={en ? "Who we are" : zh("我們是誰", locale)} title={T(positioning.title, locale)} side>
         <div className="co-pair">
           {positioning.items.map((item) => (
             <article key={item.label.en} className="co-pair__item">
@@ -177,7 +179,7 @@ export function AboutOverview({ locale }: { locale: Locale }) {
         <Industries locale={locale} />
       </CoSection>
 
-      <CoSection id="team" index={7} eyebrow={en ? "Team" : zh("團隊", locale)} title={en ? "Headquartered in Hong Kong" : zh("總部設於香港", locale)} tone="surface">
+      <CoSection id="team" index={7} eyebrow={en ? "Team" : zh("團隊", locale)} title={en ? "Headquartered in Hong Kong" : zh("總部設於香港", locale)} tone="surface" side>
         <div className="co-split">
           <p className="co-prose">
             {en
@@ -195,7 +197,7 @@ export function AboutOverview({ locale }: { locale: Locale }) {
         </div>
       </CoSection>
 
-      <CoSection id="group" index={8} eyebrow={en ? "Group" : zh("集團", locale)} title={en ? "Sister brands, run separately" : zh("姊妹品牌，各自獨立營運", locale)}>
+      <CoSection id="group" index={8} eyebrow={en ? "Group" : zh("集團", locale)} title={en ? "Sister brands, run separately" : zh("姊妹品牌，各自獨立營運", locale)} side>
         <Group locale={locale} />
       </CoSection>
 
@@ -218,6 +220,7 @@ export function HowWeWork({ locale }: { locale: Locale }) {
         crumbs={[{ label: about(locale), path: "/about" }, { label: en ? "How we work" : zh("工作方式", locale) }]}
         eyebrow={en ? "How we work" : zh("工作方式", locale)}
         title={en ? "Data, agents, workflows and approvals — starting with one process." : zh("把數據、Agent、工作流與審批整合，由一個流程開始。", locale)}
+        accent={T({ en: "one process", zh: "一個流程" }, locale)}
         lead={T(problem.lead, locale)}
         current={current}
       >
@@ -408,6 +411,7 @@ export function WhyFimmick({ locale }: { locale: Locale }) {
         crumbs={[{ label: about(locale), path: "/about" }, { label: T(why.title, locale) }]}
         eyebrow={T(why.title, locale)}
         title={T(why.lead, locale)}
+        accent={T({ en: "core differences", zh: "核心差異" }, locale)}
         lead={T(claim, locale)}
         current={current}
       >
@@ -476,6 +480,7 @@ export function OurStory({ locale }: { locale: Locale }) {
         crumbs={[{ label: about(locale), path: "/about" }, { label: en ? "Our story" : zh("我們的故事", locale) }]}
         eyebrow={en ? "Our story" : zh("我們的故事", locale)}
         title={T(history.lead, locale)}
+        accent={T({ en: "an enterprise AI product and platform", zh: "企業 AI 產品與平台" }, locale)}
         lead={T(history.note, locale)}
         current={current}
       />
@@ -531,6 +536,7 @@ export function RegionalDelivery({ locale }: { locale: Locale }) {
         crumbs={[{ label: about(locale), path: "/about" }, { label: en ? "Regional delivery" : zh("區域交付", locale) }]}
         eyebrow={en ? "Regional delivery" : zh("區域交付", locale)}
         title={T(asia.title, locale)}
+        accent={T({ en: "In-Asia delivery", zh: "亞洲在地交付" }, locale)}
         lead={en ? "FIMMICK works from Hong Kong with an office in Taiwan and contact points in Singapore, Mainland China, the United Kingdom and the UAE." : zh("FIMMICK 以香港為基地，在台灣設有辦事處，並在新加坡、中國內地、英國及阿聯酋設有聯絡點。", locale)}
         current={current}
       />
@@ -597,10 +603,13 @@ export function Leadership({ locale }: { locale: Locale }) {
         crumbs={[{ label: about(locale), path: "/about" }, { label: en ? "Leadership" : zh("領導團隊", locale) }]}
         eyebrow={en ? "Leadership" : zh("領導團隊", locale)}
         title={en ? "Led from Hong Kong by the people who built it." : zh("在香港，由創辦 FIMMICK 的人領導。", locale)}
+        accent={T({ en: "the people who built it", zh: "創辦 FIMMICK 的人" }, locale)}
         lead={en ? "FIMMICK is led from Hong Kong by its founder and chairman and its co-founder and CEO." : zh("FIMMICK 由創辦人及主席，以及聯合創辦人兼行政總裁在香港領導。", locale)}
         current={current}
       />
       <CoSection id="leaders" index={1} eyebrow={en ? "Leadership" : zh("領導團隊", locale)} title={en ? "Founder and co-founder" : zh("創辦人及聯合創辦人", locale)}>
+        <div className="co-leaders-wrap">
+        <Photo id="workshop-wall" locale={locale} crop="portrait" sizes="(min-width: 1100px) 34vw, 92vw" className="co-leaders__photo" />
         <ul className="co-leaders">
           {leaders.map((l) => (
             <li key={l.name} className="co-leader">
@@ -623,6 +632,7 @@ export function Leadership({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        </div>
       </CoSection>
       <AboutNext locale={locale} current={current} />
       <CompanyCloser locale={locale} />

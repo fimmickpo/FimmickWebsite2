@@ -4,6 +4,7 @@ import { href, t, zh, type L, type Locale } from "@/lib/i18n";
 import { Crumbs } from "@/components/ui";
 import { BOOKING_LABEL } from "@/lib/v52/booking";
 import { contactLine, coreLine, tagline } from "@/content/credential";
+import { AccentText } from "@/components/motion/Headline";
 
 /**
  * Company pages (About and its sub-pages, the case-use policy): one editorial system.
@@ -44,6 +45,7 @@ export function CompanyHero({
   crumbs,
   eyebrow,
   title,
+  accent,
   lead,
   current,
   children,
@@ -51,7 +53,9 @@ export function CompanyHero({
   locale: Locale;
   crumbs: { label: string; path?: string }[];
   eyebrow: string;
-  title: ReactNode;
+  title: string;
+  /** The phrase inside the title set in the accent (colour in English, emphasis dots in Chinese). */
+  accent: string;
   lead?: ReactNode;
   current?: string;
   children?: ReactNode;
@@ -63,7 +67,9 @@ export function CompanyHero({
         <div className="co-hero__grid">
           <div className="co-hero__main">
             <p className="co-eyebrow">{eyebrow}</p>
-            <h1 className="co-hero__title">{title}</h1>
+            <h1 className="co-hero__title">
+              <AccentText text={title} accent={accent} />
+            </h1>
             {lead ? <p className="co-hero__lead">{lead}</p> : null}
           </div>
           {children ? <div className="co-hero__aside">{children}</div> : null}
@@ -82,6 +88,7 @@ export function CoSection({
   title,
   lead,
   tone = "light",
+  side = false,
   children,
 }: {
   id?: string;
@@ -90,13 +97,13 @@ export function CoSection({
   title: string;
   lead?: string;
   tone?: "light" | "surface" | "dark";
+  /** Set the heading beside its content from 1100px (single-sheet sections). */
+  side?: boolean;
   children: ReactNode;
 }) {
   const headingId = id ? `${id}-title` : undefined;
-  return (
-    <section id={id} className={`co-section co-section--${tone}`} aria-labelledby={headingId}>
-      <div className="container">
-        <header className="co-head">
+  const head = (
+        <header className={side ? "co-head sec-head" : "co-head"}>
           {index != null || eyebrow ? (
             <p className="co-eyebrow">
               {index != null ? <span className="co-index">{pad(index)}</span> : null}
@@ -108,7 +115,12 @@ export function CoSection({
           </h2>
           {lead ? <p className="co-lead">{lead}</p> : null}
         </header>
-        {children}
+  );
+  return (
+    <section id={id} className={`co-section co-section--${tone}${side ? " prod-sec co-section--side" : ""}`} aria-labelledby={headingId}>
+      <div className="container">
+        {head}
+        {side ? <div className="co-side__body">{children}</div> : children}
       </div>
     </section>
   );
@@ -169,7 +181,7 @@ export function CoreLine({ locale, tone = "light" }: { locale: Locale; tone?: "l
 export function CompanyCloser({ locale, title, body }: { locale: Locale; title?: string; body?: string }) {
   const en = locale === "en";
   return (
-    <section className="co-closer" aria-labelledby="co-closer-title">
+    <section className="final co-closer" aria-labelledby="co-closer-title">
       <div className="container co-closer__grid">
         <div>
           <p className="co-eyebrow">FIMMICK</p>
