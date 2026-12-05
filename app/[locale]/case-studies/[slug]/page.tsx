@@ -1,11 +1,12 @@
 // Route sheets (8.2.3), first so they keep their place before component sheets.
 import "@/app/styles/diagrams.css";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { href, t, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { cases, caseKindLabel } from "@/content/cases";
 import { industryById } from "@/content/industries";
@@ -41,6 +42,7 @@ export default async function CasePage({ params }: SlugParams) {
   const contact = paths.contact({ intent: c.kind === "internal-application" ? "transformation" : "general", case: c.slug });
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: paths.case(c.slug), title: t(c.seoTitle ?? c.title, locale), description: t(c.seoDescription ?? c.problem, locale) })} />
       <PageHero
         locale={locale}
         photo={casePhotos[c.slug]}

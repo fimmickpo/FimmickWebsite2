@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { businessFunctions } from "@/content/functions";
 import { ui } from "@/content/ui";
@@ -29,6 +30,7 @@ export default async function FunctionsHub({ params }: LocaleParams) {
   return (
     <Shell locale={locale} pathname={localePath(locale, "functions")}>
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: "/functions", title: t(copy.title, locale), description: t(copy.lead, locale), type: "CollectionPage", items: businessFunctions.map((f) => ({ name: t(f.name, locale), path: paths.function(f.id) })) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "Platform" : zh("平台", locale), path: "/platform" }, { label: t(copy.title, locale) }]}
