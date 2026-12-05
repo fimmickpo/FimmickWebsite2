@@ -20,6 +20,9 @@ import { ScanLeadForm } from "@/components/v52/forms/ScanLeadForm";
 import { BookingForm } from "@/components/v52/forms/BookingForm";
 import { SectionIndex } from "@/components/v52/pages/SectionIndex";
 import { SECTION_INDEX_PAGES, SECTION_INDEX_SLOT, withSectionIndex } from "@/lib/v52/pages/section-index";
+import { solutionRelated } from "@/lib/v52/related-links";
+import { RelatedLinks } from "@/components/v52/pages/RelatedLinks";
+import type { TreeNode as Node } from "@/lib/v52/pages/tree";
 
 /** The content tree of a v5.2 page (null for the fixed-schema families: services and cases). */
 export function v52PageTree(id: string, locale: Locale): TreeNode[] | null {
@@ -56,7 +59,7 @@ const productPreviews = () => Object.fromEntries(THUMB_PRODUCTS.map((slug) => [`
 
 function V52Body({ id, content: from, locale }: { id: string; content: Locale; locale: Locale }) {
   const service = serviceDetail(id, from);
-  if (service) return <div><ServiceDetail content={service} locale={locale} /></div>;
+  if (service) return <div><ServiceDetail id={id} content={service} locale={locale} /></div>;
   const caseStudy = caseDetail(id, from);
   if (caseStudy) return <div><CaseDetail content={caseStudy} locale={locale} /></div>;
   const product = productDetail(id, from);
@@ -70,7 +73,24 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
     const { tree: indexed, entries } = withSectionIndex(legal);
     return <div><ContentTree content={indexed} locale={locale} slots={{ [SECTION_INDEX_SLOT]: <SectionIndex entries={entries} locale={locale} /> }} /></div>;
   }
-  const tree = solutionDetail(id, from) ?? legal ?? hubDetail(id, from);
+  const solution = solutionDetail(id, from);
+  if (solution) {
+    // Before the closing call to action: the products the site already connects to this solution
+    // (lib/v52/related-links.ts). The typed content is unchanged.
+    const related = solutionRelated(id.slice("solutions/".length), locale);
+    const final = solution.findIndex((node) => typeof node === "object" && "el" in node && node.el === "section" && (node as { cls?: string }).cls === "final");
+    const at = final < 0 ? solution.length : final;
+    const withRelated: Node[] = related.length ? [...solution.slice(0, at), { slot: "solution-related" }, ...solution.slice(at)] : solution;
+    const relatedSection = (
+      <section className="sec solution-related">
+        <div className="container">
+          <RelatedLinks groups={related} heading={{ en: "Related", zh: "相關內容" }} locale={locale} />
+        </div>
+      </section>
+    );
+    return <div><ContentTree content={withRelated} locale={locale} slots={{ ...photoSlots(locale, id), "solution-related": relatedSection }} /></div>;
+  }
+  const tree = legal ?? hubDetail(id, from);
   if (tree) return <div className={id === "products" ? "v52-products" : undefined}><ContentTree content={tree} locale={locale} slots={{ ...photoSlots(locale, id), ...(id === "products" ? productPreviews() : {}) }} /></div>;
   throw new Error(`V52PageBody: no typed content for "${id}" (${locale})`);
 }
