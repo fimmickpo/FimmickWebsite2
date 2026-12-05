@@ -43,6 +43,8 @@ describe("/llms.txt uses published copy", () => {
     const site = await siteText();
     const checked = body
       .split("\n")
+      // The AI Transformation workstream pages are not catalog pages; their lines are checked below.
+      .filter((line) => !/\/ai-transformation\/[^)]/.test(line))
       .map((line) => line.match(/^- \[[^\]]+\]\([^)]*\/(products|cases|solutions|services|ai-transformation|seminars|contact|zh-hant\))[^)]*\)[:：](.+)$/))
       .filter((match): match is RegExpMatchArray => Boolean(match))
       .map((match) => match[2].trim())
@@ -61,5 +63,35 @@ describe("/llms.txt uses published copy", () => {
     const body = await llmsBody();
     for (const word of ["嘅", "唔", "我哋", "搵", "咗", "俾", "傾", "喺", "同埋"]) expect(body, word).not.toContain(word);
     for (const claim of ["organising every enquiry", "replies by email", "how named AI assistants answer", "Threads、Instagram"]) expect(body, claim).not.toContain(claim);
+  });
+});
+
+describe("/llms.txt lists the legacy sitemap pages from their own metadata", () => {
+  it("names each industry, business function and workstream page as its metadata does", async () => {
+    const { t } = await import("@/lib/i18n");
+    const { industries } = await import("@/content/industries");
+    const { businessFunctions, functionsHubCopy } = await import("@/content/functions");
+    const { workstreams } = await import("@/content/transformation");
+    const body = await llmsBody();
+    const origin = "https://www.fimmick.com/en";
+    for (const i of industries.filter((x) => !["property-real-estate", "healthcare-wellness"].includes(x.id))) {
+      expect(body).toContain(`- [${t(i.seoTitle ?? i.name, "en")}](${origin}/industries/${i.id}): ${t(i.seoDescription ?? i.problem, "en")}`);
+    }
+    for (const id of ["property-real-estate", "healthcare-wellness"]) expect(body).toContain(`(${origin}/industries/${id})`);
+    for (const f of businessFunctions) expect(body).toContain(`- [${t(f.name, "en")}](${origin}/functions/${f.id}): ${t(f.summary, "en")}`);
+    expect(body).toContain(`(${origin}/functions): ${t(functionsHubCopy.lead, "en")}`);
+    for (const w of workstreams) expect(body).toContain(`- [${t(w.name, "en")}](${origin}/ai-transformation/${w.id}): ${t(w.leadershipQuestion, "en")}`);
+  });
+
+  it("lists the GEO readiness scan and partners pages", async () => {
+    const body = await llmsBody();
+    expect(body).toContain("(https://www.fimmick.com/en/scan): ");
+    expect(body).toContain("(https://www.fimmick.com/en/partners): ");
+  });
+
+  it("lists each page once", async () => {
+    const body = await llmsBody();
+    const urls = [...body.matchAll(/\]\((https:[^)]+)\)/g)].map((m) => m[1]);
+    expect(urls.length - new Set(urls).size).toBe(0);
   });
 });
