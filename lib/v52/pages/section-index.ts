@@ -1,13 +1,15 @@
 /**
- * Section index for long policy pages (design round 8, Privacy). Built at render from the headings the
- * page already has, so content/v52/pages/legal.json and its copy are untouched: each h2 of the legal body
- * gets an anchor id from its number ("7.6 How to request deletion" → "s7-6", the same in every locale),
- * and a slot before the first h2 holds the index (components/v52/pages/SectionIndex.tsx).
+ * Section index for long policy pages (design round 8: Privacy, then Terms and Cookies). Built at render
+ * from the headings the page already has, so content/v52/pages/legal.json and its copy are untouched: each
+ * h2 of the legal body gets an anchor id from its number ("7.6 How to request deletion" → "s7-6", the same
+ * in every locale), and a slot before the first h2 holds the index (components/v52/pages/SectionIndex.tsx).
+ * The headings sit directly in the body (privacy, terms) or in one nested container (cookies: article >
+ * div > section > div > div); the index goes into whichever element holds the first one.
  */
 import type { TreeElementNode, TreeNode } from "@/lib/v52/pages/tree";
 
-/** Pages that render the index. */
-export const SECTION_INDEX_PAGES = new Set(["privacy"]);
+/** Pages that render the index (terms and cookies added 5 Dec 2026). */
+export const SECTION_INDEX_PAGES = new Set(["privacy", "terms", "cookies"]);
 
 export const SECTION_INDEX_SLOT = "section-index";
 
@@ -31,22 +33,25 @@ const isLegalBody = (n: TreeElementNode): boolean => n.el === "article" && n.id 
  */
 export function withSectionIndex(tree: TreeNode[]): { tree: TreeNode[]; entries: SectionIndexEntry[] } {
   const entries: SectionIndexEntry[] = [];
+  const isElement = (n: TreeNode): n is TreeElementNode => typeof n === "object" && "el" in n;
+  // Inside the legal body: anchor the h2 children of each element, and put the slot before the first h2.
+  const inBody = (node: TreeElementNode): TreeElementNode => {
+    if (!node.c) return node;
+    const c: TreeNode[] = [];
+    for (const child of node.c) {
+      if (!isElement(child)) c.push(child);
+      else if (child.el === "h2") {
+        const text = textOf(child.c);
+        const id = child.id ?? sectionAnchor(text, entries.length);
+        if (!entries.length) c.push({ slot: SECTION_INDEX_SLOT });
+        entries.push({ id, text, sub: /^\d+\.\d+/.test(text) });
+        c.push({ ...child, id });
+      } else c.push(inBody(child));
+    }
+    return { ...node, c };
+  };
   const visit = (nodes: TreeNode[]): TreeNode[] =>
-    nodes.map((node) => {
-      if (typeof node !== "object" || !("el" in node)) return node;
-      if (!isLegalBody(node)) return node.c ? { ...node, c: visit(node.c) } : node;
-      const c: TreeNode[] = [];
-      for (const child of node.c ?? []) {
-        if (typeof child === "object" && "el" in child && child.el === "h2") {
-          const text = textOf(child.c);
-          const id = child.id ?? sectionAnchor(text, entries.length);
-          if (!entries.length) c.push({ slot: SECTION_INDEX_SLOT });
-          entries.push({ id, text, sub: /^\d+\.\d+/.test(text) });
-          c.push({ ...child, id });
-        } else c.push(child);
-      }
-      return { ...node, c };
-    });
+    nodes.map((node) => (!isElement(node) ? node : isLegalBody(node) ? inBody(node) : node.c ? { ...node, c: visit(node.c) } : node));
   const out = visit(tree);
   return entries.length > 1 ? { tree: out, entries } : { tree, entries: [] };
 }

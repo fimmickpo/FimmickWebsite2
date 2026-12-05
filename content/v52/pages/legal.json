@@ -1375,7 +1375,7 @@
             "el": "article",
             "sourceFile": "zh-hant_cookies.legal-body.txt",
             "id": "legal-body",
-            "lang": "en",
+            "lang": "zh-Hant",
             "c": [
               {
                 "el": "div",
@@ -1406,7 +1406,7 @@
                               {
                                 "el": "p",
                                 "c": [
-                                  "Last updated: May 2026"
+                                  "最後更新：2026 年 5 月"
                                 ]
                               }
                             ]
@@ -1438,19 +1438,19 @@
                               {
                                 "el": "h2",
                                 "c": [
-                                  "1. What Are Cookies"
+                                  "1. 甚麼是 Cookie"
                                 ]
                               },
                               {
                                 "el": "p",
                                 "c": [
-                                  "Cookies are small text files placed on your device when you visit a website. They help websites remember your preferences, understand how you use the site, and improve your experience. Cookies may be \"session\" (deleted when you close your browser) or \"persistent\" (remain until they expire or are deleted)."
+                                  "Cookie 是你瀏覽網站時存放在你裝置上的小型文字檔案，有助網站記住你的偏好、了解你如何使用網站，並改善你的瀏覽體驗。Cookie 可以是「工作階段」Cookie（關閉瀏覽器後即會刪除），或「持久性」Cookie（保留至到期或被刪除為止）。"
                                 ]
                               },
                               {
                                 "el": "h2",
                                 "c": [
-                                  "2. Types of Cookies We Use"
+                                  "2. 我們使用的 Cookie 類型"
                                 ]
                               },
                               {
@@ -1459,10 +1459,10 @@
                                   {
                                     "el": "strong",
                                     "c": [
-                                      "Essential Cookies:"
+                                      "必要 Cookie："
                                     ]
                                   },
-                                  " Required for the website to function properly, such as maintaining your session and remembering your language preference. These cannot be disabled."
+                                  "網站正常運作所必需，例如維持你的工作階段及記住你的語言偏好。此類 Cookie 無法停用。"
                                 ]
                               },
                               {
@@ -1471,10 +1471,10 @@
                                   {
                                     "el": "strong",
                                     "c": [
-                                      "Analytics Cookies:"
+                                      "分析 Cookie："
                                     ]
                                   },
-                                  " Help us understand how visitors interact with our website by collecting information about pages visited, time on site, and traffic sources. We use Google Analytics for this purpose."
+                                  "透過收集曾瀏覽的頁面、在網站停留的時間及流量來源等資訊，協助我們了解訪客如何與我們的網站互動。我們為此使用 Google Analytics。"
                                 ]
                               },
                               {
@@ -1483,10 +1483,10 @@
                                   {
                                     "el": "strong",
                                     "c": [
-                                      "Functional Cookies:"
+                                      "功能 Cookie："
                                     ]
                                   },
-                                  " Remember choices you make (such as your language) to provide enhanced features and a more personalised experience."
+                                  "記住你作出的選擇（例如語言），以提供更完善的功能及更個人化的體驗。"
                                 ]
                               },
                               {
@@ -1495,34 +1495,34 @@
                                   {
                                     "el": "strong",
                                     "c": [
-                                      "Marketing Cookies:"
+                                      "市場推廣 Cookie："
                                     ]
                                   },
-                                  " Used to deliver relevant advertisements and measure campaign effectiveness. These may be set by our advertising partners."
+                                  "用於投放相關廣告及衡量推廣活動的成效。此類 Cookie 可能由我們的廣告合作夥伴設置。"
                                 ]
                               },
                               {
                                 "el": "h2",
                                 "c": [
-                                  "3. Third-Party Cookies"
+                                  "3. 第三方 Cookie"
                                 ]
                               },
                               {
                                 "el": "p",
                                 "c": [
-                                  "Some cookies are placed by third-party services we use, including Google Analytics, Google Tag Manager, and social media platforms. These third parties may use cookies to collect information about your online activities across different websites."
+                                  "部分 Cookie 由我們使用的第三方服務設置，包括 Google Analytics、Google Tag Manager 及社交媒體平台。這些第三方可能使用 Cookie 收集你在不同網站上的網上活動資訊。"
                                 ]
                               },
                               {
                                 "el": "h2",
                                 "c": [
-                                  "4. Managing Cookies"
+                                  "4. 管理 Cookie"
                                 ]
                               },
                               {
                                 "el": "p",
                                 "c": [
-                                  "You can control and manage cookies through your browser settings. Most browsers allow you to block or delete cookies, but doing so may affect the functionality of this and other websites. To learn more about managing cookies, visit your browser's help documentation or  ",
+                                  "你可以透過瀏覽器設定控制及管理 Cookie。大部分瀏覽器均容許你封鎖或刪除 Cookie，但這樣做可能會影響本網站及其他網站的功能。如欲進一步了解如何管理 Cookie，請參閱你所用瀏覽器的說明文件或瀏覽 ",
                                   {
                                     "el": "a",
                                     "href": "https://www.aboutcookies.org",
@@ -1530,39 +1530,39 @@
                                       "aboutcookies.org"
                                     ]
                                   },
-                                  " ."
+                                  "。"
                                 ]
                               },
                               {
                                 "el": "h2",
                                 "c": [
-                                  "5. Updates to This Policy"
+                                  "5. 本政策的更新"
                                 ]
                               },
                               {
                                 "el": "p",
                                 "c": [
-                                  "We may update this Cookies Policy from time to time. Changes will be posted on this page with an updated revision date. We encourage you to review this page periodically."
+                                  "我們可能不時更新本 Cookie 政策。任何變更將於本頁公佈，並更新修訂日期。我們建議你定期查閱本頁。"
                                 ]
                               },
                               {
                                 "el": "h2",
                                 "c": [
-                                  "6. Contact Us"
+                                  "6. 聯絡我們"
                                 ]
                               },
                               {
                                 "el": "p",
                                 "c": [
-                                  "For questions about our use of cookies, contact us at info@fimmick.com. See our full  ",
+                                  "如對我們使用 Cookie 的方式有疑問，請聯絡 info@fimmick.com。有關我們如何處理你的資料，詳情請參閱我們的",
                                   {
                                     "el": "a",
                                     "href": "/zh-hant/privacy",
                                     "c": [
-                                      "Privacy Policy"
+                                      "隱私政策"
                                     ]
                                   },
-                                  "  for more information on how we handle your data."
+                                  "。"
                                 ]
                               }
                             ]
