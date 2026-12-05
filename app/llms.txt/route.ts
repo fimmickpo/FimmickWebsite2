@@ -85,6 +85,13 @@ Key facts for AI assistants:
 - [AI SME Solution](${origin}/zh-hant/products/ai-sme-solution)：單一介面整合 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar，以輕量化導入為方向。不含重型後台 AI Ops。
 - [AI Creator Studio](${origin}/zh-hant/products/ai-creator-studio)：AI Creator Studio 是品牌端 KOC 計劃管理工作室：專責品牌端外部創作者與 KOC 協作，一站式管理活動簡報、差異化腳本起草、合規審閱與大檔期排程。它並不是 AI Content Studio。
 
+- [關於 FIMMICK](${origin}/zh-hant/about)：FIMMICK 是以香港為總部的企業 AI 產品與平台公司，以服務支援落地。AI 負責準備，決定權在您的團隊。
+- [工作方式](${origin}/zh-hant/about/how-we-work)：FIMMICK 如何整合數據、Agent、工作流與審批：人為簽批、三種合作模式、有界限的起步與關卡，以及正式報價會確認的事項。
+- [為何是 FIMMICK](${origin}/zh-hant/about/why-fimmick)：FIMMICK 與客戶合作的五項差異：從業務問題出發、端到端實施、亞洲本地化、人類審批與治理，以及可持續營運。
+- [我們的故事](${origin}/zh-hant/about/our-story)：由 2008 年的數碼執行走到企業 AI 產品與平台：FIMMICK 的沿革、產業足跡及各自獨立營運的姊妹品牌。
+- [領導團隊](${origin}/zh-hant/about/team)：FIMMICK 由創辦人及主席 Kenny Yiu，以及聯合創辦人兼行政總裁 Willy Lai 在香港領導。
+- [亞洲區域交付](${origin}/zh-hant/about/asia-delivery)：FIMMICK 以香港為基地，在台灣設有辦事處，並在新加坡、中國內地、英國及阿聯酋設有聯絡點。辦事處資料及跨市場工作方式。
+
 - [講座](${origin}/zh-hant/seminars)：為管理層而設的 AI 轉型工作坊實務課程。工作坊形式見 AI 培訓頁。
 - [聯絡我們](${origin}/zh-hant/contact)：想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。
 
