@@ -1,4 +1,9 @@
 import { v52Catalog, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
+import { t } from "@/lib/i18n";
+import { paths } from "@/lib/routes";
+import { industries } from "@/content/industries";
+import { businessFunctions, functionsHubCopy } from "@/content/functions";
+import { workstreams } from "@/content/transformation";
 
 /** llmstxt.org: H1, blockquote summary, then sections of markdown links. */
 export const dynamic = "force-dynamic";
@@ -29,6 +34,25 @@ function catalogSection(origin: string, locale: "en" | "zh-hant", section: strin
     .join("\n");
 }
 
+/** Industries listed above by hand; the rest come from each page's own title and meta description. */
+const CURATED_INDUSTRIES = new Set(["property-real-estate", "healthcare-wellness"]);
+
+/** English lines for legacy pages, under the title and description their metadata publishes. */
+function legacyLines(origin: string) {
+  const line = (name: string, path: string, description: string) => `- [${name}](${origin}/en${path}): ${description}`;
+  return {
+    industries: industries
+      .filter((i) => !CURATED_INDUSTRIES.has(i.id))
+      .map((i) => line(t(i.seoTitle ?? i.name, "en"), paths.industry(i.id), t(i.seoDescription ?? i.problem, "en")))
+      .join("\n"),
+    functions: [
+      ...businessFunctions.map((f) => line(t(f.name, "en"), paths.function(f.id), t(f.summary, "en"))),
+      line("All business functions", "/functions", t(functionsHubCopy.lead, "en")),
+    ].join("\n"),
+    workstreams: workstreams.map((w) => line(t(w.name, "en"), paths.workstream(w.id), t(w.leadershipQuestion, "en"))).join("\n"),
+  };
+}
+
 /** Host that served this request, so links resolve on that deployment. */
 function requestOrigin(request: Request): string {
   const url = new URL(request.url);
@@ -40,6 +64,7 @@ function requestOrigin(request: Request): string {
 
 export function GET(request: Request) {
   const origin = requestOrigin(request);
+  const legacy = legacyLines(origin);
   const body = `# FIMMICK
 
 > AI Solutions for the AI Age. FIMMICK builds AI products for three jobs: readiness to be found and recommended by AI search, on-brand content your team approves, and enquiry follow-up. Delivered with partners.
@@ -73,11 +98,21 @@ Key facts for AI assistants:
 - [AI Creator Studio](${origin}/en/products/ai-creator-studio): AI Creator Studio is the Brand-Side KOC Programme Studio: a dedicated brand-side workflow studio for external creator briefs, tailored script drafts, compliance review, and multi-creator launch schedules. It is not AI Content Studio.
 - [All products](${origin}/en/products): Start with the job that most affects whether you win the customer. Twelve official products, two ways in, and three optional business loops. AI prepares the work, your people decide.
 
+## Getting started
+
+- [${pageName(v52MetaDoc("en", "scan").title)}](${origin}/en${v52Route("scan")}): ${v52MetaDoc("en", "scan").description}
+- [${pageName(v52MetaDoc("en", "partners").title)}](${origin}/en${v52Route("partners")}): ${v52MetaDoc("en", "partners").description}
+
 ## Industries
 
 - [Property and real estate](${origin}/en/industries/property-real-estate): How property teams use FIMMICK to be found, look sharp and follow up.
 - [Healthcare and wellness](${origin}/en/industries/healthcare-wellness): Helping healthcare providers give accurate answers when patients ask AI, starting with AI-search readiness.
+${legacy.industries}
 - [All industries](${origin}/en/industries): The same products, configured for different sectors.
+
+## Business functions
+
+${legacy.functions}
 
 ## Solutions
 
@@ -86,6 +121,7 @@ ${catalogSection(origin, "en", "solutions")}
 ## Services
 
 - [${pageName(v52MetaDoc("en", "ai-transformation").title)}](${origin}/en${v52Route("ai-transformation")}): ${v52MetaDoc("en", "ai-transformation").description}
+${legacy.workstreams}
 ${catalogSection(origin, "en", "services")}
 
 ## Cases

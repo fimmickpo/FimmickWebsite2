@@ -300,3 +300,12 @@ export const businessFunctions: BusinessFunction[] = [
 ];
 
 export const functionById = (id: FunctionId) => businessFunctions.find((f) => f.id === id)!;
+
+/** The functions hub's name and lead (its title and meta description; also listed in /llms.txt). */
+export const functionsHubCopy = {
+  title: { en: "Workflows by business function", zh: "按業務職能劃分的流程" },
+  lead: {
+    en: "The same platform, organised around the teams that use it. For each function: the recurring work AI can prepare, what your people still decide, and where to start.",
+    zh: "同一個平台，按使用它的團隊來組織。每個職能都列明 AI 可以準備的重複工作、仍由您的團隊決定的事項，以及如何開始。",
+  },
+};

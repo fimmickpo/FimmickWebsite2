@@ -4,20 +4,14 @@ import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { paths } from "@/lib/routes";
-import { businessFunctions } from "@/content/functions";
+import { businessFunctions, functionsHubCopy } from "@/content/functions";
 import { ui } from "@/content/ui";
 import { Shell } from "@/components/shell/Shell";
 import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
 import { EditorialList, EnquirySection } from "@/components/blocks";
 
-const copy = {
-  title: { en: "Workflows by business function", zh: "按業務職能劃分的流程" },
-  lead: {
-    en: "The same platform, organised around the teams that use it. For each function: the recurring work AI can prepare, what your people still decide, and where to start.",
-    zh: "同一個平台，按使用它的團隊來組織。每個職能都列明 AI 可以準備的重複工作、仍由您的團隊決定的事項，以及如何開始。",
-  },
-};
+const copy = functionsHubCopy;
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
