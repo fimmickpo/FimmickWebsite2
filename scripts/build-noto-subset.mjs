@@ -16,9 +16,16 @@
  * covered every published character. A character added to the content later fails the --check mode
  * (run by the unit tests) until this script is re-run.
  *
- * Groups: "pages" is every character on the catalog pages, the chrome, code and stylesheets, plus
- * ASCII, Latin-1, punctuation, arrows and common symbols; "archive" is
- * what only the Knowledge Hub articles add. Catalog pages then load the pages group only.
+ * Groups: "core" is every character of the home page and the chrome (header, menus, footer, consent
+ * banner, language switch), in both Chinese scripts; "pages" is what the other catalog pages, code and
+ * stylesheets add, plus ASCII, Latin-1, punctuation, arrows and common symbols; "archive" is what only
+ * the Knowledge Hub articles add. Each group is split into files of about 450 characters.
+ *
+ * Why a core group: the subsets used to be cut in code-point order, so the few hundred characters of
+ * any one page fell in every "pages" file, and the Chinese home pages downloaded all of them (about
+ * 490 KB) before their text could settle. With the home and chrome characters in their own files, the
+ * home pages load only those, and every other page shares them from the cache. --check also fails when
+ * a home or chrome character is not in a core file, so a content edit cannot quietly undo this.
  * Needs network access to fonts.googleapis.com and fonts.gstatic.com (fetched with curl, which
  * honours the proxy settings). The runtime still has no font CDN: the files are committed.
  */
@@ -70,18 +77,30 @@ export function siteCharacters() {
     join(root, "public/hero-c2.js"),
   ]);
   for (const ch of symbols) pages.add(ch);
+  const core = coreCharacters();
+  for (const ch of core) pages.delete(ch);
   const all = charsOf(walk(join(root, "content/legacy"), (n) => n.endsWith(".json")));
-  const archive = new Set([...all].filter((ch) => !pages.has(ch)));
+  const archive = new Set([...all].filter((ch) => !pages.has(ch) && !core.has(ch)));
   const sort = (set) => [...set].sort((a, b) => a.codePointAt(0) - b.codePointAt(0));
-  return { pages: sort(pages), archive: sort(archive) };
+  return { core: sort(core), pages: sort(pages), archive: sort(archive) };
 }
 
-/** Characters each committed subset covers, read back from the CSS block. */
-function coveredCharacters() {
+/**
+ * The home page and the chrome: the home and chrome page trees (both Chinese scripts are stored there)
+ * and the language switch's own labels. Checked against the built home pages when the group was made:
+ * every CJK character their HTML shows is in this set.
+ */
+export function coreCharacters() {
+  return charsOf([join(root, "content/v52/pages/home.json"), join(root, "content/v52/pages/chrome.json"), join(root, "lib/v52/locale-switch.ts")]);
+}
+
+/** Characters the committed subsets cover, read back from the CSS block; only one group's files when given. */
+function coveredCharacters(group) {
   const css = readFileSync(cssPath, "utf8");
   const block = css.slice(css.indexOf(START), css.indexOf(END));
   const set = new Set();
-  for (const [, ranges] of block.matchAll(/unicode-range:\s*([^;]+);/g)) {
+  for (const [, file, ranges] of block.matchAll(/src:\s*url\("[^"]*\/noto-sans-tc-([a-z]+)-[0-9a-f]+\.woff2"\)[^;]*;\s*unicode-range:\s*([^;]+);/g)) {
+    if (group && file !== group) continue;
     for (const part of ranges.split(",")) {
       const [a, b] = part.trim().replace(/^U\+/i, "").split("-");
       for (let cp = parseInt(a, 16); cp <= parseInt(b ?? a, 16); cp += 1) set.add(String.fromCodePoint(cp));
@@ -91,14 +110,20 @@ function coveredCharacters() {
 }
 
 if (check) {
-  const { pages, archive } = siteCharacters();
+  const { core, pages, archive } = siteCharacters();
   const covered = coveredCharacters();
-  const missing = [...pages, ...archive].filter((ch) => !covered.has(ch));
+  const missing = [...core, ...pages, ...archive].filter((ch) => !covered.has(ch));
   if (missing.length) {
     console.error(`noto subsets: ${missing.length} published character(s) are not in a site subset (${missing.slice(0, 20).join("")}…). Run: node scripts/build-noto-subset.mjs`);
     process.exit(1);
   }
-  console.log(`noto subsets cover all ${pages.length + archive.length} published CJK characters`);
+  const inCore = coveredCharacters("core");
+  const outside = core.filter((ch) => !inCore.has(ch));
+  if (outside.length) {
+    console.error(`noto subsets: ${outside.length} home or chrome character(s) are not in a core subset (${outside.slice(0, 20).join("")}…), so the home pages would load other files too. Run: node scripts/build-noto-subset.mjs`);
+    process.exit(1);
+  }
+  console.log(`noto subsets cover all ${core.length + pages.length + archive.length} published CJK characters (${core.length} in the core files)`);
   process.exit(0);
 }
 
@@ -136,4 +161,4 @@ const HEAD = `/* Self-hosted Noto Sans TC (SIL OFL 1.1, see app/fonts/OFL-NotoSa
    site publishes by scripts/build-noto-subset.mjs. Linked from the locale layout on Chinese routes only.
    No runtime font CDN. */`;
 writeFileSync(cssPath, `${HEAD}\n${START}\n${rules.join("\n")}\n${END}\n`);
-console.log(`noto subsets: ${rules.length} files, ${(total / 1024).toFixed(0)} KB, ${groups.pages.length} page + ${groups.archive.length} archive characters`);
+console.log(`noto subsets: ${rules.length} files, ${(total / 1024).toFixed(0)} KB, ${groups.core.length} core + ${groups.pages.length} page + ${groups.archive.length} archive characters`);
