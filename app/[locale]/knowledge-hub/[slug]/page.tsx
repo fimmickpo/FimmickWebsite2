@@ -43,11 +43,16 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   const meta2 = locale === "zh-hans" && fallback ? applyKhHansPins(`/zh-hans/knowledge-hub/${entry.slug}`, meta, base) : base;
   // An English event copy points at its event page and carries no hreflang set of its own (eventCopyOf).
   const event = locale === "en" ? eventCopyOf(entry) : null;
-  if (event) return { ...meta2, alternates: { canonical: localeUrl("en", `/events/${event}`) } };
+  if (event) return pointAt(meta2, localeUrl("en", `/events/${event}`));
   // An archive duplicate points at its original and carries no hreflang set of its own (lib/resources.ts).
   const canon = articleCanonical(entry, locale);
   if (!canon.duplicate) return meta2;
-  return { ...meta2, alternates: { canonical: localeUrl(canon.locale, `/knowledge-hub/${canon.slug}`) } };
+  return pointAt(meta2, localeUrl(canon.locale, `/knowledge-hub/${canon.slug}`));
+}
+
+/** A page whose canonical is another URL: no hreflang set of its own, and og:url names the canonical too, so shares count once. */
+function pointAt(meta: Metadata, canonical: string): Metadata {
+  return { ...meta, alternates: { canonical }, openGraph: { ...meta.openGraph, url: canonical } };
 }
 
 export default async function ArticlePage({ params }: SlugParams) {
