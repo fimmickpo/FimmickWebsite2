@@ -329,9 +329,7 @@ a.chip:hover { border-color: var(--ink-2); }
 
 /* ---------- Related links ---------- */
 .related-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-/* Filterable grids (CaseFilter) wrap each card in a cell the filter can hide. */
-.related-grid__cell { display: grid; }
-.related-grid[hidden], .related-grid__cell[hidden] { display: none; }
+.related-grid[hidden] { display: none; }
 .related-block h2 { font-size: 1.35rem; margin-bottom: 16px; }
 
 /* ---------- Tables ---------- */

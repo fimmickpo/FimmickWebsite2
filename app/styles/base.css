@@ -101,24 +101,7 @@ button {
 }
 
 @media (forced-colors: active) {
-  :focus-visible, .output-tile:focus-within { outline-color: Highlight; }
-}
-
-.skip-link {
-  position: absolute;
-  left: 16px;
-  top: -60px;
-  z-index: 100;
-  padding: 10px 16px;
-  border-radius: var(--radius-s);
-  background: var(--footer);
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.skip-link:focus {
-  top: 12px;
+  :focus-visible { outline-color: Highlight; }
 }
 
 .sr-only {
@@ -253,7 +236,7 @@ button {
    chapters print as plain text, because browsers drop background colours when printing.
 ------------------------------------------------------------------- */
 @media print {
-  .skip-link, .site-header, .mega-scrim, .drawer, .drawer-scrim, .site-footer, .cursor-bubble, .scroll-cue, .marquee-band { display: none !important; }
+  .site-header, .drawer, .site-footer, .cursor-bubble { display: none !important; }
   html, body { background: #fff !important; color: #000 !important; }
   * { content-visibility: visible !important; }
   .reveal, .reveal :is(.eyebrow, .lead, h2, h3) { opacity: 1 !important; transform: none !important; clip-path: none !important; }
