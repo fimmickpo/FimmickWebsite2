@@ -3,9 +3,9 @@ import { preload } from "react-dom";
 import { JsonLd } from "@/components/JsonLd";
 import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import { v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
+import { v52Catalog, v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
 import { treeFaqItems } from "@/lib/v52/pages/tree";
-import { faqJsonLdFromItems, serviceJsonLd, softwareApplicationJsonLd } from "@/lib/v52/structured-data";
+import { faqJsonLdFromItems, serviceJsonLd, softwareApplicationJsonLd, webPageJsonLd } from "@/lib/v52/structured-data";
 import { hasV52ShareImage } from "@/lib/og-v52";
 import { V52PageBody, v52RenderedTree } from "@/components/v52/V52PageBody";
 
@@ -53,6 +53,11 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);
   const software = softwareApplicationJsonLd(locale, id, v52Route(id), meta.title, meta.description);
   const faq = tree ? faqJsonLdFromItems(locale, v52Route(id), treeFaqItems(tree)) : null;
+  // A hub lists the catalog pages of its section (the cases hub its cases), in catalog order.
+  const children = Object.keys(v52Catalog().pages)
+    .filter((child) => child.startsWith(`${id}/`))
+    .map((child) => ({ name: v52MetaDoc(locale, child).title, path: v52Route(child) }));
+  const page = webPageJsonLd(locale, id, v52Route(id), meta.title, meta.description, children);
   // A JSX preload is emitted twice on this Next/React SSR path: once as the
   // floated resource hint and again inside the layout head. preload() is the
   // single hint, the same call next/font uses. Traditional home keeps the
@@ -74,6 +79,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
       {service ? <JsonLd data={service} /> : null}
       {software ? <JsonLd data={software} /> : null}
       {faq ? <JsonLd data={faq} /> : null}
+      {page ? <JsonLd data={page} /> : null}
       <V52PageBody id={id} locale={locale} />
     </>
   );

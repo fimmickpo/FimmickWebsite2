@@ -5,6 +5,9 @@ import { ProductProcess } from "@/components/v52/demos/ProductDemo";
 import { ProductFilm } from "@/components/v52/demos/ProductFilm";
 import { ProductScreens } from "@/components/v52/screens/ProductScreens";
 import { ProductVideo } from "@/components/v52/demos/ProductVideo";
+import { ProductContextSection } from "@/components/v52/pages/ProductContextSection";
+import { v52MetaDoc } from "@/lib/v52/catalog";
+import { pageName } from "@/lib/v52/product-context";
 
 /**
  * A v5.2 product detail page as a component (R9). The pages are near-bespoke, so the content is a
@@ -16,11 +19,18 @@ import { ProductVideo } from "@/components/v52/demos/ProductVideo";
  * its process steps as text (ProductProcess); then its delivered 60-second video, where there is one
  * (content/product-videos.ts). "product-film" (only on aip) is the FIMMICK AI Platform explainer film, and
  * "product-video-studio" the AI Content Studio video in aip's #creativemax section.
+ *
+ * "Where it fits" (ProductContextSection) goes in just before the closing call to action: links the site
+ * already makes to this product, from the solutions hub and the relationship registry. The content tree
+ * itself is unchanged.
  */
 export function ProductDetail({ slug, content, locale }: { slug: string; content: ProductNode[]; locale: Locale }) {
+  const final = content.findIndex((node) => typeof node === "object" && "el" in node && node.el === "section" && (node as { cls?: string }).cls === "final");
+  const at = final < 0 ? content.length : final;
+  const withContext: ProductNode[] = [...content.slice(0, at), { slot: "product-context" }, ...content.slice(at)];
   return (
     <ContentTree
-      content={content}
+      content={withContext}
       locale={locale}
       slots={{
         "product-demo": (
@@ -32,6 +42,7 @@ export function ProductDetail({ slug, content, locale }: { slug: string; content
         ),
         "product-film": <ProductFilm locale={locale} />,
         "product-video-studio": <ProductVideo id="content-studio" locale={locale} />,
+        "product-context": <ProductContextSection slug={slug} name={pageName(v52MetaDoc(locale, `products/${slug}`).title)} locale={locale} />,
       }}
     />
   );

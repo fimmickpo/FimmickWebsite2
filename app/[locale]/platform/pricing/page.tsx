@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import type { Intent } from "@/lib/intent";
 import { pricingFactors, proposalContents } from "@/content/platform-pages";
@@ -36,6 +37,7 @@ export default async function PricingPage({ params }: LocaleParams) {
   const en = locale === "en";
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: "/platform/pricing", title: t(copy.title, locale), description: t(copy.lead, locale) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "Platform" : zh("平台", locale), path: "/platform" }, { label: t(copy.title, locale) }]}

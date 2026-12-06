@@ -72,3 +72,19 @@ describe("events", () => {
     expect(allResources("en").filter((r) => r.format === "event").length).toBe(legacyEvents.length);
   });
 });
+
+describe("webPageJsonLd", () => {
+  it("names and describes a page exactly as its metadata does, and lists a hub's pages", async () => {
+    const { pageMetadata: meta, webPageJsonLd: node } = await import("@/lib/seo");
+    const input = { locale: "en" as const, path: "/platform/governance", title: "Governance — how decisions stay with people in charge of AI work at every step", description: "A long description. ".repeat(12) };
+    const metadata = meta(input);
+    const page = node(input);
+    expect(page.name).toBe((metadata.openGraph as { title: string }).title);
+    expect(page.description).toBe(metadata.description);
+    expect(page["@id"]).toBe("https://www.fimmick.com/en/platform/governance#webpage");
+    const hub = node({ ...input, path: "/industries", type: "CollectionPage", items: [{ name: "Property", path: "/industries/property-real-estate" }] });
+    expect(hub["@type"]).toBe("CollectionPage");
+    expect(hub.mainEntity?.itemListElement[0]).toEqual({ "@type": "ListItem", position: 1, name: "Property", url: "https://www.fimmick.com/en/industries/property-real-estate" });
+    expect(JSON.stringify(hub)).not.toMatch(/offers|price|aggregateRating/i);
+  });
+});

@@ -1,4 +1,4 @@
-import type { L } from "@/lib/i18n";
+import { t, type L, type Locale } from "@/lib/i18n";
 
 /**
  * Company copy from the FIMMICK Company Credential (Full v3, 5 Dec 2026), website-safe extract only.
@@ -251,6 +251,13 @@ export const concerns = {
     { en: "A pilot measures the actual performance of one piece of work against a shared baseline; it does not pre-commit to a return-on-investment figure.", zh: "試點以共同基線量度一條工作的實際表現，不預先承諾投資回報數字。" },
   ] as L[],
 };
+
+/**
+ * The concerns as the questions and answers How we work shows (concern, then arrangement and detail).
+ * The page's FAQPage JSON-LD and /llms-full.txt both use these, so neither says more than the page.
+ */
+export const concernFaqItems = (locale: Locale) =>
+  concerns.items.map((item) => ({ question: t(item.concern, locale), answer: `${t(item.arrangement, locale)}${locale === "en" ? ". " : "。"}${t(item.detail, locale)}` }));
 
 export const nextSteps = {
   title: { en: "Suggested next steps", zh: "建議下一步" } as L,

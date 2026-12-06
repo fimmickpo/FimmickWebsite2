@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatDate, href, locales, zh } from "@/lib/i18n";
+import { formatDate, href, locales, zh, type LegacyLocale } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
-import { articleIndex, articleListing, contentLang, hasEnglish } from "@/lib/resources";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { articleListing, contentLang } from "@/lib/resources";
+import { categoryArticles, categoryItems as categoryListItems } from "@/lib/archive-jsonld";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/ui";
 import { knowledgeCategories } from "../../categories";
 
@@ -24,6 +26,22 @@ const find = (raw: string) => {
   return knowledgeCategories.find((c) => c.slug === value);
 };
 
+const categoryItems = (c: (typeof knowledgeCategories)[number], locale: LegacyLocale) => categoryArticles(c.sections, locale);
+
+const categoryTitle = (slug: string, locale: LegacyLocale) => (locale === "en" ? `${slug} — Knowledge Hub` : `${slug}｜${zh("知識庫", locale)}`);
+const categoryPath = (slug: string) => `/knowledge-hub/category/${encodeURIComponent(slug)}`;
+
+/** A description from what the page lists: how many archived articles, and the years they were published. */
+function categoryDescription(c: (typeof knowledgeCategories)[number], locale: LegacyLocale) {
+  const en = locale === "en";
+  const items = categoryItems(c, locale);
+  if (!items.length) return en ? `FIMMICK Knowledge Hub archive: ${c.slug}.` : zh(`FIMMICK 知識庫存檔：${c.slug}。`, locale);
+  const years = items.map((a) => a.published.slice(0, 4)).sort();
+  const [first, last] = [years[0], years[years.length - 1]];
+  if (en) return `${items.length} archived FIMMICK Knowledge Hub ${items.length === 1 ? "article" : "articles"} on ${c.slug}, published ${first === last ? `in ${first}` : `between ${first} and ${last}`}, each shown with its original date.`;
+  return zh(`FIMMICK 知識庫「${c.slug}」分類共 ${items.length} 篇存檔文章，發布於 ${first === last ? `${first} 年` : `${first} 至 ${last} 年`}，每篇均標示原發布日期。`, locale);
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const c = find((await params).category);
@@ -31,9 +49,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const en = locale === "en";
   return pageMetadata({
     locale,
-    path: `/knowledge-hub/category/${encodeURIComponent(c.slug)}`,
-    title: en ? `${c.slug} — Knowledge Hub` : `${c.slug}｜${zh("知識庫", locale)}`,
-    description: en ? `FIMMICK Knowledge Hub archive: ${c.slug}.` : zh(`FIMMICK 知識庫存檔：${c.slug}。`, locale),
+    path: categoryPath(c.slug),
+    title: categoryTitle(c.slug, locale),
+    description: categoryDescription(c, locale),
   });
 }
 
@@ -42,10 +60,10 @@ export default async function CategoryPage({ params }: Props) {
   const c = find((await params).category);
   if (!c) notFound();
   const en = locale === "en";
-  // English pages list only genuinely English articles; the Chinese ones live under zh-hant (8.1.1).
-  const items = articleIndex.filter((a) => a.locales.en?.section && c.sections.includes(a.locales.en.section) && (locale === "en" ? hasEnglish(a) : a.locales[locale] || a.locales.en));
+  const items = categoryItems(c, locale);
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: categoryPath(c.slug), title: categoryTitle(c.slug, locale), description: categoryDescription(c, locale), type: "CollectionPage", items: categoryListItems(c.sections, locale) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "Knowledge Hub" : zh("知識庫", locale), path: "/knowledge-hub" }, { label: c.slug }]}

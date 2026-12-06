@@ -167,3 +167,25 @@ export function breadcrumbJsonLd(locale: LegacyLocale, items: { name: string; pa
     itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, ...(item.path ? { item: localeUrl(locale, item.path) } : {}) })),
   };
 }
+
+/**
+ * A page node for pages built from their own content modules (industries, functions, platform, case
+ * studies). It takes the same arguments as pageMetadata and fits the title and description the same
+ * way, so the name and description are exactly what the page's meta tags publish.
+ */
+export function webPageJsonLd({ locale, path, title, description, type = "WebPage", items = [] }: Pick<Input, "locale" | "path" | "title" | "description"> & { type?: "WebPage" | "CollectionPage"; items?: { name: string; path: string }[] }) {
+  const fitted = fitTitle(title);
+  const url = localeUrl(locale, path);
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name: typeof fitted === "string" ? fitted : (fitted as { absolute: string }).absolute,
+    description: fitDescription(description),
+    inLanguage: localeMeta[locale].htmlLang,
+    isPartOf: { "@id": `${canonicalOrigin}/#website` },
+    publisher: { "@id": organizationId },
+    ...(items.length ? { mainEntity: { "@type": "ItemList", itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: localeUrl(locale, item.path) })) } } : {}),
+  };
+}

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { workflowTemplates } from "@/content/platform-pages";
 import { isPromotedProduct, productById } from "@/content/products";
@@ -30,6 +31,7 @@ export default async function TemplatesPage({ params }: LocaleParams) {
   const en = locale === "en";
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: "/platform/marketplace", title: t(copy.title, locale), description: t(copy.lead, locale) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "Platform" : zh("平台", locale), path: "/platform" }, { label: t(copy.title, locale) }]}

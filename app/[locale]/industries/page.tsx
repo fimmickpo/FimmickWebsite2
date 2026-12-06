@@ -1,10 +1,11 @@
 // Route sheets (8.2.3), first so they keep their place before component sheets.
 import "@/app/styles/diagrams.css";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { industries, industryGroups } from "@/content/industries";
 import { ui } from "@/content/ui";
@@ -29,6 +30,7 @@ export default async function IndustriesPage({ params }: LocaleParams) {
   return (
     <Shell locale={locale} pathname={localePath(locale, "industries")}>
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: "/industries", title: t(copy.title, locale), description: t(copy.lead, locale), type: "CollectionPage", items: industries.map((i) => ({ name: t(i.name, locale), path: paths.industry(i.id) })) })} />
       <PageHero locale={locale} crumbs={[{ label: t(copy.title, locale) }]} eyebrow={t(copy.title, locale)} title={en ? "One set of products, configured for your sector." : zh("同一套產品，按您的行業配置。", locale)} accent={en ? "configured for your sector." : zh("按您的行業配置", locale)} lead={t(copy.lead, locale)} />
       <section className="section">
         <div className="container">

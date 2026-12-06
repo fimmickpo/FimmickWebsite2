@@ -342,7 +342,7 @@
       },
       {
         "el": "section",
-        "cls": "jobs",
+        "cls": "ways",
         "c": [
           {
             "el": "div",
@@ -367,19 +367,130 @@
                 ]
               },
               {
-                "el": "ul",
-                "cls": "bul",
+                "el": "div",
+                "cls": "ways-grid",
                 "c": [
                   {
-                    "el": "li",
+                    "el": "article",
+                    "cls": "way",
                     "c": [
-                      "SME fast track. Small and medium-sized teams can begin with AI SME Solution, a standalone, single simplified acquisition workspace designed for lightweight onboarding. Online Pay-Now is a future onboarding direction; this website does not yet offer fully independent self-serve activation. It excludes heavy backend AI Ops. They can add a single product later if they need it."
+                      {
+                        "el": "h3",
+                        "c": [
+                          "SME fast track"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Small and medium-sized teams can begin with ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/ai-sme-solution",
+                            "c": [
+                              "AI SME Solution"
+                            ]
+                          },
+                          ", a standalone, single simplified acquisition workspace designed for lightweight onboarding. It excludes heavy backend AI Ops. They can add a single product later if they need it."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "disclaimer",
+                        "c": [
+                          "Online Pay-Now is a future onboarding direction; this website does not yet offer fully independent self-serve activation."
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "way-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/products/ai-sme-solution",
+                            "c": [
+                              "AI SME Solution",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
                   {
-                    "el": "li",
+                    "el": "article",
+                    "cls": "way",
                     "c": [
-                      "Enterprise track. Mid-sized and larger organisations can start with one high-value product, then extend into a closed loop, and — if they choose — use FIMMICK AI Platform as the enterprise foundation. AI GTM OS is a parallel line for new markets, B2B and going global; it is not a step that has to come after the platform."
+                      {
+                        "el": "h3",
+                        "c": [
+                          "Enterprise track"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Mid-sized and larger organisations can start with one high-value product, then extend into a closed loop, and — if they choose — use FIMMICK AI Platform as the enterprise foundation."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI GTM OS is a parallel line for new markets, B2B and going global; it is not a step that has to come after the platform."
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "way-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/products/ai-gtm-os",
+                            "c": [
+                              "AI GTM OS",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -390,7 +501,7 @@
       },
       {
         "el": "section",
-        "cls": "jobs",
+        "cls": "loops",
         "c": [
           {
             "el": "div",
@@ -415,25 +526,234 @@
                 ]
               },
               {
-                "el": "ul",
-                "cls": "bul",
+                "el": "ol",
+                "cls": "loop-grid",
                 "c": [
                   {
                     "el": "li",
+                    "cls": "loop",
                     "c": [
-                      "Acquisition and going-global loop. GEO / AI SEO, then AI Website / AI eCommerce Site, then AI GTM OS, then AI CRM."
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "attrs": {
+                          "aria-hidden": "true"
+                        },
+                        "c": [
+                          "01"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "Acquisition and going-global loop"
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "loop-steps",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/geo",
+                                "c": [
+                                  "GEO / AI SEO"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/ai-website",
+                                "c": [
+                                  "AI Website / AI eCommerce Site"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/ai-gtm-os",
+                                "c": [
+                                  "AI GTM OS"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/crm-ops",
+                                "c": [
+                                  "AI CRM"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
                   {
                     "el": "li",
+                    "cls": "loop",
                     "c": [
-                      "Brand, reputation and content loop. AI Social Listening / Insight Discovery, then GEO / AI SEO, then AI Content Studio and AI Content Calendar, with AI Creator Studio when the work is a creator or KOC programme."
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "attrs": {
+                          "aria-hidden": "true"
+                        },
+                        "c": [
+                          "02"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "Brand, reputation and content loop"
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "loop-steps",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/social-listening",
+                                "c": [
+                                  "AI Social Listening / Insight Discovery"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/geo",
+                                "c": [
+                                  "GEO / AI SEO"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/content-studio",
+                                "c": [
+                                  "AI Content Studio"
+                                ]
+                              },
+                              " and ",
+                              {
+                                "el": "a",
+                                "href": "/en/products/content-calendar",
+                                "c": [
+                                  "AI Content Calendar"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          "Add ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/ai-creator-studio",
+                            "c": [
+                              "AI Creator Studio"
+                            ]
+                          },
+                          " when the work is a creator or KOC programme."
+                        ]
+                      }
                     ]
                   },
                   {
                     "el": "li",
+                    "cls": "loop",
                     "c": [
-                      "Governed operations upgrade. Start with one product such as AI Ops or AI Ad Copilot, then, if you need unified permissions, billing, token allocation and API or MCP connections, extend to FIMMICK AI Platform."
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "attrs": {
+                          "aria-hidden": "true"
+                        },
+                        "c": [
+                          "03"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "Governed operations upgrade"
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "loop-steps",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              "Start with one product such as ",
+                              {
+                                "el": "a",
+                                "href": "/en/products/ai-ops",
+                                "c": [
+                                  "AI Ops"
+                                ]
+                              },
+                              " or ",
+                              {
+                                "el": "a",
+                                "href": "/en/products/ad-copilot",
+                                "c": [
+                                  "AI Ad Copilot"
+                                ]
+                              },
+                              "."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "If you need unified permissions, billing, token allocation and API or MCP connections, extend to ",
+                              {
+                                "el": "a",
+                                "href": "/en/products/aip",
+                                "c": [
+                                  "FIMMICK AI Platform"
+                                ]
+                              },
+                              "."
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -1192,7 +1512,8 @@
               }
             ]
           }
-        ]
+        ],
+        "cls": "catalog"
       },
       {
         "el": "section",
@@ -1454,12 +1775,6 @@
             "cls": "container",
             "c": [
               {
-                "el": "h2",
-                "c": [
-                  "Questions"
-                ]
-              },
-              {
                 "el": "div",
                 "cls": "hitl-layout",
                 "c": [
@@ -1538,6 +1853,12 @@
                       }
                     ]
                   }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Questions"
                 ]
               },
               {
@@ -1973,7 +2294,7 @@
       },
       {
         "el": "section",
-        "cls": "jobs",
+        "cls": "ways",
         "c": [
           {
             "el": "div",
@@ -1998,19 +2319,130 @@
                 ]
               },
               {
-                "el": "ul",
-                "cls": "bul",
+                "el": "div",
+                "cls": "ways-grid",
                 "c": [
                   {
-                    "el": "li",
+                    "el": "article",
+                    "cls": "way",
                     "c": [
-                      "中小企快軌。中小企團隊可以 AI SME Solution 開始，這是獨立的單一精簡獲客工作區，以輕量化導入為方向。Online Pay-Now 僅為未來開通方向；本網站尚未提供完全獨立的自助啟用。不含重型後台 AI Ops。其後如有需要再加購單項產品。"
+                      {
+                        "el": "h3",
+                        "c": [
+                          "中小企快軌"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "中小企團隊可以 ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/ai-sme-solution",
+                            "c": [
+                              "AI SME Solution"
+                            ]
+                          },
+                          " 開始，這是獨立的單一精簡獲客工作區，以輕量化導入為方向。不含重型後台 AI Ops。其後如有需要再加購單項產品。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "disclaimer",
+                        "c": [
+                          "Online Pay-Now 僅為未來開通方向；本網站尚未提供完全獨立的自助啟用。"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "way-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/products/ai-sme-solution",
+                            "c": [
+                              "AI SME Solution",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
                   {
-                    "el": "li",
+                    "el": "article",
+                    "cls": "way",
                     "c": [
-                      "企業專軌。中大型機構可由一項高價值產品開始，再延伸為閉環組合，並可按需要以 FIMMICK AI Platform 作為企業底座。AI GTM OS 是面向新市場、B2B 及出海的平行支線，並不是必須先完成平台才可加購的步驟。"
+                      {
+                        "el": "h3",
+                        "c": [
+                          "企業專軌"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "中大型機構可由一項高價值產品開始，再延伸為閉環組合，並可按需要以 FIMMICK AI Platform 作為企業底座。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI GTM OS 是面向新市場、B2B 及出海的平行支線，並不是必須先完成平台才可加購的步驟。"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "way-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/products/ai-gtm-os",
+                            "c": [
+                              "AI GTM OS",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -2021,7 +2453,7 @@
       },
       {
         "el": "section",
-        "cls": "jobs",
+        "cls": "loops",
         "c": [
           {
             "el": "div",
@@ -2046,25 +2478,234 @@
                 ]
               },
               {
-                "el": "ul",
-                "cls": "bul",
+                "el": "ol",
+                "cls": "loop-grid",
                 "c": [
                   {
                     "el": "li",
+                    "cls": "loop",
                     "c": [
-                      "獲客與出海閉環。GEO / AI SEO，再到 AI Website / AI eCommerce Site，再到 AI GTM OS，再到 AI CRM。"
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "attrs": {
+                          "aria-hidden": "true"
+                        },
+                        "c": [
+                          "01"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "獲客與出海閉環"
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "loop-steps",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/geo",
+                                "c": [
+                                  "GEO / AI SEO"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/ai-website",
+                                "c": [
+                                  "AI Website / AI eCommerce Site"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/ai-gtm-os",
+                                "c": [
+                                  "AI GTM OS"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/crm-ops",
+                                "c": [
+                                  "AI CRM"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
                   {
                     "el": "li",
+                    "cls": "loop",
                     "c": [
-                      "品牌聲譽與內容閉環。AI Social Listening / Insight Discovery，再到 GEO / AI SEO，再到 AI Content Studio 與 AI Content Calendar；若工作屬創作者或 KOC 計劃，再加上 AI Creator Studio。"
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "attrs": {
+                          "aria-hidden": "true"
+                        },
+                        "c": [
+                          "02"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "品牌聲譽與內容閉環"
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "loop-steps",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/social-listening",
+                                "c": [
+                                  "AI Social Listening / Insight Discovery"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/geo",
+                                "c": [
+                                  "GEO / AI SEO"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/content-studio",
+                                "c": [
+                                  "AI Content Studio"
+                                ]
+                              },
+                              " 與 ",
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/content-calendar",
+                                "c": [
+                                  "AI Content Calendar"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          "若工作屬創作者或 KOC 計劃，再加上 ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/ai-creator-studio",
+                            "c": [
+                              "AI Creator Studio"
+                            ]
+                          },
+                          "。"
+                        ]
+                      }
                     ]
                   },
                   {
                     "el": "li",
+                    "cls": "loop",
                     "c": [
-                      "治理型營運升級。先由單項產品開始，例如 AI Ops 或 AI Ad Copilot；若需要統一權限、帳單、Token 配額及 API 或 MCP 接駁，再延伸至 FIMMICK AI Platform。"
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "attrs": {
+                          "aria-hidden": "true"
+                        },
+                        "c": [
+                          "03"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "治理型營運升級"
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "loop-steps",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              "先由單項產品開始，例如 ",
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/ai-ops",
+                                "c": [
+                                  "AI Ops"
+                                ]
+                              },
+                              " 或 ",
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/ad-copilot",
+                                "c": [
+                                  "AI Ad Copilot"
+                                ]
+                              },
+                              "。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "若需要統一權限、帳單、Token 配額及 API 或 MCP 接駁，再延伸至 ",
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/aip",
+                                "c": [
+                                  "FIMMICK AI Platform"
+                                ]
+                              },
+                              "。"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -2841,7 +3482,8 @@
               }
             ]
           }
-        ]
+        ],
+        "cls": "catalog"
       },
       {
         "el": "section",
@@ -3103,12 +3745,6 @@
             "cls": "container",
             "c": [
               {
-                "el": "h2",
-                "c": [
-                  "常見問題"
-                ]
-              },
-              {
                 "el": "div",
                 "cls": "hitl-layout",
                 "c": [
@@ -3194,6 +3830,12 @@
                       }
                     ]
                   }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "常見問題"
                 ]
               },
               {
@@ -3629,7 +4271,7 @@
       },
       {
         "el": "section",
-        "cls": "jobs",
+        "cls": "ways",
         "c": [
           {
             "el": "div",
@@ -3654,19 +4296,130 @@
                 ]
               },
               {
-                "el": "ul",
-                "cls": "bul",
+                "el": "div",
+                "cls": "ways-grid",
                 "c": [
                   {
-                    "el": "li",
+                    "el": "article",
+                    "cls": "way",
                     "c": [
-                      "中小企快轨。中小企团队可以 AI SME Solution 开始，这是独立的单一精简获客工作区，以轻量化导入为方向。Online Pay-Now 仅为未来开通方向；本网站尚未提供完全独立的自助启用。不含重型后台 AI Ops。其后如有需要再加购单项产品。"
+                      {
+                        "el": "h3",
+                        "c": [
+                          "中小企快轨"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "中小企团队可以 ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/ai-sme-solution",
+                            "c": [
+                              "AI SME Solution"
+                            ]
+                          },
+                          " 开始，这是独立的单一精简获客工作区，以轻量化导入为方向。不含重型后台 AI Ops。其后如有需要再加购单项产品。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "disclaimer",
+                        "c": [
+                          "Online Pay-Now 仅为未来开通方向；本网站尚未提供完全独立的自助启用。"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "way-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hans/products/ai-sme-solution",
+                            "c": [
+                              "AI SME Solution",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
                   {
-                    "el": "li",
+                    "el": "article",
+                    "cls": "way",
                     "c": [
-                      "企业专轨。中大型机构可由一项高价值产品开始，再延伸为闭环组合，并可按需要以 FIMMICK AI Platform 作为企业底座。AI GTM OS 是面向新市场、B2B 及出海的平行支线，并不是必须先完成平台才可加购的步骤。"
+                      {
+                        "el": "h3",
+                        "c": [
+                          "企业专轨"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "中大型机构可由一项高价值产品开始，再延伸为闭环组合，并可按需要以 FIMMICK AI Platform 作为企业底座。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "AI GTM OS 是面向新市场、B2B 及出海的平行支线，并不是必须先完成平台才可加购的步骤。"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "way-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hans/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hans/products/ai-gtm-os",
+                            "c": [
+                              "AI GTM OS",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -3677,7 +4430,7 @@
       },
       {
         "el": "section",
-        "cls": "jobs",
+        "cls": "loops",
         "c": [
           {
             "el": "div",
@@ -3702,25 +4455,234 @@
                 ]
               },
               {
-                "el": "ul",
-                "cls": "bul",
+                "el": "ol",
+                "cls": "loop-grid",
                 "c": [
                   {
                     "el": "li",
+                    "cls": "loop",
                     "c": [
-                      "获客与出海闭环。GEO / AI SEO，再到 AI Website / AI eCommerce Site，再到 AI GTM OS，再到 AI CRM。"
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "attrs": {
+                          "aria-hidden": "true"
+                        },
+                        "c": [
+                          "01"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "获客与出海闭环"
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "loop-steps",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/geo",
+                                "c": [
+                                  "GEO / AI SEO"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/ai-website",
+                                "c": [
+                                  "AI Website / AI eCommerce Site"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/ai-gtm-os",
+                                "c": [
+                                  "AI GTM OS"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/crm-ops",
+                                "c": [
+                                  "AI CRM"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
                   {
                     "el": "li",
+                    "cls": "loop",
                     "c": [
-                      "品牌声誉与内容闭环。AI Social Listening / Insight Discovery，再到 GEO / AI SEO，再到 AI Content Studio 与 AI Content Calendar；若工作属创作者或 KOC 计划，再加上 AI Creator Studio。"
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "attrs": {
+                          "aria-hidden": "true"
+                        },
+                        "c": [
+                          "02"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "品牌声誉与内容闭环"
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "loop-steps",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/social-listening",
+                                "c": [
+                                  "AI Social Listening / Insight Discovery"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/geo",
+                                "c": [
+                                  "GEO / AI SEO"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/content-studio",
+                                "c": [
+                                  "AI Content Studio"
+                                ]
+                              },
+                              " 与 ",
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/content-calendar",
+                                "c": [
+                                  "AI Content Calendar"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "note",
+                        "c": [
+                          "若工作属创作者或 KOC 计划，再加上 ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/ai-creator-studio",
+                            "c": [
+                              "AI Creator Studio"
+                            ]
+                          },
+                          "。"
+                        ]
+                      }
                     ]
                   },
                   {
                     "el": "li",
+                    "cls": "loop",
                     "c": [
-                      "治理型营运升级。先由单项产品开始，例如 AI Ops 或 AI Ad Copilot；若需要统一权限、帐单、Token 配额及 API 或 MCP 接驳，再延伸至 FIMMICK AI Platform。"
+                      {
+                        "el": "span",
+                        "cls": "num",
+                        "attrs": {
+                          "aria-hidden": "true"
+                        },
+                        "c": [
+                          "03"
+                        ]
+                      },
+                      {
+                        "el": "h3",
+                        "c": [
+                          "治理型营运升级"
+                        ]
+                      },
+                      {
+                        "el": "ol",
+                        "cls": "loop-steps",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              "先由单项产品开始，例如 ",
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/ai-ops",
+                                "c": [
+                                  "AI Ops"
+                                ]
+                              },
+                              " 或 ",
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/ad-copilot",
+                                "c": [
+                                  "AI Ad Copilot"
+                                ]
+                              },
+                              "。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "若需要统一权限、帐单、Token 配额及 API 或 MCP 接驳，再延伸至 ",
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/aip",
+                                "c": [
+                                  "FIMMICK AI Platform"
+                                ]
+                              },
+                              "。"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -4497,7 +5459,8 @@
               }
             ]
           }
-        ]
+        ],
+        "cls": "catalog"
       },
       {
         "el": "section",
@@ -4759,12 +5722,6 @@
             "cls": "container",
             "c": [
               {
-                "el": "h2",
-                "c": [
-                  "常见问题"
-                ]
-              },
-              {
                 "el": "div",
                 "cls": "hitl-layout",
                 "c": [
@@ -4850,6 +5807,12 @@
                       }
                     ]
                   }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "常见问题"
                 ]
               },
               {
