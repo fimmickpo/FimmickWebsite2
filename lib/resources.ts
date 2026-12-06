@@ -4,6 +4,7 @@ import summaryFixesJson from "@/content/legacy/summary-fixes.json";
 import { explainerVideo, guides, workshopResource } from "@/content/resources";
 import type { ResourceFormat, ResourceTopic } from "@/content/types";
 import { t, type LegacyLocale, type Locale } from "./i18n";
+import { stripUnverifiedClaims } from "./unverified-claims";
 import { KNOWLEDGE_PAGE_SIZE, listedIn, pageCountFor } from "./knowledge-paging";
 import { filterRows, type ResourceFilter } from "./resource-filter";
 
@@ -407,7 +408,7 @@ export function tidyExportLeftovers(blocks: Block[]): Block[] {
  * checkKhSourceProtection), so the sentence rejoin is not applied there.
  */
 export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyLocale, { verbatim = false }: { verbatim?: boolean } = {}): ArticleBlock[] {
-  let body: Block[] = stripLeakedCss(blocks);
+  let body: Block[] = stripUnverifiedClaims(stripLeakedCss(blocks), slug, locale);
   const hasRealHeadings = body.some((b) => b.t === "h");
   const n = body.length;
   const heading = (b: Block | undefined, text: string) => b?.t === "h" && b.x.trim() === text;
