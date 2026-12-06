@@ -79,6 +79,20 @@ describe("unverified company claims in the 2026 guides", () => {
     expect(tidyArticleBlocks(bodies.en["marketing-automation-roi-calculation"], "marketing-automation-roi-calculation", "en").some((b) => b.t === "p" && b.x.startsWith("Randomly exclude 5 to 10 percent"))).toBe(true);
   });
 
+  it("removes the two survey figures with no source found", () => {
+    const tidy = (slug: string, l: LegacyLocale) => tidyArticleBlocks(bodies[l][slug], slug, l).map((b) => (b.t === "rel" ? "" : text(b)));
+    for (const l of locales) {
+      for (const slug of ["corporate-ai-training-hong-kong", "generative-engine-optimization-guide"]) {
+        expect(bodies[l][slug].some((b) => /60 ?%/.test(text(b))), `${slug} ${l} source`).toBe(true);
+        expect(tidy(slug, l).some((t) => /60 ?%/.test(t)), `${slug} ${l}`).toBe(false);
+      }
+    }
+    expect(tidy("corporate-ai-training-hong-kong", "en")[0]).toBe("Corporate AI adoption in Hong Kong is accelerating faster than most workforces can absorb it.");
+    expect(tidy("generative-engine-optimization-guide", "zh-hant")).toContain(
+      "香港、新加坡和台灣的城市消費者採用 AI 輔助搜尋的速度，已超前許多西方市場。B2B 採購團隊在展開任何人工接觸之前，愈來愈多地使用 Perplexity 或 Copilot 來篩選供應商名單。",
+    );
+  });
+
   it("does not touch other articles", () => {
     const other = Object.keys(bodies.en).find((s) => !(s in UNVERIFIED_CLAIM_CUTS))!;
     expect(stripUnverifiedClaims(bodies.en[other], other, "en")).toBe(bodies.en[other]);
