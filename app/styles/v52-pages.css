@@ -646,3 +646,12 @@ img.motion-fallback{display:none}
 .v52-solutions .seg-grid>.pcard h3{margin:0}
 .v52-solutions .seg-grid>.pcard>p:not(.svc-gen){margin:0}
 @media (min-width:1024px){.v52-solutions .seg-grid>.pcard{grid-row:span 2}}
+/* Related links on service and solution pages (components/v52/pages/RelatedLinks.tsx). */
+:is(.v52-page) .related-grid{display:grid;gap:var(--s-6);margin-top:var(--s-4)}
+@media (min-width:768px){:is(.v52-page) .related-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+:is(.v52-page) .related-grid h3{margin:0 0 var(--s-3);font-size:17px;line-height:1.4;font-weight:800;color:var(--c-title)}
+:is(.v52-page) .related-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-2)}
+:is(.v52-page) .related-grid li{margin:0;padding:0}
+:is(.v52-page) .related-grid li::before{content:none}
+:is(.v52-page) .related-grid a{font-size:16px;line-height:1.5;color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-underline-offset:3px}
+:is(.v52-page) .related-grid a:hover{text-decoration-thickness:2px}
