@@ -5,6 +5,7 @@ import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { v52Catalog, v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
 import { treeFaqItems } from "@/lib/v52/pages/tree";
+import { serviceDetail, serviceFaqItems } from "@/lib/v52/pages/services";
 import { faqJsonLdFromItems, serviceJsonLd, softwareApplicationJsonLd, webPageJsonLd } from "@/lib/v52/structured-data";
 import { hasV52ShareImage } from "@/lib/og-v52";
 import { publicPages } from "@/lib/pages";
@@ -65,7 +66,10 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const meta = v52MetaDoc(locale, id);
   const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);
   const software = softwareApplicationJsonLd(locale, id, v52Route(id), meta.title, meta.description);
-  const faq = tree ? faqJsonLdFromItems(locale, v52Route(id), treeFaqItems(tree)) : null;
+  // Service pages are typed content, not trees: their FAQ comes from the visible FAQ section.
+  const serviceContent = tree ? null : serviceDetail(id, locale);
+  const faqItems = tree ? treeFaqItems(tree) : serviceContent ? serviceFaqItems(serviceContent) : [];
+  const faq = faqJsonLdFromItems(locale, v52Route(id), faqItems);
   const children = hubChildren(locale, id);
   const page = webPageJsonLd(locale, id, v52Route(id), meta.title, meta.description, children);
   // A JSX preload is emitted twice on this Next/React SSR path: once as the
