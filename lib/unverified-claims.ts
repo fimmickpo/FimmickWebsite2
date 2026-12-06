@@ -2,7 +2,9 @@
  * Company-scale claims in the June 2026 guides that the site cannot back up, cut at render: agent and
  * brand counts ("4,000+ AI agents", "500+ brands") and "eight Asian markets", which does not match the
  * locations the site states (docs/content/2026-guides-claims-review.md, section A; removal approved by
- * the site owner on 6 Dec 2026). The stored archive stays as exported.
+ * the site owner on 6 Dec 2026). Also two results credited to unnamed clients (section B), which the case
+ * policy does not allow without verification; removal approved the same day. The stored archive stays
+ * as exported.
  *
  * Each entry is exact text from that locale's body. A cut that is a whole paragraph drops it; any other
  * cut removes that text from the paragraph. tests/unit/unverified-claims.test.ts checks every cut still
@@ -11,6 +13,12 @@
 import type { LegacyLocale } from "./i18n";
 
 type Cuts = Partial<Record<LegacyLocale, string[]>>;
+
+// Section B: a result credited to an unnamed client, each its own paragraph.
+const STATE_CASE_EN =
+  "A mid-sized Hong Kong retailer deployed AI-driven personalisation across their CRM programme in early 2025. Within two quarters, they reported a 23% increase in repeat purchase rate among the AI-managed segment versus the control group. The cost saving from reduced manual campaign execution was meaningful. The revenue lift was six times larger.";
+const STATE_CASE_HANT = "一家香港中型零售商於2025年初在其CRM計劃中部署了AI驅動的個人化功能。在兩個季度內，AI管理的客群相比對照組，重複購買率提升了23%。減少人工執行活動所節省的成本相當可觀，而收入增長則是節省金額的六倍。";
+const STATE_CASE_HANS = "香港一家中型零售商于2025年初在其CRM项目中部署了AI驱动的个性化营销。两个季度内，与对照组相比，AI管理客户群的复购率提升了23%。减少人工活动执行所节省的成本相当可观，而收入增长则高出六倍。";
 
 export const UNVERIFIED_CLAIM_CUTS: Record<string, Cuts> = {
   "ai-workforce-vs-ai-tools": {
@@ -44,9 +52,9 @@ export const UNVERIFIED_CLAIM_CUTS: Record<string, Cuts> = {
     "zh-hans": ["FIMMICK已在亚洲500多个品牌中部署了超过4,000个AI代理。"],
   },
   "state-of-ai-marketing-asia-2026": {
-    en: [" [FIMMICK's AI Agent Platform](/platform/agents) currently has over 4,000 AI agents deployed across client operations in eight markets."],
-    "zh-hant": ["[FIMMICK的AI代理人平台](/platform/agents)目前已在八個市場的客戶運營中部署超過4,000個AI代理人。"],
-    "zh-hans": ["[FIMMICK的AI代理平台](/platform/agents)目前已在八个市场的客户运营中部署了超过4,000个AI代理。"],
+    en: [" [FIMMICK's AI Agent Platform](/platform/agents) currently has over 4,000 AI agents deployed across client operations in eight markets.", STATE_CASE_EN],
+    "zh-hant": ["[FIMMICK的AI代理人平台](/platform/agents)目前已在八個市場的客戶運營中部署超過4,000個AI代理人。", STATE_CASE_HANT],
+    "zh-hans": ["[FIMMICK的AI代理平台](/platform/agents)目前已在八个市场的客户运营中部署了超过4,000个AI代理。", STATE_CASE_HANS],
   },
   "fimmick-vs-salesforce-marketing-cloud": {
     en: [
@@ -60,6 +68,11 @@ export const UNVERIFIED_CLAIM_CUTS: Record<string, Cuts> = {
     en: [" and eight Asian markets"],
     "zh-hant": ["及八個亞洲市場"],
     "zh-hans": ["及八个亚洲市场"],
+  },
+  "marketing-automation-roi-calculation": {
+    en: ["A cosmetics brand in Taiwan running a post-purchase re-engagement sequence used a 10% holdout group over 90 days. The automated group generated 22% higher repurchase revenue per customer than the holdout group."],
+    "zh-hant": ["台灣一家美妝品牌在執行購後再互動序列時，以 10% 的保留組進行為期 90 天的測試，結果顯示自動化組的人均回購收益比保留組高出 22%。"],
+    "zh-hans": ["台湾某化妆品品牌在执行购后再互动序列时，采用 10% 的留存对照组，历时 90 天。结果显示，自动化组的人均复购收入比对照组高出 22%。"],
   },
   "koc-marketing-hong-kong-playbook": {
     en: [
