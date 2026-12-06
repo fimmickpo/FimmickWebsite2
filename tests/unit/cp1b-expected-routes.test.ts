@@ -5,6 +5,8 @@ import { locales } from "@/lib/i18n";
 import { DRAFT_PATHS, knownLocalePaths, publicPages } from "@/lib/pages";
 import { articleIndex, hasEnglish, knowledgePageCount, legacyEvents } from "@/lib/resources";
 import { paths } from "@/lib/routes";
+import { knowledgeCategories } from "@/app/[locale]/knowledge-hub/categories";
+import { categoryLocales } from "@/lib/archive-jsonld";
 
 /** Locale URLs the build must emit. This does not read .next. */
 export function expectedPublicRoutes(): string[] {
@@ -32,12 +34,15 @@ export function explicitRouteDelta(routes: string[]) {
   // Served for review but noindex and outside the sitemap (lib/pages DRAFT_PATHS); a draft product page is a draft, not an unpromoted product.
   const drafts = extra.filter((route) => (DRAFT_PATHS as readonly string[]).some((path) => route.endsWith(path)));
   const unpromotedProducts = extra.filter((route) => route.includes("/products/") && !drafts.includes(route));
-  const named = new Set([...zhHansKnowledgeFallback, ...zhHantEnglishWithoutHantRecord, ...unpromotedProducts, ...drafts]);
+  // Built, but outside the sitemap: a category page in a locale where it lists no articles.
+  const emptyCategories = extra.filter((route) => route.includes("/knowledge-hub/category/"));
+  const named = new Set([...emptyCategories, ...zhHansKnowledgeFallback, ...zhHantEnglishWithoutHantRecord, ...unpromotedProducts, ...drafts]);
   return {
     zhHansKnowledgeFallback,
     zhHantEnglishWithoutHantRecord,
     unpromotedProducts,
     drafts,
+    emptyCategories,
     unclassified: extra.filter((route) => !named.has(route)),
   };
 }
@@ -51,12 +56,14 @@ describe("CP1b expected routes", () => {
     expect(delta.unclassified).toEqual([]);
     expect(delta.zhHansKnowledgeFallback).toEqual(articleIndex.filter((article) => !article.locales["zh-hans"]).map((article) => `/zh-hans/knowledge-hub/${article.slug}`).sort());
     expect(delta.zhHantEnglishWithoutHantRecord).toEqual(articleIndex.filter((article) => hasEnglish(article) && !article.locales["zh-hant"]).map((article) => `/zh-hant/knowledge-hub/${article.slug}`).sort());
+    expect(delta.emptyCategories).toEqual(knowledgeCategories.flatMap((c) => locales.filter((l) => !categoryLocales(c.sections).includes(l)).map((l) => `/${l}/knowledge-hub/category/${c.slug}`)).sort());
+    expect(delta.emptyCategories).toHaveLength(3);
     expect(delta.drafts).toEqual(DRAFT_PATHS.flatMap((path) => locales.map((locale) => `/${locale}${path}`)).sort());
     expect(delta.unpromotedProducts).toEqual(products.filter((product) => product.promoted === false).flatMap((product) => locales.map((locale) => `/${locale}${paths.product(product.id)}`)).sort());
     if (process.env.CP1B_WRITE_ROUTES === "1") {
       writeFileSync(fixturePath, `${JSON.stringify({
         provenance: {
-          source: "publicPages(), knowledge-hub pages from 2, legacy events in every locale, zh-hans knowledge-hub fallbacks, zh-hant pages for English-labelled records with no zh-hant record, and unpromoted product slugs",
+          source: "publicPages(), knowledge-hub pages from 2, legacy events in every locale, zh-hans knowledge-hub fallbacks, zh-hant pages for English-labelled records with no zh-hant record, and unpromoted product slugs, and category pages in locales where they list no articles",
           independentOfEmittedHtml: true,
           independentOfMarkerBaseline: true,
         },

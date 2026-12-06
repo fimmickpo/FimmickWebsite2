@@ -12,6 +12,7 @@ import { knowledgeCategories } from "@/app/[locale]/knowledge-hub/categories";
 import { articleIndex, articleLocales, hasEnglish, knowledgePageCount, legacyEvents } from "./resources";
 import { locales, type LegacyLocale } from "./i18n";
 import { DRAFT_PATHS } from "./draft-paths.mjs";
+import { categoryLocales } from "./archive-jsonld";
 import { paths } from "./routes";
 
 /** Release date of the rebuilt pages (genuine modification date for sitemaps). */
@@ -53,7 +54,8 @@ export function publicPages(): PublicPage[] {
     page("/resources/guides", "resource"),
     page("/resources/videos", "resource"),
     page("/knowledge-hub", "hub"),
-    ...knowledgeCategories.map((c) => page(`/knowledge-hub/category/${encodeURIComponent(c.slug)}`, "category")),
+    // A category page is listed only in the locales where it shows articles (6 Dec 2026: three English pages showed none).
+    ...knowledgeCategories.map((c) => page(`/knowledge-hub/category/${encodeURIComponent(c.slug)}`, "category", REBUILD_DATE, categoryLocales(c.sections))),
     page("/events", "hub"),
     page("/fimmick-ecosystem", "hub"),
     ...members.map((m) => page(`/fimmick-ecosystem/${m.id}`, "member")),
@@ -125,6 +127,9 @@ export function knownLocalePaths(): string[] {
     if (!article.locales["zh-hans"]) routes.add(`/zh-hans/knowledge-hub/${article.slug}`);
     if (hasEnglish(article) && !article.locales["zh-hant"]) routes.add(`/zh-hant/knowledge-hub/${article.slug}`);
   }
+  // Every category page is still built in every locale (its production URL keeps working); the sitemap
+  // lists only the locales where it shows articles.
+  for (const c of knowledgeCategories) for (const locale of locales) routes.add(`/${locale}/knowledge-hub/category/${c.slug}`);
   for (const product of products) {
     if (product.promoted !== false) continue;
     for (const locale of locales) routes.add(`/${locale}${paths.product(product.id)}`);

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { href, locales, t, zh, type Locale } from "@/lib/i18n";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
-import { knowledgeHubItems } from "@/lib/archive-jsonld";
+import { categoryLocales, knowledgeHubItems } from "@/lib/archive-jsonld";
 import { JsonLd } from "@/components/JsonLd";
 import { knowledgePageCount } from "@/lib/resources";
 import { PageHero } from "@/components/ui";
@@ -49,7 +49,7 @@ export function KnowledgeHubView({ locale, page }: { locale: Locale; page: numbe
           <nav className="filter-bar" aria-label={locale === "en" ? "Categories" : zh("分類", locale)}>
             <div className="filter-group">
               <span className="filter-label">{locale === "en" ? "Category" : zh("分類", locale)}</span>
-              {knowledgeCategories.map((c) => (
+              {knowledgeCategories.filter((c) => categoryLocales(c.sections).includes(locale)).map((c) => (
                 <Link key={c.slug} className="filter-pill" prefetch={false} href={href(locale, `/knowledge-hub/category/${encodeURIComponent(c.slug)}`)}>
                   {c.slug}
                 </Link>
