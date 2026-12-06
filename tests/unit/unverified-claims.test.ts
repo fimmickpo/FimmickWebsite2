@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { tidyArticleBlocks } from "@/lib/resources";
-import { UNSOURCED_BENCHMARK_CUTS, UNVERIFIED_CLAIM_CUTS, stripUnverifiedClaims } from "@/lib/unverified-claims";
+import { SECOND_PASS_CUTS, UNSOURCED_BENCHMARK_CUTS, UNVERIFIED_CLAIM_CUTS, stripUnverifiedClaims } from "@/lib/unverified-claims";
 import type { LegacyLocale } from "@/lib/i18n";
 
 type Block = { t: "h" | "p"; x: string } | { t: "ul"; items: string[] };
@@ -14,10 +14,10 @@ const CLAIM = /4,?000\+? ?(AI )?(agents|代理|智能体)|500(\+|-plus| ?多| ?�
 
 describe("unverified company claims in the 2026 guides", () => {
   const pieces = (blocks: Block[]) => blocks.flatMap((b) => (b.t === "ul" ? b.items : [b.x]));
-  const count = (blocks: Block[], cut: string) => pieces(blocks).reduce((n, p) => n + p.split(cut).length - 1, 0);
+  const count = (blocks: Block[], cut: string) => pieces(blocks).reduce((n, p) => n + p.split(cut.replace(/…$/, "")).length - 1, 0);
 
   it("lists claim cuts that each match their source exactly once", () => {
-    for (const [slug, byLocale] of Object.entries(UNVERIFIED_CLAIM_CUTS)) {
+    for (const [slug, byLocale] of [...Object.entries(UNVERIFIED_CLAIM_CUTS), ...Object.entries(SECOND_PASS_CUTS)]) {
       for (const l of locales) {
         expect(byLocale[l]?.length, `${slug} ${l}`).toBeTruthy();
         for (const cut of byLocale[l]!) expect(count(bodies[l][slug] ?? [], cut), `${slug} ${l}: ${cut.slice(0, 40)}`).toBe(1);
@@ -65,10 +65,10 @@ describe("unverified company claims in the 2026 guides", () => {
   });
 
   it("drops a block only when a cut is the whole block", () => {
-    for (const table of [UNVERIFIED_CLAIM_CUTS, UNSOURCED_BENCHMARK_CUTS]) {
+    for (const table of [UNVERIFIED_CLAIM_CUTS, UNSOURCED_BENCHMARK_CUTS, SECOND_PASS_CUTS]) {
       for (const slug of Object.keys(table)) {
         for (const l of locales) {
-          const cuts = [...(UNVERIFIED_CLAIM_CUTS[slug]?.[l] ?? []), ...(UNSOURCED_BENCHMARK_CUTS[slug]?.[l] ?? [])].map((c) => c.trim());
+          const cuts = [UNVERIFIED_CLAIM_CUTS, UNSOURCED_BENCHMARK_CUTS, SECOND_PASS_CUTS].flatMap((t) => t[slug]?.[l] ?? []).map((c) => c.trim());
           const before = bodies[l][slug];
           const whole = before.filter((b) => (b.t === "ul" ? b.items.every((i) => cuts.includes(i.trim())) : cuts.includes(b.x.trim()))).length;
           expect(before.length - stripUnverifiedClaims(before, slug, l).length, `${slug} ${l}`).toBe(whole);
@@ -127,8 +127,23 @@ describe("unverified company claims in the 2026 guides", () => {
     );
   });
 
+  it("removes the second-pass competitor prices, multiple and Edelman attribution", () => {
+    const tidy = (slug: string, l: LegacyLocale) => tidyArticleBlocks(bodies[l][slug], slug, l).map((b) => (b.t === "rel" ? "" : text(b))).join("\n");
+    for (const l of locales) {
+      expect(tidy("fimmick-vs-sprinklr", l)).not.toMatch(/100,000|10 萬|10 万/);
+      expect(tidy("fimmick-vs-salesforce-marketing-cloud", l)).not.toMatch(/1,250|500,000/);
+      expect(tidy("first-party-data-strategy-asia", l)).not.toMatch(/two to three times|兩至三倍|两到三倍/);
+      expect(tidy("koc-marketing-hong-kong-playbook", l)).not.toMatch(/Edelman|愛德曼|爱德曼|branded content|品牌內容|品牌内容/);
+    }
+    expect(tidy("fimmick-vs-sprinklr", "zh-hant")).toContain("Sprinklr 採用企業級 SaaS 定價模式，落地實施一般需時六至十二個月。");
+    expect(tidy("fimmick-vs-salesforce-marketing-cloud", "en")).toContain("Implementation for a mid-market brand in Asia commonly runs six to eighteen months.");
+    expect(tidy("first-party-data-strategy-asia", "en")).toContain("A well-designed consent flow is a value exchange.");
+    // The "…" cut ends the paragraph at the sentence before it.
+    expect(tidy("koc-marketing-hong-kong-playbook", "en")).toContain("Xiaohongshu has become a significant discovery platform for Hong Kong consumers, especially in the 18–35 demographic.\n");
+  });
+
   it("does not touch other articles", () => {
-    const other = Object.keys(bodies.en).find((s) => !(s in UNVERIFIED_CLAIM_CUTS) && !(s in UNSOURCED_BENCHMARK_CUTS))!;
+    const other = Object.keys(bodies.en).find((s) => !(s in UNVERIFIED_CLAIM_CUTS) && !(s in UNSOURCED_BENCHMARK_CUTS) && !(s in SECOND_PASS_CUTS))!;
     expect(stripUnverifiedClaims(bodies.en[other], other, "en")).toBe(bodies.en[other]);
   });
 });

@@ -5,11 +5,14 @@
  * the site owner on 6 Dec 2026). Also two results credited to unnamed clients (section B), which the case
  * policy does not allow without verification; and two survey figures whose source could not be found
  * (section D); and industry benchmarks and market prices with no source (section C, UNSOURCED_BENCHMARK_CUTS).
- * Removal of all of these approved the same day. The stored archive stays
+ * Removal of all of these approved the same day. A second pass (section F, SECOND_PASS_CUTS): competitor prices
+ * with no date or source, an unsourced multiple and an unverified Edelman attribution; removal approved 7 Dec 2026. The stored archive stays
  * as exported.
  *
  * Each entry is exact text from that locale's body. A cut equal to a whole heading, paragraph or list item
- * drops it (a list left empty goes too); any other cut removes that text from the block. tests/unit/unverified-claims.test.ts checks every cut still
+ * drops it (a list left empty goes too); any other cut removes that text from the block. A cut ending in "…"
+ * removes from that text to the end of its block (used where quoting the whole sentence would bring
+ * characters into the source that no page publishes, which the font-subset check would then demand). tests/unit/unverified-claims.test.ts checks every cut still
  * matches its source exactly once, so an edited export cannot let a claim back in silently.
  */
 import type { LegacyLocale } from "./i18n";
@@ -94,13 +97,18 @@ export const UNVERIFIED_CLAIM_CUTS: Record<string, Cuts> = {
 
 type Block = { t: "h" | "p"; x: string } | { t: "ul"; items: string[] };
 
-const cutsFor = (slug: string, locale: LegacyLocale): string[] => [...(UNVERIFIED_CLAIM_CUTS[slug]?.[locale] ?? []), ...(UNSOURCED_BENCHMARK_CUTS[slug]?.[locale] ?? [])];
+const cutsFor = (slug: string, locale: LegacyLocale): string[] => [UNVERIFIED_CLAIM_CUTS, UNSOURCED_BENCHMARK_CUTS, SECOND_PASS_CUTS].flatMap((table) => table[slug]?.[locale] ?? []);
 
 /** One text with the cuts applied: null when a cut is the whole text. */
 function cutText(text: string, cuts: string[]): string | null {
   if (cuts.some((cut) => cut.trim() === text.trim())) return null;
   let x = text;
-  for (const cut of cuts) if (x.includes(cut)) x = x.replace(cut, "");
+  for (const cut of cuts) {
+    if (cut.endsWith("…")) {
+      const at = x.indexOf(cut.slice(0, -1));
+      if (at >= 0) x = x.slice(0, at);
+    } else if (x.includes(cut)) x = x.replace(cut, "");
+  }
   return x === text ? text : x.trim() || null;
 }
 
@@ -262,5 +270,30 @@ export const UNSOURCED_BENCHMARK_CUTS: Record<string, Cuts> = {
     "zh-hans": [
       "亚洲市场研究数据持续显示，微型和纳米创作者的互动率是拥有 10 万及以上粉丝账号的 3 至 8 倍。",
     ],
+  },
+};
+
+// Section F: what a second pass found after the removals above.
+export const SECOND_PASS_CUTS: Record<string, Cuts> = {
+  "fimmick-vs-sprinklr": {
+    en: [" Contracts typically start at USD 100,000 per year."],
+    "zh-hant": ["，合約通常起步於每年 10 萬美元"],
+    "zh-hans": ["，合同通常从每年 10 万美元起步"],
+  },
+  "fimmick-vs-salesforce-marketing-cloud": {
+    en: ["Salesforce Marketing Cloud pricing starts at around USD 1,250 per month for basic tiers and scales rapidly. Enterprise deployments typically run USD 50,000 to USD 500,000 or more annually before implementation costs. "],
+    "zh-hant": ["Salesforce Marketing Cloud 的基礎方案定價約由每月 USD 1,250 起，並隨需求快速上升。企業級部署在實施費用之外，年費通常達 USD 50,000 至 USD 500,000 或以上。"],
+    "zh-hans": ["Salesforce Marketing Cloud 基础版定价约从每月 1,250 美元起，并随规模快速增长。企业级部署的年度费用通常在 50,000 至 500,000 美元以上，尚不含实施费用。"],
+  },
+  "first-party-data-strategy-asia": {
+    en: [" — brands that frame consent as a benefit see opt-in rates two to three times higher"],
+    "zh-hant": ["——以利益框架呈現同意的品牌，其用戶授權率往往高出兩至三倍"],
+    "zh-hans": ["——将同意定位为用户利益的品牌，其授权率往往高出两到三倍"],
+  },
+  "koc-marketing-hong-kong-playbook": {
+    // The paragraph's last sentence, from its start to the end.
+    en: [" Consumer trust in advertising in Hong Kong is low — a 2023 Edelman Trust Barometer survey found…"],
+    "zh-hant": ["香港消費者對廣告的信任度偏低——2023 年愛德曼信任度調查發現…"],
+    "zh-hans": ["香港消费者对广告的信任度较低——2023 年爱德曼信任晴雨表调查显示…"],
   },
 };
