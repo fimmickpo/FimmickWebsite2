@@ -19,11 +19,12 @@ const attrs = (n: Node, key: "href" | "lang", out: string[] = []): string[] => {
   return out;
 };
 
-// 6 Dec 2026 (owner's go-ahead): the zh-Hans privacy, terms, cookies and data-deletion pages showed the
-// English policy. They are now the zh-Hant text converted with the site's own table (lib/hans), as every
-// other zh-Hans page is.
+// 6 Dec 2026 (owner's go-ahead): the zh-Hans terms and cookies pages showed the English policy. They are
+// now the zh-Hant text converted with the site's own table (lib/hans), as every other zh-Hans page is.
+// Privacy and data deletion stay English: their zh-Hant text is an older draft that still calls points
+// "待確認" that the English policy now states, so converting it would publish outdated policy text.
 describe("zh-Hans legal pages", () => {
-  for (const id of ["privacy", "terms", "cookies", "data-deletion"]) {
+  for (const id of ["terms", "cookies"]) {
     it(`${id} is the zh-Hant text converted to Simplified, with zh-Hans links`, () => {
       const hant = v52RenderedTree(id, "zh-hant") as unknown as Node;
       const hans = v52RenderedTree(id, "zh-hans") as unknown as Node;
@@ -35,4 +36,11 @@ describe("zh-Hans legal pages", () => {
       expect(meta.description).toBe(toHans(v52MetaDoc("zh-hant", id).description));
     });
   }
+
+  it("never carry a to-be-confirmed marker", () => {
+    for (const id of ["privacy", "terms", "cookies", "data-deletion"]) {
+      const text = strings(v52RenderedTree(id, "zh-hans") as unknown as Node).join(" ");
+      expect(text, id).not.toMatch(/待确认|待確認/);
+    }
+  });
 });
