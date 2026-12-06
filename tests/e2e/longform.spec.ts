@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 
 const RUN = ".v52-page :is(.sec,.prod-sec)>.container:has(>h2~h2)";
 
-for (const path of ["/en/solutions", "/en/solutions/property", "/zh-hant/solutions"]) {
+for (const path of ["/en/solutions/property", "/zh-hans/solutions/property"]) {
   test(`${path}: each heading starts level with its content at 1440px, and headings never overlap`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
@@ -27,6 +27,32 @@ for (const path of ["/en/solutions", "/en/solutions/property", "/zh-hant/solutio
     await page.mouse.wheel(0, 1500);
     const positions = await page.locator(`${RUN}>h2`).evaluateAll((hs) => hs.map((h) => getComputedStyle(h).position));
     expect(positions.every((p) => p !== "sticky" && p !== "fixed")).toBe(true);
+  });
+}
+
+// Solutions hub redesign (6 Dec 2026): the long run became four sections (why, by role, by industry, by
+// team) of cards. Styles: .v52-solutions in app/styles/v52-pages.css.
+for (const path of ["/en/solutions", "/zh-hant/solutions"]) {
+  test(`${path}: pains beside how we help, and industry and team entries as a card grid`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
+    await expect(page.locator(".v52-solutions .sol-segs")).toHaveCount(2);
+    const [pains, help] = await page.locator(".v52-solutions .why-grid > div").evaluateAll((ds) => ds.map((d) => d.getBoundingClientRect().toJSON()));
+    expect(Math.abs(pains.top - help.top)).toBeLessThanOrEqual(1);
+    expect(help.left).toBeGreaterThan(pains.right - 1);
+    // industry cards: several to a row, none overlapping
+    const cards = await page.locator(".v52-solutions .sol-segs").first().locator(".seg-card").evaluateAll((cs) => cs.map((c) => c.getBoundingClientRect().toJSON()));
+    expect(cards.length).toBeGreaterThan(3);
+    expect(Math.abs(cards[1].top - cards[0].top)).toBeLessThanOrEqual(1);
+    expect(cards[1].left).toBeGreaterThan(cards[0].right - 1);
+    // scenario anchors that other pages link to stay on the page
+    for (const id of ["scenario-retail", "scenario-hospitality", "scenario-fnb", "scenario-buying"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    const stacked = await page.locator(".v52-solutions .sol-segs").first().locator(".seg-card").evaluateAll((cs) => cs.slice(0, 3).map((c) => c.getBoundingClientRect().top));
+    expect(stacked[1]).toBeGreaterThan(stacked[0]);
+    expect(stacked[2]).toBeGreaterThan(stacked[1]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
   });
 }
 
