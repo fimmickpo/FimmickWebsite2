@@ -1,12 +1,14 @@
 # Figures and claims in the 2026 Knowledge Hub guides: review list
 
-Prepared 6 Dec 2026 for the content owner. Nothing on the site has been changed. Every item below is quoted from the published English body (`content/legacy/articles-en.json`). The zh-Hant and zh-Hans versions are translations of the same text and carry the same claims.
+Prepared 6 Dec 2026 for the content owner. Every item below is quoted from the published English body (`content/legacy/articles-en.json`). The zh-Hant and zh-Hans versions are translations of the same text and carry the same claims.
 
 **Scope:** the 18 guides dated 6 Jun 2026. These are the only Knowledge Hub articles published after the relaunch, so they do not carry the "Archive article" note. That means a reader takes them as FIMMICK's current position.
 
 **Why this matters:** the site's own rules say no unverified KPIs, client counts or ROI figures (see the case policy in `llms.txt`), and the project brief says nothing may be fabricated. The archive's "About FIMMICK" block, which carried "4,000+ AI agents for 500+ brands", is already removed at render (`lib/resources.ts`, award pass 3). The same claim still appears inside these guides.
 
-## A. Company claims (highest priority)
+## A. Company claims: removed
+
+**Status:** the owner chose removal on 6 Dec 2026. PR #106 cuts these sentences at render in all three languages (`lib/unverified-claims.ts`). The same scan found the claim in four more guides, which #106 also covers: state-of-ai-marketing-asia-2026, fimmick-vs-salesforce-marketing-cloud, generative-engine-optimization-guide ("eight Asian markets") and koc-marketing-hong-kong-playbook ("eight Asian markets").
 
 These state facts about FIMMICK that the rest of the site does not make.
 
@@ -24,7 +26,8 @@ Three problems:
 - "Eight Asian markets" does not match the locations the site states elsewhere: Hong Kong headquarters, an office in Taiwan, and contact points in Singapore, mainland China, the United Kingdom and the UAE. Two of those are not in Asia.
 - "Since 2008" matches the site ("worked in digital since 2008"). Only the brand count in that sentence is at issue.
 
-Decision needed for each sentence: keep with an approved source, rewrite without the figure, or remove.
+
+Sections B to D below are still open.
 
 ## B. Unnamed client results
 
