@@ -131,7 +131,7 @@ describe("t839s3994 public fields", () => {
     expect(publishedMain("zh-hans", "services")).not.toContain("Specialists for a defined job");
   });
 
-  it("drops internal ledger notes outside locked heroes and keeps the solutions services hint", () => {
+  it("drops internal ledger notes outside locked heroes and the writer note on solutions", () => {
     expect(publishedMain("en", "services/digitalmarketing")).not.toContain("t806s3866");
     expect(publishedMain("zh-hant", "services/digitalmarketing")).not.toContain("t806s3866");
     expect(publishedMain("zh-hans", "services/digitalmarketing")).not.toContain("t806s3866");
@@ -141,7 +141,9 @@ describe("t839s3994 public fields", () => {
     expect(publishedMain("zh-hans", "services")).not.toContain("t806s3866");
     expect(publishedMain("zh-hans", "services")).toContain("协助推出及展示您 AI 工作流程的专项服务。");
     const solutions = publishedMain("zh-hans", "solutions");
-    expect(solutions).toContain("AI Transformation");
+    // 6 Dec 2026: the services hint was a writer instruction ("如需提到服务，只使用站上已有名称…须另行确认"),
+    // so it is gone; tests/unit/editorial-notes.test.ts keeps instructions like it off every page.
+    expect(solutions).not.toContain("只使用站上已有名称");
     // Booking buttons open the on-site form (audit fix 2), so the published link is /zh-hans/contact#book.
     expect(solutions).toContain('href="/zh-hans/contact#book">预约 20 分钟咨询</a>');
     expect(publishedMain("en", "home")).toContain(locked.enSl);
