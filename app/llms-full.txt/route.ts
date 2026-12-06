@@ -8,6 +8,8 @@ import { publicPages } from "@/lib/pages";
 import { v52Catalog, v52Description, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
 import { treeFaqItems } from "@/lib/v52/pages/tree";
 import { v52RenderedTree } from "@/components/v52/V52PageBody";
+import { ABOUT_META } from "@/content/company-meta";
+import { concernFaqItems } from "@/content/credential";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +43,7 @@ export function llmsFullText(origin: string): string {
   const out: string[] = [
     "# FIMMICK — full page text",
     "",
-    `> The English offer pages of fimmick.com in one file: each page's title, address, summary and the questions it answers. The short index and key facts are at ${origin}/llms.txt. Chinese pages are under /zh-hant/ and /zh-hans/.`,
+    `> The English offer pages of fimmick.com in one file, then How we work: each page's title, address, summary and the questions it answers. The short index and key facts are at ${origin}/llms.txt. Chinese pages are under /zh-hant/ and /zh-hans/.`,
   ];
   for (const section of SECTIONS) {
     // The section hub first, then its pages in catalog order.
@@ -56,6 +58,10 @@ export function llmsFullText(origin: string): string {
       for (const { question, answer } of faq) out.push("", `Q: ${oneLine(question)}`, `A: ${oneLine(answer)}`);
     }
   }
+  // How we work answers the common concerns (data, capacity, quality, value) as questions on the page.
+  const howWeWork = ABOUT_META["/about/how-we-work"];
+  out.push("", "## How we work", "", `### ${pageName(howWeWork.title.en)}`, "", `URL: ${origin}/en/about/how-we-work`, "", oneLine(howWeWork.description.en));
+  for (const { question, answer } of concernFaqItems("en")) out.push("", `Q: ${oneLine(question)}`, `A: ${oneLine(answer)}`);
   return `${out.join("\n")}\n`;
 }
 
