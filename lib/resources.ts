@@ -313,7 +313,7 @@ export function stripLeakedCss(blocks: Block[]): Block[] {
  * paragraph. tests/unit/archive-split-headings.test.ts checks known sentences and headings.
  */
 const SPLIT_FUNCTION_WORDS = new Set("the a an of to from into like or and with by for in on as is are was were be our your their its that which this these those than at about between across via without within through toward towards".split(" "));
-const SPLIT_CLOSE = /^[.,;:!?)\]，。、：；！？）」』”’%]/;
+const SPLIT_CLOSE = /^[.,;:!?)\]，。、：︰；！？）」』”’%]/;
 const SPLIT_OPEN_END = /[，、「『（(—–“‘]$/;
 const SPLIT_CODE = /[{};]\s*$|^\s*\/\/|^\s*[{}]|console\.|\$\w+\s*=/;
 const SPLIT_CJK = /[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]/;
@@ -323,7 +323,7 @@ function splitMidSentence(x: string, y: string): boolean {
   const b = y.trimStart();
   if (!a || !b || SPLIT_CODE.test(a) || SPLIT_CODE.test(b)) return false;
   if (SPLIT_CLOSE.test(b)) return true;
-  if (/^[a-z]/.test(b) && !/[.!?。！？:：]$/.test(a)) return true;
+  if (/^[a-z]/.test(b) && !/[.!?。！？:：︰]$/.test(a)) return true;
   return endsOnFunctionWord(a) || SPLIT_OPEN_END.test(a) || isSentenceFragment(a);
 }
 
@@ -377,6 +377,31 @@ export function rejoinSplitSentences(blocks: Block[]): Block[] {
 }
 
 /**
+ * 6 Dec 2026: two more export leftovers, fixed at render like the ones above.
+ * - WPBakery page-builder shortcodes ("[vc_row][vc_column css=…][vc_column_text]") printed as text in one
+ *   article; they are removed, and a block left empty goes.
+ * - An embedded video or a link card survived only as its bare URL set as a heading; it becomes a
+ *   paragraph linking to that URL.
+ * tests/unit/archive-export-leftovers.test.ts checks both.
+ */
+const BUILDER_SHORTCODE = /\[\/?vc_[a-z_]*(?:\s[^\]]*)?\]/g;
+export function tidyExportLeftovers(blocks: Block[]): Block[] {
+  const out: Block[] = [];
+  for (const b of blocks) {
+    if (b.t === "ul") {
+      const items = b.items.map((item) => item.replace(BUILDER_SHORTCODE, "").trim()).filter(Boolean);
+      if (items.length) out.push({ t: "ul", items });
+      continue;
+    }
+    const x = b.x.replace(BUILDER_SHORTCODE, "").trim();
+    if (!x) continue;
+    if (b.t === "h" && /^https?:\/\/\S+$/.test(x)) out.push({ t: "p", x: `[${x}](${x})` });
+    else out.push(x === b.x ? b : { t: b.t, x });
+  }
+  return out;
+}
+
+/**
  * `verbatim`: the zh-Hans fallback pages (an article with no Simplified record, shown in its source
  * language) keep the source body exactly as pinned by the CP1b gate (scripts/v52/cp1b-lib.mjs
  * checkKhSourceProtection), so the sentence rejoin is not applied there.
@@ -387,7 +412,7 @@ export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyL
   const n = body.length;
   const heading = (b: Block | undefined, text: string) => b?.t === "h" && b.x.trim() === text;
   if (n >= 4 && heading(body[n - 4], "About FIMMICK") && heading(body[n - 2], "Get Started")) body = body.slice(0, n - 4);
-  if (!verbatim) body = rejoinSplitSentences(body);
+  if (!verbatim) body = rejoinSplitSentences(tidyExportLeftovers(body));
   const out: ArticleBlock[] = [];
   for (let i = 0; i < body.length; i++) {
     const b = body[i];
