@@ -27,7 +27,7 @@ Three problems:
 - "Since 2008" matches the site ("worked in digital since 2008"). Only the brand count in that sentence is at issue.
 
 
-Sections B, C and D are removed too (see below). Section F lists what a second pass found after those removals.
+Sections B, C and D are removed too (see below). Section F, found by a second pass, is removed as well.
 
 ## B. Unnamed client results: removed
 
@@ -88,7 +88,9 @@ These are worked examples, clearly framed as arithmetic rather than results, so 
 - "A common model weights first and last touches at 40% each …"
 - "A well-constructed business case: total annual automation cost of HKD 900,000 … payback period of 3 months."
 
-## F. Second pass: left after the removals (open)
+## F. Second pass: left after the removals: removed
+
+**Status:** the owner chose removal on 7 Dec 2026. PR #110 cuts the competitor prices, the opt-in multiple and the Edelman sentence at render in all three languages.
 
 A rescan of the 18 rendered English bodies after #106 to #109 found these. They were not on the first list.
 
@@ -100,8 +102,7 @@ A rescan of the 18 rendered English bodies after #106 to #109 found these. They 
 - first-party-data-strategy-asia: "brands that frame consent as a benefit see opt-in rates two to three times higher."
 
 **A named source to check:**
-- koc-marketing-hong-kong-playbook: "a 2023 Edelman Trust Barometer survey found that peer recommendations ranked significantly above branded content across all age groups." Check that the 2023 Barometer has this Hong Kong finding, then link it or remove the attribution.
-
+- koc-marketing-hong-kong-playbook: "a 2023 Edelman Trust Barometer survey found that peer recommendations ranked significantly above branded content across all age groups." 
 **Fine as is:**
 - generative-engine-optimization-guide cites the 2023 Princeton / Georgia Tech / Allen AI work. A GEO paper by these institutions exists (Aggarwal et al., 2023); a link would help.
 - Vague phrasing with no figure, such as "consistently report higher ROI" and "research across Asian retail markets consistently shows": a style issue, not a factual claim.
