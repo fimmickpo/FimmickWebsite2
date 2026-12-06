@@ -5,7 +5,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { href, t, type L, type Locale, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { paths } from "@/lib/routes";
 import { workstreams, workstreamById } from "@/content/transformation";
 import { caseBySlug } from "@/content/cases";
@@ -142,6 +143,7 @@ export default async function WorkstreamPage({ params }: SlugParams) {
   const internal = caseBySlug("fimmick-ai-native-operating-model")!;
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: paths.workstream(w.id), title: t(w.name, locale), description: t(w.leadershipQuestion, locale) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "AI Transformation" : zh("AI 轉型", locale), path: "/ai-transformation" }, { label: t(w.name, locale) }]}

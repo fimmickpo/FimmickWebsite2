@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { href, t, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { paths } from "@/lib/routes";
 import { members, memberGroups, ecosystemBoundary } from "@/content/ecosystem";
 import { ui } from "@/content/ui";
@@ -35,6 +36,7 @@ export default async function MemberPage({ params }: SlugParams) {
   const related = casesFor({ service: m.services[0], industry: m.industries[0] }, 3).filter((c) => c.kind === "client-work");
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: paths.member(m.id), title: `${m.name} — ${t(m.role, locale)}`, description: t(m.need, locale) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "Ecosystem" : zh("生態系統", locale), path: "/fimmick-ecosystem" }, { label: m.name }]}

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { filterRows } from "@/lib/resource-filter";
 import { resourceFormats, resourceTopics } from "@/content/resources";
 import { ui } from "@/content/ui";
@@ -33,6 +34,7 @@ export default async function ResourcesPage({ params }: LocaleParams) {
   return (
     <Shell locale={locale} pathname={localePath(locale, "resources")}>
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: "/resources", title: t(copy.title, locale), description: t(copy.lead, locale), type: "CollectionPage" })} />
       <PageHero locale={locale} crumbs={[{ label: t(copy.title, locale) }]} eyebrow={t(copy.title, locale)} title={en ? "Guides, films and worked examples you can reuse." : zh("指南、短片及實例，都可以重用。", locale)} accent={en ? "you can reuse." : zh("都可以重用", locale)} lead={t(copy.lead, locale)} />
       <section className="section">
         <div className="container">

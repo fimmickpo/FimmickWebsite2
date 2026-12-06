@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { faqJsonLdFromItems } from "@/lib/v52/structured-data";
 import { paths } from "@/lib/routes";
 import { startOptions } from "@/content/home";
 import { solutions } from "@/content/solutions";
@@ -38,6 +40,8 @@ export default async function HowToStartPage({ params }: LocaleParams) {
   const en = locale === "en";
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: "/how-to-start", title: t(copy.title, locale), description: t(copy.lead, locale) })} />
+      <JsonLd data={faqJsonLdFromItems(locale, "/how-to-start", faqs.map((f) => ({ question: t(f.q, locale), answer: t(f.a, locale) })))} />
       <PageHero locale={locale} crumbs={[{ label: t(copy.title, locale) }]} eyebrow={t(copy.title, locale)} title={en ? "Start with one defined workflow." : zh("由一個清楚的流程開始。", locale)} accent={en ? "one defined workflow." : zh("一個清楚的流程", locale)} lead={t(copy.lead, locale)} />
       <section className="section">
         <div className="container">
