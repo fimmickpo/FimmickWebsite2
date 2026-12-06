@@ -302,12 +302,92 @@ export function stripLeakedCss(blocks: Block[]): Block[] {
   return out;
 }
 
-export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyLocale): ArticleBlock[] {
+/**
+ * 6 Dec 2026: the export turned bold words inside a sentence into headings of their own, so a sentence
+ * such as "Customer involvement is limited to interactions like **likes** or **shares**." printed as four
+ * headings and a lone ".". Neighbouring blocks are joined again when at least one is a heading and the
+ * break falls mid-sentence: the next block opens with closing punctuation or a lowercase word, or the
+ * first ends on a lowercase function word ("the", "of", "to") or an opening mark ("，", "「", "("). Code
+ * shown in tutorials is never joined. A joined run stays a heading only when it reads as one (no
+ * paragraph part, no comma, no full stop, at most 14 words, not starting lowercase); otherwise it is a
+ * paragraph. tests/unit/archive-split-headings.test.ts checks known sentences and headings.
+ */
+const SPLIT_FUNCTION_WORDS = new Set("the a an of to from into like or and with by for in on as is are was were be our your their its that which this these those than at about between across via without within through toward towards".split(" "));
+const SPLIT_CLOSE = /^[.,;:!?)\]，。、：；！？）」』”’%]/;
+const SPLIT_OPEN_END = /[，、「『（(—–“‘]$/;
+const SPLIT_CODE = /[{};]\s*$|^\s*\/\/|^\s*[{}]|console\.|\$\w+\s*=/;
+const SPLIT_CJK = /[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]/;
+
+function splitMidSentence(x: string, y: string): boolean {
+  const a = x.trimEnd();
+  const b = y.trimStart();
+  if (!a || !b || SPLIT_CODE.test(a) || SPLIT_CODE.test(b)) return false;
+  if (SPLIT_CLOSE.test(b)) return true;
+  if (/^[a-z]/.test(b) && !/[.!?。！？:：]$/.test(a)) return true;
+  return endsOnFunctionWord(a) || SPLIT_OPEN_END.test(a) || isSentenceFragment(a);
+}
+
+/** Text too long and comma-bearing to be a heading that stops before the sentence ends. */
+function isSentenceFragment(text: string): boolean {
+  if (!/[,，]/.test(text) || /[.。!！?？:：」』”"]$/.test(text)) return false;
+  return text.split(/\s+/).length >= 9 || (text.match(/[一-鿿]/g) ?? []).length >= 15;
+}
+
+function endsOnFunctionWord(text: string): boolean {
+  const a = text.trimEnd();
+  const last = a.match(/([A-Za-z]+)$/)?.[1];
+  return Boolean(last && SPLIT_FUNCTION_WORDS.has(last));
+}
+
+function glueSplit(x: string, y: string): string {
+  const a = x.trimEnd();
+  const b = y.trimStart();
+  if (SPLIT_CLOSE.test(b) || SPLIT_CJK.test(a.slice(-1)) || SPLIT_CJK.test(b[0]) || SPLIT_OPEN_END.test(a)) return a + b;
+  // A word cut in two ("member ↔ membe" + "r horizontal connections").
+  if (/^[b-hj-z]\s/.test(b) && /[a-z]$/.test(a)) return a + b;
+  return `${a} ${b}`;
+}
+
+export function rejoinSplitSentences(blocks: Block[]): Block[] {
+  type Run = { t: "h" | "p"; x: string; parts: ("h" | "p")[] };
+  const out: (Run | Block)[] = [];
+  for (const b of blocks) {
+    const prev = out[out.length - 1];
+    // A list item cut off at a function word ("The Bottlenecks of the") continues in the heading after it.
+    if (b.t === "h" && prev && prev.t === "ul" && prev.items.length && endsOnFunctionWord(prev.items[prev.items.length - 1])) {
+      const items = [...prev.items];
+      items[items.length - 1] = glueSplit(items[items.length - 1], b.x);
+      out[out.length - 1] = { t: "ul", items };
+      continue;
+    }
+    if (b.t !== "ul" && prev && "parts" in prev && (prev.parts.includes("h") || b.t === "h") && splitMidSentence(prev.x, b.x)) {
+      prev.x = glueSplit(prev.x, b.x);
+      prev.parts.push(b.t);
+      continue;
+    }
+    out.push(b.t === "ul" ? b : { t: b.t, x: b.x, parts: [b.t] });
+  }
+  return out.map((b): Block => {
+    if (!("parts" in b)) return b;
+    if (b.parts.length === 1) return { t: b.t, x: b.x };
+    const text = b.x.trim();
+    const heading = !b.parts.includes("p") && !/^[a-z(（]/.test(text) && !/[,，、.。!！]/.test(text) && text.split(/\s+/).length <= 14 && (text.match(/[\u4e00-\u9fff]/g) ?? []).length <= 40;
+    return { t: heading ? "h" : "p", x: b.x };
+  });
+}
+
+/**
+ * `verbatim`: the zh-Hans fallback pages (an article with no Simplified record, shown in its source
+ * language) keep the source body exactly as pinned by the CP1b gate (scripts/v52/cp1b-lib.mjs
+ * checkKhSourceProtection), so the sentence rejoin is not applied there.
+ */
+export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyLocale, { verbatim = false }: { verbatim?: boolean } = {}): ArticleBlock[] {
   let body: Block[] = stripLeakedCss(blocks);
   const hasRealHeadings = body.some((b) => b.t === "h");
   const n = body.length;
   const heading = (b: Block | undefined, text: string) => b?.t === "h" && b.x.trim() === text;
   if (n >= 4 && heading(body[n - 4], "About FIMMICK") && heading(body[n - 2], "Get Started")) body = body.slice(0, n - 4);
+  if (!verbatim) body = rejoinSplitSentences(body);
   const out: ArticleBlock[] = [];
   for (let i = 0; i < body.length; i++) {
     const b = body[i];
@@ -371,14 +451,14 @@ const CJK = /[㐀-鿿]/;
  * body, same script first, then the original's when the article is an archive duplicate. The text stays
  * verbatim; `lang` is the language it is written in, for the lang attribute.
  */
-export async function articleBody(slug: string, source: LegacyLocale): Promise<{ blocks: ArticleBlock[]; from: LegacyLocale; borrowed: boolean; lang: LegacyLocale }> {
-  const own = tidyArticleBlocks((await getArticleBlocks(source, slug)) ?? [], slug, source);
+export async function articleBody(slug: string, source: LegacyLocale, { verbatim = false }: { verbatim?: boolean } = {}): Promise<{ blocks: ArticleBlock[]; from: LegacyLocale; borrowed: boolean; lang: LegacyLocale }> {
+  const own = tidyArticleBlocks((await getArticleBlocks(source, slug)) ?? [], slug, source, { verbatim });
   if (own.length) return { blocks: own, from: source, borrowed: false, lang: source };
   const original = ARCHIVE_DUPLICATE_OF[slug];
   for (const s of original ? [slug, original] : [slug]) {
     for (const l of BODY_ORDER[source]) {
       if (s === slug && l === source) continue;
-      const blocks = tidyArticleBlocks((await getArticleBlocks(l, s)) ?? [], s, l);
+      const blocks = tidyArticleBlocks((await getArticleBlocks(l, s)) ?? [], s, l, { verbatim });
       if (!blocks.length) continue;
       const text = blocks.map((b) => (b.t === "ul" ? b.items.join(" ") : b.t === "rel" ? b.title : b.x)).join(" ");
       return { blocks, from: l, borrowed: true, lang: l === "zh-hans" ? "zh-hans" : CJK.test(text) ? "zh-hant" : "en" };
