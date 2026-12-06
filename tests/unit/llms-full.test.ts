@@ -4,6 +4,7 @@ import { publicPages } from "@/lib/pages";
 import { v52Catalog, v52Route } from "@/lib/v52/catalog";
 import { treeFaqItems } from "@/lib/v52/pages/tree";
 import { v52RenderedTree } from "@/components/v52/V52PageBody";
+import { concernFaqItems } from "@/content/credential";
 
 const origin = "https://www.fimmick.com";
 const body = async () => (await GET(new Request(`${origin}/llms-full.txt`, { headers: { host: "www.fimmick.com" } }))).text();
@@ -29,11 +30,21 @@ describe("llms-full.txt", () => {
 
   it("carries the page's own FAQ, word for word, and nothing more", async () => {
     const text = await body();
-    const pageFaq = Object.keys(v52Catalog().pages).flatMap((id) => treeFaqItems(v52RenderedTree(id, "en") ?? []));
+    const pageFaq = [...Object.keys(v52Catalog().pages).flatMap((id) => treeFaqItems(v52RenderedTree(id, "en") ?? [])), ...concernFaqItems("en")];
     const listed = [...text.matchAll(/^Q: (.*)\nA: (.*)$/gm)].map((m) => ({ question: m[1], answer: m[2] }));
     expect(listed.length).toBeGreaterThan(10);
     const known = new Set(pageFaq.map(({ question, answer }) => `${question}\n${answer}`));
     for (const item of listed) expect(known.has(`${item.question}\n${item.answer}`), item.question).toBe(true);
+  });
+
+  it("ends with How we work and the concerns that page answers", async () => {
+    const text = await body();
+    const at = text.indexOf("\n## How we work\n");
+    expect(at).toBeGreaterThan(0);
+    const section = text.slice(at);
+    expect(section).toContain(`URL: ${origin}/en/about/how-we-work\n`);
+    for (const { question, answer } of concernFaqItems("en")) expect(section).toContain(`Q: ${question}\nA: ${answer}\n`);
+    expect(section.match(/^## /gm)).toHaveLength(1);
   });
 
   it("uses no retired names, prices or internal draft markers", async () => {

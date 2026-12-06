@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { href, locales, t, zh, type Locale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { knowledgeHubItems } from "@/lib/archive-jsonld";
+import { JsonLd } from "@/components/JsonLd";
 import { knowledgePageCount } from "@/lib/resources";
 import { PageHero } from "@/components/ui";
 import { ArticleList } from "@/components/ArticleView";
@@ -22,12 +24,16 @@ const copy = {
 const pagePath = (page: number) => (page === 1 ? "/knowledge-hub" : `/knowledge-hub/page/${page}`);
 
 /** Each page is its own canonical; alternates list the locales that have that many pages. */
-export function knowledgeHubMetadata(locale: Locale, page: number): Metadata {
+const hubTitle = (locale: Locale, page: number) => {
   const title = t(copy.title, locale);
+  return page === 1 ? title : locale === "en" ? `${title}, page ${page}` : `${title}｜${zh(`第 ${page} 頁`, locale)}`;
+};
+
+export function knowledgeHubMetadata(locale: Locale, page: number): Metadata {
   return pageMetadata({
     locale,
     path: pagePath(page),
-    title: page === 1 ? title : locale === "en" ? `${title}, page ${page}` : `${title}｜${zh(`第 ${page} 頁`, locale)}`,
+    title: hubTitle(locale, page),
     description: t(copy.lead, locale),
     alternates: locales.filter((l) => knowledgePageCount(l) >= page),
   });
@@ -36,6 +42,7 @@ export function knowledgeHubMetadata(locale: Locale, page: number): Metadata {
 export function KnowledgeHubView({ locale, page }: { locale: Locale; page: number }) {
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: pagePath(page), title: hubTitle(locale, page), description: t(copy.lead, locale), type: "CollectionPage", items: knowledgeHubItems(locale, page) })} />
       <PageHero locale={locale} crumbs={[{ label: locale === "en" ? "Resources" : zh("資源中心", locale), path: "/resources" }, { label: t(copy.title, locale) }]} eyebrow={locale === "en" ? "Insights & articles" : zh("洞察與文章", locale)} title={t(copy.headline, locale)} accent={t(copy.accent, locale)} lead={t(copy.lead, locale)} />
       <section className="section">
         <div className="container">

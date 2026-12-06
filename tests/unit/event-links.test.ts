@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { eventArticle, eventNeighbours } from "@/lib/event-links";
+import { articleEvent, eventArticle, eventNeighbours, eventNodeId } from "@/lib/event-links";
 import { knownLocalePaths } from "@/lib/pages";
-import { legacyEvents } from "@/lib/resources";
+import { articleIndex, legacyEvents } from "@/lib/resources";
 
 // Every rendered locale route, including the zh-hans fallback pages the zh-hans Knowledge Hub lists.
 const pages = new Set(knownLocalePaths());
@@ -30,5 +30,18 @@ describe("event page links", () => {
     expect(last.earlier).toBeNull();
     for (let i = 1; i < legacyEvents.length; i++) expect(eventNeighbours(legacyEvents[i].id).newer?.id).toBe(legacyEvents[i - 1].id);
     expect(eventNeighbours("no-such-event")).toEqual({ newer: null, earlier: null });
+  });
+
+  it("links each event's write-up back to the event, whose page exists in every locale", () => {
+    const linked = articleIndex.filter((a) => articleEvent(a.slug));
+    expect(linked.length).toBe(legacyEvents.length);
+    for (const a of linked) {
+      for (const locale of ["en", "zh-hant", "zh-hans"]) expect(pages.has(`/${locale}/events/${a.slug}`), `${locale} ${a.slug}`).toBe(true);
+    }
+    expect(articleEvent("no-such-article")).toBeNull();
+  });
+
+  it("names the event's JSON-LD node on its canonical English page", () => {
+    expect(eventNodeId(legacyEvents[0].id)).toMatch(new RegExp(`/en/events/${legacyEvents[0].id}#event$`));
   });
 });

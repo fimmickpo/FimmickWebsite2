@@ -63,3 +63,10 @@ describe("/llms.txt uses published copy", () => {
     for (const claim of ["organising every enquiry", "replies by email", "how named AI assistants answer", "Threads、Instagram"]) expect(body, claim).not.toContain(claim);
   });
 });
+
+describe("/llms.txt points to its companion", () => {
+  it("links /llms-full.txt on the same host", async () => {
+    const body = await llmsBody();
+    expect(body).toContain("[llms-full.txt](https://www.fimmick.com/llms-full.txt)");
+  });
+});

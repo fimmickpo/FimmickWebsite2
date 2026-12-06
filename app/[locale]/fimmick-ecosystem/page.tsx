@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { paths } from "@/lib/routes";
 import { members, memberGroups, ecosystemBoundary } from "@/content/ecosystem";
 import { Shell } from "@/components/shell/Shell";
@@ -31,6 +32,7 @@ export default async function EcosystemPage({ params }: LocaleParams) {
   return (
     <Shell locale={locale} pathname={localePath(locale, "fimmick-ecosystem")}>
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: "/fimmick-ecosystem", title: t(copy.title, locale), description: t(copy.lead, locale), type: "CollectionPage", items: members.map((m) => ({ name: m.name, path: paths.member(m.id) })) })} />
       <PageHero
         locale={locale}
         photo={"community-event"}

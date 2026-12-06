@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { paths } from "@/lib/routes";
 import { objectives, services } from "@/content/services";
 import { casesFor } from "@/content/relations";
@@ -32,6 +33,7 @@ export default async function GrowthPage({ params }: LocaleParams) {
   const related = [...casesFor({ service: "digitalmarketing" }, 2), ...casesFor({ service: "crm-sales" }, 2)].filter((c, i, all) => all.findIndex((x) => x.slug === c.slug) === i).slice(0, 3);
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: "/growth", title: t(copy.title, locale), description: t(copy.lead, locale) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "Services" : zh("專業服務", locale), path: "/services" }, { label: t(copy.title, locale) }]}
