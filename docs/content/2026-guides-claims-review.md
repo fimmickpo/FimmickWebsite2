@@ -27,7 +27,7 @@ Three problems:
 - "Since 2008" matches the site ("worked in digital since 2008"). Only the brand count in that sentence is at issue.
 
 
-Section B is removed too (see below). Sections C and D are still open.
+Sections B and D are removed too (see below). Only section C is still open.
 
 ## B. Unnamed client results: removed
 
@@ -66,9 +66,10 @@ These are presented as typical results, but no study is cited. If they come from
 - **koc-marketing-hong-kong-playbook:** "Research across Asian markets consistently shows micro and nano creators generating 3x to 8x the engagement rate of accounts with 100,000 or more followers."
 - **kol-vs-koc-marketing-hong-kong:** KOL cost ranges per activation, for example "Mega KOL (1M+ followers) HKD 100,000-300,000+; Macro KOL (100K-1M) HKD 20,000-100,000; …". These are market prices, not FIMMICK's. They still need a source or a date, because they read as current rates.
 
-## D. A source is named but not linked
+## D. A source is named but not found: removed
 
-Check that each survey exists and says this, then link it.
+**Status:** neither source could be found (see the source check below), and the owner chose removal on 6 Dec 2026. PR #108 cuts both survey sentences at render in all three languages.
+
 
 - **corporate-ai-training-hong-kong:** "A 2024 survey by the Hong Kong Productivity Council found that over 60% of local enterprises had piloted at least one AI tool in the preceding 12 months, yet fewer than 25% reported that their staff felt confident using it in daily workflows."
 - **generative-engine-optimization-guide:** "Over 60% of Hong Kong professionals aged 25 to 44 had used an AI assistant for product or service research at least once in the previous month according to a 2024 survey." This one does not say whose survey.
