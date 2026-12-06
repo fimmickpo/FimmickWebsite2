@@ -258,9 +258,53 @@ export function isFlattenedHeading(text: string, next: Block | undefined, hasRea
   return words.every((w) => /^[A-Z0-9]/.test(w) || TITLE_SMALL_WORDS.has(w.toLowerCase()));
 }
 
+/**
+ * 6 Dec 2026: two articles (in all three languages) embedded a comparison table with its own <style>
+ * block, and the export kept the stylesheet as body text: ".custom-comparison-table {", "width: 100%;",
+ * "}" and its comments printed as headings and paragraphs. A run of stylesheet blocks starts at a rule
+ * for body, html, a class or an id (or a comment just before one) and ends at the first block that is
+ * not stylesheet text; it is dropped at render. The table's own cells after it stay.
+ * tests/unit/archive-leaked-css.test.ts checks that only those six bodies change.
+ */
+const CSS_RULE_OPEN = /^(?:body|html|[.#][a-z][\w-]*)(?:[\s,>+~:.#\w()[\]="-]*)\{(?:\s*[a-z-]+\s*:[^{};]+;)*\s*\}?$/i;
+const CSS_SELECTOR_CONT = /^[.#][a-z][\w-]*[\s,>+~:.#\w()[\]="-]*,$/i;
+const CSS_DECLARATION = /^[a-z-]+\s*:\s*[^{};]+;$/i;
+const blockText = (b: Block) => (b.t === "ul" ? "" : b.x.trim());
+export function stripLeakedCss(blocks: Block[]): Block[] {
+  const out: Block[] = [];
+  let inSheet = false;
+  let inComment = false;
+  for (let i = 0; i < blocks.length; i++) {
+    const text = blockText(blocks[i]);
+    if (inComment) {
+      if (text.endsWith("*/")) inComment = false;
+      continue;
+    }
+    const opensComment = text.startsWith("/*");
+    const commentClosed = opensComment && text.endsWith("*/") && text.length > 3;
+    if (!inSheet) {
+      // A comment counts only when the next block after it opens a rule.
+      const nextText = blocks[i + 1] ? blockText(blocks[i + 1]) : "";
+      if (CSS_RULE_OPEN.test(text) || (commentClosed && CSS_RULE_OPEN.test(nextText))) inSheet = true;
+      else {
+        out.push(blocks[i]);
+        continue;
+      }
+    }
+    if (opensComment) {
+      if (!commentClosed) inComment = true;
+      continue;
+    }
+    if (text === "}" || text === "*/" || CSS_RULE_OPEN.test(text) || CSS_SELECTOR_CONT.test(text) || CSS_DECLARATION.test(text)) continue;
+    inSheet = false;
+    out.push(blocks[i]);
+  }
+  return out;
+}
+
 export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyLocale): ArticleBlock[] {
-  let body: Block[] = blocks;
-  const hasRealHeadings = blocks.some((b) => b.t === "h");
+  let body: Block[] = stripLeakedCss(blocks);
+  const hasRealHeadings = body.some((b) => b.t === "h");
   const n = body.length;
   const heading = (b: Block | undefined, text: string) => b?.t === "h" && b.x.trim() === text;
   if (n >= 4 && heading(body[n - 4], "About FIMMICK") && heading(body[n - 2], "Get Started")) body = body.slice(0, n - 4);
