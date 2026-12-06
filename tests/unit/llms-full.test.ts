@@ -5,6 +5,7 @@ import { v52Catalog, v52Route } from "@/lib/v52/catalog";
 import { treeFaqItems } from "@/lib/v52/pages/tree";
 import { v52RenderedTree } from "@/components/v52/V52PageBody";
 import { concernFaqItems } from "@/content/credential";
+import { howToStartCopy, howToStartFaqItems } from "@/content/how-to-start";
 
 const origin = "https://www.fimmick.com";
 const body = async () => (await GET(new Request(`${origin}/llms-full.txt`, { headers: { host: "www.fimmick.com" } }))).text();
@@ -30,7 +31,7 @@ describe("llms-full.txt", () => {
 
   it("carries the page's own FAQ, word for word, and nothing more", async () => {
     const text = await body();
-    const pageFaq = [...Object.keys(v52Catalog().pages).flatMap((id) => treeFaqItems(v52RenderedTree(id, "en") ?? [])), ...concernFaqItems("en")];
+    const pageFaq = [...Object.keys(v52Catalog().pages).flatMap((id) => treeFaqItems(v52RenderedTree(id, "en") ?? [])), ...concernFaqItems("en"), ...howToStartFaqItems("en")];
     const listed = [...text.matchAll(/^Q: (.*)\nA: (.*)$/gm)].map((m) => ({ question: m[1], answer: m[2] }));
     expect(listed.length).toBeGreaterThan(10);
     const known = new Set(pageFaq.map(({ question, answer }) => `${question}\n${answer}`));
@@ -45,6 +46,21 @@ describe("llms-full.txt", () => {
     expect(section).toContain(`URL: ${origin}/en/about/how-we-work\n`);
     for (const { question, answer } of concernFaqItems("en")) expect(section).toContain(`Q: ${question}\nA: ${answer}\n`);
     expect(section.match(/^## /gm)).toHaveLength(1);
+  });
+
+  // 6 Dec 2026: /how-to-start's questions (its FAQPage JSON-LD since #85) join the file.
+  it("lists How to start and its questions before How we work", async () => {
+    const text = await body();
+    const at = text.indexOf("\n## How to start\n");
+    const end = text.indexOf("\n## How we work\n");
+    expect(at).toBeGreaterThan(0);
+    expect(end).toBeGreaterThan(at);
+    const section = text.slice(at, end);
+    expect(section).toContain(`URL: ${origin}/en/how-to-start\n`);
+    expect(section).toContain(howToStartCopy.lead.en);
+    const items = howToStartFaqItems("en");
+    expect(items).toHaveLength(3);
+    for (const { question, answer } of items) expect(section).toContain(`Q: ${question}\nA: ${answer}\n`);
   });
 
   it("uses no retired names, prices or internal draft markers", async () => {
