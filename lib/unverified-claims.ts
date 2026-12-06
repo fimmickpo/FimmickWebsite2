@@ -4,11 +4,12 @@
  * locations the site states (docs/content/2026-guides-claims-review.md, section A; removal approved by
  * the site owner on 6 Dec 2026). Also two results credited to unnamed clients (section B), which the case
  * policy does not allow without verification; and two survey figures whose source could not be found
- * (section D). Removal of both groups approved the same day. The stored archive stays
+ * (section D); and industry benchmarks and market prices with no source (section C, UNSOURCED_BENCHMARK_CUTS).
+ * Removal of all of these approved the same day. The stored archive stays
  * as exported.
  *
- * Each entry is exact text from that locale's body. A cut that is a whole paragraph drops it; any other
- * cut removes that text from the paragraph. tests/unit/unverified-claims.test.ts checks every cut still
+ * Each entry is exact text from that locale's body. A cut equal to a whole heading, paragraph or list item
+ * drops it (a list left empty goes too); any other cut removes that text from the block. tests/unit/unverified-claims.test.ts checks every cut still
  * matches its source exactly once, so an edited export cannot let a claim back in silently.
  */
 import type { LegacyLocale } from "./i18n";
@@ -93,20 +94,173 @@ export const UNVERIFIED_CLAIM_CUTS: Record<string, Cuts> = {
 
 type Block = { t: "h" | "p"; x: string } | { t: "ul"; items: string[] };
 
+const cutsFor = (slug: string, locale: LegacyLocale): string[] => [...(UNVERIFIED_CLAIM_CUTS[slug]?.[locale] ?? []), ...(UNSOURCED_BENCHMARK_CUTS[slug]?.[locale] ?? [])];
+
+/** One text with the cuts applied: null when a cut is the whole text. */
+function cutText(text: string, cuts: string[]): string | null {
+  if (cuts.some((cut) => cut.trim() === text.trim())) return null;
+  let x = text;
+  for (const cut of cuts) if (x.includes(cut)) x = x.replace(cut, "");
+  return x === text ? text : x.trim() || null;
+}
+
 /** Applies the cuts for one article body in one locale. Returns the same array when nothing applies. */
 export function stripUnverifiedClaims<B extends Block>(blocks: B[], slug: string, locale: LegacyLocale): B[] {
-  const cuts = UNVERIFIED_CLAIM_CUTS[slug]?.[locale];
-  if (!cuts?.length) return blocks;
+  const cuts = cutsFor(slug, locale);
+  if (!cuts.length) return blocks;
   const out: B[] = [];
   for (const b of blocks) {
-    if (b.t !== "p") {
-      out.push(b);
+    if (b.t === "ul") {
+      const items = b.items.map((i) => cutText(i, cuts));
+      if (items.every((i, n) => i === b.items[n])) out.push(b);
+      else if (items.some((i) => i !== null)) out.push({ ...b, items: items.filter((i): i is string => i !== null) });
       continue;
     }
-    let x = b.x;
-    for (const cut of cuts) if (x.includes(cut)) x = x.replace(cut, "");
+    const x = cutText(b.x, cuts);
     if (x === b.x) out.push(b);
-    else if (x.trim()) out.push({ ...b, x: x.trim() });
+    else if (x !== null) out.push({ ...b, x });
   }
   return out;
 }
+
+// Section C: industry benchmarks and market prices with no source. Whole blocks are copied verbatim.
+export const UNSOURCED_BENCHMARK_CUTS: Record<string, Cuts> = {
+  "state-of-ai-marketing-asia-2026": {
+    "en": [
+      "Benchmarks: What Good AI Marketing ROI Looks Like in 2026",
+      "Content production efficiency: 60-70% lower cost per asset. Campaign optimisation: 20-35% improvement in cost-per-acquisition. CRM engagement: 40-60% higher open rates, 2-3x higher conversion rates. Customer service cost deflection: 40-50% reductions in inbound volume reaching human agents. Churn reduction: 15-25% reduction in 90-day churn rates.",
+    ],
+    "zh-hant": [
+      "基準指標：2026年優秀AI行銷ROI的標準",
+      "**內容生產效率：** 每項素材成本降低60-70%",
+      "**活動優化：** 每次獲客成本改善20-35%",
+      "**CRM互動：** 開信率提升40-60%，轉換率提升2-3倍",
+      "**客戶服務成本轉移：** 觸達人工客服的入站量減少40-50%",
+      "**流失率降低：** 90天流失率下降15-25%",
+    ],
+    "zh-hans": [
+      "行业基准：2026年优质AI营销ROI的标准",
+      "内容生产效率：单个素材成本降低60–70%。活动优化：每次获客成本改善20–35%。CRM互动：开启率提升40–60%，转化率提升2–3倍。客户服务成本转移：进入人工坐席的入线量减少40–50%。客户流失减少：90天流失率降低15–25%。",
+    ],
+  },
+  "marketing-automation-roi-calculation": {
+    "en": [
+      "Benchmarks for Asia-Pacific Markets",
+      "Welcome email sequences: 3x to 5x ROI over non-automated onboarding",
+      "Cart abandonment automation: recovery rates of 5% to 15% of abandoned cart value, with average ROI above 400%",
+      "Post-purchase upsell sequences: incremental revenue lift of 10% to 25% on the targeted segment",
+      "Lead nurture programmes (B2B): 20% to 30% reduction in sales cycle length",
+      "Loyalty re-engagement campaigns: reactivation rates of 8% to 18% for dormant customers",
+      "Benchmarks for Asia-Pacific markets",
+    ],
+    "zh-hant": [
+      "亞太市場參考基準數據",
+      "歡迎電郵序列：相較非自動化的新客引導，ROI 達 3 至 5 倍",
+      "購物車放棄自動化：可回收 5% 至 15% 的放棄購物車金額，平均 ROI 超過 400%",
+      "購後追加銷售序列：目標客群的增量收益提升 10% 至 25%",
+      "潛在客戶培育方案（B2B）：銷售週期縮短 20% 至 30%",
+      "忠誠度再活化行銷活動：休眠客戶的再活化率達 8% 至 18%",
+      "亞太市場的參考基準數據",
+    ],
+    "zh-hans": [
+      "亚太市场行业基准",
+      "欢迎邮件序列：相较非自动化引导，ROI 达 3 至 5 倍",
+      "购物车放弃自动化：可挽回 5% 至 15% 的弃购金额，平均 ROI 超 400%",
+      "购后追加销售序列：目标客群增量收入提升 10% 至 25%",
+      "潜在客户培育项目（B2B）：销售周期缩短 20% 至 30%",
+      "忠诚度再互动活动：沉睡客户激活率达 8% 至 18%",
+      "亚太市场的行业基准数据",
+    ],
+  },
+  "kol-vs-koc-marketing-hong-kong": {
+    "en": [
+      "Cost Structures",
+      "KOL cost ranges per activation: Mega KOL (1M+ followers) HKD 100,000-300,000+; Macro KOL (100K-1M) HKD 20,000-100,000; Mid-tier KOL (30K-100K) HKD 5,000-25,000; Micro KOL (10K-30K) HKD 1,000-8,000.",
+      "KOC cost ranges per activation: Product seeding only HKD 300-800; Product plus cash incentive HKD 800-3,000; Structured ambassador programme HKD 2,000-6,000 per quarter.",
+      " Top-tier Hong Kong KOLs command fees ranging from HKD 20,000 to over HKD 200,000 per campaign.",
+      " — often HKD 500 to HKD 3,000",
+    ],
+    "zh-hant": [
+      "費用結構",
+      "**KOL 每次合作費用參考：**",
+      "頂級 KOL（100 萬粉絲以上）：港幣 10 萬至 30 萬元以上",
+      "宏觀 KOL（10 萬至 100 萬粉絲）：港幣 2 萬至 10 萬元",
+      "中量級 KOL（3 萬至 10 萬粉絲）：港幣 5,000 至 2.5 萬元",
+      "微型 KOL（1 萬至 3 萬粉絲）：港幣 1,000 至 8,000 元",
+      "**KOC 每次啟動費用參考：**",
+      "純產品派發：港幣 300 至 800 元",
+      "產品加現金激勵：港幣 800 至 3,000 元",
+      "結構化品牌大使計劃：每季度港幣 2,000 至 6,000 元",
+      "香港頂級 KOL 的每次活動報價，由港幣 2 萬元至逾 20 萬元不等。",
+      "，通常約港幣 500 至 3,000 元",
+    ],
+    "zh-hans": [
+      "成本结构",
+      "KOL 单次激活费用参考范围：头部 KOL（粉丝 100 万以上）10 万至 30 万港元以上；宏观 KOL（10 万至 100 万粉丝）2 万至 10 万港元；中腰部 KOL（3 万至 10 万粉丝）5,000 至 2.5 万港元；微型 KOL（1 万至 3 万粉丝）1,000 至 8,000 港元。",
+      "KOC 单次激活费用参考范围：纯产品寄送 300 至 800 港元；产品加现金激励 800 至 3,000 港元；结构化品牌大使计划每季度 2,000 至 6,000 港元。",
+      "香港顶级 KOL 每次合作的费用从 2 万港元到逾 20 万港元不等。",
+      "，通常在 500 至 3,000 港元之间",
+    ],
+  },
+  "whatsapp-marketing-automation-hong-kong": {
+    "en": [
+      " — open rates on WhatsApp messages consistently exceed 90%",
+      " (typically 15-35% for well-targeted WhatsApp campaigns in Hong Kong)",
+    ],
+    "zh-hant": [
+      "——WhatsApp 訊息的開啟率持續超過 90%",
+      "（香港精準定向的 WhatsApp 推廣活動通常介乎 15% 至 35%）",
+    ],
+    "zh-hans": [
+      "——WhatsApp 消息的打开率长期稳定在 90% 以上",
+      "（香港精准定向 WhatsApp 活动的点击率通常在 15%–35% 之间）",
+    ],
+  },
+  "marketing-automation-hong-kong": {
+    "en": [
+      " Over 70% of Hong Kong consumers prefer messaging apps over email for brand communication.",
+    ],
+    "zh-hant": [
+      "超過七成香港消費者在與品牌溝通時，偏好即時通訊應用程式而非電郵。",
+    ],
+    "zh-hans": [
+      "超过70%的香港消费者在品牌沟通上更倾向于使用即时通讯应用，而非电子邮件。",
+    ],
+  },
+  "crm-loyalty-programs-asia": {
+    "en": [
+      " — then discover that fewer than 20% of enrolled members are genuinely active after 12 months",
+      ", where consumers hold an average of eight loyalty memberships but actively use fewer than three",
+    ],
+    "zh-hant": [
+      "，卻發現在入會 12 個月後，真正活躍的會員往往不足兩成",
+      "消費者平均持有八個忠誠度會籍，但實際使用的卻不足三個，",
+    ],
+    "zh-hans": [
+      "，却发现注册会员中真正活跃的比例在12个月后往往不足20%",
+      "消费者平均持有八个忠诚度会员资格，但实际使用的不超过三个，",
+    ],
+  },
+  "corporate-ai-training-hong-kong": {
+    "en": [
+      " Completion rates for self-directed corporate e-learning programmes average below 15%.",
+    ],
+    "zh-hant": [
+      "企業自主e-learning課程的完成率平均低於15%。",
+    ],
+    "zh-hans": [
+      "企业自主学习电子课程的平均完课率低于15%，",
+    ],
+  },
+  "koc-marketing-hong-kong-playbook": {
+    "en": [
+      " Research across Asian markets consistently shows micro and nano creators generating 3x to 8x the engagement rate of accounts with 100,000 or more followers.",
+    ],
+    "zh-hant": [
+      "亞洲市場的研究數據一致顯示，微型及奈米創作者的互動率是擁有 10 萬或以上粉絲帳號的 3 至 8 倍。",
+    ],
+    "zh-hans": [
+      "亚洲市场研究数据持续显示，微型和纳米创作者的互动率是拥有 10 万及以上粉丝账号的 3 至 8 倍。",
+    ],
+  },
+};

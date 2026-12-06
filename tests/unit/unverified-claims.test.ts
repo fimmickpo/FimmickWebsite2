@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { tidyArticleBlocks } from "@/lib/resources";
-import { UNVERIFIED_CLAIM_CUTS, stripUnverifiedClaims } from "@/lib/unverified-claims";
+import { UNSOURCED_BENCHMARK_CUTS, UNVERIFIED_CLAIM_CUTS, stripUnverifiedClaims } from "@/lib/unverified-claims";
 import type { LegacyLocale } from "@/lib/i18n";
 
 type Block = { t: "h" | "p"; x: string } | { t: "ul"; items: string[] };
@@ -13,16 +13,24 @@ const text = (b: { t: string; x?: string; items?: string[] }) => (b.t === "ul" ?
 const CLAIM = /4,?000\+? ?(AI )?(agents|代理|智能体)|500(\+|-plus| ?多| ?余|余)? ?(個|个)?品牌|500\+? brands|over 500 brands|逾 ?500 ?個品牌|eight (Asian )?markets|8 Asian markets|八個(亞洲)?市場|八个(亚洲)?市场|八大市场|亞洲八|亚洲八/i;
 
 describe("unverified company claims in the 2026 guides", () => {
-  it("lists cuts that each match their source paragraph exactly once", () => {
+  const pieces = (blocks: Block[]) => blocks.flatMap((b) => (b.t === "ul" ? b.items : [b.x]));
+  const count = (blocks: Block[], cut: string) => pieces(blocks).reduce((n, p) => n + p.split(cut).length - 1, 0);
+
+  it("lists claim cuts that each match their source exactly once", () => {
     for (const [slug, byLocale] of Object.entries(UNVERIFIED_CLAIM_CUTS)) {
       for (const l of locales) {
-        const cuts = byLocale[l];
-        expect(cuts?.length, `${slug} ${l}`).toBeTruthy();
-        const paragraphs = (bodies[l][slug] ?? []).filter((b) => b.t === "p").map(text);
-        for (const cut of cuts!) {
-          const hits = paragraphs.flatMap((p) => p.split(cut).length - 1);
-          expect(hits.reduce((a, n) => a + n, 0), `${slug} ${l}: ${cut.slice(0, 40)}`).toBe(1);
-        }
+        expect(byLocale[l]?.length, `${slug} ${l}`).toBeTruthy();
+        for (const cut of byLocale[l]!) expect(count(bodies[l][slug] ?? [], cut), `${slug} ${l}: ${cut.slice(0, 40)}`).toBe(1);
+      }
+    }
+  });
+
+  it("lists benchmark cuts that each match their source", () => {
+    for (const [slug, byLocale] of Object.entries(UNSOURCED_BENCHMARK_CUTS)) {
+      for (const l of locales) {
+        expect(byLocale[l]?.length, `${slug} ${l}`).toBeTruthy();
+        // A section heading can also be a table-of-contents item; both go.
+        for (const cut of byLocale[l]!) expect(count(bodies[l][slug] ?? [], cut), `${slug} ${l}: ${cut.slice(0, 40)}`).toBeGreaterThanOrEqual(1);
       }
     }
   });
@@ -56,15 +64,41 @@ describe("unverified company claims in the 2026 guides", () => {
     expect(tidy("koc-marketing-hong-kong-playbook", "zh-hans")).toContain("[FIMMICK 的 KOC 与社群服务](/services/koc-community)将上述所有要素整合在内。");
   });
 
-  it("drops a paragraph only when the whole paragraph is the claim", () => {
-    for (const [slug, byLocale] of Object.entries(UNVERIFIED_CLAIM_CUTS)) {
-      for (const l of locales) {
-        const before = bodies[l][slug];
-        const after = stripUnverifiedClaims(before, slug, l);
-        const whole = byLocale[l]!.filter((cut) => before.some((b) => b.t === "p" && b.x.trim() === cut.trim())).length;
-        expect(before.length - after.length, `${slug} ${l}`).toBe(whole);
+  it("drops a block only when a cut is the whole block", () => {
+    for (const table of [UNVERIFIED_CLAIM_CUTS, UNSOURCED_BENCHMARK_CUTS]) {
+      for (const slug of Object.keys(table)) {
+        for (const l of locales) {
+          const cuts = [...(UNVERIFIED_CLAIM_CUTS[slug]?.[l] ?? []), ...(UNSOURCED_BENCHMARK_CUTS[slug]?.[l] ?? [])].map((c) => c.trim());
+          const before = bodies[l][slug];
+          const whole = before.filter((b) => (b.t === "ul" ? b.items.every((i) => cuts.includes(i.trim())) : cuts.includes(b.x.trim()))).length;
+          expect(before.length - stripUnverifiedClaims(before, slug, l).length, `${slug} ${l}`).toBe(whole);
+        }
       }
     }
+  });
+
+  it("removes the section C benchmarks and prices, keeping the surrounding text", () => {
+    const FIGURE = /\d\s?%|\d\s?x\b|\d\s?倍|HKD|港幣|港元|港币|七成|兩成|eight loyalty|八個忠誠度|八个忠诚度/;
+    for (const l of locales) {
+      for (const slug of Object.keys(UNSOURCED_BENCHMARK_CUTS)) {
+        const before = UNSOURCED_BENCHMARK_CUTS[slug][l]!;
+        const rendered = pieces(stripUnverifiedClaims(bodies[l][slug], slug, l));
+        for (const cut of before) expect(rendered.some((p) => p.includes(cut.trim())), `${slug} ${l}: ${cut.slice(0, 40)}`).toBe(false);
+        // Figures the review flagged are gone; worked examples elsewhere in the ROI guide are allowed.
+        if (slug !== "marketing-automation-roi-calculation" && slug !== "state-of-ai-marketing-asia-2026") {
+          const left = rendered.filter((p) => FIGURE.test(p) && !/2 billion|20 億|20 亿|500 (and|至)|1,000 (and|至)|10,000|30,000/.test(p));
+          expect(left, `${slug} ${l}`).toEqual([]);
+        }
+      }
+    }
+    const tidy = (slug: string, l: LegacyLocale) => tidyArticleBlocks(bodies[l][slug], slug, l).map((b) => (b.t === "rel" ? "" : text(b)));
+    expect(tidy("crm-loyalty-programs-asia", "en")[1]).toBe("In a market like Hong Kong, the competition for wallet share is fierce.");
+    expect(tidy("whatsapp-marketing-automation-hong-kong", "zh-hant")[0]).toBe("WhatsApp 全球月活躍用戶超過 20 億，在香港更是個人及商業通訊的主流平台。對於在港經營的品牌而言，這是一條電郵和社交媒體都無法比擬的直接客戶渠道。");
+    const kol = tidy("kol-vs-koc-marketing-hong-kong", "zh-hant");
+    expect(kol).not.toContain("費用結構");
+    expect(kol).toContain("品牌適配性：哪種方式更適合您？");
+    expect(tidy("marketing-automation-roi-calculation", "en").join(" ")).not.toContain("Benchmarks for Asia-Pacific");
+    expect(tidy("state-of-ai-marketing-asia-2026", "zh-hans").join(" ")).not.toContain("行业基准");
   });
 
   it("removes the two results credited to unnamed clients", () => {
@@ -94,7 +128,7 @@ describe("unverified company claims in the 2026 guides", () => {
   });
 
   it("does not touch other articles", () => {
-    const other = Object.keys(bodies.en).find((s) => !(s in UNVERIFIED_CLAIM_CUTS))!;
+    const other = Object.keys(bodies.en).find((s) => !(s in UNVERIFIED_CLAIM_CUTS) && !(s in UNSOURCED_BENCHMARK_CUTS))!;
     expect(stripUnverifiedClaims(bodies.en[other], other, "en")).toBe(bodies.en[other]);
   });
 });
