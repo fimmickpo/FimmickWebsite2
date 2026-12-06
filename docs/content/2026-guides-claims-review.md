@@ -27,7 +27,7 @@ Three problems:
 - "Since 2008" matches the site ("worked in digital since 2008"). Only the brand count in that sentence is at issue.
 
 
-Sections B and D are removed too (see below). Only section C is still open.
+Sections B, C and D are removed too (see below). Section F lists what a second pass found after those removals.
 
 ## B. Unnamed client results: removed
 
@@ -41,9 +41,10 @@ The case policy says unnamed work is described by industry, with no unverified K
 | marketing-automation-roi-calculation | "A cosmetics brand in Taiwan running a post-purchase re-engagement sequence used a 10% holdout group over 90 days." / "The automated group generated 22% higher repurchase revenue per customer than the holdout group." |
 
 
-## C. Industry benchmarks with no source
+## C. Industry benchmarks with no source: removed
 
-These are presented as typical results, but no study is cited. If they come from published research, add the citation. If not, soften them or remove them.
+**Status:** the owner chose removal on 6 Dec 2026. PR #109 cuts them at render in all three languages. The two benchmark sections and the KOL/KOC cost section go with their headings; other figures are cut from their sentence. The same pass also cut the "eight loyalty memberships … fewer than three" figure in crm-loyalty-programs-asia.
+
 
 - **state-of-ai-marketing-asia-2026:**
   - "Content production efficiency: 60-70% lower cost per asset."
@@ -86,6 +87,25 @@ These are worked examples, clearly framed as arithmetic rather than results, so 
 - "A campaign that costs HKD 200,000 … has an ROI of 300%."
 - "A common model weights first and last touches at 40% each …"
 - "A well-constructed business case: total annual automation cost of HKD 900,000 … payback period of 3 months."
+
+## F. Second pass: left after the removals (open)
+
+A rescan of the 18 rendered English bodies after #106 to #109 found these. They were not on the first list.
+
+**Competitor prices, stated as current with no date or source.** These are claims about other companies, so they carry more risk than our own benchmarks.
+- fimmick-vs-sprinklr: "Contracts typically start at USD 100,000 per year."
+- fimmick-vs-salesforce-marketing-cloud: "Salesforce Marketing Cloud pricing starts at around USD 1,250 per month for basic tiers …" and "Enterprise deployments typically run USD 50,000 to USD 500,000 or more annually before implementation costs."
+
+**A multiple with no source**, the same kind as section C:
+- first-party-data-strategy-asia: "brands that frame consent as a benefit see opt-in rates two to three times higher."
+
+**A named source to check:**
+- koc-marketing-hong-kong-playbook: "a 2023 Edelman Trust Barometer survey found that peer recommendations ranked significantly above branded content across all age groups." Check that the 2023 Barometer has this Hong Kong finding, then link it or remove the attribution.
+
+**Fine as is:**
+- generative-engine-optimization-guide cites the 2023 Princeton / Georgia Tech / Allen AI work. A GEO paper by these institutions exists (Aggarwal et al., 2023); a link would help.
+- Vague phrasing with no figure, such as "consistently report higher ROI" and "research across Asian retail markets consistently shows": a style issue, not a factual claim.
+- WhatsApp's 2 billion users is Meta's public figure.
 
 ## How the list was made
 
