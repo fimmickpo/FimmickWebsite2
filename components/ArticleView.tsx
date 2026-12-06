@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { href, formatDate, localeMeta, t, zh, type LegacyLocale, type Locale } from "@/lib/i18n";
-import { KNOWLEDGE_PAGE_SIZE, eventIsoDate, articleBody, articleBySlug, articleCanonical, articleListing, articleLocales, contentLang as langFor, isArchiveArticle, isSummaryFixed, knowledgeArticles } from "@/lib/resources";
+import { KNOWLEDGE_PAGE_SIZE, eventIsoDate, articleBody, articleBySlug, articleLinkLocale, articleCanonical, articleListing, articleLocales, contentLang as langFor, isArchiveArticle, isSummaryFixed, knowledgeArticles } from "@/lib/resources";
 import { resolveLegacyHref } from "@/lib/redirects";
 import { canonicalOrigin } from "@/lib/env";
 import { localeUrl, organizationId } from "@/lib/seo";
@@ -183,7 +183,7 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
                         {/* A target only in another language says so before the click. */}
                         {b.titleLocale !== source ? ` · ${languageName[source][b.titleLocale]}` : null}
                       </span>
-                      <Link href={href(shellLocale, paths.article(b.slug))} prefetch={false} lang={localeMeta[b.titleLocale].htmlLang}>
+                      <Link href={href(articleLinkLocale(b.slug, shellLocale), paths.article(b.slug))} prefetch={false} lang={localeMeta[b.titleLocale].htmlLang}>
                         {b.title} <span aria-hidden="true">→</span>
                       </Link>
                     </p>
