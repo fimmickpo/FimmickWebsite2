@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { toHans } from "@/lib/hans";
 
 // One control and corner set across every template (design audit items 1–2, 2 Dec 2026; tokens in
 // app/styles/tokens.css). Buttons: 56 (primary action), 48, 44 (compact controls in demos and filters);
@@ -166,13 +167,23 @@ for (const { id, count, far, mid } of INDEXED) test(`${id} lists its sections be
 
 // 4 Dec 2026: zh-Hans policies show the current English policy (as /zh-hans/data-deletion does), not the
 // older text in content/legal.ts (terms had 9 sections against 10; privacy had no section 7).
+// 6 Dec 2026: terms and cookies show the current zh-Hant policy converted to Simplified (lib/hans), with
+// the same sections as English; privacy stays English until its zh-Hant text is brought up to date.
 test("zh-Hans policies show the current policy, styled like the other locales", async ({ page }) => {
+  const headings = () => page.locator("main #legal-body > h2, main #legal-body h2").allInnerTexts();
   for (const id of ["privacy", "terms", "cookies"]) {
     await page.goto(`/en/${id}`);
-    const en = await page.locator("main #legal-body > h2, main #legal-body h2").allInnerTexts();
+    const en = await headings();
+    await page.goto(`/zh-hant/${id}`);
+    const hant = await headings();
     await page.goto(`/zh-hans/${id}`);
     await expect(page.locator("html"), id).toHaveAttribute("lang", "zh-Hans");
-    expect(await page.locator("main #legal-body > h2, main #legal-body h2").allInnerTexts(), id).toEqual(en);
+    const hans = await headings();
+    if (id === "privacy") expect(hans, id).toEqual(en);
+    else {
+      expect(hans, id).toEqual(hant.map(toHans));
+      expect(hans.length, id).toBe(en.length);
+    }
     expect(await page.locator("main #legal-body").evaluate((b) => getComputedStyle(b).fontSize), id).toBe("16px");
     await expect(page.locator("main .archive-banner"), id).toHaveCount(0);
   }
