@@ -46,12 +46,13 @@
   },
   "cookies": {
     "en": "Cookies are small text files placed on your device when you visit a website.",
-    "zh-hant": "Cookie 是你瀏覽網站時存放在你裝置上的小型文字檔案，有助網站記住你的偏好、了解你如何使用網站，並改善你的瀏覽體驗。"
+    "zh-hant": "Cookie 是你瀏覽網站時存放在你裝置上的小型文字檔案，有助網站記住你的偏好、了解你如何使用網站，並改善你的瀏覽體驗。",
+    "zh-hans": "Cookie 是你浏览网站时存放在你装置上的小型文字文件，有助网站记住你的偏好、了解你如何使用网站，并改善你的浏览体验。"
   },
   "data-deletion": {
     "en": "This page explains how to ask Fimmick Limited (FIMMICK) to delete Meta Platform Data that FIMMICK receives when you connect Facebook or Instagram to FIMMICK Content Calendar.",
     "zh-hant": "你無需登入，亦無需建立帳戶，即可閱讀本說明。Meta 平台資料指隱私政策所述的 Facebook 專頁資訊、Instagram 帳戶資訊、帖文內容、洞察資料及留言。",
-    "zh-hans": "This page explains how to ask Fimmick Limited (FIMMICK) to delete Meta Platform Data that FIMMICK receives when you connect Facebook or Instagram to FIMMICK Content Calendar."
+    "zh-hans": "你无需登录，亦无需建立帐户，即可阅读本说明。Meta 平台资料指隐私政策所述的 Facebook 专页信息、Instagram 帐户信息、帖文内容、洞察资料及留言。"
   },
   "partners": {
     "en": "Partner with us to bring FIMMICK products to your customers. We will walk you through how it works.",
@@ -60,7 +61,8 @@
   },
   "privacy": {
     "en": "This Privacy Policy describes how Fimmick Limited (FIMMICK) handles personal data in connection with the FIMMICK website, FIMMICK services, and the FIMMICK Content Calendar application.",
-    "zh-hant": "本隱私政策說明 Fimmick Limited（FIMMICK）如何處理與 FIMMICK 網站、FIMMICK 服務，以及 FIMMICK Content Calendar 應用程式有關的個人資料。"
+    "zh-hant": "本隱私政策說明 Fimmick Limited（FIMMICK）如何處理與 FIMMICK 網站、FIMMICK 服務，以及 FIMMICK Content Calendar 應用程式有關的個人資料。",
+    "zh-hans": "本隐私政策说明 Fimmick Limited（FIMMICK）如何处理与 FIMMICK 网站、FIMMICK 服务，以及 FIMMICK Content Calendar 应用程序有关的个人资料。"
   },
   "services/ai-training": {
     "en": "Knowing how to produce a draft is different from knowing whether to use it.",
@@ -143,6 +145,7 @@
   },
   "terms": {
     "en": "These Terms & Conditions are issued by Fimmick Limited (FIMMICK). You do not need an account, and you do not need to log in, to read them.",
-    "zh-hant": "本條款及細則由 Fimmick Limited（FIMMICK）發出。你無需建立帳戶，亦無需登入，即可閱讀。"
+    "zh-hant": "本條款及細則由 Fimmick Limited（FIMMICK）發出。你無需建立帳戶，亦無需登入，即可閱讀。",
+    "zh-hans": "本条款及细则由 Fimmick Limited（FIMMICK）发出。你无需建立帐户，亦无需登录，即可阅读。"
   }
 }
