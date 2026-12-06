@@ -6350,64 +6350,98 @@
       },
       {
         "el": "section",
-        "cls": "sec",
+        "cls": "sec sol-why",
         "c": [
           {
             "el": "div",
             "cls": "container",
             "c": [
               {
-                "el": "h2",
-                "c": [
-                  "Pains"
-                ]
-              },
-              {
-                "el": "ul",
-                "cls": "bul",
+                "el": "div",
+                "cls": "why-grid",
                 "c": [
                   {
-                    "el": "li",
+                    "el": "div",
                     "c": [
-                      "You are comparing products before you know which job matters most."
+                      {
+                        "el": "h2",
+                        "c": [
+                          "Pains"
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "cls": "bul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              "You are comparing products before you know which job matters most."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "You cannot tell from a product list whether any of it fits your situation."
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "You are not sure what is a finished product and what would be set up for you."
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
                   {
-                    "el": "li",
+                    "el": "div",
                     "c": [
-                      "You cannot tell from a product list whether any of it fits your situation."
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "You are not sure what is a finished product and what would be set up for you."
+                      {
+                        "el": "h2",
+                        "c": [
+                          "How we help"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Describe the situation first, then point to a related official product or an on-site service name. AI prepares work for review; your team decides whether to use it. Before work starts, we confirm the job and the review steps with you."
+                        ]
+                      }
                     ]
                   }
                 ]
-              },
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec sol-roles",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
               {
-                "el": "h2",
+                "el": "div",
+                "cls": "sec-head",
                 "c": [
-                  "How we help"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "Describe the situation first, then point to a related official product or an on-site service name. AI prepares work for review; your team decides whether to use it. Before work starts, we confirm the job and the review steps with you."
-                ]
-              },
-              {
-                "el": "h2",
-                "c": [
-                  "By role"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "Four common jobs, each with its own page."
+                  {
+                    "el": "h2",
+                    "c": [
+                      "By role"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Four common jobs, each with its own page."
+                    ]
+                  }
                 ]
               },
               {
@@ -6559,16 +6593,34 @@
                     ]
                   }
                 ]
-              },
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec sol-segs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
               {
-                "el": "h2",
+                "el": "div",
+                "cls": "sec-head",
                 "c": [
-                  "By industry"
+                  {
+                    "el": "h2",
+                    "c": [
+                      "By industry"
+                    ]
+                  }
                 ]
               },
               {
                 "el": "div",
-                "cls": "cards sol-grid",
+                "cls": "seg-grid",
                 "c": [
                   {
                     "el": "article",
@@ -6603,311 +6655,399 @@
                         "c": [
                           "When a buyer asks AI which agent to call in your area, can they find you — and can your team follow up?"
                         ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/crm-ops",
+                            "c": [
+                              "AI CRM"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/ai-ops",
+                            "c": [
+                              "AI Ops"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-sme",
+                        "c": [
+                          "Small and medium-sized businesses"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "An SME should first decide which job to start with, rather than choose a bundle whose contents have not been explained."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/ai-sme-solution",
+                            "c": [
+                              "AI SME Solution"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-ngo",
+                        "c": [
+                          "Non-governmental organisations"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "How public information explains participation should be confirmed by staff before more process is built."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/ai-website",
+                            "c": [
+                              "AI Website / AI eCommerce Site"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-professional",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/industries/b2b-professional-services",
+                            "c": [
+                              "Professional services"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "A public explanation must not be mistaken for a professional opinion that has already been reviewed. Public explanations and professional judgement are confirmed by the appropriate person."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-education",
+                        "c": [
+                          "Education"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "If course facts differ from page to page, a prospective participant cannot tell which version is official."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/ai-website",
+                            "c": [
+                              "AI Website / AI eCommerce Site"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-retail",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/industries/retail-ecommerce",
+                            "c": [
+                              "Retail"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Product facts in the same campaign should be confirmed by your team before they go out. No sales-growth promise."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/content-studio",
+                            "c": [
+                              "AI Content Studio"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/content-calendar",
+                            "c": [
+                              "AI Content Calendar"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-hospitality",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/industries/hospitality-travel",
+                            "c": [
+                              "Hospitality"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Experience and practical details told to guests should be confirmed by staff before they are used externally. This section is not a booking or live-availability system."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/ai-website",
+                            "c": [
+                              "AI Website / AI eCommerce Site"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-fnb",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/industries/food-beverage",
+                            "c": [
+                              "Food and beverage"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Menu and promotion facts should have a confirmed source before they go out. No promise of automatic review replies or sales results."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/content-studio",
+                            "c": [
+                              "AI Content Studio"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/content-calendar",
+                            "c": [
+                              "AI Content Calendar"
+                            ]
+                          }
+                        ]
                       }
                     ]
                   }
                 ]
-              },
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec sol-segs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
               {
-                "el": "p",
-                "cls": "svc-gen",
+                "el": "div",
+                "cls": "sec-head",
                 "c": [
-                  "Related products: ",
                   {
-                    "el": "a",
-                    "href": "/en/products/geo",
+                    "el": "h2",
                     "c": [
-                      "GEO / AI SEO"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/crm-ops",
-                    "c": [
-                      "AI CRM"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/ai-ops",
-                    "c": [
-                      "AI Ops"
+                      "By team"
                     ]
                   }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-sme",
-                "c": [
-                  "Small and medium-sized businesses"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "An SME should first decide which job to start with, rather than choose a bundle whose contents have not been explained."
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "Related products: ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/ai-sme-solution",
-                    "c": [
-                      "AI SME Solution"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-ngo",
-                "c": [
-                  "Non-governmental organisations"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "How public information explains participation should be confirmed by staff before more process is built."
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "Related products: ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/ai-website",
-                    "c": [
-                      "AI Website / AI eCommerce Site"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/geo",
-                    "c": [
-                      "GEO / AI SEO"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-professional",
-                "c": [
-                  "Professional services"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "A public explanation must not be mistaken for a professional opinion that has already been reviewed. Public explanations and professional judgement are confirmed by the appropriate person."
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "Related products: ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/geo",
-                    "c": [
-                      "GEO / AI SEO"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-education",
-                "c": [
-                  "Education"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "If course facts differ from page to page, a prospective participant cannot tell which version is official."
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "Related products: ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/ai-website",
-                    "c": [
-                      "AI Website / AI eCommerce Site"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/geo",
-                    "c": [
-                      "GEO / AI SEO"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-retail",
-                "c": [
-                  "Retail"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "Product facts in the same campaign should be confirmed by your team before they go out. No sales-growth promise."
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "Related products: ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/content-studio",
-                    "c": [
-                      "AI Content Studio"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/content-calendar",
-                    "c": [
-                      "AI Content Calendar"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-hospitality",
-                "c": [
-                  "Hospitality"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "Experience and practical details told to guests should be confirmed by staff before they are used externally. This section is not a booking or live-availability system."
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "Related products: ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/ai-website",
-                    "c": [
-                      "AI Website / AI eCommerce Site"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/geo",
-                    "c": [
-                      "GEO / AI SEO"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-fnb",
-                "c": [
-                  "Food and beverage"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "Menu and promotion facts should have a confirmed source before they go out. No promise of automatic review replies or sales results."
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "Related products: ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/content-studio",
-                    "c": [
-                      "AI Content Studio"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/content-calendar",
-                    "c": [
-                      "AI Content Calendar"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h2",
-                "c": [
-                  "By team"
                 ]
               },
               {
                 "el": "div",
-                "cls": "cards sol-grid",
+                "cls": "seg-grid",
                 "c": [
                   {
                     "el": "article",
@@ -6942,127 +7082,151 @@
                         "c": [
                           "Before moving work to AI, decide where to start and which steps a person must review."
                         ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "Related products: ",
+                  },
                   {
-                    "el": "a",
-                    "href": "/en/products/aip",
+                    "el": "article",
+                    "cls": "seg-card",
                     "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-creators",
-                "c": [
-                  "Creator teams"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "Related products: ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/ai-creator-studio",
-                    "c": [
-                      "AI Creator Studio"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-performance",
-                "c": [
-                  "Performance marketing teams"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "Related products: ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/ad-copilot",
-                    "c": [
-                      "AI Ad Copilot"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-content",
-                "c": [
-                  "In-house content teams"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "Planning, drafts and review should sit on the same job; a row on a calendar does not complete those decisions by itself."
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "Related products: ",
-                  {
-                    "el": "a",
-                    "href": "/en/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
+                      {
+                        "el": "h3",
+                        "id": "scenario-creators",
+                        "c": [
+                          "Creator teams"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/ai-creator-studio",
+                            "c": [
+                              "AI Creator Studio"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
-                  " · ",
                   {
-                    "el": "a",
-                    "href": "/en/products/content-calendar",
+                    "el": "article",
+                    "cls": "seg-card",
                     "c": [
-                      "AI Content Calendar"
+                      {
+                        "el": "h3",
+                        "id": "scenario-performance",
+                        "c": [
+                          "Performance marketing teams"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/ad-copilot",
+                            "c": [
+                              "AI Ad Copilot"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
-                  " · ",
                   {
-                    "el": "a",
-                    "href": "/en/products/content-studio",
+                    "el": "article",
+                    "cls": "seg-card",
                     "c": [
-                      "AI Content Studio"
+                      {
+                        "el": "h3",
+                        "id": "scenario-content",
+                        "c": [
+                          "In-house content teams"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "Planning, drafts and review should sit on the same job; a row on a calendar does not complete those decisions by itself."
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/content-calendar",
+                            "c": [
+                              "AI Content Calendar"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/content-studio",
+                            "c": [
+                              "AI Content Studio"
+                            ]
+                          }
+                        ]
+                      }
                     ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-buying",
-                "c": [
-                  "Teams entering a new market or going global"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "Related products: ",
+                  },
                   {
-                    "el": "a",
-                    "href": "/en/products/ai-gtm-os",
+                    "el": "article",
+                    "cls": "seg-card",
                     "c": [
-                      "AI GTM OS"
+                      {
+                        "el": "h3",
+                        "id": "scenario-buying",
+                        "c": [
+                          "Teams entering a new market or going global"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "Related products: ",
+                          {
+                            "el": "a",
+                            "href": "/en/products/ai-gtm-os",
+                            "c": [
+                              "AI GTM OS"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -7183,64 +7347,98 @@
       },
       {
         "el": "section",
-        "cls": "sec",
+        "cls": "sec sol-why",
         "c": [
           {
             "el": "div",
             "cls": "container",
             "c": [
               {
-                "el": "h2",
-                "c": [
-                  "常見痛點"
-                ]
-              },
-              {
-                "el": "ul",
-                "cls": "bul",
+                "el": "div",
+                "cls": "why-grid",
                 "c": [
                   {
-                    "el": "li",
+                    "el": "div",
                     "c": [
-                      "未弄清最急要處理的工作，便已開始比較產品。"
+                      {
+                        "el": "h2",
+                        "c": [
+                          "常見痛點"
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "cls": "bul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              "未弄清最急要處理的工作，便已開始比較產品。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "單看產品清單，難以判斷是否適合自己的情況。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "分不清哪些是現成產品、哪些需要為您度身設定。"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
                   {
-                    "el": "li",
+                    "el": "div",
                     "c": [
-                      "單看產品清單，難以判斷是否適合自己的情況。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "分不清哪些是現成產品、哪些需要為您度身設定。"
+                      {
+                        "el": "h2",
+                        "c": [
+                          "我們如何協助"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "先說明您所處的情況，再指出可能相關的官方產品或已在站上的服務名稱。AI 準備待審閱的工作；是否採用由您的團隊決定。開展前，我們會與您確認工作與審閱步驟。"
+                        ]
+                      }
                     ]
                   }
                 ]
-              },
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec sol-roles",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
               {
-                "el": "h2",
+                "el": "div",
+                "cls": "sec-head",
                 "c": [
-                  "我們如何協助"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "先說明您所處的情況，再指出可能相關的官方產品或已在站上的服務名稱。AI 準備待審閱的工作；是否採用由您的團隊決定。開展前，我們會與您確認工作與審閱步驟。"
-                ]
-              },
-              {
-                "el": "h2",
-                "c": [
-                  "按職務"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "四項常見工作，各有專頁介紹。"
+                  {
+                    "el": "h2",
+                    "c": [
+                      "按職務"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "四項常見工作，各有專頁介紹。"
+                    ]
+                  }
                 ]
               },
               {
@@ -7392,16 +7590,34 @@
                     ]
                   }
                 ]
-              },
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec sol-segs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
               {
-                "el": "h2",
+                "el": "div",
+                "cls": "sec-head",
                 "c": [
-                  "按行業"
+                  {
+                    "el": "h2",
+                    "c": [
+                      "按行業"
+                    ]
+                  }
                 ]
               },
               {
                 "el": "div",
-                "cls": "cards sol-grid",
+                "cls": "seg-grid",
                 "c": [
                   {
                     "el": "article",
@@ -7436,311 +7652,399 @@
                         "c": [
                           "當買家向 AI 查詢該區應找哪一家時，您能否被見到，查詢又能否被跟進？"
                         ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/crm-ops",
+                            "c": [
+                              "AI CRM"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/ai-ops",
+                            "c": [
+                              "AI Ops"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-sme",
+                        "c": [
+                          "中小企"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "中小企宜先決定要開始的那一項工作，而不是先選定一套尚未說明內容的組合。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/ai-sme-solution",
+                            "c": [
+                              "AI SME Solution"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-ngo",
+                        "c": [
+                          "非政府組織"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "公開資訊如何說明參與方式，應由職員先確認，再決定要不要建置更多流程。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/ai-website",
+                            "c": [
+                              "AI Website / AI eCommerce Site"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-professional",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/industries/b2b-professional-services",
+                            "c": [
+                              "專業服務"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "給公眾看的說明，不應被誤認是已經審閱的專業意見。公開說明與專業判斷由適當人員確認。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-education",
+                        "c": [
+                          "教育"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "課程資訊在不同頁面上如果說法不一，有意參加者就無法判斷哪一份才算正式。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/ai-website",
+                            "c": [
+                              "AI Website / AI eCommerce Site"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-retail",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/industries/retail-ecommerce",
+                            "c": [
+                              "零售"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "同一項活動裡的產品事實，應先經您的團隊確認，再決定是否發出。不承諾銷售增長。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/content-studio",
+                            "c": [
+                              "AI Content Studio"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/content-calendar",
+                            "c": [
+                              "AI Content Calendar"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-hospitality",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/industries/hospitality-travel",
+                            "c": [
+                              "酒店旅遊"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "向旅客說明的體驗與實務細節，應先由職員確認，再對外使用。本段不是預訂或即時供應系統。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/ai-website",
+                            "c": [
+                              "AI Website / AI eCommerce Site"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-fnb",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/industries/food-beverage",
+                            "c": [
+                              "餐飲"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "菜單與推廣所用的產品事實，應先確認來源，再決定是否發出。不承諾自動回覆評論或銷售成果。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/content-studio",
+                            "c": [
+                              "AI Content Studio"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/content-calendar",
+                            "c": [
+                              "AI Content Calendar"
+                            ]
+                          }
+                        ]
                       }
                     ]
                   }
                 ]
-              },
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec sol-segs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
               {
-                "el": "p",
-                "cls": "svc-gen",
+                "el": "div",
+                "cls": "sec-head",
                 "c": [
-                  "相關產品：",
                   {
-                    "el": "a",
-                    "href": "/zh-hant/products/geo",
+                    "el": "h2",
                     "c": [
-                      "GEO / AI SEO"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/crm-ops",
-                    "c": [
-                      "AI CRM"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/ai-ops",
-                    "c": [
-                      "AI Ops"
+                      "按團隊"
                     ]
                   }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-sme",
-                "c": [
-                  "中小企"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "中小企宜先決定要開始的那一項工作，而不是先選定一套尚未說明內容的組合。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相關產品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/ai-sme-solution",
-                    "c": [
-                      "AI SME Solution"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-ngo",
-                "c": [
-                  "非政府組織"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "公開資訊如何說明參與方式，應由職員先確認，再決定要不要建置更多流程。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相關產品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/ai-website",
-                    "c": [
-                      "AI Website / AI eCommerce Site"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/geo",
-                    "c": [
-                      "GEO / AI SEO"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-professional",
-                "c": [
-                  "專業服務"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "給公眾看的說明，不應被誤認是已經審閱的專業意見。公開說明與專業判斷由適當人員確認。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相關產品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/geo",
-                    "c": [
-                      "GEO / AI SEO"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-education",
-                "c": [
-                  "教育"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "課程資訊在不同頁面上如果說法不一，有意參加者就無法判斷哪一份才算正式。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相關產品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/ai-website",
-                    "c": [
-                      "AI Website / AI eCommerce Site"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/geo",
-                    "c": [
-                      "GEO / AI SEO"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-retail",
-                "c": [
-                  "零售"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "同一項活動裡的產品事實，應先經您的團隊確認，再決定是否發出。不承諾銷售增長。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相關產品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/content-studio",
-                    "c": [
-                      "AI Content Studio"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/content-calendar",
-                    "c": [
-                      "AI Content Calendar"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-hospitality",
-                "c": [
-                  "酒店旅遊"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "向旅客說明的體驗與實務細節，應先由職員確認，再對外使用。本段不是預訂或即時供應系統。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相關產品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/ai-website",
-                    "c": [
-                      "AI Website / AI eCommerce Site"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/geo",
-                    "c": [
-                      "GEO / AI SEO"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-fnb",
-                "c": [
-                  "餐飲"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "菜單與推廣所用的產品事實，應先確認來源，再決定是否發出。不承諾自動回覆評論或銷售成果。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相關產品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/content-studio",
-                    "c": [
-                      "AI Content Studio"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/content-calendar",
-                    "c": [
-                      "AI Content Calendar"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h2",
-                "c": [
-                  "按團隊"
                 ]
               },
               {
                 "el": "div",
-                "cls": "cards sol-grid",
+                "cls": "seg-grid",
                 "c": [
                   {
                     "el": "article",
@@ -7775,127 +8079,151 @@
                         "c": [
                           "轉型至 AI 之前，須先決定從哪裡開始、哪些環節必須由人審閱。"
                         ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相關產品：",
+                  },
                   {
-                    "el": "a",
-                    "href": "/zh-hant/products/aip",
+                    "el": "article",
+                    "cls": "seg-card",
                     "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-creators",
-                "c": [
-                  "創作者團隊"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相關產品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/ai-creator-studio",
-                    "c": [
-                      "AI Creator Studio"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-performance",
-                "c": [
-                  "成效營銷團隊"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相關產品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/ad-copilot",
-                    "c": [
-                      "AI Ad Copilot"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-content",
-                "c": [
-                  "內部內容團隊"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "規劃、草稿與審閱應連在同一條工作上；日曆上的一項紀錄並不會自動完成這些決定。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相關產品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hant/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
+                      {
+                        "el": "h3",
+                        "id": "scenario-creators",
+                        "c": [
+                          "創作者團隊"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/ai-creator-studio",
+                            "c": [
+                              "AI Creator Studio"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
-                  " · ",
                   {
-                    "el": "a",
-                    "href": "/zh-hant/products/content-calendar",
+                    "el": "article",
+                    "cls": "seg-card",
                     "c": [
-                      "AI Content Calendar"
+                      {
+                        "el": "h3",
+                        "id": "scenario-performance",
+                        "c": [
+                          "成效營銷團隊"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/ad-copilot",
+                            "c": [
+                              "AI Ad Copilot"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
-                  " · ",
                   {
-                    "el": "a",
-                    "href": "/zh-hant/products/content-studio",
+                    "el": "article",
+                    "cls": "seg-card",
                     "c": [
-                      "AI Content Studio"
+                      {
+                        "el": "h3",
+                        "id": "scenario-content",
+                        "c": [
+                          "內部內容團隊"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "規劃、草稿與審閱應連在同一條工作上；日曆上的一項紀錄並不會自動完成這些決定。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/content-calendar",
+                            "c": [
+                              "AI Content Calendar"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/content-studio",
+                            "c": [
+                              "AI Content Studio"
+                            ]
+                          }
+                        ]
+                      }
                     ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-buying",
-                "c": [
-                  "進入新市場或出海的團隊"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相關產品：",
+                  },
                   {
-                    "el": "a",
-                    "href": "/zh-hant/products/ai-gtm-os",
+                    "el": "article",
+                    "cls": "seg-card",
                     "c": [
-                      "AI GTM OS"
+                      {
+                        "el": "h3",
+                        "id": "scenario-buying",
+                        "c": [
+                          "進入新市場或出海的團隊"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相關產品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products/ai-gtm-os",
+                            "c": [
+                              "AI GTM OS"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   }
                 ]
@@ -8016,64 +8344,98 @@
       },
       {
         "el": "section",
-        "cls": "sec",
+        "cls": "sec sol-why",
         "c": [
           {
             "el": "div",
             "cls": "container",
             "c": [
               {
-                "el": "h2",
-                "c": [
-                  "常见痛点"
-                ]
-              },
-              {
-                "el": "ul",
-                "cls": "bul",
+                "el": "div",
+                "cls": "why-grid",
                 "c": [
                   {
-                    "el": "li",
+                    "el": "div",
                     "c": [
-                      "未弄清最急要处理的工作，便已开始比较产品。"
+                      {
+                        "el": "h2",
+                        "c": [
+                          "常见痛点"
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "cls": "bul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              "未弄清最急要处理的工作，便已开始比较产品。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "单看产品清单，难以判断是否适合自己的情况。"
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              "分不清哪些是现成产品、哪些需要为您度身设定。"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
                   {
-                    "el": "li",
+                    "el": "div",
                     "c": [
-                      "单看产品清单，难以判断是否适合自己的情况。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "分不清哪些是现成产品、哪些需要为您度身设定。"
+                      {
+                        "el": "h2",
+                        "c": [
+                          "我们如何协助"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "先说明您所处的情况，再指出可能相关的官方产品或已在站上的服务名称。AI 准备待审阅的工作；是否采用由您的团队决定。开展前，我们会与您确认工作与审阅步骤。"
+                        ]
+                      }
                     ]
                   }
                 ]
-              },
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec sol-roles",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
               {
-                "el": "h2",
+                "el": "div",
+                "cls": "sec-head",
                 "c": [
-                  "我们如何协助"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "先说明您所处的情况，再指出可能相关的官方产品或已在站上的服务名称。AI 准备待审阅的工作；是否采用由您的团队决定。开展前，我们会与您确认工作与审阅步骤。"
-                ]
-              },
-              {
-                "el": "h2",
-                "c": [
-                  "按职务"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "四项常见工作，各有专页介绍。"
+                  {
+                    "el": "h2",
+                    "c": [
+                      "按职务"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "四项常见工作，各有专页介绍。"
+                    ]
+                  }
                 ]
               },
               {
@@ -8225,16 +8587,34 @@
                     ]
                   }
                 ]
-              },
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec sol-segs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
               {
-                "el": "h2",
+                "el": "div",
+                "cls": "sec-head",
                 "c": [
-                  "按行业"
+                  {
+                    "el": "h2",
+                    "c": [
+                      "按行业"
+                    ]
+                  }
                 ]
               },
               {
                 "el": "div",
-                "cls": "cards sol-grid",
+                "cls": "seg-grid",
                 "c": [
                   {
                     "el": "article",
@@ -8269,311 +8649,399 @@
                         "c": [
                           "当买家向 AI 查询该区应找哪一家时，您能否被见到，查询又能否被跟进？"
                         ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/crm-ops",
+                            "c": [
+                              "AI CRM"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/ai-ops",
+                            "c": [
+                              "AI Ops"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-sme",
+                        "c": [
+                          "中小企业"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "中小企业宜先决定要开始的那一项工作，而不是先选定一套尚未说明内容的组合。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/ai-sme-solution",
+                            "c": [
+                              "AI SME Solution"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-ngo",
+                        "c": [
+                          "非政府组织"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "公开信息如何说明参与方式，应由职员先确认，再决定要不要建置更多流程。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/ai-website",
+                            "c": [
+                              "AI Website / AI eCommerce Site"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-professional",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/industries/b2b-professional-services",
+                            "c": [
+                              "专业服务"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "给公众看的说明，不应被误认是已经审阅的专业意见。公开说明与专业判断由适当人员确认。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-education",
+                        "c": [
+                          "教育"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "课程信息在不同页面上如果说法不一，有意参加者就无法判断哪一份才算正式。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/ai-website",
+                            "c": [
+                              "AI Website / AI eCommerce Site"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-retail",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/industries/retail-ecommerce",
+                            "c": [
+                              "零售"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "同一项活动里的产品事实，应先经您的团队确认，再决定是否发出。不承诺销售增长。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/content-studio",
+                            "c": [
+                              "AI Content Studio"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/content-calendar",
+                            "c": [
+                              "AI Content Calendar"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-hospitality",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/industries/hospitality-travel",
+                            "c": [
+                              "酒店旅游"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "向旅客说明的体验与实务细节，应先由职员确认，再对外使用。本段不是预订或即时供应系统。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/ai-website",
+                            "c": [
+                              "AI Website / AI eCommerce Site"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/geo",
+                            "c": [
+                              "GEO / AI SEO"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "article",
+                    "cls": "seg-card",
+                    "c": [
+                      {
+                        "el": "h3",
+                        "id": "scenario-fnb",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/industries/food-beverage",
+                            "c": [
+                              "餐饮"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "菜单与推广所用的产品事实，应先确认来源，再决定是否发出。不承诺自动回复评论或销售成果。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/content-studio",
+                            "c": [
+                              "AI Content Studio"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/content-calendar",
+                            "c": [
+                              "AI Content Calendar"
+                            ]
+                          }
+                        ]
                       }
                     ]
                   }
                 ]
-              },
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec sol-segs",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
               {
-                "el": "p",
-                "cls": "svc-gen",
+                "el": "div",
+                "cls": "sec-head",
                 "c": [
-                  "相关产品：",
                   {
-                    "el": "a",
-                    "href": "/zh-hans/products/geo",
+                    "el": "h2",
                     "c": [
-                      "GEO / AI SEO"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/crm-ops",
-                    "c": [
-                      "AI CRM"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/ai-ops",
-                    "c": [
-                      "AI Ops"
+                      "按团队"
                     ]
                   }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-sme",
-                "c": [
-                  "中小企业"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "中小企业宜先决定要开始的那一项工作，而不是先选定一套尚未说明内容的组合。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相关产品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/ai-sme-solution",
-                    "c": [
-                      "AI SME Solution"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-ngo",
-                "c": [
-                  "非政府组织"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "公开信息如何说明参与方式，应由职员先确认，再决定要不要建置更多流程。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相关产品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/ai-website",
-                    "c": [
-                      "AI Website / AI eCommerce Site"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/geo",
-                    "c": [
-                      "GEO / AI SEO"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-professional",
-                "c": [
-                  "专业服务"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "给公众看的说明，不应被误认是已经审阅的专业意见。公开说明与专业判断由适当人员确认。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相关产品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/geo",
-                    "c": [
-                      "GEO / AI SEO"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-education",
-                "c": [
-                  "教育"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "课程信息在不同页面上如果说法不一，有意参加者就无法判断哪一份才算正式。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相关产品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/ai-website",
-                    "c": [
-                      "AI Website / AI eCommerce Site"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/geo",
-                    "c": [
-                      "GEO / AI SEO"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-retail",
-                "c": [
-                  "零售"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "同一项活动里的产品事实，应先经您的团队确认，再决定是否发出。不承诺销售增长。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相关产品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/content-studio",
-                    "c": [
-                      "AI Content Studio"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/content-calendar",
-                    "c": [
-                      "AI Content Calendar"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-hospitality",
-                "c": [
-                  "酒店旅游"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "向旅客说明的体验与实务细节，应先由职员确认，再对外使用。本段不是预订或即时供应系统。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相关产品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/ai-website",
-                    "c": [
-                      "AI Website / AI eCommerce Site"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/geo",
-                    "c": [
-                      "GEO / AI SEO"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-fnb",
-                "c": [
-                  "餐饮"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "菜单与推广所用的产品事实，应先确认来源，再决定是否发出。不承诺自动回复评论或销售成果。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相关产品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/content-studio",
-                    "c": [
-                      "AI Content Studio"
-                    ]
-                  },
-                  " · ",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/content-calendar",
-                    "c": [
-                      "AI Content Calendar"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h2",
-                "c": [
-                  "按团队"
                 ]
               },
               {
                 "el": "div",
-                "cls": "cards sol-grid",
+                "cls": "seg-grid",
                 "c": [
                   {
                     "el": "article",
@@ -8608,127 +9076,151 @@
                         "c": [
                           "转型至 AI 之前，须先决定从哪里开始、哪些环节必须由人审阅。"
                         ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          }
+                        ]
                       }
                     ]
-                  }
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相关产品：",
+                  },
                   {
-                    "el": "a",
-                    "href": "/zh-hans/products/aip",
+                    "el": "article",
+                    "cls": "seg-card",
                     "c": [
-                      "FIMMICK AI Platform"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-creators",
-                "c": [
-                  "创作者团队"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相关产品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/ai-creator-studio",
-                    "c": [
-                      "AI Creator Studio"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-performance",
-                "c": [
-                  "成效营销团队"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相关产品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/ad-copilot",
-                    "c": [
-                      "AI Ad Copilot"
-                    ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-content",
-                "c": [
-                  "内部内容团队"
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "规划、草稿与审阅应连在同一条工作上；日历上的一项纪录并不会自动完成这些决定。"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相关产品：",
-                  {
-                    "el": "a",
-                    "href": "/zh-hans/products/aip",
-                    "c": [
-                      "FIMMICK AI Platform"
+                      {
+                        "el": "h3",
+                        "id": "scenario-creators",
+                        "c": [
+                          "创作者团队"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/ai-creator-studio",
+                            "c": [
+                              "AI Creator Studio"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
-                  " · ",
                   {
-                    "el": "a",
-                    "href": "/zh-hans/products/content-calendar",
+                    "el": "article",
+                    "cls": "seg-card",
                     "c": [
-                      "AI Content Calendar"
+                      {
+                        "el": "h3",
+                        "id": "scenario-performance",
+                        "c": [
+                          "成效营销团队"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/ad-copilot",
+                            "c": [
+                              "AI Ad Copilot"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   },
-                  " · ",
                   {
-                    "el": "a",
-                    "href": "/zh-hans/products/content-studio",
+                    "el": "article",
+                    "cls": "seg-card",
                     "c": [
-                      "AI Content Studio"
+                      {
+                        "el": "h3",
+                        "id": "scenario-content",
+                        "c": [
+                          "内部内容团队"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          "规划、草稿与审阅应连在同一条工作上；日历上的一项纪录并不会自动完成这些决定。"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/aip",
+                            "c": [
+                              "FIMMICK AI Platform"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/content-calendar",
+                            "c": [
+                              "AI Content Calendar"
+                            ]
+                          },
+                          " · ",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/content-studio",
+                            "c": [
+                              "AI Content Studio"
+                            ]
+                          }
+                        ]
+                      }
                     ]
-                  }
-                ]
-              },
-              {
-                "el": "h3",
-                "id": "scenario-buying",
-                "c": [
-                  "进入新市场或出海的团队"
-                ]
-              },
-              {
-                "el": "p",
-                "cls": "svc-gen",
-                "c": [
-                  "相关产品：",
+                  },
                   {
-                    "el": "a",
-                    "href": "/zh-hans/products/ai-gtm-os",
+                    "el": "article",
+                    "cls": "seg-card",
                     "c": [
-                      "AI GTM OS"
+                      {
+                        "el": "h3",
+                        "id": "scenario-buying",
+                        "c": [
+                          "进入新市场或出海的团队"
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "cls": "svc-gen",
+                        "c": [
+                          "相关产品：",
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products/ai-gtm-os",
+                            "c": [
+                              "AI GTM OS"
+                            ]
+                          }
+                        ]
+                      }
                     ]
                   }
                 ]
