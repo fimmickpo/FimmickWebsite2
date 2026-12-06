@@ -91,6 +91,6 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
     return <div><ContentTree content={withRelated} locale={locale} slots={{ ...photoSlots(locale, id), "solution-related": relatedSection }} /></div>;
   }
   const tree = legal ?? hubDetail(id, from);
-  if (tree) return <div className={id === "products" ? "v52-products" : undefined}><ContentTree content={tree} locale={locale} slots={{ ...photoSlots(locale, id), ...(id === "products" ? productPreviews() : {}) }} /></div>;
+  if (tree) return <div className={id === "products" ? "v52-products" : id === "solutions" ? "v52-solutions" : undefined}><ContentTree content={tree} locale={locale} slots={{ ...photoSlots(locale, id), ...(id === "products" ? productPreviews() : {}) }} /></div>;
   throw new Error(`V52PageBody: no typed content for "${id}" (${locale})`);
 }

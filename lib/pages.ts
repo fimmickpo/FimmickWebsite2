@@ -9,7 +9,7 @@ import { aboutPages } from "@/content/company";
 import { businessFunctions } from "@/content/functions";
 import { capabilities } from "@/content/platform-pages";
 import { knowledgeCategories } from "@/app/[locale]/knowledge-hub/categories";
-import { articleIndex, articleLocales, hasEnglish, knowledgePageCount, legacyEvents } from "./resources";
+import { articleIndex, articleIndexedLocales, eventCopyOf, hasEnglish, knowledgePageCount, legacyEvents } from "./resources";
 import { locales, type LegacyLocale } from "./i18n";
 import { DRAFT_PATHS } from "./draft-paths.mjs";
 import { categoryLocales } from "./archive-jsonld";
@@ -85,7 +85,8 @@ export function publicPages(): PublicPage[] {
   ];
   for (const article of articleIndex) {
     // Chinese "en" records have no /en page (8.1.1).
-    const locales = articleLocales(article);
+    // An English event copy is listed under its event page instead (eventCopyOf).
+    const locales = articleIndexedLocales(article);
     list.push({ path: `/knowledge-hub/${article.slug}`, kind: "article", lastModified: article.modified || article.published, locales });
   }
   // The legacy events exist in English only; their Chinese URLs point their canonical at English (8.1.6).
@@ -126,6 +127,7 @@ export function knownLocalePaths(): string[] {
   for (const article of articleIndex) {
     if (!article.locales["zh-hans"]) routes.add(`/zh-hans/knowledge-hub/${article.slug}`);
     if (hasEnglish(article) && !article.locales["zh-hant"]) routes.add(`/zh-hant/knowledge-hub/${article.slug}`);
+    if (eventCopyOf(article)) routes.add(`/en/knowledge-hub/${article.slug}`);
   }
   // Every category page is still built in every locale (its production URL keeps working); the sitemap
   // lists only the locales where it shows articles.

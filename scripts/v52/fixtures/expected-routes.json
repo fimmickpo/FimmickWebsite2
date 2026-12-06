@@ -1,6 +1,6 @@
 {
   "provenance": {
-    "source": "publicPages(), knowledge-hub pages from 2, legacy events in every locale, zh-hans knowledge-hub fallbacks, zh-hant pages for English-labelled records with no zh-hant record, and unpromoted product slugs, and category pages in locales where they list no articles",
+    "source": "publicPages(), knowledge-hub pages from 2, legacy events in every locale, zh-hans knowledge-hub fallbacks, zh-hant pages for English-labelled records with no zh-hant record, unpromoted product slugs, English articles whose canonical is their event page, and category pages in locales where they list no articles",
     "independentOfEmittedHtml": true,
     "independentOfMarkerBaseline": true
   },
@@ -66,6 +66,13 @@
       "/en/knowledge-hub/category/Learning & Culture",
       "/en/knowledge-hub/category/Recruitment Marketing",
       "/en/knowledge-hub/category/Video"
+    ],
+    "eventCopies": [
+      "/en/knowledge-hub/ai-agent-strategy-seminar",
+      "/en/knowledge-hub/fimmick-50-plus-target-audience-segmenting-webinar",
+      "/en/knowledge-hub/fimmick-graduate-trainee-programme-2021-webinar",
+      "/en/knowledge-hub/fimmick-shoptoplus-ecommerce-webinar",
+      "/en/knowledge-hub/fimmick-social-media-marketing-webinar"
     ],
     "unclassified": []
   },

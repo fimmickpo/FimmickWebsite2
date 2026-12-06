@@ -29,12 +29,20 @@ const hubTitle = (locale: Locale, page: number) => {
   return page === 1 ? title : locale === "en" ? `${title}, page ${page}` : `${title}｜${zh(`第 ${page} 頁`, locale)}`;
 };
 
+/** The lead, and from page 2 which page of how many: each listing page gets its own description. */
+export const hubDescription = (locale: Locale, page: number) => {
+  const lead = t(copy.lead, locale);
+  if (page === 1) return lead;
+  const total = knowledgePageCount(locale);
+  return locale === "en" ? `Page ${page} of ${total}. ${lead}` : `${zh(`第 ${page} 頁，共 ${total} 頁。`, locale)}${lead}`;
+};
+
 export function knowledgeHubMetadata(locale: Locale, page: number): Metadata {
   return pageMetadata({
     locale,
     path: pagePath(page),
     title: hubTitle(locale, page),
-    description: t(copy.lead, locale),
+    description: hubDescription(locale, page),
     alternates: locales.filter((l) => knowledgePageCount(l) >= page),
   });
 }
@@ -42,7 +50,7 @@ export function knowledgeHubMetadata(locale: Locale, page: number): Metadata {
 export function KnowledgeHubView({ locale, page }: { locale: Locale; page: number }) {
   return (
     <>
-      <JsonLd data={webPageJsonLd({ locale, path: pagePath(page), title: hubTitle(locale, page), description: t(copy.lead, locale), type: "CollectionPage", items: knowledgeHubItems(locale, page) })} />
+      <JsonLd data={webPageJsonLd({ locale, path: pagePath(page), title: hubTitle(locale, page), description: hubDescription(locale, page), type: "CollectionPage", items: knowledgeHubItems(locale, page) })} />
       <PageHero locale={locale} crumbs={[{ label: locale === "en" ? "Resources" : zh("資源中心", locale), path: "/resources" }, { label: t(copy.title, locale) }]} eyebrow={locale === "en" ? "Insights & articles" : zh("洞察與文章", locale)} title={t(copy.headline, locale)} accent={t(copy.accent, locale)} lead={t(copy.lead, locale)} />
       <section className="section">
         <div className="container">

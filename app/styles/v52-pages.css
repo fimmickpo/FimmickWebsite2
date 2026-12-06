@@ -618,6 +618,34 @@ img.motion-fallback{display:none}
 :is(.v52-page) section>.container:has(>h2+.hitl-layout+.faq){display:flex;flex-direction:column}
 :is(.v52-page) section>.container:has(>h2+.hitl-layout+.faq)>.hitl-layout{order:-1;margin:0 0 var(--s-8)}
 :is(.v52-page) section>.container:has(>h2+.hitl-layout+.faq)>.faq{margin-top:var(--s-5)}
+/* Solutions hub (6 Dec 2026 redesign): four sections instead of one long column. Why (pains beside how we
+   help), by role (four solution cards), then industry and team entries as cards with their own products. */
+.v52-solutions .sol-why{background:var(--c-surface)}
+.v52-solutions .why-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-7)}
+@media (min-width:900px){.v52-solutions .why-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-8)}}
+.v52-solutions .why-grid h2{font-size:26px;line-height:34px;font-weight:900;letter-spacing:-.01em;color:var(--c-title);padding-top:var(--s-4);border-top:2px solid var(--c-title);margin:0 0 var(--s-4)}
+.v52-solutions .why-grid :is(p,.bul){font-size:17px;line-height:28px;font-weight:300;color:var(--c-text);max-width:var(--reading-width)}
+.v52-solutions .why-grid .bul{list-style:none;padding-left:0}
+.v52-solutions .why-grid .bul>li{position:relative;padding-left:22px;margin:0 0 var(--s-3)}
+.v52-solutions .why-grid .bul>li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--c-green)}
+@media (min-width:1200px){.v52-solutions .sol-roles .cards.sol-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.v52-solutions .sol-segs+.sol-segs{background:var(--c-surface)}
+.v52-solutions .seg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
+@media (min-width:640px){.v52-solutions .seg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.v52-solutions .seg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1280px){.v52-solutions .seg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.v52-solutions .seg-card{display:flex;flex-direction:column;gap:var(--s-3);min-width:0;padding:var(--s-5);background:#fff;border:1px solid var(--c-line);border-radius:var(--r-lg);transition:border-color .15s}
+.v52-solutions .seg-card:hover{border-color:var(--c-magenta-700)}
+.v52-solutions .seg-card h3{margin:0;font-size:18px;line-height:26px;font-weight:900;color:var(--c-title)}
+.v52-solutions .seg-card h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--c-green);text-decoration-thickness:2px;text-underline-offset:4px}
+.v52-solutions .seg-card h3 a::after{content:" \2192";color:var(--c-magenta-700)}
+.v52-solutions .seg-card>p:not(.svc-gen){margin:0;font-size:15px;line-height:24px;font-weight:300;flex:1}
+.v52-solutions .seg-grid .svc-gen{margin:auto 0 0;padding-top:var(--s-3);border-top:1px solid var(--c-line);font-size:13px;line-height:20px}
+.v52-solutions .seg-grid .svc-gen a{color:var(--c-text);text-decoration:underline;text-underline-offset:3px}
+.v52-solutions .seg-grid>.pcard{border:2px solid var(--c-green);min-width:0}
+.v52-solutions .seg-grid>.pcard h3{margin:0}
+.v52-solutions .seg-grid>.pcard>p:not(.svc-gen){margin:0}
+@media (min-width:1024px){.v52-solutions .seg-grid>.pcard{grid-row:span 2}}
 /* Related links on service and solution pages (components/v52/pages/RelatedLinks.tsx). */
 :is(.v52-page) .related-grid{display:grid;gap:var(--s-6);margin-top:var(--s-4)}
 @media (min-width:768px){:is(.v52-page) .related-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
