@@ -285,3 +285,42 @@
 .screen :global(.way-links .link-arrow) {
   gap: .35em;
 }
+
+/* Jobs: each job ends in one next step (the scan, or the matching solution). */
+.screen :global(.job-links) {
+  grid-column: 2;
+  margin-block-start: .35rem;
+}
+
+.screen :global(.job-links .link-arrow) {
+  gap: .35em;
+}
+
+/* Solutions: on narrow screens the emblem sits beside the title, so six cards stay scannable. */
+@media (max-width: 39.99rem) {
+  .screen :global(.solutions .pcard) {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    row-gap: .35rem;
+    align-items: start;
+    padding: 1.1rem 1.15rem;
+  }
+
+  .screen :global(.solutions .pcard img.infographic) {
+    grid-row: span 2;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+  }
+
+  .screen :global(.solutions .pcard) h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .screen :global(.solutions .pcard) p {
+    margin: 0;
+    font-size: var(--fs-small);
+  }
+}

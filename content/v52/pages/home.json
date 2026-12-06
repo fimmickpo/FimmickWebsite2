@@ -281,6 +281,30 @@
                         "c": [
                           "It measures readiness; it does not track AI mentions or guarantee citations."
                         ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "job-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/scan",
+                            "c": [
+                              "Start a GEO readiness scan",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   },
@@ -306,6 +330,30 @@
                         "c": [
                           "When a team is stretched, marketing momentum slows down; when work is rushed out, tone and messaging drift off-brand. AI helps your team research topics and prepare on-brand, high-value visuals, copy and schedule drafts with less repetitive groundwork; your team reviews every piece and decides whether it goes out."
                         ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "job-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/solutions/content-production",
+                            "c": [
+                              "Content & Creative Production",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   },
@@ -330,6 +378,30 @@
                         "el": "p",
                         "c": [
                           "When enquiries are scattered across channels and no one owns the next step, warm leads quickly turn into dead leads. FIMMICK brings enquiries, leads and follow-up tasks into one place, with AI organising the context and preparing suggested next steps efficiently; your team decides how to follow up and when to reach out."
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "job-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/en/solutions/customer-engagement",
+                            "c": [
+                              "Customer Engagement & Follow-up",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
                         ]
                       }
                     ]
@@ -1765,7 +1837,8 @@
               }
             ]
           }
-        ]
+        ],
+        "cls": "solutions"
       },
       {
         "el": "section",
@@ -2233,6 +2306,30 @@
                         "c": [
                           "體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
                         ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "job-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/scan",
+                            "c": [
+                              "開始 GEO 就緒度體檢",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   },
@@ -2258,6 +2355,30 @@
                         "c": [
                           "人手緊張會拖慢宣傳節奏，倉促發佈又容易偏離品牌標準，令每一次曝光都大打折扣。AI 協助您的團隊研究題目、起草符合品牌風格的高價值圖文及排程草稿，減省重複的籌備工作；最終每一篇內容是否發出，始終由您的團隊審閱並決定。"
                         ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "job-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/solutions/content-production",
+                            "c": [
+                              "內容創作與品牌素材",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   },
@@ -2282,6 +2403,30 @@
                         "el": "p",
                         "c": [
                           "查詢散落不同渠道、無人接手下一步，原本有意合作的線索很快便會變成無效。FIMMICK 將查詢、線索與跟進記錄集中於同一處，由 AI 高效整理背景資料並準備下一步建議；如何跟進及何時對外聯絡，始終由您的團隊決定。"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "job-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hant/solutions/customer-engagement",
+                            "c": [
+                              "客戶互動與商機跟進",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
                         ]
                       }
                     ]
@@ -3735,7 +3880,8 @@
               }
             ]
           }
-        ]
+        ],
+        "cls": "solutions"
       },
       {
         "el": "section",
@@ -4210,6 +4356,30 @@
                         "c": [
                           "体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
                         ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "job-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hans/scan",
+                            "c": [
+                              "开始 GEO 就绪度体检",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   },
@@ -4235,6 +4405,30 @@
                         "c": [
                           "人手紧张会拖慢宣传节奏，赶着发布又容易偏离品牌口径，让每一次曝光都打折扣。AI 协助您的团队研究题目、起草符合品牌调性的高价值图文及排程草稿，减省重复准备工作；最终每一篇内容是否发出，始终由您的团队审阅并决定。"
                         ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "job-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hans/solutions/content-production",
+                            "c": [
+                              "内容创作与品牌素材",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   },
@@ -4259,6 +4453,30 @@
                         "el": "p",
                         "c": [
                           "查询散落不同渠道、无人接手下一步，原本有意合作的线索很快便会变成无效。FIMMICK 将查询、线索与跟进记录集中在同一处，由 AI 高效整理脉络并准备下一步建议；如何跟进及何时对外联络，始终由您的团队决定。"
+                        ]
+                      },
+                      {
+                        "el": "div",
+                        "cls": "job-links",
+                        "c": [
+                          {
+                            "el": "a",
+                            "cls": "link-arrow",
+                            "href": "/zh-hans/solutions/customer-engagement",
+                            "c": [
+                              "客户互动与商机跟进",
+                              " ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
                         ]
                       }
                     ]
@@ -5712,7 +5930,8 @@
               }
             ]
           }
-        ]
+        ],
+        "cls": "solutions"
       },
       {
         "el": "section",
