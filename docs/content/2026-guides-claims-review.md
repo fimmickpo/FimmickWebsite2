@@ -27,9 +27,11 @@ Three problems:
 - "Since 2008" matches the site ("worked in digital since 2008"). Only the brand count in that sentence is at issue.
 
 
-Sections B to D below are still open.
+Section B is removed too (see below). Sections C and D are still open.
 
-## B. Unnamed client results
+## B. Unnamed client results: removed
+
+**Status:** the owner chose removal on 6 Dec 2026. PR #107 drops both paragraphs at render in all three languages.
 
 The case policy says unnamed work is described by industry, with no unverified KPIs.
 
@@ -38,7 +40,6 @@ The case policy says unnamed work is described by industry, with no unverified K
 | state-of-ai-marketing-asia-2026 | "Within two quarters, they reported a 23% increase in repeat purchase rate among the AI-managed segment versus the control group." |
 | marketing-automation-roi-calculation | "A cosmetics brand in Taiwan running a post-purchase re-engagement sequence used a 10% holdout group over 90 days." / "The automated group generated 22% higher repurchase revenue per customer than the holdout group." |
 
-Decision needed: is each an approved, verifiable case? If not, rewrite as a hypothetical ("for example, a brand might…") or remove.
 
 ## C. Industry benchmarks with no source
 
@@ -71,6 +72,10 @@ Check that each survey exists and says this, then link it.
 
 - **corporate-ai-training-hong-kong:** "A 2024 survey by the Hong Kong Productivity Council found that over 60% of local enterprises had piloted at least one AI tool in the preceding 12 months, yet fewer than 25% reported that their staff felt confident using it in daily workflows."
 - **generative-engine-optimization-guide:** "Over 60% of Hong Kong professionals aged 25 to 44 had used an AI assistant for product or service research at least once in the previous month according to a 2024 survey." This one does not say whose survey.
+
+**Source check (6 Dec 2026, web search; not conclusive):**
+- **HKPC 2024 survey:** no HKPC publication with the "over 60% piloted / fewer than 25% confident" figures was found. The 2024 HKPC survey that did turn up is the Enterprise Cyber Security Readiness Index and AI Security Survey, run with the PCPD. Search snippets give its AI figure as about 21% of enterprises using AI in operations, which would contradict "over 60%". The PCPD press release (https://pcpd.org.hk/english/news_events/media_statements/press_20241121.html) could not be loaded to confirm that number. Until the writer supplies the source, treat this sentence as unsupported.
+- **Unattributed "2024 survey":** no survey with "over 60% of Hong Kong professionals aged 25 to 44 … in the previous month" was found. The nearest is a Google Hong Kong report on interest in AI by age group. It measures interest, not product research in the past month, so it does not support the sentence.
 
 ## E. Not an issue
 
