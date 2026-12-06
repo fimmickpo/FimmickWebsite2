@@ -365,6 +365,20 @@ img.motion-fallback{display:none}
 :is(.v52-page) #service-body>.service-cta p{margin:var(--s-3) 0 var(--s-5);font-weight:300;max-width:var(--reading-width)}
 @media (min-width:1024px){:is(.v52-page) #service-body>.service-cta{padding:var(--s-7)}:is(.v52-page) #service-body>.service-cta h2{font-size:28px;line-height:36px}}
 :is(.v52-page) .detail-wrap>p:last-child{margin-top:var(--s-6)}
+/* 7 Dec 2026 service copy: numbered steps, inline product links, bold locks and a visible FAQ. */
+:is(.v52-page) #service-body>ol{max-width:var(--reading-width);font-size:16px;line-height:26px;margin:var(--s-3) 0 0;padding-left:1.4em}
+:is(.v52-page) #service-body>ol>li{margin-top:var(--s-2);padding-left:4px}
+:is(.v52-page) #service-body strong{font-weight:700;color:var(--c-title)}
+:is(.v52-page) #service-body a strong{color:inherit}
+/* "Book a 20-minute consultation" is wider than a 320 px screen allows on one line. */
+:is(.v52-page) #service-body>.service-cta .btn{white-space:normal;max-width:100%;text-align:center}
+:is(.v52-page) #service-body>:is(p,ul,ol) a,:is(.v52-page) #service-body>.service-faq a{color:var(--c-magenta-800);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+:is(.v52-page) #service-body>:is(p,ul,ol) a:hover,:is(.v52-page) #service-body>.service-faq a:hover{color:var(--c-title)}
+:is(.v52-page) #service-body>.service-faq{max-width:var(--reading-width)}
+:is(.v52-page) #service-body>.service-faq>div{padding:var(--s-4) 0;border-bottom:1px solid var(--c-line)}
+:is(.v52-page) #service-body>.service-faq>div:first-child{padding-top:0}
+:is(.v52-page) #service-body>.service-faq h3{font-size:17px;line-height:26px;font-weight:700;color:var(--c-title)}
+:is(.v52-page) #service-body>.service-faq p{margin-top:var(--s-2);font-size:16px;line-height:26px}
 :is(:lang(zh-Hant-HK), :lang(zh-Hans)) :is(.v52-page) #service-body>:is(h1,h2){letter-spacing:0;word-break:normal;line-break:strict;overflow-wrap:anywhere}
 
 /* Legal pages (/privacy, /terms, /cookies, /data-deletion). Same cause and same system as the service
