@@ -1,0 +1,86 @@
+# Figures and claims in the 2026 Knowledge Hub guides: review list
+
+Prepared 6 Dec 2026 for the content owner. Nothing on the site has been changed. Every item below is quoted from the published English body (`content/legacy/articles-en.json`). The zh-Hant and zh-Hans versions are translations of the same text and carry the same claims.
+
+**Scope:** the 18 guides dated 6 Jun 2026. These are the only Knowledge Hub articles published after the relaunch, so they do not carry the "Archive article" note. That means a reader takes them as FIMMICK's current position.
+
+**Why this matters:** the site's own rules say no unverified KPIs, client counts or ROI figures (see the case policy in `llms.txt`), and the project brief says nothing may be fabricated. The archive's "About FIMMICK" block, which carried "4,000+ AI agents for 500+ brands", is already removed at render (`lib/resources.ts`, award pass 3). The same claim still appears inside these guides.
+
+## A. Company claims (highest priority)
+
+These state facts about FIMMICK that the rest of the site does not make.
+
+| Article | Sentence |
+|---|---|
+| ai-workforce-vs-ai-tools | "FIMMICK has deployed over 4,000 AI agents across more than 500 brands in eight Asian markets." |
+| ai-marketing-agency-hong-kong-guide | "[FIMMICK's AI Agent Platform] has deployed over 4,000 agents across more than 500 brands in eight Asian markets, running workflows like these in production every day." |
+| answer-engine-optimization-complete-guide | "FIMMICK has been operating in Asian digital markets since 2008 and serves over 500 brands across eight markets." |
+| what-is-an-ai-agent-platform | "With over 4,000 AI agents deployed across 500+ brands in eight Asian markets, the pattern is consistent: …" |
+| fimmick-vs-sprinklr | "Across 500+ brands served and 4,000+ AI agents deployed, the track record is grounded in measura[ble] …" |
+| marketing-automation-hong-kong | "FIMMICK has deployed over 4,000 AI agents across 500+ brands in Asia …" |
+
+Three problems:
+- The 4,000 and 500+ figures have no source on the site.
+- "Eight Asian markets" does not match the locations the site states elsewhere: Hong Kong headquarters, an office in Taiwan, and contact points in Singapore, mainland China, the United Kingdom and the UAE. Two of those are not in Asia.
+- "Since 2008" matches the site ("worked in digital since 2008"). Only the brand count in that sentence is at issue.
+
+Decision needed for each sentence: keep with an approved source, rewrite without the figure, or remove.
+
+## B. Unnamed client results
+
+The case policy says unnamed work is described by industry, with no unverified KPIs.
+
+| Article | Sentence |
+|---|---|
+| state-of-ai-marketing-asia-2026 | "Within two quarters, they reported a 23% increase in repeat purchase rate among the AI-managed segment versus the control group." |
+| marketing-automation-roi-calculation | "A cosmetics brand in Taiwan running a post-purchase re-engagement sequence used a 10% holdout group over 90 days." / "The automated group generated 22% higher repurchase revenue per customer than the holdout group." |
+
+Decision needed: is each an approved, verifiable case? If not, rewrite as a hypothetical ("for example, a brand might…") or remove.
+
+## C. Industry benchmarks with no source
+
+These are presented as typical results, but no study is cited. If they come from published research, add the citation. If not, soften them or remove them.
+
+- **state-of-ai-marketing-asia-2026:**
+  - "Content production efficiency: 60-70% lower cost per asset."
+  - "Campaign optimisation: 20-35% improvement in cost-per-acquisition."
+  - "CRM engagement: 40-60% higher open rates, 2-3x higher conversion rates."
+  - "Customer service cost deflection: 40-50% reductions in inbound volume reaching human agents."
+  - "Churn reduction: 15-25% reduction in 90-day churn rates."
+- **marketing-automation-roi-calculation:**
+  - "Welcome email sequences: 3x to 5x ROI over non-automated onboarding."
+  - "Cart abandonment automation: recovery rates of 5% to 15% of abandoned cart value, with average ROI above 400%."
+  - "Post-purchase upsell sequences: incremental revenue lift of 10% to 25% on the targeted segment."
+  - "Lead nurture programmes (B2B): 20% to 30% reduction in sales cycle length."
+  - "Loyalty re-engagement campaigns: reactivation rates of 8% to 18% for dormant customers."
+- **whatsapp-marketing-automation-hong-kong:**
+  - "open rates on WhatsApp messages consistently exceed 90%"
+  - "click-through rate (typically 15-35% for well-targeted WhatsApp campaigns in Hong Kong)"
+- **marketing-automation-hong-kong:** "Over 70% of Hong Kong consumers prefer messaging apps over email for brand communication."
+- **crm-loyalty-programs-asia:** "fewer than 20% of enrolled members are genuinely active after 12 months"
+- **corporate-ai-training-hong-kong:** "Completion rates for self-directed corporate e-learning programmes average below 15%."
+- **koc-marketing-hong-kong-playbook:** "Research across Asian markets consistently shows micro and nano creators generating 3x to 8x the engagement rate of accounts with 100,000 or more followers."
+- **kol-vs-koc-marketing-hong-kong:** KOL cost ranges per activation, for example "Mega KOL (1M+ followers) HKD 100,000-300,000+; Macro KOL (100K-1M) HKD 20,000-100,000; …". These are market prices, not FIMMICK's. They still need a source or a date, because they read as current rates.
+
+## D. A source is named but not linked
+
+Check that each survey exists and says this, then link it.
+
+- **corporate-ai-training-hong-kong:** "A 2024 survey by the Hong Kong Productivity Council found that over 60% of local enterprises had piloted at least one AI tool in the preceding 12 months, yet fewer than 25% reported that their staff felt confident using it in daily workflows."
+- **generative-engine-optimization-guide:** "Over 60% of Hong Kong professionals aged 25 to 44 had used an AI assistant for product or service research at least once in the previous month according to a 2024 survey." This one does not say whose survey.
+
+## E. Not an issue
+
+These are worked examples, clearly framed as arithmetic rather than results, so they need no source:
+
+- "An email campaign with a 28% open rate and 4% click-through rate …"
+- "A campaign that costs HKD 200,000 … has an ROI of 300%."
+- "A common model weights first and last touches at 40% each …"
+- "A well-constructed business case: total annual automation cost of HKD 900,000 … payback period of 3 months."
+
+## How the list was made
+
+- Every sentence in the 18 English bodies containing a percentage, a multiple, a currency amount, or a count of brands, users or respondents, plus every "N+" claim.
+- Each sentence was checked for a named source.
+- 28 figure sentences were found; 2 name a source, and neither is linked.
+- The "About FIMMICK" closing block is excluded, because it is not rendered.
