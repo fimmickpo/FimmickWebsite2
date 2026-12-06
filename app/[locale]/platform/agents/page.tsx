@@ -10,7 +10,7 @@ import { paths } from "@/lib/routes";
 import { agentAnatomy, autonomyLevels, taskPatterns } from "@/content/platform-pages";
 import { governanceBoundary } from "@/content/platform";
 import { ui } from "@/content/ui";
-import { PageHero, SectionHead, LinkButton } from "@/components/ui";
+import { PageHero, SectionHead, LinkButton, TableWrap } from "@/components/ui";
 import { EnquirySection, PlatformLayersBlock } from "@/components/blocks";
 
 const copy = {
@@ -72,7 +72,7 @@ export default async function AgentsPage({ params }: LocaleParams) {
       <section className="section section--surface">
         <div className="container">
           <SectionHead eyebrow={en ? "Task patterns" : zh("任務類型", locale)} title={en ? "Eight kinds of task agents combine" : zh("智能體組合運用的八種任務", locale)} lead={en ? "Every workflow is built from a few of these. Each has a clear limit." : zh("每個流程都由其中幾種任務組成，每種任務都有清晰的界限。", locale)} />
-          <div className="table-wrap">
+          <TableWrap label={en ? "Task patterns, examples and limits" : zh("任務類型、例子及界限", locale)}>
             <table className="data">
               <caption className="sr-only">{en ? "Task patterns, examples and limits" : zh("任務類型、例子及界限", locale)}</caption>
               <thead>
@@ -94,7 +94,7 @@ export default async function AgentsPage({ params }: LocaleParams) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableWrap>
         </div>
       </section>
       <section className="section">

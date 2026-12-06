@@ -21,7 +21,7 @@ import { Roadmap } from "./diagrams/Roadmap";
 import { EcosystemMap } from "./diagrams/EcosystemMap";
 import { ExampleViewer, SingleExample, type ExampleBundle } from "./examples/ExampleViewer";
 import type { ExampleChrome } from "./examples/Examples";
-import { CtaBand, LinkButton } from "./ui";
+import { CtaBand, LinkButton, TableWrap } from "./ui";
 import { AccentText } from "./motion/Headline";
 
 export type EditorialRow = {
@@ -246,7 +246,7 @@ export function IndustryMapBlock({ locale, ids }: { locale: Locale; ids?: Indust
 export function IndustryMatrix({ locale }: { locale: Locale }) {
   const en = locale === "en";
   return (
-    <div className="table-wrap">
+    <TableWrap label={en ? "Which products each industry page applies" : zh("各行業應用的產品", locale)}>
       <table className="data matrix">
         <caption className="sr-only">{en ? "Which products each industry page applies" : zh("各行業應用的產品", locale)}</caption>
         <thead>
@@ -281,7 +281,7 @@ export function IndustryMatrix({ locale }: { locale: Locale }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </TableWrap>
   );
 }
 
@@ -339,7 +339,7 @@ export function EcosystemMapBlock({ locale }: { locale: Locale }) {
 export function HeatmapTable({ locale }: { locale: Locale }) {
   const en = locale === "en";
   return (
-    <div className="table-wrap">
+    <TableWrap label={en ? "Illustrative sample. Ratings: 1 = not ready, 2 = needs preparation, 3 = ready. Not a validated maturity score." : zh("示例。評級：1＝未準備好，2＝需要準備，3＝已準備好。並非經驗證的成熟度分數。", locale)}>
       <table className="data heatmap">
         <caption>{en ? "Illustrative sample. Ratings: 1 = not ready, 2 = needs preparation, 3 = ready. Not a validated maturity score." : zh("示例。評級：1＝未準備好，2＝需要準備，3＝已準備好。並非經驗證的成熟度分數。", locale)}</caption>
         <thead>
@@ -367,7 +367,7 @@ export function HeatmapTable({ locale }: { locale: Locale }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </TableWrap>
   );
 }
 

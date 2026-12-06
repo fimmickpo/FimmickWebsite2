@@ -12,7 +12,7 @@ import { workstreams, workstreamById } from "@/content/transformation";
 import { caseBySlug } from "@/content/cases";
 import { ui } from "@/content/ui";
 import type { WorkstreamId } from "@/content/types";
-import { PageHero, SectionHead, LinkButton } from "@/components/ui";
+import { PageHero, SectionHead, LinkButton, TableWrap } from "@/components/ui";
 import { CaseCards, EnquirySection, FlowStrip, HeatmapTable, ProductCards, RelatedSection, ServiceCards } from "@/components/blocks";
 
 export const dynamicParams = false;
@@ -31,7 +31,8 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
 
 function Table({ locale, head, rows, caption }: { locale: Locale; head: L[]; rows: L[][]; caption: L }) {
   return (
-    <div className="table-wrap">
+    // Several tables share the sample caption, so the region is also named by its columns (axe: landmark-unique).
+    <TableWrap label={`${t(caption, locale)} ${head.map((h) => t(h, locale)).join(locale === "en" ? ", " : "、")}`}>
       <table className="data">
         <caption style={{ captionSide: "bottom", padding: "10px 16px", textAlign: "left", fontSize: "var(--fs-micro)", color: "var(--muted)" }}>{t(caption, locale)}</caption>
         <thead>
@@ -43,7 +44,7 @@ function Table({ locale, head, rows, caption }: { locale: Locale; head: L[]; row
           ))}
         </tbody>
       </table>
-    </div>
+    </TableWrap>
   );
 }
 

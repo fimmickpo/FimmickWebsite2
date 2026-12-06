@@ -5,7 +5,7 @@ import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { integrationNotes, integrationTypes, governanceBoundary } from "@/content/platform";
 import { ui } from "@/content/ui";
-import { PageHero, SectionHead, LinkButton } from "@/components/ui";
+import { PageHero, SectionHead, LinkButton, TableWrap } from "@/components/ui";
 import { EnquirySection, ServiceCards } from "@/components/blocks";
 
 const copy = {
@@ -43,7 +43,7 @@ export default async function IntegrationsPage({ params }: LocaleParams) {
       <section className="section section--surface">
         <div className="container">
           <SectionHead eyebrow={en ? "Connection types" : zh("串接類型", locale)} title={en ? "What we typically connect, and how" : zh("一般串接的系統及方式", locale)} />
-          <div className="table-wrap">
+          <TableWrap label={en ? "What we typically connect, and how" : zh("一般串接的系統及方式", locale)}>
             <table className="data">
               <thead>
                 <tr>
@@ -62,7 +62,7 @@ export default async function IntegrationsPage({ params }: LocaleParams) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableWrap>
           <p className="micro muted" style={{ marginTop: 16 }}>{t(governanceBoundary, locale)}</p>
         </div>
       </section>
