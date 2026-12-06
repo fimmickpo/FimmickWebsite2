@@ -10,7 +10,7 @@ import type { EnquiryContext } from "@/lib/intent";
 import { businessFunctions, type BusinessFunction } from "@/content/functions";
 import { workstreamById } from "@/content/transformation";
 import { ui } from "@/content/ui";
-import { PageHero, SectionHead, LinkButton } from "@/components/ui";
+import { PageHero, SectionHead, LinkButton, TableWrap } from "@/components/ui";
 import { EnquirySection, IndustryCards, ProductCards, RelatedSection, SampleRecord, ServiceCards, SolutionCards } from "@/components/blocks";
 
 export const dynamicParams = false;
@@ -73,7 +73,7 @@ export default async function FunctionPage({ params }: SlugParams) {
       <section className="section section--surface" id="workflows">
         <div className="container">
           <SectionHead eyebrow={en ? "Example workflows" : zh("流程例子", locale)} title={en ? "What AI prepares, and who decides" : zh("AI 準備甚麼、由誰決定", locale)} />
-          <div className="table-wrap">
+          <TableWrap label={en ? `Example workflows for ${t(f.name, locale)}` : zh(`${t(f.name, locale)}的流程例子`, locale)}>
             <table className="data">
               <caption className="sr-only">{en ? `Example workflows for ${t(f.name, locale)}` : zh(`${t(f.name, locale)}的流程例子`, locale)}</caption>
               <thead>
@@ -95,7 +95,7 @@ export default async function FunctionPage({ params }: SlugParams) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableWrap>
           <p className="small" style={{ marginTop: 20 }}>
             <strong>{t(ui.startingScope, locale)}: </strong>
             {t(f.startingScope, locale)}
