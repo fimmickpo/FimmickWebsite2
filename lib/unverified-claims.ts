@@ -3,7 +3,8 @@
  * brand counts ("4,000+ AI agents", "500+ brands") and "eight Asian markets", which does not match the
  * locations the site states (docs/content/2026-guides-claims-review.md, section A; removal approved by
  * the site owner on 6 Dec 2026). Also two results credited to unnamed clients (section B), which the case
- * policy does not allow without verification; removal approved the same day. The stored archive stays
+ * policy does not allow without verification; and two survey figures whose source could not be found
+ * (section D). Removal of both groups approved the same day. The stored archive stays
  * as exported.
  *
  * Each entry is exact text from that locale's body. A cut that is a whole paragraph drops it; any other
@@ -65,9 +66,15 @@ export const UNVERIFIED_CLAIM_CUTS: Record<string, Cuts> = {
     "zh-hans": ["FIMMICK 成立于 2008 年，总部位于香港，已在亚洲八大市场的 500 余个品牌中部署了超过 4,000 个 AI 代理。", "团队在亚洲八大市场运营，本地语言支持、合规意识和渠道专业知识均为内置能力。"],
   },
   "generative-engine-optimization-guide": {
-    en: [" and eight Asian markets"],
-    "zh-hant": ["及八個亞洲市場"],
-    "zh-hans": ["及八个亚洲市场"],
+    en: [" and eight Asian markets", " Over 60% of Hong Kong professionals aged 25 to 44 had used an AI assistant for product or service research at least once in the previous month according to a 2024 survey."],
+    "zh-hant": ["及八個亞洲市場", "根據 2024 年的調查，超過 60% 年齡介於 25 至 44 歲的香港專業人士，在過去一個月內曾至少使用過一次 AI 助手進行產品或服務研究。"],
+    "zh-hans": ["及八个亚洲市场", "根据 2024 年的一项调查，超过 60% 的香港 25 至 44 岁专业人士在过去一个月内曾至少使用过一次 AI 助手进行产品或服务调研。"],
+  },
+  // Section D: an HKPC survey with these figures could not be found.
+  "corporate-ai-training-hong-kong": {
+    en: [" A 2024 survey by the Hong Kong Productivity Council found that over 60% of local enterprises had piloted at least one AI tool in the preceding 12 months, yet fewer than 25% reported that their staff felt confident using it in daily workflows."],
+    "zh-hant": ["香港生產力促進局於2024年的調查顯示，超過60%的本地企業在過去12個月內曾試用至少一項AI工具，然而，聲稱員工在日常工作流程中能夠自信使用AI的企業，卻不足25%。"],
+    "zh-hans": ["香港生产力促进局2024年的调查显示，超过60%的本地企业在过去12个月内试用了至少一项AI工具，但声称员工能在日常工作流程中自信使用AI的企业，却不足25%。"],
   },
   "marketing-automation-roi-calculation": {
     en: ["A cosmetics brand in Taiwan running a post-purchase re-engagement sequence used a 10% holdout group over 90 days. The automated group generated 22% higher repurchase revenue per customer than the holdout group."],
