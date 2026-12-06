@@ -93,7 +93,8 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
   const found = articleSource(slug, locale);
   if (!found) return null;
   const { entry, source, meta, fallback } = found;
-  const body = await articleBody(slug, source);
+  // zh-Hans fallback pages keep the source body as the CP1b gate pins it (lib/resources.ts tidyArticleBlocks).
+  const body = await articleBody(slug, source, { verbatim: locale === "zh-hans" && Boolean(fallback) });
   const blocks = body.blocks;
   const en = locale === "en";
   const hans = locale === "zh-hans";

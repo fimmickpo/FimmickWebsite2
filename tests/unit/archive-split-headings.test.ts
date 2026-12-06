@@ -71,3 +71,11 @@ describe("summary items the export split at bold words", () => {
     expect(rejoinSplitSentences([{ t: "ul", items: ["Why it matters"] }, h("Next steps")])).toHaveLength(2);
   });
 });
+
+describe("pinned zh-Hans fallback bodies", () => {
+  it("are rendered verbatim, as the CP1b source-protection gate pins them", () => {
+    const blocks = bodies("en")["build-a-community-as-a-brand-asset"];
+    const verbatim = tidyArticleBlocks(blocks, "build-a-community-as-a-brand-asset", "en", { verbatim: true });
+    expect(verbatim.some((b) => b.t === "h" && b.x === "likes")).toBe(true);
+  });
+});

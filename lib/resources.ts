@@ -376,13 +376,18 @@ export function rejoinSplitSentences(blocks: Block[]): Block[] {
   });
 }
 
-export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyLocale): ArticleBlock[] {
+/**
+ * `verbatim`: the zh-Hans fallback pages (an article with no Simplified record, shown in its source
+ * language) keep the source body exactly as pinned by the CP1b gate (scripts/v52/cp1b-lib.mjs
+ * checkKhSourceProtection), so the sentence rejoin is not applied there.
+ */
+export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyLocale, { verbatim = false }: { verbatim?: boolean } = {}): ArticleBlock[] {
   let body: Block[] = stripLeakedCss(blocks);
   const hasRealHeadings = body.some((b) => b.t === "h");
   const n = body.length;
   const heading = (b: Block | undefined, text: string) => b?.t === "h" && b.x.trim() === text;
   if (n >= 4 && heading(body[n - 4], "About FIMMICK") && heading(body[n - 2], "Get Started")) body = body.slice(0, n - 4);
-  body = rejoinSplitSentences(body);
+  if (!verbatim) body = rejoinSplitSentences(body);
   const out: ArticleBlock[] = [];
   for (let i = 0; i < body.length; i++) {
     const b = body[i];
@@ -446,14 +451,14 @@ const CJK = /[㐀-鿿]/;
  * body, same script first, then the original's when the article is an archive duplicate. The text stays
  * verbatim; `lang` is the language it is written in, for the lang attribute.
  */
-export async function articleBody(slug: string, source: LegacyLocale): Promise<{ blocks: ArticleBlock[]; from: LegacyLocale; borrowed: boolean; lang: LegacyLocale }> {
-  const own = tidyArticleBlocks((await getArticleBlocks(source, slug)) ?? [], slug, source);
+export async function articleBody(slug: string, source: LegacyLocale, { verbatim = false }: { verbatim?: boolean } = {}): Promise<{ blocks: ArticleBlock[]; from: LegacyLocale; borrowed: boolean; lang: LegacyLocale }> {
+  const own = tidyArticleBlocks((await getArticleBlocks(source, slug)) ?? [], slug, source, { verbatim });
   if (own.length) return { blocks: own, from: source, borrowed: false, lang: source };
   const original = ARCHIVE_DUPLICATE_OF[slug];
   for (const s of original ? [slug, original] : [slug]) {
     for (const l of BODY_ORDER[source]) {
       if (s === slug && l === source) continue;
-      const blocks = tidyArticleBlocks((await getArticleBlocks(l, s)) ?? [], s, l);
+      const blocks = tidyArticleBlocks((await getArticleBlocks(l, s)) ?? [], s, l, { verbatim });
       if (!blocks.length) continue;
       const text = blocks.map((b) => (b.t === "ul" ? b.items.join(" ") : b.t === "rel" ? b.title : b.x)).join(" ");
       return { blocks, from: l, borrowed: true, lang: l === "zh-hans" ? "zh-hans" : CJK.test(text) ? "zh-hant" : "en" };
