@@ -1,6 +1,6 @@
 {
   "provenance": {
-    "source": "publicPages(), knowledge-hub pages from 2, legacy events in every locale, zh-hans knowledge-hub fallbacks, zh-hant pages for English-labelled records with no zh-hant record, and unpromoted product slugs",
+    "source": "publicPages(), knowledge-hub pages from 2, legacy events in every locale, zh-hans knowledge-hub fallbacks, zh-hant pages for English-labelled records with no zh-hant record, unpromoted product slugs, and English articles whose canonical is their event page",
     "independentOfEmittedHtml": true,
     "independentOfMarkerBaseline": true
   },
@@ -61,6 +61,13 @@
       "/en/geo/methodology",
       "/zh-hans/geo/methodology",
       "/zh-hant/geo/methodology"
+    ],
+    "eventCopies": [
+      "/en/knowledge-hub/ai-agent-strategy-seminar",
+      "/en/knowledge-hub/fimmick-50-plus-target-audience-segmenting-webinar",
+      "/en/knowledge-hub/fimmick-graduate-trainee-programme-2021-webinar",
+      "/en/knowledge-hub/fimmick-shoptoplus-ecommerce-webinar",
+      "/en/knowledge-hub/fimmick-social-media-marketing-webinar"
     ],
     "unclassified": []
   },

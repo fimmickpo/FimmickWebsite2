@@ -293,6 +293,19 @@ export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyL
 export const articleBySlug = (slug: string) => articleIndex.find((a) => a.slug === slug);
 export const eventById = (id: string) => legacyEvents.find((e) => e.id === id);
 
+/**
+ * An English article that repeats its event's record (same slug, same summary and body): its canonical is
+ * the event page, /en/events/<id> (owner's decision, 6 Dec 2026). Five seminars; their Chinese articles
+ * are separate texts and keep their own canonicals.
+ */
+export function eventCopyOf(entry: ArticleIndexEntry): string | null {
+  const event = eventById(entry.slug);
+  return event && hasEnglish(entry) && entry.locales.en?.summary === event.summary ? event.id : null;
+}
+
+/** The locales an article is listed in (sitemap, hreflang): an English event copy is left to its event page. */
+export const articleIndexedLocales = (entry: ArticleIndexEntry): LegacyLocale[] => articleLocales(entry).filter((l) => !(l === "en" && eventCopyOf(entry)));
+
 const BODY_ORDER: Record<LegacyLocale, LegacyLocale[]> = { en: ["en", "zh-hant", "zh-hans"], "zh-hant": ["zh-hant", "en", "zh-hans"], "zh-hans": ["zh-hans", "zh-hant", "en"] };
 const CJK = /[㐀-鿿]/;
 

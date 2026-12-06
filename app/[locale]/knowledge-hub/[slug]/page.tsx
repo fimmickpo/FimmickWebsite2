@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { resolveLocale, type SlugParams } from "@/lib/page";
 import { applyKhHansPins } from "@/lib/kh-hans-meta";
 import { localeUrl, pageMetadata } from "@/lib/seo";
-import { articleCanonical, articleIndex, articleLocales, hasEnglish } from "@/lib/resources";
+import { articleCanonical, articleIndex, articleIndexedLocales, eventCopyOf, hasEnglish } from "@/lib/resources";
 import { ArticleView, articleSource } from "@/components/ArticleView";
 
 /**
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   const found = articleSource((await params).slug, locale);
   if (!found) return {};
   const { entry, meta, fallback, source } = found;
-  const available = articleLocales(entry);
+  const available = articleIndexedLocales(entry);
   const base = pageMetadata({
     locale: fallback ? source : locale,
     path: `/knowledge-hub/${entry.slug}`,
@@ -41,6 +41,9 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
     modifiedTime: entry.modified,
   });
   const meta2 = locale === "zh-hans" && fallback ? applyKhHansPins(`/zh-hans/knowledge-hub/${entry.slug}`, meta, base) : base;
+  // An English event copy points at its event page and carries no hreflang set of its own (eventCopyOf).
+  const event = locale === "en" ? eventCopyOf(entry) : null;
+  if (event) return { ...meta2, alternates: { canonical: localeUrl("en", `/events/${event}`) } };
   // An archive duplicate points at its original and carries no hreflang set of its own (lib/resources.ts).
   const canon = articleCanonical(entry, locale);
   if (!canon.duplicate) return meta2;
