@@ -132,7 +132,7 @@ ${catalogSection(origin, "en", "cases")}
 
 - [Seminars](${origin}/en/seminars): A hands-on AI Transformation Workshop for leadership teams. See workshop formats on the AI Training page.
 - [Past events](${origin}/en/events): The English archive of past events.
-- [Knowledge Hub](${origin}/en/knowledge-hub): FIMMICK's article archive, kept with its original dates.
+- [Knowledge Hub](${origin}/en/knowledge-hub): FIMMICK's article archive, kept with its original dates. The newest articles are also in an RSS feed: [feed.xml](${origin}/en/knowledge-hub/feed.xml).
 
 ## Company
 

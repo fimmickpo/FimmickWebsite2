@@ -67,6 +67,12 @@ export function KnowledgeHubView({ locale, page }: { locale: Locale; page: numbe
               ))}
             </div>
           </nav>
+          {/* A plain anchor: the feed is XML, not a page to prefetch (lib/knowledge-feed.ts). */}
+          <p className="kh-feed">
+            <a className="text-link" href={href(locale, feedPath)} type="application/rss+xml">
+              {locale === "en" ? "Follow new articles by RSS" : zh("以 RSS 訂閱新文章", locale)}
+            </a>
+          </p>
           <ArticleList locale={locale} shellLocale={locale} page={page} basePath={href(locale, "/knowledge-hub")} />
         </div>
       </section>
