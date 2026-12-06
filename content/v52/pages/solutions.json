@@ -309,7 +309,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Process"
+                  "流程"
                 ]
               },
               {
@@ -515,7 +515,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Process"
+                  "流程"
                 ]
               },
               {
@@ -722,18 +722,6 @@
                   {
                     "el": "li",
                     "c": [
-                      "If a service must be named in this situation, use only on-site names: AI Transformation, AI Training & Enablement."
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "Detailed scope, format and deliverables remain on the service pages and must be confirmed separately."
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
                       "Before work starts, the starting scope and any related product requirements are confirmed."
                     ]
                   }
@@ -762,10 +750,6 @@
                   {
                     "q": "Do we have to take every product, or AI SME Solution, at once?",
                     "a": "No. This page first helps management decide where to start and which steps a person must review. It is not a built-in module of AI SME Solution, and it is not an approved standard package."
-                  },
-                  {
-                    "q": "What do advisory and training deliver?",
-                    "a": "This page uses only service names already listed on the site. Detailed scope and outputs remain on the service pages and must be confirmed separately."
                   }
                 ]
               }
@@ -923,25 +907,13 @@
               {
                 "el": "h2",
                 "c": [
-                  "Process"
+                  "流程"
                 ]
               },
               {
                 "el": "ul",
                 "cls": "bul",
                 "c": [
-                  {
-                    "el": "li",
-                    "c": [
-                      "本處境如需提到服務，只使用站上已有名稱：AI Transformation、AI Training & Enablement。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "服務的詳細範圍、形式與產出以服務頁為準，須另行確認。"
-                    ]
-                  },
                   {
                     "el": "li",
                     "c": [
@@ -973,10 +945,6 @@
                   {
                     "q": "是否必須一次採用所有產品，或一併採用 AI SME Solution？",
                     "a": "不是。本頁先幫管理層決定從哪裡開始、哪些環節必須由人審閱。開展前會與您確認起步範圍。"
-                  },
-                  {
-                    "q": "顧問與培訓會交付什麼？",
-                    "a": "本頁只使用站上已列的服務名稱。詳細範圍與產出以服務頁為準，須另行確認。"
                   }
                 ]
               }
@@ -1134,25 +1102,13 @@
               {
                 "el": "h2",
                 "c": [
-                  "Process"
+                  "流程"
                 ]
               },
               {
                 "el": "ul",
                 "cls": "bul",
                 "c": [
-                  {
-                    "el": "li",
-                    "c": [
-                      "本处境如需提到服务，只使用站上已有名称：AI Transformation、AI Training & Enablement。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "服务的详细范围、形式与产出以服务页为准，须另行确认。"
-                    ]
-                  },
                   {
                     "el": "li",
                     "c": [
@@ -1184,10 +1140,6 @@
                   {
                     "q": "是否必须一次采用所有产品，或一并采用 AI SME Solution？",
                     "a": "不是。本页先帮管理层决定从哪里开始、哪些环节必须由人审阅。开展前会与您确认起步范围。"
-                  },
-                  {
-                    "q": "顾问与培训会交付什么？",
-                    "a": "本页只使用站上已列的服务名称。详细范围与产出以服务页为准，须另行确认。"
                   }
                 ]
               }
@@ -1546,7 +1498,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Process"
+                  "流程"
                 ]
               },
               {
@@ -1745,7 +1697,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Process"
+                  "流程"
                 ]
               },
               {
@@ -2145,7 +2097,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Process"
+                  "流程"
                 ]
               },
               {
@@ -2344,7 +2296,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Process"
+                  "流程"
                 ]
               },
               {
@@ -2744,7 +2696,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Process"
+                  "流程"
                 ]
               },
               {
@@ -2943,7 +2895,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Process"
+                  "流程"
                 ]
               },
               {
@@ -3339,7 +3291,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Process"
+                  "流程"
                 ]
               },
               {
@@ -3534,7 +3486,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Process"
+                  "流程"
                 ]
               },
               {

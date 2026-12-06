@@ -6962,12 +6962,6 @@
                 ]
               },
               {
-                "el": "p",
-                "c": [
-                  "If a service must be named, use only on-site names: AI Transformation, AI Training & Enablement. Detailed scope is on the service pages and remains to be confirmed."
-                ]
-              },
-              {
                 "el": "h3",
                 "id": "scenario-creators",
                 "c": [
@@ -7801,12 +7795,6 @@
                 ]
               },
               {
-                "el": "p",
-                "c": [
-                  "如需提到服務，只使用站上已有名稱：AI Transformation、AI Training & Enablement。詳細範圍以服務頁為準，須另行確認。"
-                ]
-              },
-              {
                 "el": "h3",
                 "id": "scenario-creators",
                 "c": [
@@ -8637,12 +8625,6 @@
                       "FIMMICK AI Platform"
                     ]
                   }
-                ]
-              },
-              {
-                "el": "p",
-                "c": [
-                  "如需提到服务，只使用站上已有名称：AI Transformation、AI Training & Enablement。详细范围以服务页为准，须另行确认。"
                 ]
               },
               {
