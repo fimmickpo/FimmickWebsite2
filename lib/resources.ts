@@ -273,7 +273,8 @@ export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyL
       if (target) {
         const entry = articleBySlug(target)!;
         // The target's title in this article's language when it has one; otherwise its own language.
-        const titleLocale = entry.locales[locale] ? locale : entry.locales.en ? "en" : (Object.keys(entry.locales)[0] as LegacyLocale);
+        // An "en" record can hold Chinese text (hasEnglish), so it counts as English only when it is.
+        const titleLocale = (locale === "en" ? hasEnglish(entry) : entry.locales[locale]) ? locale : hasEnglish(entry) ? "en" : entry.locales["zh-hant"] ? "zh-hant" : (Object.keys(entry.locales)[0] as LegacyLocale);
         out.push({ t: "rel", slug: target, title: entry.locales[titleLocale]!.title, titleLocale });
       }
       i += 1;
@@ -291,6 +292,15 @@ export function tidyArticleBlocks(blocks: Block[], slug: string, locale: LegacyL
 }
 
 export const articleBySlug = (slug: string) => articleIndex.find((a) => a.slug === slug);
+/**
+ * The locale whose page a link to an article should open from a `locale` page: the same locale, except
+ * that an article with no genuine English version lives under zh-hant (its /en URL redirects there,
+ * next.config.ts), so links go straight to it.
+ */
+export function articleLinkLocale(slug: string, locale: LegacyLocale): LegacyLocale {
+  const entry = articleBySlug(slug);
+  return locale === "en" && entry && !hasEnglish(entry) ? "zh-hant" : locale;
+}
 export const eventById = (id: string) => legacyEvents.find((e) => e.id === id);
 
 /**
