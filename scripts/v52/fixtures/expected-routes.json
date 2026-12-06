@@ -1,6 +1,6 @@
 {
   "provenance": {
-    "source": "publicPages(), knowledge-hub pages from 2, legacy events in every locale, zh-hans knowledge-hub fallbacks, zh-hant pages for English-labelled records with no zh-hant record, unpromoted product slugs, and English articles whose canonical is their event page",
+    "source": "publicPages(), knowledge-hub pages from 2, legacy events in every locale, zh-hans knowledge-hub fallbacks, zh-hant pages for English-labelled records with no zh-hant record, unpromoted product slugs, English articles whose canonical is their event page, and category pages in locales where they list no articles",
     "independentOfEmittedHtml": true,
     "independentOfMarkerBaseline": true
   },
@@ -61,6 +61,11 @@
       "/en/geo/methodology",
       "/zh-hans/geo/methodology",
       "/zh-hant/geo/methodology"
+    ],
+    "emptyCategories": [
+      "/en/knowledge-hub/category/Learning & Culture",
+      "/en/knowledge-hub/category/Recruitment Marketing",
+      "/en/knowledge-hub/category/Video"
     ],
     "eventCopies": [
       "/en/knowledge-hub/ai-agent-strategy-seminar",

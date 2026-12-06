@@ -1,4 +1,4 @@
-import type { LegacyLocale } from "@/lib/i18n";
+import { locales, type LegacyLocale } from "@/lib/i18n";
 import { KNOWLEDGE_PAGE_SIZE, articleIndex, articleListing, eventIsoDate, hasEnglish, knowledgeArticles, legacyEvents } from "@/lib/resources";
 
 /** A listed page for a CollectionPage's ItemList (lib/seo.ts webPageJsonLd). */
@@ -18,6 +18,9 @@ export function knowledgeHubItems(locale: LegacyLocale, page: number): Item[] {
 export function categoryArticles(sections: string[], locale: LegacyLocale) {
   return articleIndex.filter((a) => a.locales.en?.section && sections.includes(a.locales.en.section) && (locale === "en" ? hasEnglish(a) : a.locales[locale] || a.locales.en));
 }
+
+/** The locales whose category page lists at least one article (the sitemap, hreflang and the hub's filter use only these). */
+export const categoryLocales = (sections: string[]): LegacyLocale[] => locales.filter((l) => categoryArticles(sections, l).length > 0);
 
 export const categoryItems = (sections: string[], locale: LegacyLocale): Item[] =>
   categoryArticles(sections, locale).map((a) => ({ name: articleListing(a, locale).meta.title, path: `/knowledge-hub/${a.slug}` }));

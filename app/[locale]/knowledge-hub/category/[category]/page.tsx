@@ -5,7 +5,7 @@ import { formatDate, href, locales, zh, type LegacyLocale } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/page";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { articleListing, contentLang } from "@/lib/resources";
-import { categoryArticles, categoryItems as categoryListItems } from "@/lib/archive-jsonld";
+import { categoryArticles, categoryLocales, categoryItems as categoryListItems } from "@/lib/archive-jsonld";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/ui";
 import { knowledgeCategories } from "../../categories";
@@ -35,7 +35,7 @@ const categoryPath = (slug: string) => `/knowledge-hub/category/${encodeURICompo
 function categoryDescription(c: (typeof knowledgeCategories)[number], locale: LegacyLocale) {
   const en = locale === "en";
   const items = categoryItems(c, locale);
-  if (!items.length) return en ? `FIMMICK Knowledge Hub archive: ${c.slug}.` : zh(`FIMMICK 知識庫存檔：${c.slug}。`, locale);
+  if (!items.length) return en ? `The FIMMICK Knowledge Hub has no English articles on ${c.slug}. Its archived articles in this category are in Chinese, on the Traditional and Simplified Chinese pages.` : zh(`FIMMICK 知識庫存檔：${c.slug}。`, locale);
   const years = items.map((a) => a.published.slice(0, 4)).sort();
   const [first, last] = [years[0], years[years.length - 1]];
   if (en) return `${items.length} archived FIMMICK Knowledge Hub ${items.length === 1 ? "article" : "articles"} on ${c.slug}, published ${first === last ? `in ${first}` : `between ${first} and ${last}`}, each shown with its original date.`;
@@ -52,6 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: categoryPath(c.slug),
     title: categoryTitle(c.slug, locale),
     description: categoryDescription(c, locale),
+    alternates: categoryLocales(c.sections),
   });
 }
 
@@ -69,7 +70,7 @@ export default async function CategoryPage({ params }: Props) {
         crumbs={[{ label: en ? "Knowledge Hub" : zh("知識庫", locale), path: "/knowledge-hub" }, { label: c.slug }]}
         eyebrow={en ? "Knowledge Hub category" : zh("知識庫分類", locale)}
         title={c.slug}
-        lead={c.consolidated ? (en ? `This category now combines: ${c.sections.join(", ")}.` : zh(`此分類現合併：${c.sections.join("、")}。`, locale)) : en ? `${items.length} archived articles.` : zh(`共 ${items.length} 篇存檔文章。`, locale)}
+        lead={c.consolidated ? (en ? `This category now combines: ${c.sections.join(", ")}.` : zh(`此分類現合併：${c.sections.join("、")}。`, locale)) : !items.length ? (en ? "No English articles in this category. Its archived articles are in Chinese." : zh("此分類暫無文章。", locale)) : en ? `${items.length} archived articles.` : zh(`共 ${items.length} 篇存檔文章。`, locale)}
       />
       <section className="section">
         <div className="container">
@@ -88,6 +89,16 @@ export default async function CategoryPage({ params }: Props) {
               );
             })}
           </div>
+          {!items.length ? (
+            <p>
+              {categoryLocales(c.sections).map((l, i) => (
+                <span key={l}>
+                  {i ? " · " : null}
+                  <Link className="text-link" hrefLang={l === "zh-hant" ? "zh-Hant" : "zh-Hans"} href={href(l, categoryPath(c.slug))}>{l === "zh-hant" ? "繁體中文" : "简体中文"} →</Link>
+                </span>
+              ))}
+            </p>
+          ) : null}
           <p style={{ marginTop: 32 }}>
             <Link className="text-link" href={href(locale, "/knowledge-hub")}>← {en ? "All articles" : zh("全部文章", locale)}</Link>
           </p>

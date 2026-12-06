@@ -50,9 +50,10 @@ describe("Chinese articles live under zh-hant, not /en", () => {
 });
 
 describe("sitemap and hreflang", () => {
-  it("lists the 66 knowledge-hub category URLs (22 categories in three locales)", () => {
+  // 6 Dec 2026: 63, not 66: three English category pages list no articles and stay out of the sitemap.
+  it("lists the 63 knowledge-hub category URLs (22 categories in three locales, less three empty English pages)", () => {
     const categories = publicPages().filter((p) => p.path.startsWith("/knowledge-hub/category/"));
-    expect(categories.reduce((n, p) => n + p.locales.length, 0)).toBe(66);
+    expect(categories.reduce((n, p) => n + p.locales.length, 0)).toBe(63);
   });
   it("names x-default beside the English alternate, and zh-hant as zh-Hant", () => {
     expect(localeMeta["zh-hant"].hreflang).toBe("zh-Hant");
