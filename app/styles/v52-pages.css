@@ -365,6 +365,18 @@ img.motion-fallback{display:none}
 :is(.v52-page) #service-body>p+p{margin-top:var(--s-3)}
 :is(.v52-page) #service-body>h2{font-size:22px;line-height:30px;font-weight:900;letter-spacing:-.01em;margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-5);border-top:1px solid var(--c-line)}
 @media (min-width:1024px){:is(.v52-page) #service-body>h2{font-size:24px;line-height:32px}}
+/* On this page: a sticky list beside the article from 1100 px; the article fills the width below that */
+.v52-page .service-toc{display:none}
+@media (min-width:1100px){
+  .v52-page .detail-wrap.has-toc{display:grid;grid-template-columns:minmax(0,760px) minmax(200px,240px);column-gap:56px;align-items:start}
+  .v52-page .detail-wrap.has-toc>:not(.service-toc){grid-column:1}
+  .v52-page .detail-wrap.has-toc>.service-toc{display:block;grid-column:2;grid-row:1/span 3;align-self:stretch}
+  .v52-page .service-toc>div{position:sticky;top:calc(var(--header-h) + 32px);padding-top:var(--s-6)}
+  .v52-page .service-toc p{font-size:13px;line-height:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c-muted);margin-bottom:8px}
+  .v52-page .service-toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--c-line)}
+  .v52-page .service-toc li a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;font-size:14px;line-height:20px;color:var(--c-text);text-decoration:none}
+  .v52-page .service-toc li a:hover{border-left-color:var(--c-magenta-700);color:var(--c-title)}
+}
 :is(.v52-page) #service-body>ul{list-style:none;margin:var(--s-3) 0 0;padding:0}
 :is(.v52-page) #service-body>ul>li{position:relative;padding-left:22px;margin-top:var(--s-2)}
 :is(.v52-page) #service-body>ul>li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--c-green)}

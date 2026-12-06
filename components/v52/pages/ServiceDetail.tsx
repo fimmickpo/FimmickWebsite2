@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Locale } from "@/lib/i18n";
+import { zh, type Locale } from "@/lib/i18n";
 import type { ServiceBlock, ServiceDetailContent } from "@/lib/v52/pages/services";
 import { serviceRelated } from "@/lib/v52/related-links";
 import { RelatedLinks } from "@/components/v52/pages/RelatedLinks";
@@ -11,11 +11,18 @@ import { RelatedLinks } from "@/components/v52/pages/RelatedLinks";
  *
  * Before the CTA, "Related" links the products, case studies and industries the relationship registry
  * connects to this service (lib/v52/related-links.ts). The typed content is unchanged.
+ *
+ * Each section heading carries an anchor, and "On this page" lists them (a sticky column beside the
+ * article on wide screens; hidden below 1100 px, where the article already fills the width).
  */
 export function ServiceDetail({ id, content, locale }: { id?: string; content: ServiceDetailContent; locale: Locale }) {
   const related = id ? serviceRelated(id.replace(/^services\//, ""), locale) : [];
+  const anchors = sectionAnchors(content.sections.map((s) => s.heading));
+  const relatedHeading = { en: "Related", zh: "相關內容" };
+  const toc = content.sections.map((s, i) => ({ id: anchors[i], label: plain(s.heading) }));
+  if (related.length) toc.push({ id: "related", label: locale === "en" ? relatedHeading.en : zh(relatedHeading.zh, locale) });
   return (
-    <div className="detail-wrap">
+    <div className={toc.length >= 3 ? "detail-wrap has-toc" : "detail-wrap"}>
       <p className="eyebrow" lang={content.eyebrowLang}>
         {content.eyebrow}
       </p>
@@ -27,10 +34,10 @@ export function ServiceDetail({ id, content, locale }: { id?: string; content: S
         ))}
         {content.lead ? <Blocks blocks={content.lead} /> : null}
         {content.sections.map((section, i) => (
-          <Section key={i} heading={section.heading} blocks={section.blocks} />
+          <Section key={i} id={anchors[i]} heading={section.heading} blocks={section.blocks} />
         ))}
         {/* Heading and links are direct children, like each section, so the article grid places them the same way. */}
-        <RelatedLinks groups={related} heading={{ en: "Related", zh: "相關內容" }} locale={locale} />
+        <RelatedLinks groups={related} heading={relatedHeading} locale={locale} id="related" />
         <div className="service-cta">
           <h2>{content.cta.heading}</h2>
           <p>{content.cta.body}</p>
@@ -39,7 +46,21 @@ export function ServiceDetail({ id, content, locale }: { id?: string; content: S
           </a>
         </div>
       </article>
-      <p>
+      {toc.length >= 3 ? (
+        <nav className="service-toc" aria-labelledby="service-toc-title">
+          <div>
+            <p id="service-toc-title">{locale === "en" ? "On this page" : zh("本頁內容", locale)}</p>
+            <ol>
+              {toc.map((item) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </nav>
+      ) : null}
+      <p className="detail-back">
         <a className="link-arrow" href={content.back.href}>
           {content.back.label}
         </a>
@@ -48,10 +69,31 @@ export function ServiceDetail({ id, content, locale }: { id?: string; content: S
   );
 }
 
-function Section({ heading, blocks }: { heading: string; blocks: ServiceBlock[] }) {
+/** Anchor ids for section headings: a Latin slug when the heading has one, else section-N; always unique. */
+export function sectionAnchors(headings: string[]): string[] {
+  const used = new Set<string>(["service-body", "related", "service-toc-title"]);
+  return headings.map((heading, i) => {
+    const slug = plain(heading)
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 48)
+      .replace(/-+$/, "");
+    const base = /[㐀-鿿]/.test(heading) || slug.length < 3 ? `section-${i + 1}` : slug;
+    let id = base;
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+    used.add(id);
+    return id;
+  });
+}
+
+const plain = (text: string) => text.replace(/\*\*/g, "").replace(/\[(.+?)\]\([^)]*\)/g, "$1");
+
+function Section({ id, heading, blocks }: { id: string; heading: string; blocks: ServiceBlock[] }) {
   return (
     <>
-      <h2>{heading}</h2>
+      <h2 id={id}>{heading}</h2>
       <Blocks blocks={blocks} />
     </>
   );

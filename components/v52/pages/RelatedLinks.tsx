@@ -9,12 +9,12 @@ const TITLES: Record<RelatedGroup["key"], { en: string; zh: string }> = {
 };
 
 /** Grouped related links (lib/v52/related-links.ts) under one heading. Renders nothing without links. */
-export function RelatedLinks({ groups, heading, locale }: { groups: RelatedGroup[]; heading: { en: string; zh: string }; locale: Locale }) {
+export function RelatedLinks({ groups, heading, locale, id }: { groups: RelatedGroup[]; heading: { en: string; zh: string }; locale: Locale; id?: string }) {
   if (!groups.length) return null;
   const en = locale === "en";
   return (
     <>
-      <h2>{en ? heading.en : zh(heading.zh, locale)}</h2>
+      <h2 id={id}>{en ? heading.en : zh(heading.zh, locale)}</h2>
       <div className="related-grid">
         {groups.map((group) => (
           <div key={group.key}>
