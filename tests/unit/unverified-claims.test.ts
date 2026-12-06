@@ -67,6 +67,18 @@ describe("unverified company claims in the 2026 guides", () => {
     }
   });
 
+  it("removes the two results credited to unnamed clients", () => {
+    for (const l of locales) {
+      for (const [slug, figure] of [["state-of-ai-marketing-asia-2026", "23%"], ["marketing-automation-roi-calculation", "22%"]] as const) {
+        const rendered = tidyArticleBlocks(bodies[l][slug], slug, l).map((b) => (b.t === "rel" ? "" : text(b)));
+        expect(bodies[l][slug].some((b) => text(b).includes(figure)), `${slug} ${l} source`).toBe(true);
+        expect(rendered.some((t) => t.includes(figure)), `${slug} ${l}`).toBe(false);
+      }
+    }
+    // The method paragraph before the case stays.
+    expect(tidyArticleBlocks(bodies.en["marketing-automation-roi-calculation"], "marketing-automation-roi-calculation", "en").some((b) => b.t === "p" && b.x.startsWith("Randomly exclude 5 to 10 percent"))).toBe(true);
+  });
+
   it("does not touch other articles", () => {
     const other = Object.keys(bodies.en).find((s) => !(s in UNVERIFIED_CLAIM_CUTS))!;
     expect(stripUnverifiedClaims(bodies.en[other], other, "en")).toBe(bodies.en[other]);
