@@ -190,6 +190,15 @@
 :is(.v52-page, .v52-chrome) .svc-bul{margin:0;padding-left:18px;font-size:14px;line-height:22px;flex:1}
 :is(.v52-page, .v52-chrome) .svc-contact a{color:#fff;font-weight:700}
 :is(.v52-page, .v52-chrome) .svc-contact{margin-top:8px}
+/* 7 Dec 2026 services directory: every service page, one row each, two columns from tablet up */
+.v52-page .svc-dir{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--c-line)}
+@media (min-width:700px){.v52-page .svc-dir{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
+.v52-page .svc-dir li{display:flex;flex-direction:column;gap:2px;padding:16px 0;border-bottom:1px solid var(--c-line)}
+.v52-page .svc-dir a{font-weight:900;font-size:17px;line-height:24px;color:var(--c-title);text-decoration:none}
+.v52-page .svc-dir a:hover{text-decoration:underline;text-underline-offset:3px}
+.v52-page .svc-dir span{font-size:15px;line-height:22px;font-weight:300;color:var(--c-text)}
+.v52-page .svc-dir-next{margin-top:var(--s-5);font-weight:300}
+.v52-page .svc-dir-next a{font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* t724u management package */
 :is(.v52-page, .v52-chrome) .pk-p{font-weight:300;margin:-4px 0 var(--s-4)}
 @media (min-width:1024px){:is(.v52-page, .v52-chrome) .pk-grid{grid-template-columns:repeat(3,1fr)}}

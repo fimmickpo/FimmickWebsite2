@@ -3434,6 +3434,334 @@
       },
       {
         "el": "section",
+        "cls": "sec svc-directory",
+        "id": "service-pages",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Service pages"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "Each page names one job, what the work is and is not, and which official FIMMICK product or solution owns the next step."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "svc-dir",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/services/digitalmarketing",
+                        "c": [
+                          "Digital marketing"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "plan the campaign as a whole"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/services/seo-aeo",
+                        "c": [
+                          "SEO, GEO & AEO"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "agree the search work that matters"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/services/crm-sales",
+                        "c": [
+                          "CRM & sales"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "define responsibility before automation"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/services/marketing-automation",
+                        "c": [
+                          "Marketing automation"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "design the conditions, not just the messages"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/ai-transformation",
+                        "c": [
+                          "AI transformation"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "how we land the work"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/seminars",
+                        "c": [
+                          "AI training"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "Seminars and a clear next conversation"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/services/data-hub",
+                        "c": [
+                          "Data hub & integration"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "know the source and the permitted use"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/services/customer-experience",
+                        "c": [
+                          "Customer experience"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "define the answer and the next step"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/services/business-intelligence",
+                        "c": [
+                          "Business intelligence & analytics"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "define the measure before the dashboard"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/services/koc-community",
+                        "c": [
+                          "KOC & community"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "a clear brief, a considered shortlist"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/services/digital-experience",
+                        "c": [
+                          "Digital experience"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "give the page a clear purpose"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/services/workflow-automation",
+                        "c": [
+                          "Workflow automation"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "map the exceptions as well as the steps"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/en/services/social-listening",
+                        "c": [
+                          "Social listening"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "keep the evidence with the interpretation"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "svc-dir-next",
+                "c": [
+                  "Browse ",
+                  {
+                    "el": "a",
+                    "href": "/en/products",
+                    "c": [
+                      "official products"
+                    ]
+                  },
+                  " and ",
+                  {
+                    "el": "a",
+                    "href": "/en/solutions",
+                    "c": [
+                      "official solutions"
+                    ]
+                  },
+                  ". Start with the service page that matches your job, then move to the official product named on that page."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Frequently asked questions"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "Are services separate products?",
+                    "a": "No. Most service pages map to an official product or solution. A few name how we land work (for example transformation or training) without creating a new product."
+                  },
+                  {
+                    "q": "Should we start here or on products?",
+                    "a": "If you already know the product, start on products. If you searched with agency language, start here, then follow the product rail."
+                  },
+                  {
+                    "q": "Do you sell an all-in-one package from this index?",
+                    "a": "No. Pick one bounded workflow first."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
         "cls": "final",
         "c": [
           {
@@ -4003,6 +4331,334 @@
                         ]
                       }
                     ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec svc-directory",
+        "id": "service-pages",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "div",
+                "cls": "sec-head",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "服務頁"
+                    ]
+                  },
+                  {
+                    "el": "p",
+                    "c": [
+                      "每頁說明一項工作、是甚麼／不是甚麼，以及下一個步驟由哪一個官方 FIMMICK 產品或方案負責。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "svc-dir",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/services/digitalmarketing",
+                        "c": [
+                          "數碼市場推廣"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "把整場活動作為整體來規劃"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/services/seo-aeo",
+                        "c": [
+                          "SEO、GEO 與 AEO"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "先講清楚哪些搜尋工作最重要"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/services/crm-sales",
+                        "c": [
+                          "CRM 與銷售"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "自動化之前先定責任"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/services/marketing-automation",
+                        "c": [
+                          "市場推廣自動化"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "先設計條件，不只寫訊息"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/ai-transformation",
+                        "c": [
+                          "AI 轉型"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "我們如何落地工作"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/seminars",
+                        "c": [
+                          "AI 培訓"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "Seminars 與清晰的下一步對話"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/services/data-hub",
+                        "c": [
+                          "數據中樞與整合"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "先弄清來源與允許用途"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/services/customer-experience",
+                        "c": [
+                          "客戶體驗"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "定義答案與下一步"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/services/business-intelligence",
+                        "c": [
+                          "商業智慧與分析"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "開儀表板之前先定義指標"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/services/koc-community",
+                        "c": [
+                          "KOC 與社群"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "清晰簡報，慎重候選名單"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/services/digital-experience",
+                        "c": [
+                          "數碼體驗"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "給頁面一個清晰用途"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/services/workflow-automation",
+                        "c": [
+                          "工作流自動化"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "步驟之外，也要畫出例外"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      {
+                        "el": "a",
+                        "href": "/zh-hant/services/social-listening",
+                        "c": [
+                          "社交聆聽"
+                        ]
+                      },
+                      {
+                        "el": "span",
+                        "c": [
+                          "把證據與解讀一齊保留"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "p",
+                "cls": "svc-dir-next",
+                "c": [
+                  "請由",
+                  {
+                    "el": "a",
+                    "href": "/zh-hant/products",
+                    "c": [
+                      "官方產品"
+                    ]
+                  },
+                  "與",
+                  {
+                    "el": "a",
+                    "href": "/zh-hant/solutions",
+                    "c": [
+                      "官方方案"
+                    ]
+                  },
+                  "進入。先選符合工作的服務頁，再進入該頁點名的官方產品。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "常見問題"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "服務是否等於獨立產品？",
+                    "a": "不是。多數服務頁對應官方產品或方案。少數說明我們如何落地工作（例如轉型或培訓），並不另開新產品。"
+                  },
+                  {
+                    "q": "應由服務還是產品開始？",
+                    "a": "已知產品就由產品開始。若以代理語言搜尋到達，可先由本目錄再跟產品軌道。"
+                  },
+                  {
+                    "q": "本目錄有否出售一站式套餐？",
+                    "a": "沒有。請先選一條有界線的工作流。"
                   }
                 ]
               }
