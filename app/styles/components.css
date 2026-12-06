@@ -343,6 +343,7 @@ table.data tr:last-child td { border-bottom: 0; }
 
 /* ---------- Filters ---------- */
 .filter-bar { display: grid; gap: 16px; margin-bottom: 28px; }
+.kh-feed { margin: -16px 0 20px; }
 .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .filter-group > .filter-label { margin-right: 6px; font-size: var(--fs-micro); font-weight: 800; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.08em; }
 .filter-pill {

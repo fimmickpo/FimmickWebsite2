@@ -43,3 +43,11 @@ describe("Knowledge Hub RSS feed", () => {
     }
   });
 });
+
+describe("Knowledge Hub feed discovery", () => {
+  it("llms.txt names the English feed beside the Knowledge Hub", async () => {
+    const { GET } = await import("@/app/llms.txt/route");
+    const body = await (await GET(new Request("https://www.fimmick.com/llms.txt", { headers: { host: "www.fimmick.com", "x-forwarded-proto": "https" } }))).text();
+    expect(body).toContain("[feed.xml](https://www.fimmick.com/en/knowledge-hub/feed.xml)");
+  });
+});
