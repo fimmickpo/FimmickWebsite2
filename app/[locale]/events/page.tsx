@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { href, t, formatDate, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { eventsHubItems } from "@/lib/archive-jsonld";
+import { JsonLd } from "@/components/JsonLd";
 import { eventIsoDate, legacyEvents } from "@/lib/resources";
 import { Shell } from "@/components/shell/Shell";
 import { localePath } from "@/lib/v52/server-pathname";
@@ -26,6 +28,7 @@ export default async function EventsPage({ params }: LocaleParams) {
   return (
     <Shell locale={locale} pathname={localePath(locale, "events")}>
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: "/events", title: t(copy.title, locale), description: t(copy.lead, locale), type: "CollectionPage", items: eventsHubItems(locale) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "Resources" : zh("資源中心", locale), path: "/resources" }, { label: t(copy.title, locale) }]}
