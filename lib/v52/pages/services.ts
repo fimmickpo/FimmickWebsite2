@@ -37,6 +37,15 @@ export function serviceDetail(id: string, locale: Locale): ServiceDetailContent 
   return services[id.slice("services/".length)]?.[locale] ?? null;
 }
 
+/**
+ * True when a service page has its own copy in this locale, so it renders in the service landing layout
+ * (components/v52/pages/ServiceLanding.tsx). A zh-Hans page that falls back to the English copy keeps the
+ * verbatim fallback body.
+ */
+export function isServiceLanding(id: string | null, locale: Locale): boolean {
+  return Boolean(id && serviceDetail(id, locale));
+}
+
 /** The visible FAQ of a service page, for its FAQPage JSON-LD (marks stripped). */
 export function serviceFaqItems(content: ServiceDetailContent): { question: string; answer: string }[] {
   const plain = (text: string) => text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[(.+?)\]\([^)]+\)/g, "$1");
