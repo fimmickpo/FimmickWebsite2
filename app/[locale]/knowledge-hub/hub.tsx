@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { href, locales, t, zh, type Locale } from "@/lib/i18n";
-import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { localeUrl, pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { feedPath } from "@/lib/knowledge-feed";
 import { categoryLocales, knowledgeHubItems } from "@/lib/archive-jsonld";
 import { JsonLd } from "@/components/JsonLd";
 import { knowledgePageCount } from "@/lib/resources";
@@ -24,7 +25,7 @@ const copy = {
 const pagePath = (page: number) => (page === 1 ? "/knowledge-hub" : `/knowledge-hub/page/${page}`);
 
 /** Each page is its own canonical; alternates list the locales that have that many pages. */
-const hubTitle = (locale: Locale, page: number) => {
+export const hubTitle = (locale: Locale, page: number) => {
   const title = t(copy.title, locale);
   return page === 1 ? title : locale === "en" ? `${title}, page ${page}` : `${title}｜${zh(`第 ${page} 頁`, locale)}`;
 };
@@ -38,13 +39,15 @@ export const hubDescription = (locale: Locale, page: number) => {
 };
 
 export function knowledgeHubMetadata(locale: Locale, page: number): Metadata {
-  return pageMetadata({
+  const meta = pageMetadata({
     locale,
     path: pagePath(page),
     title: hubTitle(locale, page),
     description: hubDescription(locale, page),
     alternates: locales.filter((l) => knowledgePageCount(l) >= page),
   });
+  // Feed readers find the locale's RSS feed (lib/knowledge-feed.ts) from every listing page.
+  return { ...meta, alternates: { ...meta.alternates, types: { "application/rss+xml": [{ url: localeUrl(locale, feedPath), title: `FIMMICK ${hubTitle(locale, 1)}` }] } } };
 }
 
 export function KnowledgeHubView({ locale, page }: { locale: Locale; page: number }) {
