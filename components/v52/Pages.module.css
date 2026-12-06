@@ -81,3 +81,207 @@
     gap: var(--column-gap);
   }
 }
+
+/* Home redesign (6 Dec 2026). "Two ways in" as two track cards, the three business loops as a dark
+   band of loop cards whose steps link to the products, and the twelve products four to a row on wide
+   screens. The copy is the sales-pass corpus, unchanged; only the layout is new. */
+.screen :global(.ways),
+.screen :global(.loops) {
+  padding-block: var(--section);
+}
+
+.screen :global(.ways) :global(.sec-head) h2,
+.screen :global(.loops) :global(.sec-head) h2 {
+  max-inline-size: 18ch;
+  font-size: var(--section-display);
+  font-weight: 750;
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+
+.screen :global(.ways) :global(.sec-head) h2:lang(zh-Hant),
+.screen :global(.ways) :global(.sec-head) h2:lang(zh-Hans),
+.screen :global(.loops) :global(.sec-head) h2:lang(zh-Hant),
+.screen :global(.loops) :global(.sec-head) h2:lang(zh-Hans) {
+  max-inline-size: 100%;
+  font-size: min(var(--section-display), 62px);
+  word-break: normal;
+  line-break: strict;
+}
+
+.screen :global(.ways-grid) {
+  display: grid;
+  gap: var(--column-gap);
+}
+
+.screen :global(.way) {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-block-start: 4px solid var(--lime);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+}
+
+.screen :global(.way + .way) {
+  border-block-start-color: var(--magenta-700);
+}
+
+.screen :global(.way) h3 {
+  margin: 0;
+  font-size: var(--section-title);
+  line-height: var(--lh-tight);
+}
+
+.screen :global(.way) p {
+  max-inline-size: var(--reading-width);
+  margin: 0;
+  font-weight: 400;
+  line-height: var(--lh-body);
+}
+
+.screen :global(.way) p a {
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+
+.screen :global(.way .disclaimer) {
+  padding-inline-start: .85rem;
+  border-inline-start: 2px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.screen :global(.way-links) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.75rem;
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.screen :global(.loops) {
+  background: var(--night);
+  color: var(--night-text);
+}
+
+.screen :global(.loops) :global(.sec-head) h2 {
+  color: var(--white);
+}
+
+.screen :global(.loops) :global(.sec-head) p {
+  color: var(--night-text);
+}
+
+.screen :global(ol.loop-grid),
+.screen :global(ol.loop-steps) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.screen :global(ol.loop-grid) {
+  display: grid;
+  gap: var(--column-gap);
+}
+
+.screen :global(.loop) {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--night-line);
+  border-radius: var(--radius-lg);
+}
+
+.screen :global(.loop .num) {
+  color: var(--lime);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.screen :global(.loop) h3 {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(1.25rem, 1.05rem + .6vw, 1.5rem);
+  line-height: var(--lh-tight);
+}
+
+.screen :global(ol.loop-steps) {
+  display: grid;
+  gap: .75rem;
+}
+
+/* Each step is a tile; a magenta rule joins it to the step before, so the order reads as a chain. */
+.screen :global(ol.loop-steps > li) {
+  position: relative;
+  padding: .8rem 1rem;
+  border: 1px solid var(--night-line);
+  border-radius: var(--radius-md);
+  line-height: 1.45;
+}
+
+.screen :global(ol.loop-steps > li + li)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 1.25rem;
+  inset-block-start: calc(-.75rem - 1px);
+  inline-size: 2px;
+  block-size: .75rem;
+  background: var(--magenta);
+}
+
+.screen :global(.loop) a {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--white) 45%, transparent);
+  text-underline-offset: .2em;
+}
+
+.screen :global(.loop) a:hover {
+  text-decoration-color: var(--magenta);
+}
+
+.screen :global(.loop) a:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.screen :global(.loop .note) {
+  margin: 0;
+  color: var(--night-text);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+}
+
+@media (min-width: 58rem) {
+  .screen :global(.ways-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .screen :global(ol.loop-grid) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  .screen :global(.catalog .cards.c3) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Questions: the heading now sits under the review-process figure, directly above its questions. */
+.screen :global(.hitl-layout + h2) {
+  margin-block: clamp(3rem, 2rem + 3vw, 5rem) 1.5rem;
+}
+
+.screen :global(.way-links .link-arrow) {
+  gap: .35em;
+}

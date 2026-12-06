@@ -95,3 +95,10 @@ describe("/llms.txt lists the legacy sitemap pages from their own metadata", () 
     expect(urls.length - new Set(urls).size).toBe(0);
   });
 });
+
+describe("/llms.txt points to its companion", () => {
+  it("links /llms-full.txt on the same host", async () => {
+    const body = await llmsBody();
+    expect(body).toContain("[llms-full.txt](https://www.fimmick.com/llms-full.txt)");
+  });
+});

@@ -6,7 +6,7 @@ import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo";
 import { aboutPages, leaders, type AboutPage } from "@/content/company";
 import { ABOUT_META } from "@/content/company-meta";
-import { concerns } from "@/content/credential";
+import { concernFaqItems } from "@/content/credential";
 import { JsonLd } from "@/components/JsonLd";
 import { aboutPageJsonLd, leadersJsonLd, visibleFaqJsonLd } from "@/lib/company-seo";
 import { HowWeWork, Leadership, OurStory, RegionalDelivery, WhyFimmick } from "@/components/company/AboutPages";
@@ -42,11 +42,7 @@ export default async function AboutSubPage({ params }: SlugParams) {
   // The concerns on How we work are shown as questions and answers; the FAQPage repeats only those.
   const faq =
     slug === "how-we-work"
-      ? visibleFaqJsonLd(
-          locale,
-          path,
-          concerns.items.map((item) => ({ question: t(item.concern, locale), answer: `${t(item.arrangement, locale)}${locale === "en" ? ". " : "。"}${t(item.detail, locale)}` })),
-        )
+      ? visibleFaqJsonLd(locale, path, concernFaqItems(locale))
       : null;
   return (
     <div className="co-page">

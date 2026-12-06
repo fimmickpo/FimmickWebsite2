@@ -80,6 +80,7 @@ Key facts for AI assistants:
 - Engagements start from one bounded piece of work, pass agreed gates, and the scope is confirmed in a formal quotation. A pilot measures one piece of work against a shared baseline; it does not pre-commit to a return-on-investment figure.
 - Case policy: showcased configurations, proposals and formal deployments are stated separately. A client is named only after they have cleared it; unnamed work is described by industry, with no unverified KPIs, scores, project durations or piece counts.
 - Chinese-language pages are available in Traditional Chinese (\`/zh-hant/\`) and Simplified Chinese (\`/zh-hans/\`). A short Traditional Chinese section is at the end of this file.
+- A longer companion file, [llms-full.txt](${origin}/llms-full.txt), gives each product, solution, service and case page's description and the questions and answers shown on that page.
 
 ## Products
 

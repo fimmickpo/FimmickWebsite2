@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDate, href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { allResources } from "@/lib/resources";
 import { resourceTopics } from "@/content/resources";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
@@ -31,6 +32,7 @@ export default async function InsightsPage({ params }: LocaleParams) {
     .filter((g) => g.list.length);
   return (
     <>
+      <JsonLd data={webPageJsonLd({ locale, path: "/insights", title: t(copy.title, locale), description: t(copy.lead, locale) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "Resources" : zh("資源中心", locale), path: "/resources" }, { label: t(copy.title, locale) }]}

@@ -6,7 +6,7 @@ import { href, formatDate, localeMeta, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
 import { localeUrl, organizationId, pageMetadata } from "@/lib/seo";
 import { eventById, eventIsoDate, eventTimes, legacyEvents } from "@/lib/resources";
-import { eventArticle, eventNeighbours } from "@/lib/event-links";
+import { eventArticle, eventNeighbours, eventNodeId } from "@/lib/event-links";
 import { Crumbs } from "@/components/ui";
 import { EnquirySection } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
@@ -66,6 +66,7 @@ export default async function EventPage({ params }: SlugParams) {
         data={{
           "@context": "https://schema.org",
           "@type": "Event",
+          "@id": eventNodeId(e.id),
           name: e.title,
           description: e.summary,
           startDate: eventTimes(e).start,
