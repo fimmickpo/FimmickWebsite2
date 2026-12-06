@@ -48,8 +48,6 @@
   background: var(--card);
   box-shadow: 0 1px 0 var(--line);
 }
-.utility-bar { height: var(--utility-h); background: transparent; }
-.utility-inner { min-height: calc(var(--utility-h) - 1px); }
 html[data-scroll="up"] .site-header, html[data-scroll="down"] .site-header { transform: translateY(calc(-1 * var(--utility-h))); }
 html[data-scroll="down"] .site-header:not(:has(.pillar-trigger[aria-expanded="true"]), :focus-within) { transform: translateY(-100%); }
 /* Keyboard focus in the utility row (About, AIP login, language) brings the whole header back:
@@ -172,30 +170,8 @@ body[data-menu-open="true"] .site-header { transform: none !important; }
   color: var(--night-muted);
   padding-block: clamp(64px, 8vw, 112px) 32px;
 }
-.footer-cta {
-  display: grid;
-  gap: 28px;
-  align-items: end;
-  padding-bottom: clamp(48px, 6vw, 88px);
-  margin-bottom: clamp(48px, 6vw, 72px);
-  border-bottom: 1px solid rgb(255 255 255 / 10%);
-}
-@media (min-width: 1000px) { .footer-cta { grid-template-columns: minmax(0, 1fr) auto; } }
-.footer-cta__title { margin: 0; color: #fff; font-size: clamp(2.6rem, 1.2rem + 4.6vw, 6.2rem); font-weight: 750; letter-spacing: -0.045em; line-height: 0.98; max-width: 12ch; }
-:lang(zh-Hant-HK) .footer-cta__title, :lang(zh-Hans) .footer-cta__title { letter-spacing: 0; line-height: 1.15; font-size: clamp(2.2rem, 1.2rem + 3vw, 4.2rem); }
-.footer-cta__actions { display: grid; gap: 18px; justify-items: start; }
-@media (min-width: 1000px) { .footer-cta__actions { justify-items: end; } }
-.footer-cta__mail { color: #fff; font-size: clamp(1.2rem, 1rem + 0.8vw, 1.7rem); font-weight: 650; letter-spacing: -0.01em; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; padding-bottom: 4px; transition: background-size 600ms var(--ease-out), color 300ms ease; }
-.footer-cta__mail:hover { color: var(--pink); background-size: 0 1.5px; background-position: 100% 100%; }
-/* Award pass 3: a page that already closes on its own call to action (CtaBand, with the page's
-   intent) does not get a second, generic one in the footer. */
-main:has(.cta-band) + .site-footer .footer-cta { display: none; }
 
 .site-footer .footer-brand p { color: var(--night-muted); }
-.site-footer .footer-contact { margin-top: 14px; line-height: 1.9; }
-.site-footer .footer-contact a { color: #fff; }
-.site-footer .footer-social a { color: var(--night-muted); }
-.site-footer .footer-social a:hover { color: #fff; background: rgb(255 255 255 / 8%); }
 .site-footer .footer-cols h2 { color: rgb(255 255 255 / 58%); }
 .site-footer .footer-cols a { color: var(--night-text); }
 .site-footer .footer-cols a:hover { color: #fff; }
@@ -269,22 +245,7 @@ html.has-bubble [data-cursor] { cursor: none; }
 
 /* Menus: panels and drawer rows arrive in sequence. */
 @media (prefers-reduced-motion: no-preference) {
-  .mega:not([hidden]) .mega-overview,
-  .mega:not([hidden]) .mega-group,
-  .mega:not([hidden]) .mega-featured { animation: fade-up 520ms var(--ease-out) both; }
-  .mega:not([hidden]) .mega-group:nth-child(1) { animation-delay: 40ms; }
-  .mega:not([hidden]) .mega-group:nth-child(2) { animation-delay: 80ms; }
-  .mega:not([hidden]) .mega-group:nth-child(3) { animation-delay: 120ms; }
-  .mega:not([hidden]) .mega-group:nth-child(4), .mega:not([hidden]) .mega-featured { animation-delay: 160ms; }
   .drawer:not([hidden]) { animation: drawer-in 420ms var(--ease-out) both; }
-  .drawer:not([hidden]) .drawer-body > * { animation: fade-up 560ms var(--ease-out) both; }
-  .drawer:not([hidden]) .drawer-body > :nth-child(2) { animation-delay: 30ms; }
-  .drawer:not([hidden]) .drawer-body > :nth-child(3) { animation-delay: 60ms; }
-  .drawer:not([hidden]) .drawer-body > :nth-child(4) { animation-delay: 90ms; }
-  .drawer:not([hidden]) .drawer-body > :nth-child(5) { animation-delay: 120ms; }
-  .drawer:not([hidden]) .drawer-body > :nth-child(6) { animation-delay: 150ms; }
-  .drawer:not([hidden]) .drawer-body > :nth-child(7) { animation-delay: 180ms; }
-  .drawer:not([hidden]) .drawer-body > :nth-child(n + 8) { animation-delay: 210ms; }
 }
 @keyframes drawer-in { from { opacity: 0; } }
 
@@ -337,8 +298,6 @@ html.has-bubble [data-cursor] { cursor: none; }
 .editorial-row__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .editorial-row__list li { position: relative; padding-left: 18px; }
 .editorial-row__list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 9px; height: 1px; background: var(--magenta-ink); }
-.editorial-row__output { margin: 0; display: grid; gap: 6px; }
-.editorial-row__output strong { font-size: var(--fs-micro); letter-spacing: 0.08em; text-transform: uppercase; color: var(--subtle); }
 .editorial-next { margin-top: 72px; }
 
 /* ================================================================
@@ -348,10 +307,8 @@ html.has-bubble [data-cursor] { cursor: none; }
 ================================================================ */
 .photo { --pos: var(--pos-l, 50% 50%); }
 .photo--portrait { --pos: var(--pos-p, 50% 50%); }
-@media (max-width: 699px) { .photo--art { --pos: var(--pos-p, 50% 50%); } }
 @media (min-width: 800px) { .photo--wide { --pos: var(--pos-w, 50% 50%); } }
 .photo img { object-position: var(--pos); }
-.site-footer .photo-note { margin-top: 4px; color: var(--night-muted); }
 
 /* ================================================================
    Reduced motion, once for everything (award pass 2, 8.2.7): with prefers-reduced-motion nothing
