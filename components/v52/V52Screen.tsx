@@ -7,6 +7,7 @@ import { v52Catalog, v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/
 import { treeFaqItems } from "@/lib/v52/pages/tree";
 import { faqJsonLdFromItems, serviceJsonLd, softwareApplicationJsonLd, webPageJsonLd } from "@/lib/v52/structured-data";
 import { hasV52ShareImage } from "@/lib/og-v52";
+import { publicPages } from "@/lib/pages";
 import { V52PageBody, v52RenderedTree } from "@/components/v52/V52PageBody";
 
 const sectionZh: Record<string, string> = {
@@ -44,6 +45,18 @@ const HERO_WOFF2 = "/assets/hero/Roboto-VariableFont_wdth,wght.woff2";
 const HERO_POSTER = "/media/motion/hero-orb-v2-poster.webp";
 /** The Simplified hero H1 (bold, font-display: block) is the LCP element; this face draws it. */
 const HERO_TC_BOLD_WOFF2 = "/assets/hero/NotoSansTC-Bold-hero-v0.2.3.woff2";
+/**
+ * The pages a hub's ItemList names: the catalog pages of its section (the cases hub its cases), in catalog
+ * order, that this locale actually serves. A catalog page without a route (services/ai-training redirects to
+ * /seminars) is left out, as /llms-full.txt leaves it out.
+ */
+export function hubChildren(locale: Locale, id: string) {
+  const routed = new Set(publicPages().filter((p) => p.locales.includes(locale)).map((p) => p.path));
+  return Object.keys(v52Catalog().pages)
+    .filter((child) => child.startsWith(`${id}/`) && routed.has(v52Route(child)))
+    .map((child) => ({ name: v52MetaDoc(locale, child).title, path: v52Route(child) }));
+}
+
 /** Renders one locked v5.2 page body. The route shell supplies the nav and footer. */
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
@@ -53,10 +66,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);
   const software = softwareApplicationJsonLd(locale, id, v52Route(id), meta.title, meta.description);
   const faq = tree ? faqJsonLdFromItems(locale, v52Route(id), treeFaqItems(tree)) : null;
-  // A hub lists the catalog pages of its section (the cases hub its cases), in catalog order.
-  const children = Object.keys(v52Catalog().pages)
-    .filter((child) => child.startsWith(`${id}/`))
-    .map((child) => ({ name: v52MetaDoc(locale, child).title, path: v52Route(child) }));
+  const children = hubChildren(locale, id);
   const page = webPageJsonLd(locale, id, v52Route(id), meta.title, meta.description, children);
   // A JSX preload is emitted twice on this Next/React SSR path: once as the
   // floated resource hint and again inside the layout head. preload() is the
