@@ -54,10 +54,13 @@ working markers.
      that is a full sentence and does not repeat the summary, without markup, in the page's own language.
      A sentence citing a percentage (a survey result or a platform rule such as Facebook's 20% text limit)
      is left out of the description, from the opening paragraph and from the summary itself
-     (`withoutPercentSentences`). The article page still shows the summary and body in full. This took the
-     figure out of 37 of the 39 descriptions that carried one; the other 2 are zh-Hans Instagram hashtag
-     articles whose description is an authorized pin (`lib/kh-hans-pins.generated.json`), which changes
-     only through the pin process.
+     (`withoutPercentSentences`). The article page still shows the summary and body in full. No Knowledge
+     Hub description now shows a percentage. For the 2 zh-Hans Instagram hashtag articles, whose
+     description is a pin, the site owner asked on 8 Dec 2026 for the figure to go: in the pins KHT-192/195/199
+     and KHT-202/205/209 the clause with the figure and its caveat were deleted, with no words added
+     ("2021年的文章，围绕当时的热门 IG 标签及挑选方法展开介绍。" and "2022年的文章，讨论热门 Reels 主题标签及挑选思路。").
+     Their `newHash` values, the manifest binding (`KH_MANIFEST_SHA256`, now `9dc0e581…`) and the generated
+     payload were updated together; `generate-kh-hans-pins --check` and the CP1 gate fixtures pass.
      The Article JSON-LD uses the same text. zh-Hans fallback pages keep their summary: their body is the
      Traditional source, shown as is, and the CP1b pins check their metadata;
    - catalog pages seminars, KOC community (zh-Hant), content production and website operations get

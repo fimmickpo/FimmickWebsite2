@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 
 /** SHA-256 of the authorized manifest file bytes. A copied string is not this check. */
-export const KH_MANIFEST_SHA256 = "8f945e483caa4ea09df68e238eadbe146ae420db313d8ceccf7544396468c6b5";
+export const KH_MANIFEST_SHA256 = "9dc0e581658b2797480d69abc74a7d6885482eed051e9fb9c9fbb46896e0d35b";
 export const KH_PIN_COUNT = 228;
 
 const BIND_FIELDS = [

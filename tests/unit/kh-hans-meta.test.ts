@@ -74,7 +74,7 @@ describe("zh-hans knowledge-hub metadata pins", () => {
     entry.literal = `${entry.literal} unauthorized`;
     entry.newValue = entry.literal;
     entry.newHash = createHash("sha256").update(entry.literal).digest("hex");
-    expect(altered.manifestSha256).toBe("8f945e483caa4ea09df68e238eadbe146ae420db313d8ceccf7544396468c6b5");
+    expect(altered.manifestSha256).toBe("9dc0e581658b2797480d69abc74a7d6885482eed051e9fb9c9fbb46896e0d35b");
     expect(manifestBindingFailures(altered, bytes)).toContain("unauthorized manifest literal KHT-001");
     expect(() => authorizedPinMap(altered, bytes)).toThrow("unauthorized manifest literal KHT-001");
     expect(manifestBindingFailures(pins, null)).toEqual(["kh authorized manifest missing"]);
