@@ -495,28 +495,35 @@ export async function articleBody(slug: string, source: LegacyLocale, { verbatim
 }
 
 /**
+ * Text without its sentences that cite a percentage. Such figures (survey results, platform rules) stay in
+ * the article, where their date and context are, and are not shown in a search snippet. Text after the
+ * last full stop (a summary cut short) counts as a sentence.
+ */
+export function withoutPercentSentences(text: string) {
+  return (text.match(/.+?(?:[。！？]+|[.!?]+(?=\s|$))["”’)）]*\s*|.+$/g) ?? [text]).filter((sentence) => !/\d\s*[%％]/.test(sentence)).join("").trim();
+}
+
+/**
  * The meta description of a Knowledge Hub article. Many archive summaries are one short line (under 45
  * Chinese characters), too thin for a search snippet, so the article's opening paragraph is added: the
  * first paragraph the page itself shows, with markup removed. Only the article's own body is used, in the
  * same script as the summary (a body borrowed from another record only in the page's own language); a zh-Hans fallback page keeps its summary, which the pins in
- * lib/kh-hans-pins.generated.json check.
+ * lib/kh-hans-pins.generated.json check. Sentences citing a percentage are left out of both the summary
+ * and the paragraph (withoutPercentSentences).
  */
 export function articleDescription(summary: string, body: { blocks: ArticleBlock[]; borrowed: boolean; lang: LegacyLocale }, { pinned = false, locale }: { pinned?: boolean; locale?: LegacyLocale } = {}): string {
   // A body borrowed from another record is used only when it is in the page's own language and script.
-  if (pinned || (body.borrowed && body.lang !== locale)) return summary;
+  if (pinned || (body.borrowed && body.lang !== locale)) return withoutPercentSentences(summary) || summary;
   const plain = (x: string) => x.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/\s+/g, " ").trim();
   const squash = (x: string) => x.replace(/\s+/g, "");
-  // A sentence citing a percentage (a survey or study figure) stays in the article, where its context is,
-  // and is not lifted into the search snippet.
-  const withoutFigures = (x: string) =>
-    (x.match(/.+?(?:[。！？]+|[.!?]+(?=\s|$))["”’)）]*\s*/g) ?? [x]).filter((sentence) => !/\d\s*[%％]/.test(sentence)).join("").trim();
   // The first of the opening paragraphs that is a sentence (not a date or venue line) and does not
   // repeat the summary.
   const opening = body.blocks
     .filter((b): b is { t: "p"; x: string } => b.t === "p")
     .slice(0, 3)
-    .map((b) => withoutFigures(plain(b.x)))
+    .map((b) => withoutPercentSentences(plain(b.x)))
     .find((x) => /[.!?。！？]$/.test(x) && x.length >= (CJK.test(x) ? 12 : 40) && !squash(summary).includes(squash(x)));
-  if (!opening || CJK.test(opening) !== CJK.test(summary)) return summary;
-  return describeWith(summary, opening);
+  const lead = withoutPercentSentences(summary);
+  if (!opening || CJK.test(opening) !== CJK.test(summary)) return lead || summary;
+  return describeWith(lead, opening);
 }

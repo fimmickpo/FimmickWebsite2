@@ -132,8 +132,13 @@ describe("Knowledge Hub article descriptions", () => {
     const en = { blocks: [{ t: "p" as const, x: "Customer data matters more than ever for every brand. One survey found 3.5% more revenue. Brands first need to join it up." }], borrowed: false, lang: "en" as const };
     expect(articleDescription("A short summary.", en)).toBe("A short summary. Customer data matters more than ever for every brand. Brands first need to join it up.");
   });
+  it("leaves a percentage out of the summary too, and keeps a summary cut short", () => {
+    expect(articleDescription("高達 97% 的受訪者這樣認為。我們需要掌握哪些技能", body("這一段才是文章真正的開首內容。"))).toBe("我們需要掌握哪些技能這一段才是文章真正的開首內容。");
+    expect(articleDescription("只有 20% 的一句。", body("這一段才是文章真正的開首內容。"))).toBe("這一段才是文章真正的開首內容。");
+  });
   it("keeps the summary for pinned zh-Hans pages, borrowed bodies and another script", () => {
     expect(articleDescription("短摘要。", body("第一段。"), { pinned: true })).toBe("短摘要。");
+    expect(articleDescription("有 87% 的人。短摘要。", body("第一段。"), { pinned: true })).toBe("短摘要。");
     expect(articleDescription("短摘要。", body("第一段。", true), { locale: "zh-hans" })).toBe("短摘要。");
     expect(articleDescription("短摘要。", body("這是借用但同語言的第一段。", true), { locale: "zh-hant" })).toBe("短摘要。這是借用但同語言的第一段。");
     expect(articleDescription("短摘要。", body("An English opening paragraph."))).toBe("短摘要。");

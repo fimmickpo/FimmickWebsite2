@@ -52,8 +52,12 @@ working markers.
      principle, the guides and videos pages their first guide or video summary;
    - Knowledge Hub articles (`articleDescription` in `lib/resources.ts`) add their first opening paragraph
      that is a full sentence and does not repeat the summary, without markup, in the page's own language.
-     A sentence citing a percentage (a survey or study figure) is left out, so a figure is never lifted
-     out of its article into a search snippet.
+     A sentence citing a percentage (a survey result or a platform rule such as Facebook's 20% text limit)
+     is left out of the description, from the opening paragraph and from the summary itself
+     (`withoutPercentSentences`). The article page still shows the summary and body in full. This took the
+     figure out of 37 of the 39 descriptions that carried one; the other 2 are zh-Hans Instagram hashtag
+     articles whose description is an authorized pin (`lib/kh-hans-pins.generated.json`), which changes
+     only through the pin process.
      The Article JSON-LD uses the same text. zh-Hans fallback pages keep their summary: their body is the
      Traditional source, shown as is, and the CP1b pins check their metadata;
    - catalog pages seminars, KOC community (zh-Hant), content production and website operations get
