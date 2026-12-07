@@ -18,6 +18,7 @@ import { THUMB_PRODUCTS, ProductThumb } from "@/components/v52/demos/ProductDemo
 import { photoSlots } from "@/components/v52/media/SlotPhoto";
 import { ProofSection } from "@/components/v52/proof/ProofSection";
 import { ContentTree } from "@/components/v52/pages/ContentTree";
+import { linkCaseCards } from "@/lib/v52/pages/cases-hub";
 import { ScanLeadForm } from "@/components/v52/forms/ScanLeadForm";
 import { BookingForm } from "@/components/v52/forms/BookingForm";
 import { SectionIndex } from "@/components/v52/pages/SectionIndex";
@@ -96,7 +97,9 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
     );
     return <div><ContentTree content={withRelated} locale={locale} slots={{ ...photoSlots(locale, id), "solution-related": relatedSection }} /></div>;
   }
-  const tree = legal ?? hubDetail(id, from);
+  const hub = legal ?? hubDetail(id, from);
+  // The case cards link to their case pages (lib/v52/pages/cases-hub.ts); the copy is unchanged.
+  const tree = hub && id === "cases" ? linkCaseCards(hub, locale) : hub;
   if (tree) return <div className={id === "products" ? "v52-products" : id === "solutions" ? "v52-solutions" : undefined}><ContentTree content={tree} locale={locale} slots={{ ...photoSlots(locale, id), ...(id === "products" ? productPreviews() : {}) }} /></div>;
   throw new Error(`V52PageBody: no typed content for "${id}" (${locale})`);
 }

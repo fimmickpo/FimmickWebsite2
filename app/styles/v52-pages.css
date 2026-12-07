@@ -717,3 +717,13 @@ img.motion-fallback{display:none}
 .v52-page .seminar-past-note{font-size:16px;line-height:26px;font-weight:300;color:var(--c-text);margin:0}
 .v52-page .seminar-past-more{margin:var(--s-5) 0 0;font-size:16px;font-weight:700}
 .v52-page .seminar-past-more a{color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-decoration-thickness:2px;text-underline-offset:4px}
+/* 7 Dec 2026: each /cases card's lead line links to its case page (lib/v52/pages/cases-hub.ts); the link covers
+   the card, which marks its border on hover and shows a focus ring for keyboard users. */
+.v52-page .ccard{position:relative;transition:border-color .15s}
+.v52-page .ccard:has(.ccard-link):hover{border-color:var(--c-magenta-700)}
+.v52-page .ccard-link{color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-decoration-thickness:2px;text-underline-offset:4px}
+.v52-page .ccard-link::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.v52-page .ccard-link::after{content:" \2192";color:var(--c-magenta-700);text-decoration:none;display:inline-block;margin-left:4px}
+.v52-page .ccard-link:focus-visible{outline:none}
+.v52-page .ccard:has(.ccard-link:focus-visible){outline:3px solid var(--c-magenta-700);outline-offset:2px}
+.v52-page .cards.c3 + .note{margin-top:var(--s-5)}
