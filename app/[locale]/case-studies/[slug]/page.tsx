@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { href, t, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
-import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { describeWith, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { cases, caseKindLabel } from "@/content/cases";
 import { industryById } from "@/content/industries";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   const locale = await resolveLocale(params);
   const c = find((await params).slug);
   if (!c) return {};
-  return pageMetadata({ locale, path: paths.case(c.slug), title: t(c.seoTitle ?? c.title, locale), description: t(c.seoDescription ?? c.problem, locale), generatedImage: true });
+  return pageMetadata({ locale, path: paths.case(c.slug), title: t(c.seoTitle ?? c.title, locale), description: c.seoDescription ? t(c.seoDescription, locale) : describeWith(t(c.problem, locale), t(c.outcome, locale)), generatedImage: true });
 }
 
 /** The case reads in four blocks: the job (problem), what changed (the outcome over the before and
@@ -42,7 +42,7 @@ export default async function CasePage({ params }: SlugParams) {
   const contact = paths.contact({ intent: c.kind === "internal-application" ? "transformation" : "general", case: c.slug });
   return (
     <>
-      <JsonLd data={webPageJsonLd({ locale, path: paths.case(c.slug), title: t(c.seoTitle ?? c.title, locale), description: t(c.seoDescription ?? c.problem, locale) })} />
+      <JsonLd data={webPageJsonLd({ locale, path: paths.case(c.slug), title: t(c.seoTitle ?? c.title, locale), description: c.seoDescription ? t(c.seoDescription, locale) : describeWith(t(c.problem, locale), t(c.outcome, locale)) })} />
       <PageHero
         locale={locale}
         photo={casePhotos[c.slug]}

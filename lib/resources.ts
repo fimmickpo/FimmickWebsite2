@@ -5,6 +5,8 @@ import { explainerVideo, guides, workshopResource } from "@/content/resources";
 import type { ResourceFormat, ResourceTopic } from "@/content/types";
 import { t, type LegacyLocale, type Locale } from "./i18n";
 import { stripUnverifiedClaims } from "./unverified-claims";
+import { describeWith } from "./seo";
+import { toHansArchive } from "./hans-archive";
 import { KNOWLEDGE_PAGE_SIZE, listedIn, pageCountFor } from "./knowledge-paging";
 import { filterRows, type ResourceFilter } from "./resource-filter";
 
@@ -491,4 +493,80 @@ export async function articleBody(slug: string, source: LegacyLocale, { verbatim
     }
   }
   return { blocks: own, from: source, borrowed: false, lang: source };
+}
+
+/** Sentences, each with its closing punctuation and trailing space; text after the last full stop counts as one. */
+const SENTENCES = /.+?(?:[。！？]+|[.!?]+(?=\s|$))["”’)）]*\s*|.+$/g;
+
+/** A number that is not a year (1900–2099), a version or product name (iOS 14, GA4) or a duration in minutes. */
+const FIGURE_NUM = String.raw`(?<![A-Za-z]\s?)(?<![\d.])(?!(?:19|20)\d\d(?!\d))\d[\d,.]*(?![\d,.]*\s*(?:分鐘|分钟|minutes?))`;
+/**
+ * A data figure: a percentage, a money amount, a quantity in 萬/億/million/billion, a multiple (倍/times),
+ * or a number quoted from a survey, study or report, or given as an average. Years, list counts
+ * ("5 大", "三個秘訣"), versions (iOS 14) and durations are not figures.
+ */
+const FIGURE = new RegExp(
+  [
+    String.raw`\d\s*[%％]`,
+    String.raw`[$\uFF04]\s*\d`,
+    String.raw`\d[\d,.]*\s*(?:千億|千亿|萬|万|億|亿|美元|港元|港幣|港币|元|倍|million|billion|times)`,
+    String.raw`[一二三四五六七八九十百千兩两]+\s*(?:萬|万|億|亿|倍)`,
+    String.raw`(?:調查|调查|研究|報告|报告|survey|study|report|research)[^。！？.!?]*?${FIGURE_NUM}`,
+    String.raw`${FIGURE_NUM}[^。！？.!?]*?(?:調查|调查|研究|報告|报告|survey|study|report|research)`,
+    String.raw`平均[^。！？.!?]*?${FIGURE_NUM}`,
+  ].join("|"),
+  "i",
+);
+
+/**
+ * Any other number: a year, a list count ("5 大", "三個秘訣", "Top 10"), an age or a quantity. Not a digit
+ * inside a Latin name (iOS 14, GA4, B2B, O2O, Web3) and not a duration (5 分鐘, 30 minutes). "一" is left
+ * out: in Chinese it is usually the article "a", not a count.
+ */
+const NUMBER = new RegExp(
+  [
+    String.raw`(?<![A-Za-z][\s-]?)(?<![\d.,])\d(?![\d,.]*\s*(?:分鐘|分钟|秒|minutes?|seconds?|[A-Za-z]))`,
+    String.raw`[二三四五六七八九十兩两百千]+\s*(?:個|个|大|種|种|項|项|步|招|條|条|款|篇|位|間|间|類|类|點|点|方面|範疇|范畴|場|场|周|週|年|成|倍|萬|万|億|亿)`,
+    String.raw`\b(?:two|three|four|five|six|seven|eight|nine|ten|twelve|twenty)\b`,
+  ].join("|"),
+  "i",
+);
+
+/**
+ * Text without its sentences that cite a data figure (FIGURE) or any other number (NUMBER). Figures,
+ * years and counts stay in the article, where their date and context are, and are not shown in a search
+ * snippet. Text after the last full stop (a summary cut short) counts as a sentence.
+ */
+export function withoutNumberSentences(text: string) {
+  return (text.match(SENTENCES) ?? [text]).filter((sentence) => !FIGURE.test(sentence) && !NUMBER.test(sentence)).join("").trim();
+}
+
+/**
+ * The meta description of a Knowledge Hub article: the summary, then sentences from the article's opening
+ * paragraphs until it is long enough for a search snippet (describeWith), with markup removed. Sentences
+ * with a figure, a year or a count are left out of both (withoutNumberSentences), and a sentence the
+ * summary already has is not repeated. Only the article's own body is used, in the same script as the
+ * summary, in the page's own language and script (see below).
+ */
+export function articleDescription(summary: string, body: { blocks: ArticleBlock[]; borrowed: boolean; lang: LegacyLocale }, { pinned = false, locale }: { pinned?: boolean; locale?: LegacyLocale } = {}): string {
+  const lead = withoutNumberSentences(summary);
+  // The body is used in the page's own language and script. A Traditional body on a Simplified page (a
+  // fallback, or one borrowed from another record) is converted with the site's table plus the archive's
+  // characters (lib/hans-archive.ts); a pin in lib/kh-hans-pins.generated.json still replaces the result.
+  const convert = locale === "zh-hans" && body.lang === "zh-hant";
+  if (!convert && ((pinned && locale === "zh-hans") || (body.borrowed && body.lang !== locale))) return lead;
+  const script = (x: string) => (convert ? toHansArchive(x) : x);
+  const plain = (x: string) => x.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/\s+/g, " ").trim();
+  const squash = (x: string) => x.replace(/\s+/g, "");
+  // Sentences the summary already has (spacing aside) are not repeated.
+  const known = squash(summary);
+  const fresh = (x: string) => (x.match(SENTENCES) ?? [x]).filter((sentence) => !known.includes(squash(sentence))).join("").trim();
+  // Opening paragraphs that still read as sentences (not a date or venue line), in the summary's script.
+  const cjk = CJK.test(summary);
+  const support = body.blocks
+    .filter((b): b is { t: "p"; x: string } => b.t === "p")
+    .slice(0, 8)
+    .map((b) => fresh(withoutNumberSentences(script(plain(b.x)))))
+    .filter((x) => /[.!?。！？]["”’)）]?$/.test(x) && x.length >= (CJK.test(x) ? 12 : 40) && CJK.test(x) === cjk);
+  return describeWith(lead, ...support);
 }

@@ -24,3 +24,6 @@ export function stampLocaleHrefs(cwd: string): {
   localeCount: number;
   classified: number;
 };
+
+/** The language link for one locale on a locale-neutral path (rest), as the stamped nav writes it. */
+export function switchHref(code: "en" | "zh-hant" | "zh-hans", rest: string): string;

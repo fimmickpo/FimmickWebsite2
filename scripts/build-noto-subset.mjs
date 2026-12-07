@@ -71,7 +71,9 @@ export function siteCharacters() {
     // Page bodies and the chrome (typed content since R9; the catalog keeps titles and descriptions).
     ...walk(join(root, "content/v52/pages"), (n) => n.endsWith(".json")),
     ...walk(join(root, "content"), (n) => /\.ts$/.test(n)),
-    ...walk(join(root, "lib"), (n) => /\.(ts|tsx|json)$/.test(n)),
+    // lib/hans-archive-table.ts holds Simplified forms used only in Knowledge Hub meta tags, which are
+    // not drawn with the web font (scripts/i18n/build-hans-table.mjs).
+    ...walk(join(root, "lib"), (n) => /\.(ts|tsx|json)$/.test(n) && n !== "hans-archive-table.ts"),
     ...walk(join(root, "components"), (n) => /\.tsx?$/.test(n)),
     ...walk(join(root, "app"), (n) => /\.(tsx?|css)$/.test(n)),
     join(root, "public/hero-c2.js"),

@@ -4,6 +4,8 @@ import { paths } from "@/lib/routes";
 import { industries } from "@/content/industries";
 import { businessFunctions, functionsHubCopy } from "@/content/functions";
 import { workstreams } from "@/content/transformation";
+import { cases as caseStudies } from "@/content/cases";
+import { describeWith, fitDescription } from "@/lib/seo";
 
 /** llmstxt.org: H1, blockquote summary, then sections of markdown links. */
 export const dynamic = "force-dynamic";
@@ -50,6 +52,10 @@ function legacyLines(origin: string) {
       line("All business functions", "/functions", t(functionsHubCopy.lead, "en")),
     ].join("\n"),
     workstreams: workstreams.map((w) => line(t(w.name, "en"), paths.workstream(w.id), t(w.leadershipQuestion, "en"))).join("\n"),
+    // The case-study pages, under the title and description their metadata publishes (app/[locale]/case-studies).
+    caseStudies: caseStudies
+      .map((c) => line(t(c.seoTitle ?? c.title, "en"), paths.case(c.slug), fitDescription(c.seoDescription ? t(c.seoDescription, "en") : describeWith(t(c.problem, "en"), t(c.outcome, "en")))))
+      .join("\n"),
   };
 }
 
@@ -127,6 +133,10 @@ ${catalogSection(origin, "en", "services")}
 ## Cases
 
 ${catalogSection(origin, "en", "cases")}
+
+### Case studies
+
+${legacy.caseStudies}
 
 ## Proof and learning
 

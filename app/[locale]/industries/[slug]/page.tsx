@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { href, t, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
-import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { describeWith, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { industries } from "@/content/industries";
 import { isPromotedProduct, productById } from "@/content/products";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   const locale = await resolveLocale(params);
   const i = find((await params).slug);
   if (!i) return {};
-  return pageMetadata({ locale, path: paths.industry(i.id), title: t(i.seoTitle ?? i.name, locale), description: t(i.seoDescription ?? i.problem, locale), generatedImage: true });
+  return pageMetadata({ locale, path: paths.industry(i.id), title: t(i.seoTitle ?? i.name, locale), description: i.seoDescription ? t(i.seoDescription, locale) : describeWith(t(i.problem, locale), t(i.output, locale)), generatedImage: true });
 }
 
 export default async function IndustryPage({ params }: SlugParams) {
@@ -47,7 +47,7 @@ export default async function IndustryPage({ params }: SlugParams) {
     .slice(0, 3);
   return (
     <>
-      <JsonLd data={webPageJsonLd({ locale, path: paths.industry(i.id), title: t(i.seoTitle ?? i.name, locale), description: t(i.seoDescription ?? i.problem, locale) })} />
+      <JsonLd data={webPageJsonLd({ locale, path: paths.industry(i.id), title: t(i.seoTitle ?? i.name, locale), description: i.seoDescription ? t(i.seoDescription, locale) : describeWith(t(i.problem, locale), t(i.output, locale)) })} />
       <PageHero
         locale={locale}
         photo={industryPhotos[i.id]}

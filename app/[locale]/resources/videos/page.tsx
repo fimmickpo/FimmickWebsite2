@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { href, t, formatDate, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { describeWith, pageMetadata } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import { explainerVideo } from "@/content/resources";
 import { explainerFilm, explainerMedia, explainerScenes } from "@/content/media";
@@ -22,7 +22,7 @@ const copy = {
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
-  return pageMetadata({ locale, path: "/resources/videos", title: t(copy.title, locale), description: t(copy.lead, locale) });
+  return pageMetadata({ locale, path: "/resources/videos", title: t(copy.title, locale), description: describeWith(t(copy.lead, locale), t(explainerVideo.summary, locale)) });
 }
 
 const stamp = (s: number) => `0:${String(s).padStart(2, "0")}`;

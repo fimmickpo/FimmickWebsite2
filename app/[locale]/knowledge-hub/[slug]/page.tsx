@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { resolveLocale, type SlugParams } from "@/lib/page";
 import { applyKhHansPins } from "@/lib/kh-hans-meta";
 import { localeUrl, pageMetadata } from "@/lib/seo";
-import { articleCanonical, articleIndex, articleIndexedLocales, eventCopyOf, hasEnglish } from "@/lib/resources";
+import { articleBody, articleCanonical, articleDescription, articleIndex, articleIndexedLocales, eventCopyOf, hasEnglish } from "@/lib/resources";
 import { ArticleView, articleSource } from "@/components/ArticleView";
 
 /**
@@ -29,11 +29,13 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   if (!found) return {};
   const { entry, meta, fallback, source } = found;
   const available = articleIndexedLocales(entry);
+  // zh-Hans fallback pages keep their pinned summary and source body (ArticleView does the same).
+  const pinned = locale === "zh-hans" && fallback;
   const base = pageMetadata({
     locale: fallback ? source : locale,
     path: `/knowledge-hub/${entry.slug}`,
     title: meta.title,
-    description: meta.summary.slice(0, 300),
+    description: articleDescription(meta.summary, await articleBody(entry.slug, source, { verbatim: pinned }), { pinned, locale }).slice(0, 300),
     type: "article",
     alternates: available,
     generatedImage: true,

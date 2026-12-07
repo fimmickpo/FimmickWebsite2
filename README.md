@@ -30,6 +30,7 @@ node scripts/capture-audit.mjs         # screenshots + visible-prose metrics (BA
 node scripts/capture-motion.mjs        # motion recordings + behaviour checks (BASE_URL; server required)
 node scripts/migration/verify-routes.mjs  # verify legacy URLs (server on :3100)
 node scripts/qa-sweep.mjs                 # overflow, console and link sweep (server on :3100)
+node scripts/content/assert-public-copy.mjs  # after a build: no 待確認 / TBC / TODO-style marker on any published page
 npm run i18n:hans                         # regenerate the Traditional → Simplified table after changing Chinese copy
 node scripts/build-noto-subset.mjs        # re-subset Noto Sans TC after new Chinese characters appear (network; npm test runs its --check)
 node scripts/i18n/check-hans.mjs          # scan built zh-Hans pages for leftover Traditional text (server on :3100)

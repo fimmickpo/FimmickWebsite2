@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { href, t, formatDate, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
-import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { describeWith, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { paths } from "@/lib/routes";
 import { guides } from "@/content/resources";
@@ -20,7 +20,7 @@ const copy = {
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
-  return pageMetadata({ locale, path: "/resources/guides", title: t(copy.title, locale), description: t(copy.lead, locale) });
+  return pageMetadata({ locale, path: "/resources/guides", title: t(copy.title, locale), description: describeWith(t(copy.lead, locale), t(guides[0].summary, locale)) });
 }
 
 export default async function GuidesPage({ params }: LocaleParams) {
@@ -28,7 +28,7 @@ export default async function GuidesPage({ params }: LocaleParams) {
   const en = locale === "en";
   return (
     <>
-      <JsonLd data={webPageJsonLd({ locale, path: "/resources/guides", title: t(copy.title, locale), description: t(copy.lead, locale), type: "CollectionPage" })} />
+      <JsonLd data={webPageJsonLd({ locale, path: "/resources/guides", title: t(copy.title, locale), description: describeWith(t(copy.lead, locale), t(guides[0].summary, locale)), type: "CollectionPage" })} />
       <PageHero locale={locale} crumbs={[{ label: en ? "Resources" : zh("資源中心", locale), path: "/resources" }, { label: t(copy.title, locale) }]} eyebrow={en ? "Resources" : zh("資源中心", locale)} title={t(copy.headline, locale)} accent={t(copy.accent, locale)} lead={t(copy.lead, locale)} />
       <section className="section">
         <div className="container stack" style={{ ["--stack" as string]: "24px" }}>
