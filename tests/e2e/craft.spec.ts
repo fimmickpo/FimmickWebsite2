@@ -82,7 +82,7 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
       });
       expect(layout.nav, `${width} ${locale}`).not.toBe("none");
       expect(layout.toggle, `${width} ${locale}`).toBe("none");
-      expect(layout.count, `${width} ${locale}`).toBe(4);
+      expect(layout.count, `${width} ${locale}`).toBe(5);
       expect(layout.rows, `${width} ${locale}`).toBe(1);
       expect(layout.gapToCta, `${width} ${locale}`).toBeGreaterThanOrEqual(8);
       expect(layout.ctaVisible).toBe(true);

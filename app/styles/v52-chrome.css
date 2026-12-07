@@ -199,3 +199,21 @@ html[data-scroll] .v52-chrome > .site-header{transform:none !important}
 
 /* Round 3: on phones the footer's decorative line art ran through the link text ("Partners"); it stays on wider screens. */
 @media (max-width:699px){:is(.v52-page, .v52-chrome) .site-footer{background-image:none}}
+
+/* 7 Dec 2026 menu (content/v52/pages/chrome.json): Products, Solutions and Services are wide panels centred
+   under the header so they stay on screen whichever trigger opens them; Resources and About are compact
+   lists under their own trigger. Services shows its 13 pages in three columns, each with its one-line job. */
+@media (min-width:1024px){
+ :is(.v52-page, .v52-chrome) .header-inner{position:relative}
+ :is(.v52-page, .v52-chrome) .nav-link{position:relative}
+ :is(.v52-page, .v52-chrome) .nav-item:has(>.dd-products,>.dd-solutions,>.dd-services){position:static}
+ :is(.v52-page, .v52-chrome) :is(.dropdown.dd-products,.dropdown.dd-solutions,.dropdown.dd-services){top:calc(100% - 2px);left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px)}
+ :is(.v52-page, .v52-chrome) .dropdown.dd-solutions{width:640px}
+ :is(.v52-page, .v52-chrome) .dropdown.dd-services{width:980px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ :is(.v52-page, .v52-chrome) .dropdown.dd-services .dd-link{padding:8px 10px;min-height:0}
+ :is(.v52-page, .v52-chrome) :is(.dropdown.dd-resources,.dropdown.dd-about){width:280px;grid-template-columns:1fr}
+ :is(.v52-page, .v52-chrome) .dropdown.dd-about{left:auto;right:0}
+ :is(.v52-page, .v52-chrome) .dropdown :is(.dd-solutions,.dd-resources,.dd-about) .dd-link,
+ :is(.v52-page, .v52-chrome) :is(.dd-solutions,.dd-resources,.dd-about) .dd-link{padding:8px 12px;min-height:40px}
+ :is(.v52-page, .v52-chrome) .dd-foot{display:flex;flex-wrap:wrap;gap:6px 24px}
+}
