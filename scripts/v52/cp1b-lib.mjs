@@ -432,8 +432,18 @@ export function renderArticleBodyHtml(blocks, options = {}) {
   return html;
 }
 
-/** Inner HTML of the one article prose node. Missing or ambiguous prose fails closed. */
+/**
+ * Inner HTML of the one article prose node. Missing or ambiguous prose fails closed.
+ * React's empty text separator (exactly `<!-- -->`) is dropped: it carries no content, and where React
+ * writes one depends on where the page's server data happens to split, which moves whenever anything
+ * else on the page (the header, say) changes size. Every other byte of the prose is still compared.
+ */
 export function extractProseHtml(html) {
+  const prose = extractRawProseHtml(html);
+  return prose == null ? null : prose.split("<!-- -->").join("");
+}
+
+function extractRawProseHtml(html) {
   const re = /<div\b[^>]*\bclass="([^"]*)"[^>]*>/gi;
   const hits = [];
   let match;
