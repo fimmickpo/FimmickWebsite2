@@ -7,7 +7,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { href, locales, t, zh } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/page";
-import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { describeWith, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { paths } from "@/lib/routes";
 import type { EnquiryContext } from "@/lib/intent";
 import { capabilities, type Capability } from "@/content/platform-pages";
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const c = find((await params).capability);
   if (!c) return {};
-  return pageMetadata({ locale, path: paths.capability(c.id), title: `${t(c.name, locale)} — FIMMICK AI Platform`, description: t(c.intro, locale) });
+  return pageMetadata({ locale, path: paths.capability(c.id), title: `${t(c.name, locale)} — FIMMICK AI Platform`, description: describeWith(t(c.intro, locale), t(c.principle, locale)) });
 }
 
 export default async function CapabilityPage({ params }: Props) {
@@ -45,7 +45,7 @@ export default async function CapabilityPage({ params }: Props) {
   const contact = paths.contact(contextFor(c));
   return (
     <>
-      <JsonLd data={webPageJsonLd({ locale, path: paths.capability(c.id), title: `${t(c.name, locale)} — FIMMICK AI Platform`, description: t(c.intro, locale) })} />
+      <JsonLd data={webPageJsonLd({ locale, path: paths.capability(c.id), title: `${t(c.name, locale)} — FIMMICK AI Platform`, description: describeWith(t(c.intro, locale), t(c.principle, locale)) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "Platform" : zh("平台", locale), path: "/platform" }, { label: t(c.name, locale) }]}

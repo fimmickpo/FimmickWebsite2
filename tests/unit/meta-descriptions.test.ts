@@ -55,12 +55,17 @@ const sentences = (text: string) => text.split(/(?<=[.!?]["”’)]?)\s+|(?<=[�
 
 describe("content/v52/meta-descriptions.json", () => {
   const table = Object.entries(v52DescriptionTable()).flatMap(([id, byLocale]) => Object.entries(byLocale).map(([locale, text]) => ({ id, locale, text: text as string })));
-  it("only replaces descriptions that are weak (the page title, or too short)", () => {
+  /**
+   * A Chinese description under 45 characters is one clause: accepted by weakDescription, but too thin
+   * for a search snippet, so the table may extend it with further sentences from the same page.
+   */
+  const thin = (text: string) => /[㐀-鿿]/.test(text) && text.trim().length < 45;
+  it("only replaces descriptions that are weak (the page title, or too short) or thin", () => {
     const cat = v52Catalog();
     const notTitle = table.filter(({ id, locale }) => {
       const doc = v52Doc(locale as (typeof locales)[number], id);
       if (locale === "zh-hans" && !cat.hans[id]) return true;
-      return weakDescription(doc.title, doc.description) === null;
+      return weakDescription(doc.title, doc.description) === null && !thin(doc.description);
     });
     expect(notTitle.map(({ id, locale }) => `${id} ${locale}`)).toEqual([]);
   });

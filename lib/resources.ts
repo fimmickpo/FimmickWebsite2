@@ -5,6 +5,7 @@ import { explainerVideo, guides, workshopResource } from "@/content/resources";
 import type { ResourceFormat, ResourceTopic } from "@/content/types";
 import { t, type LegacyLocale, type Locale } from "./i18n";
 import { stripUnverifiedClaims } from "./unverified-claims";
+import { describeWith } from "./seo";
 import { KNOWLEDGE_PAGE_SIZE, listedIn, pageCountFor } from "./knowledge-paging";
 import { filterRows, type ResourceFilter } from "./resource-filter";
 
@@ -491,4 +492,27 @@ export async function articleBody(slug: string, source: LegacyLocale, { verbatim
     }
   }
   return { blocks: own, from: source, borrowed: false, lang: source };
+}
+
+/**
+ * The meta description of a Knowledge Hub article. Many archive summaries are one short line (under 45
+ * Chinese characters), too thin for a search snippet, so the article's opening paragraph is added: the
+ * first paragraph the page itself shows, with markup removed. Only the article's own body is used, in the
+ * same script as the summary (a body borrowed from another record only in the page's own language); a zh-Hans fallback page keeps its summary, which the pins in
+ * lib/kh-hans-pins.generated.json check.
+ */
+export function articleDescription(summary: string, body: { blocks: ArticleBlock[]; borrowed: boolean; lang: LegacyLocale }, { pinned = false, locale }: { pinned?: boolean; locale?: LegacyLocale } = {}): string {
+  // A body borrowed from another record is used only when it is in the page's own language and script.
+  if (pinned || (body.borrowed && body.lang !== locale)) return summary;
+  const plain = (x: string) => x.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/\s+/g, " ").trim();
+  const squash = (x: string) => x.replace(/\s+/g, "");
+  // The first of the opening paragraphs that is a sentence (not a date or venue line) and does not
+  // repeat the summary.
+  const opening = body.blocks
+    .filter((b): b is { t: "p"; x: string } => b.t === "p")
+    .slice(0, 3)
+    .map((b) => plain(b.x))
+    .find((x) => /[.!?。！？]$/.test(x) && x.length >= (CJK.test(x) ? 12 : 40) && !squash(summary).includes(squash(x)));
+  if (!opening || CJK.test(opening) !== CJK.test(summary)) return summary;
+  return describeWith(summary, opening);
 }

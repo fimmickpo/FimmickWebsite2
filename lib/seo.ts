@@ -90,6 +90,11 @@ export function describeWith(primary: string, ...support: string[]) {
     if (!thin(out)) break;
     const next = extra.trim();
     if (!next || out.includes(next)) continue;
+    // An opening paragraph that repeats the summary and goes on: use the paragraph.
+    if (next.startsWith(out)) {
+      out = next;
+      continue;
+    }
     out = /[㐀-鿿]$|[。！？]$/.test(out) ? `${out}${next}` : `${out} ${next}`;
   }
   return out;

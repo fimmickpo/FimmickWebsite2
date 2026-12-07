@@ -47,7 +47,16 @@ working markers.
    when the description is thin: case studies add the outcome, workstreams the answer, functions the
    problem, industries the output, ecosystem pages the "why". An explicit `seoDescription` is never
    touched, and `fitDescription` still keeps whole sentences within 155 characters. The page's WebPage
-   JSON-LD uses the same text.
+   JSON-LD uses the same text. A second pass took the thin descriptions in the build from 64 to 17:
+   - products add "who it is for", platform capabilities their principle, governance its first
+     principle, the guides and videos pages their first guide or video summary;
+   - Knowledge Hub articles (`articleDescription` in `lib/resources.ts`) add their first opening paragraph
+     that is a full sentence and does not repeat the summary, without markup, in the page's own language.
+     The Article JSON-LD uses the same text. zh-Hans fallback pages keep their summary: their body is the
+     Traditional source, shown as is, and the CP1b pins check their metadata;
+   - catalog pages seminars, KOC community (zh-Hant), content production and website operations get
+     zh-Hant/zh-Hans entries in `content/v52/meta-descriptions.json` made of sentences from their own page.
+     The table may now extend a Chinese description under 45 characters as well as replace a weak one.
 4. **Data-deletion closing line.** "The Privacy Policy explains … which points remain unconfirmed" was left
    from the draft; the policy now confirms each point. In all three languages it now names what the policy
    covers: what FIMMICK receives from Meta, how it is used, where it is stored and how long it is kept
@@ -63,9 +72,12 @@ working markers.
 
 - **Legal review of the zh-Hant translation** (and the zh-Hans conversion) of the privacy and data-deletion
   policies, and of the reworded closing line of the data-deletion page (below).
-- **Remaining thin descriptions** (about 260): legacy Knowledge Hub articles keep the description they were
-  published with, and catalog pages (`content/v52/meta-descriptions.json`) follow the approved-copy
-  process. A few English-URL archive articles carry a Chinese description because the article is Chinese.
+- **Remaining thin descriptions** (17, all Chinese, 27–44 characters): `/cases`, `/contact`, `/industries`
+  and `/resources` in both scripts have no further page sentence that fits a snippet (the extra `/cases`
+  line sits in the archive list, outside the body the copy test checks); `/geo/methodology` is a noindex
+  draft; one zh-Hant seminar article opens with dates and a repeat of its summary; and 7 zh-Hans fallback
+  articles show the Traditional body, so a Simplified extension would be text the page does not show.
+  These need approved copy.
 - **New content and visual changes.** Further pages, FAQs, client names, figures or photography need
   approved source material; this pass added none. Design was reviewed for regressions only.
 

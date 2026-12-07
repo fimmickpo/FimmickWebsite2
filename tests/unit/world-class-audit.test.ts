@@ -3,6 +3,7 @@ import { describeWith, fitDescription } from "@/lib/seo";
 import { legalDetail, SUPERSEDED_LEGAL } from "@/lib/v52/pages/legal";
 import { cases } from "@/content/cases";
 import { t } from "@/lib/i18n";
+import { articleDescription } from "@/lib/resources";
 
 const strings = (n: unknown, out: string[] = []): string[] => {
   if (typeof n === "string") out.push(n);
@@ -109,5 +110,32 @@ describe("/llms.txt lists the case-study pages", () => {
       const meta = pageMetadata({ locale: "en", path: `/case-studies/${c.slug}`, title: t(c.seoTitle ?? c.title, "en"), description: c.seoDescription ? t(c.seoDescription, "en") : describeWith(t(c.problem, "en"), t(c.outcome, "en")) });
       expect(section).toContain(`- [${t(c.seoTitle ?? c.title, "en")}](https://www.fimmick.com/en/case-studies/${c.slug}): ${meta.description}`);
     }
+  });
+});
+
+describe("Knowledge Hub article descriptions", () => {
+  const body = (x: string, borrowed = false, lang: "en" | "zh-hant" | "zh-hans" = "zh-hant") => ({ blocks: [{ t: "h" as const, x: "標題" }, { t: "p" as const, x }], borrowed, lang });
+  it("adds the opening paragraph, without markup, to a thin summary", () => {
+    expect(articleDescription("短摘要。", body("文章的**第一段**，見[這裡](/x)，內容較長。"))).toBe("短摘要。文章的第一段，見這裡，內容較長。");
+  });
+  it("uses the paragraph alone when it already starts with the summary", () => {
+    expect(articleDescription("短摘要", body("短摘要，然後再多說一點內容。"))).toBe("短摘要，然後再多說一點內容。");
+  });
+  it("skips a date line and a paragraph that repeats the summary", () => {
+    const blocks = { blocks: [{ t: "p" as const, x: "10月30日 (灣仔)" }, { t: "p" as const, x: "短 摘要。" }, { t: "p" as const, x: "這一段才是文章真正的開首內容。" }], borrowed: false, lang: "zh-hant" as const };
+    expect(articleDescription("短摘要。", blocks)).toBe("短摘要。這一段才是文章真正的開首內容。");
+  });
+  it("keeps the summary for pinned zh-Hans pages, borrowed bodies and another script", () => {
+    expect(articleDescription("短摘要。", body("第一段。"), { pinned: true })).toBe("短摘要。");
+    expect(articleDescription("短摘要。", body("第一段。", true), { locale: "zh-hans" })).toBe("短摘要。");
+    expect(articleDescription("短摘要。", body("這是借用但同語言的第一段。", true), { locale: "zh-hant" })).toBe("短摘要。這是借用但同語言的第一段。");
+    expect(articleDescription("短摘要。", body("An English opening paragraph."))).toBe("短摘要。");
+  });
+});
+
+describe("thin descriptions get a second sentence from the same page", () => {
+  it("keeps a long enough description as it is", () => {
+    const long = "這是一段已經足夠長的描述，包含四十五個以上的中文字元，因此不需要再加上其他內容來補充說明網頁的主題。";
+    expect(describeWith(long, "另一句。")).toBe(long);
   });
 });
