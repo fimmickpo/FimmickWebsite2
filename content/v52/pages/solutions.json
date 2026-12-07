@@ -43,7 +43,7 @@
               {
                 "el": "p",
                 "c": [
-                  "A property business faces urgent work at once: whether the site is ready; whether the team can see open items after an enquiry arrives; and whether staff to-dos and external actions run only after a person approves them. FIMMICK uses official products to prepare a scan result, suggestions awaiting review, and back-office to-dos. Your team decides what to apply and what is done externally. It measures readiness; it does not track AI mentions or guarantee citations."
+                  "A property business faces urgent work at once: whether the site is ready; whether the team can see open items after an enquiry arrives. FIMMICK uses official products to prepare a scan result, suggestions awaiting review, and back-office to-dos. Your team decides what to apply and what is done externally."
                 ]
               }
             ]
@@ -97,7 +97,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Three official products correspond to this work. AI prepares the scan, the suggestion and the back-office item awaiting review; your team decides which fixes to apply, what to approve, and what is done externally. Before work starts, we confirm with you which job to handle first. It measures readiness; it does not track AI mentions or guarantee citations."
+                  "AI prepares the scan, the suggestion and the back-office item awaiting review; your team decides which fixes to apply, what to approve, and what is done externally. Before work starts, we confirm with you which job to handle first."
                 ]
               },
               {
@@ -249,7 +249,7 @@
               {
                 "el": "p",
                 "c": [
-                  "地產業務同時面對急切工作：網站是否準備就緒；查詢進來之後，團隊能否看清尚未處理的項目；職員的待辦與對外動作，是否須經人批准才執行。FIMMICK 按官方產品為您準備體檢結果、待審建議與後台待辦；是否套用、是否對外執行，由您的團隊決定。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。批准一項建議，並不代表該建議已在外部渠道執行。"
+                  "地產業務同時面對急切工作：網站是否準備就緒；查詢進來之後，團隊能否看清尚未處理的項目。FIMMICK 按官方產品為您準備體檢結果、待審建議與後台待辦；是否套用、是否對外執行，由您的團隊決定。。"
                 ]
               }
             ]
@@ -303,7 +303,7 @@
               {
                 "el": "p",
                 "c": [
-                  "以三項官方產品對應上述工作。AI 準備體檢、建議與後台待審項目；您的團隊決定修正、批准與是否對外執行。開展前會與您確認要先處理的工作。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                  "AI 準備體檢、建議與後台待審項目；您的團隊決定修正、批准與是否對外執行。開展前會與您確認要先處理的工作。"
                 ]
               },
               {
@@ -455,7 +455,7 @@
               {
                 "el": "p",
                 "c": [
-                  "地产业务同时面对急切工作：网站是否已准备就绪；查询进来之后，团队能否看清尚未处理的项目；职员的待办与对外动作，是否须经人批准才执行。FIMMICK 按官方产品为您准备体检结果、待审建议与后台待办；是否套用、是否对外执行，由您的团队决定。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                  "地产业务同时面对急切工作：网站是否已准备就绪；查询进来之后，团队能否看清尚未处理的项目。FIMMICK 按官方产品为您准备体检结果、待审建议与后台待办；是否套用、是否对外执行，由您的团队决定。"
                 ]
               }
             ]
@@ -509,7 +509,7 @@
               {
                 "el": "p",
                 "c": [
-                  "以三项官方产品对应上述工作。AI 准备体检、建议与后台待审项目；您的团队决定修正、批准与是否对外执行。开展前会与您确认要先处理的工作。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                  "AI 准备体检、建议与后台待审项目；您的团队决定修正、批准与是否对外执行。开展前会与您确认要先处理的工作。"
                 ]
               },
               {
@@ -686,12 +686,6 @@
                   {
                     "el": "li",
                     "c": [
-                      "If you have not said which steps a person must review, a prepared draft or suggestion may be mistaken for something already in force externally."
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
                       "If colleagues are not yet ready to own the new work, the plan cannot run inside the team."
                     ]
                   }
@@ -706,7 +700,7 @@
               {
                 "el": "p",
                 "c": [
-                  "First agree with management the starting job, the material required, and who reviews it. FIMMICK uses on-site advisory and training service names to discuss how to lead the change and how teams learn to run it; and uses FIMMICK AI Platform as the core platform, where AI agents prepare research, drafts and reports for your team to review. What changes, and what is confirmed, is decided by management and your team."
+                  "First agree with management the starting job, the material required, and who reviews it. FIMMICK uses FIMMICK AI Platform as the core platform, where AI agents prepare research, drafts and reports for your team to review. What changes, and what is confirmed, is decided by management and your team."
                 ]
               },
               {
@@ -749,7 +743,7 @@
                 "faq": [
                   {
                     "q": "Do we have to take every product, or AI SME Solution, at once?",
-                    "a": "No. This page first helps management decide where to start and which steps a person must review. It is not a built-in module of AI SME Solution, and it is not an approved standard package."
+                    "a": "No. This page first helps management decide where to start and which steps a person must review."
                   }
                 ]
               }
@@ -881,12 +875,6 @@
                   {
                     "el": "li",
                     "c": [
-                      "若未訂明哪些環節必須由人審閱，準備好的草稿或建議可能被誤認為已經對外生效。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
                       "若同事尚未準備好負責新的工作，計劃難以在團隊內執行。"
                     ]
                   }
@@ -901,7 +889,7 @@
               {
                 "el": "p",
                 "c": [
-                  "先與管理層商定起步工作、所需資料及審閱責任。FIMMICK 以已在站上的顧問與培訓服務名稱，協助討論如何帶領轉變、以及團隊如何學會執行；同時以 FIMMICK AI Platform 為核心平台，由 AI 代理準備研究、草稿及報告，交您的團隊審閱。改變什麼、確認什麼，由管理層及您的團隊決定。"
+                  "先與管理層商定起步工作、所需資料及審閱責任。FIMMICK 以 FIMMICK AI Platform 為核心平台，由 AI 代理準備研究、草稿及報告，交您的團隊審閱。改變什麼、確認什麼，由管理層及您的團隊決定。"
                 ]
               },
               {
@@ -1076,12 +1064,6 @@
                   {
                     "el": "li",
                     "c": [
-                      "若未订明哪些环节必须由人审阅，准备好的草稿或建议可能被误认为已经对外生效。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
                       "若同事尚未准备好负责新的工作，计划难以在团队内执行。"
                     ]
                   }
@@ -1096,7 +1078,7 @@
               {
                 "el": "p",
                 "c": [
-                  "先与管理层商定起步工作、所需资料及审阅责任。FIMMICK 以已在站上的顾问与培训服务名称，协助讨论如何带领转变、以及团队如何学会执行；同时以 FIMMICK AI Platform 为核心平台，由 AI 智能体准备研究、草稿及报告，交由您的团队审阅。改变什么、确认什么，由管理层及您的团队决定。"
+                  "先与管理层商定起步工作、所需资料及审阅责任。FIMMICK 以 FIMMICK AI Platform 为核心平台，由 AI 智能体准备研究、草稿及报告，交由您的团队审阅。改变什么、确认什么，由管理层及您的团队决定。"
                 ]
               },
               {
@@ -1274,12 +1256,6 @@
                     "el": "li",
                     "c": [
                       "If review lives only in chat threads, it is hard to see later who confirmed which version."
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "An unreviewed generation should not be treated as finished work that can already go out."
                     ]
                   }
                 ]
@@ -1474,12 +1450,6 @@
                     "c": [
                       "審閱若散落在聊天記錄中，難以回溯誰確認了哪一個版本。"
                     ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "尚未審閱的生成結果，不應視為已可發出的成品。"
-                    ]
                   }
                 ]
               },
@@ -1672,12 +1642,6 @@
                     "el": "li",
                     "c": [
                       "审阅若散落在聊天记录中，难以回溯谁确认了哪一个版本。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "尚未审阅的生成结果，不应视为已可发出的成品。"
                     ]
                   }
                 ]
@@ -1874,12 +1838,6 @@
                     "c": [
                       "If replies and next steps are not held in one place, work is repeated or missed."
                     ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "Handling a suggestion inside the system is not the same as completing it in an external channel."
-                    ]
                   }
                 ]
               },
@@ -1892,7 +1850,7 @@
               {
                 "el": "p",
                 "c": [
-                  "AI Review prepares the next-step suggestion. After your team approves it, a person still carries it out in the external channel and records it. This situation is not a fixed weekly-review package, and does not sell unverified scope figures such as “one channel and one set of approved answers”."
+                  "AI Review prepares the next-step suggestion. After your team approves it, a person still carries it out in the external channel and records it."
                 ]
               },
               {
@@ -1939,7 +1897,7 @@
                   },
                   {
                     "q": "Will AI reply to enquiries on its own?",
-                    "a": "A suggestion is not treated as already executed outside the system. Your team decides whether to reply, and how."
+                    "a": "Your team decides whether to reply, and how."
                   }
                 ]
               }
@@ -2073,12 +2031,6 @@
                     "c": [
                       "回覆與下一步若沒有集中，就難以避免重複或遺漏。"
                     ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "系統內對一項建議的處理，並不等於已在外部渠道完成。"
-                    ]
                   }
                 ]
               },
@@ -2138,7 +2090,7 @@
                   },
                   {
                     "q": "AI 會不會自動回覆查詢？",
-                    "a": "不會把建議當成已在外部渠道執行。是否回覆、如何回覆，由您的團隊決定。"
+                    "a": "是否回覆、如何回覆，由您的團隊決定。"
                   }
                 ]
               }
@@ -2272,12 +2224,6 @@
                     "c": [
                       "回复与下一步若没有集中，就难以避免重复或遗漏。"
                     ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "系统内对一项建议的处理，并不等于已在外部渠道完成。"
-                    ]
                   }
                 ]
               },
@@ -2337,7 +2283,7 @@
                   },
                   {
                     "q": "AI 会不会自动回复查询？",
-                    "a": "不会把建议当成已在外部渠道执行。是否回复、如何回复，由您的团队决定。"
+                    "a": "是否回复、如何回复，由您的团队决定。"
                   }
                 ]
               }
@@ -2420,7 +2366,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Public conversation and your site’s AI-search readiness should be clear to your team before you decide what to do next. It measures readiness; it does not track AI mentions or guarantee citations."
+                  "Public conversation and your site’s AI-search readiness should be clear to your team before you decide what to do next."
                 ]
               },
               {
@@ -2437,7 +2383,7 @@
               {
                 "el": "p",
                 "c": [
-                  "If conversation sits only in screenshots and exports, the team cannot judge whether to act. Whether the site is ready for AI search is a separate readiness scan, and must not be mixed up with mention counts. FIMMICK uses official products to prepare performance, trends and a readiness result for your team to review. You decide whether to act. It measures readiness; it does not track AI mentions or guarantee citations."
+                  "If conversation sits only in screenshots and exports, the team cannot judge whether to act. FIMMICK uses official products to prepare performance, trends and a readiness result for your team to review. You decide whether to act."
                 ]
               }
             ]
@@ -2466,18 +2412,6 @@
                     "el": "li",
                     "c": [
                       "If public conversation is not prepared, action is easy to base on an incomplete impression."
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "Describing “how AI answers talk about you” as something already measurable goes beyond what the scan can measure."
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "An unconfirmed source scope should not be treated as complete coverage."
                     ]
                   }
                 ]
@@ -2619,7 +2553,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "公開討論與網站的 AI 搜尋就緒程度，應先整理給您的團隊看清楚，再決定下一步。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                  "公開討論與網站的 AI 搜尋就緒程度，應先整理給您的團隊看清楚，再決定下一步。"
                 ]
               },
               {
@@ -2636,7 +2570,7 @@
               {
                 "el": "p",
                 "c": [
-                  "社交討論若只散落在截圖和匯出檔之中，團隊便難以判斷該不該行動；網站對 AI 搜尋是否準備就緒，也需要另作體檢，而不能與提及次數混為一談。FIMMICK 以官方產品，為您的團隊準備可審閱的表現、趨勢與就緒結果；是否行動，由您決定。掃描量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                  "社交討論若只散落在截圖和匯出檔之中，團隊便難以判斷該不該行動。FIMMICK 以官方產品，為您的團隊準備可審閱的表現、趨勢與就緒結果；是否行動，由您決定。"
                 ]
               }
             ]
@@ -2665,18 +2599,6 @@
                     "el": "li",
                     "c": [
                       "公開討論若未經整理，行動容易建基於不完整的印象。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "若把「AI 答案如何談論您」寫成已能量度的成果，會超出體檢所能量度的範圍。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "來源範圍若尚未商定，就不應當成已經完整覆蓋。"
                     ]
                   }
                 ]
@@ -2818,7 +2740,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "公开讨论与网站的 AI 搜索就绪程度，应先整理给您的团队看清楚，再决定下一步。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                  "公开讨论与网站的 AI 搜索就绪程度，应先整理给您的团队看清楚，再决定下一步。"
                 ]
               },
               {
@@ -2835,7 +2757,7 @@
               {
                 "el": "p",
                 "c": [
-                  "社交讨论若只散落在截图和导出文件之中，团队便难以判断该不该行动；网站对 AI 搜索是否已准备就绪，也需要另作体检，而不能与提及次数混为一谈。FIMMICK 以官方产品，为您的团队准备可审阅的表现、趋势与就绪结果；是否行动，由您决定。体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                  "社交讨论若只散落在截图和导出文件之中，团队便难以判断该不该行动。FIMMICK 以官方产品，为您的团队准备可审阅的表现、趋势与就绪结果；是否行动，由您决定。"
                 ]
               }
             ]
@@ -2864,18 +2786,6 @@
                     "el": "li",
                     "c": [
                       "公开讨论若未经整理，行动容易建立在不完整的印象上。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "若把「AI 答案如何谈论您」写成已能衡量的成果，会超出体检所能衡量的范围。"
-                    ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "来源范围若尚未商定，就不应当成已经完整覆盖。"
                     ]
                   }
                 ]
@@ -3072,12 +2982,6 @@
                     "c": [
                       "If an unreviewed change goes live, the error is handed to the public."
                     ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "If an unconfirmed store capability is written into this situation, it creates the wrong expectation."
-                    ]
                   }
                 ]
               },
@@ -3090,7 +2994,7 @@
               {
                 "el": "p",
                 "c": [
-                  "The site is built in the agreed scope, with AI modules where they fit. AI may help prepare content for review. Public content goes live only after your team reviews and confirms it."
+                  "The site is built in the agreed scope, with AI modules where they fit. AI may help prepare content for review."
                 ]
               },
               {
@@ -3267,12 +3171,6 @@
                     "c": [
                       "未經審閱的修改一旦上線，錯誤會直接交給公眾。"
                     ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "若把尚未確認的商店能力寫進本處境，會造成錯誤預期。"
-                    ]
                   }
                 ]
               },
@@ -3285,7 +3183,7 @@
               {
                 "el": "p",
                 "c": [
-                  "按議定範圍建置網站，並在適當之處加入 AI 模組。AI 可協助準備待審內容；公開內容須經您的團隊審閱並確認後，才視為可上線。"
+                  "按議定範圍建置網站，並在適當之處加入 AI 模組。AI 可協助準備待審內容。"
                 ]
               },
               {
@@ -3462,12 +3360,6 @@
                     "c": [
                       "未经审阅的修改一旦上线，错误会直接交给公众。"
                     ]
-                  },
-                  {
-                    "el": "li",
-                    "c": [
-                      "若把尚未确认的商店能力写进本处境，会造成错误预期。"
-                    ]
                   }
                 ]
               },
@@ -3480,7 +3372,7 @@
               {
                 "el": "p",
                 "c": [
-                  "按议定范围建置网站，并在合适之处加入 AI 模块。AI 可协助准备待审内容；公开内容须经您的团队审阅并确认后，才视为可上线。"
+                  "按议定范围建置网站，并在合适之处加入 AI 模块。AI 可协助准备待审内容。"
                 ]
               },
               {

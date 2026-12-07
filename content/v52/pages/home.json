@@ -463,14 +463,7 @@
                               "AI SME Solution"
                             ]
                           },
-                          ", a standalone, single simplified acquisition workspace designed for lightweight onboarding. It excludes heavy backend AI Ops. They can add a single product later if they need it."
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "cls": "disclaimer",
-                        "c": [
-                          "Online Pay-Now is a future onboarding direction; this website does not yet offer fully independent self-serve activation."
+                          ", a standalone, simplified acquisition workspace designed for lightweight onboarding. They can add a single product later if they need it."
                         ]
                       },
                       {
@@ -518,7 +511,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "AI GTM OS is a parallel line for new markets, B2B and going global; it is not a step that has to come after the platform."
+                          "AI GTM OS is a parallel line for new markets, B2B and going global."
                         ]
                       },
                       {
@@ -1347,7 +1340,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "One staff back office for to-dos, batch jobs, customer messages and approvals, kept separate from AI CRM, where automated workflows run only after a person approves them."
+                          "One staff back office for to-dos, batch jobs, customer messages and approvals, where automated workflows run only after a person approves them."
                         ]
                       }
                     ]
@@ -1514,7 +1507,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "A standalone, single simplified acquisition workspace for small and medium-sized businesses, designed for lightweight onboarding. Online Pay-Now is a future onboarding direction; this website does not yet offer fully independent self-serve activation. It does not include heavy back-office AI Ops."
+                          "A standalone, simplified acquisition workspace for small and medium-sized businesses, designed for lightweight onboarding."
                         ]
                       }
                     ]
@@ -1792,7 +1785,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Public conversation and your site’s AI-search readiness should be clear to your team before you decide what to do next. It measures readiness; it does not track AI mentions or guarantee citations."
+                          "Public conversation and your site’s AI-search readiness should be clear to your team before you decide what to do next."
                         ]
                       }
                     ]
@@ -2488,14 +2481,7 @@
                               "AI SME Solution"
                             ]
                           },
-                          " 開始，這是獨立的單一精簡獲客工作區，以輕量化導入為方向。不含重型後台 AI Ops。其後如有需要再加購單項產品。"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "cls": "disclaimer",
-                        "c": [
-                          "Online Pay-Now 僅為未來開通方向；本網站尚未提供完全獨立的自助啟用。"
+                          " 開始，這是獨立的單一精簡獲客工作區，以輕量化導入為方向。其後如有需要再加購單項產品。"
                         ]
                       },
                       {
@@ -2543,7 +2529,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "AI GTM OS 是面向新市場、B2B 及出海的平行支線，並不是必須先完成平台才可加購的步驟。"
+                          "AI GTM OS 是面向新市場、B2B 及出海的平行支線。"
                         ]
                       },
                       {
@@ -3378,7 +3364,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "員工後台集中處理待辦、批次作業、客戶訊息及審批，並與 AI CRM 分開；自動化流程經人員批准後才執行。"
+                          "員工後台集中處理待辦、批次作業、客戶訊息及審批；自動化流程經人員批准後才執行。"
                         ]
                       }
                     ]
@@ -3545,7 +3531,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "為中小企而設的獨立單一精簡獲客工作區，以輕量化導入為方向。Online Pay-Now 僅為未來開通方向；本網站尚未提供完全獨立的自助啟用。不含重型後台 AI Ops。"
+                          "為中小企而設的獨立單一精簡獲客工作區，以輕量化導入為方向。"
                         ]
                       }
                     ]
@@ -3835,7 +3821,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "市場上的公開討論與網站的 AI 搜尋就緒情況，應先整理清晰交由您的團隊掌握，再決定下一步。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                          "市場上的公開討論與網站的 AI 搜尋就緒情況，應先整理清晰交由您的團隊掌握，再決定下一步。"
                         ]
                       }
                     ]
@@ -4538,14 +4524,7 @@
                               "AI SME Solution"
                             ]
                           },
-                          " 开始，这是独立的单一精简获客工作区，以轻量化导入为方向。不含重型后台 AI Ops。其后如有需要再加购单项产品。"
-                        ]
-                      },
-                      {
-                        "el": "p",
-                        "cls": "disclaimer",
-                        "c": [
-                          "Online Pay-Now 仅为未来开通方向；本网站尚未提供完全独立的自助启用。"
+                          " 开始，这是独立的单一精简获客工作区，以轻量化导入为方向。其后如有需要再加购单项产品。"
                         ]
                       },
                       {
@@ -4593,7 +4572,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "AI GTM OS 是面向新市场、B2B 及出海的平行支线，并不是必须先完成平台才可加购的步骤。"
+                          "AI GTM OS 是面向新市场、B2B 及出海的平行支线。"
                         ]
                       },
                       {
@@ -5428,7 +5407,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "员工后台集中处理待办、批次作业、客户讯息及审批，并与 AI CRM 分开；自动化流程经人员批准后才执行。"
+                          "员工后台集中处理待办、批次作业、客户讯息及审批；自动化流程经人员批准后才执行。"
                         ]
                       }
                     ]
@@ -5595,7 +5574,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "为中小企而设的独立单一精简获客工作区，以轻量化导入为方向。Online Pay-Now 仅为未来开通方向；本网站尚未提供完全独立的自助启用。不含重型后台 AI Ops。"
+                          "为中小企而设的独立单一精简获客工作区，以轻量化导入为方向。"
                         ]
                       }
                     ]
@@ -5885,7 +5864,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "市场上的公开讨论与网站的 AI 搜索就绪情况，应先整理清晰交由您的团队掌握，再决定下一步。体检量度的是就绪程度，并非 AI 实际提及次数，亦不保证被引用。"
+                          "市场上的公开讨论与网站的 AI 搜索就绪情况，应先整理清晰交由您的团队掌握，再决定下一步。"
                         ]
                       }
                     ]

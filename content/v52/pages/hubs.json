@@ -105,7 +105,7 @@
               {
                 "el": "p",
                 "c": [
-                  "You can start on either track. Neither track is a required path, and FIMMICK AI Platform is not a prerequisite."
+                  "You can start on either track."
                 ]
               },
               {
@@ -115,7 +115,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "SME fast track. Begin with AI SME Solution, a standalone, single simplified acquisition workspace designed for lightweight onboarding, then add a single official product later if you need it. Heavy back-office AI Ops is not part of this starting workspace."
+                      "SME fast track. Begin with AI SME Solution, a standalone, simplified acquisition workspace designed for lightweight onboarding, then add a single official product later if you need it."
                     ]
                   },
                   {
@@ -599,7 +599,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "A lightweight sales workspace with a built-in AI Review centre, helping lean teams follow up on every lead without sacrificing personal judgement. AI Review is a module of AI CRM, not a separate product."
+                              "A lightweight sales workspace with a built-in AI Review centre, helping lean teams follow up on every lead without sacrificing personal judgement."
                             ]
                           }
                         ]
@@ -643,7 +643,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "A unified internal operations and approval back-office where AI prepares documents, reconciliations, and workflows for authorised staff sign-off. It is kept strictly separate from AI CRM."
+                              "A unified internal operations and approval back-office where AI prepares documents, reconciliations, and workflows for authorised staff sign-off."
                             ]
                           }
                         ]
@@ -794,7 +794,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "A standalone, single simplified SME growth workspace bringing website, search readiness and content workflows together, with lightweight onboarding. It does not include heavy back-office AI Ops."
+                              "A standalone, simplified SME growth workspace bringing website, search readiness and content workflows together, with lightweight onboarding."
                             ]
                           }
                         ]
@@ -1025,7 +1025,7 @@
               {
                 "el": "p",
                 "c": [
-                  "您可以由其中一條路徑開始。兩條都不是必經之路，FIMMICK AI Platform 也不是使用其他產品的前提。"
+                  "您可以由其中一條路徑開始。"
                 ]
               },
               {
@@ -1035,7 +1035,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "中小企快軌。先使用 AI SME Solution，這是獨立的單一精簡獲客工作區，以輕量化導入為方向；其後如有需要再加購單項官方產品。重型後台 AI Ops 並不包括在此起步工作區內。"
+                      "中小企快軌。先使用 AI SME Solution，這是獨立的單一精簡獲客工作區，以輕量化導入為方向；其後如有需要再加購單項官方產品。"
                     ]
                   },
                   {
@@ -1608,7 +1608,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "輕量易上手的銷售工作台，內置 AI Review 審批中心，協助精簡團隊跟進每條線索而不放棄人手判斷。AI Review 是 AI CRM 的模組，並非獨立產品。"
+                              "輕量易上手的銷售工作台，內置 AI Review 審批中心，協助精簡團隊跟進每條線索而不放棄人手判斷。"
                             ]
                           },
                           {
@@ -1659,7 +1659,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "統一內部營運與分權審批後台——由 AI 預先備妥單據、對數與表單草稿，經授權人員審批後有序執行。與 AI CRM 嚴格分開。"
+                              "統一內部營運與分權審批後台——由 AI 預先備妥單據、對數與表單草稿，經授權人員審批後有序執行。"
                             ]
                           }
                         ]
@@ -1810,7 +1810,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "獨立的單一精簡中小企增長工作區，整合建站、AI 搜尋就緒與品牌內容核心能力，以輕量化導入為方向。不含重型後台 AI Ops。"
+                              "獨立的單一精簡中小企增長工作區，整合建站、AI 搜尋就緒與品牌內容核心能力，以輕量化導入為方向。"
                             ]
                           }
                         ]
@@ -2041,7 +2041,7 @@
               {
                 "el": "p",
                 "c": [
-                  "您可以由其中一条路径开始。两条都不是必经之路，FIMMICK AI Platform 也不是使用其他产品的前提。"
+                  "您可以由其中一条路径开始。"
                 ]
               },
               {
@@ -2051,7 +2051,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "中小企快轨。先使用 AI SME Solution，这是独立的单一精简获客工作区，以轻量化导入为方向；其后如有需要再加购单项官方产品。重型后台 AI Ops 并不包括在此起步工作区内。"
+                      "中小企快轨。先使用 AI SME Solution，这是独立的单一精简获客工作区，以轻量化导入为方向；其后如有需要再加购单项官方产品。"
                     ]
                   },
                   {
@@ -2624,7 +2624,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "轻量易上手的销售工作台，内置 AI Review 审批中心，协助精简团队跟进每条线索而不放弃人手判断。AI Review 是 AI CRM 的模组，并非独立产品。"
+                              "轻量易上手的销售工作台，内置 AI Review 审批中心，协助精简团队跟进每条线索而不放弃人手判断。"
                             ]
                           },
                           {
@@ -2675,7 +2675,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "统一内部营运与分权审批后台——由 AI 预先备妥单据、对数与表单草稿，经授权人员审批后有序执行。与 AI CRM 严格分开。"
+                              "统一内部营运与分权审批后台——由 AI 预先备妥单据、对数与表单草稿，经授权人员审批后有序执行。"
                             ]
                           }
                         ]
@@ -2826,7 +2826,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "独立的单一精简中小企增长工作区，整合建站、AI 搜索就绪与品牌内容核心能力，以轻量化导入为方向。不含重型后台 AI Ops。"
+                              "独立的单一精简中小企增长工作区，整合建站、AI 搜索就绪与品牌内容核心能力，以轻量化导入为方向。"
                             ]
                           }
                         ]
@@ -3450,12 +3450,6 @@
                     "c": [
                       "Service pages"
                     ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      "Each page names one job, what the work is and is not, and which official FIMMICK product or solution owns the next step."
-                    ]
                   }
                 ]
               },
@@ -3548,7 +3542,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "how we land the work"
+                          "Plan and lead the change"
                         ]
                       }
                     ]
@@ -3743,16 +3737,8 @@
               {
                 "faq": [
                   {
-                    "q": "Are services separate products?",
-                    "a": "No. Most service pages map to an official product or solution. A few name how we land work (for example transformation or training) without creating a new product."
-                  },
-                  {
                     "q": "Should we start here or on products?",
-                    "a": "If you already know the product, start on products. If you searched with agency language, start here, then follow the product rail."
-                  },
-                  {
-                    "q": "Do you sell an all-in-one package from this index?",
-                    "a": "No. Pick one bounded workflow first."
+                    "a": "If you already know the product, start on products."
                   }
                 ]
               }
@@ -4356,12 +4342,6 @@
                     "c": [
                       "服務頁"
                     ]
-                  },
-                  {
-                    "el": "p",
-                    "c": [
-                      "每頁說明一項工作、是甚麼／不是甚麼，以及下一個步驟由哪一個官方 FIMMICK 產品或方案負責。"
-                    ]
                   }
                 ]
               },
@@ -4454,7 +4434,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "我們如何落地工作"
+                          "規劃並帶領轉型"
                         ]
                       }
                     ]
@@ -4649,16 +4629,8 @@
               {
                 "faq": [
                   {
-                    "q": "服務是否等於獨立產品？",
-                    "a": "不是。多數服務頁對應官方產品或方案。少數說明我們如何落地工作（例如轉型或培訓），並不另開新產品。"
-                  },
-                  {
                     "q": "應由服務還是產品開始？",
-                    "a": "已知產品就由產品開始。若以代理語言搜尋到達，可先由本目錄再跟產品軌道。"
-                  },
-                  {
-                    "q": "本目錄有否出售一站式套餐？",
-                    "a": "沒有。請先選一條有界線的工作流。"
+                    "a": "已知產品就由產品開始。"
                   }
                 ]
               }
@@ -6997,7 +6969,7 @@
               {
                 "el": "p",
                 "c": [
-                  "The urgent job is not the same in every industry or team. FIMMICK first helps you see the decision and the risk in your situation, then points to a possible starting official product or an on-site service name. AI prepares the work, your people decide. Before work starts, we confirm the job, the material required, and the review steps. The situations below are not sold as a bundled standard package."
+                  "The urgent job is not the same in every industry or team. FIMMICK first helps you see the decision and the risk in your situation. AI prepares the work, your people decide. Before work starts, we confirm the job, the material required, and the review steps."
                 ]
               }
             ]
@@ -7063,7 +7035,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Describe the situation first, then point to a related official product or an on-site service name. AI prepares work for review; your team decides whether to use it. Before work starts, we confirm the job and the review steps with you."
+                          "Describe the situation first. AI prepares work for review; your team decides whether to use it. Before work starts, we confirm the job and the review steps with you."
                         ]
                       }
                     ]
@@ -7358,7 +7330,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "An SME should first decide which job to start with, rather than choose a bundle whose contents have not been explained."
+                          "An SME should first decide which job to start with."
                         ]
                       },
                       {
@@ -7439,7 +7411,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "A public explanation must not be mistaken for a professional opinion that has already been reviewed. Public explanations and professional judgement are confirmed by the appropriate person."
+                          "A public explanation must not be mistaken for a professional opinion that has already been reviewed."
                         ]
                       },
                       {
@@ -7536,7 +7508,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Product facts in the same campaign should be confirmed by your team before they go out. No sales-growth promise."
+                          "Product facts in the same campaign should be confirmed by your team before they go out."
                         ]
                       },
                       {
@@ -7592,7 +7564,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Experience and practical details told to guests should be confirmed by staff before they are used externally. This section is not a booking or live-availability system."
+                          "Experience and practical details told to guests should be confirmed by staff before they are used externally."
                         ]
                       },
                       {
@@ -7648,7 +7620,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Menu and promotion facts should have a confirmed source before they go out. No promise of automatic review replies or sales results."
+                          "Menu and promotion facts should have a confirmed source before they go out."
                         ]
                       },
                       {
@@ -7823,7 +7795,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Planning, drafts and review should sit on the same job; a row on a calendar does not complete those decisions by itself."
+                          "Planning, drafts and review should sit on the same job."
                         ]
                       },
                       {
@@ -7994,7 +7966,7 @@
               {
                 "el": "p",
                 "c": [
-                  "不同行業與團隊面對的急切工作並不相同。FIMMICK 先幫您看清處境中的決定與風險，再以官方產品或已在站上的服務名稱指出可能相關的起點；AI 負責準備，決定權在您的團隊。開展前，我們會與您確認工作、所需資料及審閱步驟。"
+                  "不同行業與團隊面對的急切工作並不相同。FIMMICK 先幫您看清處境中的決定與風險，再指出可能相關的起點；AI 負責準備，決定權在您的團隊。開展前，我們會與您確認工作、所需資料及審閱步驟。"
                 ]
               }
             ]
@@ -8060,7 +8032,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "先說明您所處的情況，再指出可能相關的官方產品或已在站上的服務名稱。AI 準備待審閱的工作；是否採用由您的團隊決定。開展前，我們會與您確認工作與審閱步驟。"
+                          "先說明您所處的情況。AI 準備待審閱的工作；是否採用由您的團隊決定。開展前，我們會與您確認工作與審閱步驟。"
                         ]
                       }
                     ]
@@ -8355,7 +8327,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "中小企宜先決定要開始的那一項工作，而不是先選定一套尚未說明內容的組合。"
+                          "中小企宜先決定要開始的那一項工作。"
                         ]
                       },
                       {
@@ -8436,7 +8408,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "給公眾看的說明，不應被誤認是已經審閱的專業意見。公開說明與專業判斷由適當人員確認。"
+                          "給公眾看的說明，不應被誤認是已經審閱的專業意見。"
                         ]
                       },
                       {
@@ -8533,7 +8505,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "同一項活動裡的產品事實，應先經您的團隊確認，再決定是否發出。不承諾銷售增長。"
+                          "同一項活動裡的產品事實，應先經您的團隊確認，再決定是否發出。"
                         ]
                       },
                       {
@@ -8589,7 +8561,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "向旅客說明的體驗與實務細節，應先由職員確認，再對外使用。本段不是預訂或即時供應系統。"
+                          "向旅客說明的體驗與實務細節，應先由職員確認，再對外使用。"
                         ]
                       },
                       {
@@ -8645,7 +8617,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "菜單與推廣所用的產品事實，應先確認來源，再決定是否發出。不承諾自動回覆評論或銷售成果。"
+                          "菜單與推廣所用的產品事實，應先確認來源，再決定是否發出。"
                         ]
                       },
                       {
@@ -8820,7 +8792,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "規劃、草稿與審閱應連在同一條工作上；日曆上的一項紀錄並不會自動完成這些決定。"
+                          "規劃、草稿與審閱應連在同一條工作上。"
                         ]
                       },
                       {
@@ -8991,7 +8963,7 @@
               {
                 "el": "p",
                 "c": [
-                  "不同行业与团队面对的急切工作并不相同。FIMMICK 先帮您看清处境中的决定与风险，再以官方产品或已在站上的服务名称指出可能相关的起点；AI 负责准备，决定权在您的团队。开展前，我们会与您确认工作、所需资料及审阅步骤。"
+                  "不同行业与团队面对的急切工作并不相同。FIMMICK 先帮您看清处境中的决定与风险，再指出可能相关的起点；AI 负责准备，决定权在您的团队。开展前，我们会与您确认工作、所需资料及审阅步骤。"
                 ]
               }
             ]
@@ -9057,7 +9029,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "先说明您所处的情况，再指出可能相关的官方产品或已在站上的服务名称。AI 准备待审阅的工作；是否采用由您的团队决定。开展前，我们会与您确认工作与审阅步骤。"
+                          "先说明您所处的情况。AI 准备待审阅的工作；是否采用由您的团队决定。开展前，我们会与您确认工作与审阅步骤。"
                         ]
                       }
                     ]
@@ -9352,7 +9324,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "中小企业宜先决定要开始的那一项工作，而不是先选定一套尚未说明内容的组合。"
+                          "中小企业宜先决定要开始的那一项工作。"
                         ]
                       },
                       {
@@ -9433,7 +9405,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "给公众看的说明，不应被误认是已经审阅的专业意见。公开说明与专业判断由适当人员确认。"
+                          "给公众看的说明，不应被误认是已经审阅的专业意见。"
                         ]
                       },
                       {
@@ -9530,7 +9502,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "同一项活动里的产品事实，应先经您的团队确认，再决定是否发出。不承诺销售增长。"
+                          "同一项活动里的产品事实，应先经您的团队确认，再决定是否发出。"
                         ]
                       },
                       {
@@ -9586,7 +9558,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "向旅客说明的体验与实务细节，应先由职员确认，再对外使用。本段不是预订或即时供应系统。"
+                          "向旅客说明的体验与实务细节，应先由职员确认，再对外使用。"
                         ]
                       },
                       {
@@ -9642,7 +9614,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "菜单与推广所用的产品事实，应先确认来源，再决定是否发出。不承诺自动回复评论或销售成果。"
+                          "菜单与推广所用的产品事实，应先确认来源，再决定是否发出。"
                         ]
                       },
                       {
@@ -9817,7 +9789,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "规划、草稿与审阅应连在同一条工作上；日历上的一项纪录并不会自动完成这些决定。"
+                          "规划、草稿与审阅应连在同一条工作上。"
                         ]
                       },
                       {

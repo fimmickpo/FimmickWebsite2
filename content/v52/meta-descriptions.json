@@ -73,8 +73,8 @@
     "zh-hant": "若未有共同理解工作、限制及責任，AI 討論容易變成工具清單。管理層計劃可先從機構需要作出的決定開始。"
   },
   "services/business-intelligence": {
-    "en": "Agree what you are measuring and who owns the reading before anyone asks for another dashboard. This is not a classic BI product.",
-    "zh-hant": "在任何人要求另一個儀表板之前，先協定您量度甚麼、誰擁有解讀。這不是經典 BI 產品。「商業智慧」查詢往往假設一套儀表板。FIMMICK 不在此承諾經典 BI／儀表板產品。",
+    "en": "Agree what you are measuring and who owns the reading before anyone asks for another dashboard.",
+    "zh-hant": "在任何人要求另一個儀表板之前，先協定您量度甚麼、誰擁有解讀。",
     "zh-hans": "当各团队以不同方式计算同一项工作，报告便难以使用。起步时，先确认报告应解答的问题、各项指标的定义，以及由谁对结论负责。"
   },
   "services/content-creative": {
@@ -83,21 +83,21 @@
     "zh-hans": "当草稿、版本与简报各自回应不同问题，内容便难以统筹。起步时，先确认工作目的、必须依从的品牌及事实资料，以及团队将如何审阅产出。"
   },
   "services/crm-sales": {
-    "en": "Before any follow-up automation, name who drafts, who reviews, and who sends. CRM and sales-automation searches often jump to tooling before ownership.",
-    "zh-hant": "任何跟進自動化之前，先點名誰起草、誰審核、誰發送。CRM 與銷售自動化搜尋，往往未定擁有人就先談工具。本頁堅持相反次序：先定責任。"
+    "en": "Before any follow-up automation, name who drafts, who reviews, and who sends.",
+    "zh-hant": "任何跟進自動化之前，先點名誰起草、誰審核、誰發送。"
   },
   "services/customer-experience": {
-    "zh-hant": "此處的客戶體驗工作，指清晰的回答路徑與點名的下一步——不是 CX 平台產品。客戶體驗搜尋往往期望一個平台。FIMMICK 不在本頁出售 CX 平台產品。",
+    "zh-hant": "此處的客戶體驗工作，指清晰的回答路徑與點名的下一步——不是 CX 平台產品。",
     "zh-hans": "当例行问题与复杂个案走同一条路径，服务工作便难以处理。起步时，先确认哪些问题可按已确认资料作答、查询应如何分流，以及何时必须交由专人处理。",
     "en": "CX work here means a clear answer path and a named next step — not a CX platform product."
   },
   "services/data-hub": {
     "en": "Integration work starts with provenance and permission — not a new Data Hub product.",
-    "zh-hant": "整合工作由出處與權限開始——不是新的 Data Hub 產品。搜尋中的「數據中樞」用語，往往暗示平台產品。",
+    "zh-hant": "整合工作由出處與權限開始——不是新的 Data Hub 產品。",
     "zh-hans": "当同一记录存放于多处，或用途及权限并不清楚，接驳后的工作便会承接下来的问题。起步时，先确认来源是什么、由谁负责，以及获准的用途。"
   },
   "services/digital-experience": {
-    "zh-hant": "每個公開頁在談裝飾之前，先要有工作。上線決定權留在您的團隊。搜尋中的數碼體驗用語，往往把 UX 打磨與網站營運混在一起。",
+    "zh-hant": "每個公開頁在談裝飾之前，先要有工作。上線決定權留在您的團隊。",
     "zh-hans": "当页面、推广活动与下一步各自表述不同，网站便难以使用。起步时，先确认每个页面的目的、访客应能完成的任务，以及内容如何结构化，让团队可持续更新。",
     "en": "Every public page needs a job before it needs decoration. Go-live stays with your team."
   },
@@ -111,21 +111,21 @@
     "zh-hans": "当产品页资料不全，又难以判断访客在哪一步难以完成，网店便难以改善。起步时，先确认产品目录须说明的内容、旅程应如何运作，以及团队将如何检视结果。"
   },
   "services/koc-community": {
-    "en": "Agency-shaped KOL and influencer searches still need a brand-side programme path.",
-    "zh-hant": "以 KOL／網紅代理形態到達的搜尋，仍需要品牌側計劃路徑。協定計劃簡報、品牌擁有的候選名單準則，以及審核把關（簡報批准、草稿審核、合規檢查）。",
+    "en": "Agree the programme brief, the shortlist criteria your brand owns, and the review gates (brief approval, draft review, compliance check).",
+    "zh-hant": "協定計劃簡報、品牌擁有的候選名單準則，以及審核把關（簡報批准、草稿審核、合規檢查）。",
     "zh-hans": "当简报不清楚、名单又难以比较，创作者计划便难以推行。起步时，先确认工作目的、简报必须包含的内容，以及团队将如何审阅名单及内容。"
   },
   "services/marketing-automation": {
     "en": "Automation fails when only the message is designed. Name the conditions, owners, and stop rules first.",
-    "zh-hant": "只設計訊息的自動化容易失敗。請先點名條件、擁有人與停止規則。「市場推廣自動化」搜尋用語，往往期待一個命名產品與自動發送。本頁兩者皆拒絕。"
+    "zh-hant": "只設計訊息的自動化容易失敗。請先點名條件、擁有人與停止規則。"
   },
   "services/seo-aeo": {
     "en": "Teams who search for SEO or AEO agencies in Hong Kong often need to agree which search work matters now: classic SEO reporting, or readiness for AI-search evaluation.",
     "zh-hant": "在香港搜尋 SEO 或 AEO 代理的團隊，往往需要先同意：現在重要的是經典 SEO 報告，還是 AI 搜尋評估的就緒。"
   },
   "services/social-listening": {
-    "en": "Insight means evidence you can show beside the reading — not auto-reply, not exact SOV%, not real-time alert theatre, and not private-message access.",
-    "zh-hant": "洞察指您可與解讀並排展示的證據——不是自動回覆、不是精確 SOV%、不是即時警示表演，亦不是私人訊息存取。",
+    "en": "Insight means evidence you can show beside the reading — not auto-reply, not exact SOV%, and not private-message access.",
+    "zh-hant": "洞察指您可與解讀並排展示的證據——不是自動回覆、不是精確 SOV%，亦不是私人訊息存取。",
     "zh-hans": "当摘要没有附上依据，公开讨论便难以使用。起步时，先确认要观察的题目及来源、适用的权限，以及团队将如何阅读解读。"
   },
   "services/whatsapp-automation": {
@@ -135,7 +135,7 @@
   },
   "services/workflow-automation": {
     "en": "Happy-path diagrams are not enough. Name the exceptions, the authorised sign-off, and what AI may prepare.",
-    "zh-hant": "只有順路徑圖不足夠。請點名例外、獲授權簽署，以及 AI 可準備甚麼。工作流自動化搜尋常展示直線步驟圖。AI 負責準備；獲授權人員簽署。",
+    "zh-hant": "只有順路徑圖不足夠。請點名例外、獲授權簽署，以及 AI 可準備甚麼。AI 負責準備；獲授權人員簽署。",
     "zh-hans": "若只说明惯常步骤、却未说明例外，流程便难以改善。起步时，先确认现行步骤、何处必须由人决定，以及例外将如何被看见及处理。"
   },
   "services": {
