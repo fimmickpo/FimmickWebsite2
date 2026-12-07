@@ -177,3 +177,5 @@ form[data-lead-form] .chk input { width: 20px; height: 20px; margin-top: 2px; fl
 .service-landing-faq { max-width: 860px; }
 .service-landing-faq > h2 { margin-bottom: 20px; }
 .page-hero .io-card--out .dot-list, .page-hero .io-card--out .service-landing-ol { font-size: var(--fs-small, 0.94rem); }
+/* A long call-to-action label ("Book a 20-minute consultation") wraps on narrow phones instead of widening the page. */
+@media (max-width: 420px) { .legacy-main .btn-row .btn { max-width: 100%; white-space: normal; text-align: center; } }
