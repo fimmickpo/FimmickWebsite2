@@ -5,6 +5,7 @@ import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { v52Catalog, v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
 import { treeFaqItems } from "@/lib/v52/pages/tree";
+import { isSolutionLanding } from "@/lib/v52/pages/solutions";
 import { isServiceLanding, serviceDetail, serviceFaqItems } from "@/lib/v52/pages/services";
 import { faqJsonLdFromItems, serviceJsonLd, softwareApplicationJsonLd, webPageJsonLd } from "@/lib/v52/structured-data";
 import { hasV52ShareImage } from "@/lib/og-v52";
@@ -62,7 +63,7 @@ export function hubChildren(locale: Locale, id: string) {
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
   const doc = v52Doc(locale, id);
   // The service landing hero draws a visible trail that emits its own BreadcrumbList.
-  const crumbs = isServiceLanding(id, locale) ? null : v52Crumbs(locale, id, doc.title);
+  const crumbs = isServiceLanding(id, locale) || isSolutionLanding(id, locale) ? null : v52Crumbs(locale, id, doc.title);
   const tree = v52RenderedTree(id, locale);
   const meta = v52MetaDoc(locale, id);
   const service = serviceJsonLd(locale, id, v52Route(id), meta.title, meta.description);

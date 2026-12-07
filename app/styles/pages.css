@@ -179,3 +179,11 @@ form[data-lead-form] .chk input { width: 20px; height: 20px; margin-top: 2px; fl
 .page-hero .io-card--out .dot-list, .page-hero .io-card--out .service-landing-ol { font-size: var(--fs-small, 0.94rem); }
 /* A long call-to-action label ("Book a 20-minute consultation") wraps on narrow phones instead of widening the page. */
 @media (max-width: 420px) { .legacy-main .btn-row .btn { max-width: 100%; white-space: normal; text-align: center; } }
+
+/* Solution landing (components/v52/pages/SolutionLanding.tsx). */
+.solution-landing-art { display: block; width: 100%; height: auto; border-radius: var(--radius-l); background: var(--surface, #f4f4f2); }
+.solution-landing-why { align-items: stretch; }
+.solution-landing-why .solution-landing-h { font-size: 1.05rem; margin-bottom: 14px; }
+.solution-landing-why .io-card p + p { margin-top: 10px; }
+.solution-landing-steps { margin-bottom: 32px; }
+.cta-band .note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

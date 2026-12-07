@@ -11,6 +11,7 @@ import { homeDetail } from "@/lib/v52/pages/home";
 import type { TreeNode } from "@/lib/v52/pages/tree";
 import { ServiceDetail } from "@/components/v52/pages/ServiceDetail";
 import { ServiceLanding } from "@/components/v52/pages/ServiceLanding";
+import { SolutionLanding } from "@/components/v52/pages/SolutionLanding";
 import { CaseDetail } from "@/components/v52/pages/CaseDetail";
 import { ProductDetail } from "@/components/v52/pages/ProductDetail";
 import { THUMB_PRODUCTS, ProductThumb } from "@/components/v52/demos/ProductDemo";
@@ -77,6 +78,8 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
     return <div><ContentTree content={indexed} locale={locale} slots={{ [SECTION_INDEX_SLOT]: <SectionIndex entries={entries} locale={locale} /> }} /></div>;
   }
   const solution = solutionDetail(id, from);
+  // A solution page with its own copy uses the industry-page layout (components/v52/pages/SolutionLanding.tsx).
+  if (solution && from === locale) return <SolutionLanding id={id} tree={solution} locale={locale} />;
   if (solution) {
     // Before the closing call to action: the products the site already connects to this solution
     // (lib/v52/related-links.ts). The typed content is unchanged.
