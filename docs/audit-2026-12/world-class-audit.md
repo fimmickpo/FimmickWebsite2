@@ -48,15 +48,18 @@ working markers.
    problem, industries the output, ecosystem pages the "why". An explicit `seoDescription` is never
    touched, and `fitDescription` still keeps whole sentences within 155 characters. The page's WebPage
    JSON-LD uses the same text.
-4. **Language links.** A Knowledge Hub list page the other locale does not have links to that locale's hub
+4. **Data-deletion closing line.** "The Privacy Policy explains … which points remain unconfirmed" was left
+   from the draft; the policy now confirms each point. In all three languages it now names what the policy
+   covers: what FIMMICK receives from Meta, how it is used, where it is stored and how long it is kept
+   (sections 7.1–7.5).
+5. **Language links.** A Knowledge Hub list page the other locale does not have links to that locale's hub
    (server `lib/locale-switch-targets.ts`, client `ChromeBehavior.tsx`, and the post-build stamp
    `scripts/v52/locale-html-artifacts.mjs`, which the CP1 nav gate shares), so no header link answers 308.
 
 ## Left for an owner decision (not done: needs approved copy, assets or a policy call)
 
-- **Legal review of the zh-Hant translation** (and the zh-Hans conversion) of the privacy and data-deletion policies, and of one
-  English line both pages share: the data-deletion page says the Privacy Policy explains "which points remain
-  unconfirmed", though the policy now confirms each point. The Traditional line mirrors the English.
+- **Legal review of the zh-Hant translation** (and the zh-Hans conversion) of the privacy and data-deletion
+  policies, and of the reworded closing line of the data-deletion page (below).
 - **`/case-studies/*` in `llms.txt`.** The 21 case-study pages are in the sitemap but not in `llms.txt`;
   `tests/unit/t979u.test.ts` bans the string `/case-studies` from that file (it was the old hub slug, now
   `/cases`). Listing the individual pages would help AI answers; it needs that rule narrowed.
