@@ -701,3 +701,19 @@ img.motion-fallback{display:none}
 :is(.v52-page) .related-grid li::before{content:none}
 :is(.v52-page) .related-grid a{font-size:16px;line-height:1.5;color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-underline-offset:3px}
 :is(.v52-page) .related-grid a:hover{text-decoration-thickness:2px}
+/* 7 Dec 2026: /seminars lists the three most recent past events under the workshop hero
+   (components/v52/pages/SeminarPastEvents.tsx). Each card is one link; the title link covers the card. */
+.v52-page .seminar-past{background:var(--c-surface)}
+.v52-page .seminar-past-count{font-size:.55em;font-weight:400;color:var(--c-muted);vertical-align:middle}
+@media (min-width:1024px){.v52-page .seminar-past-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.v52-page .seminar-past .pcard{position:relative}
+.v52-page .seminar-past .pcard .seminar-past-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:none;margin:0;font-size:13px;line-height:20px;font-weight:700;color:var(--c-muted)}
+.v52-page .seminar-past-meta .tag{background:var(--c-green-50)}
+.v52-page .seminar-past .pcard h3{margin:0;font-size:19px;line-height:26px}
+.v52-page .seminar-past .card-title{color:var(--c-title);text-decoration:none}
+.v52-page .seminar-past .card-title::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.v52-page .seminar-past .card-title:focus-visible{outline:none}
+.v52-page .seminar-past .pcard:focus-within{outline:3px solid var(--c-magenta-700);outline-offset:2px}
+.v52-page .seminar-past-note{font-size:16px;line-height:26px;font-weight:300;color:var(--c-text);margin:0}
+.v52-page .seminar-past-more{margin:var(--s-5) 0 0;font-size:16px;font-weight:700}
+.v52-page .seminar-past-more a{color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-decoration-thickness:2px;text-underline-offset:4px}

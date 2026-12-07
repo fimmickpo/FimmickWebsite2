@@ -120,7 +120,7 @@ export function ResourceBrowser({ base, dataUrl, initial, formats, topics, label
         {filtered && all ? <a href={base} onClick={go(base)}>{labels.clear}</a> : null}
       </div>
       {result.rows.length ? (
-        <div className="related-grid" aria-busy={busy || undefined}>
+        <div className="related-grid listing-grid" aria-busy={busy || undefined}>
           {result.rows.map((item) => {
             const fmt = formats.find((f) => f.id === item.format)!;
             return (

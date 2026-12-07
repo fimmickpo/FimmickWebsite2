@@ -33,7 +33,7 @@ export function ArticleList({ locale, shellLocale, page, basePath }: { locale: L
           {list.length} {en ? "articles" : hans ? zh("篇文章", locale) : zh("篇文章", locale)} · {en ? "Page" : zh("頁", locale)} {current} / {pages}
         </span>
       </div>
-      <div className="related-grid">
+      <div className="related-grid listing-grid">
         {items.map((a) => {
           const { meta, own } = articleListing(a, locale);
           const lang = langFor(meta.contentLanguage, locale);
