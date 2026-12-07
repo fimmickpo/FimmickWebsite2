@@ -10,6 +10,7 @@ import { formPageDetail } from "@/lib/v52/pages/forms";
 import { homeDetail } from "@/lib/v52/pages/home";
 import type { TreeNode } from "@/lib/v52/pages/tree";
 import { ServiceDetail } from "@/components/v52/pages/ServiceDetail";
+import { ServiceLanding } from "@/components/v52/pages/ServiceLanding";
 import { CaseDetail } from "@/components/v52/pages/CaseDetail";
 import { ProductDetail } from "@/components/v52/pages/ProductDetail";
 import { THUMB_PRODUCTS, ProductThumb } from "@/components/v52/demos/ProductDemo";
@@ -59,6 +60,8 @@ const productPreviews = () => Object.fromEntries(THUMB_PRODUCTS.map((slug) => [`
 
 function V52Body({ id, content: from, locale }: { id: string; content: Locale; locale: Locale }) {
   const service = serviceDetail(id, from);
+  // A service page with its own copy uses the industry-page layout; the zh-Hans English fallback stays verbatim.
+  if (service && from === locale) return <ServiceLanding id={id} content={service} locale={locale} />;
   if (service) return <div><ServiceDetail id={id} content={service} locale={locale} /></div>;
   const caseStudy = caseDetail(id, from);
   if (caseStudy) return <div><CaseDetail content={caseStudy} locale={locale} /></div>;
