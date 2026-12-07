@@ -3129,6 +3129,415 @@
                         "c": [
                           "AI prepares the work, your people decide."
                         ]
+                      },
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/contact",
+                            "c": [
+                              "Contact"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "mailto:business@fimmick.com",
+                                "c": [
+                                  "business@fimmick.com"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "tel:+85236225388",
+                                "c": [
+                                  "+852 3622 5388"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/about#group",
+                            "c": [
+                              "Group"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "fgroup",
+                            "c": [
+                              "FIMMICK CRM · Adfocate and KOCmax · 50 Add Oil · Eldage"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/products",
+                            "c": [
+                              "Products"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/geo",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "GEO / AI SEO"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/ai-website",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Website / AI eCommerce Site"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/content-studio",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Content Studio"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/content-calendar",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Content Calendar"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/ai-creator-studio",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Creator Studio"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/ad-copilot",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Ad Copilot"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/social-listening",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Social Listening / Insight Discovery"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/crm-ops",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI CRM"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/ai-ops",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Ops"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/aip",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "FIMMICK AI Platform"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/ai-gtm-os",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI GTM OS"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/products/ai-sme-solution",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI SME Solution"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/solutions",
+                            "c": [
+                              "Solutions"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/solutions/market-intelligence",
+                                "c": [
+                                  "Market Intelligence & AI Search Readiness"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/solutions/content-production",
+                                "c": [
+                                  "Content & Creative Production"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/solutions/customer-engagement",
+                                "c": [
+                                  "Customer Engagement & Follow-up"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/solutions/website-operations",
+                                "c": [
+                                  "Website & Operations"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/solutions/property",
+                                "c": [
+                                  "Property"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/solutions/management",
+                                "c": [
+                                  "Management teams"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/industries",
+                                "c": [
+                                  "Industries"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   },
@@ -3157,7 +3566,7 @@
                                 "el": "a",
                                 "href": "/en/services/digitalmarketing",
                                 "c": [
-                                  "01 Digital Marketing"
+                                  "Digital Marketing"
                                 ]
                               }
                             ]
@@ -3169,7 +3578,7 @@
                                 "el": "a",
                                 "href": "/en/services/seo-aeo",
                                 "c": [
-                                  "02 SEO, GEO & AEO"
+                                  "SEO, GEO & AEO"
                                 ]
                               }
                             ]
@@ -3181,7 +3590,7 @@
                                 "el": "a",
                                 "href": "/en/services/crm-sales",
                                 "c": [
-                                  "03 CRM & Sales Automation"
+                                  "CRM & Sales Automation"
                                 ]
                               }
                             ]
@@ -3193,7 +3602,7 @@
                                 "el": "a",
                                 "href": "/en/services/marketing-automation",
                                 "c": [
-                                  "04 Marketing Automation"
+                                  "Marketing Automation"
                                 ]
                               }
                             ]
@@ -3205,7 +3614,89 @@
                                 "el": "a",
                                 "href": "/en/ai-transformation",
                                 "c": [
-                                  "05 AI Transformation"
+                                  "AI Transformation"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/en/resources",
+                            "c": [
+                              "Resources"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/insights",
+                                "c": [
+                                  "Insights"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/knowledge-hub",
+                                "c": [
+                                  "Knowledge Hub"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/cases",
+                                "c": [
+                                  "Cases"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/seminars",
+                                "c": [
+                                  "Seminars"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/en/events",
+                                "c": [
+                                  "Events"
                                 ]
                               }
                             ]
@@ -3285,77 +3776,9 @@
                             "c": [
                               {
                                 "el": "a",
-                                "href": "/en/cases#case-policy",
+                                "href": "/en/fimmick-ecosystem",
                                 "c": [
-                                  "Case policy"
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/en/about#group",
-                            "c": [
-                              "Group"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "ul",
-                        "c": [
-                          {
-                            "el": "li",
-                            "c": [
-                              {
-                                "el": "span",
-                                "cls": "fgroup",
-                                "c": [
-                                  "FIMMICK CRM · Adfocate and KOCmax · 50 Add Oil · Eldage"
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/en/contact",
-                            "c": [
-                              "Contact"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "ul",
-                        "c": [
-                          {
-                            "el": "li",
-                            "c": [
-                              {
-                                "el": "a",
-                                "href": "mailto:business@fimmick.com",
-                                "c": [
-                                  "business@fimmick.com"
+                                  "FIMMICK Ecosystem"
                                 ]
                               }
                             ]
@@ -3365,41 +3788,23 @@
                             "c": [
                               {
                                 "el": "a",
-                                "href": "tel:+85236225388",
+                                "href": "/en/partners",
                                 "c": [
-                                  "+852 3622 5388"
+                                  "Partners"
                                 ]
                               }
                             ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "footer-entry-links",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
+                          },
                           {
-                            "el": "a",
-                            "href": "/en/seminars",
+                            "el": "li",
                             "c": [
-                              "Seminars"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "h2",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/en/partners",
-                            "c": [
-                              "Partners"
+                              {
+                                "el": "a",
+                                "href": "/en/cases#case-policy",
+                                "c": [
+                                  "Case policy"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -6710,6 +7115,415 @@
                         "c": [
                           "AI 負責準備，決定權在您的團隊。"
                         ]
+                      },
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/contact",
+                            "c": [
+                              "聯絡我們"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "mailto:business@fimmick.com",
+                                "c": [
+                                  "business@fimmick.com"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "tel:+85236225388",
+                                "c": [
+                                  "+852 3622 5388"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/about#group",
+                            "c": [
+                              "集團"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "fgroup",
+                            "c": [
+                              "FIMMICK CRM · Adfocate 及 KOCmax · 50 Add Oil（50+友）· Eldage（傳耆）"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/products",
+                            "c": [
+                              "產品"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/geo",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "GEO / AI SEO"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/ai-website",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Website / AI eCommerce Site"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/content-studio",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Content Studio"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/content-calendar",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Content Calendar"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/ai-creator-studio",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Creator Studio"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/ad-copilot",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Ad Copilot"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/social-listening",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Social Listening / Insight Discovery"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/crm-ops",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI CRM"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/ai-ops",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Ops"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/aip",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "FIMMICK AI Platform"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/ai-gtm-os",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI GTM OS"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/products/ai-sme-solution",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI SME Solution"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/solutions",
+                            "c": [
+                              "方案"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/solutions/market-intelligence",
+                                "c": [
+                                  "市場洞察與 AI 搜尋就緒"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/solutions/content-production",
+                                "c": [
+                                  "內容創作與品牌素材"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/solutions/customer-engagement",
+                                "c": [
+                                  "客戶互動與商機跟進"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/solutions/website-operations",
+                                "c": [
+                                  "網站與日常營運"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/solutions/property",
+                                "c": [
+                                  "地產"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/solutions/management",
+                                "c": [
+                                  "管理層團隊"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/industries",
+                                "c": [
+                                  "行業應用"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   },
@@ -6742,7 +7556,7 @@
                                     "el": "span",
                                     "lang": "en",
                                     "c": [
-                                      "01 Digital Marketing"
+                                      "Digital Marketing"
                                     ]
                                   }
                                 ]
@@ -6760,7 +7574,7 @@
                                     "el": "span",
                                     "lang": "en",
                                     "c": [
-                                      "02 SEO, GEO & AEO"
+                                      "SEO, GEO & AEO"
                                     ]
                                   }
                                 ]
@@ -6778,7 +7592,7 @@
                                     "el": "span",
                                     "lang": "en",
                                     "c": [
-                                      "03 CRM & Sales Automation"
+                                      "CRM & Sales Automation"
                                     ]
                                   }
                                 ]
@@ -6796,7 +7610,7 @@
                                     "el": "span",
                                     "lang": "en",
                                     "c": [
-                                      "04 Marketing Automation"
+                                      "Marketing Automation"
                                     ]
                                   }
                                 ]
@@ -6814,9 +7628,91 @@
                                     "el": "span",
                                     "lang": "en",
                                     "c": [
-                                      "05 AI Transformation"
+                                      "AI Transformation"
                                     ]
                                   }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hant/resources",
+                            "c": [
+                              "資源"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/insights",
+                                "c": [
+                                  "洞察"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/knowledge-hub",
+                                "c": [
+                                  "知識庫"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/cases",
+                                "c": [
+                                  "案例"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/seminars",
+                                "c": [
+                                  "講座"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/events",
+                                "c": [
+                                  "活動"
                                 ]
                               }
                             ]
@@ -6896,77 +7792,9 @@
                             "c": [
                               {
                                 "el": "a",
-                                "href": "/zh-hant/cases#case-policy",
+                                "href": "/zh-hant/fimmick-ecosystem",
                                 "c": [
-                                  "案例原則"
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hant/about#group",
-                            "c": [
-                              "集團"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "ul",
-                        "c": [
-                          {
-                            "el": "li",
-                            "c": [
-                              {
-                                "el": "span",
-                                "cls": "fgroup",
-                                "c": [
-                                  "FIMMICK CRM · Adfocate 及 KOCmax · 50 Add Oil（50+友）· Eldage（傳耆）"
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hant/contact",
-                            "c": [
-                              "聯絡我們"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "ul",
-                        "c": [
-                          {
-                            "el": "li",
-                            "c": [
-                              {
-                                "el": "a",
-                                "href": "mailto:business@fimmick.com",
-                                "c": [
-                                  "business@fimmick.com"
+                                  "FIMMICK 生態系統"
                                 ]
                               }
                             ]
@@ -6976,41 +7804,23 @@
                             "c": [
                               {
                                 "el": "a",
-                                "href": "tel:+85236225388",
+                                "href": "/zh-hant/partners",
                                 "c": [
-                                  "+852 3622 5388"
+                                  "合作夥伴"
                                 ]
                               }
                             ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "footer-entry-links",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
+                          },
                           {
-                            "el": "a",
-                            "href": "/zh-hant/seminars",
+                            "el": "li",
                             "c": [
-                              "講座"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "h2",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hant/partners",
-                            "c": [
-                              "合作夥伴"
+                              {
+                                "el": "a",
+                                "href": "/zh-hant/cases#case-policy",
+                                "c": [
+                                  "案例原則"
+                                ]
+                              }
                             ]
                           }
                         ]
@@ -10321,6 +11131,415 @@
                         "c": [
                           "AI 负责准备，决定权在您的团队。"
                         ]
+                      },
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/contact",
+                            "c": [
+                              "联系我们"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "mailto:business@fimmick.com",
+                                "c": [
+                                  "business@fimmick.com"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "tel:+85236225388",
+                                "c": [
+                                  "+852 3622 5388"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/about#group",
+                            "c": [
+                              "集团"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "p",
+                        "c": [
+                          {
+                            "el": "span",
+                            "cls": "fgroup",
+                            "c": [
+                              "FIMMICK CRM · Adfocate 及 KOCmax · 50 Add Oil · Eldage"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/products",
+                            "c": [
+                              "产品"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/geo",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "GEO / AI SEO"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/ai-website",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Website / AI eCommerce Site"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/content-studio",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Content Studio"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/content-calendar",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Content Calendar"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/ai-creator-studio",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Creator Studio"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/ad-copilot",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Ad Copilot"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/social-listening",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Social Listening / Insight Discovery"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/crm-ops",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI CRM"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/ai-ops",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI Ops"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/aip",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "FIMMICK AI Platform"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/ai-gtm-os",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI GTM OS"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/products/ai-sme-solution",
+                                "c": [
+                                  {
+                                    "el": "span",
+                                    "lang": "en",
+                                    "c": [
+                                      "AI SME Solution"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/solutions",
+                            "c": [
+                              "方案"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/solutions/market-intelligence",
+                                "c": [
+                                  "市场洞察与 AI 搜索就绪"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/solutions/content-production",
+                                "c": [
+                                  "内容创作与品牌素材"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/solutions/customer-engagement",
+                                "c": [
+                                  "客户互动与商机跟进"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/solutions/website-operations",
+                                "c": [
+                                  "网站与日常营运"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/solutions/property",
+                                "c": [
+                                  "地产"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/solutions/management",
+                                "c": [
+                                  "管理层团队"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/industries",
+                                "c": [
+                                  "行业应用"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   },
@@ -10353,7 +11572,7 @@
                                     "el": "span",
                                     "lang": "en",
                                     "c": [
-                                      "01 Digital Marketing"
+                                      "Digital Marketing"
                                     ]
                                   }
                                 ]
@@ -10371,7 +11590,7 @@
                                     "el": "span",
                                     "lang": "en",
                                     "c": [
-                                      "02 SEO, GEO & AEO"
+                                      "SEO, GEO & AEO"
                                     ]
                                   }
                                 ]
@@ -10389,7 +11608,7 @@
                                     "el": "span",
                                     "lang": "en",
                                     "c": [
-                                      "03 CRM & Sales Automation"
+                                      "CRM & Sales Automation"
                                     ]
                                   }
                                 ]
@@ -10407,7 +11626,7 @@
                                     "el": "span",
                                     "lang": "en",
                                     "c": [
-                                      "04 Marketing Automation"
+                                      "Marketing Automation"
                                     ]
                                   }
                                 ]
@@ -10425,9 +11644,91 @@
                                     "el": "span",
                                     "lang": "en",
                                     "c": [
-                                      "05 AI Transformation"
+                                      "AI Transformation"
                                     ]
                                   }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "c": [
+                      {
+                        "el": "h2",
+                        "c": [
+                          {
+                            "el": "a",
+                            "href": "/zh-hans/resources",
+                            "c": [
+                              "资源"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "el": "ul",
+                        "c": [
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/insights",
+                                "c": [
+                                  "洞察"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/knowledge-hub",
+                                "c": [
+                                  "知识库"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/cases",
+                                "c": [
+                                  "案例"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/seminars",
+                                "c": [
+                                  "讲座"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "el": "li",
+                            "c": [
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/events",
+                                "c": [
+                                  "活动"
                                 ]
                               }
                             ]
@@ -10507,77 +11808,9 @@
                             "c": [
                               {
                                 "el": "a",
-                                "href": "/zh-hans/cases#case-policy",
+                                "href": "/zh-hans/fimmick-ecosystem",
                                 "c": [
-                                  "案例原则"
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hans/about#group",
-                            "c": [
-                              "集团"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "ul",
-                        "c": [
-                          {
-                            "el": "li",
-                            "c": [
-                              {
-                                "el": "span",
-                                "cls": "fgroup",
-                                "c": [
-                                  "FIMMICK CRM · Adfocate 及 KOCmax · 50 Add Oil · Eldage"
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hans/contact",
-                            "c": [
-                              "联系我们"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "ul",
-                        "c": [
-                          {
-                            "el": "li",
-                            "c": [
-                              {
-                                "el": "a",
-                                "href": "mailto:business@fimmick.com",
-                                "c": [
-                                  "business@fimmick.com"
+                                  "FIMMICK 生态系统"
                                 ]
                               }
                             ]
@@ -10587,41 +11820,23 @@
                             "c": [
                               {
                                 "el": "a",
-                                "href": "tel:+85236225388",
+                                "href": "/zh-hans/partners",
                                 "c": [
-                                  "+852 3622 5388"
+                                  "合作伙伴"
                                 ]
                               }
                             ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "el": "div",
-                    "cls": "footer-entry-links",
-                    "c": [
-                      {
-                        "el": "h2",
-                        "c": [
+                          },
                           {
-                            "el": "a",
-                            "href": "/zh-hans/seminars",
+                            "el": "li",
                             "c": [
-                              "讲座"
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "el": "h2",
-                        "c": [
-                          {
-                            "el": "a",
-                            "href": "/zh-hans/partners",
-                            "c": [
-                              "合作伙伴"
+                              {
+                                "el": "a",
+                                "href": "/zh-hans/cases#case-policy",
+                                "c": [
+                                  "案例原则"
+                                ]
+                              }
                             ]
                           }
                         ]

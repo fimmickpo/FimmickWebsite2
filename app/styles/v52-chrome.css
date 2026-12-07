@@ -121,11 +121,6 @@
 :is(.v52-page, .v52-chrome) .footer-bottom .copy{margin-left:auto}
 @media (min-width:1024px){:is(.v52-page, .v52-chrome) .footer-grid{grid-template-columns:1.6fr repeat(4,1fr)}:is(.v52-page, .v52-chrome) .footer-brand{grid-column:auto}}
 @media (max-width:1023px){:is(.v52-page, .v52-chrome) .site-footer{padding-bottom:calc(var(--s-6) + 110px)}}
-/* v4.1: 390 service list — 8px block gap so wrapped 03/04 don't read as one item; hanging indent after the number (2.6ch). Sticky bar is 119px vs 142px pad (© clear by ~23px); pad unchanged. */
-@media (max-width:1023px){
-  :is(.v52-page, .v52-chrome) .footer-grid > div:nth-child(2) ul li{margin-block:8px}
-  :is(.v52-page, .v52-chrome) .footer-grid > div:nth-child(2) ul li a{display:block;padding-left:2.6ch;text-indent:-2.6ch}
-}
 :is(.v52-page, .v52-chrome) .mm-group.is-collapsed .mm-sub{display:none}
 :is(.v52-page, .v52-chrome) .mm-group.is-collapsed .mm-row .chev{transform:rotate(45deg) translateY(-3px)}
 :is(.v52-page, .v52-chrome) .dd-txt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -135,7 +130,6 @@
   :is(.v52-page, .v52-chrome) .header-inner{gap:16px}
   :is(.v52-page, .v52-chrome) .logo,:is(.v52-page, .v52-chrome) .header-cta,:is(.v52-page, .v52-chrome) .lang{flex-shrink:0}
   :is(.v52-page, .v52-chrome) .nav-desktop{margin-left:0}
-  :is(.v52-page, .v52-chrome) .footer-grid{grid-template-columns:minmax(190px,1.3fr) repeat(4,minmax(0,1fr)) minmax(104px,.7fr);gap:24px}
 }
 @media (min-width:1024px) and (max-width:1199px){
   :is(.v52-page, .v52-chrome) .header-inner{gap:10px}
@@ -217,3 +211,14 @@ html[data-scroll] .v52-chrome > .site-header{transform:none !important}
  :is(.v52-page, .v52-chrome) :is(.dd-solutions,.dd-resources,.dd-about) .dd-link{padding:8px 12px;min-height:40px}
  :is(.v52-page, .v52-chrome) .dd-foot{display:flex;flex-wrap:wrap;gap:6px 24px}
 }
+
+/* 7 Dec 2026 footer (content/v52/pages/chrome.json): the brand block with contact and group, then the same
+   five sections as the header menu. Five link columns beside the brand from 1200px; the brand takes its own
+   row below that (1024-1199 keeps its five-column rule above). Long names wrap with a small gap between items. */
+:is(.v52-page, .v52-chrome) .footer-brand h2{margin-top:var(--s-5)}
+:is(.v52-page, .v52-chrome) .footer-brand ul + h2{margin-top:var(--s-4)}
+:is(.v52-page, .v52-chrome) .footer-brand .fgroup{display:block;max-width:300px;font-size:14px;line-height:22px}
+:is(.v52-page, .v52-chrome) .site-footer li + li{margin-top:2px}
+@media (min-width:1024px){:is(.v52-page, .v52-chrome) .site-footer li a{line-height:20px;padding-block:6px;min-height:32px}}
+@media (min-width:700px) and (max-width:1023px){:is(.v52-page, .v52-chrome) .footer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1200px){:is(.v52-page, .v52-chrome) .footer-grid{grid-template-columns:minmax(220px,1.35fr) repeat(5,minmax(0,1fr));gap:28px}}

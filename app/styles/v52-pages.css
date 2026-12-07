@@ -680,7 +680,18 @@ img.motion-fallback{display:none}
 .v52-solutions .seg-grid>.pcard{border:2px solid var(--c-green);min-width:0}
 .v52-solutions .seg-grid>.pcard h3{margin:0}
 .v52-solutions .seg-grid>.pcard>p:not(.svc-gen){margin:0}
-@media (min-width:1024px){.v52-solutions .seg-grid>.pcard{grid-row:span 2}}
+/* 7 Dec 2026: the featured page in each group (Property, Management teams) takes the first row with its
+   emblem beside the copy; the other cards share the rows below and the last row stretches, so no card is
+   left on its own under an empty gap. */
+@media (min-width:1024px){
+  .v52-solutions .seg-grid{display:flex;flex-wrap:wrap}
+  .v52-solutions .seg-grid>*{flex:1 1 260px}
+  .v52-solutions .seg-grid>.pcard{flex-basis:100%;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);column-gap:var(--s-6);row-gap:var(--s-3);align-items:start}
+  .v52-solutions .seg-grid>.pcard>img{grid-row:1/span 2;margin:0}
+  .v52-solutions .seg-grid>.pcard>:is(h3,p:not(.svc-gen)){grid-column:2}
+  .v52-solutions .seg-grid>.pcard>.svc-gen{grid-column:3;grid-row:1/span 2;align-self:end;margin:0}
+}
+.v52-solutions .scan-h1+p{margin-top:var(--s-5);font-size:18px;line-height:30px;max-width:760px}
 /* Related links on service and solution pages (components/v52/pages/RelatedLinks.tsx). */
 :is(.v52-page) .related-grid{display:grid;gap:var(--s-6);margin-top:var(--s-4)}
 @media (min-width:768px){:is(.v52-page) .related-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
