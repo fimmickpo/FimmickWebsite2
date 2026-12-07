@@ -170,6 +170,7 @@ for (const { id, count, far, mid } of INDEXED) test(`${id} lists its sections be
 // older text in content/legal.ts (terms had 9 sections against 10; privacy had no section 7).
 // 6 Dec 2026: terms and cookies show the current zh-Hant policy converted to Simplified (lib/hans), with
 // the same sections as English; privacy stays English until its zh-Hant text is brought up to date.
+// 8 Dec 2026: the zh-Hant privacy policy is current, so zh-Hans privacy converts it like the other two.
 test("zh-Hans policies show the current policy, styled like the other locales", async ({ page }) => {
   const headings = () => page.locator("main #legal-body > h2, main #legal-body h2").allInnerTexts();
   for (const id of ["privacy", "terms", "cookies"]) {
@@ -180,11 +181,8 @@ test("zh-Hans policies show the current policy, styled like the other locales", 
     await page.goto(`/zh-hans/${id}`);
     await expect(page.locator("html"), id).toHaveAttribute("lang", "zh-Hans");
     const hans = await headings();
-    if (id === "privacy") expect(hans, id).toEqual(en);
-    else {
-      expect(hans, id).toEqual(hant.map(toHans));
-      expect(hans.length, id).toBe(en.length);
-    }
+    expect(hans, id).toEqual(hant.map(toHans));
+    expect(hans.length, id).toBe(en.length);
     expect(await page.locator("main #legal-body").evaluate((b) => getComputedStyle(b).fontSize), id).toBe("16px");
     await expect(page.locator("main .archive-banner"), id).toHaveCount(0);
   }
