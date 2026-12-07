@@ -74,7 +74,7 @@ export default async function CategoryPage({ params }: Props) {
       />
       <section className="section">
         <div className="container">
-          <div className="related-grid">
+          <div className="related-grid listing-grid">
             {items.map((a) => {
               // The record the article page shows, marked with its language when it is not the page’s (8.3).
               const { meta, own } = articleListing(a, locale);

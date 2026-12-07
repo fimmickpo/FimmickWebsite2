@@ -13,16 +13,12 @@ describe("v5.2 public catalog", () => {
       expect(chrome).not.toContain("WhatsApp AIGC");
       expect(chrome).not.toContain("draft-ribbon");
     }
-    expect(publishedChrome("en").header).toContain(">Products<");
-    expect(publishedChrome("en").header).toContain(">Solutions<");
-    expect(publishedChrome("en").header).toContain(">Services<");
-    expect(publishedChrome("en").header).not.toContain(">Cases<");
-    expect(publishedChrome("en").header).toContain(">About<");
-    expect(publishedChrome("zh-hant").header).toContain(">產品<");
-    expect(publishedChrome("zh-hant").header).toContain(">方案<");
-    expect(publishedChrome("zh-hant").header).toContain(">服務<");
-    expect(publishedChrome("zh-hant").header).not.toContain(">案例<");
-    expect(publishedChrome("zh-hant").header).toContain(">關於<");
+    // 7 Dec 2026 menu: five top-level sections; Cases lives inside Resources, never at the top level.
+    const top = (locale: "en" | "zh-hant" | "zh-hans") => [...publishedChrome(locale).header.matchAll(/<button class="nav-link"[^>]*>([^<]+)</g)].map((m) => m[1]);
+    expect(top("en")).toEqual(["Products", "Solutions", "Services", "Resources", "About"]);
+    expect(top("zh-hant")).toEqual(["產品", "方案", "服務", "資源", "關於"]);
+    expect(top("zh-hans")).toEqual(["产品", "方案", "服务", "资源", "关于"]);
+    expect(publishedChrome("en").header).not.toMatch(/class="nav-link"[^>]*>Cases</);
     expect(publishedChrome("zh-hans").header).toContain(">产品<");
     expect(publishedChrome("zh-hans").header).toContain("预约 20 分钟咨询");
   });

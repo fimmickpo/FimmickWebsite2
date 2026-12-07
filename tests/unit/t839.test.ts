@@ -392,13 +392,15 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
     }
   });
 
-  it("lists the five kept service links in each locale footer, with locale hrefs and no Knowledge Hub", () => {
+  // 7 Dec 2026: the footer mirrors the header menu, so Knowledge Hub is listed under Resources there, and the
+  // five service links drop their running numbers (the menu groups services by objective instead).
+  it("lists the five kept service links in each locale footer, with locale hrefs", () => {
     const kept = [
-      ["/services/digitalmarketing", "01", "Digital Marketing"],
-      ["/services/seo-aeo", "02", "SEO, GEO &amp; AEO"],
-      ["/services/crm-sales", "03", "CRM &amp; Sales Automation"],
-      ["/services/marketing-automation", "04", "Marketing Automation"],
-      ["/ai-transformation", "05", "AI Transformation"],
+      ["/services/digitalmarketing", "Digital Marketing"],
+      ["/services/seo-aeo", "SEO, GEO &amp; AEO"],
+      ["/services/crm-sales", "CRM &amp; Sales Automation"],
+      ["/services/marketing-automation", "Marketing Automation"],
+      ["/ai-transformation", "AI Transformation"],
     ] as const;
     for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
       const footer = publishedChrome(locale).footer;
@@ -406,13 +408,12 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
       const closes = (footer.match(/<\/div>/g) ?? []).length;
       expect(opens, locale).toBe(closes);
       expect(footer, locale).not.toContain('class="fsv"');
-      expect(footer, locale).not.toMatch(/Knowledge Hub|知識庫|知识库/);
-      for (const [path, num, name] of kept) {
+      for (const [path, name] of kept) {
         const href = `/${locale}${path}`;
         if (locale === "en") {
-          expect(footer, locale).toContain(`<li><a href="${href}">${num} ${name}</a></li>`);
+          expect(footer, locale).toContain(`<li><a href="${href}">${name}</a></li>`);
         } else {
-          expect(footer, locale).toContain(`<li><a href="${href}"><span lang="en">${num} ${name}</span></a></li>`);
+          expect(footer, locale).toContain(`<li><a href="${href}"><span lang="en">${name}</span></a></li>`);
         }
       }
     }

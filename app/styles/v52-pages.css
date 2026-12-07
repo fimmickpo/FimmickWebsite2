@@ -680,7 +680,18 @@ img.motion-fallback{display:none}
 .v52-solutions .seg-grid>.pcard{border:2px solid var(--c-green);min-width:0}
 .v52-solutions .seg-grid>.pcard h3{margin:0}
 .v52-solutions .seg-grid>.pcard>p:not(.svc-gen){margin:0}
-@media (min-width:1024px){.v52-solutions .seg-grid>.pcard{grid-row:span 2}}
+/* 7 Dec 2026: the featured page in each group (Property, Management teams) takes the first row with its
+   emblem beside the copy; the other cards share the rows below and the last row stretches, so no card is
+   left on its own under an empty gap. */
+@media (min-width:1024px){
+  .v52-solutions .seg-grid{display:flex;flex-wrap:wrap}
+  .v52-solutions .seg-grid>*{flex:1 1 260px}
+  .v52-solutions .seg-grid>.pcard{flex-basis:100%;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);column-gap:var(--s-6);row-gap:var(--s-3);align-items:start}
+  .v52-solutions .seg-grid>.pcard>img{grid-row:1/span 2;margin:0}
+  .v52-solutions .seg-grid>.pcard>:is(h3,p:not(.svc-gen)){grid-column:2}
+  .v52-solutions .seg-grid>.pcard>.svc-gen{grid-column:3;grid-row:1/span 2;align-self:end;margin:0}
+}
+.v52-solutions .scan-h1+p{margin-top:var(--s-5);font-size:18px;line-height:30px;max-width:760px}
 /* Related links on service and solution pages (components/v52/pages/RelatedLinks.tsx). */
 :is(.v52-page) .related-grid{display:grid;gap:var(--s-6);margin-top:var(--s-4)}
 @media (min-width:768px){:is(.v52-page) .related-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
@@ -690,3 +701,38 @@ img.motion-fallback{display:none}
 :is(.v52-page) .related-grid li::before{content:none}
 :is(.v52-page) .related-grid a{font-size:16px;line-height:1.5;color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-underline-offset:3px}
 :is(.v52-page) .related-grid a:hover{text-decoration-thickness:2px}
+/* 7 Dec 2026: /seminars lists the three most recent past events under the workshop hero
+   (components/v52/pages/SeminarPastEvents.tsx). Each card is one link; the title link covers the card. */
+.v52-page .seminar-past{background:var(--c-surface)}
+.v52-page .seminar-past-count{font-size:.55em;font-weight:400;color:var(--c-muted);vertical-align:middle}
+@media (min-width:1024px){.v52-page .seminar-past-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.v52-page .seminar-past .pcard{position:relative}
+.v52-page .seminar-past .pcard .seminar-past-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:none;margin:0;font-size:13px;line-height:20px;font-weight:700;color:var(--c-muted)}
+.v52-page .seminar-past-meta .tag{background:var(--c-green-50)}
+.v52-page .seminar-past .pcard h3{margin:0;font-size:19px;line-height:26px}
+.v52-page .seminar-past .card-title{color:var(--c-title);text-decoration:none}
+.v52-page .seminar-past .card-title::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.v52-page .seminar-past .card-title:focus-visible{outline:none}
+.v52-page .seminar-past .pcard:focus-within{outline:3px solid var(--c-magenta-700);outline-offset:2px}
+.v52-page .seminar-past-note{font-size:16px;line-height:26px;font-weight:300;color:var(--c-text);margin:0}
+.v52-page .seminar-past-more{margin:var(--s-5) 0 0;font-size:16px;font-weight:700}
+.v52-page .seminar-past-more a{color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-decoration-thickness:2px;text-underline-offset:4px}
+/* 7 Dec 2026: each /cases card's lead line links to its case page (lib/v52/pages/cases-hub.ts); the link covers
+   the card, which marks its border on hover and shows a focus ring for keyboard users. */
+.v52-page .ccard{position:relative;transition:border-color .15s}
+.v52-page .ccard:has(.ccard-link):hover{border-color:var(--c-magenta-700)}
+.v52-page .ccard-link{color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-decoration-thickness:2px;text-underline-offset:4px}
+.v52-page .ccard-link::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.v52-page .ccard-link::after{content:" \2192";color:var(--c-magenta-700);text-decoration:none;display:inline-block;margin-left:4px}
+.v52-page .ccard-link:focus-visible{outline:none}
+.v52-page .ccard:has(.ccard-link:focus-visible){outline:3px solid var(--c-magenta-700);outline-offset:2px}
+.v52-page .cards.c3 + .note{margin-top:var(--s-5)}
+/* 7 Dec 2026: the case records under /case-studies, listed on the /cases hub (components/v52/pages/CaseLibrary.tsx). */
+.v52-page .case-library{background:var(--c-surface)}
+.v52-page .case-library-count{font-size:.55em;font-weight:400;color:var(--c-muted);vertical-align:middle}
+.v52-page .case-library .ccard h3{margin:0}
+.v52-page .case-library .ccard-link{text-decoration-thickness:1px}
+/* 7 Dec 2026: the /cases hub's Product and Sector chips filter the cards (components/v52/pages/CasesFilters.tsx). */
+.v52-page .ccard[hidden]{display:none}
+.v52-page .fchip:disabled{cursor:default}
+.v52-page .cases-filter-empty{margin:0;padding:var(--s-5);border:1px dashed var(--c-line);border-radius:var(--r-lg);font-size:16px;line-height:26px;color:var(--c-muted)}

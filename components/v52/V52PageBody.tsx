@@ -10,12 +10,15 @@ import { formPageDetail } from "@/lib/v52/pages/forms";
 import { homeDetail } from "@/lib/v52/pages/home";
 import type { TreeNode } from "@/lib/v52/pages/tree";
 import { ServiceDetail } from "@/components/v52/pages/ServiceDetail";
+import { ServiceLanding } from "@/components/v52/pages/ServiceLanding";
+import { SolutionLanding } from "@/components/v52/pages/SolutionLanding";
 import { CaseDetail } from "@/components/v52/pages/CaseDetail";
 import { ProductDetail } from "@/components/v52/pages/ProductDetail";
 import { THUMB_PRODUCTS, ProductThumb } from "@/components/v52/demos/ProductDemo";
 import { photoSlots } from "@/components/v52/media/SlotPhoto";
 import { ProofSection } from "@/components/v52/proof/ProofSection";
 import { ContentTree } from "@/components/v52/pages/ContentTree";
+import { linkCaseCards, tagCaseCards } from "@/lib/v52/pages/cases-hub";
 import { ScanLeadForm } from "@/components/v52/forms/ScanLeadForm";
 import { BookingForm } from "@/components/v52/forms/BookingForm";
 import { SectionIndex } from "@/components/v52/pages/SectionIndex";
@@ -59,6 +62,8 @@ const productPreviews = () => Object.fromEntries(THUMB_PRODUCTS.map((slug) => [`
 
 function V52Body({ id, content: from, locale }: { id: string; content: Locale; locale: Locale }) {
   const service = serviceDetail(id, from);
+  // A service page with its own copy uses the industry-page layout; the zh-Hans English fallback stays verbatim.
+  if (service && from === locale) return <ServiceLanding id={id} content={service} locale={locale} />;
   if (service) return <div><ServiceDetail id={id} content={service} locale={locale} /></div>;
   const caseStudy = caseDetail(id, from);
   if (caseStudy) return <div><CaseDetail content={caseStudy} locale={locale} /></div>;
@@ -74,6 +79,8 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
     return <div><ContentTree content={indexed} locale={locale} slots={{ [SECTION_INDEX_SLOT]: <SectionIndex entries={entries} locale={locale} /> }} /></div>;
   }
   const solution = solutionDetail(id, from);
+  // A solution page with its own copy uses the industry-page layout (components/v52/pages/SolutionLanding.tsx).
+  if (solution && from === locale) return <SolutionLanding id={id} tree={solution} locale={locale} />;
   if (solution) {
     // Before the closing call to action: the products the site already connects to this solution
     // (lib/v52/related-links.ts). The typed content is unchanged.
@@ -90,7 +97,9 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
     );
     return <div><ContentTree content={withRelated} locale={locale} slots={{ ...photoSlots(locale, id), "solution-related": relatedSection }} /></div>;
   }
-  const tree = legal ?? hubDetail(id, from);
+  const hub = legal ?? hubDetail(id, from);
+  // The case cards link to their case pages (lib/v52/pages/cases-hub.ts); the copy is unchanged.
+  const tree = hub && id === "cases" ? tagCaseCards(linkCaseCards(hub, locale)) : hub;
   if (tree) return <div className={id === "products" ? "v52-products" : id === "solutions" ? "v52-solutions" : undefined}><ContentTree content={tree} locale={locale} slots={{ ...photoSlots(locale, id), ...(id === "products" ? productPreviews() : {}) }} /></div>;
   throw new Error(`V52PageBody: no typed content for "${id}" (${locale})`);
 }

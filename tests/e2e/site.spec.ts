@@ -174,11 +174,13 @@ test.describe("navigation", () => {
     const toggle = page.getByRole("button", { name: "Menu" });
     await toggle.click();
     const drawer = page.getByRole("dialog");
-    for (const label of ["Products", "Solutions", "Services"]) {
+    // 7 Dec 2026 menu: five sections; Cases sits inside Resources, never as a top-level row.
+    for (const label of ["Products", "Solutions", "Services", "Resources", "About"]) {
       await expect(drawer.getByRole("button", { name: label, exact: true })).toBeVisible();
     }
-    await expect(drawer.getByRole("link", { name: "About", exact: true })).toBeVisible();
     await expect(drawer.getByRole("link", { name: "Cases", exact: true })).toHaveCount(0);
+    await drawer.getByRole("button", { name: "Resources", exact: true }).click();
+    await expect(drawer.getByRole("link", { name: "Cases", exact: true })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(drawer).toBeHidden();
     await expect(toggle).toBeFocused();
@@ -353,4 +355,31 @@ test.describe("locale continuity and media", () => {
     const missingAlt = await page.locator("figure.photo img").evaluateAll((imgs) => imgs.filter((i) => i.getAttribute("alt") === null).length);
     expect(missingAlt).toBe(0);
   });
+});
+
+// 7 Dec 2026: the /cases hub's Product and Sector chips filter its case cards, and Sector also its case records.
+test("the cases hub filters its cards by sector and product", async ({ page }) => {
+  await page.goto("/en/cases");
+  const chip = (name: string) => page.getByRole("button", { name, exact: true });
+  const cards = page.locator(".ccard[data-product]:visible");
+  const records = page.locator(".case-library .ccard:visible");
+  await expect(chip("Property")).toBeEnabled();
+  await expect(cards).toHaveCount(6);
+  await expect(records).toHaveCount(18);
+
+  await chip("Property").click();
+  await expect(chip("Property")).toHaveAttribute("aria-pressed", "true");
+  await expect(cards).toHaveCount(1);
+  await expect(records).toHaveCount(2);
+  await expect(page.locator(".case-library-count")).toHaveText("(2)");
+  await expect(page.getByRole("status")).toHaveText("Showing 1 of 6 cases and 2 of 18 case records.");
+
+  await chip("GEO / AI SEO").click();
+  await expect(cards).toHaveCount(0);
+  await expect(page.getByText("No case matches these filters.")).toBeVisible();
+
+  await page.getByRole("group", { name: "Sector" }).getByRole("button", { name: "All", exact: true }).click();
+  await expect(cards).toHaveCount(1);
+  await expect(records).toHaveCount(18);
+  await expect(page.getByText("No case matches these filters.")).toBeHidden();
 });

@@ -48,7 +48,7 @@ export default async function EventsPage({ params }: LocaleParams) {
           <h2 style={{ fontSize: "1.5rem", marginBottom: 20 }}>{en ? "Past events" : zh("過往活動", locale)} <span className="muted small">({sorted.length})</span></h2>
           {/* The event records exist in English only, so the Chinese hubs link to that archive (8.1.6). */}
           {en ? (
-          <div className="related-grid">
+          <div className="related-grid listing-grid">
             {sorted.map((e) => (
               <Link key={e.id} className="card card--link" href={href(locale, `/events/${e.id}`)} lang="en">
                 <span className="card-meta">

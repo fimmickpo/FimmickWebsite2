@@ -3,30 +3,21 @@ import { expect, test } from "@playwright/test";
 // Long-form runs (product, solution and solutions-hub pages from the 1 Dec 2026 content) and the
 // single-sheet pages (round 2). Layout: app/styles/v52-pages.css.
 
-const RUN = ".v52-page :is(.sec,.prod-sec)>.container:has(>h2~h2)";
-
+// Solution pages (7 Dec 2026) use the industry-page layout (components/v52/pages/SolutionLanding.tsx):
+// pains beside how we help, the official products right under the line that introduces them, and no
+// writer's note (a line naming a code path) on the page.
 for (const path of ["/en/solutions/property", "/zh-hans/solutions/property"]) {
-  test(`${path}: each heading starts level with its content at 1440px, and headings never overlap`, async ({ page }) => {
+  test(`${path}: pains sit beside how we help, products follow their introduction, no writer's note`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
-    const rows = await page.locator(RUN).first().evaluate((run) => {
-      const out: { h2: DOMRect; next: DOMRect }[] = [];
-      for (const h2 of run.querySelectorAll(":scope>h2")) {
-        const next = h2.nextElementSibling;
-        if (next) out.push({ h2: h2.getBoundingClientRect().toJSON(), next: next.getBoundingClientRect().toJSON() });
-      }
-      return out;
-    });
-    expect(rows.length).toBeGreaterThan(1);
-    for (const [i, { h2, next }] of rows.entries()) {
-      expect(Math.abs(h2.top - next.top), `heading ${i + 1} vs its content`).toBeLessThanOrEqual(2);
-      expect(h2.right, `heading ${i + 1} stays in the label column`).toBeLessThanOrEqual(next.left);
-      if (i > 0) expect(h2.top, `heading ${i + 1} below heading ${i}`).toBeGreaterThanOrEqual(rows[i - 1].h2.bottom);
-    }
-    // Scrolled: the headings are not sticky, so none can pile up over another.
-    await page.mouse.wheel(0, 1500);
-    const positions = await page.locator(`${RUN}>h2`).evaluateAll((hs) => hs.map((h) => getComputedStyle(h).position));
-    expect(positions.every((p) => p !== "sticky" && p !== "fixed")).toBe(true);
+    await expect(page.locator("main h1")).toHaveCount(1);
+    const [pains, help] = await page.locator(".solution-landing-why > .io-card").evaluateAll((cs) => cs.map((c) => c.getBoundingClientRect().toJSON()));
+    expect(Math.abs(pains.top - help.top), "the two cards share a row").toBeLessThanOrEqual(2);
+    expect(pains.right).toBeLessThanOrEqual(help.left);
+    const cards = page.locator("main .section--surface .related-grid > a.card");
+    expect(await cards.count()).toBeGreaterThanOrEqual(3);
+    await expect(cards.filter({ hasText: "AI Ops" })).toHaveCount(1);
+    expect(await page.locator("main").innerText()).not.toMatch(/`|\/products\/ai-ops/);
   });
 }
 

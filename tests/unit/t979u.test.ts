@@ -84,7 +84,7 @@ describe("t979u product names, order and groups", () => {
       // 11/13 decision: no status pills in the menu.
       expect(desktop).not.toMatch(/class="tag (?:tag-live|tag-concept)"/);
       expect(header).not.toMatch(/whatsapp-aigc/i);
-      expect((header.match(/class="nav-link"/g) || []).length).toBe(4);
+      expect((header.match(/class="nav-link"/g) || []).length).toBe(5);
     });
 
     it(`${locale}: /products overview uses the same groups and order`, () => {
