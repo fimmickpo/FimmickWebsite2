@@ -3,13 +3,13 @@ import { preload } from "react-dom";
 import { JsonLd } from "@/components/JsonLd";
 import { zh, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import { v52Catalog, v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
+import { v52Description, v52Doc, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
 import { treeFaqItems } from "@/lib/v52/pages/tree";
 import { isSolutionLanding } from "@/lib/v52/pages/solutions";
 import { isServiceLanding, serviceDetail, serviceFaqItems } from "@/lib/v52/pages/services";
 import { faqJsonLdFromItems, serviceJsonLd, softwareApplicationJsonLd, webPageJsonLd } from "@/lib/v52/structured-data";
 import { hasV52ShareImage } from "@/lib/og-v52";
-import { publicPages } from "@/lib/pages";
+import { hubChildren } from "@/lib/v52/hub-children";
 import { V52PageBody, v52RenderedTree } from "@/components/v52/V52PageBody";
 
 const sectionZh: Record<string, string> = {
@@ -31,7 +31,9 @@ function v52Crumbs(locale: Locale, id: string, title: string) {
     const name = locale === "en" ? key.charAt(0).toUpperCase() + key.slice(1) : zh(sectionZh[key] ?? key, locale);
     items.push({ name, path: `/${key}` });
   }
-  items.push({ name: title.split(" — ")[0].trim() || title });
+  // The page name, without the brand suffix the catalog titles carry ("GEO / AI SEO | FIMMICK").
+  const name = title.replace(/\s*[|｜]\s*FIMMICK\s*$/, "").split(" — ")[0].trim();
+  items.push({ name: name || title });
   return breadcrumbJsonLd(locale, items);
 }
 
@@ -47,17 +49,7 @@ const HERO_WOFF2 = "/assets/hero/Roboto-VariableFont_wdth,wght.woff2";
 const HERO_POSTER = "/media/motion/hero-orb-v2-poster.webp";
 /** The Simplified hero H1 (bold, font-display: block) is the LCP element; this face draws it. */
 const HERO_TC_BOLD_WOFF2 = "/assets/hero/NotoSansTC-Bold-hero-v0.2.3.woff2";
-/**
- * The pages a hub's ItemList names: the catalog pages of its section (the cases hub its cases), in catalog
- * order, that this locale actually serves. A catalog page without a route (services/ai-training redirects to
- * /seminars) is left out, as /llms-full.txt leaves it out.
- */
-export function hubChildren(locale: Locale, id: string) {
-  const routed = new Set(publicPages().filter((p) => p.locales.includes(locale)).map((p) => p.path));
-  return Object.keys(v52Catalog().pages)
-    .filter((child) => child.startsWith(`${id}/`) && routed.has(v52Route(child)))
-    .map((child) => ({ name: v52MetaDoc(locale, child).title, path: v52Route(child) }));
-}
+export { hubChildren };
 
 /** Renders one locked v5.2 page body. The route shell supplies the nav and footer. */
 export function V52Screen({ locale, id }: { locale: Locale; id: string }) {

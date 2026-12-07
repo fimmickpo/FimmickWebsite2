@@ -101,7 +101,24 @@ export function publicPages(): PublicPage[] {
     ...["geo", "ai-website", "content-studio", "content-calendar", "ad-copilot", "social-listening", "crm-ops", "ai-ops", "aip", "ai-gtm-os", "ai-sme-solution", "ai-creator-studio"].map((slug) => `/products/${slug}`),
     ...["content-production", "customer-engagement", "market-intelligence", "website-operations", "property", "management"].map((slug) => `/solutions/${slug}`),
   ]);
-  for (const item of list) if (refreshed.has(item.path)) item.lastModified = "2026-12-02";
+  // A refresh date only moves a page's date forward: /products/ai-gtm-os (4 Dec) kept 2 Dec before.
+  const touch = (paths: Set<string>, date: string) => {
+    for (const item of list) if (paths.has(item.path) && item.lastModified < date) item.lastModified = date;
+  };
+  touch(refreshed, "2026-12-02");
+  // 8 Dec 2026, phase 2 copy pass: the pages whose published copy changed (the R9 golden keys that moved).
+  touch(
+    new Set([
+      "/",
+      "/products",
+      "/solutions",
+      "/services",
+      ...["ad-copilot", "ai-creator-studio", "ai-gtm-os", "ai-ops", "ai-sme-solution", "ai-website", "aip", "content-studio", "crm-ops", "geo"].map((slug) => `/products/${slug}`),
+      ...["content-production", "customer-engagement", "management", "market-intelligence", "property", "website-operations"].map((slug) => `/solutions/${slug}`),
+      ...["business-intelligence", "crm-sales", "customer-experience", "data-hub", "digital-experience", "digitalmarketing", "ecommerce-growth", "koc-community", "marketing-automation", "seo-aeo", "social-listening", "workflow-automation"].map((slug) => `/services/${slug}`),
+    ]),
+    "2026-12-08",
+  );
   return list;
 }
 

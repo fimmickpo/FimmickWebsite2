@@ -8,7 +8,9 @@ import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
 import { v52IdFor } from "@/lib/v52/routes";
 import { href, t, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { fitDescription, pageMetadata } from "@/lib/seo";
+import { serviceJsonLd } from "@/lib/v52/structured-data";
+import { JsonLd } from "@/components/JsonLd";
 import { paths } from "@/lib/routes";
 import { objectives, services } from "@/content/services";
 import { memberById } from "@/content/ecosystem";
@@ -28,6 +30,10 @@ export function generateStaticParams() {
 
 const find = (slug: string) => detailServices.find((s) => s.id === slug);
 
+/** The meta description, which the Service node repeats. */
+const serviceDescription = (s: (typeof services)[number], locale: Parameters<typeof t>[1]) =>
+  s.seoDescription ? t(s.seoDescription, locale) : `${t(s.summary, locale)} ${t(s.problem, locale)}`;
+
 export async function generateMetadata({ params }: SlugParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const slug = (await params).slug;
@@ -35,7 +41,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   if (id) return v52Metadata(locale, id);
   const s = find(slug);
   if (!s) return {};
-  return pageMetadata({ locale, path: paths.service(s.id), title: t(s.seoTitle ?? s.name, locale), description: s.seoDescription ? t(s.seoDescription, locale) : `${t(s.summary, locale)} ${t(s.problem, locale)}`, generatedImage: true });
+  return pageMetadata({ locale, path: paths.service(s.id), title: t(s.seoTitle ?? s.name, locale), description: serviceDescription(s, locale), generatedImage: true });
 }
 
 export default async function ServicePage({ params }: SlugParams) {
@@ -52,6 +58,7 @@ export default async function ServicePage({ params }: SlugParams) {
   const ws = s.workstream ? workstreamById(s.workstream) : undefined;
   return (
     <>
+      <JsonLd data={serviceJsonLd(locale, `services/${s.id}`, paths.service(s.id), t(s.name, locale), fitDescription(serviceDescription(s, locale)))} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "Services" : zh("專業服務", locale), path: "/services" }, { label: t(s.name, locale) }]}
