@@ -20,7 +20,6 @@ import { articleEvent, eventNodeId } from "@/lib/event-links";
 export function ArticleList({ locale, shellLocale, page, basePath }: { locale: LegacyLocale; shellLocale: Locale; page: number; basePath: string }) {
   const PAGE = KNOWLEDGE_PAGE_SIZE;
   const en = locale === "en";
-  const hans = locale === "zh-hans";
   const list = knowledgeArticles(locale);
   const pages = Math.max(1, Math.ceil(list.length / PAGE));
   const current = Math.min(Math.max(1, page), pages);

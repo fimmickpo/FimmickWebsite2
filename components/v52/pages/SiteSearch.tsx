@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import type { SearchEntry, SearchKind } from "@/lib/search/types";
@@ -26,6 +26,9 @@ export type SiteSearchText = {
 
 const PAGE = 20;
 
+const noSubscribe = () => () => {};
+const addressQuery = () => new URLSearchParams(window.location.search).get("q") ?? "";
+
 function Marked({ text, query }: { text: string; query: string }) {
   return (
     <>
@@ -40,48 +43,46 @@ function Marked({ text, query }: { text: string; query: string }) {
  * lib/search) is fetched on the first search, results update as the visitor types, and the address keeps ?q=.
  */
 export function SiteSearch({ locale, text }: { locale: Locale; text: SiteSearchText }) {
-  const [query, setQuery] = useState("");
+  // A shared or reloaded link (?q=) searches straight away: the query starts from the address (empty while
+  // prerendering) until the visitor types.
+  const fromAddress = useSyncExternalStore(noSubscribe, addressQuery, () => "");
+  const [typed, setTyped] = useState<string | null>(null);
+  const query = typed ?? fromAddress;
   const [index, setIndex] = useState<SearchEntry[] | null>(null);
-  const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
+  const [failed, setFailed] = useState(false);
   const [kind, setKind] = useState<SearchKind | null>(null);
   const [shown, setShown] = useState(PAGE);
   const loading = useRef(false);
   const input = useRef<HTMLInputElement>(null);
 
-  const load = () => {
+  // Fetches the index once; state changes only when the response arrives.
+  const load = useCallback(() => {
     if (index || loading.current) return;
     loading.current = true;
-    setState("loading");
     fetch(`/search-index/${locale}.json`)
       .then((res) => (res.ok ? (res.json() as Promise<SearchEntry[]>) : Promise.reject(new Error(String(res.status)))))
-      .then((entries) => {
-        setIndex(entries);
-        setState("idle");
-      })
+      .then((entries) => setIndex(entries))
       .catch(() => {
         loading.current = false;
-        setState("failed");
+        setFailed(true);
       });
-  };
+  }, [index, locale]);
 
-  // A shared or reloaded link (?q=) searches straight away.
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("q") ?? "";
-    if (q.trim()) {
-      setQuery(q);
-      load();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (query.trim()) load();
+  }, [query, load]);
 
-  // Keep ?q= in the address, so the results can be shared and the back button returns to them.
+  // Keep ?q= in the address, so the results can be shared and the back button returns to them. Until the
+  // visitor types, the address already holds the query (and while hydrating, query is still the empty
+  // server value, which must not clear a shared ?q=).
   useEffect(() => {
+    document.documentElement.toggleAttribute("data-searching", Boolean(query.trim()));
+    if (typed === null) return;
     const url = new URL(window.location.href);
     if (query.trim()) url.searchParams.set("q", query.trim());
     else url.searchParams.delete("q");
     if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
-    document.documentElement.toggleAttribute("data-searching", Boolean(query.trim()));
-  }, [query]);
+  }, [query, typed]);
 
   const hits: SearchHit[] = useMemo(() => (index && query.trim() ? searchEntries(index, query) : []), [index, query]);
   const kinds = useMemo(() => {
@@ -93,8 +94,8 @@ export function SiteSearch({ locale, text }: { locale: Locale; text: SiteSearchT
   const q = query.trim();
 
   let status = "";
-  if (q && state === "loading") status = text.loading;
-  else if (q && state === "failed") status = text.failed;
+  if (q && failed) status = text.failed;
+  else if (q && !index) status = text.loading;
   else if (q && index) status = filtered.length === 1 ? text.result.replace("{query}", q) : text.results.replace("{count}", String(filtered.length)).replace("{query}", q);
 
   return (
@@ -125,7 +126,8 @@ export function SiteSearch({ locale, text }: { locale: Locale; text: SiteSearchT
             value={query}
             onFocus={load}
             onChange={(event) => {
-              setQuery(event.target.value);
+              setTyped(event.target.value);
+              setFailed(false);
               setKind(null);
               setShown(PAGE);
               load();
