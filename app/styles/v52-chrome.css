@@ -29,7 +29,7 @@
 :is(.v52-page, .v52-chrome) a{color:inherit}
 :is(.v52-page, .v52-chrome) img{max-width:100%;display:block}
 :is(.v52-page, .v52-chrome) .container{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
-:is(.v52-page, .v52-chrome) .skip{position:absolute;left:-9999px}:is(.v52-page, .v52-chrome) .skip:focus{left:8px;top:8px;z-index:100;background:#fff;padding:8px}
+:is(.v52-page, .v52-chrome) .skip{position:absolute;left:-9999px}:is(.v52-page, .v52-chrome) .skip:focus{position:fixed;left:8px;top:8px;z-index:100;background:#fff;padding:8px}
 :is(.v52-page, .v52-chrome) :focus-visible{outline:3px solid var(--c-text);outline-offset:2px;box-shadow:0 0 0 6px var(--c-white)}
 
 /* Buttons */
