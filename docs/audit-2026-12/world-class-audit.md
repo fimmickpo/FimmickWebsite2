@@ -52,6 +52,8 @@ working markers.
      principle, the guides and videos pages their first guide or video summary;
    - Knowledge Hub articles (`articleDescription` in `lib/resources.ts`) add their first opening paragraph
      that is a full sentence and does not repeat the summary, without markup, in the page's own language.
+     A sentence citing a percentage (a survey or study figure) is left out, so a figure is never lifted
+     out of its article into a search snippet.
      The Article JSON-LD uses the same text. zh-Hans fallback pages keep their summary: their body is the
      Traditional source, shown as is, and the CP1b pins check their metadata;
    - catalog pages seminars, KOC community (zh-Hant), content production and website operations get

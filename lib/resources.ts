@@ -506,12 +506,16 @@ export function articleDescription(summary: string, body: { blocks: ArticleBlock
   if (pinned || (body.borrowed && body.lang !== locale)) return summary;
   const plain = (x: string) => x.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/\s+/g, " ").trim();
   const squash = (x: string) => x.replace(/\s+/g, "");
+  // A sentence citing a percentage (a survey or study figure) stays in the article, where its context is,
+  // and is not lifted into the search snippet.
+  const withoutFigures = (x: string) =>
+    (x.match(/.+?(?:[。！？]+|[.!?]+(?=\s|$))["”’)）]*\s*/g) ?? [x]).filter((sentence) => !/\d\s*[%％]/.test(sentence)).join("").trim();
   // The first of the opening paragraphs that is a sentence (not a date or venue line) and does not
   // repeat the summary.
   const opening = body.blocks
     .filter((b): b is { t: "p"; x: string } => b.t === "p")
     .slice(0, 3)
-    .map((b) => plain(b.x))
+    .map((b) => withoutFigures(plain(b.x)))
     .find((x) => /[.!?。！？]$/.test(x) && x.length >= (CJK.test(x) ? 12 : 40) && !squash(summary).includes(squash(x)));
   if (!opening || CJK.test(opening) !== CJK.test(summary)) return summary;
   return describeWith(summary, opening);

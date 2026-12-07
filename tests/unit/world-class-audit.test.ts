@@ -125,6 +125,13 @@ describe("Knowledge Hub article descriptions", () => {
     const blocks = { blocks: [{ t: "p" as const, x: "10月30日 (灣仔)" }, { t: "p" as const, x: "短 摘要。" }, { t: "p" as const, x: "這一段才是文章真正的開首內容。" }], borrowed: false, lang: "zh-hant" as const };
     expect(articleDescription("短摘要。", blocks)).toBe("短摘要。這一段才是文章真正的開首內容。");
   });
+  it("leaves out a sentence that cites a percentage", () => {
+    expect(articleDescription("短摘要。", body("顧客數據比任何時候都重要。根據某調查，品牌生意多出 40%。"))).toBe("短摘要。顧客數據比任何時候都重要。");
+  });
+  it("drops a whole English sentence with a decimal percentage", () => {
+    const en = { blocks: [{ t: "p" as const, x: "Customer data matters more than ever for every brand. One survey found 3.5% more revenue. Brands first need to join it up." }], borrowed: false, lang: "en" as const };
+    expect(articleDescription("A short summary.", en)).toBe("A short summary. Customer data matters more than ever for every brand. Brands first need to join it up.");
+  });
   it("keeps the summary for pinned zh-Hans pages, borrowed bodies and another script", () => {
     expect(articleDescription("短摘要。", body("第一段。"), { pinned: true })).toBe("短摘要。");
     expect(articleDescription("短摘要。", body("第一段。", true), { locale: "zh-hans" })).toBe("短摘要。");
