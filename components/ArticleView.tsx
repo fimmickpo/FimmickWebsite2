@@ -30,10 +30,10 @@ export function ArticleList({ locale, shellLocale, page, basePath }: { locale: L
     <>
       <div className="result-meta" role="status">
         <span>
-          {list.length} {en ? "articles" : hans ? zh("篇文章", locale) : zh("篇文章", locale)} · {en ? "Page" : zh("頁", locale)} {current} / {pages}
+          {list.length} {en ? "articles" : zh("篇文章", locale)} · {en ? "Page" : zh("頁", locale)} {current} / {pages}
         </span>
       </div>
-      <div className="related-grid">
+      <div className="related-grid listing-grid">
         {items.map((a) => {
           const { meta, own } = articleListing(a, locale);
           const lang = langFor(meta.contentLanguage, locale);
@@ -53,9 +53,9 @@ export function ArticleList({ locale, shellLocale, page, basePath }: { locale: L
       </div>
       {pages > 1 ? (
         <nav className="pagination" aria-label={en ? "Pagination" : zh("分頁", locale)}>
-          {current > 1 ? <Link className="btn btn--ghost btn--small" href={pageHref(current - 1)} rel="prev">← {en ? "Previous" : hans ? zh("上一页", locale) : zh("上一頁", locale)}</Link> : null}
+          {current > 1 ? <Link className="btn btn--ghost btn--small" href={pageHref(current - 1)} rel="prev">← {en ? "Previous" : zh("上一頁", locale)}</Link> : null}
           <span className="small muted">{current} / {pages}</span>
-          {current < pages ? <Link className="btn btn--ghost btn--small" href={pageHref(current + 1)} rel="next">{en ? "Next" : hans ? zh("下一页", locale) : zh("下一頁", locale)} →</Link> : null}
+          {current < pages ? <Link className="btn btn--ghost btn--small" href={pageHref(current + 1)} rel="next">{en ? "Next" : zh("下一頁", locale)} →</Link> : null}
         </nav>
       ) : null}
       <p className="micro muted" style={{ marginTop: 24 }}>
@@ -140,7 +140,7 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
       <article className="section" lang={contentLang}>
         <div className="container">
           <div lang={localeMeta[shellLocale].htmlLang}>
-          <Crumbs locale={shellLocale} items={[{ label: en ? "Resources" : zh("資源中心", locale), path: "/resources" }, { label: en ? "Knowledge Hub" : hans ? zh("知识库", locale) : zh("知識庫", locale), path: "/knowledge-hub" }, { label: meta.title }]} />
+          <Crumbs locale={shellLocale} items={[{ label: en ? "Resources" : zh("資源中心", locale), path: "/resources" }, { label: en ? "Knowledge Hub" : zh("知識庫", locale), path: "/knowledge-hub" }, { label: meta.title }]} />
           </div>
           <div className="detail-grid">
             <div>
@@ -150,7 +150,7 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
                 <div className="archive-banner" role="note">
                   {archived ? (
                     <>
-                      <strong>{en ? "Archive article" : hans ? zh("文章存档", locale) : zh("文章存檔", locale)}</strong>
+                      <strong>{en ? "Archive article" : zh("文章存檔", locale)}</strong>
                       <span>
                         {en
                           ? `Originally published ${formatDate(entry.published, "en")}. It reflects FIMMICK’s positioning at that time and has not been rewritten; some terms, figures and links may be out of date.`

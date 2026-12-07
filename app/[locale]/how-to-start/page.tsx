@@ -9,7 +9,7 @@ import { paths } from "@/lib/routes";
 import { startOptions } from "@/content/home";
 import { solutions } from "@/content/solutions";
 import { ui } from "@/content/ui";
-import { PageHero, SectionHead, Faq } from "@/components/ui";
+import { PageHero, SectionHead, Faq, TableWrap } from "@/components/ui";
 import { EnquirySection } from "@/components/blocks";
 import { howToStartCopy as copy, howToStartFaqItems, howToStartFaqs as faqs } from "@/content/how-to-start";
 
@@ -65,7 +65,7 @@ export default async function HowToStartPage({ params }: LocaleParams) {
       <section className="section section--surface">
         <div className="container">
           <SectionHead eyebrow={en ? "Starting scopes" : zh("起步範圍", locale)} title={en ? "Typical first scopes by business job" : zh("按業務工作劃分的一般起步範圍", locale)} />
-          <div className="table-wrap">
+          <TableWrap label={en ? "Typical first scopes by business job" : zh("按業務工作劃分的一般起步範圍", locale)}>
             <table className="data">
               <thead><tr><th scope="col">{en ? "Business job" : zh("業務工作", locale)}</th><th scope="col">{t(ui.startingScope, locale)}</th></tr></thead>
               <tbody>
@@ -74,7 +74,7 @@ export default async function HowToStartPage({ params }: LocaleParams) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableWrap>
         </div>
       </section>
       <section className="section">

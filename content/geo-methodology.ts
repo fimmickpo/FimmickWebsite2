@@ -1,5 +1,5 @@
 /**
- * GEO scan methodology (audit R3): what the free GEO / AI SEO scan reads, checks and reports, and what
+ * GEO scan methodology (audit R3): what the GEO / AI SEO scan reads, checks and reports, and what
  * it does not measure. DRAFT: every statement is taken from what the site already says about the scan
  * (products/geo, /scan, services/seo-aeo); what the site does not state (the check list, the scoring,
  * evidence coverage) is listed under `toConfirm` for the GEO team, not invented. The page is noindex,
@@ -13,7 +13,7 @@ export const NEW_GEO_METHOD_COPY_FOR_APPROVAL = {
     zh: "審閱草稿。在 GEO 團隊確認下列評分細節前，本頁不會在網站內連結，亦不會被搜尋引擎收錄。",
   },
   eyebrow: { en: "GEO / AI SEO", zh: "GEO / AI SEO" },
-  title: { en: "How the free GEO scan works.", zh: "免費 GEO 體檢如何運作。" },
+  title: { en: "How the GEO scan works.", zh: "GEO 體檢如何運作。" },
   accent: { en: "GEO scan", zh: "GEO 體檢" },
   lead: {
     en: "What the scan reads, what it checks, how the result is reported, and what it does not measure.",

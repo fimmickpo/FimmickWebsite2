@@ -190,6 +190,15 @@
 :is(.v52-page, .v52-chrome) .svc-bul{margin:0;padding-left:18px;font-size:14px;line-height:22px;flex:1}
 :is(.v52-page, .v52-chrome) .svc-contact a{color:#fff;font-weight:700}
 :is(.v52-page, .v52-chrome) .svc-contact{margin-top:8px}
+/* 7 Dec 2026 services directory: every service page, one row each, two columns from tablet up */
+.v52-page .svc-dir{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--c-line)}
+@media (min-width:700px){.v52-page .svc-dir{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
+.v52-page .svc-dir li{display:flex;flex-direction:column;gap:2px;padding:16px 0;border-bottom:1px solid var(--c-line)}
+.v52-page .svc-dir a{font-weight:900;font-size:17px;line-height:24px;color:var(--c-title);text-decoration:none}
+.v52-page .svc-dir a:hover{text-decoration:underline;text-underline-offset:3px}
+.v52-page .svc-dir span{font-size:15px;line-height:22px;font-weight:300;color:var(--c-text)}
+.v52-page .svc-dir-next{margin-top:var(--s-5);font-weight:300}
+.v52-page .svc-dir-next a{font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* t724u management package */
 :is(.v52-page, .v52-chrome) .pk-p{font-weight:300;margin:-4px 0 var(--s-4)}
 @media (min-width:1024px){:is(.v52-page, .v52-chrome) .pk-grid{grid-template-columns:repeat(3,1fr)}}
@@ -356,6 +365,18 @@ img.motion-fallback{display:none}
 :is(.v52-page) #service-body>p+p{margin-top:var(--s-3)}
 :is(.v52-page) #service-body>h2{font-size:22px;line-height:30px;font-weight:900;letter-spacing:-.01em;margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-5);border-top:1px solid var(--c-line)}
 @media (min-width:1024px){:is(.v52-page) #service-body>h2{font-size:24px;line-height:32px}}
+/* On this page: a sticky list beside the article from 1100 px; the article fills the width below that */
+.v52-page .service-toc{display:none}
+@media (min-width:1100px){
+  .v52-page .detail-wrap.has-toc{display:grid;grid-template-columns:minmax(0,760px) minmax(200px,240px);column-gap:56px;align-items:start}
+  .v52-page .detail-wrap.has-toc>:not(.service-toc){grid-column:1}
+  .v52-page .detail-wrap.has-toc>.service-toc{display:block;grid-column:2;grid-row:1/span 3;align-self:stretch}
+  .v52-page .service-toc>div{position:sticky;top:calc(var(--header-h) + 32px);padding-top:var(--s-6)}
+  .v52-page .service-toc p{font-size:13px;line-height:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c-muted);margin-bottom:8px}
+  .v52-page .service-toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--c-line)}
+  .v52-page .service-toc li a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;font-size:14px;line-height:20px;color:var(--c-text);text-decoration:none}
+  .v52-page .service-toc li a:hover{border-left-color:var(--c-magenta-700);color:var(--c-title)}
+}
 :is(.v52-page) #service-body>ul{list-style:none;margin:var(--s-3) 0 0;padding:0}
 :is(.v52-page) #service-body>ul>li{position:relative;padding-left:22px;margin-top:var(--s-2)}
 :is(.v52-page) #service-body>ul>li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--c-green)}
@@ -365,6 +386,20 @@ img.motion-fallback{display:none}
 :is(.v52-page) #service-body>.service-cta p{margin:var(--s-3) 0 var(--s-5);font-weight:300;max-width:var(--reading-width)}
 @media (min-width:1024px){:is(.v52-page) #service-body>.service-cta{padding:var(--s-7)}:is(.v52-page) #service-body>.service-cta h2{font-size:28px;line-height:36px}}
 :is(.v52-page) .detail-wrap>p:last-child{margin-top:var(--s-6)}
+/* 7 Dec 2026 service copy: numbered steps, inline product links, bold locks and a visible FAQ. */
+:is(.v52-page) #service-body>ol{max-width:var(--reading-width);font-size:16px;line-height:26px;margin:var(--s-3) 0 0;padding-left:1.4em}
+:is(.v52-page) #service-body>ol>li{margin-top:var(--s-2);padding-left:4px}
+:is(.v52-page) #service-body strong{font-weight:700;color:var(--c-title)}
+:is(.v52-page) #service-body a strong{color:inherit}
+/* "Book a 20-minute consultation" is wider than a 320 px screen allows on one line. */
+:is(.v52-page) #service-body>.service-cta .btn{white-space:normal;max-width:100%;text-align:center}
+:is(.v52-page) #service-body>:is(p,ul,ol) a,:is(.v52-page) #service-body>.service-faq a{color:var(--c-magenta-800);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+:is(.v52-page) #service-body>:is(p,ul,ol) a:hover,:is(.v52-page) #service-body>.service-faq a:hover{color:var(--c-title)}
+:is(.v52-page) #service-body>.service-faq{max-width:var(--reading-width)}
+:is(.v52-page) #service-body>.service-faq>div{padding:var(--s-4) 0;border-bottom:1px solid var(--c-line)}
+:is(.v52-page) #service-body>.service-faq>div:first-child{padding-top:0}
+:is(.v52-page) #service-body>.service-faq h3{font-size:17px;line-height:26px;font-weight:700;color:var(--c-title)}
+:is(.v52-page) #service-body>.service-faq p{margin-top:var(--s-2);font-size:16px;line-height:26px}
 :is(:lang(zh-Hant-HK), :lang(zh-Hans)) :is(.v52-page) #service-body>:is(h1,h2){letter-spacing:0;word-break:normal;line-break:strict;overflow-wrap:anywhere}
 
 /* Legal pages (/privacy, /terms, /cookies, /data-deletion). Same cause and same system as the service
@@ -645,7 +680,18 @@ img.motion-fallback{display:none}
 .v52-solutions .seg-grid>.pcard{border:2px solid var(--c-green);min-width:0}
 .v52-solutions .seg-grid>.pcard h3{margin:0}
 .v52-solutions .seg-grid>.pcard>p:not(.svc-gen){margin:0}
-@media (min-width:1024px){.v52-solutions .seg-grid>.pcard{grid-row:span 2}}
+/* 7 Dec 2026: the featured page in each group (Property, Management teams) takes the first row with its
+   emblem beside the copy; the other cards share the rows below and the last row stretches, so no card is
+   left on its own under an empty gap. */
+@media (min-width:1024px){
+  .v52-solutions .seg-grid{display:flex;flex-wrap:wrap}
+  .v52-solutions .seg-grid>*{flex:1 1 260px}
+  .v52-solutions .seg-grid>.pcard{flex-basis:100%;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);column-gap:var(--s-6);row-gap:var(--s-3);align-items:start}
+  .v52-solutions .seg-grid>.pcard>img{grid-row:1/span 2;margin:0}
+  .v52-solutions .seg-grid>.pcard>:is(h3,p:not(.svc-gen)){grid-column:2}
+  .v52-solutions .seg-grid>.pcard>.svc-gen{grid-column:3;grid-row:1/span 2;align-self:end;margin:0}
+}
+.v52-solutions .scan-h1+p{margin-top:var(--s-5);font-size:18px;line-height:30px;max-width:760px}
 /* Related links on service and solution pages (components/v52/pages/RelatedLinks.tsx). */
 :is(.v52-page) .related-grid{display:grid;gap:var(--s-6);margin-top:var(--s-4)}
 @media (min-width:768px){:is(.v52-page) .related-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
@@ -655,3 +701,38 @@ img.motion-fallback{display:none}
 :is(.v52-page) .related-grid li::before{content:none}
 :is(.v52-page) .related-grid a{font-size:16px;line-height:1.5;color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-underline-offset:3px}
 :is(.v52-page) .related-grid a:hover{text-decoration-thickness:2px}
+/* 7 Dec 2026: /seminars lists the three most recent past events under the workshop hero
+   (components/v52/pages/SeminarPastEvents.tsx). Each card is one link; the title link covers the card. */
+.v52-page .seminar-past{background:var(--c-surface)}
+.v52-page .seminar-past-count{font-size:.55em;font-weight:400;color:var(--c-muted);vertical-align:middle}
+@media (min-width:1024px){.v52-page .seminar-past-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.v52-page .seminar-past .pcard{position:relative}
+.v52-page .seminar-past .pcard .seminar-past-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:none;margin:0;font-size:13px;line-height:20px;font-weight:700;color:var(--c-muted)}
+.v52-page .seminar-past-meta .tag{background:var(--c-green-50)}
+.v52-page .seminar-past .pcard h3{margin:0;font-size:19px;line-height:26px}
+.v52-page .seminar-past .card-title{color:var(--c-title);text-decoration:none}
+.v52-page .seminar-past .card-title::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.v52-page .seminar-past .card-title:focus-visible{outline:none}
+.v52-page .seminar-past .pcard:focus-within{outline:3px solid var(--c-magenta-700);outline-offset:2px}
+.v52-page .seminar-past-note{font-size:16px;line-height:26px;font-weight:300;color:var(--c-text);margin:0}
+.v52-page .seminar-past-more{margin:var(--s-5) 0 0;font-size:16px;font-weight:700}
+.v52-page .seminar-past-more a{color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-decoration-thickness:2px;text-underline-offset:4px}
+/* 7 Dec 2026: each /cases card's lead line links to its case page (lib/v52/pages/cases-hub.ts); the link covers
+   the card, which marks its border on hover and shows a focus ring for keyboard users. */
+.v52-page .ccard{position:relative;transition:border-color .15s}
+.v52-page .ccard:has(.ccard-link):hover{border-color:var(--c-magenta-700)}
+.v52-page .ccard-link{color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-decoration-thickness:2px;text-underline-offset:4px}
+.v52-page .ccard-link::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.v52-page .ccard-link::after{content:" \2192";color:var(--c-magenta-700);text-decoration:none;display:inline-block;margin-left:4px}
+.v52-page .ccard-link:focus-visible{outline:none}
+.v52-page .ccard:has(.ccard-link:focus-visible){outline:3px solid var(--c-magenta-700);outline-offset:2px}
+.v52-page .cards.c3 + .note{margin-top:var(--s-5)}
+/* 7 Dec 2026: the case records under /case-studies, listed on the /cases hub (components/v52/pages/CaseLibrary.tsx). */
+.v52-page .case-library{background:var(--c-surface)}
+.v52-page .case-library-count{font-size:.55em;font-weight:400;color:var(--c-muted);vertical-align:middle}
+.v52-page .case-library .ccard h3{margin:0}
+.v52-page .case-library .ccard-link{text-decoration-thickness:1px}
+/* 7 Dec 2026: the /cases hub's Product and Sector chips filter the cards (components/v52/pages/CasesFilters.tsx). */
+.v52-page .ccard[hidden]{display:none}
+.v52-page .fchip:disabled{cursor:default}
+.v52-page .cases-filter-empty{margin:0;padding:var(--s-5);border:1px dashed var(--c-line);border-radius:var(--r-lg);font-size:16px;line-height:26px;color:var(--c-muted)}

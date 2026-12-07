@@ -1,39 +1,14 @@
 /* ------------------------------------------------------------------
    Homepage (the cinematic homepage lives in cinematic.css) and hubs
 ------------------------------------------------------------------- */
-.job-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 680px) { .job-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1240px) { .job-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.job-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 26px;
-  border-radius: var(--radius-l);
-  background: var(--card);
-  border: 1px solid var(--line);
-  text-decoration: none;
-  color: inherit;
-  position: relative;
-  transition: transform var(--t-fast) var(--ease), border-color var(--t-fast);
-}
-/* The raised shadow fades in on ::after (components.css, Lift). */
-.job-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
-.job-card h3 { font-size: 1.3rem; }
-.job-card__deliverable { padding: 14px; border-radius: var(--radius); background: var(--canvas); }
-.job-card__deliverable span { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime-ink); margin-bottom: 4px; }
-.job-card__deliverable p { font-size: var(--fs-small); color: var(--ink); font-weight: 650; }
-.job-card .card-foot { margin-top: auto; font-weight: 750; color: var(--ink); }
 
-.detail-grid > *, .contact-grid > * { min-width: 0; }
+.detail-grid > * { min-width: 0; }
 
 .section--eco { background: linear-gradient(180deg, var(--canvas), var(--green-50) 120%); }
 
 .start-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
 .start-card { display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: var(--radius-l); background: var(--card); border: 1px solid var(--line); }
 .start-card .text-link { margin-top: auto; }
-.partner-line { margin-top: 24px; padding: 16px 20px; border-radius: var(--radius); background: var(--card); border: 1px dashed var(--line-strong); font-weight: 650; }
-.partner-line a { color: var(--magenta-ink); font-weight: 800; }
 
 /* ------------------------------------------------------------------
    Video player
@@ -99,7 +74,7 @@
 /* Offices (contact and about) */
 .office-list { display: grid; gap: 12px; }
 .office { padding: 16px 18px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); font-size: var(--fs-small); }
-.office strong, .office__address, .office__contact { display: block; }
+.office strong { display: block; }
 .office strong { color: var(--ink); }
 
 /* Not found */
@@ -108,10 +83,6 @@
 
 /* Leadership: one composed block, a context photograph beside the published profiles */
 .leaders { align-items: start; }
-.leaders__photo { aspect-ratio: 4 / 5; border-radius: var(--radius-l); }
-/* Two classes: .photo (cinematic.css, loaded later) sets position: relative at one class. */
-@media (min-width: 960px) { .leaders > .leaders__photo { position: sticky; top: calc(var(--header-h) + 24px); } }
-.leaders__list { display: grid; }
 .leader { display: grid; gap: 10px; padding-block: clamp(24px, 3vw, 36px); border-top: 1px solid var(--line); }
 .leader:first-child { padding-top: 0; border-top: 0; }
 .leader h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem); letter-spacing: -0.02em; }
@@ -195,3 +166,24 @@ form[data-lead-form] .chk input { width: 20px; height: 20px; margin-top: 2px; fl
 /* Legal pages: the layout lives in v52-pages.css (".legal-wrap", with the service detail pages). Long
    zh-Hant headings ("7. Meta 平台資料（Facebook 與 Instagram）") must still wrap on a 320 px screen. */
 .legal-wrap :is(h1, h2, h3) { word-break: normal; overflow-wrap: anywhere; }
+
+/* Service landing (components/v52/pages/ServiceLanding.tsx): the industry-page layout for service copy. */
+.service-landing-intro { display: grid; gap: 14px; max-width: 72ch; margin-bottom: 32px; color: var(--muted); }
+.service-landing-intro a, .service-landing-cards a, .service-landing-faq a, .page-hero .lead a { color: var(--magenta-ink); text-decoration: underline; text-underline-offset: 3px; }
+.service-landing-cards { align-items: start; }
+.service-landing-cards .io-card p + p, .service-landing-cards .io-card p + ul, .service-landing-cards .io-card ul + p { margin-top: 10px; }
+.service-landing-cards .decision-callout h3 { color: var(--lime-ink); font-size: 1.05rem; }
+.service-landing-ol { display: grid; gap: 8px; padding-left: 1.2em; list-style: decimal; }
+.service-landing-faq { max-width: 860px; }
+.service-landing-faq > h2 { margin-bottom: 20px; }
+.page-hero .io-card--out .dot-list, .page-hero .io-card--out .service-landing-ol { font-size: var(--fs-small, 0.94rem); }
+/* A long call-to-action label ("Book a 20-minute consultation") wraps on narrow phones instead of widening the page. */
+@media (max-width: 420px) { .legacy-main .btn-row .btn { max-width: 100%; white-space: normal; text-align: center; } }
+
+/* Solution landing (components/v52/pages/SolutionLanding.tsx). */
+.solution-landing-art { display: block; width: 100%; height: auto; border-radius: var(--radius-l); background: var(--surface, #f4f4f2); }
+.solution-landing-why { align-items: stretch; }
+.solution-landing-why .solution-landing-h { font-size: 1.05rem; margin-bottom: 14px; }
+.solution-landing-why .io-card p + p { margin-top: 10px; }
+.solution-landing-steps { margin-bottom: 32px; }
+.cta-band .note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

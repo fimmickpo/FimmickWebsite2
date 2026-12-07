@@ -140,6 +140,19 @@ export function CtaBand({ title, body, actions }: { title: ReactNode; body?: Rea
   );
 }
 
+/**
+ * A wide table's scroll box. On a phone the table scrolls sideways inside it, so it takes keyboard focus
+ * (arrow keys scroll it) and is a named region, as WCAG 2.1.1 asks of a scrollable area (axe:
+ * scrollable-region-focusable).
+ */
+export function TableWrap({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="table-wrap" role="region" aria-label={label} tabIndex={0}>
+      {children}
+    </div>
+  );
+}
+
 export function Chips({ items, tone }: { items: { label: string; to?: string }[]; tone?: "magenta" | "lime" | "sky" | "amber" }) {
   const cls = tone ? `chip chip--${tone}` : "chip";
   return (

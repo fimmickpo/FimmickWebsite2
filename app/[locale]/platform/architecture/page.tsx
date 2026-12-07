@@ -10,7 +10,7 @@ import { paths } from "@/lib/routes";
 import { buildingBlocks, runSteps } from "@/content/platform-pages";
 import { governanceBoundary, integrationNotes } from "@/content/platform";
 import { ui } from "@/content/ui";
-import { PageHero, SectionHead, LinkButton } from "@/components/ui";
+import { PageHero, SectionHead, LinkButton, TableWrap } from "@/components/ui";
 import { EnquirySection, PlatformLayersBlock } from "@/components/blocks";
 
 const copy = {
@@ -71,7 +71,7 @@ export default async function ArchitecturePage({ params }: LocaleParams) {
       <section className="section section--surface">
         <div className="container">
           <SectionHead eyebrow={en ? "Building blocks" : zh("構成部分", locale)} title={en ? "What each part does, and who controls it" : zh("每個部分的作用及控制者", locale)} />
-          <div className="table-wrap">
+          <TableWrap label={en ? "Platform building blocks" : zh("平台構成部分", locale)}>
             <table className="data">
               <caption className="sr-only">{en ? "Platform building blocks" : zh("平台構成部分", locale)}</caption>
               <thead>
@@ -91,7 +91,7 @@ export default async function ArchitecturePage({ params }: LocaleParams) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableWrap>
         </div>
       </section>
       <section className="section">

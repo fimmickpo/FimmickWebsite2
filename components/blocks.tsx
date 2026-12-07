@@ -21,8 +21,9 @@ import { Roadmap } from "./diagrams/Roadmap";
 import { EcosystemMap } from "./diagrams/EcosystemMap";
 import { ExampleViewer, SingleExample, type ExampleBundle } from "./examples/ExampleViewer";
 import type { ExampleChrome } from "./examples/Examples";
-import { CtaBand, LinkButton } from "./ui";
+import { CtaBand, LinkButton, TableWrap } from "./ui";
 import { AccentText } from "./motion/Headline";
+import { caseDetail } from "@/lib/v52/pages/cases";
 
 export type EditorialRow = {
   id: string;
@@ -246,7 +247,7 @@ export function IndustryMapBlock({ locale, ids }: { locale: Locale; ids?: Indust
 export function IndustryMatrix({ locale }: { locale: Locale }) {
   const en = locale === "en";
   return (
-    <div className="table-wrap">
+    <TableWrap label={en ? "Which products each industry page applies" : zh("各行業應用的產品", locale)}>
       <table className="data matrix">
         <caption className="sr-only">{en ? "Which products each industry page applies" : zh("各行業應用的產品", locale)}</caption>
         <thead>
@@ -281,7 +282,7 @@ export function IndustryMatrix({ locale }: { locale: Locale }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </TableWrap>
   );
 }
 
@@ -339,7 +340,7 @@ export function EcosystemMapBlock({ locale }: { locale: Locale }) {
 export function HeatmapTable({ locale }: { locale: Locale }) {
   const en = locale === "en";
   return (
-    <div className="table-wrap">
+    <TableWrap label={en ? "Illustrative sample. Ratings: 1 = not ready, 2 = needs preparation, 3 = ready. Not a validated maturity score." : zh("示例。評級：1＝未準備好，2＝需要準備，3＝已準備好。並非經驗證的成熟度分數。", locale)}>
       <table className="data heatmap">
         <caption>{en ? "Illustrative sample. Ratings: 1 = not ready, 2 = needs preparation, 3 = ready. Not a validated maturity score." : zh("示例。評級：1＝未準備好，2＝需要準備，3＝已準備好。並非經驗證的成熟度分數。", locale)}</caption>
         <thead>
@@ -367,7 +368,7 @@ export function HeatmapTable({ locale }: { locale: Locale }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </TableWrap>
   );
 }
 
@@ -515,9 +516,36 @@ export function CaseCard({ locale, c, heading: Heading = "h3" }: { locale: Local
   );
 }
 
-export function CaseCards({ locale, items, heading = "h3" }: { locale: Locale; items: CaseStudy[]; heading?: "h2" | "h3" }) {
+/**
+ * A card for one case page under /cases/{slug} (lib/v52/pages/cases-hub.ts): the page's own heading, and its
+ * opening line naming the client, industry and market.
+ */
+export function CasePageCard({ locale, slug }: { locale: Locale; slug: string }) {
+  const page = caseDetail(`cases/${slug}`, locale) ?? caseDetail(`cases/${slug}`, "en");
+  if (!page) throw new Error(`CasePageCard: no case page "${slug}"`);
+  const first = page.sections[0];
+  const opening = (first && ("blocks" in first ? first.blocks.find((b) => b.type === "p")?.text : first.paragraphs[0]))?.trim();
+  return (
+    <Link className="card card--link" href={href(locale, `/cases/${slug}`)}>
+      <span className="card-meta">
+        <span className="chip chip--sky">{locale === "en" ? "Case" : zh("案例", locale)}</span>
+      </span>
+      <h3>{page.title}</h3>
+      {opening ? <p className="small muted">{opening}</p> : null}
+      <span className="card-foot">
+        {locale === "en" ? "Read the case" : zh("閱讀案例", locale)} <span aria-hidden="true">→</span>
+      </span>
+    </Link>
+  );
+}
+
+/** Case cards: the case pages first (`pages`, by slug), then the case-study records. */
+export function CaseCards({ locale, items, heading = "h3", pages = [] }: { locale: Locale; items: CaseStudy[]; heading?: "h2" | "h3"; pages?: string[] }) {
   return (
     <div className="related-grid">
+      {pages.map((slug) => (
+        <CasePageCard key={`page-${slug}`} locale={locale} slug={slug} />
+      ))}
       {items.map((c) => (
         <CaseCard key={c.slug} locale={locale} c={c} heading={heading} />
       ))}

@@ -17,6 +17,8 @@ const pages = [
   "/zh-hant/knowledge-hub/category/Content%20Marketing", "/zh-hant/knowledge-hub/creative-video-questions",
   // Phase 8.2: the static hub pages and a filtered view rendered by the browser island.
   "/en/knowledge-hub", "/en/knowledge-hub/page/2", "/en/resources?format=guide&q=AI",
+  // Wide tables that scroll sideways at 390 (a keyboard-focusable region, components/ui.tsx TableWrap).
+  "/en/functions/growth", "/en/ai-transformation/ai-readiness-maturity",
 ];
 const tags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"];
 

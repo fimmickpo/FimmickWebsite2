@@ -16,6 +16,14 @@ export function solutionDetail(id: string, locale: Locale): TreeNode[] | null {
   return solutions[id.slice("solutions/".length)]?.[locale] ?? null;
 }
 
+/**
+ * True for a solution detail page with its own copy in this locale: it renders in the solution landing
+ * layout (components/v52/pages/SolutionLanding.tsx), on the legacy component classes.
+ */
+export function isSolutionLanding(id: string | null, locale: Locale): boolean {
+  return Boolean(id && solutionDetail(id, locale));
+}
+
 export function migratedSolutionSlugs(): string[] {
   return Object.keys(solutions);
 }

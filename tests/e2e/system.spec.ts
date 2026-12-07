@@ -119,7 +119,8 @@ test("lead forms put consent before the actions and mark failing fields after a 
 test("the closing panel's email is a link", async ({ page }) => {
   for (const path of ["/en/products/geo", "/en/solutions/property", "/zh-hant/products", "/zh-hans"]) {
     await page.goto(path);
-    await expect(page.locator("main section.final .note a[href='mailto:business@fimmick.com']").last(), path).toBeVisible();
+    // Solution pages close on the industry-page enquiry band (.cta-band), which keeps the email link.
+    await expect(page.locator("main :is(section.final, .cta-band) .note a[href='mailto:business@fimmick.com']").last(), path).toBeVisible();
   }
 });
 

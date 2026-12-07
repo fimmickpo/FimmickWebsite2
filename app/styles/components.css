@@ -329,9 +329,12 @@ a.chip:hover { border-color: var(--ink-2); }
 
 /* ---------- Related links ---------- */
 .related-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-/* Filterable grids (CaseFilter) wrap each card in a cell the filter can hide. */
-.related-grid__cell { display: grid; }
-.related-grid[hidden], .related-grid__cell[hidden] { display: none; }
+.related-grid[hidden] { display: none; }
+/* 7 Dec 2026: paginated listings (Knowledge Hub, Resource Centre, events) use at most three columns, so each
+   card title has room to read on two or three lines; a short list keeps card-sized cards instead of stretching. */
+.related-grid.listing-grid { gap: 20px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .related-grid.listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .related-grid.listing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
 .related-block h2 { font-size: 1.35rem; margin-bottom: 16px; }
 
 /* ---------- Tables ---------- */
