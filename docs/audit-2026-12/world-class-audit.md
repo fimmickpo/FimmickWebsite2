@@ -52,10 +52,13 @@ working markers.
      principle, the guides and videos pages their first guide or video summary;
    - Knowledge Hub articles (`articleDescription` in `lib/resources.ts`) add their first opening paragraph
      that is a full sentence and does not repeat the summary, without markup, in the page's own language.
-     A sentence citing a percentage (a survey result or a platform rule such as Facebook's 20% text limit)
-     is left out of the description, from the opening paragraph and from the summary itself
-     (`withoutPercentSentences`). The article page still shows the summary and body in full. No Knowledge
-     Hub description now shows a percentage. For the 2 zh-Hans Instagram hashtag articles, whose
+     A sentence citing a data figure is left out of the description, from the opening paragraph and from
+     the summary itself (`withoutFigureSentences`): a percentage (a survey result or a platform rule such
+     as Facebook's 20% text limit), a money amount, a quantity in 萬/億/million/billion, a multiple
+     (倍/times), or a number quoted from a survey, study or report or given as an average. Years, list
+     counts ("5 大", "三個秘訣"), versions (iOS 14, GA4) and durations stay. A sentence the summary already
+     has is not repeated from the paragraph. The article page still shows the summary and body in full. No
+     Knowledge Hub description in the build now cites a data figure or repeats a sentence. For the 2 zh-Hans Instagram hashtag articles, whose
      description is a pin, the site owner asked on 8 Dec 2026 for the figure to go: in the pins KHT-192/195/199
      and KHT-202/205/209 the clause with the figure and its caveat were deleted, with no words added
      ("2021年的文章，围绕当时的热门 IG 标签及挑选方法展开介绍。" and "2022年的文章，讨论热门 Reels 主题标签及挑选思路。").
