@@ -30,19 +30,32 @@ const LOCALES = ["en", "zh-hant", "zh-hans"];
  * Knowledge Hub articles with no genuinely English record. Their /en URL answers 308 back to zh-hant, so the
  * English language link goes to the English Knowledge Hub instead (lib/locale-switch-targets.ts).
  */
+let articleIndexCache;
+const articleIndex = () =>
+  (articleIndexCache ??= JSON.parse(fs.readFileSync(fileURLToPath(new URL("../../content/legacy/article-index.json", import.meta.url)), "utf8")));
 let noEnglishArticles;
 function noEnglish(slug) {
-  if (!noEnglishArticles) {
-    const index = JSON.parse(fs.readFileSync(fileURLToPath(new URL("../../content/legacy/article-index.json", import.meta.url)), "utf8"));
-    noEnglishArticles = new Set(index.filter((a) => a.locales?.en?.contentLanguage !== "en").map((a) => a.slug));
-  }
+  noEnglishArticles ??= new Set(articleIndex().filter((a) => a.locales?.en?.contentLanguage !== "en").map((a) => a.slug));
   return noEnglishArticles.has(slug);
+}
+
+/**
+ * Knowledge Hub list pages per locale: the rule in lib/knowledge-paging.ts (listedIn, pageCountFor, 18 a
+ * page), repeated here because this script runs without the TypeScript sources. A list page number a
+ * locale does not reach answers 308 to its hub (next.config.ts), so the language link goes to the hub.
+ */
+const knowledgePages = {};
+function knowledgePageCount(code) {
+  const listed = (a) => (code === "en" ? a.locales?.en?.contentLanguage === "en" : code === "zh-hans" ? Boolean(a.locales?.["zh-hans"]) : Boolean(a.locales?.["zh-hant"] || a.locales?.en));
+  return (knowledgePages[code] ??= Math.max(1, Math.ceil(articleIndex().filter(listed).length / 18)));
 }
 
 /** The language link for one locale: the same page, except the exception above. Shared with the CP1 nav gate. */
 export function switchHref(code, rest) {
   const article = rest.match(/^\/knowledge-hub\/([^/]+)$/);
   if (code === "en" && article && noEnglish(decodeURIComponent(article[1]))) return "/en/knowledge-hub";
+  const listPage = rest.match(/^\/knowledge-hub\/page\/(\d+)$/);
+  if (listPage && Number(listPage[1]) > knowledgePageCount(code)) return `/${code}/knowledge-hub`;
   return `/${code}${rest === "/" ? "" : rest}`;
 }
 const ERROR_PATHS = new Set(["/_not-found", "/_global-error", "/404", "/500", "/_error"]);

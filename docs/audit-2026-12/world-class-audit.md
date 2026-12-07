@@ -1,0 +1,71 @@
+# Site audit, 8 Dec 2026 (base `ce3574a`)
+
+What was checked, what this branch changes, and what is left for an owner decision. No copy, figure,
+client name, date or claim was written: every sentence the branch publishes already appears on the
+page it describes, or in the current English policy.
+
+## Method
+
+A production build (`SITE_ENV=production`) of `main` at `ce3574a`, read page by page from
+`.next/server/app` (1,406 prerendered locale pages), plus the on-demand routes (`/llms.txt`,
+`/llms-full.txt`, `/sitemap.xml`, `/robots.txt`, Knowledge Hub category and list pages) on `next start`.
+For each page: title, meta description, canonical, hreflang set (incl. `x-default`), Open Graph image,
+H1 count, JSON-LD (parsed, typed), image `alt`, internal link targets, and visible text for internal
+working markers.
+
+## Baseline result
+
+| Area | Result on `ce3574a` |
+|---|---|
+| Titles, canonicals, hreflang + `x-default`, OG image | Present on all 1,406 pages; titles fit 65 characters |
+| H1 | Exactly one on every page |
+| Structured data | Every page: Organization + WebSite; 1,403 BreadcrumbList; Article ×842, CollectionPage ×141, Service ×97, Event ×72, FAQPage ×60, SoftwareApplication ×36, plus About/Contact/Person/VideoObject. All parse |
+| Images | No `<img>` without `alt` |
+| Crawl policy | `robots.txt` allows search and AI crawlers, disallows `/api/`; `llms.txt` and `llms-full.txt` are served and built from page metadata |
+| **Internal markers** | **2 pages failed:** `/zh-hant/privacy` and `/zh-hant/data-deletion` showed 11 sentences that call policy points "待確認" (Meta data retention, storage location and provider, deletion timing, what a request must include). The English policy states each of these. The CI public-notes allowlist kept them as a locked legal body |
+| Meta descriptions | 290 pages under 45 CJK / 70 Latin characters, mostly zh case studies, AI-transformation workstreams, functions, industries and ecosystem pages, whose description was one clause |
+| Language links | Chinese Knowledge Hub list pages 8–20 linked "EN" to English page numbers that do not exist and answer 308 |
+
+## Changes on this branch
+
+1. **No draft markers on published pages.** `/zh-hant/privacy` and `/zh-hant/data-deletion` render the
+   current English policy (`lib/v52/pages/legal.ts`, `SUPERSEDED_LEGAL`), as `/zh-hans/privacy` and
+   `/zh-hans/data-deletion` already do. The article keeps `lang="en"`; title, description, breadcrumbs and
+   the "本頁內容" index stay Traditional. The 11 allowlist rows leave
+   `scripts/v52/fixtures/public-notes-allowlist.json` (`NOTE_OCCURRENCES` 14 → 3).
+2. **Release gate.** `scripts/content/assert-public-copy.mjs` fails the build check when any published page
+   (visible text, title, description or social tags) shows 待確認 / 待确认, TBC, TBD, TODO, FIXME,
+   "image TBD", "Pending confirmation", lorem ipsum, "INTERNAL DRAFT", ledger message ids or 〔…〕 notes.
+   It runs in CI after the indexability check.
+3. **Fuller meta descriptions.** `describeWith` (`lib/seo.ts`) appends a sentence the page already shows
+   when the description is thin: case studies add the outcome, workstreams the answer, functions the
+   problem, industries the output, ecosystem pages the "why". An explicit `seoDescription` is never
+   touched, and `fitDescription` still keeps whole sentences within 155 characters. The page's WebPage
+   JSON-LD uses the same text.
+4. **Language links.** A Knowledge Hub list page the other locale does not have links to that locale's hub
+   (server `lib/locale-switch-targets.ts`, client `ChromeBehavior.tsx`, and the post-build stamp
+   `scripts/v52/locale-html-artifacts.mjs`, which the CP1 nav gate shares), so no header link answers 308.
+
+## Left for an owner decision (not done: needs approved copy, assets or a policy call)
+
+- **Traditional privacy and data-deletion translation.** A reviewed zh-Hant translation of the current
+  English policy should replace the old body in `content/v52/pages/legal.json`; then drop the two ids from
+  `SUPERSEDED_LEGAL`.
+- **`/case-studies/*` in `llms.txt`.** The 21 case-study pages are in the sitemap but not in `llms.txt`;
+  `tests/unit/t979u.test.ts` bans the string `/case-studies` from that file (it was the old hub slug, now
+  `/cases`). Listing the individual pages would help AI answers; it needs that rule narrowed.
+- **Remaining thin descriptions** (about 260): legacy Knowledge Hub articles keep the description they were
+  published with, and catalog pages (`content/v52/meta-descriptions.json`) follow the approved-copy
+  process. A few English-URL archive articles carry a Chinese description because the article is Chinese.
+- **New content and visual changes.** Further pages, FAQs, client names, figures or photography need
+  approved source material; this pass added none. Design was reviewed for regressions only.
+
+## Verification
+
+`next build` (production) and the CI chain (`stamp-locale-hrefs`, `csp-meta`, `home-font-hints`), then:
+`assert-production-build`, `assert-public-copy` (new), `csp-meta --check`, `home-font-hints --check`,
+`assert-cp1-build-output --checks=nav,notes,routes`, `assert-known-baseline --part=html`, `tsc`, `eslint`
+and `vitest`. On the Windows machine used, the same 8 tests in three suites fail with and without this
+branch, for local reasons: `fs.symlinkSync` `EPERM` in `locale-html-artifacts`, the adapter layout in
+`postbuild-adapter-layout`, the hero font path in `fonts`. CI on Linux runs them. `assert-known-baseline`
+and the `routes` check were run with a local fix for their Windows path handling, not committed.

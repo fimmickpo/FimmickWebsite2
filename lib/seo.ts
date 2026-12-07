@@ -76,6 +76,25 @@ export function fitDescription(text: string) {
   return out.trim().length >= 70 ? out.trim() : clip(clean, 155);
 }
 
+/**
+ * A thin description gets a second sentence the page already shows. Search results and AI answers quote
+ * the meta description; a one-line question or problem statement (most of them in Chinese, where 30
+ * characters is one clause) says too little. Below the threshold the supporting copy is appended, and
+ * fitDescription then keeps whole sentences within 155 characters. Nothing is written that the page
+ * does not publish.
+ */
+export function describeWith(primary: string, ...support: string[]) {
+  const thin = (text: string) => text.trim().length < (/[㐀-鿿]/.test(text) ? 45 : 70);
+  let out = primary.trim();
+  for (const extra of support) {
+    if (!thin(out)) break;
+    const next = extra.trim();
+    if (!next || out.includes(next)) continue;
+    out = /[㐀-鿿]$|[。！？]$/.test(out) ? `${out}${next}` : `${out} ${next}`;
+  }
+  return out;
+}
+
 export function pageMetadata({ locale, path, title: rawTitle, description: rawDescription, type = "website", alternates = ["en", "zh-hant", "zh-hans"], image = "/og.png", generatedImage = false, publishedTime, modifiedTime }: Input): Metadata {
   const languages: Record<string, string> = {};
   for (const alt of alternates) languages[localeMeta[alt].hreflang] = localeUrl(alt, path);

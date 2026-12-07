@@ -19,11 +19,17 @@ export function ChromeBehavior() {
     const suffix = () => `${safeQueryForLocaleSwitch(window.location.search)}${window.location.hash}`;
     const pathFor = (code: string) => {
       if (rest === "/") return `/${code}`;
-      // A Knowledge Hub article with no English version lists no English alternate; its /en URL only
-      // redirects back, so the English link goes to the English Knowledge Hub (as localeSwitchTarget does).
-      if (code === "en" && /^\/knowledge-hub\/[^/]+$/.test(rest)) {
+      // A Knowledge Hub article with no English version, or a list page number English does not reach,
+      // lists no English alternate; its /en URL only redirects, so the English link goes to the English
+      // Knowledge Hub (as localeSwitchTarget does).
+      if (code === "en" && /^\/knowledge-hub\/(?:page\/\d+|[^/]+)$/.test(rest)) {
         const alternates = [...document.querySelectorAll<HTMLLinkElement>('head link[rel="alternate"][hreflang]')].map((l) => l.hreflang);
         if (alternates.length && !alternates.includes("en")) return "/en/knowledge-hub";
+      }
+      // The same for a list page number the other Chinese script does not reach.
+      if (code !== "en" && /^\/knowledge-hub\/page\/\d+$/.test(rest)) {
+        const alternates = [...document.querySelectorAll<HTMLLinkElement>('head link[rel="alternate"][hreflang]')].map((l) => l.hreflang.toLowerCase());
+        if (alternates.length && !alternates.includes(code)) return `/${code}/knowledge-hub`;
       }
       const encoded = rest
         .split("/")

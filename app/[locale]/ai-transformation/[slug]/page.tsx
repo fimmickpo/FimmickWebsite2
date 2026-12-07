@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { href, t, type L, type Locale, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
-import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { describeWith, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { paths } from "@/lib/routes";
 import { workstreams, workstreamById } from "@/content/transformation";
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   const locale = await resolveLocale(params);
   const w = find((await params).slug);
   if (!w) return {};
-  return pageMetadata({ locale, path: paths.workstream(w.id), title: t(w.name, locale), description: t(w.leadershipQuestion, locale) });
+  return pageMetadata({ locale, path: paths.workstream(w.id), title: t(w.name, locale), description: describeWith(t(w.leadershipQuestion, locale), t(w.answer, locale)) });
 }
 
 function Table({ locale, head, rows, caption }: { locale: Locale; head: L[]; rows: L[][]; caption: L }) {
@@ -144,7 +144,7 @@ export default async function WorkstreamPage({ params }: SlugParams) {
   const internal = caseBySlug("fimmick-ai-native-operating-model")!;
   return (
     <>
-      <JsonLd data={webPageJsonLd({ locale, path: paths.workstream(w.id), title: t(w.name, locale), description: t(w.leadershipQuestion, locale) })} />
+      <JsonLd data={webPageJsonLd({ locale, path: paths.workstream(w.id), title: t(w.name, locale), description: describeWith(t(w.leadershipQuestion, locale), t(w.answer, locale)) })} />
       <PageHero
         locale={locale}
         crumbs={[{ label: en ? "AI Transformation" : zh("AI 轉型", locale), path: "/ai-transformation" }, { label: t(w.name, locale) }]}

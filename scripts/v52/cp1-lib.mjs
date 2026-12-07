@@ -13,7 +13,7 @@ export const repoRoot = path.resolve(here, "..", "..");
 export const notesAllowlistPath = path.join(here, "fixtures/public-notes-allowlist.json");
 export const metadataAllowlistPath = path.join(here, "fixtures/zh-hans-metadata-allowlist.json");
 
-export const NOTE_OCCURRENCES = 14;
+export const NOTE_OCCURRENCES = 3;
 // wave_a: the remaining 8 pages now emit fully Simplified metadata.
 export const HANS_META_PAGES = 0;
 export const HANS_META_FIELDS = 0;
