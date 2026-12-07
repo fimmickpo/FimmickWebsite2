@@ -81,3 +81,19 @@ describe("post-build language links agree with the rendered ones", () => {
     }
   });
 });
+
+describe("zh-Hant privacy and data-deletion follow the current English policy", () => {
+  type N = string | { el?: string; href?: string; c?: N[] } | N[];
+  const shape = (n: N): unknown =>
+    typeof n === "string" ? "text" : Array.isArray(n) ? n.map(shape) : { el: n.el, href: n.href?.replace(/^\/(en|zh-hant)\//, "/~/"), c: (n.c ?? []).map(shape) };
+  for (const id of ["privacy", "data-deletion"]) {
+    it(`${id}: same elements and links as the English body, in Traditional Chinese`, () => {
+      const hant = legalDetail(id, "zh-hant") as unknown as N;
+      expect(shape(hant)).toEqual(shape(legalDetail(id, "en") as unknown as N));
+      const text = strings(hant).join("");
+      expect(text).toMatch(/30 日/);
+      expect(text).toMatch(/新加坡/);
+      expect(text).not.toMatch(/待確認|尚未確認/);
+    });
+  }
+});

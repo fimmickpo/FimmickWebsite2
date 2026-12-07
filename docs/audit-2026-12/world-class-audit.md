@@ -28,10 +28,14 @@ working markers.
 
 ## Changes on this branch
 
-1. **No draft markers on published pages.** `/zh-hant/privacy` and `/zh-hant/data-deletion` render the
-   current English policy (`lib/v52/pages/legal.ts`, `SUPERSEDED_LEGAL`), as `/zh-hans/privacy` and
-   `/zh-hans/data-deletion` already do. The article keeps `lang="en"`; title, description, breadcrumbs and
-   the "本頁內容" index stay Traditional. The 11 allowlist rows leave
+1. **No draft markers on published pages; current Traditional policy.** The 11 outdated zh-Hant lines in
+   `/zh-hant/privacy` and `/zh-hant/data-deletion` are retranslated from the current English policy
+   (sharing with Supabase, Vercel and OpenRouter; storage in Singapore; retention; 7-day backups;
+   30-day deletion; what a request should include; the business_management scope). Every other line
+   already matched the English and keeps its wording; a test holds the two bodies to the same elements and
+   links. "Access token" is 存取令牌, whose characters the site's Noto subset already covers.
+   `SUPERSEDED_LEGAL` (`lib/v52/pages/legal.ts`) stays as the fallback for a locale body that falls behind
+   the English one; it is empty. The 11 allowlist rows leave
    `scripts/v52/fixtures/public-notes-allowlist.json` (`NOTE_OCCURRENCES` 14 → 3).
 2. **Release gate.** `scripts/content/assert-public-copy.mjs` fails the build check when any published page
    (visible text, title, description or social tags) shows 待確認 / 待确认, TBC, TBD, TODO, FIXME,
@@ -48,9 +52,11 @@ working markers.
 
 ## Left for an owner decision (not done: needs approved copy, assets or a policy call)
 
-- **Traditional privacy and data-deletion translation.** A reviewed zh-Hant translation of the current
-  English policy should replace the old body in `content/v52/pages/legal.json`; then drop the two ids from
-  `SUPERSEDED_LEGAL`.
+- **Legal review of the zh-Hant translation** of the privacy and data-deletion policies, and of one
+  English line both pages share: the data-deletion page says the Privacy Policy explains "which points remain
+  unconfirmed", though the policy now confirms each point. The Traditional line mirrors the English.
+- **zh-Hans privacy and data deletion** still show the English policy; they can now be converted from the
+  updated Traditional text (`tests/unit/zh-hans-legal.test.ts` records why they were held back).
 - **`/case-studies/*` in `llms.txt`.** The 21 case-study pages are in the sitemap but not in `llms.txt`;
   `tests/unit/t979u.test.ts` bans the string `/case-studies` from that file (it was the old hub slug, now
   `/cases`). Listing the individual pages would help AI answers; it needs that rule narrowed.
