@@ -174,11 +174,13 @@ test.describe("navigation", () => {
     const toggle = page.getByRole("button", { name: "Menu" });
     await toggle.click();
     const drawer = page.getByRole("dialog");
-    for (const label of ["Products", "Solutions", "Services"]) {
+    // 7 Dec 2026 menu: five sections; Cases sits inside Resources, never as a top-level row.
+    for (const label of ["Products", "Solutions", "Services", "Resources", "About"]) {
       await expect(drawer.getByRole("button", { name: label, exact: true })).toBeVisible();
     }
-    await expect(drawer.getByRole("link", { name: "About", exact: true })).toBeVisible();
     await expect(drawer.getByRole("link", { name: "Cases", exact: true })).toHaveCount(0);
+    await drawer.getByRole("button", { name: "Resources", exact: true }).click();
+    await expect(drawer.getByRole("link", { name: "Cases", exact: true })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(drawer).toBeHidden();
     await expect(toggle).toBeFocused();

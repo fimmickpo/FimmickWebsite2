@@ -9,9 +9,14 @@ describe("13 Nov product features and R1 copy", () => {
     expect(publishedMain("zh-hant", "services")).toContain("統籌各渠道推廣");
   });
 
-  it("uses an R1 Simplified chrome label verbatim", () => {
-    expect(publishedChrome("zh-hans").header).toContain("吸引合适的受众");
-    expect(publishedChrome("zh-hans").header).not.toContain("Reach and attract the right people");
+  // 7 Dec 2026 menu: Services is grouped by the six service objectives (the labels the service pages show
+  // in their eyebrow); the R1 pillar sentences ("吸引合适的受众" …) went with the old four-pillar grouping.
+  it("uses Simplified group labels in the zh-Hans menu, never the English ones", () => {
+    const header = publishedChrome("zh-hans").header;
+    const services = header.slice(header.indexOf('id="dd2"'), header.indexOf('<div class="dd-foot">', header.indexOf('id="dd2"')));
+    expect([...services.matchAll(/<p class="dd-ghead">([^<]+)<\/p>/g)].map((m) => m[1])).toEqual(["获客", "转化", "留客", "洞察", "自动化", "扩展"]);
+    expect(header).not.toContain("Reach and attract the right people");
+    expect(header).not.toMatch(/<p class="dd-ghead">[A-Za-z]/);
   });
 
   for (const locale of locales) {
