@@ -136,26 +136,35 @@ describe("Knowledge Hub article descriptions", () => {
     expect(articleDescription("高達 97% 的受訪者這樣認為。我們需要掌握哪些技能", body("這一段才是文章真正的開首內容。"))).toBe("我們需要掌握哪些技能這一段才是文章真正的開首內容。");
     expect(articleDescription("只有 20% 的一句。", body("這一段才是文章真正的開首內容。"))).toBe("這一段才是文章真正的開首內容。");
   });
-  it("leaves out other data figures but keeps years, list counts and durations", () => {
+  it("leaves out other data figures", () => {
     const one = (x: string) => articleDescription(x, body("這一段才是文章真正的開首內容。"));
     expect(one("你知道全球每天花多少時間在YouTube上嗎？答案是10億小時。")).toBe("你知道全球每天花多少時間在YouTube上嗎？這一段才是文章真正的開首內容。");
     expect(one("即是投放 $1,000 廣告，要額外支付 $ 300 給蘋果。")).toBe("這一段才是文章真正的開首內容。");
     expect(one("CPC 於十年間增加了 4.2 倍。")).toBe("這一段才是文章真正的開首內容。");
     expect(one("調查顯示用戶每月平均只會給 6 個 Like。")).toBe("這一段才是文章真正的開首內容。");
     expect(one("有人說一個貼文要五萬。")).toBe("這一段才是文章真正的開首內容。");
-    const kept = "認識 2024 年數碼營銷的 5 大趨勢！歡迎參加我們簡短的 5 分鐘問卷調查，了解 iOS 14 的影響。";
-    expect(one(kept)).toBe(kept);
+  });
+  it("leaves out years and counts too, but keeps names with digits and durations", () => {
+    const one = (x: string) => articleDescription(x, body("這一段才是文章真正的開首內容。"));
+    expect(one("認識 2024 年數碼營銷的趨勢！品牌要做好準備。")).toBe("品牌要做好準備。這一段才是文章真正的開首內容。");
+    expect(one("本文破解自主營銷的 5 大迷思。讓我們分享三個秘密招式！品牌要做好準備。")).toBe("品牌要做好準備。這一段才是文章真正的開首內容。");
+    const kept = "歡迎參加我們簡短的 5 分鐘問卷，了解 iOS 14、GA4 及 B2B 營銷的影響。";
+    expect(one(kept)).toBe(kept + "這一段才是文章真正的開首內容。");
+  });
+  it("reads further paragraphs until the description is long enough", () => {
+    const blocks = { blocks: [{ t: "p" as const, x: "2019 年是重要的一年。" }, { t: "p" as const, x: "這一段才是文章真正的開首內容。" }, { t: "p" as const, x: "第二段補充更多內容，令描述更完整。" }], borrowed: false, lang: "zh-hant" as const };
+    expect(articleDescription("短摘要。", blocks)).toBe("短摘要。這一段才是文章真正的開首內容。第二段補充更多內容，令描述更完整。");
   });
   it("does not repeat a summary whose opening paragraph differs only in spacing and figures", () => {
     expect(articleDescription("你知道每天花多少時間在YouTube上嗎？答案是10億小時。那麼，要怎樣制定策略呢？", body("你知道每天花多少時間在 YouTube 上嗎？答案是10億小時。那麼，要怎樣制定策略呢？"))).toBe("你知道每天花多少時間在YouTube上嗎？那麼，要怎樣制定策略呢？");
   });
   it("drops a sentence the summary already has from the paragraph it adds", () => {
-    expect(articleDescription("怎樣獲得更多 Like？讓我們分享三個招式！", body("怎樣獲得更多 Like？網上有不少小貼士，不過是否每一個都是正確的？"))).toBe("怎樣獲得更多 Like？讓我們分享三個招式！網上有不少小貼士，不過是否每一個都是正確的？");
+    expect(articleDescription("怎樣獲得更多 Like？讓我們分享秘密招式！", body("怎樣獲得更多 Like？網上有不少小貼士，不過是否每一個都是正確的？"))).toBe("怎樣獲得更多 Like？讓我們分享秘密招式！網上有不少小貼士，不過是否每一個都是正確的？");
   });
   it("keeps the summary for pinned zh-Hans pages, borrowed bodies and another script", () => {
-    expect(articleDescription("短摘要。", body("第一段。"), { pinned: true })).toBe("短摘要。");
-    expect(articleDescription("有 87% 的人。短摘要。", body("第一段。"), { pinned: true })).toBe("短摘要。");
-    expect(articleDescription("短摘要。", body("第一段。", true), { locale: "zh-hans" })).toBe("短摘要。");
+    expect(articleDescription("有 87% 的人。短摘要。", body("第一段。"), { pinned: true, locale: "zh-hans" })).toBe("短摘要。");
+    expect(articleDescription("简短摘要。", body("這一段才是文章真正的開首內容。"), { pinned: true, locale: "zh-hans" })).toBe("简短摘要。这一段才是文章真正的开首内容。");
+    expect(articleDescription("短摘要。", body("第一段。", true, "zh-hans"), { locale: "zh-hant" })).toBe("短摘要。");
     expect(articleDescription("短摘要。", body("這是借用但同語言的第一段。", true), { locale: "zh-hant" })).toBe("短摘要。這是借用但同語言的第一段。");
     expect(articleDescription("短摘要。", body("An English opening paragraph."))).toBe("短摘要。");
   });
