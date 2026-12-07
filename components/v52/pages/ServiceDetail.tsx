@@ -3,6 +3,7 @@ import { zh, type Locale } from "@/lib/i18n";
 import type { ServiceBlock, ServiceDetailContent } from "@/lib/v52/pages/services";
 import { serviceRelated } from "@/lib/v52/related-links";
 import { RelatedLinks } from "@/components/v52/pages/RelatedLinks";
+import { plainHeading as plain, sectionAnchors } from "@/lib/anchors";
 
 /**
  * A v5.2 service detail page as a component (R9 pilot). It renders the same document the catalog's
@@ -17,7 +18,7 @@ import { RelatedLinks } from "@/components/v52/pages/RelatedLinks";
  */
 export function ServiceDetail({ id, content, locale }: { id?: string; content: ServiceDetailContent; locale: Locale }) {
   const related = id ? serviceRelated(id.replace(/^services\//, ""), locale) : [];
-  const anchors = sectionAnchors(content.sections.map((s) => s.heading));
+  const anchors = sectionAnchors(content.sections.map((s) => s.heading), ["service-body", "related", "service-toc-title"]);
   const relatedHeading = { en: "Related", zh: "相關內容" };
   const toc = content.sections.map((s, i) => ({ id: anchors[i], label: plain(s.heading) }));
   if (related.length) toc.push({ id: "related", label: locale === "en" ? relatedHeading.en : zh(relatedHeading.zh, locale) });
@@ -68,27 +69,6 @@ export function ServiceDetail({ id, content, locale }: { id?: string; content: S
     </div>
   );
 }
-
-/** Anchor ids for section headings: a Latin slug when the heading has one, else section-N; always unique. */
-export function sectionAnchors(headings: string[]): string[] {
-  const used = new Set<string>(["service-body", "related", "service-toc-title"]);
-  return headings.map((heading, i) => {
-    const slug = plain(heading)
-      .toLowerCase()
-      .normalize("NFKD")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 48)
-      .replace(/-+$/, "");
-    const base = /[㐀-鿿]/.test(heading) || slug.length < 3 ? `section-${i + 1}` : slug;
-    let id = base;
-    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
-    used.add(id);
-    return id;
-  });
-}
-
-const plain = (text: string) => text.replace(/\*\*/g, "").replace(/\[(.+?)\]\([^)]*\)/g, "$1");
 
 function Section({ id, heading, blocks }: { id: string; heading: string; blocks: ServiceBlock[] }) {
   return (
