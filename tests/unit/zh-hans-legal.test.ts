@@ -21,10 +21,10 @@ const attrs = (n: Node, key: "href" | "lang", out: string[] = []): string[] => {
 
 // 6 Dec 2026 (owner's go-ahead): the zh-Hans terms and cookies pages showed the English policy. They are
 // now the zh-Hant text converted with the site's own table (lib/hans), as every other zh-Hans page is.
-// Privacy and data deletion stay English: their zh-Hant text is an older draft that still calls points
-// "待確認" that the English policy now states, so converting it would publish outdated policy text.
+// Privacy and data deletion stayed English while their zh-Hant text was an older draft that called points
+// "待確認". 8 Dec 2026: the zh-Hant text follows the current English policy, so all four are converted.
 describe("zh-Hans legal pages", () => {
-  for (const id of ["terms", "cookies"]) {
+  for (const id of ["terms", "cookies", "privacy", "data-deletion"]) {
     it(`${id} is the zh-Hant text converted to Simplified, with zh-Hans links`, () => {
       const hant = v52RenderedTree(id, "zh-hant") as unknown as Node;
       const hans = v52RenderedTree(id, "zh-hans") as unknown as Node;

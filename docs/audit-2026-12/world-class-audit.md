@@ -35,8 +35,10 @@ working markers.
    already matched the English and keeps its wording; a test holds the two bodies to the same elements and
    links. "Access token" is 存取令牌, whose characters the site's Noto subset already covers.
    `SUPERSEDED_LEGAL` (`lib/v52/pages/legal.ts`) stays as the fallback for a locale body that falls behind
-   the English one; it is empty. The 11 allowlist rows leave
-   `scripts/v52/fixtures/public-notes-allowlist.json` (`NOTE_OCCURRENCES` 14 → 3).
+   the English one; it is empty. `/zh-hans/privacy` and `/zh-hans/data-deletion` are converted from the
+   new Traditional text with `lib/hans` (body, title, description), as terms and cookies were on 6 Dec.
+   Twelve allowlist rows leave `scripts/v52/fixtures/public-notes-allowlist.json` (the eleven zh-Hant 待確認
+   rows and the English row on `/zh-hans/privacy`; `NOTE_OCCURRENCES` 14 → 2).
 2. **Release gate.** `scripts/content/assert-public-copy.mjs` fails the build check when any published page
    (visible text, title, description or social tags) shows 待確認 / 待确认, TBC, TBD, TODO, FIXME,
    "image TBD", "Pending confirmation", lorem ipsum, "INTERNAL DRAFT", ledger message ids or 〔…〕 notes.
@@ -52,11 +54,9 @@ working markers.
 
 ## Left for an owner decision (not done: needs approved copy, assets or a policy call)
 
-- **Legal review of the zh-Hant translation** of the privacy and data-deletion policies, and of one
+- **Legal review of the zh-Hant translation** (and the zh-Hans conversion) of the privacy and data-deletion policies, and of one
   English line both pages share: the data-deletion page says the Privacy Policy explains "which points remain
   unconfirmed", though the policy now confirms each point. The Traditional line mirrors the English.
-- **zh-Hans privacy and data deletion** still show the English policy; they can now be converted from the
-  updated Traditional text (`tests/unit/zh-hans-legal.test.ts` records why they were held back).
 - **`/case-studies/*` in `llms.txt`.** The 21 case-study pages are in the sitemap but not in `llms.txt`;
   `tests/unit/t979u.test.ts` bans the string `/case-studies` from that file (it was the old hub slug, now
   `/cases`). Listing the individual pages would help AI answers; it needs that rule narrowed.
