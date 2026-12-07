@@ -10,7 +10,7 @@ import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
 import { v52ProductIds } from "@/lib/v52/routes";
 import { href, t, zh } from "@/lib/i18n";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
-import { pageMetadata } from "@/lib/seo";
+import { describeWith, pageMetadata } from "@/lib/seo";
 import { paths, productSlug } from "@/lib/routes";
 import { products } from "@/content/products";
 import { solutionById } from "@/content/solutions";
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   if (v52) return v52Metadata(locale, v52);
   const p = find(slug);
   if (!p) return {};
-  return pageMetadata({ locale, path: paths.product(p.id), title: p.seoTitle ? t(p.seoTitle, locale) : `${p.name} — ${t(p.descriptor, locale)}`, description: t(p.seoDescription ?? p.summary, locale), generatedImage: true });
+  return pageMetadata({ locale, path: paths.product(p.id), title: p.seoTitle ? t(p.seoTitle, locale) : `${p.name} — ${t(p.descriptor, locale)}`, description: p.seoDescription ? t(p.seoDescription, locale) : describeWith(t(p.summary, locale), p.whoFor ? t(p.whoFor, locale) : ""), generatedImage: true });
 }
 
 export default async function ProductPage({ params }: SlugParams) {

@@ -12,9 +12,19 @@ import type { TreeNode } from "@/lib/v52/pages/tree";
 
 const legal = data as unknown as Record<string, Partial<Record<Locale, TreeNode[]>>>;
 
+/**
+ * Policies whose own text in a locale is an older draft and must not be published: such a route renders the
+ * English policy (the article carries lang="en"), as zh-Hans privacy and data-deletion do. Empty since
+ * 8 Dec 2026, when the zh-Hant privacy and data-deletion bodies were retranslated from the current English
+ * policy. Add an id here instead of publishing a locale body that falls behind the English one.
+ */
+export const SUPERSEDED_LEGAL: Partial<Record<Locale, readonly string[]>> = {};
+
 /** The migrated content for a catalog id such as "privacy", or null when it is not migrated. */
 export function legalDetail(id: string, locale: Locale): TreeNode[] | null {
-  return Object.hasOwn(legal, id) ? (legal[id][locale] ?? null) : null;
+  if (!Object.hasOwn(legal, id)) return null;
+  if (SUPERSEDED_LEGAL[locale]?.includes(id)) return legal[id].en ?? null;
+  return legal[id][locale] ?? null;
 }
 
 export function migratedLegalIds(): string[] {

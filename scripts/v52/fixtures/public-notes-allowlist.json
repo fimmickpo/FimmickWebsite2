@@ -2,15 +2,16 @@
   "provenance": {
     "baselineCommit": "3cd554d18868144861572f265aab0e5d02cc2857",
     "source": "public-notes-recheck-3cd554d.tsv rows with present_on_prod_3cd554d=True",
-    "occurrences": 14,
-    "entries": 14,
+    "occurrences": 2,
+    "entries": 2,
     "region": "Visible text inside <main>, excluding nested nav, script, style, noscript, and svg. Counts are non-overlapping longest exact matches, so a short note inside a longer allowlisted note is not counted twice.",
-    "entriesSha256": "a00aefccf9e2162dba9f35a293afeccdcde0071adddcbaba2597487462300174",
+    "entriesSha256": "7893d56ae845ff5ea2d9fa1d2b2195926bb9551e52b577a377379d43f5f0e1bd",
     "t979u": "Routes follow the D13 slugs (/products/ai-website, /products/crm-ops). No note was added or removed.",
     "t1113": "Public hold chips and status notes are no longer rendered. Legal-body 待確認 sentences that remain on the page stay allowlisted.",
     "r2_9": "Removed 12 stale rows because emitted public HTML and the catalog no longer contain their text; NOTE_OCCURRENCES was updated to 16 in the same change.",
     "wave_a": "WA-04-023 updated the emitted solutions note wording.",
-    "unified_v3": "Phase 1 solutions overview replaced the advertising scenario that carried the two /en/solutions capability caveats. Those two notes are no longer emitted, so they left this allowlist. NOTE_OCCURRENCES is 14."
+    "unified_v3": "Phase 1 solutions overview replaced the advertising scenario that carried the two /en/solutions capability caveats. Those two notes are no longer emitted, so they left this allowlist. NOTE_OCCURRENCES is 14.",
+    "audit_2026_12": "The zh-Hant privacy and data-deletion bodies were retranslated from the current English policy and the zh-Hans pages converted from them, so the eleven zh-Hant 待確認 rows and the English row on /zh-hans/privacy left this allowlist. NOTE_OCCURRENCES is 2."
   },
   "entries": [
     {
@@ -23,78 +24,6 @@
       "route": "/en/privacy",
       "locale": "en",
       "text": "Depending on your jurisdiction, you may have the right to access, correct, delete, or restrict the processing of your personal data. You may also have the right to data portability and to withdraw consent. To exercise any of these rights, contact us at",
-      "count": 1
-    },
-    {
-      "route": "/zh-hans/privacy",
-      "locale": "zh-hans",
-      "text": "Depending on your jurisdiction, you may have the right to access, correct, delete, or restrict the processing of your personal data. You may also have the right to data portability and to withdraw consent. To exercise any of these rights, contact us at",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/data-deletion",
-      "locale": "zh-hant",
-      "text": "Meta 平台資料的存放位置及存放供應商為待確認。由於該等事實尚未確認，本頁不描述針對特定供應商的刪除方法。",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/data-deletion",
-      "locale": "zh-hant",
-      "text": "。本頁沒有確認刪除要求的郵寄地址、線上表格，或產品內的控制項。要求必須包含的內容，包括需要提供哪個 Facebook 專頁、Instagram 帳戶或用戶身分，為待確認。Fimmick Limited 刪除該等資料所需的時間為待確認。",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/data-deletion",
-      "locale": "zh-hant",
-      "text": "你可以在 Facebook 帳戶設定及 Instagram 帳戶設定中，移除 FIMMICK Content Calendar 的存取。選單名稱由 Meta 設定，並可能變更，因此本頁不列出特定選單路徑。移除該存取後，FIMMICK 不會再透過你所移除的連接進一步收集資料。移除存取本身，並不確認 Fimmick Limited 已刪除其已經持有的 Meta 平台資料。中斷連接應用程式會否自動刪除已存放的副本，為待確認。",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/privacy",
-      "locale": "zh-hant",
-      "text": "FIMMICK Content Calendar 使用下列 Meta 權限。若某項權限可能返回第 7.1 節所列類別以外的資料，該等額外資料會標明為待確認。",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/privacy",
-      "locale": "zh-hant",
-      "text": "FIMMICK 使用 Meta 平台資料以營運 FIMMICK Content Calendar。在你授權發佈時，本產品會代表你在 Facebook 及 Instagram 發佈帖文。FIMMICK 亦會使用 Meta 提供的 Facebook 專頁資訊、Instagram 帳戶資訊、帖文內容、洞察資料及留言，以便你在 FIMMICK Content Calendar 內查看該等資訊。除本節所述用途以外的任何用途，均為待確認。",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/privacy",
-      "locale": "zh-hant",
-      "text": "Meta 平台資料的保留期為待確認。由於該期限尚未確認，本政策沒有為該等資料列明日數、月數或年數。",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/privacy",
-      "locale": "zh-hant",
-      "text": "Meta 平台資料的存放位置、存放該等資料的供應商，以及存放方式，均為待確認。",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/privacy",
-      "locale": "zh-hant",
-      "text": "business_management：你在連接 Facebook 專頁或 Instagram 帳戶時授予的業務管理權限。此權限下，除 Facebook 專頁資訊、Instagram 帳戶資訊、帖文內容、洞察資料及留言以外的資料，為待確認。",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/privacy",
-      "locale": "zh-hant",
-      "text": "。Fimmick Limited 完成刪除要求所需的時間為待確認。",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/privacy",
-      "locale": "zh-hant",
-      "text": "我們可能與協助我們營運網站及業務的受信任服務供應商分享你的資訊（例如電郵發送服務及分析服務供應商）。該等供應商受合約約束，須保護你的資料，且只可將資料用於我們所委託的特定服務。第 7 節所述的 Meta 平台資料會否與任何服務供應商分享，以及該供應商的身分，均為待確認。",
-      "count": 1
-    },
-    {
-      "route": "/zh-hant/privacy",
-      "locale": "zh-hant",
-      "text": "我們會在達成本政策所述目的所需的期間，或法律要求的期間，保留你的個人資料。當不再需要該等資料時，我們會安全地刪除或將其匿名化。Meta 平台資料的保留期為待確認。請參閱第 7.5 節。",
       "count": 1
     }
   ]

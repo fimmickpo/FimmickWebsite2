@@ -52,7 +52,7 @@
   "data-deletion": {
     "en": "This page explains how to ask Fimmick Limited (FIMMICK) to delete Meta Platform Data that FIMMICK receives when you connect Facebook or Instagram to FIMMICK Content Calendar.",
     "zh-hant": "你無需登入，亦無需建立帳戶，即可閱讀本說明。Meta 平台資料指隱私政策所述的 Facebook 專頁資訊、Instagram 帳戶資訊、帖文內容、洞察資料及留言。",
-    "zh-hans": "This page explains how to ask Fimmick Limited (FIMMICK) to delete Meta Platform Data that FIMMICK receives when you connect Facebook or Instagram to FIMMICK Content Calendar."
+    "zh-hans": "你无需登录，亦无需建立帐户，即可阅读本说明。Meta 平台资料指隐私政策所述的 Facebook 专页信息、Instagram 帐户信息、帖文内容、洞察资料及留言。"
   },
   "partners": {
     "en": "Partner with us to bring FIMMICK products to your customers. We will walk you through how it works.",
@@ -61,7 +61,8 @@
   },
   "privacy": {
     "en": "This Privacy Policy describes how Fimmick Limited (FIMMICK) handles personal data in connection with the FIMMICK website, FIMMICK services, and the FIMMICK Content Calendar application.",
-    "zh-hant": "本隱私政策說明 Fimmick Limited（FIMMICK）如何處理與 FIMMICK 網站、FIMMICK 服務，以及 FIMMICK Content Calendar 應用程式有關的個人資料。"
+    "zh-hant": "本隱私政策說明 Fimmick Limited（FIMMICK）如何處理與 FIMMICK 網站、FIMMICK 服務，以及 FIMMICK Content Calendar 應用程式有關的個人資料。",
+    "zh-hans": "本隐私政策说明 Fimmick Limited（FIMMICK）如何处理与 FIMMICK 网站、FIMMICK 服务，以及 FIMMICK Content Calendar 应用程序有关的个人资料。"
   },
   "services/ai-training": {
     "en": "Knowing how to produce a draft is different from knowing whether to use it.",
@@ -111,7 +112,7 @@
   },
   "services/koc-community": {
     "en": "Agency-shaped KOL and influencer searches still need a brand-side programme path.",
-    "zh-hant": "以 KOL／網紅代理形態到達的搜尋，仍需要品牌側計劃路徑。",
+    "zh-hant": "以 KOL／網紅代理形態到達的搜尋，仍需要品牌側計劃路徑。協定計劃簡報、品牌擁有的候選名單準則，以及審核把關（簡報批准、草稿審核、合規檢查）。",
     "zh-hans": "当简报不清楚、名单又难以比较，创作者计划便难以推行。起步时，先确认工作目的、简报必须包含的内容，以及团队将如何审阅名单及内容。"
   },
   "services/marketing-automation": {
@@ -146,5 +147,17 @@
     "en": "These Terms & Conditions are issued by Fimmick Limited (FIMMICK). You do not need an account, and you do not need to log in, to read them.",
     "zh-hant": "本條款及細則由 Fimmick Limited（FIMMICK）發出。你無需建立帳戶，亦無需登入，即可閱讀。",
     "zh-hans": "本条款及细则由 Fimmick Limited（FIMMICK）发出。你无需建立帐户，亦无需登录，即可阅读。"
+  },
+  "seminars": {
+    "zh-hant": "AI 轉型工作坊是為管理層而設的實務課程，而非趨勢講座。視乎形式，由半天至數星期不等，您的團隊會找出最先建立的 AI 工作流程、由人審閱的環節及需要連接的資料，並帶著清晰的起步計劃離開。",
+    "zh-hans": "AI 转型工作坊是为管理层设计的实操课程，而不是趋势讲座。根据形式不同，时长从半天到数周不等，您的团队将找出最先搭建的 AI 工作流程、由人审阅的环节及需要接入的数据，并带着清晰的起步计划离开。"
+  },
+  "solutions/content-production": {
+    "zh-hant": "把已確認的品牌資料，準備成團隊可以修改和審閱的文案及視覺版本。是否採用，由您的團隊決定。每次宣傳若由零開始，產品資料便容易在不同版本之間走樣；審閱若只留在聊天記錄，事後也無從追查。",
+    "zh-hans": "把已确认的品牌资料，准备成团队可以修改和审阅的文案及视觉版本。是否采用，由您的团队决定。每次宣传若由零开始，产品资料便容易在不同版本之间走样；审阅若只留在聊天记录，事后也无从追查。"
+  },
+  "solutions/website-operations": {
+    "zh-hant": "內部資料更新後，網站內容仍須經您的團隊審閱，才可對外。上線與否由您確認。產品、物業或服務資料往往先在內部紀錄中更新，網站卻可能落後，有時更出現未經審閱的錯誤。",
+    "zh-hans": "内部资料更新后，网站内容仍须经您的团队审阅，才可对外。上线与否由您确认。产品、物业或服务资料往往先在内部纪录中更新，网站却可能落后，有时更出现未经审阅的错误。"
   }
 }

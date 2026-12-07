@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { href, formatDate, localeMeta, t, zh, type LegacyLocale, type Locale } from "@/lib/i18n";
-import { KNOWLEDGE_PAGE_SIZE, eventIsoDate, articleBody, articleBySlug, articleLinkLocale, articleCanonical, articleListing, articleLocales, contentLang as langFor, isArchiveArticle, isSummaryFixed, knowledgeArticles } from "@/lib/resources";
+import { KNOWLEDGE_PAGE_SIZE, eventIsoDate, articleBody, articleBySlug, articleDescription, articleLinkLocale, articleCanonical, articleListing, articleLocales, contentLang as langFor, isArchiveArticle, isSummaryFixed, knowledgeArticles } from "@/lib/resources";
 import { resolveLegacyHref } from "@/lib/redirects";
 import { canonicalOrigin } from "@/lib/env";
-import { localeUrl, organizationId } from "@/lib/seo";
+import { fitDescription, localeUrl, organizationId } from "@/lib/seo";
 import { resourceTopics, topicRelations } from "@/content/resources";
 import { solutionById } from "@/content/solutions";
 import { serviceById } from "@/content/services";
@@ -130,7 +130,7 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
           "@context": "https://schema.org",
           "@type": "Article",
           headline: meta.title,
-          description: meta.summary,
+          description: fitDescription(articleDescription(meta.summary, body, { pinned: hans && Boolean(fallback), locale })),
           image: `${canonical}/opengraph-image`,
           datePublished: hk(entry.published),
           dateModified: hk(entry.modified || entry.published),

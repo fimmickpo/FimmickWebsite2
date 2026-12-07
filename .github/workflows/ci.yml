@@ -41,6 +41,8 @@ jobs:
           SITE_ENV: production
       - name: Production build is indexable
         run: node scripts/award-2/assert-production-build.mjs
+      - name: No published page shows an internal working marker
+        run: node scripts/content/assert-public-copy.mjs
       - name: Every page carries a script policy matching its inline scripts (R10)
         run: node scripts/v52/csp-meta.mjs --check
       - name: The English and Traditional home pages do not preload the site Roboto (R12)

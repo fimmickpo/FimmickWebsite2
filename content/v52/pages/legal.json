@@ -476,7 +476,7 @@
               {
                 "el": "p",
                 "c": [
-                  "我們可能與協助我們營運網站及業務的受信任服務供應商分享你的資訊（例如電郵發送服務及分析服務供應商）。該等供應商受合約約束，須保護你的資料，且只可將資料用於我們所委託的特定服務。第 7 節所述的 Meta 平台資料會否與任何服務供應商分享，以及該供應商的身分，均為待確認。"
+                  "我們可能與協助我們營運網站及業務的受信任服務供應商分享你的資訊（例如電郵發送服務及分析服務供應商）。該等供應商受合約約束，須保護你的資料，且只可將資料用於我們所委託的特定服務。Meta 平台資料由 Supabase（資料庫託管，新加坡）及 Vercel（應用程式託管，新加坡）處理，僅用於營運 FIMMICK Content Calendar。當你選擇產生 AI 月度報告時，彙總的洞察資料及你本身帖文說明文字的簡短摘錄會傳送至 OpenRouter，由其使用 Google Gemini 模型產生報告。留言不會傳送至任何 AI 供應商。我們不會出售 Meta 平台資料，亦不會將其用於廣告。"
                 ]
               },
               {
@@ -488,7 +488,7 @@
               {
                 "el": "p",
                 "c": [
-                  "我們會在達成本政策所述目的所需的期間，或法律要求的期間，保留你的個人資料。當不再需要該等資料時，我們會安全地刪除或將其匿名化。Meta 平台資料的保留期為待確認。請參閱第 7.5 節。"
+                  "我們會在達成本政策所述目的所需的期間，或法律要求的期間，保留你的個人資料。當不再需要該等資料時，我們會安全地刪除或將其匿名化。Meta 平台資料的保留期載於第 7.5 節。"
                 ]
               },
               {
@@ -585,7 +585,7 @@
               {
                 "el": "p",
                 "c": [
-                  "FIMMICK Content Calendar 使用下列 Meta 權限。若某項權限可能返回第 7.1 節所列類別以外的資料，該等額外資料會標明為待確認。"
+                  "FIMMICK Content Calendar 使用下列 Meta 權限。"
                 ]
               },
               {
@@ -642,7 +642,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "business_management：你在連接 Facebook 專頁或 Instagram 帳戶時授予的業務管理權限。此權限下，除 Facebook 專頁資訊、Instagram 帳戶資訊、帖文內容、洞察資料及留言以外的資料，為待確認。"
+                      "business_management：你在連接 Facebook 專頁或 Instagram 帳戶時授予的業務管理權限。我們只會使用此權限，存取你選擇連接的業務組合（business portfolio）內的 Facebook 專頁及 Instagram 帳戶，不會透過此權限接收或存放其他業務組合資料。"
                     ]
                   }
                 ]
@@ -656,7 +656,7 @@
               {
                 "el": "p",
                 "c": [
-                  "FIMMICK 使用 Meta 平台資料以營運 FIMMICK Content Calendar。在你授權發佈時，本產品會代表你在 Facebook 及 Instagram 發佈帖文。FIMMICK 亦會使用 Meta 提供的 Facebook 專頁資訊、Instagram 帳戶資訊、帖文內容、洞察資料及留言，以便你在 FIMMICK Content Calendar 內查看該等資訊。除本節所述用途以外的任何用途，均為待確認。"
+                  "FIMMICK 使用 Meta 平台資料以營運 FIMMICK Content Calendar。在你授權發佈時，本產品會代表你在 Facebook 及 Instagram 發佈帖文。FIMMICK 亦會使用 Meta 提供的 Facebook 專頁資訊、Instagram 帳戶資訊、帖文內容、洞察資料及留言，以便你在 FIMMICK Content Calendar 內查看該等資訊。當你要求產生可選的 AI 月度報告時，我們亦會使用洞察資料及帖文說明文字產生該報告。我們不會將 Meta 平台資料用於任何其他用途。"
                 ]
               },
               {
@@ -668,7 +668,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Meta 平台資料的存放位置、存放該等資料的供應商，以及存放方式，均為待確認。"
+                  "Meta 平台資料存放於由 Supabase 在新加坡託管的資料庫，並由 Vercel 在新加坡託管的伺服器處理。存取令牌（access token）以加密方式存放。"
                 ]
               },
               {
@@ -680,7 +680,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Meta 平台資料的保留期為待確認。由於該期限尚未確認，本政策沒有為該等資料列明日數、月數或年數。"
+                  "我們只會在你使用 FIMMICK Content Calendar、且提供服務所需的期間內保留 Meta 平台資料。存取令牌以加密方式存放，並會在你中斷連接帳戶或要求刪除時刪除。留言會在你中斷連接帳戶時刪除。專頁及帳戶資訊與洞察資料會在你使用服務期間保留，並在你要求刪除時刪除。資料庫備份保留 7 日，其後自動刪除。我們會在 30 日內完成刪除要求。"
                 ]
               },
               {
@@ -700,7 +700,7 @@
                       "info@fimmick.com"
                     ]
                   },
-                  " 。Fimmick Limited 完成刪除要求所需的時間為待確認。 ",
+                  " 。我們會在 30 日內完成刪除要求。經 Facebook 資料刪除流程提出的要求會自動處理。 ",
                   {
                     "el": "a",
                     "href": "mailto:info@fimmick.com",
@@ -759,6 +759,390 @@
                     "href": "/zh-hant/contact",
                     "c": [
                       "聯絡頁"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "zh-hans": [
+      {
+        "el": "div",
+        "cls": "legal-wrap",
+        "c": [
+          {
+            "el": "article",
+            "sourceFile": "zh-hans_privacy.legal-body.txt",
+            "id": "legal-body",
+            "lang": "zh-Hans",
+            "c": [
+              {
+                "el": "p",
+                "c": [
+                  "隐私政策"
+                ]
+              },
+              {
+                "el": "h1",
+                "c": [
+                  "隐私政策"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "最后更新：2026 年 11 月"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "本隐私政策说明 Fimmick Limited（FIMMICK）如何处理与 FIMMICK 网站、FIMMICK 服务，以及 FIMMICK Content Calendar 应用程序有关的个人资料。你无需建立帐户，亦无需登录，即可阅读本政策。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "1. 我们收集的信息"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "当你填写联络表格、订阅电子报或要求示范时，我们会收集你直接提供的信息，例如姓名、邮件地址、公司名称及电话号码。我们亦会透过 Cookie 及类似技术自动收集技术资料，包括 IP 位址、浏览器类型、曾浏览的页面，以及在网站停留的时间。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "2. 我们如何使用你的信息"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "我们使用你的信息回应查询、提供服务、在取得你同意后发送市场推广通讯、改善我们的网站及平台，以及履行法律责任。我们不会向第三方出售你的个人资料。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "3. Cookie 与追踪"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "本网站使用 Cookie 及类似追踪技术，以改善浏览体验、分析网站流量，并了解访客来源。你可以在浏览器设定中管理 Cookie 偏好。详情请参阅我们的 Cookie 政策。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hans/cookies",
+                    "c": [
+                      "Cookie 政策"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "4. 资料分享与第三方"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "我们可能与协助我们营运网站及业务的受信任服务供应商分享你的信息（例如邮件发送服务及分析服务供应商）。该等供应商受合约约束，须保护你的资料，且只可将资料用于我们所委托的特定服务。Meta 平台资料由 Supabase（资料库托管，新加坡）及 Vercel（应用程序托管，新加坡）处理，仅用于营运 FIMMICK Content Calendar。当你选择产生 AI 月度报告时，汇总的洞察资料及你本身帖文说明文字的简短摘录会传送至 OpenRouter，由其使用 Google Gemini 模型产生报告。留言不会传送至任何 AI 供应商。我们不会出售 Meta 平台资料，亦不会将其用于广告。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "5. 资料保留"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "我们会在达成本政策所述目的所需的期间，或法律要求的期间，保留你的个人资料。当不再需要该等资料时，我们会安全地删除或将其匿名化。Meta 平台资料的保留期载于第 7.5 节。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "6. 你的权利"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "视乎你所在的司法管辖区，你可能有权查阅、更正、删除或限制处理你的个人资料，亦可能享有资料可携权及撤回同意的权利。如欲行使上述权利，请联络  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " 。如何要求删除 Meta 平台资料，载于第 7.6 节及资料删除页。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hans/data-deletion",
+                    "c": [
+                      "资料删除"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7. Meta 平台资料（Facebook 与 Instagram）"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK Content Calendar 是由 Fimmick Limited 营运的应用程序。如果你把 Facebook 专页或 Instagram 帐户连接至 FIMMICK Content Calendar 并授予权限，Meta 会按你批准的权限向 FIMMICK 提供资料。阅读本节无需在本网站建立帐户，亦无需登录。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.1 我们从 Meta 接收的资料"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "视乎你授予的权限，FIMMICK 可能从 Meta 接收以下资料：Facebook 专页及 Instagram 帐户信息、帖文内容、洞察资料（insights），以及留言（comments）。"
+                ]
+              },
+              {
+                "el": "ul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "Facebook 专页信息及 Instagram 帐户信息"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "帖文内容"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "洞察资料（insights）"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "留言（comments）"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.2 使用的权限"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK Content Calendar 使用下列 Meta 权限。"
+                ]
+              },
+              {
+                "el": "ul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "pages_show_list：Facebook 专页信息，包括你所管理的专页清单。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "pages_read_engagement：该等 Facebook 专页上的帖文内容。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "pages_manage_posts：在你授权发布时，用于在专页发布及管理帖文的权限。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "read_insights：Facebook 专页的洞察资料。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "instagram_basic：Instagram 帐户信息。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "instagram_content_publish：在你授权发布时，用于在 Instagram 发布帖文的权限。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "instagram_manage_comments：Instagram 内容上的留言。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "instagram_manage_insights：Instagram 帐户的洞察资料。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "business_management：你在连接 Facebook 专页或 Instagram 帐户时授予的业务管理权限。我们只会使用此权限，访问你选择连接的业务组合（business portfolio）内的 Facebook 专页及 Instagram 帐户，不会透过此权限接收或存放其他业务组合资料。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.3 我们如何使用 Meta 平台资料"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "FIMMICK 使用 Meta 平台资料以营运 FIMMICK Content Calendar。在你授权发布时，本产品会代表你在 Facebook 及 Instagram 发布帖文。FIMMICK 亦会使用 Meta 提供的 Facebook 专页信息、Instagram 帐户信息、帖文内容、洞察资料及留言，以便你在 FIMMICK Content Calendar 内查看该等信息。当你要求产生可选的 AI 月度报告时，我们亦会使用洞察资料及帖文说明文字产生该报告。我们不会将 Meta 平台资料用于任何其他用途。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.4 Meta 平台资料的存放位置及方式"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Meta 平台资料存放于由 Supabase 在新加坡托管的资料库，并由 Vercel 在新加坡托管的伺服器处理。访问令牌（access token）以加密方式存放。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.5 Meta 平台资料的保留期"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "我们只会在你使用 FIMMICK Content Calendar、且提供服务所需的期间内保留 Meta 平台资料。访问令牌以加密方式存放，并会在你中断连接帐户或要求删除时删除。留言会在你中断连接帐户时删除。专页及帐户信息与洞察资料会在你使用服务期间保留，并在你要求删除时删除。资料库备份保留 7 日，其后自动删除。我们会在 30 日内完成删除要求。"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "7.6 如何要求删除"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "你可以要求删除 Fimmick Limited 持有的 Meta 平台资料。说明载于资料删除页。该等删除要求的联络方式为  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " 。我们会在 30 日内完成删除要求。经 Facebook 资料删除流程提出的要求会自动处理。 ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  "  是本政策就一般隐私查询公布的联络方式。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hans/data-deletion",
+                    "c": [
+                      "资料删除"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "8. 联络我们"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "如对本隐私政策或我们的资料处理方式有疑问，请联络  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " ，或致函 Fimmick Limited（香港总部）。Meta 平台资料删除要求的另行联络方式为  ",
+                  {
+                    "el": "a",
+                    "href": "mailto:info@fimmick.com",
+                    "c": [
+                      "info@fimmick.com"
+                    ]
+                  },
+                  " ，见第 7.6 节。"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  {
+                    "el": "a",
+                    "href": "/zh-hans/contact",
+                    "c": [
+                      "联络页"
                     ]
                   }
                 ]
@@ -2072,7 +2456,7 @@
               {
                 "el": "p",
                 "c": [
-                  "The Privacy Policy explains what FIMMICK receives from Meta, how that data is used, and which points remain unconfirmed."
+                  "The Privacy Policy explains what FIMMICK receives from Meta, how that data is used, where it is stored, and how long it is kept."
                 ]
               },
               {
@@ -2136,7 +2520,7 @@
               {
                 "el": "p",
                 "c": [
-                  "你可以在 Facebook 帳戶設定及 Instagram 帳戶設定中，移除 FIMMICK Content Calendar 的存取。選單名稱由 Meta 設定，並可能變更，因此本頁不列出特定選單路徑。移除該存取後，FIMMICK 不會再透過你所移除的連接進一步收集資料。移除存取本身，並不確認 Fimmick Limited 已刪除其已經持有的 Meta 平台資料。中斷連接應用程式會否自動刪除已存放的副本，為待確認。"
+                  "你可以在 Facebook 帳戶設定及 Instagram 帳戶設定中，移除 FIMMICK Content Calendar 的存取。選單名稱由 Meta 設定，並可能變更，因此本頁不列出特定選單路徑。移除該存取後，FIMMICK 不會再透過你所移除的連接進一步收集資料。移除存取本身，並不確認 Fimmick Limited 已刪除其已經持有的 Meta 平台資料。在 FIMMICK Content Calendar 內中斷連接帳戶，會刪除該帳戶的存取令牌及我們為其存放的留言。如要刪除其他所有資料，請按下文提交刪除要求，或使用 Facebook 的資料刪除選項，我們會自動處理。"
                 ]
               },
               {
@@ -2156,7 +2540,7 @@
                       "info@fimmick.com"
                     ]
                   },
-                  " 。本頁沒有確認刪除要求的郵寄地址、線上表格，或產品內的控制項。要求必須包含的內容，包括需要提供哪個 Facebook 專頁、Instagram 帳戶或用戶身分，為待確認。Fimmick Limited 刪除該等資料所需的時間為待確認。"
+                  " 。本頁沒有確認刪除要求的郵寄地址、線上表格，或產品內的控制項。請提供 Facebook 專頁名稱或 Instagram 用戶名稱、你在 FIMMICK 使用的電郵地址，以及 Facebook 提供的確認碼（如有）。我們會在收到要求後 30 日內刪除該等資料。"
                 ]
               },
               {
@@ -2168,7 +2552,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Meta 平台資料的存放位置及存放供應商為待確認。由於該等事實尚未確認，本頁不描述針對特定供應商的刪除方法。"
+                  "Meta 平台資料存放於由 Supabase 在新加坡託管的資料庫；備份會在 7 日內自動到期刪除。"
                 ]
               },
               {
@@ -2180,7 +2564,7 @@
               {
                 "el": "p",
                 "c": [
-                  "隱私政策說明 FIMMICK 從 Meta 接收甚麼資料、如何使用該等資料，以及哪些事項尚未在本政策中寫明。"
+                  "隱私政策說明 FIMMICK 從 Meta 接收甚麼資料、如何使用該等資料、資料存放於何處，以及保留多久。"
                 ]
               },
               {
@@ -2207,56 +2591,56 @@
         "c": [
           {
             "el": "article",
-            "sourceFile": "en_data-deletion.legal-body.txt",
+            "sourceFile": "zh-hans_data-deletion.legal-body.txt",
             "id": "legal-body",
-            "lang": "en",
+            "lang": "zh-Hans",
             "c": [
               {
                 "el": "p",
                 "c": [
-                  "Data Deletion"
+                  "资料删除"
                 ]
               },
               {
                 "el": "h1",
                 "c": [
-                  "Data Deletion"
+                  "资料删除"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "Last updated: November 2026"
+                  "最后更新：2026 年 11 月"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "This page explains how to ask Fimmick Limited (FIMMICK) to delete Meta Platform Data that FIMMICK receives when you connect Facebook or Instagram to FIMMICK Content Calendar. You can read these instructions without logging in and without creating an account. Meta Platform Data means the Facebook Page information, Instagram account information, post content, insights, and comments described in the Privacy Policy."
+                  "本页说明如何要求 Fimmick Limited（FIMMICK）删除你把 Facebook 或 Instagram 连接至 FIMMICK Content Calendar 时，FIMMICK 所接收的 Meta 平台资料。你无需登录，亦无需建立帐户，即可阅读本说明。Meta 平台资料指隐私政策所述的 Facebook 专页信息、Instagram 帐户信息、帖文内容、洞察资料及留言。"
                 ]
               },
               {
                 "el": "h2",
                 "c": [
-                  "1. Remove the application's access on Meta"
+                  "1. 在 Meta 移除应用程序的访问"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "You can remove FIMMICK Content Calendar's access in your Facebook account settings and in your Instagram account settings. Meta sets the menu names, and those names may change, so this page does not name a specific menu path. Removing that access stops further collection through the connection you remove. Removing access does not, by itself, confirm that Fimmick Limited has deleted Meta Platform Data it already holds. Disconnecting an account inside FIMMICK Content Calendar deletes its access token and the comments we stored for it. To delete everything else, submit a deletion request below or use Facebook's data deletion option, which we process automatically."
+                  "你可以在 Facebook 帐户设定及 Instagram 帐户设定中，移除 FIMMICK Content Calendar 的访问。选单名称由 Meta 设定，并可能变更，因此本页不列出特定选单路径。移除该访问后，FIMMICK 不会再透过你所移除的连接进一步收集资料。移除访问本身，并不确认 Fimmick Limited 已删除其已经持有的 Meta 平台资料。在 FIMMICK Content Calendar 内中断连接帐户，会删除该帐户的访问令牌及我们为其存放的留言。如要删除其他所有资料，请按下文提交删除要求，或使用 Facebook 的资料删除选项，我们会自动处理。"
                 ]
               },
               {
                 "el": "h2",
                 "c": [
-                  "2. Ask Fimmick Limited to delete data it holds"
+                  "2. 要求 Fimmick Limited 删除其持有的资料"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "The contact for a request to delete Meta Platform Data held by Fimmick Limited is  ",
+                  "如要求 Fimmick Limited 删除其持有的 Meta 平台资料，联络方式为  ",
                   {
                     "el": "a",
                     "href": "mailto:info@fimmick.com",
@@ -2264,31 +2648,31 @@
                       "info@fimmick.com"
                     ]
                   },
-                  " . This page does not confirm a postal address for deletion requests, a web form, or an in-product control. Please include the Facebook Page name or Instagram username, the email you use with FIMMICK, and the confirmation code from Facebook if you have one. We delete the data within 30 days of your request."
+                  " 。本页没有确认删除要求的邮寄地址、线上表格，或产品内的控制项。请提供 Facebook 专页名称或 Instagram 用户名称、你在 FIMMICK 使用的邮件地址，以及 Facebook 提供的确认码（如有）。我们会在收到要求后 30 日内删除该等资料。"
                 ]
               },
               {
                 "el": "h2",
                 "c": [
-                  "3. What this page can confirm about storage"
+                  "3. 本页可以确认的存放事项"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "Meta Platform Data is stored in a database hosted by Supabase in Singapore; backups expire automatically within 7 days."
+                  "Meta 平台资料存放于由 Supabase 在新加坡托管的资料库；备份会在 7 日内自动到期删除。"
                 ]
               },
               {
                 "el": "h2",
                 "c": [
-                  "4. Privacy Policy"
+                  "4. 隐私政策"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "The Privacy Policy explains what FIMMICK receives from Meta, how that data is used, and which points remain unconfirmed."
+                  "隐私政策说明 FIMMICK 从 Meta 接收什么资料、如何使用该等资料、资料存放于何处，以及保留多久。"
                 ]
               },
               {
@@ -2298,7 +2682,7 @@
                     "el": "a",
                     "href": "/zh-hans/privacy",
                     "c": [
-                      "Privacy Policy"
+                      "隐私政策"
                     ]
                   }
                 ]
