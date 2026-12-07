@@ -732,3 +732,7 @@ img.motion-fallback{display:none}
 .v52-page .case-library-count{font-size:.55em;font-weight:400;color:var(--c-muted);vertical-align:middle}
 .v52-page .case-library .ccard h3{margin:0}
 .v52-page .case-library .ccard-link{text-decoration-thickness:1px}
+/* 7 Dec 2026: the /cases hub's Product and Sector chips filter the cards (components/v52/pages/CasesFilters.tsx). */
+.v52-page .ccard[hidden]{display:none}
+.v52-page .fchip:disabled{cursor:default}
+.v52-page .cases-filter-empty{margin:0;padding:var(--s-5);border:1px dashed var(--c-line);border-radius:var(--r-lg);font-size:16px;line-height:26px;color:var(--c-muted)}

@@ -356,3 +356,30 @@ test.describe("locale continuity and media", () => {
     expect(missingAlt).toBe(0);
   });
 });
+
+// 7 Dec 2026: the /cases hub's Product and Sector chips filter its case cards, and Sector also its case records.
+test("the cases hub filters its cards by sector and product", async ({ page }) => {
+  await page.goto("/en/cases");
+  const chip = (name: string) => page.getByRole("button", { name, exact: true });
+  const cards = page.locator(".ccard[data-product]:visible");
+  const records = page.locator(".case-library .ccard:visible");
+  await expect(chip("Property")).toBeEnabled();
+  await expect(cards).toHaveCount(6);
+  await expect(records).toHaveCount(18);
+
+  await chip("Property").click();
+  await expect(chip("Property")).toHaveAttribute("aria-pressed", "true");
+  await expect(cards).toHaveCount(1);
+  await expect(records).toHaveCount(2);
+  await expect(page.locator(".case-library-count")).toHaveText("(2)");
+  await expect(page.getByRole("status")).toHaveText("Showing 1 of 6 cases and 2 of 18 case records.");
+
+  await chip("GEO / AI SEO").click();
+  await expect(cards).toHaveCount(0);
+  await expect(page.getByText("No case matches these filters.")).toBeVisible();
+
+  await page.getByRole("group", { name: "Sector" }).getByRole("button", { name: "All", exact: true }).click();
+  await expect(cards).toHaveCount(1);
+  await expect(records).toHaveCount(18);
+  await expect(page.getByText("No case matches these filters.")).toBeHidden();
+});
