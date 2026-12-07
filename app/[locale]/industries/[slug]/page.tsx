@@ -13,6 +13,8 @@ import { isPromotedProduct, productById } from "@/content/products";
 import { memberById } from "@/content/ecosystem";
 import { ui } from "@/content/ui";
 import { casesFor } from "@/content/relations";
+import { casesForIndustry, sameCaseTitle } from "@/lib/v52/pages/cases-hub";
+import { v52MetaDoc } from "@/lib/v52/catalog";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
 import { industryPhotos } from "@/content/photography";
 import { CaseCards, EnquirySection, ProductCards, RelatedSection, ServiceCards } from "@/components/blocks";
@@ -37,7 +39,12 @@ export default async function IndustryPage({ params }: SlugParams) {
   if (!i) notFound();
   const en = locale === "en";
   const contact = paths.contact({ intent: "configuration", industry: i.id });
-  const evidence = casesFor({ industry: i.id }, 3);
+  // The /cases page for this sector, when there is one, comes first; a record that retells it is left out.
+  const casePages = casesForIndustry(i.id);
+  const pageTitles = casePages.map((slug) => v52MetaDoc("en", `cases/${slug}`).title);
+  const evidence = casesFor({ industry: i.id }, 3 + casePages.length)
+    .filter((c) => !pageTitles.some((title) => sameCaseTitle(title, c.title.en)))
+    .slice(0, 3);
   return (
     <>
       <JsonLd data={webPageJsonLd({ locale, path: paths.industry(i.id), title: t(i.seoTitle ?? i.name, locale), description: t(i.seoDescription ?? i.problem, locale) })} />
@@ -95,8 +102,8 @@ export default async function IndustryPage({ params }: SlugParams) {
       <section className="section section--tight section--surface">
         <div className="container related-block">
           <h2>{t(ui.relatedCases, locale)}</h2>
-          {evidence.length ? (
-            <CaseCards locale={locale} items={evidence} />
+          {evidence.length || casePages.length ? (
+            <CaseCards locale={locale} items={evidence} pages={casePages} />
           ) : (
             <p className="muted">{en ? "No published case for this sector yet. The workflow above is a labelled example; ask us about relevant experience." : zh("此行業暫未有公開案例。以上流程為已標示的示例，歡迎查詢相關經驗。", locale)}</p>
           )}
