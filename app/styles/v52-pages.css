@@ -727,3 +727,8 @@ img.motion-fallback{display:none}
 .v52-page .ccard-link:focus-visible{outline:none}
 .v52-page .ccard:has(.ccard-link:focus-visible){outline:3px solid var(--c-magenta-700);outline-offset:2px}
 .v52-page .cards.c3 + .note{margin-top:var(--s-5)}
+/* 7 Dec 2026: the case records under /case-studies, listed on the /cases hub (components/v52/pages/CaseLibrary.tsx). */
+.v52-page .case-library{background:var(--c-surface)}
+.v52-page .case-library-count{font-size:.55em;font-weight:400;color:var(--c-muted);vertical-align:middle}
+.v52-page .case-library .ccard h3{margin:0}
+.v52-page .case-library .ccard-link{text-decoration-thickness:1px}
