@@ -12,6 +12,7 @@ import { paths } from "@/lib/routes";
 import { Crumbs, RichText } from "./ui";
 import { JsonLd } from "./JsonLd";
 import { articleEvent, eventNodeId } from "@/lib/event-links";
+import { sectionAnchors } from "@/lib/anchors";
 
 /**
  * Paginated Knowledge Hub list. Page 1 is the hub itself and page n is the static path
@@ -93,8 +94,14 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
   if (!found) return null;
   const { entry, source, meta, fallback } = found;
   // zh-Hans fallback pages keep the source body as the CP1b gate pins it (lib/resources.ts tidyArticleBlocks).
-  const body = await articleBody(slug, source, { verbatim: locale === "zh-hans" && Boolean(fallback) });
+  const verbatim = locale === "zh-hans" && Boolean(fallback);
+  const body = await articleBody(slug, source, { verbatim });
   const blocks = body.blocks;
+  // "On this page": anchors on the body's headings and a list of them in the aside. Not on the pinned
+  // zh-Hans fallback bodies, whose markup the CP1b gate compares byte for byte.
+  const headings = blocks.flatMap((b, i) => (b.t === "h" && b.x.trim() ? [{ i, text: b.x.trim() }] : []));
+  const anchors = !verbatim && headings.length >= 3 ? sectionAnchors(headings.map((h) => h.text), ["main", "article-toc-title"]) : null;
+  const anchorAt = new Map(anchors ? headings.map((h, k) => [h.i, anchors[k]] as const) : []);
   const en = locale === "en";
   const hans = locale === "zh-hans";
   const archived = isArchiveArticle(entry.published);
@@ -174,7 +181,7 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
               <div className="prose" lang={bodyLang} style={{ marginTop: 32 }}>
                 {blocks.map((b, i) =>
                   b.t === "h" ? (
-                    <h2 key={i}>{b.x}</h2>
+                    <h2 key={i} id={anchorAt.get(i)}>{b.x}</h2>
                   ) : b.t === "rel" ? (
                     // A related archive article (the WordPress "Explore Further" card), in the body's language.
                     <p key={i} className="article-rel">
@@ -196,6 +203,18 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
               </div>
             </div>
             <aside className="detail-aside">
+              {anchors ? (
+                <nav className="io-card article-toc" aria-labelledby="article-toc-title" lang={localeMeta[shellLocale].htmlLang}>
+                  <h2 id="article-toc-title" style={{ fontSize: "1rem", marginBottom: 10 }}>{en ? "On this page" : hans ? zh("本页内容", locale) : zh("本頁內容", locale)}</h2>
+                  <ol lang={bodyLang}>
+                    {headings.map((h, k) => (
+                      <li key={h.i}>
+                        <a href={`#${anchors[k]}`}>{h.text}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              ) : null}
               <div className="io-card">
                 <h2 style={{ fontSize: "1rem", marginBottom: 10 }}>{en ? "Where this fits today" : hans ? zh("现时相关内容", locale) : zh("現時相關內容", locale)}</h2>
                 {topic ? <p className="small muted" style={{ marginBottom: 10 }}>{t(topic.name, shellLocale)}</p> : null}
