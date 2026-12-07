@@ -52,7 +52,10 @@ working markers.
    from the draft; the policy now confirms each point. In all three languages it now names what the policy
    covers: what FIMMICK receives from Meta, how it is used, where it is stored and how long it is kept
    (sections 7.1–7.5).
-5. **Language links.** A Knowledge Hub list page the other locale does not have links to that locale's hub
+5. **Case studies in `llms.txt`.** The 21 `/case-studies/*` pages (in the sitemap, linked from `/cases`)
+   are listed under "Case studies" with the title and description each page publishes. The rule in
+   `tests/unit/t979u.test.ts` now bans only the old hub URL `/case-studies`, which redirects to `/cases`.
+6. **Language links.** A Knowledge Hub list page the other locale does not have links to that locale's hub
    (server `lib/locale-switch-targets.ts`, client `ChromeBehavior.tsx`, and the post-build stamp
    `scripts/v52/locale-html-artifacts.mjs`, which the CP1 nav gate shares), so no header link answers 308.
 
@@ -60,9 +63,6 @@ working markers.
 
 - **Legal review of the zh-Hant translation** (and the zh-Hans conversion) of the privacy and data-deletion
   policies, and of the reworded closing line of the data-deletion page (below).
-- **`/case-studies/*` in `llms.txt`.** The 21 case-study pages are in the sitemap but not in `llms.txt`;
-  `tests/unit/t979u.test.ts` bans the string `/case-studies` from that file (it was the old hub slug, now
-  `/cases`). Listing the individual pages would help AI answers; it needs that rule narrowed.
 - **Remaining thin descriptions** (about 260): legacy Knowledge Hub articles keep the description they were
   published with, and catalog pages (`content/v52/meta-descriptions.json`) follow the approved-copy
   process. A few English-URL archive articles carry a Chinese description because the article is Chinese.

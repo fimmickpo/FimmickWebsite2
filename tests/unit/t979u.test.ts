@@ -223,7 +223,9 @@ describe("t979u llms.txt", () => {
     expect(section).not.toContain("/products/property-tools");
     expect(section).toContain("/en/products/content-studio");
     expect(section).toContain("/en/products/ai-ops");
-    for (const banned of ["AIMax", "AISO", "/products/customer-ops", "/products/website-cms", "/fimmick-ecosystem/aip", "/case-studies", "/zh-hant/events", "alendly"]) expect(body).not.toContain(banned);
+    for (const banned of ["AIMax", "AISO", "/products/customer-ops", "/products/website-cms", "/fimmick-ecosystem/aip", "/zh-hant/events", "alendly"]) expect(body).not.toContain(banned);
+    // The old hub /case-studies redirects to /cases; the individual case-study pages are published and listed.
+    expect(body).not.toMatch(/\/case-studies(?!\/[a-z0-9-]+\))/);
     expect(body).toContain("AI Solutions for the AI Age");
     expect(body).not.toMatch(/[$€£]\s?\d|HK\$|\/month/);
   });

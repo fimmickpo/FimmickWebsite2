@@ -97,3 +97,17 @@ describe("zh-Hant privacy and data-deletion follow the current English policy", 
     });
   }
 });
+
+describe("/llms.txt lists the case-study pages", () => {
+  it("names every case study with the title and description its page publishes", async () => {
+    const { GET } = await import("@/app/llms.txt/route");
+    const { pageMetadata } = await import("@/lib/seo");
+    const body = await (await GET(new Request("https://www.fimmick.com/llms.txt", { headers: { host: "www.fimmick.com", "x-forwarded-proto": "https" } }))).text();
+    const section = body.slice(body.indexOf("### Case studies"), body.indexOf("## Proof and learning"));
+    expect([...section.matchAll(/^- \[/gm)].length).toBe(cases.length);
+    for (const c of cases) {
+      const meta = pageMetadata({ locale: "en", path: `/case-studies/${c.slug}`, title: t(c.seoTitle ?? c.title, "en"), description: c.seoDescription ? t(c.seoDescription, "en") : describeWith(t(c.problem, "en"), t(c.outcome, "en")) });
+      expect(section).toContain(`- [${t(c.seoTitle ?? c.title, "en")}](https://www.fimmick.com/en/case-studies/${c.slug}): ${meta.description}`);
+    }
+  });
+});
