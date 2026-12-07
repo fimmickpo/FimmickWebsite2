@@ -5,7 +5,8 @@ import hubs from "@/content/v52/pages/hubs.json";
 import { industries } from "@/content/industries";
 import { migratedCaseSlugs } from "@/lib/v52/pages/cases";
 import type { TreeNode } from "@/lib/v52/pages/tree";
-import { CASE_INDUSTRY, CASE_PAGES, casesForIndustry, linkCaseCards, sameCaseTitle } from "@/lib/v52/pages/cases-hub";
+import { CASE_INDUSTRY, CASE_PAGES, casesForIndustry, linkCaseCards, sameCaseTitle, sectorLabels, tagCaseCards } from "@/lib/v52/pages/cases-hub";
+import { CaseLibrary } from "@/components/v52/pages/CaseLibrary";
 import { CaseCards } from "@/components/blocks";
 
 const locales = ["en", "zh-hant", "zh-hans"] as const;
@@ -46,4 +47,40 @@ describe("a case page and the record it retells are not listed twice", () => {
     expect(sameCaseTitle("Hotel guest experience recovery | Case | FIMMICK", "Hotel guest experience recovery")).toBe(true);
     expect(sameCaseTitle("How property teams use FIMMICK | Case | FIMMICK", "Property sales follow-up workflow")).toBe(false);
   });
+});
+
+// 7 Dec 2026: the hub's Product (first) and Sector (second) chips filter the cards; each card carries its chips' words.
+describe("cases hub filters", () => {
+  const chipWords = (nodes: TreeNode[], index: 0 | 1): string[] => {
+    const groups: string[][] = [];
+    const walk = (n: TreeNode) => {
+      if (typeof n !== "object" || n === null || !("el" in n)) return;
+      if (n.cls === "filter") groups.push((n.c ?? []).flatMap((c) => (typeof c === "object" && "el" in c && c.el === "button" ? [(c.c ?? []).join("")] : [])));
+      (n.c ?? []).forEach(walk);
+    };
+    nodes.forEach(walk);
+    expect(groups).toHaveLength(2);
+    return groups[index].slice(1);
+  };
+  const tagged = (locale: (typeof locales)[number]) => [...JSON.stringify(tagCaseCards(tree(locale))).matchAll(/"data-sector":"([^"]*)","data-product":"([^"]*)"/g)].map((m) => ({ sector: m[1], product: m[2] }));
+
+  for (const locale of locales) {
+    it(`${locale}: every Sector chip names one case card, and every card's product is a Product chip`, () => {
+      const cards = tagged(locale);
+      expect(cards).toHaveLength(6);
+      expect(cards.map((c) => c.sector)).toEqual(chipWords(tree(locale), 1));
+      const products = chipWords(tree(locale), 0);
+      for (const c of cards) if (c.product) expect(products).toContain(c.product);
+      expect(cards.filter((c) => c.product).map((c) => c.product).sort()).toEqual([...products].sort());
+    });
+
+    it(`${locale}: the case records carry the Sector chip of their industry`, () => {
+      const labels = sectorLabels(tree(locale));
+      expect(Object.keys(labels).sort()).toEqual(Object.values(CASE_INDUSTRY).filter(Boolean).sort());
+      const html = renderToStaticMarkup(createElement(CaseLibrary, { locale }));
+      const sectors = new Set([...html.matchAll(/data-sector="([^"]*)"/g)].map((m) => m[1]).filter(Boolean));
+      for (const s of sectors) expect(Object.values(labels)).toContain(s);
+      expect(sectors.size).toBeGreaterThan(0);
+    });
+  }
 });
