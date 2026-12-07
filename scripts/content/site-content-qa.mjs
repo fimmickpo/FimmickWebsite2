@@ -13,6 +13,7 @@
  * Without --all the archive (Knowledge Hub articles, events, case studies) is left out: it has its own
  * report (docs/brand).
  */
+import { pathToFileURL } from "node:url";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { resolveHtmlArtifacts } from "../v52/locale-html-artifacts.mjs";
@@ -65,7 +66,7 @@ export function brokenLinks(html, known) {
   return [...bad];
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const outDir = process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : "docs/content";
   const all = process.argv.includes("--all");
   const { records } = resolveHtmlArtifacts(process.cwd());

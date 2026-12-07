@@ -20,6 +20,7 @@
  *
  *   node scripts/brand/archive-guideline-scan.mjs [--out docs/brand]   (needs a build: npm run build)
  */
+import { pathToFileURL } from "node:url";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { resolveHtmlArtifacts } from "../v52/locale-html-artifacts.mjs";
@@ -110,7 +111,7 @@ export function scanText(text, lang) {
   return findings;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const outDir = process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : "docs/brand";
   const { records } = resolveHtmlArtifacts(process.cwd());
   const pages = records.filter((r) => r.role === "locale" && SECTIONS.some((s) => r.pathname.split("/")[2] === s));

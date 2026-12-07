@@ -13,6 +13,7 @@
  *   node scripts/v52/csp-meta.mjs           write the meta into every built page (idempotent)
  *   node scripts/v52/csp-meta.mjs --check   exit 1 unless every built page has a policy matching its scripts
  */
+import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { relative } from "node:path";
@@ -67,7 +68,7 @@ export function builtHtmlFiles(cwd) {
   return { mode, files: [...new Set(records.flatMap((record) => record.files))] };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const check = process.argv.includes("--check");
   const cwd = process.cwd();
   let resolved;

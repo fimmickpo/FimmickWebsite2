@@ -21,6 +21,7 @@
  *   node scripts/v52/home-font-hints.mjs           remove the hint (idempotent)
  *   node scripts/v52/home-font-hints.mjs --check   exit 1 unless the hint is gone from those pages only
  */
+import { pathToFileURL } from "node:url";
 import { readFileSync, writeFileSync } from "node:fs";
 import { relative } from "node:path";
 import { resolveHtmlArtifacts } from "./locale-html-artifacts.mjs";
@@ -70,7 +71,7 @@ export function homeFontHints(cwd, { check = false } = {}) {
   return { problems, done };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const check = process.argv.includes("--check");
   const { problems, done } = homeFontHints(process.cwd(), { check });
   if (done.length) console.log(`home-font-hints${check ? " --check" : ""}: ${check ? "no site Roboto preload in" : "removed the site Roboto preload from"} ${done.join(", ")}`);
