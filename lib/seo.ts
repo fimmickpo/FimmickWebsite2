@@ -156,6 +156,12 @@ export function websiteJsonLd(locale: LegacyLocale) {
     name: company.name,
     inLanguage: localeMeta[locale].htmlLang,
     publisher: { "@id": organizationId },
+    // The site search (app/[locale]/search) reads ?q= (8 Dec 2026).
+    potentialAction: {
+      "@type": "SearchAction",
+      target: { "@type": "EntryPoint", urlTemplate: `${localeUrl(locale, "/search")}?q={search_term_string}` },
+      "query-input": "required name=search_term_string",
+    },
   };
 }
 

@@ -10,7 +10,7 @@ const keyPages = [
   "/zh-hant/services/seo-aeo", "/zh-hant/fimmick-ecosystem/eldage", "/zh-hans/knowledge-hub/ai-workforce-vs-ai-tools", "/en/privacy",
   "/zh-hans", "/zh-hans/services/seo-aeo", "/zh-hans/contact", "/en/functions", "/en/functions/cx", "/zh-hant/functions/finance",
   "/en/platform/architecture", "/en/platform/agents", "/en/platform/marketplace", "/en/platform/pricing", "/zh-hant/platform/intelligence",
-  "/en/services/digital-experience", "/en/growth", "/en/insights", "/en/about/asia-delivery",
+  "/en/services/digital-experience", "/en/growth", "/en/insights", "/en/about/asia-delivery", "/en/search", "/zh-hans/search",
 ];
 
 test.describe("routes, redirects and indexing", () => {
@@ -382,4 +382,42 @@ test("the cases hub filters its cards by sector and product", async ({ page }) =
   await expect(cards).toHaveCount(1);
   await expect(records).toHaveCount(18);
   await expect(page.getByText("No case matches these filters.")).toBeHidden();
+});
+
+// 8 Dec 2026: the site search, reached from the header on every page.
+test.describe("site search", () => {
+  test("the header links to the search, which finds pages as the visitor types", async ({ page }) => {
+    await page.goto("/en/products");
+    await page.locator("header .hdr-search").click();
+    await expect(page).toHaveURL(/\/en\/search$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Search the site" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Browse the site" })).toBeVisible();
+
+    await page.getByLabel("Search fimmick.com").fill("crm");
+    await expect(page.getByRole("status").filter({ hasText: "results for “crm”" })).toBeVisible();
+    await expect(page).toHaveURL(/\?q=crm$/);
+    await expect(page.locator(".site-search-hit").first().getByRole("link")).toHaveText("AI CRM");
+    await expect(page.getByRole("heading", { name: "Browse the site" })).toBeHidden();
+
+    await page.getByRole("button", { name: /^Case \(\d+\)$/ }).click();
+    for (const kind of await page.locator(".site-search-kind").allTextContents()) expect(kind).toBe("Case");
+
+    await page.getByLabel("Search fimmick.com").fill("zzqx nothing");
+    await expect(page.getByText("No page matches every word.", { exact: false })).toBeVisible();
+  });
+
+  test("a shared link searches straight away, in Chinese too", async ({ page }) => {
+    await page.goto(`/zh-hant/search?q=${encodeURIComponent("地產")}`);
+    await expect(page.getByLabel("搜尋 fimmick.com")).toHaveValue("地產");
+    await expect(page.locator(".site-search-hit").first()).toContainText("地產");
+    await expect(page.locator(".site-search-hit mark").first()).toHaveText("地產");
+  });
+
+  test("the search index lists the locale's pages", async ({ request }) => {
+    const res = await request.get("/search-index/en.json");
+    expect(res.status()).toBe(200);
+    const index = (await res.json()) as { u: string }[];
+    expect(index.map((e) => e.u)).toContain("/en/case-studies/automotive-lead-test-drive");
+    expect(index.every((e) => e.u.startsWith("/en"))).toBe(true);
+  });
 });
