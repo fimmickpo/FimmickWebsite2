@@ -37,5 +37,20 @@ describe("header menu covers the site's pages", () => {
       // Links go to pages, not to anchors on a hub.
       expect(desktop).not.toMatch(/"href":"\/[a-z-]+\/[a-z-]+#/);
     });
+
+    it(`${locale}: the footer lists the menu's products, solutions, resources and company pages`, () => {
+      const json = header(locale);
+      const footer = JSON.stringify((chrome as unknown as Record<string, { footer: unknown[] }>)[locale].footer);
+      const products = [...part(json, '"dd0"', '"dd1"').matchAll(/"href":"(\/[a-z-]+\/products\/[^"]+)"/g)].map((m) => m[1]);
+      expect(products).toHaveLength(12);
+      const pages = [
+        ...products.map((p) => p.slice(locale.length + 1)),
+        ...Object.keys(solutions).map((slug) => `/solutions/${slug}`),
+        "/products", "/solutions", "/industries", "/services", "/resources",
+        "/insights", "/knowledge-hub", "/cases", "/seminars", "/events",
+        "/about", "/about/how-we-work", "/about/why-fimmick", "/about/our-story", "/about/team", "/fimmick-ecosystem", "/partners", "/contact",
+      ];
+      for (const path of pages) expect(footer, `${locale} footer ${path}`).toContain(`"href":"/${locale}${path}"`);
+    });
   }
 });
