@@ -13,6 +13,8 @@ import { Crumbs, RichText } from "./ui";
 import { JsonLd } from "./JsonLd";
 import { articleEvent, eventNodeId } from "@/lib/event-links";
 import { sectionAnchors } from "@/lib/anchors";
+import { categoryArticles } from "@/lib/archive-jsonld";
+import { knowledgeCategories } from "@/app/[locale]/knowledge-hub/categories";
 
 /**
  * Paginated Knowledge Hub list. Page 1 is the hub itself and page n is the static path
@@ -110,6 +112,10 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
   const rel = topicRelations[entry.topic];
   const others = articleLocales(entry).filter((l) => l !== locale);
   const canon = articleCanonical(entry, locale);
+  const enSection = entry.locales.en?.section;
+  const category = enSection
+    ? knowledgeCategories.find((c) => !c.consolidated && c.sections.includes(enSection) && categoryArticles(c.sections, locale).some((a) => a.slug === slug))?.slug
+    : undefined;
   const canonical = localeUrl(canon.locale, `/knowledge-hub/${canon.slug}`);
   // Article dates are calendar days; schema.org wants a date-time, so they are pinned to Hong Kong time.
   const hk = (date: string) => (date.includes("T") ? date : `${date}T00:00:00+08:00`);
@@ -176,7 +182,10 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
                 {entry.modified && entry.modified !== entry.published ? <span>{en ? "Updated" : hans ? zh("更新日期", locale) : zh("更新日期", locale)}: {formatDate(entry.modified, locale)}</span> : null}
                 {meta.readTime ? <span>{meta.readTime}</span> : null}
                 <span>{meta.author}</span>
-                {meta.section ? <span className="chip">{meta.section}</span> : null}
+                {meta.section ? (
+                  // The section links to its Knowledge Hub category page when that page lists this article.
+                  category ? <Link className="chip" href={href(shellLocale, `/knowledge-hub/category/${encodeURIComponent(category)}`)} prefetch={false}>{meta.section}</Link> : <span className="chip">{meta.section}</span>
+                ) : null}
               </p>
               <div className="prose" lang={bodyLang} style={{ marginTop: 32 }}>
                 {blocks.map((b, i) =>
