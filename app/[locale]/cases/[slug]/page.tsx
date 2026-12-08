@@ -1,4 +1,5 @@
 import "@/app/styles/v52-pages.css";
+import "@/app/styles/visual-layer.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resolveLocale, localeSlugParams, type SlugParams } from "@/lib/page";

@@ -1,0 +1,266 @@
+/* Visual layer: CSS-only reveals (transform only; text never fades), process diagrams, product loops and feature screens.
+   Motion is optional. Everything below is fully visible and complete by default; the scroll-driven
+   animations only exist inside @supports (animation-timeline) + prefers-reduced-motion: no-preference,
+   so nothing is hidden waiting for an animation. Colours reuse the v52 tokens (v52-chrome.css). */
+
+/* ---------- Section reveal ---------- */
+.vl-reveal { display: block; }
+
+/* ---------- Process diagram: add .vl-diagram to an existing <ol> of steps ---------- */
+.vl-diagram {
+  --vl-chip: 40px;
+  --vl-line: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: vl-step;
+  display: grid;
+  gap: var(--s-6, 32px);
+}
+.vl-diagram > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 calc(var(--vl-chip) + 16px);
+  counter-increment: vl-step;
+  min-height: var(--vl-chip);
+}
+.vl-diagram > li::before {
+  content: counter(vl-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: var(--vl-chip);
+  height: var(--vl-chip);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-magenta-700, #c4007a);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+/* Connector to the next step: vertical below 900 px (the li's own bottom edge is the next chip). */
+.vl-diagram > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--vl-chip) / 2 - var(--vl-line) / 2);
+  top: calc(var(--vl-chip) + 4px);
+  bottom: calc(-1 * var(--s-6, 32px) + 4px);
+  width: var(--vl-line);
+  background: var(--c-magenta-700, #c4007a);
+  transform-origin: top;
+}
+
+@media (min-width: 900px) {
+  .vl-diagram {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--s-5, 24px);
+  }
+  .vl-diagram > li {
+    padding: calc(var(--vl-chip) + 16px) 0 0;
+  }
+  .vl-diagram > li:not(:last-child)::after {
+    left: calc(var(--vl-chip) + 4px);
+    right: calc(-1 * var(--s-5, 24px) + 4px);
+    top: calc(var(--vl-chip) / 2 - var(--vl-line) / 2);
+    bottom: auto;
+    width: auto;
+    height: var(--vl-line);
+    transform-origin: left;
+  }
+}
+
+/* ---------- Product loop ---------- */
+.vl-loop {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+.vl-loop__video,
+.vl-loop__poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.vl-loop__poster { position: absolute; inset: 0; }
+.vl-loop__btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--c-line, #e6e6e4);
+  border-radius: 999px;
+  padding: 0 14px;
+  background: #fff;
+  color: var(--c-title, #000);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vl-loop__btn:hover { border-color: var(--c-magenta-700, #c4007a); color: var(--c-magenta-700, #c4007a); }
+/* Same ring as the site's global :focus-visible (base.css); the transparent outline shows in forced-colours mode. */
+.vl-loop__btn:focus-visible {
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--focus);
+}
+.vl-loop__caption {
+  margin: 8px 0 0;
+  color: var(--c-muted, #6b6b6a);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* ---------- Home: the slots in place ----------
+   The page's own styles (components/v52/Pages.module.css, app/styles/v52-pages.css) already style these
+   lists and items, so the rules below are specific enough to win over them. */
+
+/* Jobs: the loop sits under the job's copy, in its text column (the first column holds the number). */
+.job > .vl-loop { grid-column: 2; margin-block-start: 0.5rem; }
+
+/* The loop cards are narrow (three across), so their chain of products stays vertical at every width. The
+   numbered chip and its connector replace the tile border and the module's joining rule. */
+.loops ol.loop-steps.vl-diagram {
+  --vl-chip: 32px;
+  --vl-gap: 1rem;
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  gap: var(--vl-gap);
+}
+.loops ol.loop-steps.vl-diagram > li {
+  min-height: var(--vl-chip);
+  padding: 4px 0 0 calc(var(--vl-chip) + 12px);
+  border: 0;
+  border-radius: 0;
+}
+.loops ol.loop-steps.vl-diagram > li::before {
+  content: counter(vl-step);
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--vl-chip);
+  block-size: var(--vl-chip);
+  background: var(--c-magenta-700, #c4007a);
+  font-size: 0.875rem;
+}
+.loops ol.loop-steps.vl-diagram > li:not(:last-child)::after {
+  inset-inline: calc(var(--vl-chip) / 2 - var(--vl-line) / 2) auto;
+  inset-block: calc(var(--vl-chip) + 4px) calc(-1 * var(--vl-gap) + 4px);
+  inline-size: var(--vl-line);
+  block-size: auto;
+  transform-origin: top;
+}
+
+/* Review steps: the copy carries its own numbers ("01 AI drafts"), so each step is a plain node, not a
+   numbered chip. The last step loops back (Request revisions): a hollow node behind a dashed connector. */
+ol.hitl-flow.vl-diagram {
+  --vl-chip: 14px;
+  --vl-gap: var(--s-5, 24px);
+  gap: var(--vl-gap);
+}
+ol.hitl-flow.vl-diagram > li {
+  padding: 0 0 0 calc(var(--vl-chip) + 14px);
+  border-top: 0;
+}
+ol.hitl-flow.vl-diagram > li::before {
+  content: "";
+  top: 6px;
+}
+ol.hitl-flow.vl-diagram > li:not(:last-child)::after {
+  top: calc(6px + var(--vl-chip) + 4px);
+  bottom: calc(-1 * var(--vl-gap) + 2px);
+}
+ol.hitl-flow.vl-diagram > li.hitl-loop::before {
+  background: var(--c-white, #fff);
+  border: 2px solid var(--c-magenta-700, #c4007a);
+}
+ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
+  background: repeating-linear-gradient(to bottom, var(--c-magenta-700, #c4007a) 0 6px, transparent 6px 10px);
+}
+@media (min-width: 900px) {
+  ol.hitl-flow.vl-diagram > li { padding: calc(var(--vl-chip) + 14px) 0 0; }
+  ol.hitl-flow.vl-diagram > li::before { top: 0; }
+  ol.hitl-flow.vl-diagram > li:not(:last-child)::after {
+    top: calc(var(--vl-chip) / 2 - var(--vl-line) / 2);
+    bottom: auto;
+    right: calc(-1 * var(--vl-gap) + 4px);
+  }
+  ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
+    background: repeating-linear-gradient(to right, var(--c-magenta-700, #c4007a) 0 6px, transparent 6px 10px);
+  }
+}
+
+/* ---------- Feature screen: the approved Mode A card, shown whole ---------- */
+.vl-feature {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--c-line, #e6e6e4);
+  border-radius: 16px;
+  box-shadow: none;
+  overflow: visible;
+}
+.vl-feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Hero visual wrapper ---------- */
+.vl-hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ---------- Motion: scroll-driven, optional ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* A 12 px rise, transform only: as with the site's v52-rise (v52-pages.css), text never fades, so
+       contrast never dips, even for a section that sits at the fold at rest. */
+    @keyframes vl-reveal {
+      from { transform: translateY(12px); }
+      to { transform: none; }
+    }
+    @keyframes vl-connect-y {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    @keyframes vl-connect-x {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .vl-reveal {
+      animation: vl-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    .vl-diagram > li:not(:last-child)::after {
+      animation: vl-connect-y linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    @media (min-width: 900px) {
+      .vl-diagram > li:not(:last-child)::after {
+        animation-name: vl-connect-x;
+      }
+    }
+    /* The loop cards' chains stay vertical at every width (above). */
+    .loops ol.loop-steps.vl-diagram > li:not(:last-child)::after {
+      animation-name: vl-connect-y;
+    }
+  }
+}

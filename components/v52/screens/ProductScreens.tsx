@@ -5,6 +5,10 @@ import { PRODUCT_SCREEN_COPY as COPY, PRODUCT_SCREENS } from "@/lib/v52/demos/sc
 import { ScreenReveal } from "./ScreenReveal";
 import styles from "./ProductScreens.module.css";
 
+/** Pick the copy for a locale; zh-hans is derived from the Traditional text. */
+export const localizeDemoText = (text: DemoText, locale: Locale) =>
+  locale === "en" ? text.en : locale === "zh-hans" ? toHans(text["zh-hant"]) : text["zh-hant"];
+
 /**
  * Captured product screens as brand Mode A cards (guideline v0.3.4c p.32–34): white card, 16 px radius,
  * 1 px #E6E6E4 line, no shadow, no overflow clipping. The still is shown whole at its own aspect ratio;
@@ -13,7 +17,7 @@ import styles from "./ProductScreens.module.css";
 export function ProductScreens({ id, locale }: { id: string; locale: Locale }) {
   const groups = PRODUCT_SCREENS[id];
   if (!groups) return null;
-  const t = (text: DemoText) => (locale === "en" ? text.en : locale === "zh-hans" ? toHans(text["zh-hant"]) : text["zh-hant"]);
+  const t = (text: DemoText) => localizeDemoText(text, locale);
   return (
     <div role="region" className={styles.screens} aria-labelledby={`screens-${id}`} data-screens={id}>
       <h2 id={`screens-${id}`} className={styles.heading}>{t(COPY.heading)}</h2>

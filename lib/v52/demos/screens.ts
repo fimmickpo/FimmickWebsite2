@@ -206,3 +206,10 @@ export const PRODUCT_SCREENS: Record<string, ScreenGroup[]> = {
 };
 
 export const hasProductScreens = (slug: string) => slug in PRODUCT_SCREENS;
+
+/** Look up one approved screen by its allow-list id, across every product group. */
+export const screenById = (id: string): ProductScreen | undefined =>
+  Object.values(PRODUCT_SCREENS).flatMap((groups) => groups.flatMap((g) => g.screens)).find((s) => s.id === id);
+
+/** The first approved screen of a product, or undefined when the product has none. */
+export const firstScreen = (productKey: string): ProductScreen | undefined => PRODUCT_SCREENS[productKey]?.[0]?.screens[0];

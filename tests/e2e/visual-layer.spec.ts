@@ -1,0 +1,229 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/**
+ * Product loops (components/v52/media): poster first, one plays at a time, never against the visitor.
+ * These need the loops wired onto /en (the home page), so they run once that wiring is in.
+ */
+const LOOP_FILES = /\/media\/product-loops\/.*\.(webm|mp4)/;
+
+const firstLoop = (page: Page) => page.locator("[data-loop]").first();
+
+async function scrollToLoop(page: Page, index = 0) {
+  await page.locator("[data-loop]").nth(index).evaluate((el) => el.scrollIntoView({ block: "center" }));
+}
+
+const isPaused = (page: Page, index = 0) =>
+  page.locator("[data-loop] video").nth(index).evaluate((v) => (v as HTMLVideoElement).paused);
+
+test("a loop below the fold loads only its poster until scrolled to", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (r) => {
+    if (LOOP_FILES.test(r.url())) requests.push(r.url());
+  });
+  await page.goto("/en");
+  await expect(firstLoop(page)).toBeAttached();
+  await page.waitForTimeout(1000);
+  expect(requests).toHaveLength(0);
+
+  await scrollToLoop(page);
+  await expect.poll(() => isPaused(page)).toBe(false);
+  expect(requests.length).toBeGreaterThanOrEqual(1);
+});
+
+test("a refused play leaves the poster and a Play button", async ({ page }) => {
+  const errors: Error[] = [];
+  page.on("pageerror", (e) => errors.push(e));
+  await page.addInitScript(() => {
+    const w = window as unknown as { __playCalls: number };
+    w.__playCalls = 0;
+    HTMLMediaElement.prototype.play = () => {
+      w.__playCalls++;
+      return Promise.reject(new DOMException("NotAllowedError"));
+    };
+  });
+  await page.goto("/en");
+  await scrollToLoop(page);
+  // The player is hydrated and wired: it tried to play the loop in view (so "Play" below is its doing).
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __playCalls: number }).__playCalls)).toBeGreaterThanOrEqual(1);
+  await page.waitForTimeout(800);
+  const btn = firstLoop(page).locator(".vl-loop__btn");
+  await expect(btn).toHaveText("Play");
+  await expect(btn).toHaveAttribute("aria-label", /^Play the .+ clip$/);
+  await expect(firstLoop(page).locator(".vl-loop__poster")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("a paused loop stays paused after scrolling away and back", async ({ page }) => {
+  await page.goto("/en");
+  await scrollToLoop(page);
+  await expect.poll(() => isPaused(page)).toBe(false);
+
+  await firstLoop(page).locator(".vl-loop__btn").click();
+  await expect.poll(() => isPaused(page)).toBe(true);
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(500);
+  await scrollToLoop(page);
+  await page.waitForTimeout(800);
+  expect(await isPaused(page)).toBe(true);
+  await expect(firstLoop(page).locator(".vl-loop__btn")).toHaveText("Play");
+});
+
+test("hiding the tab pauses the playing loop", async ({ page }) => {
+  await page.goto("/en");
+  await scrollToLoop(page);
+  await expect.poll(() => isPaused(page)).toBe(false);
+
+  const setHidden = (hidden: boolean) =>
+    page.evaluate((h) => {
+      Object.defineProperty(document, "hidden", { configurable: true, get: () => h });
+      Object.defineProperty(document, "visibilityState", { configurable: true, get: () => (h ? "hidden" : "visible") });
+      document.dispatchEvent(new Event("visibilitychange"));
+    }, hidden);
+
+  await setHidden(true);
+  await expect.poll(() => isPaused(page)).toBe(true);
+  await setHidden(false);
+  await expect.poll(() => isPaused(page)).toBe(false);
+});
+
+test("only one loop plays at once, and a visitor's Play wins", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 2400 });
+  await page.goto("/en");
+  const loops = page.locator("[data-loop]");
+  await expect.poll(() => loops.count()).toBeGreaterThanOrEqual(2);
+  // Centre the span from the first loop's top to the second's bottom (the two job loops are a job apart,
+  // so centring the first alone leaves the second mostly below the viewport).
+  await page.evaluate(() => {
+    const [a, b] = Array.from(document.querySelectorAll("[data-loop]")).map((el) => el.getBoundingClientRect());
+    const mid = window.scrollY + (a.top + b.bottom) / 2;
+    window.scrollTo({ top: mid - window.innerHeight / 2, behavior: "instant" });
+  });
+  const playingIndexes = () =>
+    page.locator("[data-loop] video").evaluateAll((vs) => vs.flatMap((v, i) => ((v as HTMLVideoElement).paused ? [] : [i])));
+  await expect.poll(async () => (await playingIndexes()).length).toBe(1);
+
+  // Both candidates are at least half in view, so the click (not visibility) decides which one plays.
+  const inViewRatio = (i: number) =>
+    loops.nth(i).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const visible = Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0));
+      return r.height > 0 ? visible / r.height : 0;
+    });
+  expect(await inViewRatio(0)).toBeGreaterThanOrEqual(0.5);
+  expect(await inViewRatio(1)).toBeGreaterThanOrEqual(0.5);
+
+  const other = (await playingIndexes())[0] === 0 ? 1 : 0;
+  await loops.nth(other).locator(".vl-loop__btn").click();
+  await expect.poll(playingIndexes).toEqual([other]);
+  await page.waitForTimeout(800);
+  expect(await playingIndexes()).toEqual([other]);
+});
+
+test("with reduced motion no loop plays", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    const w = window as unknown as { __playCalls: number };
+    w.__playCalls = 0;
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      w.__playCalls++;
+      return play.call(this);
+    };
+  });
+  const playCalls = () => page.evaluate(() => (window as unknown as { __playCalls: number }).__playCalls);
+  await page.goto("/en");
+  const count = await page.locator("[data-loop]").count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    await scrollToLoop(page, i);
+    await page.waitForTimeout(500);
+  }
+  const playing = await page
+    .locator("[data-loop] video")
+    .evaluateAll((vs) => vs.filter((v) => !(v as HTMLVideoElement).paused).length);
+  expect(playing).toBe(0);
+  expect(await playCalls()).toBe(0);
+
+  // Control: the player is hydrated and wired, so the zero above is reduced motion, not a dead island.
+  const last = page.locator("[data-loop]").nth(count - 1);
+  await last.locator(".vl-loop__btn").click();
+  await expect.poll(playCalls).toBeGreaterThanOrEqual(1);
+});
+
+test("the pause button is reachable by keyboard", async ({ page }) => {
+  await page.goto("/en");
+  let reached = false;
+  for (let i = 0; i < 120 && !reached; i++) {
+    await page.keyboard.press("Tab");
+    reached = await page.evaluate(() => document.activeElement?.classList.contains("vl-loop__btn") ?? false);
+  }
+  expect(reached).toBe(true);
+});
+
+test("the home page shows three job loops, four catalogue loops and the diagrams", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of ["/en", "/zh-hant", "/zh-hans"]) {
+    await page.goto(path);
+    const jobs = page.locator("section.jobs [data-loop]");
+    const catalog = page.locator("section.catalog [data-loop]");
+    const diagrams = page.locator("ol.vl-diagram");
+    await expect(jobs, path).toHaveCount(3);
+    await expect(catalog, path).toHaveCount(4);
+    await expect(diagrams, path).toHaveCount(4);
+    await expect(page.locator("ol.loop-steps.vl-diagram"), path).toHaveCount(3);
+    await expect(page.locator("ol.hitl-flow.vl-diagram"), path).toHaveCount(1);
+    for (const group of [jobs, catalog, diagrams]) {
+      const n = await group.count();
+      for (let i = 0; i < n; i++) {
+        await group.nth(i).scrollIntoViewIfNeeded();
+        await expect(group.nth(i), `${path} #${i}`).toBeVisible();
+      }
+    }
+  }
+});
+
+test("home sections never fade: every reveal section is fully opaque at rest, entering and in view", async ({ page }) => {
+  // Motion on (no reduced motion): the scroll-linked reveal runs, and it must move text, never dim it.
+  // At 390x844 the jobs section sits at the fold at rest; at 1280x720 the hero fills the first viewport.
+  for (const { minAtRest, ...vp } of [
+    { width: 1280, height: 720, minAtRest: 0 },
+    { width: 390, height: 844, minAtRest: 1 },
+  ]) {
+    await page.setViewportSize(vp);
+    await page.goto("/en");
+    const sections = page.locator("section.vl-reveal");
+    const n = await sections.count();
+    expect(n, `${vp.width}`).toBeGreaterThan(0);
+    const settle = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))));
+    const opacity = (i: number) => sections.nth(i).evaluate((el) => getComputedStyle(el).opacity);
+
+    // At rest: every reveal section that reaches into the first viewport is fully opaque.
+    await settle();
+    const atRest = await sections.evaluateAll((els) =>
+      els.flatMap((el, i) => (el.getBoundingClientRect().top < window.innerHeight ? [i] : [])),
+    );
+    expect(atRest.length, `${vp.width} sections at rest`).toBeGreaterThanOrEqual(minAtRest);
+    for (const i of atRest) expect(await opacity(i), `${vp.width} at rest #${i}`).toBe("1");
+
+    let moving = 0;
+    for (let i = 0; i < n; i++) {
+      // Entering: the section's top 40 px into the viewport, mid-way through the reveal's range.
+      await sections.nth(i).evaluate((el) => {
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: top - window.innerHeight + 40, behavior: "instant" });
+      });
+      await settle();
+      expect(await opacity(i), `${vp.width} entering #${i}`).toBe("1");
+      if (await sections.nth(i).evaluate((el) => getComputedStyle(el).transform !== "none")) moving++;
+
+      // In view: scrolled fully in and settled.
+      await sections.nth(i).evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+      await settle();
+      await page.waitForTimeout(100);
+      expect(await opacity(i), `${vp.width} in view #${i}`).toBe("1");
+    }
+    // Control: the reveal is running in this browser, so the opacity checks above saw it mid-motion.
+    expect(moving, `${vp.width} sections mid-rise`).toBeGreaterThan(0);
+  }
+});

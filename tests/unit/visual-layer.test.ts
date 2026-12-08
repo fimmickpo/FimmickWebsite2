@@ -1,0 +1,282 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { ProductLoop } from "@/components/v52/media/ProductLoop";
+import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
+import { firstScreen, screenById } from "@/lib/v52/demos/screens";
+import { toHans } from "@/lib/hans";
+import type { Locale } from "@/lib/i18n";
+import { homeDetail } from "@/lib/v52/pages/home";
+import { productDetail } from "@/lib/v52/pages/products";
+import { isSlot, type TreeElementNode, type TreeNode } from "@/lib/v52/pages/tree";
+import { solutionScreen, withHomeVisuals, withProductHeroVisual } from "@/lib/v52/visual-layer";
+
+const CSS_PATH = join(process.cwd(), "app/styles/visual-layer.css");
+
+type Block = { prelude: string; body: string; ancestors: string[] };
+
+/** Walks the stylesheet tracking brace depth; returns every `{}` block with its at-rule ancestors. */
+function parseBlocks(css: string): Block[] {
+  const src = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const blocks: Block[] = [];
+  const stack: { prelude: string; start: number }[] = [];
+  let last = 0;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (ch === "{") {
+      stack.push({ prelude: src.slice(last, i).trim(), start: i + 1 });
+      last = i + 1;
+    } else if (ch === "}") {
+      const open = stack.pop();
+      if (open) {
+        blocks.push({
+          prelude: open.prelude,
+          body: src.slice(open.start, i),
+          ancestors: stack.map((s) => s.prelude).filter((p) => p.startsWith("@")),
+        });
+      }
+      last = i + 1;
+    } else if (ch === ";") {
+      last = i + 1;
+    }
+  }
+  return blocks;
+}
+
+const SUPPORTS = "@supports (animation-timeline: view())";
+const MOTION = "@media (prefers-reduced-motion: no-preference)";
+const guarded = (b: Block) => b.ancestors.includes(SUPPORTS) && b.ancestors.includes(MOTION);
+/** The block's own declarations, with every nested block stripped (innermost first). */
+const direct = (b: Block) => {
+  let out = b.body;
+  for (let prev = ""; prev !== out; ) {
+    prev = out;
+    out = out.replace(/[^{}]*\{[^{}]*\}/g, "");
+  }
+  return out;
+};
+
+describe("visual-layer.css", () => {
+  const css = readFileSync(CSS_PATH, "utf8");
+  const blocks = parseBlocks(css);
+
+  it("keeps motion optional", () => {
+    const withTimeline = blocks.filter((b) => /animation-timeline\s*:/.test(direct(b)));
+    expect(withTimeline.length).toBeGreaterThan(0);
+    for (const b of withTimeline) expect(guarded(b), b.prelude).toBe(true);
+  });
+
+  it("reveal keyframes rise 12px, transform only (text never fades)", () => {
+    const reveal = blocks.find((b) => /^@keyframes vl-reveal$/.test(b.prelude));
+    expect(reveal).toBeDefined();
+    const from = blocks.find((b) => b.prelude === "from" && b.ancestors.includes("@keyframes vl-reveal"));
+    const to = blocks.find((b) => b.prelude === "to" && b.ancestors.includes("@keyframes vl-reveal"));
+    expect(from?.body.replace(/\s+/g, " ").trim()).toBe("transform: translateY(12px);");
+    expect(to?.body.replace(/\s+/g, " ").trim()).toBe("transform: none;");
+    expect(reveal?.body).not.toMatch(/opacity/);
+  });
+
+  it("hides nothing outside the guarded blocks", () => {
+    for (const b of blocks) {
+      if (guarded(b)) continue;
+      expect(direct(b), b.prelude).not.toMatch(/opacity\s*:\s*0\s*(;|$|!)/);
+      expect(direct(b), b.prelude).not.toMatch(/visibility\s*:\s*hidden/);
+    }
+  });
+
+  it("uses no animation library", () => {
+    expect(css).not.toMatch(/gsap|\baos\b|lottie/i);
+  });
+
+  it("loops show the whole frame and keep a 44px button", () => {
+    expect(css).toMatch(/\.vl-loop__video[^{]*\{[^}]*object-fit:\s*contain/);
+    expect(css).toMatch(/\.vl-loop__poster[^{]*\{[^}]*object-fit:\s*contain/);
+    expect(css).toMatch(/\.vl-loop__btn\s*\{[^}]*min-width:\s*44px[^}]*min-height:\s*44px|\.vl-loop__btn\s*\{[^}]*min-height:\s*44px[^}]*min-width:\s*44px/);
+    expect(css).toMatch(/\.vl-loop__btn:focus-visible/);
+  });
+});
+
+describe("ProductLoop", () => {
+  const html = (locale: Locale) => renderToStaticMarkup(ProductLoop({ id: "geo", locale }) ?? null);
+
+  it("ProductLoop renders poster-first, silent, labelled markup", () => {
+    const en = html("en");
+    expect(en).toMatch(/<figure class="vl-loop" data-loop="geo"/);
+    const video = en.match(/<video[^>]*>/)?.[0] ?? "";
+    for (const attr of ["muted", "playsinline", "loop", 'preload="none"', 'aria-hidden="true"']) expect(video.toLowerCase()).toContain(attr); // HTML attribute names are case-insensitive (React emits playsInline)
+    // The <img class="vl-loop__poster"> overlay is the poster; a video poster attribute would fetch it twice.
+    expect(video).not.toContain("poster=");
+    expect(en.match(/<source /g)).toHaveLength(2);
+    expect(en.indexOf("video/webm")).toBeGreaterThan(-1);
+    expect(en.indexOf("video/webm")).toBeLessThan(en.indexOf("video/mp4"));
+    expect(en).toMatch(/<div[^>]*style="[^"]*aspect-ratio:\s*960\s*\/\s*540/);
+    expect(en).toMatch(/<img class="vl-loop__poster"[^>]*alt=""[^>]*width="960"[^>]*height="540"/);
+    expect(en).toContain('loading="lazy"');
+    expect(renderToStaticMarkup(ProductLoop({ id: "geo", locale: "en", priority: true }) ?? null)).toMatch(/fetchPriority="high"|fetchpriority="high"/i);
+
+    expect(en).toMatch(/<button[^>]*class="vl-loop__btn"[^>]*aria-label="Play the GEO \/ AI SEO clip"[^>]*>Play<\/button>/);
+    // The visible text and label carry the state; a toggle that also renames itself must not be aria-pressed.
+    expect(en).not.toContain("aria-pressed");
+    expect(en).toContain("GEO / AI SEO: a short clip from the 1-minute demo. Subtitles in Traditional Chinese.</figcaption>");
+
+    const hant = html("zh-hant");
+    expect(hant).toContain(">播放</button>");
+    expect(hant).toContain('aria-label="播放 GEO / AI SEO 片段"');
+    expect(hant).toContain("GEO / AI SEO：1 分鐘示範的片段。</figcaption>");
+    expect(hant).not.toContain("Subtitles");
+
+    const hans = html("zh-hans");
+    expect(hans).toContain(`>${toHans("播放")}</button>`);
+    expect(hans).toContain(`aria-label="${toHans("播放 GEO / AI SEO 片段")}"`);
+    expect(hans).toContain(`GEO / AI SEO${toHans("：1 分鐘示範的片段。")}</figcaption>`);
+  });
+
+  it("renders nothing for a product without a loop", () => {
+    expect(renderToStaticMarkup(ProductLoop({ id: "ai-ops" as never, locale: "en" }) ?? null)).toBe("");
+  });
+});
+
+describe("ScreenFeature", () => {
+  it("ScreenFeature shows the still whole, as committed", () => {
+    const screen = screenById("WA-CRM-03")!;
+    const html = renderToStaticMarkup(ScreenFeature({ screen, locale: "en" }));
+    expect(html).toMatch(/<figure class="vl-feature" data-screen-card/);
+    const img = html.match(/<img[^>]*>/)?.[0] ?? "";
+    expect(img).toContain(`src="${screen.src}"`);
+    expect(img).toContain('loading="lazy"');
+    expect(img).not.toMatch(/srcset|style=/i);
+    expect(html).toMatch(/<figcaption[^>]*>[\s\S]*Approving a suggestion does not mean it has been carried out on an external channel\./);
+    expect(renderToStaticMarkup(ScreenFeature({ screen, locale: "en", priority: true }))).toMatch(/fetchPriority="high"|fetchpriority="high"/i);
+    expect(renderToStaticMarkup(ScreenFeature({ screen, locale: "zh-hans" }))).toContain(toHans(screen.title["zh-hant"]));
+  });
+
+  it("firstScreen covers exactly the four products with approved screens", () => {
+    expect(["geo", "content-studio", "crm-ops", "ad-copilot"].every((k) => firstScreen(k))).toBe(true);
+    expect(firstScreen("ai-ops")).toBeUndefined();
+  });
+});
+
+describe("visual layer tree transforms", () => {
+  const LOCALES: Locale[] = ["en", "zh-hant", "zh-hans"];
+  const home = (l: Locale) => homeDetail("home", l)!;
+  const product = (slug: string, l: Locale) => productDetail(`products/${slug}`, l)!;
+
+  const walk = (nodes: TreeNode[], fn: (n: TreeNode) => void) => {
+    for (const n of nodes) {
+      fn(n);
+      if (typeof n === "object" && "c" in n && n.c) walk(n.c, fn);
+    }
+  };
+  const find = (nodes: TreeNode[], pred: (n: TreeElementNode) => boolean) => {
+    const out: TreeElementNode[] = [];
+    walk(nodes, (n) => {
+      if (typeof n === "object" && "el" in n && pred(n)) out.push(n);
+    });
+    return out;
+  };
+  const cls = (n: TreeNode) => (typeof n === "object" && "cls" in n ? (n.cls ?? "").split(/\s+/) : []);
+  const slots = (nodes: TreeNode[]) => {
+    const out: string[] = [];
+    walk(nodes, (n) => {
+      if (isSlot(n)) out.push(n.slot);
+    });
+    return out;
+  };
+  const text = (nodes: TreeNode[]) => {
+    let s = "";
+    walk(nodes, (n) => {
+      if (typeof n === "string") s += n;
+      else if ("faq" in n) s += JSON.stringify(n.faq);
+    });
+    return s;
+  };
+
+  it("withHomeVisuals adds one visual slot to each of the three jobs", () => {
+    for (const l of LOCALES) {
+      const out = withHomeVisuals(home(l));
+      const jobs = find(find(out, (n) => n.el === "section" && cls(n).includes("jobs")), (n) => n.el === "li" && cls(n).includes("job"));
+      expect(jobs).toHaveLength(3);
+      jobs.forEach((j, i) => expect(j.c![j.c!.length - 1]).toEqual({ slot: `job-visual-${i + 1}` }));
+      expect(slots(out).filter((s) => s.startsWith("job-visual-"))).toHaveLength(3);
+    }
+  });
+
+  it("withHomeVisuals marks loop steps and the review steps as diagrams", () => {
+    for (const l of LOCALES) {
+      const out = withHomeVisuals(home(l));
+      const loops = find(out, (n) => n.el === "ol" && cls(n).includes("loop-steps"));
+      expect(loops).toHaveLength(3);
+      loops.forEach((o) => expect(cls(o)).toContain("vl-diagram"));
+      const hitl = find(out, (n) => n.el === "ol" && cls(n).includes("hitl-flow"));
+      expect(hitl).toHaveLength(1);
+      expect(cls(hitl[0])).toContain("vl-diagram");
+      const top = out as TreeElementNode[];
+      const at = top.findIndex((s) => cls(s).includes("solutions"));
+      expect(find([top[at + 1]], (n) => n === hitl[0])).toHaveLength(1);
+      expect(cls(top[at + 1])).not.toContain("final");
+      for (const s of top) {
+        const skip = cls(s).includes("hero") || cls(s).includes("final");
+        expect(cls(s).includes("vl-reveal")).toBe(!skip);
+      }
+      expect(top.every((s) => cls(s).filter((c) => c === "vl-reveal").length <= 1)).toBe(true);
+    }
+  });
+
+  it("withHomeVisuals adds a loop slot only to the four catalogue cards with one", () => {
+    for (const l of LOCALES) {
+      const input = home(l);
+      const out = withHomeVisuals(input);
+      const loopSlots = slots(out).filter((s) => s.startsWith("catalog-loop-"));
+      expect(loopSlots.sort()).toEqual(["catalog-loop-content-calendar", "catalog-loop-content-studio", "catalog-loop-crm-ops", "catalog-loop-geo"]);
+      const infographics = (t: TreeNode[]) => find(t, (n) => n.el === "img" && cls(n).includes("infographic")).length;
+      expect(infographics(out)).toBe(infographics(input));
+      const geo = find(out, (n) => n.el === "article" && cls(n).includes("pcard") && JSON.stringify(n).includes(`/${l}/products/geo"`))[0];
+      const h3 = geo.c!.findIndex((c) => typeof c === "object" && "el" in c && c.el === "h3");
+      expect(geo.c![h3 + 1]).toEqual({ slot: "catalog-loop-geo" });
+    }
+  });
+
+  it("withHomeVisuals leaves every text node unchanged", () => {
+    for (const l of LOCALES) expect(text(withHomeVisuals(home(l)))).toBe(text(home(l)));
+  });
+
+  it("withHomeVisuals and withProductHeroVisual never mutate their input", () => {
+    for (const l of LOCALES) {
+      const h = home(l);
+      const hSnap = structuredClone(h);
+      withHomeVisuals(h);
+      expect(h).toEqual(hSnap);
+      const p = product("geo", l);
+      const pSnap = structuredClone(p);
+      withProductHeroVisual(p, "geo");
+      expect(p).toEqual(pSnap);
+    }
+  });
+
+  it("withProductHeroVisual adds a hero slot for geo and leaves ai-ops unchanged", () => {
+    for (const l of LOCALES) {
+      const geo = product("geo", l);
+      const out = withProductHeroVisual(geo, "geo");
+      expect(slots(out)).toEqual(["product-hero-visual"]);
+      const heroImgs = (t: TreeNode[]) => find([t[0]], (n) => n.el === "img" && cls(n).includes("infographic")).length;
+      expect(heroImgs(out)).toBe(0);
+      expect(heroImgs(geo)).toBe(1);
+      const top = out as TreeElementNode[];
+      expect(cls(top[0])).not.toContain("vl-reveal");
+      expect(cls(top[top.length - 1])).not.toContain("vl-reveal");
+      top.slice(1, -1).forEach((s) => expect(cls(s)).toContain("vl-reveal"));
+      expect(text(out)).toBe(text(geo));
+
+      const ops = product("ai-ops", l);
+      const opsOut = withProductHeroVisual(ops, "ai-ops");
+      expect(slots(opsOut)).toEqual([]);
+      expect(find([opsOut[0]], (n) => n.el === "img" && cls(n).includes("infographic"))).toHaveLength(1);
+    }
+  });
+
+  it("solutionScreen picks only a product the solution lists", () => {
+    expect(solutionScreen(["/products/ai-ops", "/products/crm-ops"])?.id).toBe("WA-CRM-01");
+    expect(solutionScreen(["/products/ai-ops"])).toBeUndefined();
+  });
+});
