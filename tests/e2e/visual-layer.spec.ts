@@ -80,14 +80,21 @@ test("hiding the tab pauses the playing loop", async ({ page }) => {
   await expect.poll(() => isPaused(page)).toBe(false);
 });
 
-test("only one loop plays at once", async ({ page }) => {
+test("only one loop plays at once, and a visitor's Play wins", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 2400 });
   await page.goto("/en");
-  await page.waitForTimeout(1500);
-  const playing = await page
-    .locator("[data-loop] video")
-    .evaluateAll((vs) => vs.filter((v) => !(v as HTMLVideoElement).paused).length);
-  expect(playing).toBeLessThanOrEqual(1);
+  const loops = page.locator("[data-loop]");
+  await expect.poll(() => loops.count()).toBeGreaterThanOrEqual(2);
+  await scrollToLoop(page, 0);
+  const playingIndexes = () =>
+    page.locator("[data-loop] video").evaluateAll((vs) => vs.flatMap((v, i) => ((v as HTMLVideoElement).paused ? [] : [i])));
+  await expect.poll(async () => (await playingIndexes()).length).toBe(1);
+
+  const other = (await playingIndexes())[0] === 0 ? 1 : 0;
+  await loops.nth(other).locator(".vl-loop__btn").click();
+  await expect.poll(playingIndexes).toEqual([other]);
+  await page.waitForTimeout(800);
+  expect(await playingIndexes()).toEqual([other]);
 });
 
 test("with reduced motion no loop plays", async ({ page }) => {

@@ -17,6 +17,8 @@ export function LoopPlayer() {
     const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ratios = new Map<HTMLElement, number>();
     const cleanups: Array<() => void> = [];
+    /** The loop the visitor last started; favoured while it stays at least half in view. */
+    let preferred: HTMLElement | null = null;
 
     const parts = (fig: HTMLElement) => ({
       video: fig.querySelector<HTMLVideoElement>("video"),
@@ -54,7 +56,13 @@ export function LoopPlayer() {
       const hidden = document.hidden || document.visibilityState === "hidden";
       let best: HTMLElement | null = null;
       let bestRatio = 0;
+      if (preferred && (ratios.get(preferred) ?? 0) < IN_VIEW) preferred = null;
+      if (preferred && !preferred.hasAttribute("data-user-paused")) {
+        best = preferred;
+        bestRatio = ratios.get(preferred) ?? 0;
+      }
       for (const fig of figures) {
+        if (best === preferred && preferred) break;
         const r = ratios.get(fig) ?? 0;
         if (r >= IN_VIEW && r > bestRatio && !fig.hasAttribute("data-user-paused")) {
           best = fig;
@@ -75,9 +83,12 @@ export function LoopPlayer() {
       const onClick = () => {
         if (video.paused) {
           fig.removeAttribute("data-user-paused");
+          preferred = fig;
+          for (const other of figures) if (other !== fig) pause(other);
           play(fig);
         } else {
           fig.setAttribute("data-user-paused", "");
+          if (preferred === fig) preferred = null;
           pause(fig);
         }
         sync(fig);
