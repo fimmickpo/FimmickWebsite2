@@ -6,6 +6,9 @@
  *
  *   npx next start -p 3100 &
  *   node scripts/perf/template-vitals.mjs [--base http://localhost:3100] [--runs 3] [--out vitals.json] [--locales zh-hant,zh-hans]
+ *   node scripts/perf/template-vitals.mjs --paths /en/services/seo-aeo,/en/services/crm-sales --runs 9
+ *
+ * --paths measures just those pages (any page, not only the templates below) and ignores --locales.
  *
  * Reported per page: LCP (ms) and its element, CLS, TBT (sum of long-task time over 50 ms, up to LCP+5 s),
  * TTFB, transferred bytes (all requests, and JS only), and the request count.
@@ -34,7 +37,10 @@ const templates = {
   article: "/knowledge-hub",
   contact: "/contact",
 };
-const pages = locales.flatMap((locale) => Object.entries(templates).map(([template, path]) => ({ template, locale, path: `/${locale}${path}` })));
+const only = arg("--paths", "");
+const pages = only
+  ? only.split(",").map((path) => ({ template: "page", locale: path.split("/")[1], path }))
+  : locales.flatMap((locale) => Object.entries(templates).map(([template, path]) => ({ template, locale, path: `/${locale}${path}` })));
 
 const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
 

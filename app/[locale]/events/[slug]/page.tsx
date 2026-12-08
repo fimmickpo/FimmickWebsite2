@@ -69,6 +69,8 @@ export default async function EventPage({ params }: SlugParams) {
           "@id": eventNodeId(e.id),
           name: e.title,
           description: e.summary,
+          // The page's own share card (opengraph-image.tsx), which names the event and its date.
+          image: `${localeUrl(locale, `/events/${e.id}`)}/opengraph-image`,
           startDate: eventTimes(e).start,
           endDate: eventTimes(e).end,
           // Past events took place as scheduled; schema.org has no "completed" status.

@@ -145,7 +145,9 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
           mainEntityOfPage: canonical,
           isPartOf: { "@id": `${canonicalOrigin}/#website` },
           ...(meta.section ? { articleSection: meta.section } : {}),
-          ...(event ? { about: { "@type": "Event", "@id": eventNodeId(event.id), name: event.title } } : {}),
+          // A reference to the event page's Event node by @id, untyped: a typed stub is read as an Event of
+          // its own and fails Google's Event checks (no date, place or organizer) (audit phase 8).
+          ...(event ? { about: { "@id": eventNodeId(event.id), name: event.title } } : {}),
         }}
       />
       {/* The article root carries the content language; the shell (crumbs) keeps the page’s. */}
