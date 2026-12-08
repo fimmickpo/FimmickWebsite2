@@ -19,11 +19,10 @@ export function CaseDetail({ content, locale, slug }: { content: CaseDetailConte
             <div className="sec-head">
               <h1 className="scan-h1">{content.title}</h1>
             </div>
-            <CaseVisual slug={slug as CaseSlug} locale={locale} />
           </div>
         </section>
         {/* A heading with nothing under it (zh-Hans "所用产品及能力", "预约 20 分钟咨询") is not printed. */}
-        {content.sections.filter((section) => section.paragraphs.some((text) => text.trim())).map((section, i) => (
+        {content.sections.filter((section) => section.paragraphs.some((text) => text.trim())).map((section, i, shown) => (
           <section className="sec" key={i}>
             <div className="container">
               <div className="sec-head">
@@ -32,6 +31,7 @@ export function CaseDetail({ content, locale, slug }: { content: CaseDetailConte
               {section.paragraphs.map((text, j) => (
                 <TessParagraph key={j} text={text} />
               ))}
+              {i === shown.length - 1 && <CaseVisual slug={slug as CaseSlug} locale={locale} />}
             </div>
           </section>
         ))}
@@ -51,15 +51,15 @@ export function CaseDetail({ content, locale, slug }: { content: CaseDetailConte
         <div className="sec-head">
           <h1 className="scan-h1">{content.title}</h1>
         </div>
-        <CaseVisual slug={slug as CaseSlug} locale={locale} />
         <div className="source-copy">
           <p className="note">{content.note}</p>
-          {content.sections.map((section, i) => (
+          {content.sections.map((section, i, all) => (
             <section className="prod-sec" key={i}>
               <h2>{section.heading}</h2>
               {section.blocks.map((block, j) => (
                 <Block key={j} block={block} />
               ))}
+              {i === all.length - 1 && <CaseVisual slug={slug as CaseSlug} locale={locale} />}
             </section>
           ))}
           <div className="ctas">

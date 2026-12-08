@@ -9,6 +9,7 @@ import { CASE_PRODUCTS } from "@/lib/v52/case-products";
 import { v52MetaDoc } from "@/lib/v52/catalog";
 import { caseDetail } from "@/lib/v52/pages/cases";
 import { toHans } from "@/lib/hans";
+import { CaseDetail } from "@/components/v52/pages/CaseDetail";
 
 const photo: CasePhoto = {
   case: "education",
@@ -51,20 +52,21 @@ describe("case visuals", () => {
   it("CaseVisual shows the GEO screen for b2b-exporter and nothing for education", () => {
     const html = renderToStaticMarkup(CaseVisual({ slug: "b2b-exporter", locale: "en" }));
     expect(html).toContain("vl-feature");
-    expect(html).toContain('fetchPriority="high"');
+    expect(html).not.toContain("fetchPriority");
+    expect(html).toContain('loading="lazy"');
     expect(html).toMatch(/width="\d+"/);
     expect(html).toMatch(/height="\d+"/);
     expect(CaseVisual({ slug: "education", locale: "en" })).toBeNull();
     expect(CaseVisual({ slug: "property", locale: "zh-hans" })).toBeNull();
   });
 
-  it("a supplied photo wins: eager, high priority, sized, zh-hans alt converted", () => {
+  it("a supplied photo wins: lazy (below the fold), sized, zh-hans alt converted", () => {
     expect(pickCaseVisual("education", [])).toBeNull();
     const picked = pickCaseVisual("education", [photo]);
     expect(picked?.kind).toBe("photo");
     const html = renderToStaticMarkup(CaseVisual({ slug: "education", locale: "zh-hans", photos: [photo] }));
-    expect(html).toContain('fetchPriority="high"');
-    expect(html).not.toContain('loading="lazy"');
+    expect(html).toContain('loading="lazy"');
+    expect(html).not.toContain("fetchPriority");
     expect(html).toContain('width="1200"');
     expect(html).toContain('height="800"');
     expect(html).toContain(`alt="${toHans("課室")}"`);
@@ -72,5 +74,18 @@ describe("case visuals", () => {
     expect(en).toContain('alt="A classroom"');
     // A photo for another case is ignored.
     expect(pickCaseVisual("property", [photo])).toBeNull();
+  });
+
+  it("the visual closes the last section, not the title area, in every layout", () => {
+    for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
+      const content = caseDetail("cases/b2b-exporter", locale);
+      if (!content) throw new Error(locale);
+      const html = renderToStaticMarkup(CaseDetail({ content, locale, slug: "b2b-exporter" }));
+      const visual = html.indexOf("vl-feature");
+      expect(visual, locale).toBeGreaterThan(html.indexOf("</h1>"));
+      expect(visual, locale).toBeGreaterThan(html.lastIndexOf("</h2>"));
+      expect(visual, locale).toBeLessThan(html.indexOf("btn-primary"));
+      expect(html.indexOf("vl-feature", visual + 1), locale).toBe(-1);
+    }
   });
 });

@@ -18,17 +18,21 @@ export function pickCaseVisual(slug: CaseSlug, photos: CasePhoto[] = CASE_PHOTOS
   return null;
 }
 
-/** The case page's hero visual. It sits above the fold, so it loads eagerly at high priority. */
+/**
+ * The case page's visual. It closes the case's last section (the products used), well below the fold on a phone, and loads lazily:
+ * placed right under the title (or after the first section, still on screen) it was the LCP and, sharing a 1.6 Mbps link with the script and the
+ * Traditional Chinese font files, painted at 3.7 s on zh-Hant (budget 2.5 s). The text now paints first.
+ */
 export function CaseVisual({ slug, locale, photos }: { slug: CaseSlug; locale: Locale; photos?: CasePhoto[] }) {
   const pick = pickCaseVisual(slug, photos);
   if (!pick) return null;
-  if (pick.kind === "screen") return <ScreenFeature screen={pick.screen} locale={locale} priority />;
+  if (pick.kind === "screen") return <ScreenFeature screen={pick.screen} locale={locale} />;
   const { photo } = pick;
   const alt = locale === "en" ? photo.alt.en : locale === "zh-hans" ? toHans(photo.alt["zh-hant"]) : photo.alt["zh-hant"];
   return (
     <figure className="vl-hero-visual">
       {/* eslint-disable-next-line @next/next/no-img-element -- an owner-supplied file served as is */}
-      <img src={photo.src} width={photo.width} height={photo.height} alt={alt} decoding="async" fetchPriority="high" />
+      <img src={photo.src} width={photo.width} height={photo.height} alt={alt} decoding="async" loading="lazy" />
     </figure>
   );
 }
