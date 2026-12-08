@@ -268,7 +268,10 @@ ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
    ring. Here, not in pages.css, because pages.css is inlined into the 404 document (lib/v52/not-found-styles.ts). */
 .card--stretch .card-stretch-link { color: inherit; text-decoration: none; }
 .card--stretch .card-stretch-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
-.card--stretch .card-stretch-link:focus-visible { outline: none; box-shadow: none; }
+/* Only where :has() can draw the replacement ring on the card; elsewhere the link keeps its own visible ring. */
+@supports selector(:has(*)) {
+  .card--stretch .card-stretch-link:focus-visible { outline: none; box-shadow: none; }
+}
 .card--stretch:has(.card-stretch-link:focus-visible) { outline: 3px solid transparent; outline-offset: 2px; box-shadow: var(--focus); }
 @media (forced-colors: active) { .card--stretch:has(.card-stretch-link:focus-visible) { outline-color: Highlight; } }
 
