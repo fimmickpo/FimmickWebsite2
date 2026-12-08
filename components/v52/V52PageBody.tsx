@@ -26,6 +26,14 @@ import { SECTION_INDEX_PAGES, SECTION_INDEX_SLOT, withSectionIndex } from "@/lib
 import { solutionRelated } from "@/lib/v52/related-links";
 import { RelatedLinks } from "@/components/v52/pages/RelatedLinks";
 import type { TreeNode as Node } from "@/lib/v52/pages/tree";
+import { HOME_JOB_LOOPS, withHomeVisuals } from "@/lib/v52/visual-layer";
+import { PRODUCT_LOOPS } from "@/content/product-loops";
+import type { ProductVideoKey } from "@/content/product-videos";
+import { ProductLoop } from "@/components/v52/media/ProductLoop";
+import { LoopPlayer } from "@/components/v52/media/LoopPlayer";
+
+/** Every product with a loop; withHomeVisuals adds a `catalog-loop-<key>` slot only for catalogue cards among them. */
+const LOOP_KEYS = Object.keys(PRODUCT_LOOPS) as ProductVideoKey[];
 
 /** The content tree of a v5.2 page (null for the fixed-schema families: services and cases). */
 export function v52PageTree(id: string, locale: Locale): TreeNode[] | null {
@@ -70,7 +78,21 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
   const product = productDetail(id, from);
   if (product) return <div className="v52-product"><ProductDetail slug={id.slice("products/".length)} content={product} locale={locale} /></div>;
   const home = homeDetail(id, from);
-  if (home) return <div className={styles.screen}><ContentTree content={home} locale={locale} slots={{ proof: <ProofSection locale={locale} /> }} /></div>;
+  if (home) {
+    // The visual layer (lib/v52/visual-layer.ts): a loop per job and per catalogue card that has one,
+    // diagrams and reveals. No loop takes priority: the hero poster is the LCP. LoopPlayer scans the
+    // loops once at mount, so it lives in the page body, not in a layout that outlives a navigation.
+    const loops = {
+      ...Object.fromEntries(HOME_JOB_LOOPS.map((key, i) => [`job-visual-${i + 1}`, <ProductLoop key={key} id={key} locale={locale} />])),
+      ...Object.fromEntries(LOOP_KEYS.map((key) => [`catalog-loop-${key}`, <ProductLoop key={key} id={key} locale={locale} />])),
+    };
+    return (
+      <div className={styles.screen}>
+        <ContentTree content={withHomeVisuals(home)} locale={locale} slots={{ proof: <ProofSection locale={locale} />, ...loops }} />
+        <LoopPlayer />
+      </div>
+    );
+  }
   const form = formPageDetail(id, from);
   if (form) return <div><ContentTree content={form} locale={locale} slots={{ "scan-form": <ScanLeadForm locale={locale} />, "booking-form": <BookingForm locale={locale} /> }} /></div>;
   const legal = legalDetail(id, from);

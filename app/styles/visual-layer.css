@@ -95,13 +95,15 @@
   box-sizing: border-box;
   min-width: 44px;
   min-height: 44px;
-  padding: 0;
   display: grid;
   place-items: center;
   border: 1px solid var(--c-line, #e6e6e4);
-  border-radius: 50%;
+  border-radius: 999px;
+  padding: 0 14px;
   background: #fff;
   color: var(--c-title, #000);
+  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
 }
 .vl-loop__btn:hover { border-color: var(--c-magenta-700, #c4007a); color: var(--c-magenta-700, #c4007a); }
@@ -116,6 +118,84 @@
   color: var(--c-muted, #6b6b6a);
   font-size: 0.875rem;
   line-height: 1.5;
+}
+
+/* ---------- Home: the slots in place ----------
+   The page's own styles (components/v52/Pages.module.css, app/styles/v52-pages.css) already style these
+   lists and items, so the rules below are specific enough to win over them. */
+
+/* Jobs: the loop sits under the job's copy, in its text column (the first column holds the number). */
+.job > .vl-loop { grid-column: 2; margin-block-start: 0.5rem; }
+
+/* The loop cards are narrow (three across), so their chain of products stays vertical at every width. The
+   numbered chip and its connector replace the tile border and the module's joining rule. */
+.loops ol.loop-steps.vl-diagram {
+  --vl-chip: 32px;
+  --vl-gap: 1rem;
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  gap: var(--vl-gap);
+}
+.loops ol.loop-steps.vl-diagram > li {
+  min-height: var(--vl-chip);
+  padding: 4px 0 0 calc(var(--vl-chip) + 12px);
+  border: 0;
+  border-radius: 0;
+}
+.loops ol.loop-steps.vl-diagram > li::before {
+  content: counter(vl-step);
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--vl-chip);
+  block-size: var(--vl-chip);
+  background: var(--c-magenta-700, #c4007a);
+  font-size: 0.875rem;
+}
+.loops ol.loop-steps.vl-diagram > li:not(:last-child)::after {
+  inset-inline: calc(var(--vl-chip) / 2 - var(--vl-line) / 2) auto;
+  inset-block: calc(var(--vl-chip) + 4px) calc(-1 * var(--vl-gap) + 4px);
+  inline-size: var(--vl-line);
+  block-size: auto;
+  transform-origin: top;
+}
+
+/* Review steps: the copy carries its own numbers ("01 AI drafts"), so each step is a plain node, not a
+   numbered chip. The last step loops back (Request revisions): a hollow node behind a dashed connector. */
+ol.hitl-flow.vl-diagram {
+  --vl-chip: 14px;
+  --vl-gap: var(--s-5, 24px);
+  gap: var(--vl-gap);
+}
+ol.hitl-flow.vl-diagram > li {
+  padding: 0 0 0 calc(var(--vl-chip) + 14px);
+  border-top: 0;
+}
+ol.hitl-flow.vl-diagram > li::before {
+  content: "";
+  top: 6px;
+}
+ol.hitl-flow.vl-diagram > li:not(:last-child)::after {
+  top: calc(6px + var(--vl-chip) + 4px);
+  bottom: calc(-1 * var(--vl-gap) + 2px);
+}
+ol.hitl-flow.vl-diagram > li.hitl-loop::before {
+  background: var(--c-white, #fff);
+  border: 2px solid var(--c-magenta-700, #c4007a);
+}
+ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
+  background: repeating-linear-gradient(to bottom, var(--c-magenta-700, #c4007a) 0 6px, transparent 6px 10px);
+}
+@media (min-width: 900px) {
+  ol.hitl-flow.vl-diagram > li { padding: calc(var(--vl-chip) + 14px) 0 0; }
+  ol.hitl-flow.vl-diagram > li::before { top: 0; }
+  ol.hitl-flow.vl-diagram > li:not(:last-child)::after {
+    top: calc(var(--vl-chip) / 2 - var(--vl-line) / 2);
+    bottom: auto;
+    right: calc(-1 * var(--vl-gap) + 4px);
+  }
+  ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
+    background: repeating-linear-gradient(to right, var(--c-magenta-700, #c4007a) 0 6px, transparent 6px 10px);
+  }
 }
 
 /* ---------- Feature screen: the approved Mode A card, shown whole ---------- */
@@ -165,6 +245,9 @@
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
     }
+    /* The section right after the hero can sit at the fold at rest (the home jobs at 390x844): a scroll-linked
+       fade would leave it dimmed until the visitor scrolls, so it shows normally. */
+    .hero + .vl-reveal { animation: none; }
 
     .vl-diagram > li:not(:last-child)::after {
       animation: vl-connect-y linear both;
@@ -176,6 +259,10 @@
       .vl-diagram > li:not(:last-child)::after {
         animation-name: vl-connect-x;
       }
+    }
+    /* The loop cards' chains stay vertical at every width (above). */
+    .loops ol.loop-steps.vl-diagram > li:not(:last-child)::after {
+      animation-name: vl-connect-y;
     }
   }
 }

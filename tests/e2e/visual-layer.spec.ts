@@ -85,10 +85,26 @@ test("only one loop plays at once, and a visitor's Play wins", async ({ page }) 
   await page.goto("/en");
   const loops = page.locator("[data-loop]");
   await expect.poll(() => loops.count()).toBeGreaterThanOrEqual(2);
-  await scrollToLoop(page, 0);
+  // Centre the span from the first loop's top to the second's bottom (the two job loops are a job apart,
+  // so centring the first alone leaves the second mostly below the viewport).
+  await page.evaluate(() => {
+    const [a, b] = Array.from(document.querySelectorAll("[data-loop]")).map((el) => el.getBoundingClientRect());
+    const mid = window.scrollY + (a.top + b.bottom) / 2;
+    window.scrollTo({ top: mid - window.innerHeight / 2, behavior: "instant" });
+  });
   const playingIndexes = () =>
     page.locator("[data-loop] video").evaluateAll((vs) => vs.flatMap((v, i) => ((v as HTMLVideoElement).paused ? [] : [i])));
   await expect.poll(async () => (await playingIndexes()).length).toBe(1);
+
+  // Both candidates are at least half in view, so the click (not visibility) decides which one plays.
+  const inViewRatio = (i: number) =>
+    loops.nth(i).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const visible = Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0));
+      return r.height > 0 ? visible / r.height : 0;
+    });
+  expect(await inViewRatio(0)).toBeGreaterThanOrEqual(0.5);
+  expect(await inViewRatio(1)).toBeGreaterThanOrEqual(0.5);
 
   const other = (await playingIndexes())[0] === 0 ? 1 : 0;
   await loops.nth(other).locator(".vl-loop__btn").click();
@@ -120,4 +136,26 @@ test("the pause button is reachable by keyboard", async ({ page }) => {
     reached = await page.evaluate(() => document.activeElement?.classList.contains("vl-loop__btn") ?? false);
   }
   expect(reached).toBe(true);
+});
+
+test("the home page shows three job loops, four catalogue loops and the diagrams", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of ["/en", "/zh-hant", "/zh-hans"]) {
+    await page.goto(path);
+    const jobs = page.locator("section.jobs [data-loop]");
+    const catalog = page.locator("section.catalog [data-loop]");
+    const diagrams = page.locator("ol.vl-diagram");
+    await expect(jobs, path).toHaveCount(3);
+    await expect(catalog, path).toHaveCount(4);
+    await expect(diagrams, path).toHaveCount(4);
+    await expect(page.locator("ol.loop-steps.vl-diagram"), path).toHaveCount(3);
+    await expect(page.locator("ol.hitl-flow.vl-diagram"), path).toHaveCount(1);
+    for (const group of [jobs, catalog, diagrams]) {
+      const n = await group.count();
+      for (let i = 0; i < n; i++) {
+        await group.nth(i).scrollIntoViewIfNeeded();
+        await expect(group.nth(i), `${path} #${i}`).toBeVisible();
+      }
+    }
+  }
 });
