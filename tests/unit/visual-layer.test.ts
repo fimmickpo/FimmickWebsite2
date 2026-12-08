@@ -357,22 +357,35 @@ describe("solution pages", () => {
     for (const slug of SOLUTIONS) {
       for (const l of LOCALES) {
         const html = render(slug, l);
-        const cards = [...html.matchAll(/<a class="card card--link" href="\/[^/]+\/products\/([^"/?#]+)">([\s\S]*?)<\/a>/g)];
+        // Each card is an <article> whose h3 holds the one link, stretched over the card: the link's
+        // accessible name is the product name, never the screen's alt or caption.
+        const cards = [...html.matchAll(/<article class="card card--link card--stretch">([\s\S]*?)<\/article>/g)].map(([, body]) => {
+          const link = body.match(/<a class="card-stretch-link" href="\/[^/]+\/products\/([^"/?#]+)">([\s\S]*?)<\/a>/);
+          expect(link, `${slug} ${l}`).toBeTruthy();
+          expect(body.match(/<a[\s>]/g)?.length, `${slug} ${l}: one link per card`).toBe(1);
+          return { key: link![1], body, linkText: link![2] };
+        });
         expect(cards.length, `${slug} ${l}`).toBeGreaterThan(0);
-        for (const [, key, body] of cards) {
+        for (const { key, body, linkText } of cards) {
           const screen = firstScreen(key);
           const figure = body.match(/<figure class="vl-feature vl-feature--card"[\s\S]*?<\/figure>/)?.[0];
+          expect(linkText, `${slug} ${l} ${key}: the link text is the product name only`).not.toMatch(/<(figure|img|figcaption)/);
           if (!screen) {
             expect(figure, `${slug} ${l} ${key}`).toBeUndefined();
             continue;
           }
           expect(figure, `${slug} ${l} ${key}`).toBeDefined();
           expect(body.indexOf(figure!)).toBeLessThan(body.indexOf("<h3>"));
+          const caption = figure!.match(/<figcaption>([\s\S]*?)<\/figcaption>/)![1].replace(/<[^>]+>/g, "").trim();
+          expect(caption.length).toBeGreaterThan(0);
+          const alt = figure!.match(/<img[^>]*alt="([^"]+)"/)![1];
+          expect(linkText, `${slug} ${l} ${key}: no caption in the link`).not.toContain(caption);
+          expect(linkText, `${slug} ${l} ${key}: no alt in the link`).not.toContain(alt);
           expect(figure!.match(/<img[^>]*src="([^"]+)"/)?.[1]).toBe(screen.src);
           expect(figure).toContain('loading="lazy"');
           expect(figure).toContain(l === "en" ? screen.title.en : l === "zh-hans" ? toHans(screen.title["zh-hant"]) : screen.title["zh-hant"]);
         }
-        expect(html.match(/<figure class="vl-feature/g)?.length ?? 0).toBe(cards.filter(([, key]) => firstScreen(key)).length);
+        expect(html.match(/<figure class="vl-feature/g)?.length ?? 0).toBe(cards.filter(({ key }) => firstScreen(key)).length);
         expect(html).not.toMatch(/related[- ]case|相關個案|相关个案/i);
       }
     }

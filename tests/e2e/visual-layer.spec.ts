@@ -257,13 +257,35 @@ test("solution pages draw their steps and show approved screens only for listed 
     // titles the product list, so no page renders a steps list today: see the Task 8 report.)
     await expect(main.locator("ol.solution-landing-steps:not(.vl-diagram)"), path).toHaveCount(0);
 
-    // Screens: each one sits in a product card and is that product's own approved screen.
-    const cards = await main.locator("a.card--link").evaluateAll((links) =>
-      links.map((a) => ({
-        href: a.getAttribute("href") ?? "",
-        srcs: Array.from(a.querySelectorAll(".vl-feature img")).map((img) => img.getAttribute("src") ?? ""),
-      })),
+    // Screens: each one sits in a product card and is that product's own approved screen. The card's one
+    // link is its h3 (stretched over the card), so the screen is in the card but not in the link.
+    const cards = await main.locator(".card--stretch").evaluateAll((articles) =>
+      articles.map((card) => {
+        const links = card.querySelectorAll("a");
+        const caption = card.querySelector(".vl-feature figcaption")?.textContent?.trim() ?? "";
+        return {
+          href: links[0]?.getAttribute("href") ?? "",
+          links: links.length,
+          linkInH3: links[0]?.parentElement?.tagName === "H3",
+          figureInLink: Boolean(card.querySelector("a .vl-feature, a figure, a img")),
+          linkText: links[0]?.textContent?.trim() ?? "",
+          caption,
+          srcs: Array.from(card.querySelectorAll(".vl-feature img")).map((img) => img.getAttribute("src") ?? ""),
+        };
+      }),
     );
+    expect(cards.length, path).toBeGreaterThan(0);
+    for (const card of cards) {
+      expect(card.links, `${path} ${card.href}: one link per card`).toBe(1);
+      expect(card.linkInH3, `${path} ${card.href}`).toBe(true);
+      expect(card.figureInLink, `${path} ${card.href}: the screen is outside the link`).toBe(false);
+      if (card.caption) expect(card.linkText, `${path} ${card.href}: no caption in the link`).not.toContain(card.caption);
+    }
+    // The link's accessible name is the product name alone (not the screen's alt or caption).
+    for (const link of await main.locator(".card--stretch h3 a").all()) {
+      const name = (await link.textContent())?.trim() ?? "";
+      await expect(link).toHaveAccessibleName(name);
+    }
     const linkedKeys = cards.map((c) => c.href.match(/\/products\/([^/?#]+)/)?.[1]).filter(Boolean) as string[];
     const allFeatureSrcs = await main.locator(".vl-feature img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src") ?? ""));
     expect(allFeatureSrcs.length, path).toBeGreaterThan(0);

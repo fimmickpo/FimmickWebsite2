@@ -246,6 +246,8 @@ ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
   border-radius: 0;
   background: transparent;
 }
+/* max-height scales the whole still (width follows, object-fit: contain), never crops it: plan Task 8 asks
+   for the 320 px cap. ProductScreens.module.css's "never max-height" note is about that module's own cards. */
 .vl-feature.vl-feature--card img {
   width: auto;
   max-width: 100%;
@@ -258,6 +260,17 @@ ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
 .vl-feature.vl-feature--card figcaption { margin-top: 10px; }
 .vl-feature.vl-feature--card figcaption strong { font-size: 0.9375rem; }
 .vl-feature.vl-feature--card figcaption span { font-size: 0.875rem; }
+
+/* The product card that holds that screen (SolutionLanding.tsx): the h3 link is stretched over the card (as
+   .editorial-row__title in award.css), so the whole card is clickable and one tab stop, while the link's
+   accessible name is the product name, not the screen's alt and caption. The focus ring is drawn on the card
+   itself (as .pcard:focus-within in products.css); in forced-colours mode the transparent outline becomes the
+   ring. Here, not in pages.css, because pages.css is inlined into the 404 document (lib/v52/not-found-styles.ts). */
+.card--stretch .card-stretch-link { color: inherit; text-decoration: none; }
+.card--stretch .card-stretch-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.card--stretch .card-stretch-link:focus-visible { outline: none; box-shadow: none; }
+.card--stretch:has(.card-stretch-link:focus-visible) { outline: 3px solid transparent; outline-offset: 2px; box-shadow: var(--focus); }
+@media (forced-colors: active) { .card--stretch:has(.card-stretch-link:focus-visible) { outline-color: Highlight; } }
 
 /* Solution steps: .journey (diagrams.css) draws tiles in a four-column grid; as a diagram the steps are the
    numbered chips and connector instead, so the tile and its grid give way (same specificity trick as home). */

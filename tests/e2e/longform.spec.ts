@@ -14,7 +14,7 @@ for (const path of ["/en/solutions/property", "/zh-hans/solutions/property"]) {
     const [pains, help] = await page.locator(".solution-landing-why > .io-card").evaluateAll((cs) => cs.map((c) => c.getBoundingClientRect().toJSON()));
     expect(Math.abs(pains.top - help.top), "the two cards share a row").toBeLessThanOrEqual(2);
     expect(pains.right).toBeLessThanOrEqual(help.left);
-    const cards = page.locator("main .section--surface .related-grid > a.card");
+    const cards = page.locator("main .section--surface .related-grid > .card:has(h3 > a)");
     expect(await cards.count()).toBeGreaterThanOrEqual(3);
     await expect(cards.filter({ hasText: "AI Ops" })).toHaveCount(1);
     expect(await page.locator("main").innerText()).not.toMatch(/`|\/products\/ai-ops/);

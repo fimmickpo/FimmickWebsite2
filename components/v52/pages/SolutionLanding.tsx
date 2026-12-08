@@ -84,14 +84,19 @@ export function SolutionLanding({ id, tree, locale }: { id: string; tree: TreeNo
             ) : null}
             <div className="related-grid">
               {products.map((p) => (
-                <Link key={p.href} className="card card--link" href={href(locale, p.href)}>
+                // The product name is the link, stretched over the card (.card--stretch in visual-layer.css), so the
+                // whole card is one tab stop and one target while the link's name is the product name alone:
+                // the screen's alt and caption stay readable in the card but are not read as the link.
+                <article key={p.href} className="card card--link card--stretch">
                   {p.screen ? <ScreenFeature screen={p.screen} locale={locale} className="vl-feature--card" /> : null}
-                  <h3>{p.label}</h3>
+                  <h3>
+                    <Link className="card-stretch-link" href={href(locale, p.href)}>{p.label}</Link>
+                  </h3>
                   {p.description ? <p className="small muted">{p.description}</p> : null}
                   <span className="card-foot">
                     {t(ui.howItWorks, locale)} <span aria-hidden="true">→</span>
                   </span>
-                </Link>
+                </article>
               ))}
             </div>
           </div>
