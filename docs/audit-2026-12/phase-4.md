@@ -68,6 +68,8 @@ All values are in ms.
 
 **Still over budget:** the zh-Hant home page, at about 400 ms TBT. Its hero animation and poster are the remaining cost.
 
+*Update (phase 5):* the remaining cost turned out to be a late font swap, not the hero. A preload of the two core Noto subsets brought the zh-Hant home page to 90 ms. See [phase-5.md](phase-5.md).
+
 **After launch:** compare zh-Hant INP and LCP against English in the field (`scripts/monitoring/rum-summary.mjs`).
 
 ## 3. Internal linking (SEO/GEO)
