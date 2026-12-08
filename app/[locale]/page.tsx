@@ -4,11 +4,13 @@ import "@/app/styles/v52-pages.css";
 import "@/app/styles/hero-c2.css";
 import "@/app/styles/hans-hero.css";
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { isLocale } from "@/lib/i18n";
 import { Shell } from "@/components/shell/Shell";
 import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
 import { resolveLocale } from "@/lib/page";
 import { localePath } from "@/lib/v52/server-pathname";
+import { notoCore } from "@/lib/noto";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -20,6 +22,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HomePage({ params }: Props) {
   const locale = await resolveLocale(params);
+  // Phase 5 audit: the zh-Hant home preloads the two core Noto subsets (lib/noto.ts says why). Home only: its
+  // hero heading uses the hero's own fonts, so the earlier swap moves nothing. On pages whose heading mixes
+  // Latin and Chinese, the preload made Roboto arrive after the first paint and the heading re-wrapped (CLS
+  // 0.157 on SEO/AEO), and those pages were already within budget. zh-Hans pages do not use these files.
+  if (locale === "zh-hant") for (const href of notoCore) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <Shell locale={locale} pathname={localePath(locale)}>
       <V52Screen locale={locale} id="home" />
