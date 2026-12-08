@@ -4835,7 +4835,7 @@
                       {
                         "el": "h3",
                         "c": [
-                          "治理型营运升级"
+                          "治理型运营升级"
                         ]
                       },
                       {
@@ -5157,7 +5157,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "按日、周或月规划符合品牌的内容，即使缺乏社群营运经验亦可取得灵感与草稿，并在您的团队批准每篇帖文前完成发布前检查。"
+                          "按日、周或月规划符合品牌的内容，即使缺乏社群运营经验亦可取得灵感与草稿，并在您的团队批准每篇帖文前完成发布前检查。"
                         ]
                       }
                     ]
@@ -5218,7 +5218,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "在即开即用、可接驳 Skill 与 MCP 的 AI 对话工作区，分析 Google Ads 与 Meta Ads；Google Ads 优化提案须经人员确认才套用。Meta Ads 只作分析、不会写入帐户。"
+                          "在即开即用、可接驳 Skill 与 MCP 的 AI 对话工作区，分析 Google Ads 与 Meta Ads；Google Ads 优化提案须经人员确认才套用。Meta Ads 只作分析、不会写入账户。"
                         ]
                       }
                     ]
@@ -5468,7 +5468,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "企业级多 Agent 工作入口，统一帐单、员工个别访问权限与纪录、Token 配额、Team Access，以及 API 与 MCP 接驳准备。须经您的团队签批，才可发布、寄出或套用。"
+                          "企业级多 Agent 工作入口，统一帐单、员工个别访问权限与记录、Token 配额、Team Access，以及 API 与 MCP 接驳准备。须经您的团队签批，才可发布、寄出或套用。"
                         ]
                       }
                     ]
@@ -5878,7 +5878,7 @@
                         "cls": "infographic",
                         "attrs": {
                           "src": "/media/brand/solutions/emblems/04-website-operations.svg",
-                          "alt": "网站与日常营运",
+                          "alt": "网站与日常运营",
                           "width": "96",
                           "height": "96",
                           "loading": "lazy"
@@ -5892,7 +5892,7 @@
                             "cls": "card-title",
                             "href": "/zh-hans/solutions/website-operations",
                             "c": [
-                              "网站与日常营运"
+                              "网站与日常运营"
                             ]
                           }
                         ]

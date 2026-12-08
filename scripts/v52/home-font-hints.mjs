@@ -54,7 +54,7 @@ export function homeFontHints(cwd, { check = false } = {}) {
       continue;
     }
     for (const file of record.files) {
-      const name = `${pathname} (${relative(cwd, file)})`;
+      const name = `${pathname} (${relative(cwd, file).replaceAll("\\", "/")})`;
       const html = readFileSync(file, "utf8");
       const hints = siteRobotoHints(html).length;
       if (KEEPS.includes(pathname)) {

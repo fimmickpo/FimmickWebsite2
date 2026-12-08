@@ -3,6 +3,7 @@ import { href, t, zh, type Locale } from "@/lib/i18n";
 import type { ServiceBlock, ServiceDetailContent } from "@/lib/v52/pages/services";
 import { paths } from "@/lib/routes";
 import { products } from "@/content/products";
+import { hubChildren } from "@/lib/v52/hub-children";
 import { objectives, serviceById, services } from "@/content/services";
 import { memberById } from "@/content/ecosystem";
 import { casesFor } from "@/content/relations";
@@ -35,6 +36,9 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
   const productIds = uniq(linked.flatMap((p) => productFor(p)));
   const serviceIds = uniq(linked.flatMap((p) => serviceFor(p, slug)));
   const relatedProducts = productIds.length ? productIds : record?.products ?? [];
+  // Products the copy links that the legacy registry does not cover (AI Creator Studio from the KOC page,
+  // for one): carded from their published catalog title, so the rail matches the links in the copy.
+  const catalogProducts = catalogProductCards(linked, locale);
   const evidence = record ? casesFor({ service: record.id }, 3) : [];
   const objective = record ? objectives.find((o) => o.id === record.objective) : undefined;
   const accent = headlineAccent(content.title);
@@ -146,9 +150,22 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
         </section>
       ) : null}
 
-      {relatedProducts.length ? (
+      {relatedProducts.length || catalogProducts.length ? (
         <RelatedSection title={t(ui.relatedProducts, locale)} tint>
           <ProductCards locale={locale} ids={relatedProducts} />
+          {catalogProducts.length ? (
+            <div className="related-grid">
+              {catalogProducts.map((p) => (
+                <Link key={p.path} className="card card--link" href={href(locale, p.path)}>
+                  <h3>{p.name}</h3>
+                  {p.line ? <p className="small muted">{p.line}</p> : null}
+                  <span className="card-foot">
+                    {t(ui.howItWorks, locale)} <span aria-hidden="true">→</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          ) : null}
         </RelatedSection>
       ) : null}
       {serviceIds.length ? (
@@ -196,6 +213,18 @@ const uniq = <T,>(list: T[]) => [...new Set(list)];
 function linkedPaths(content: ServiceDetailContent): string[] {
   const text = JSON.stringify(content);
   return [...text.matchAll(/\]\((\/[^)\s]+)\)/g)].map((m) => m[1].replace(/^\/(en|zh-hant|zh-hans)(?=\/)/, "").split("#")[0]);
+}
+
+/** Linked product pages outside the legacy registry, with the name and strapline of their catalog title. */
+function catalogProductCards(linked: string[], locale: Locale) {
+  const wanted = new Set(linked.filter((path) => /^\/products\/[a-z0-9-]+$/.test(path) && !productFor(path).length));
+  if (!wanted.size) return [];
+  return hubChildren(locale, "products")
+    .filter((child) => wanted.has(child.path))
+    .map((child) => {
+      const [name, ...rest] = child.name.replace(/\s*[|｜]\s*FIMMICK\s*$/, "").split(/\s+[—–]\s+|——/);
+      return { path: child.path, name: name.trim(), line: rest.join(" ").trim() };
+    });
 }
 
 function productFor(path: string): ProductId[] {

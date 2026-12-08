@@ -23,7 +23,8 @@ export function ProductContextSection({ slug, name, locale }: { slug: string; na
     <ul>
       {links.map((link) => (
         <li key={link.href}>
-          <Link href={href(locale, link.href)}>{link.label}</Link>
+          {/* English-only names (the services, like the menu) are marked as English on Chinese pages. */}
+          <Link href={href(locale, link.href)}>{!en && !/[㐀-鿿]/.test(link.label) ? <span lang="en">{link.label}</span> : link.label}</Link>
         </li>
       ))}
     </ul>

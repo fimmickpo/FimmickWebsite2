@@ -5,6 +5,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   HANS_META_FIELDS,
   HANS_META_PAGES,
@@ -20,11 +21,13 @@ import { KH_MANIFEST_SHA256, KH_PIN_COUNT, manifestBindingFailures } from "./kh-
 
 export { KH_MANIFEST_SHA256, KH_PIN_COUNT, manifestBindingFailures };
 
-export const baselinePath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/known-baseline.json");
-export const expectedRoutesPath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/expected-routes.json");
-export const metaOverridePath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/kh-meta-overrides.json");
-export const authorizedManifestPath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/kh-authorized-manifest.json");
-export const khProvenancePath = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/kh-fallback-provenance.json");
+// fileURLToPath, not URL.pathname: the pathname is "/C:/…" on Windows, which path.join turns into "C:\C:\…".
+const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures");
+export const baselinePath = path.join(fixturesDir, "known-baseline.json");
+export const expectedRoutesPath = path.join(fixturesDir, "expected-routes.json");
+export const metaOverridePath = path.join(fixturesDir, "kh-meta-overrides.json");
+export const authorizedManifestPath = path.join(fixturesDir, "kh-authorized-manifest.json");
+export const khProvenancePath = path.join(fixturesDir, "kh-fallback-provenance.json");
 export const articleIndexPath = path.join(repoRoot, "content/legacy/article-index.json");
 
 export const KH_NOTICE = "此文章没有简体中文版本";

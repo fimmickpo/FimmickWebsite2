@@ -37,6 +37,9 @@ const phrases = [
   // mainland word. A native reviewer's corrections go here too, never into the generated strings.
   ["質素", "质量"], ["搜尋", "搜索"], ["預設", "默认"], ["介面", "界面"], ["程式", "程序"], ["影片", "视频"],
   ["檔案", "文件"], ["存取", "访问"], ["登入", "登录"], ["電郵", "邮件"], ["資訊", "信息"], ["軟件", "软件"],
+  // Phase 3 audit: character conversion gives Hong Kong forms (帐户, 纪录, 部份) where mainland readers
+  // expect 账户, 记录 and 部分; 透過 and 營運 read as 通过 and 运营; 睇樓 is Cantonese for a viewing.
+  ["帳戶", "账户"], ["紀錄", "记录"], ["部份", "部分"], ["透過", "通过"], ["營運", "运营"], ["睇樓預約", "看房预约"],
   // Confirmed hero-card wording. Character conversion keeps 袋/中; this is the mainland form.
   ["放進袋中", "放进包里"],
 ];

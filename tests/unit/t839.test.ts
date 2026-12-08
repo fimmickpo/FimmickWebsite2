@@ -18,7 +18,7 @@ const locked = {
 // zh-Hans: the Ad Copilot card is converted from the approved zh-Hant by lib/hans.ts (sales pass); the Social
 // Listening card keeps its approved Simplified wording.
 const hansOnly = {
-  ads: "在即开即用、可接驳 Skill 与 MCP 的 AI 对话工作区，分析 Google Ads 与 Meta Ads；Google Ads 优化提案须经人员确认才套用。Meta Ads 只作分析、不会写入帐户。",
+  ads: "在即开即用、可接驳 Skill 与 MCP 的 AI 对话工作区，分析 Google Ads 与 Meta Ads；Google Ads 优化提案须经人员确认才套用。Meta Ads 只作分析、不会写入账户。",
   sl: "由 FIMMICK 为您运营平台；您的团队查看品牌表现、趋势对比和消费者话题，再决定下一步。",
 };
 
@@ -43,7 +43,7 @@ describe("t839s3994 public fields", () => {
     // Products hub cards (sales-pass corpus, 4 Dec 2026): Google Ads changes need your team's approval; Meta stays read-only.
     expect(publishedMain("en", "products")).toContain("every change is approved by your team. Meta remains read-only analysis and does not automatically change the ad account.");
     expect(publishedMain("en", "products")).toContain("A visual multi-channel publishing calendar with built-in AI compliance checks, cross-team approvals, and guided self-operation for lean brands.");
-    expect(publishedMain("zh-hans", "products")).toContain("每项变更经您的团队确认后才执行。Meta 维持唯读分析，不自动修改广告帐户。");
+    expect(publishedMain("zh-hans", "products")).toContain("每项变更经您的团队确认后才执行。Meta 维持唯读分析，不自动修改广告账户。");
     expect(publishedMain("en", "products")).not.toContain("account overview alerts");
     expect(publishedMain("en", "products/aip")).not.toContain("studio-home.png");
     expect(publishedMain("zh-hans", "products/aip")).not.toContain("#creativemax");

@@ -5,7 +5,7 @@
  * Each page loads RUNS times (default 3) in a fresh context with a cold cache; the median is reported.
  *
  *   npx next start -p 3100 &
- *   node scripts/perf/template-vitals.mjs [--base http://localhost:3100] [--runs 3] [--out vitals.json]
+ *   node scripts/perf/template-vitals.mjs [--base http://localhost:3100] [--runs 3] [--out vitals.json] [--locales zh-hant,zh-hans]
  *
  * Reported per page: LCP (ms) and its element, CLS, TBT (sum of long-task time over 50 ms, up to LCP+5 s),
  * TTFB, transferred bytes (all requests, and JS only), and the request count.
@@ -18,6 +18,7 @@ const arg = (name, fallback) => (process.argv.includes(name) ? process.argv[proc
 const base = arg("--base", "http://localhost:3100");
 const runs = Number(arg("--runs", "3"));
 const out = arg("--out", "");
+const locales = arg("--locales", "en,zh-hant,zh-hans").split(",");
 const budget = { lcp: 2500, cls: 0.1, tbt: 300 };
 
 // One page per template, in each locale.
@@ -33,7 +34,7 @@ const templates = {
   article: "/knowledge-hub",
   contact: "/contact",
 };
-const pages = ["en", "zh-hant", "zh-hans"].flatMap((locale) => Object.entries(templates).map(([template, path]) => ({ template, locale, path: `/${locale}${path}` })));
+const pages = locales.flatMap((locale) => Object.entries(templates).map(([template, path]) => ({ template, locale, path: `/${locale}${path}` })));
 
 const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
 

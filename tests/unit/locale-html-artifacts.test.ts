@@ -21,6 +21,21 @@ const PAGES: [string, string][] = [
 
 const LOCALES = ["en", "zh-hant", "zh-hans"];
 
+/** Windows creates symlinks only with Developer Mode or admin rights; elsewhere (CI) the symlink cases always run. */
+const canSymlink = (() => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "symlink-probe-"));
+  try {
+    fs.writeFileSync(path.join(dir, "a"), "");
+    fs.symlinkSync(path.join(dir, "a"), path.join(dir, "b"));
+    return true;
+  } catch {
+    return false;
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+})();
+const itSymlink = it.skipIf(!canSymlink);
+
 function expectedHrefs(pathname: string): string[] {
   const rest = pathname.split("/").filter(Boolean).slice(1).join("/");
   return LOCALES.map((code) => `/${code}${rest ? `/${rest}` : ""}`);
@@ -172,7 +187,7 @@ describe("locale html artifact scripts", () => {
     expect(wrong.stderr).toContain("en.html lang:");
   });
 
-  it("fails closed on zero locale html, malformed config, ambiguity, and symlink artifacts", async () => {
+  itSymlink("fails closed on zero locale html, malformed config, ambiguity, and symlink artifacts", async () => {
     const zero = tempRoot();
     writeAdapterFixture(zero, new Map([["/_not-found", pageHtml("/en")]]));
     const zeroResult = runScript(zero, "scripts/v52/stamp-locale-hrefs.mjs");
@@ -335,7 +350,7 @@ describe("locale html artifact scripts", () => {
     expect(`${legacyResult.stderr}${legacyResult.stdout}`).toMatch(/about/);
   });
 
-  it("rejects an ancestor symlink even when the leaf file is regular", () => {
+  itSymlink("rejects an ancestor symlink even when the leaf file is regular", () => {
     const root = tempRoot();
     writeAdapterFixture(root, twelve());
     const output = path.join(root, ".next/output");
@@ -447,7 +462,7 @@ describe("locale html artifact scripts", () => {
     expect(`${result.stderr}${result.stdout}`).toMatch(/incomplete adapter output/i);
   });
 
-  it("rejects a duplicate static override symlink before reading it", async () => {
+  itSymlink("rejects a duplicate static override symlink before reading it", async () => {
     const { assertUnstampedLocaleNav } = await import("../../scripts/v52/locale-html-artifacts.mjs");
     const root = tempRoot();
     writeAdapterFixture(root, twelve());
