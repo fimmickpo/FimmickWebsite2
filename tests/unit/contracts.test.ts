@@ -251,7 +251,7 @@ describe("Simplified Chinese rendering", () => {
     expect(t(copy, "en")).toBe("Request a Demo");
     expect(t(copy, "zh-hant")).toBe("預約產品示範");
     expect(t(copy, "zh-hans")).toBe("预约产品示范");
-    expect(t({ en: [["a", "b"]], zh: [["資料", "紀錄"]] }, "zh-hans")).toEqual([["资料", "纪录"]]);
+    expect(t({ en: [["a", "b"]], zh: [["資料", "紀錄"]] }, "zh-hans")).toEqual([["资料", "记录"]]);
   });
   it("covers every Traditional character used in the content (table is not stale)", () => {
     const convert = OpenCC.Converter({ from: "hk", to: "cn" });

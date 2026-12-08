@@ -78,7 +78,7 @@ describe("client proof (R4)", () => {
     expect(en).toContain('alt="Example Co"');
     expect(en).not.toContain("application/ld+json");
     const hans = renderToStaticMarkup(createElement(ProofSection, { locale: "zh-hans", proof: SAMPLE }));
-    expect(hans).toContain("营运主管");
+    expect(hans).toContain("运营主管");
     expect(hans).not.toContain("營運");
     for (const v of Object.values(NEW_PROOF_COPY_FOR_APPROVAL)) expect(fix(v["zh-hant"], "zh")).toEqual([]);
   });
