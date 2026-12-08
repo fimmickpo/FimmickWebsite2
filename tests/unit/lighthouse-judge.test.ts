@@ -3,8 +3,9 @@ import { judgeAgainstBase, middle } from "../../scripts/award-2/lighthouse-judge
 
 /**
  * The Lighthouse gate's same-runner comparison (scripts/award-2/quality-gate.mjs). It runs only after this
- * build's median missed the floor, and passes only when main misses the floor on the same runner too
- * (the runner is slow, not the change) and this build is within the tolerance of main.
+ * build's median missed the floor. It passes when this build meets the floor in the runs interleaved with
+ * main, or when main misses the floor on the same runner too (the runner is slow, not the change) and this
+ * build is within the tolerance of main.
  */
 describe("Lighthouse gate: comparison with the base on the same runner", () => {
   const floor = 92;
@@ -33,6 +34,13 @@ describe("Lighthouse gate: comparison with the base on the same runner", () => {
     const r = judgeAgainstBase({ head: [90, 91, 91, 90, 91], base: [92, 93, 93, 92, 93], floor, tolerance });
     expect(r.ok).toBe(false);
     expect(r.detail).toMatch(/base meets the floor/);
+  });
+
+  it("passes when this build meets the floor in the runs interleaved with the base (the first miss was noise)", () => {
+    // main at 654169c: first median 91, then this build 92 and the base 92 over 10 interleaved pairs.
+    const r = judgeAgainstBase({ head: [93, 89, 88, 91, 94, 92, 93, 95, 89, 88], base: [85, 91, 92, 94, 92, 94, 90, 92, 93, 92], floor, tolerance });
+    expect(r.ok).toBe(true);
+    expect(r.detail).toMatch(/this build meets the floor 92/);
   });
 
   it("fails when either side produced no scores", () => {

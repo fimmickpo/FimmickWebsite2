@@ -23,7 +23,7 @@ No copy, figures, claims or names were added.
 **How the scope was chosen.** All runs used `template-vitals.mjs`, the phone profile, and builds measured one after the other on the same machine. Five runs per page unless noted.
 
 1. **Preload on every Chinese page.** zh-Hant TBT improved everywhere: home 441 → 88 ms.
-   - **zh-Hans:** its pages do not use those two files and had never downloaded them. The preload added about 200 KB to every zh-Hans page and moved its home LCP from 976 to 1,924 ms.
+   - **zh-Hans:** in the lab run, its pages did not download those two files before the measurement ended. With the preload, they arrived about 200 KB earlier on every zh-Hans page, and its home LCP moved from 976 to 1,924 ms. *Corrected in phase 6:* the first version of this report said zh-Hans pages do not use the files. They do: a real browser fetches them later, as sections below the first screen are drawn. The cost was early competition with the hero, not bytes the pages never need.
 2. **zh-Hant pages only.** The final all-locale check caught a layout shift on the zh-Hant SEO/AEO page, with CLS 0.157 against a 0.1 budget.
    - **What happened:** the heading there mixes Latin and Chinese, and its font stack starts with Roboto. The 200 KB of Noto now shared the connection with the 40 KB Roboto file, which arrived after the first paint. The heading then re-wrapped by one line, and everything below moved up 38 px.
    - **How it was confirmed:** twelve alternating loads of the same build:
