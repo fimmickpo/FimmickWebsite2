@@ -9,11 +9,12 @@ import { ScreenReveal } from "./ScreenReveal";
  * Only the card enters (ScreenReveal). Title and caption are the existing allow-list copy.
  * A priority card is above the fold (the LCP candidate): `data-priority` exempts it from the hidden
  * start state (visual-layer.css), so it is never held back waiting for the entry motion.
+ * `className` adds a variant, such as `vl-feature--card` (the compact screen inside a product card).
  */
-export function ScreenFeature({ screen, locale, priority = false }: { screen: ProductScreen; locale: Locale; priority?: boolean }) {
+export function ScreenFeature({ screen, locale, priority = false, className }: { screen: ProductScreen; locale: Locale; priority?: boolean; className?: string }) {
   const t = (text: ProductScreen["title"]) => localizeDemoText(text, locale);
   return (
-    <figure className="vl-feature" data-screen-card data-priority={priority ? "" : undefined}>
+    <figure className={className ? `vl-feature ${className}` : "vl-feature"} data-screen-card data-priority={priority ? "" : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element -- the of-record PNG is served byte for byte */}
       <img
         src={screen.src}

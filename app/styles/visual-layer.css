@@ -235,6 +235,45 @@ ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
   font-size: 0.9375rem;
 }
 
+/* Compact variant inside a product card (solution pages): the card is already the Mode A frame, so the
+   figure drops its own frame. The image area is at most 320 px tall and the still stays whole: it scales
+   down (width follows the height cap, at its own aspect ratio) and is never cropped. */
+.vl-feature.vl-feature--card {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.vl-feature.vl-feature--card img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 320px;
+  margin-inline: 0;
+  object-fit: contain;
+}
+/* Left-aligned with the caption and the card's h3; the caption title sits a step below that h3. */
+.vl-feature.vl-feature--card figcaption { margin-top: 10px; }
+.vl-feature.vl-feature--card figcaption strong { font-size: 0.9375rem; }
+.vl-feature.vl-feature--card figcaption span { font-size: 0.875rem; }
+
+/* Solution steps: .journey (diagrams.css) draws tiles in a four-column grid; as a diagram the steps are the
+   numbered chips and connector instead, so the tile and its grid give way (same specificity trick as home). */
+ol.journey.solution-landing-steps.vl-diagram {
+  grid-template-columns: none;
+  margin: 20px 0 32px;
+}
+ol.journey.solution-landing-steps.vl-diagram > li {
+  padding: 0 0 0 calc(var(--vl-chip) + 16px);
+  border-radius: 0;
+  background: none;
+}
+@media (min-width: 900px) {
+  ol.journey.solution-landing-steps.vl-diagram > li { padding: calc(var(--vl-chip) + 16px) 0 0; }
+}
+
 /* ---------- Hero visual wrapper ---------- */
 .vl-hero-visual {
   position: relative;

@@ -248,3 +248,49 @@ test("product heroes show the loop or an approved screen", async ({ page }) => {
   await expect(hero().locator("[data-loop]")).toHaveCount(0);
   await expect(hero().locator(".vl-feature")).toHaveCount(0);
 });
+
+test("solution pages draw their steps and show approved screens only for listed products", async ({ page }) => {
+  for (const path of ["/en/solutions/content-production", "/zh-hant/solutions/customer-engagement", "/zh-hans/solutions/property"]) {
+    await page.goto(path);
+    const main = page.locator("main");
+    // Every steps list is a diagram. (The published solution copy has at most one process line, which
+    // titles the product list, so no page renders a steps list today: see the Task 8 report.)
+    await expect(main.locator("ol.solution-landing-steps:not(.vl-diagram)"), path).toHaveCount(0);
+
+    // Screens: each one sits in a product card and is that product's own approved screen.
+    const cards = await main.locator("a.card--link").evaluateAll((links) =>
+      links.map((a) => ({
+        href: a.getAttribute("href") ?? "",
+        srcs: Array.from(a.querySelectorAll(".vl-feature img")).map((img) => img.getAttribute("src") ?? ""),
+      })),
+    );
+    const linkedKeys = cards.map((c) => c.href.match(/\/products\/([^/?#]+)/)?.[1]).filter(Boolean) as string[];
+    const allFeatureSrcs = await main.locator(".vl-feature img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src") ?? ""));
+    expect(allFeatureSrcs.length, path).toBeGreaterThan(0);
+    expect(allFeatureSrcs.length, `${path}: every screen is inside a product card`).toBe(cards.reduce((n, c) => n + c.srcs.length, 0));
+    const SCREEN_FILE: Record<string, RegExp> = { geo: /\/geo-/, "content-studio": /\/studio-/, "crm-ops": /\/crm-/, "ad-copilot": /\/ads-/ };
+    for (const card of cards) {
+      if (!card.srcs.length) continue;
+      const key = card.href.match(/\/products\/([^/?#]+)/)?.[1] ?? "";
+      expect(linkedKeys, path).toContain(key);
+      expect(card.srcs, `${path} ${card.href}`).toHaveLength(1);
+      expect(card.srcs[0], `${path} ${card.href}`).toMatch(/^\/media\/product-screens\//);
+      expect(card.srcs[0], `${path} ${card.href}`).toMatch(SCREEN_FILE[key] ?? /^$/);
+    }
+
+    // Each screen is shown whole (natural aspect ratio) and no taller than 320 px.
+    for (const box of await main.locator(".vl-feature--card img").evaluateAll((imgs) =>
+      (imgs as HTMLImageElement[]).map((i) => ({ w: i.clientWidth, h: i.clientHeight, nw: Number(i.getAttribute("width")), nh: Number(i.getAttribute("height")) })),
+    )) {
+      expect(box.h).toBeLessThanOrEqual(320);
+      expect(Math.abs(box.w / box.h - box.nw / box.nh)).toBeLessThan(0.02);
+    }
+
+    // Sections after the hero rise in, except the closing call to action; nothing about a related case.
+    const sections = await main.locator("section").evaluateAll((s) => s.filter((el) => !el.parentElement?.closest("section")).map((el) => el.className));
+    expect(sections[0], path).toContain("page-hero");
+    sections.forEach((c, i) => expect(c.split(" ").includes("vl-reveal"), `${path} section ${i}`).toBe(i > 0 && i < sections.length - 1));
+    await expect(main.getByText(/related case|相關個案|相关个案/i), path).toHaveCount(0);
+    await expect(main.locator('a[href*="/cases/"]'), path).toHaveCount(0);
+  }
+});

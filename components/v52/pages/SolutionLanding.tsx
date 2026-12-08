@@ -7,6 +7,8 @@ import { solutions } from "@/content/solutions";
 import { ui } from "@/content/ui";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
 import { IndustryCards, RelatedSection, ServiceCards } from "@/components/blocks";
+import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
+import { solutionScreen } from "@/lib/v52/visual-layer";
 
 /**
  * A solution page in the industry-page layout: hero with the situation's infographic, the pains beside how
@@ -17,6 +19,10 @@ import { IndustryCards, RelatedSection, ServiceCards } from "@/components/blocks
  * use each product page's own name and published description; services and industries are the relations the
  * site already keeps (content/solutions.ts). A copy line that carries a code path (`/products/...`) is a
  * writer's note, not reader copy, and is never published.
+ *
+ * The visual layer (lib/v52/visual-layer.ts): the steps are a numbered diagram, every section after the hero
+ * but the closing call to action rises in, and a product card whose product has an approved screen shows that
+ * screen, its own and no other one (solutionScreen of the card's own href). No related case is invented.
  */
 export function SolutionLanding({ id, tree, locale }: { id: string; tree: TreeNode[]; locale: Locale }) {
   const slug = id.replace(/^solutions\//, "");
@@ -26,6 +32,7 @@ export function SolutionLanding({ id, tree, locale }: { id: string; tree: TreeNo
   const products = (solutionRelated(slug, locale).find((g) => g.key === "products")?.links ?? []).map((link) => ({
     ...link,
     description: v52MetaDoc(locale, link.href.slice(1)).description,
+    screen: solutionScreen([link.href]),
   }));
   const processLines = parsed.process.filter((line) => !isWriterNote(line));
   const productsTitle = processLines.length === 1 ? processLines[0] : PRODUCTS_BELOW[locale];
@@ -47,7 +54,7 @@ export function SolutionLanding({ id, tree, locale }: { id: string; tree: TreeNo
         ) : undefined}
       />
 
-      <section className="section">
+      <section className="section vl-reveal">
         <div className="container">
           <div className="io-grid solution-landing-why">
             {parsed.pains ? (
@@ -67,17 +74,18 @@ export function SolutionLanding({ id, tree, locale }: { id: string; tree: TreeNo
       </section>
 
       {products.length ? (
-        <section className="section section--surface">
+        <section className="section section--surface vl-reveal">
           <div className="container">
             <SectionHead eyebrow={parsed.processHeading} title={productsTitle} />
             {steps.length ? (
-              <ol className="journey solution-landing-steps">
+              <ol className="journey solution-landing-steps vl-diagram">
                 {steps.map((step) => <li key={step}><p>{step}</p></li>)}
               </ol>
             ) : null}
             <div className="related-grid">
               {products.map((p) => (
                 <Link key={p.href} className="card card--link" href={href(locale, p.href)}>
+                  {p.screen ? <ScreenFeature screen={p.screen} locale={locale} className="vl-feature--card" /> : null}
                   <h3>{p.label}</h3>
                   {p.description ? <p className="small muted">{p.description}</p> : null}
                   <span className="card-foot">
@@ -91,7 +99,7 @@ export function SolutionLanding({ id, tree, locale }: { id: string; tree: TreeNo
       ) : null}
 
       {parsed.faq ? (
-        <section className="section" id="faq">
+        <section className="section vl-reveal" id="faq">
           <div className="container service-landing-faq">
             <h2>{parsed.faq.heading}</h2>
             <div className="faq">
@@ -109,12 +117,12 @@ export function SolutionLanding({ id, tree, locale }: { id: string; tree: TreeNo
       ) : null}
 
       {record?.services.length ? (
-        <RelatedSection title={t(ui.relatedServices, locale)} tint>
+        <RelatedSection title={t(ui.relatedServices, locale)} tint reveal>
           <ServiceCards locale={locale} ids={record.services} />
         </RelatedSection>
       ) : null}
       {record?.industries.length ? (
-        <RelatedSection title={t(ui.relatedIndustries, locale)}>
+        <RelatedSection title={t(ui.relatedIndustries, locale)} reveal>
           <IndustryCards locale={locale} ids={record.industries} />
         </RelatedSection>
       ) : null}
