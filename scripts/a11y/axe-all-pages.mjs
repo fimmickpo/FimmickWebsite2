@@ -3,7 +3,10 @@
  * axe-core over every published locale page (archive excluded unless --all), against a running build.
  *
  *   npm run build && npx next start -p 3100 &
- *   node scripts/a11y/axe-all-pages.mjs [--base http://localhost:3100] [--all] [--out axe-report.json]
+ *   node scripts/a11y/axe-all-pages.mjs [--base http://localhost:3100] [--all] [--mobile] [--out axe-report.json]
+ *
+ * --mobile runs at a 390x844 phone viewport with touch, so the phone layout (menu button, stacked
+ * sections, target sizes) is what axe sees.
  *
  * Rules: WCAG 2.0/2.1/2.2 A and AA plus axe best practices, with reduced motion (the page's final
  * state). Prints violations grouped by rule (pages, nodes, first example) and exits 1 if there are any.
@@ -25,7 +28,8 @@ const pages = resolveHtmlArtifacts(process.cwd()).records
   .map((r) => r.pathname);
 
 const browser = await chromium.launch();
-const context = await browser.newContext({ bypassCSP: true, reducedMotion: "reduce" });
+const mobile = process.argv.includes("--mobile") ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {};
+const context = await browser.newContext({ bypassCSP: true, reducedMotion: "reduce", ...mobile });
 const found = [];
 let next = 0;
 async function worker() {
