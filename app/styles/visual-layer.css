@@ -210,10 +210,29 @@ ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
   box-shadow: none;
   overflow: visible;
 }
+.vl-feature {
+  padding: 16px;
+}
 .vl-feature img {
   display: block;
   width: 100%;
   height: auto;
+  border: 1px solid var(--c-line, #e6e6e4);
+  border-radius: 8px;
+}
+/* The caption as on the product-demo cards (ProductScreens.module.css): title above, text below. */
+.vl-feature figcaption {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+.vl-feature figcaption strong {
+  color: var(--c-title, #000);
+  font-weight: 700;
+}
+.vl-feature figcaption span {
+  color: var(--c-text, #343434);
+  font-size: 0.9375rem;
 }
 
 /* ---------- Hero visual wrapper ---------- */
@@ -221,6 +240,27 @@ ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
   position: relative;
   width: 100%;
   max-width: 100%;
+}
+/* The hero loop's poster is the LCP. Chromium sizes the video's first frame by its box's enclosing pixel
+   rect but the poster by its snapped content rect, so on a fractional position the frame came out a row or
+   two larger and, once the loop played (after hydration), became a late LCP entry. A 1 px bleed keeps the
+   poster the larger of the two; it is still shown whole (object-fit: contain), and the video is unchanged. */
+.vl-hero-visual .vl-loop__poster {
+  inset: -1px;
+  width: calc(100% + 2px);
+  max-width: none;
+  height: calc(100% + 2px);
+}
+/* Product hero: the loop or screen takes the brand plate's place (products.css): stacked on phones, the
+   right-hand column from 1024 px. */
+.v52-product > .sec:first-child > .container > .vl-hero-visual { margin: var(--s-2, 8px) 0; }
+@media (min-width: 1024px) {
+  .v52-product > .sec:first-child > .container > .vl-hero-visual {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    align-self: center;
+    margin: 0;
+  }
 }
 
 /* ---------- Motion: scroll-driven, optional ---------- */
@@ -239,6 +279,19 @@ ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
     @keyframes vl-connect-x {
       from { transform: scaleX(0); }
       to { transform: scaleX(1); }
+    }
+
+    /* Feature screen entry, as on the product-demo cards (ProductScreens.module.css): opacity 0 -> 1 and a
+       12 px rise over 400 ms, once (ScreenReveal sets data-in). Only with JS and without reduced motion, so
+       the card is whole otherwise; inside @supports too, as every hidden start state in this sheet is
+       (tests/unit/visual-layer.test.ts), so a browser without scroll timelines simply shows it. A priority
+       card (above the fold, the LCP candidate) is never hidden waiting for it. */
+    .js .vl-feature[data-screen-card]:not([data-priority]):not([data-in]) {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .js .vl-feature[data-screen-card]:not([data-priority]) {
+      transition: opacity 400ms cubic-bezier(0.2, 0, 0, 1), transform 400ms cubic-bezier(0.2, 0, 0, 1);
     }
 
     .vl-reveal {

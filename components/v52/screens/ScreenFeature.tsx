@@ -7,11 +7,13 @@ import { ScreenReveal } from "./ScreenReveal";
  * One approved product screen shown large, as a brand Mode A card (.vl-feature). The still is the
  * of-record file served byte for byte: whole, at its own aspect ratio, no srcset, crop, mask or zoom.
  * Only the card enters (ScreenReveal). Title and caption are the existing allow-list copy.
+ * A priority card is above the fold (the LCP candidate): `data-priority` exempts it from the hidden
+ * start state (visual-layer.css), so it is never held back waiting for the entry motion.
  */
 export function ScreenFeature({ screen, locale, priority = false }: { screen: ProductScreen; locale: Locale; priority?: boolean }) {
   const t = (text: ProductScreen["title"]) => localizeDemoText(text, locale);
   return (
-    <figure className="vl-feature" data-screen-card>
+    <figure className="vl-feature" data-screen-card data-priority={priority ? "" : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element -- the of-record PNG is served byte for byte */}
       <img
         src={screen.src}
