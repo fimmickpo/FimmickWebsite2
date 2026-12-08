@@ -2,9 +2,9 @@ import localFont from "next/font/local";
 
 /**
  * Self-hosted faces (brand v0.3). Roboto is the Latin face on every route.
- * Noto Sans TC is a public stylesheet (public/fonts/noto-sans-tc.css), linked
- * on Chinese routes only. The unicode-range CSS is about 100 KB, which would
- * push the English stylesheet over the 50 KB services budget if it lived here.
+ * Noto Sans TC's @font-face rules (public/fonts/noto-sans-tc.css) are inlined
+ * in the head of Chinese routes only (app/[locale]/layout.tsx), so they stay
+ * out of the English stylesheet and its 50 KB services budget.
  * No runtime font CDN. Licences: app/fonts/OFL-Roboto.txt, OFL-NotoSansTC.txt (SIL OFL 1.1).
  */
 
