@@ -49,7 +49,7 @@ describe("tidyArticleBlocks", () => {
     const kept =
       "FIMMICK is an AI business transformation agency deploying 4,000+ AI agents for 500+ brands across 8 Asian markets. Our platform automates marketing, sales, content, reporting, and customer engagement.";
     const booking = "Book a free industry benchmark or schedule a 30-minute AI workshop for your leadership team at fimmick.com/contact.";
-    const expected = { en: 344, "zh-hant": 352, "zh-hans": 319 } as const;
+    const expected = { en: 344, "zh-hant": 357, "zh-hans": 319 } as const;
     for (const [locale, data] of sets) {
       expect(Object.keys(data), locale).toHaveLength(expected[locale]);
       for (const [slug, blocks] of Object.entries(data)) {

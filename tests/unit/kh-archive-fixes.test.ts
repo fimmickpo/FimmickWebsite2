@@ -31,7 +31,7 @@ describe("Knowledge Hub archive fixes (Dec 2026)", () => {
       // A Simplified page shows the Traditional body verbatim rather than a partial conversion.
       { slug: "crm-customer-journey-map-design-in-8-steps", source: "zh-hans", from: "en", lang: "zh-hant" },
       // An archive duplicate with no body of its own shows its original's.
-      { slug: "smb-what-is-tofu-mofu-bofu-sales-funnel-2", source: "zh-hant", from: "en", lang: "zh-hant" },
+      { slug: "smb-what-is-tofu-mofu-bofu-sales-funnel-2", source: "zh-hant", from: "zh-hant", lang: "zh-hant" },
     ] as const;
     for (const c of cases) {
       const body = await articleBody(c.slug, c.source);

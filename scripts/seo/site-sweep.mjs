@@ -3,6 +3,10 @@
  * Whole-site HTML sweep against a running build (default http://localhost:3100). Fetches every URL in
  * /sitemap.xml and checks, per page:
  *  - status 200 and one <h1>;
+ *  - a non-empty <title> and meta description, neither shared with another sitemap page in the same
+ *    locale, and on /en pages neither mostly Chinese (phase 7: Chinese articles also served at /en, as
+ *    hreflang "en" and x-default, repeated their zh-hant page's title and description). The same words
+ *    across locales are allowed: zh-Hant and zh-Hans often agree, and product names are not translated;
  *  - <link rel="canonical"> is the page's own URL on https://www.fimmick.com;
  *  - hreflang alternates: en, zh-Hant, zh-Hans and x-default present, each pointing at a sitemap URL,
  *    and reciprocal (the target lists this page back);
@@ -34,6 +38,7 @@ const paths = [...raw.keys()];
 const pathSet = new Set(paths);
 
 const problems = [];
+const meta = new Map(); // sitemap path -> { title, description }
 const report = (kind, page, detail) => problems.push({ kind, page, detail });
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 const attr = (tag, name) => {
@@ -54,6 +59,11 @@ await pool(paths, 8, async (path) => {
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => decode(m[1])));
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) report("h1", path, `${h1} <h1>`);
+  const title = decode(html.match(/<title[^>]*>([^<]*)<\/title>/)?.[1] ?? "").trim();
+  const description = decode(attr(html.match(/<meta[^>]*name="description"[^>]*>/)?.[0] ?? "", "content") ?? "").trim();
+  if (!title) report("title", path, "no <title>");
+  if (!description) report("description", path, "no meta description");
+  meta.set(path, { title, description });
 
   const canonical = [...html.matchAll(/<link[^>]*rel="canonical"[^>]*>/g)].map((m) => attr(m[0], "href"));
   const want = origin + raw.get(path);
@@ -93,6 +103,23 @@ await pool(paths, 8, async (path) => {
   const mainLinks = [...main.matchAll(/<a\b[^>]*>/g)].map((m) => attr(m[0], "href")).filter((h) => h && h.startsWith("/"));
   pages.set(path, { ids, hreflang, links, mainLinks });
 });
+
+// Every sitemap page is its own canonical, so a title or description shared by two of them in one
+// locale is two pages competing for the same result.
+const CJK = /[㐀-鿿豈-﫿]/g;
+for (const [path, m] of meta) {
+  if (!path.startsWith("/en/") && path !== "/en") continue;
+  for (const field of ["title", "description"]) {
+    const compact = m[field].replace(/\s/g, "");
+    if ((compact.match(CJK) || []).length > compact.length * 0.3) report(`en-${field}-chinese`, path, m[field].slice(0, 60));
+  }
+}
+for (const field of ["title", "description"]) {
+  const groups = Object.groupBy([...meta].filter(([, m]) => m[field]), ([p, m]) => `${p.split("/")[1]} ${m[field]}`);
+  for (const [text, list] of Object.entries(groups)) {
+    if (list.length > 1) report(`duplicate-${field}`, list[0][0], `shared with ${list.slice(1).map(([p]) => p).join(", ")}: ${text.slice(text.indexOf(" ") + 1, text.indexOf(" ") + 61)}`);
+  }
+}
 
 // hreflang reciprocity
 for (const [path, page] of pages) {
