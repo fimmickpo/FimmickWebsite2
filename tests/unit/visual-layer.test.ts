@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ProductLoop } from "@/components/v52/media/ProductLoop";
+import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
+import { firstScreen, screenById } from "@/lib/v52/demos/screens";
 import { toHans } from "@/lib/hans";
 import type { Locale } from "@/lib/i18n";
 
@@ -124,5 +126,25 @@ describe("ProductLoop", () => {
 
   it("renders nothing for a product without a loop", () => {
     expect(renderToStaticMarkup(ProductLoop({ id: "ai-ops" as never, locale: "en" }) ?? null)).toBe("");
+  });
+});
+
+describe("ScreenFeature", () => {
+  it("ScreenFeature shows the still whole, as committed", () => {
+    const screen = screenById("WA-CRM-03")!;
+    const html = renderToStaticMarkup(ScreenFeature({ screen, locale: "en" }));
+    expect(html).toMatch(/<figure class="vl-feature" data-screen-card/);
+    const img = html.match(/<img[^>]*>/)?.[0] ?? "";
+    expect(img).toContain(`src="${screen.src}"`);
+    expect(img).toContain('loading="lazy"');
+    expect(img).not.toMatch(/srcset|style=/i);
+    expect(html).toMatch(/<figcaption[^>]*>[\s\S]*Approving a suggestion does not mean it has been carried out on an external channel\./);
+    expect(renderToStaticMarkup(ScreenFeature({ screen, locale: "en", priority: true }))).toMatch(/fetchPriority="high"|fetchpriority="high"/i);
+    expect(renderToStaticMarkup(ScreenFeature({ screen, locale: "zh-hans" }))).toContain(toHans(screen.title["zh-hant"]));
+  });
+
+  it("firstScreen covers exactly the four products with approved screens", () => {
+    expect(["geo", "content-studio", "crm-ops", "ad-copilot"].every((k) => firstScreen(k))).toBe(true);
+    expect(firstScreen("ai-ops")).toBeUndefined();
   });
 });
