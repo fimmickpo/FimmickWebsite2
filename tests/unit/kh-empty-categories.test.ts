@@ -15,9 +15,11 @@ describe("Knowledge Hub category pages", () => {
     }
   });
 
-  it("leave out only the three English categories without English articles", () => {
+  // Audit phase 7: Career Tips, Instagram and Technology joined them once their "English" articles,
+  // Chinese in title, summary and body, were relabelled zh-hant.
+  it("leave out only the six English categories without English articles", () => {
     const empty = knowledgeCategories.filter((c) => !categoryLocales(c.sections).includes("en")).map((c) => c.slug);
-    expect(empty.sort()).toEqual(["Learning & Culture", "Recruitment Marketing", "Video"]);
+    expect(empty.sort()).toEqual(["Career Tips", "Instagram", "Learning & Culture", "Recruitment Marketing", "Technology", "Video"]);
     for (const c of knowledgeCategories) expect(categoryLocales(c.sections), c.slug).toEqual(expect.arrayContaining(["zh-hant", "zh-hans"]));
   });
 });

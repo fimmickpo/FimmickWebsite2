@@ -53,6 +53,9 @@ export const KH_TITLE_HOLDS = Object.freeze([]);
 export const KH_SOURCE_TITLE_SLUGS = ["instagram-ban", "instagram-likes-tips", "generate-instagram-lead"];
 const BRAND_SUFFIX = " | FIMMICK";
 
+// Fallbacks whose source was an "en" record with Chinese title and summary. Audit phase 7 relabelled
+// those records zh-hant and gave them a zh-hant record with the same text, so the fallbacks now read
+// that record and dataIssueFor() returns "" for them; the list only catches a regression to "en".
 const DATA_ISSUE_SLUGS = [
   "2022-digital-marketing-trends-hong-kong",
   "instagram-2021-top-10-hashtags-and-selection-tips",

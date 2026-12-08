@@ -60,7 +60,7 @@ describe("CP1b expected routes", () => {
     expect(delta.zhHansKnowledgeFallback).toEqual(articleIndex.filter((article) => !article.locales["zh-hans"]).map((article) => `/zh-hans/knowledge-hub/${article.slug}`).sort());
     expect(delta.zhHantEnglishWithoutHantRecord).toEqual(articleIndex.filter((article) => hasEnglish(article) && !article.locales["zh-hant"]).map((article) => `/zh-hant/knowledge-hub/${article.slug}`).sort());
     expect(delta.emptyCategories).toEqual(knowledgeCategories.flatMap((c) => locales.filter((l) => !categoryLocales(c.sections).includes(l)).map((l) => `/${l}/knowledge-hub/category/${c.slug}`)).sort());
-    expect(delta.emptyCategories).toHaveLength(3);
+    expect(delta.emptyCategories).toHaveLength(6);
     expect(delta.eventCopies).toEqual(articleIndex.filter((article) => eventCopyOf(article)).map((article) => `/en/knowledge-hub/${article.slug}`).sort());
     expect(delta.eventCopies).toHaveLength(5);
     expect(delta.drafts).toEqual(DRAFT_PATHS.flatMap((path) => locales.map((locale) => `/${locale}${path}`)).sort());

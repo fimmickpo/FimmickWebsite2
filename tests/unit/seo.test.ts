@@ -31,10 +31,13 @@ describe("JSON-LD output", () => {
 
 describe("Chinese articles live under zh-hant, not /en", () => {
   const withEn = articleIndex.filter((a) => a.locales.en);
-  it("content language follows the text (CJK > 30 % → zh-hant)", () => {
+  // Audit phase 7: or the title and summary alone are, since a short Chinese body followed by the
+  // English "About FIMMICK" block stayed under 30 % overall.
+  it("content language follows the text (CJK > 30 % of all of it, or of the title and summary → zh-hant)", () => {
     const wrong = withEn.filter((a) => {
       const t = enText(a.slug);
-      return (cjk(t) > t.length * 0.3) !== (a.locales.en!.contentLanguage === "zh-hant");
+      const h = `${a.locales.en!.title} ${a.locales.en!.summary}`.replace(/\s/g, "");
+      return (cjk(t) > t.length * 0.3 || cjk(h) > h.length * 0.3) !== (a.locales.en!.contentLanguage === "zh-hant");
     });
     expect(wrong.map((a) => a.slug)).toEqual([]);
   });
@@ -51,9 +54,10 @@ describe("Chinese articles live under zh-hant, not /en", () => {
 
 describe("sitemap and hreflang", () => {
   // 6 Dec 2026: 63, not 66: three English category pages list no articles and stay out of the sitemap.
-  it("lists the 63 knowledge-hub category URLs (22 categories in three locales, less three empty English pages)", () => {
+  // Audit phase 7: 60, as three more English categories held only Chinese articles.
+  it("lists the 60 knowledge-hub category URLs (22 categories in three locales, less six empty English pages)", () => {
     const categories = publicPages().filter((p) => p.path.startsWith("/knowledge-hub/category/"));
-    expect(categories.reduce((n, p) => n + p.locales.length, 0)).toBe(63);
+    expect(categories.reduce((n, p) => n + p.locales.length, 0)).toBe(60);
   });
   it("names x-default beside the English alternate, and zh-hant as zh-Hant", () => {
     expect(localeMeta["zh-hant"].hreflang).toBe("zh-Hant");

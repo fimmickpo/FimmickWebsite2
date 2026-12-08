@@ -2,9 +2,13 @@
 /**
  * Award pass 2, 8.1.1: Chinese articles were published under /en. The original capture is not in the
  * repo, so the committed index is corrected in place (the converter applies the same rule on a fresh
- * run): an "en" record whose title, summary and body are more than 30 % CJK gets
- * contentLanguage "zh-hant", and when the article has no zh-hant record one is created from the same
+ * run): an "en" record whose title, summary and body together, or whose title and summary alone, are
+ * more than 30 % CJK gets contentLanguage "zh-hant", and when the article has no zh-hant record one is created from the same
  * text, so its Chinese page is a real page rather than a fallback. Idempotent.
+ *
+ * Audit phase 7: the title-and-summary test was added. A short Chinese body followed by the English
+ * "About FIMMICK" footer stayed under 30 % overall, so 23 articles with Chinese titles, summaries and
+ * bodies were still published at /en with hreflang "en" and x-default, duplicating their zh-hant page.
  *
  *   node scripts/migration/fix-article-languages.mjs
  */
@@ -31,7 +35,9 @@ let marked = 0;
 let created = 0;
 for (const entry of index) {
   const meta = entry.locales.en;
-  if (!meta || !isChinese(`${meta.title} ${meta.summary} ${bodyText(en[entry.slug])}`)) continue;
+  if (!meta) continue;
+  const heading = `${meta.title} ${meta.summary}`;
+  if (!isChinese(`${heading} ${bodyText(en[entry.slug])}`) && !isChinese(heading)) continue;
   if (meta.contentLanguage !== "zh-hant") {
     meta.contentLanguage = "zh-hant";
     marked++;

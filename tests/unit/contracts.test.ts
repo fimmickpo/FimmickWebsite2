@@ -200,7 +200,7 @@ describe("resources", () => {
     // Every genuinely English article, every event, the guides, the film and the workshop; Chinese
     // articles once filed under /en now list under zh-hant only (award pass 2, 8.1.1).
     expect(all.total).toBe(articleIndex.filter(hasEnglish).length + legacyEvents.length + guides.length + 2);
-    expect(all.total).toBeGreaterThan(150);
+    expect(all.total).toBeGreaterThan(120);
     expect(filterResources("en", { format: "guide" }).items.every((i) => i.format === "guide")).toBe(true);
     expect(filterResources("en", { format: "event" }).items.every((i) => i.status === "past")).toBe(true);
     expect(filterResources("en", { q: "readiness" }).items.some((i) => i.id === "guide:ai-readiness-checklist")).toBe(true);
