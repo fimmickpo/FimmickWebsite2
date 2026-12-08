@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { ProductLoop } from "@/components/v52/media/ProductLoop";
+import { toHans } from "@/lib/hans";
+import type { Locale } from "@/lib/i18n";
 
 const CSS_PATH = join(process.cwd(), "app/styles/visual-layer.css");
 
@@ -83,5 +87,42 @@ describe("visual-layer.css", () => {
     expect(css).toMatch(/\.vl-loop__poster[^{]*\{[^}]*object-fit:\s*contain/);
     expect(css).toMatch(/\.vl-loop__btn\s*\{[^}]*min-width:\s*44px[^}]*min-height:\s*44px|\.vl-loop__btn\s*\{[^}]*min-height:\s*44px[^}]*min-width:\s*44px/);
     expect(css).toMatch(/\.vl-loop__btn:focus-visible/);
+  });
+});
+
+describe("ProductLoop", () => {
+  const html = (locale: Locale) => renderToStaticMarkup(ProductLoop({ id: "geo", locale }) ?? null);
+
+  it("ProductLoop renders poster-first, silent, labelled markup", () => {
+    const en = html("en");
+    expect(en).toMatch(/<figure class="vl-loop" data-loop="geo"/);
+    const video = en.match(/<video[^>]*>/)?.[0] ?? "";
+    for (const attr of ["muted", "playsinline", "loop", 'preload="none"', 'aria-hidden="true"']) expect(video.toLowerCase()).toContain(attr); // HTML attribute names are case-insensitive (React emits playsInline)
+    expect(video).toContain('poster="/media/product-loops/geo-loop-poster.webp"');
+    expect(en.match(/<source /g)).toHaveLength(2);
+    expect(en.indexOf("video/webm")).toBeGreaterThan(-1);
+    expect(en.indexOf("video/webm")).toBeLessThan(en.indexOf("video/mp4"));
+    expect(en).toMatch(/<div[^>]*style="[^"]*aspect-ratio:\s*960\s*\/\s*540/);
+    expect(en).toMatch(/<img class="vl-loop__poster"[^>]*alt=""[^>]*width="960"[^>]*height="540"/);
+    expect(en).toContain('loading="lazy"');
+    expect(renderToStaticMarkup(ProductLoop({ id: "geo", locale: "en", priority: true }) ?? null)).toMatch(/fetchPriority="high"|fetchpriority="high"/i);
+
+    expect(en).toMatch(/<button[^>]*class="vl-loop__btn"[^>]*aria-pressed="false"[^>]*aria-label="Play the GEO \/ AI SEO clip"[^>]*>Play<\/button>/);
+    expect(en).toContain("GEO / AI SEO: a short clip from the 1-minute demo. Subtitles in Traditional Chinese.</figcaption>");
+
+    const hant = html("zh-hant");
+    expect(hant).toContain(">播放</button>");
+    expect(hant).toContain('aria-label="播放 GEO / AI SEO 片段"');
+    expect(hant).toContain("GEO / AI SEO：1 分鐘示範的片段。</figcaption>");
+    expect(hant).not.toContain("Subtitles");
+
+    const hans = html("zh-hans");
+    expect(hans).toContain(`>${toHans("播放")}</button>`);
+    expect(hans).toContain(`aria-label="${toHans("播放 GEO / AI SEO 片段")}"`);
+    expect(hans).toContain(`GEO / AI SEO${toHans("：1 分鐘示範的片段。")}</figcaption>`);
+  });
+
+  it("renders nothing for a product without a loop", () => {
+    expect(renderToStaticMarkup(ProductLoop({ id: "ai-ops" as never, locale: "en" }) ?? null)).toBe("");
   });
 });

@@ -3,12 +3,17 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PRODUCT_VIDEOS } from "@/content/product-videos";
-import { PRODUCT_LOOPS } from "@/content/product-loops";
+import { PRODUCT_LOOPS, hasLoop } from "@/content/product-loops";
 
 const loops = Object.values(PRODUCT_LOOPS);
 const pub = (p: string) => join(process.cwd(), "public", p);
 
 describe("product loops (silent cuts of the delivered films)", () => {
+  it("hasLoop ignores inherited keys", () => {
+    expect(hasLoop("constructor")).toBe(false);
+    expect(hasLoop("geo")).toBe(true);
+  });
+
   it("registers a loop for each of the four films", () => {
     expect(Object.keys(PRODUCT_LOOPS).sort()).toEqual(["content-calendar", "content-studio", "crm-ops", "geo"]);
   });

@@ -105,4 +105,4 @@ export const PRODUCT_LOOPS: Partial<Record<ProductVideoKey, ProductLoop>> = {
   },
 };
 
-export const hasLoop = (key: string): key is ProductVideoKey => key in PRODUCT_LOOPS;
+export const hasLoop = (key: string): key is ProductVideoKey => Object.hasOwn(PRODUCT_LOOPS, key);
