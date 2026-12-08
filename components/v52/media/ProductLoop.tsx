@@ -37,7 +37,13 @@ function strings(locale: Locale, product: string, subtitled: boolean) {
  * the button; LoopPlayer, once per page, plays the most visible loop and keeps the button in step.
  * The video and poster sit in a box with the clip's own aspect ratio so nothing shifts when it loads.
  */
-export function ProductLoop({ id, locale, priority = false }: { id: ProductVideoKey; locale: Locale; priority?: boolean }) {
+/** The posters are 640 and 1280 px wide (scripts/media/cut-product-loops.mjs); the video is 960. */
+const POSTER_SMALL_W = 640;
+const POSTER_LARGE_W = 1280;
+/** For a loop in a narrow slot (the home catalogue cards, a third of the row from 1024 px). */
+export const CATALOG_LOOP_SIZES = "(min-width: 1024px) 33vw, 100vw";
+
+export function ProductLoop({ id, locale, priority = false, sizes }: { id: ProductVideoKey; locale: Locale; priority?: boolean; sizes?: string }) {
   if (!hasLoop(id)) return null;
   const loop = PRODUCT_LOOPS[id];
   if (!loop) return null;
@@ -47,7 +53,7 @@ export function ProductLoop({ id, locale, priority = false }: { id: ProductVideo
     <figure className="vl-loop" data-loop={id}>
       <div style={{ position: "relative", aspectRatio: `${loop.width} / ${loop.height}` }}>
         <video className="vl-loop__video" muted playsInline loop preload="none" aria-hidden="true">
-          <source src={loop.webm} type="video/webm" />
+          <source src={loop.webm} type='video/webm; codecs="av01.0.04M.08"' />
           <source src={loop.mp4} type="video/mp4" />
         </video>
         {/* The poster: decorative (the caption describes the clip and the video is hidden from assistive tech).
@@ -56,8 +62,8 @@ export function ProductLoop({ id, locale, priority = false }: { id: ProductVideo
         <img
           className="vl-loop__poster"
           src={loop.poster}
-          srcSet={`${loop.posterSmall} 640w, ${loop.poster} ${loop.width}w`}
-          sizes={`(max-width: 960px) 100vw, ${loop.width}px`}
+          srcSet={`${loop.posterSmall} ${POSTER_SMALL_W}w, ${loop.poster} ${POSTER_LARGE_W}w`}
+          sizes={sizes ?? `(max-width: ${loop.width}px) 100vw, ${loop.width}px`}
           alt=""
           width={loop.width}
           height={loop.height}
