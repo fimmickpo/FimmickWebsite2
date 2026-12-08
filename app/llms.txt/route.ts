@@ -1,6 +1,7 @@
 import { v52Catalog, v52MetaDoc, v52Route } from "@/lib/v52/catalog";
 import { t } from "@/lib/i18n";
 import { paths } from "@/lib/routes";
+import { publicPages } from "@/lib/pages";
 import { industries } from "@/content/industries";
 import { businessFunctions, functionsHubCopy } from "@/content/functions";
 import { workstreams } from "@/content/transformation";
@@ -24,8 +25,11 @@ function pageName(title: string) {
  * description that page publishes (lib/v52/catalog.ts v52MetaDoc), so the file follows the site.
  */
 function catalogSection(origin: string, locale: "en" | "zh-hant", section: string) {
+  // Only pages this locale serves: a catalog page without its own route (services/ai-training redirects to
+  // /seminars) is left out, as /llms-full.txt and the hub lists leave it out (phase 5 audit).
+  const routed = new Set(publicPages().filter((p) => p.locales.includes(locale)).map((p) => p.path));
   const ids = Object.keys(v52Catalog().pages)
-    .filter((id) => id.startsWith(`${section}/`))
+    .filter((id) => id.startsWith(`${section}/`) && routed.has(v52Route(id)))
     .sort();
   const sep = locale === "en" ? ": " : "：";
   return [...ids, section]
