@@ -74,7 +74,7 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
   if (service && from === locale) return <ServiceLanding id={id} content={service} locale={locale} />;
   if (service) return <div><ServiceDetail id={id} content={service} locale={locale} /></div>;
   const caseStudy = caseDetail(id, from);
-  if (caseStudy) return <div><CaseDetail content={caseStudy} locale={locale} /></div>;
+  if (caseStudy) return <div><CaseDetail content={caseStudy} locale={locale} slug={id.slice("cases/".length)} /></div>;
   const product = productDetail(id, from);
   if (product) return <div className="v52-product"><ProductDetail slug={id.slice("products/".length)} content={product} locale={locale} /></div>;
   const home = homeDetail(id, from);

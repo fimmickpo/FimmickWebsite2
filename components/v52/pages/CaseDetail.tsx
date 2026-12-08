@@ -1,4 +1,6 @@
 import type { Locale } from "@/lib/i18n";
+import type { CaseSlug } from "@/content/case-photos";
+import { CaseVisual } from "@/components/v52/media/CaseVisual";
 import type { CaseBlock, CaseCta, CaseDetailContent } from "@/lib/v52/pages/cases";
 
 /**
@@ -7,7 +9,7 @@ import type { CaseBlock, CaseCta, CaseDetailContent } from "@/lib/v52/pages/case
  * "source" (en, zh-Hant) and "tess" (the zh-Hans overrides). Booking CTAs go to the on-site form (audit
  * fix 2) directly.
  */
-export function CaseDetail({ content, locale }: { content: CaseDetailContent; locale: Locale }) {
+export function CaseDetail({ content, locale, slug }: { content: CaseDetailContent; locale: Locale; slug: string }) {
   const href = (cta: CaseCta) => (cta.book ? `/${locale}/contact#book` : cta.href);
   if (content.layout === "tess") {
     return (
@@ -17,6 +19,7 @@ export function CaseDetail({ content, locale }: { content: CaseDetailContent; lo
             <div className="sec-head">
               <h1 className="scan-h1">{content.title}</h1>
             </div>
+            <CaseVisual slug={slug as CaseSlug} locale={locale} />
           </div>
         </section>
         {/* A heading with nothing under it (zh-Hans "所用产品及能力", "预约 20 分钟咨询") is not printed. */}
@@ -48,6 +51,7 @@ export function CaseDetail({ content, locale }: { content: CaseDetailContent; lo
         <div className="sec-head">
           <h1 className="scan-h1">{content.title}</h1>
         </div>
+        <CaseVisual slug={slug as CaseSlug} locale={locale} />
         <div className="source-copy">
           <p className="note">{content.note}</p>
           {content.sections.map((section, i) => (
