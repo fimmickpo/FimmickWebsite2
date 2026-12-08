@@ -67,13 +67,14 @@ describe("visual-layer.css", () => {
     for (const b of withTimeline) expect(guarded(b), b.prelude).toBe(true);
   });
 
-  it("reveal keyframes rise 12px and fade in", () => {
+  it("reveal keyframes rise 12px, transform only (text never fades)", () => {
     const reveal = blocks.find((b) => /^@keyframes vl-reveal$/.test(b.prelude));
     expect(reveal).toBeDefined();
     const from = blocks.find((b) => b.prelude === "from" && b.ancestors.includes("@keyframes vl-reveal"));
     const to = blocks.find((b) => b.prelude === "to" && b.ancestors.includes("@keyframes vl-reveal"));
-    expect(from?.body.replace(/\s+/g, " ")).toMatch(/opacity: 0; transform: translateY\(12px\)/);
-    expect(to?.body.replace(/\s+/g, " ")).toMatch(/opacity: 1; transform: none/);
+    expect(from?.body.replace(/\s+/g, " ").trim()).toBe("transform: translateY(12px);");
+    expect(to?.body.replace(/\s+/g, " ").trim()).toBe("transform: none;");
+    expect(reveal?.body).not.toMatch(/opacity/);
   });
 
   it("hides nothing outside the guarded blocks", () => {
@@ -104,7 +105,8 @@ describe("ProductLoop", () => {
     expect(en).toMatch(/<figure class="vl-loop" data-loop="geo"/);
     const video = en.match(/<video[^>]*>/)?.[0] ?? "";
     for (const attr of ["muted", "playsinline", "loop", 'preload="none"', 'aria-hidden="true"']) expect(video.toLowerCase()).toContain(attr); // HTML attribute names are case-insensitive (React emits playsInline)
-    expect(video).toContain('poster="/media/product-loops/geo-loop-poster.webp"');
+    // The <img class="vl-loop__poster"> overlay is the poster; a video poster attribute would fetch it twice.
+    expect(video).not.toContain("poster=");
     expect(en.match(/<source /g)).toHaveLength(2);
     expect(en.indexOf("video/webm")).toBeGreaterThan(-1);
     expect(en.indexOf("video/webm")).toBeLessThan(en.indexOf("video/mp4"));
@@ -113,7 +115,9 @@ describe("ProductLoop", () => {
     expect(en).toContain('loading="lazy"');
     expect(renderToStaticMarkup(ProductLoop({ id: "geo", locale: "en", priority: true }) ?? null)).toMatch(/fetchPriority="high"|fetchpriority="high"/i);
 
-    expect(en).toMatch(/<button[^>]*class="vl-loop__btn"[^>]*aria-pressed="false"[^>]*aria-label="Play the GEO \/ AI SEO clip"[^>]*>Play<\/button>/);
+    expect(en).toMatch(/<button[^>]*class="vl-loop__btn"[^>]*aria-label="Play the GEO \/ AI SEO clip"[^>]*>Play<\/button>/);
+    // The visible text and label carry the state; a toggle that also renames itself must not be aria-pressed.
+    expect(en).not.toContain("aria-pressed");
     expect(en).toContain("GEO / AI SEO: a short clip from the 1-minute demo. Subtitles in Traditional Chinese.</figcaption>");
 
     const hant = html("zh-hant");

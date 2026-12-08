@@ -148,12 +148,12 @@ All of it uses only material FIMMICK owns.
 
 - [ ] **Step 1: Write the failing test** `"visual-layer.css keeps motion optional"`. Read the file as text and assert:
   - every `animation-timeline` declaration sits inside `@supports (animation-timeline: view())` **and** `@media (prefers-reduced-motion: no-preference)`;
-  - the reveal keyframes go from `opacity: 0; transform: translateY(12px)` to `opacity: 1; transform: none`;
+  - the reveal keyframes go from `transform: translateY(12px)` to `transform: none` and contain no `opacity` (amended 9 Dec 2026 to follow the site's existing rule that text never fades (app/styles/v52-pages.css));
   - no rule outside those blocks sets `opacity: 0` or `visibility: hidden`;
   - the file names none of `gsap`, `aos` or `lottie`.
 - [ ] **Step 2: Run it.** Run: `npx vitest run tests/unit/visual-layer.test.ts`. Expected: FAIL, file not found.
 - [ ] **Step 3: Write `app/styles/visual-layer.css`.**
-  - **`.vl-reveal`:** a keyframe of 12 px rise and fade with `animation-timeline: view(); animation-range: entry 0% entry 60%`. This approximates the 400 ms card entry.
+  - **`.vl-reveal`:** a keyframe of 12 px rise (transform only, no fade) with `animation-timeline: view(); animation-range: entry 0% entry 60%`. This approximates the 400 ms card entry's rise (amended 9 Dec 2026 to follow the site's existing rule that text never fades (app/styles/v52-pages.css)).
   - **`.vl-diagram`:** numbered step chips joined by a 2 px connector, drawn with `::before`/`::after` on each `li`, using v52 tokens (`var(--c-magenta-700)` and similar). The connector grows with `scaleX`/`scaleY` from 0 to 1 on the same view timeline, horizontal at 900 px and up, vertical below.
   - **Without motion:** the connector is drawn full and the text is always visible.
   - **`.vl-loop`:**
@@ -177,11 +177,11 @@ All of it uses only material FIMMICK owns.
 - **Markup:**
   ```html
   <figure class="vl-loop" data-loop="<id>">
-    <video muted playsinline loop preload="none" aria-hidden="true" poster="…">
+    <video muted playsinline loop preload="none" aria-hidden="true">  <!-- no poster attribute: the <img> below is the poster (amended 9 Dec 2026, so it is fetched once) -->
       <source type="video/webm" …>
       <source type="video/mp4" …>
     </video>
-    <button class="vl-loop__btn" aria-pressed="false" …>…</button>
+    <button class="vl-loop__btn" aria-label="Play the {product} clip" …>Play</button>  <!-- no aria-pressed: text and label carry the state (amended 9 Dec 2026) -->
     <figcaption class="vl-loop__caption">…</figcaption>
   </figure>
   ```
@@ -203,7 +203,7 @@ All of it uses only material FIMMICK owns.
   - **Visitor pause:** sets `data-user-paused`, which in-view logic never overrides. Pressing Play clears it.
   - **Hidden tab:** `visibilitychange` pauses all loops when hidden. On visible, it re-runs the in-view choice.
   - **Failed play:** `play()` rejections are caught, the state stays paused, and the button shows "Play".
-  - **Button state:** it keeps `aria-pressed`, label and text in sync with the real `paused` state, through the `play` and `pause` events.
+  - **Button state:** it keeps the label and text in sync with the real `paused` state, through the `play`, `playing` and `pause` events. The poster `<img>` is hidden on `playing` only (no blank frame). A play that is refused or fails leaves the video paused, so the button reads Play. (Amended 9 Dec 2026: no `aria-pressed`.)
 
 - [ ] **Step 1: Write the failing unit test** `"ProductLoop renders poster-first, silent, labelled markup"`. Render with `renderToStaticMarkup` for `geo` in each locale and assert:
   - the video has `muted`, `playsinline`, `loop`, `preload="none"` and `aria-hidden="true"`;
@@ -221,7 +221,7 @@ All of it uses only material FIMMICK owns.
 - [ ] **Step 6: e2e `"a refused play leaves the poster and a Play button"`.**
   - **Setup:** `page.addInitScript` overrides `HTMLMediaElement.prototype.play` to return `Promise.reject(new DOMException("NotAllowedError"))`.
   - **Action:** scroll to a loop.
-  - **Expect:** the button reads "Play", `aria-pressed="false"`, and no `pageerror` event. (Review Focus 2)
+  - **Expect:** the button reads "Play" with the Play label, `play()` was called at least once (the player is wired), and no `pageerror` event. (Review Focus 2; amended 9 Dec 2026)
 - [ ] **Step 7: e2e `"a paused loop stays paused after scrolling away and back"`.** Press its button (Pause), scroll it out of and back into view, and expect `video.paused === true`. (Review Focus 3)
 - [ ] **Step 8: e2e `"hiding the tab pauses the playing loop"`.**
   - **Setup:** in view and playing.

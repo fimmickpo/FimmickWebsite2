@@ -46,11 +46,12 @@ export function ProductLoop({ id, locale, priority = false }: { id: ProductVideo
   return (
     <figure className="vl-loop" data-loop={id}>
       <div style={{ position: "relative", aspectRatio: `${loop.width} / ${loop.height}` }}>
-        <video className="vl-loop__video" muted playsInline loop preload="none" aria-hidden="true" poster={loop.poster}>
+        <video className="vl-loop__video" muted playsInline loop preload="none" aria-hidden="true">
           <source src={loop.webm} type="video/webm" />
           <source src={loop.mp4} type="video/mp4" />
         </video>
-        {/* Decorative: the caption describes the clip and the video is hidden from assistive tech. */}
+        {/* The poster: decorative (the caption describes the clip and the video is hidden from assistive tech).
+            The video has no poster attribute of its own, so the image is fetched once. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="vl-loop__poster"
@@ -66,7 +67,6 @@ export function ProductLoop({ id, locale, priority = false }: { id: ProductVideo
         <button
           type="button"
           className="vl-loop__btn"
-          aria-pressed="false"
           aria-label={s.labelPlay}
           data-text-play={s.play}
           data-text-pause={s.pause}

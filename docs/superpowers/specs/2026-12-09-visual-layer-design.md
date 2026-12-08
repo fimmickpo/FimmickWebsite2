@@ -123,7 +123,7 @@ Each part is one component, server-rendered where it can be. Client code is used
    - **What it is:** an inline SVG of steps and connectors, such as draft → review → decide → act. It draws itself in as it enters the viewport, using CSS (`animation-timeline: view()` where supported).
    - **Content first:** the diagram is fully visible without the animation, including in browsers without scroll timelines and for reduced motion. Step labels are real text and translated.
 5. **`Reveal`: a scroll reveal for section content, CSS only.**
-   - **Motion:** a fade and 12 px rise over 400 ms, matching the approved screen-card entry, using `animation-timeline: view()`.
+   - **Motion:** a 12 px rise (transform only), matching the approved screen-card entry's rise, using `animation-timeline: view()` (amended 9 Dec 2026 to follow the site's existing rule that text never fades (app/styles/v52-pages.css)).
    - **Fallback:** where scroll timelines are unsupported, or motion is reduced, content shows normally. Nothing is ever hidden waiting for an animation.
 6. **`ProofStrip`: a row of real figures already on the site.**
    - **What it is:** a few counts taken from existing copy, each with a small icon or loop.

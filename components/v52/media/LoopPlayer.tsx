@@ -26,15 +26,27 @@ export function LoopPlayer() {
       poster: fig.querySelector<HTMLElement>(".vl-loop__poster"),
     });
 
-    /** Mirrors the real paused state into the button; hides the poster once the video has actually played. */
+    /** Mirrors the real paused state into the button's text and label (they carry the state; no aria-pressed). */
     const sync = (fig: HTMLElement) => {
-      const { video, btn, poster } = parts(fig);
+      const { video, btn } = parts(fig);
       if (!video || !btn) return;
       const playing = !video.paused;
-      btn.setAttribute("aria-pressed", String(playing));
       btn.setAttribute("aria-label", (playing ? btn.dataset.labelPause : btn.dataset.labelPlay) ?? "");
       btn.textContent = (playing ? btn.dataset.textPause : btn.dataset.textPlay) ?? "";
-      if (playing && poster) poster.style.visibility = "hidden";
+    };
+    /** Hides the poster only once frames are actually rendering ("playing", not "play"), so there is no blank
+        frame. Once hidden it stays hidden: a paused video shows its current frame. */
+    const hidePoster = (fig: HTMLElement) => {
+      const { poster } = parts(fig);
+      if (poster) poster.style.visibility = "hidden";
+    };
+
+    /** After a refused or failed play: a video left unpaused (e.g. a failed source) is paused, so the button
+        goes back to Play. */
+    const settle = (fig: HTMLElement) => {
+      const { video } = parts(fig);
+      if (video && !video.paused) video.pause();
+      sync(fig);
     };
 
     const play = (fig: HTMLElement) => {
@@ -42,9 +54,9 @@ export function LoopPlayer() {
       if (!video || !video.paused) return;
       try {
         const p = video.play();
-        if (p && typeof p.catch === "function") p.catch(() => sync(fig));
+        if (p && typeof p.catch === "function") p.catch(() => settle(fig));
       } catch {
-        sync(fig);
+        settle(fig);
       }
     };
     const pause = (fig: HTMLElement) => {
@@ -94,11 +106,17 @@ export function LoopPlayer() {
         sync(fig);
       };
       const onState = () => sync(fig);
+      const onPlaying = () => {
+        hidePoster(fig);
+        sync(fig);
+      };
       btn.addEventListener("click", onClick);
-      for (const ev of ["play", "playing", "pause"]) video.addEventListener(ev, onState);
+      for (const ev of ["play", "pause"]) video.addEventListener(ev, onState);
+      video.addEventListener("playing", onPlaying);
       cleanups.push(() => {
         btn.removeEventListener("click", onClick);
-        for (const ev of ["play", "playing", "pause"]) video.removeEventListener(ev, onState);
+        for (const ev of ["play", "pause"]) video.removeEventListener(ev, onState);
+        video.removeEventListener("playing", onPlaying);
       });
       sync(fig);
     }

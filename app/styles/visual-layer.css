@@ -1,4 +1,4 @@
-/* Visual layer: CSS-only reveals, process diagrams, product loops and feature screens.
+/* Visual layer: CSS-only reveals (transform only; text never fades), process diagrams, product loops and feature screens.
    Motion is optional. Everything below is fully visible and complete by default; the scroll-driven
    animations only exist inside @supports (animation-timeline) + prefers-reduced-motion: no-preference,
    so nothing is hidden waiting for an animation. Colours reuse the v52 tokens (v52-chrome.css). */
@@ -226,10 +226,11 @@ ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
 /* ---------- Motion: scroll-driven, optional ---------- */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* Approximates the 400 ms card entry: 12 px rise and fade. */
+    /* A 12 px rise, transform only: as with the site's v52-rise (v52-pages.css), text never fades, so
+       contrast never dips, even for a section that sits at the fold at rest. */
     @keyframes vl-reveal {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: none; }
+      from { transform: translateY(12px); }
+      to { transform: none; }
     }
     @keyframes vl-connect-y {
       from { transform: scaleY(0); }
@@ -245,9 +246,6 @@ ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
     }
-    /* The section right after the hero can sit at the fold at rest (the home jobs at 390x844): a scroll-linked
-       fade would leave it dimmed until the visitor scrolls, so it shows normally. */
-    .hero + .vl-reveal { animation: none; }
 
     .vl-diagram > li:not(:last-child)::after {
       animation: vl-connect-y linear both;
