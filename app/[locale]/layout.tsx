@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -31,6 +29,7 @@ import { isLocale, localeMeta, locales } from "@/lib/i18n";
 import { canonicalOrigin, isProduction } from "@/lib/env";
 import { localeUrl, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { hubChildren } from "@/lib/v52/hub-children";
+import { notoFaces } from "@/lib/noto";
 
 
 export const dynamicParams = false;
@@ -58,13 +57,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 /** Runs before paint: marks JS availability so reveal styles never hide content without JS. */
 const bootScript = `document.documentElement.classList.add('js');`;
-
-/**
- * Noto Sans TC's @font-face rules (public/fonts/noto-sans-tc.css, written by scripts/build-noto-subset.mjs),
- * read at build time and inlined in the head of the Chinese pages, comments and line breaks removed
- * (about 25 KB, 8 KB gzipped).
- */
-const notoFaces = readFileSync(join(process.cwd(), "public/fonts/noto-sans-tc.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "");
 
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;

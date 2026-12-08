@@ -89,6 +89,14 @@ describe("/llms.txt lists the legacy sitemap pages from their own metadata", () 
     expect(body).toContain("(https://www.fimmick.com/en/partners): ");
   });
 
+  it("links only pages the site serves, not ones that redirect (phase 5 audit)", async () => {
+    const { localeMoves } = await import("@/lib/redirects");
+    const body = await llmsBody();
+    const paths = [...body.matchAll(/\]\(https:\/\/www\.fimmick\.com\/(?:en|zh-hant|zh-hans)(\/[^)#?]*)\)/g)].map((m) => m[1]);
+    const moved = new Set(localeMoves.map((m) => m.from));
+    expect(paths.filter((p) => moved.has(p))).toEqual([]);
+  });
+
   it("lists each page once", async () => {
     const body = await llmsBody();
     const urls = [...body.matchAll(/\]\((https:[^)]+)\)/g)].map((m) => m[1]);
