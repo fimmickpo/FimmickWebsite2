@@ -25,7 +25,9 @@ export default async function HomePage({ params }: Props) {
   // Phase 5 audit: the zh-Hant home preloads the two core Noto subsets (lib/noto.ts says why). Home only: its
   // hero heading uses the hero's own fonts, so the earlier swap moves nothing. On pages whose heading mixes
   // Latin and Chinese, the preload made Roboto arrive after the first paint and the heading re-wrapped (CLS
-  // 0.157 on SEO/AEO), and those pages were already within budget. zh-Hans pages do not use these files.
+  // 0.157 on SEO/AEO), and those pages were already within budget. zh-Hans pages fetch these files later, as
+  // sections below the first screen are drawn; preloaded, they competed with the zh-Hans hero (home LCP 976 →
+  // 1,924 ms).
   if (locale === "zh-hant") for (const href of notoCore) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <Shell locale={locale} pathname={localePath(locale)}>
