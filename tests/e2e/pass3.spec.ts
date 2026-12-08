@@ -55,7 +55,8 @@ test("the header is opaque, so scrolled headings never ghost through it", async 
 
 test("every display headline carries its accent phrase (legal pages and brand names excepted)", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  const exempt = /\/(knowledge-hub|events)\/|\/fimmick-ecosystem\/|\/(privacy|terms|cookies)$/;
+  // /search is drawn in the v5.2 page style (components/v52/pages/SiteSearchPage.tsx), whose headlines carry no accent.
+  const exempt = /\/(knowledge-hub|events)\/|\/fimmick-ecosystem\/|\/(privacy|terms|cookies|search)$/;
   const pages = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).filter((p) => {
     if (!p.startsWith("/en") || exempt.test(p)) return false;
     const rest = p.replace(/^\/en/, "") || "/";

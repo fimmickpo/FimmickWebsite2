@@ -222,3 +222,14 @@ html[data-scroll] .v52-chrome > .site-header{transform:none !important}
 @media (min-width:1024px){:is(.v52-page, .v52-chrome) .site-footer li a{line-height:20px;padding-block:6px;min-height:32px}}
 @media (min-width:700px) and (max-width:1023px){:is(.v52-page, .v52-chrome) .footer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1200px){:is(.v52-page, .v52-chrome) .footer-grid{grid-template-columns:minmax(220px,1.35fr) repeat(5,minmax(0,1fr));gap:28px}}
+/* 8 Dec 2026: the header's link to the site search (/search), a magnifier drawn in CSS. On phones it sits
+   beside the menu button; from 1024px it sits before the language switch. */
+:is(.v52-page, .v52-chrome) .hdr-search{margin-left:auto;width:44px;height:44px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-pill);color:var(--c-title);text-decoration:none}
+:is(.v52-page, .v52-chrome) .hdr-search:hover{background:var(--c-surface)}
+:is(.v52-page, .v52-chrome) .hdr-search:focus-visible{outline:3px solid var(--c-magenta-700);outline-offset:2px}
+:is(.v52-page, .v52-chrome) .hdr-search-icon{position:relative;width:16px;height:16px;border:2px solid currentColor;border-radius:50%;transform:translate(-2px,-2px)}
+:is(.v52-page, .v52-chrome) .hdr-search-icon::after{content:"";position:absolute;width:2px;height:8px;background:currentColor;border-radius:1px;right:-4px;bottom:-7px;transform:rotate(-45deg)}
+:is(.v52-page, .v52-chrome) .hdr-search ~ .hamburger{margin-left:0}
+@media (min-width:1024px){
+  :is(.v52-page, .v52-chrome) .hdr-search + .lang{margin-left:0}
+}

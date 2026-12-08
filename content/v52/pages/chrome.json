@@ -1764,6 +1764,21 @@
                 ]
               },
               {
+                "el": "a",
+                "cls": "hdr-search",
+                "href": "/en/search",
+                "label": "Search",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "hdr-search-icon",
+                    "attrs": {
+                      "aria-hidden": "true"
+                    }
+                  }
+                ]
+              },
+              {
                 "slot": "lang"
               },
               {
@@ -3053,6 +3068,14 @@
                       }
                     ]
                   }
+                ]
+              },
+              {
+                "el": "a",
+                "cls": "mm-row",
+                "href": "/en/search",
+                "c": [
+                  "Search"
                 ]
               },
               {
@@ -5659,6 +5682,21 @@
                 ]
               },
               {
+                "el": "a",
+                "cls": "hdr-search",
+                "href": "/zh-hant/search",
+                "label": "搜尋",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "hdr-search-icon",
+                    "attrs": {
+                      "aria-hidden": "true"
+                    }
+                  }
+                ]
+              },
+              {
                 "slot": "lang"
               },
               {
@@ -7039,6 +7077,14 @@
                       }
                     ]
                   }
+                ]
+              },
+              {
+                "el": "a",
+                "cls": "mm-row",
+                "href": "/zh-hant/search",
+                "c": [
+                  "搜尋"
                 ]
               },
               {
@@ -9675,6 +9721,21 @@
                 ]
               },
               {
+                "el": "a",
+                "cls": "hdr-search",
+                "href": "/zh-hans/search",
+                "label": "搜索",
+                "c": [
+                  {
+                    "el": "span",
+                    "cls": "hdr-search-icon",
+                    "attrs": {
+                      "aria-hidden": "true"
+                    }
+                  }
+                ]
+              },
+              {
                 "slot": "lang"
               },
               {
@@ -11055,6 +11116,14 @@
                       }
                     ]
                   }
+                ]
+              },
+              {
+                "el": "a",
+                "cls": "mm-row",
+                "href": "/zh-hans/search",
+                "c": [
+                  "搜索"
                 ]
               },
               {

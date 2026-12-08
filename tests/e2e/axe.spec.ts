@@ -19,6 +19,8 @@ const pages = [
   "/en/knowledge-hub", "/en/knowledge-hub/page/2", "/en/resources?format=guide&q=AI",
   // Wide tables that scroll sideways at 390 (a keyboard-focusable region, components/ui.tsx TableWrap).
   "/en/functions/growth", "/en/ai-transformation/ai-readiness-maturity",
+  // 8 Dec 2026: the site search, with results rendered by its island.
+  "/en/search?q=crm", "/zh-hant/search",
 ];
 const tags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"];
 
