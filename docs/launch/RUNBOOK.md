@@ -10,7 +10,7 @@ This file is the short, current procedure. The full history, the environment var
 |---|---|---|---|
 | B1 | CI green on the commit that ships: every step, including Playwright on all five projects and the Lighthouse gate | engineering | GitHub Actions on the PR head |
 | B2 | Copy reread: no staff notes, roadmap notes, writer instructions or draft markers on public pages | content owner | `npx vitest run tests/unit/editorial-notes.test.ts tests/unit/meta-descriptions.test.ts tests/unit/llms.test.ts`, then `node scripts/v52/assert-public-copy.mjs` on a production build |
-| B3 | `Sitemap:` line in `robots.txt` (R1) merged through a pull request | engineering | `verify-production.mjs` without `--sitemap-line=optional` (the local build of 8 Dec 2026 has no such line, so the check is optional until R1 lands) |
+| B3 | `Sitemap:` line in `robots.txt` (R1) | engineering | Done in code (phase 3, 8 Dec 2026): `app/robots.ts` writes `Sitemap: https://www.fimmick.com/sitemap.xml` on production builds only, so review builds stay without it. Check with `verify-production.mjs`; `--sitemap-line=optional` is no longer needed on a production build. |
 | B4 | GTM container ID confirmed by the owner | owner | `--gtm=<id>` on `verify-production.mjs` |
 | B5 | Lead webhook and auto-reply settings decided (or left unset on purpose: the forms then answer with the email address) | owner | see the release runbook's environment table |
 | B6 | Open content decisions the phase 2 audit left to the owner (`docs/audit-2026-12/phase-2.md`, "Left for the owner") | owner | read and decide; none blocks the build |
@@ -52,7 +52,7 @@ Plain HTTP requests, no browser, nothing submitted:
 - Six retired URLs reach their new page in one hop.
 - An unknown path answers 404.
 
-It exits 1 on any failure. On a local production build (8 Dec 2026), it passed 120 of 120 checks, with `--sitemap-line=optional`.
+It exits 1 on any failure. On a local production build (8 Dec 2026), it passed 120 of 120 checks, with `--sitemap-line=optional`; since phase 3 the production build has the Sitemap line, so the flag is not needed.
 
 ## Rollback
 

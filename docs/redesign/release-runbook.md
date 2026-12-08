@@ -47,12 +47,12 @@ A dry run of steps 4 and 6 below on a local production build (`SITE_ENV=producti
 | `/en`, `/zh-hant`, `/zh-hans` | 200 with the hero film; mailto:business@fimmick.com; no Calendly; no WhatsApp AIGC in header, menus or footer; no `X-Robots-Tag` |
 | Old slugs (`aiso`, `website-cms`, `customer-ops`, `case-studies`, `workshop`, `/zh-hk/contact`) | one 308 hop to a 200 |
 | `sitemap.xml`, `llms.txt` | load (1,249 sitemap URLs) |
-| `robots.txt` | allows crawling, but **has no `Sitemap:` line** (see R1) |
+| `robots.txt` | allows crawling; production builds list `Sitemap: https://www.fimmick.com/sitemap.xml` (R1, done 8 Dec 2026) |
 | GTM fires once per page view | not testable: no container ID is set (G2) |
 
 Found:
 
-- **R1. Add the Sitemap line at cutover.** `app/robots.ts` leaves `Sitemap:` out on purpose until the domain moves ("the sitemap lists another host's URLs"). Step 6 expects it, so adding `sitemap: "https://www.fimmick.com/sitemap.xml"` is a one-line code change that must ship in the go-live build (step 3a below).
+- **R1. Sitemap line: done (phase 3 audit, 8 Dec 2026).** `app/robots.ts` writes ``sitemap: `${canonicalOrigin}/sitemap.xml` `` on production builds only (`SITE_ENV=production`), so it first goes out with the go-live build and review builds stay without it. `tests/unit/robots.test.ts` holds both cases.
 - **R2. Two switches decided indexability: fixed.** `robots.txt` also allowed crawling when `VERCEL_ENV=production`, while pages are `noindex` unless `SITE_ENV=production`. **Decided 12 Nov 2026 (Willy): `robots.txt` follows `SITE_ENV` only** (`app/robots.ts`, `tests/unit/robots.test.ts`). A Vercel production-target deployment without `SITE_ENV` now serves `Disallow: /`; go-live is unchanged because step 3 sets `SITE_ENV=production`.
 
 ## Decisions before go-live (owner)
@@ -94,7 +94,7 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 1. Confirm CI is green on the commit that ships: every step, including Playwright on all projects and the Lighthouse gate.
 2. Record the current production deployment of `www.fimmick.com` as the rollback target.
 3. In the project that will serve `www.fimmick.com`, set the production variables above and the build command `npm ci && npm run build` (Node ≥ 22.13).
-   3a. Before the production build, merge the R1 change (the `Sitemap:` line in `app/robots.ts`) through a pull request.
+   3a. R1 is already in code (production builds only); confirm `robots.txt` on the production deployment lists the sitemap.
 4. Check the commit on its preview URL: `BASE_URL=<preview> node scripts/migration/verify-routes.mjs` (expect 0 chains), and the Playwright suite against the preview. Do not promote the preview.
 5. Deploy the same commit as a **production build**, then attach `www.fimmick.com` and `fimmick.com`.
 6. Smoke test at once:

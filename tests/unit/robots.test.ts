@@ -10,6 +10,8 @@ describe("robots.txt", () => {
     const rules = [robots().rules].flat();
     expect(rules.every((r) => r.allow === "/")).toBe(true);
     expect(rules.flatMap((r) => [r.disallow].flat())).toEqual(["/api/", "/api/"]);
+    // Runbook R1: the go-live build names the sitemap on the canonical origin.
+    expect(robots().sitemap).toBe("https://www.fimmick.com/sitemap.xml");
   });
 
   it("disallows everything on a Vercel production deployment without SITE_ENV", () => {
@@ -22,6 +24,7 @@ describe("robots.txt", () => {
     for (const value of ["", "review", "development"]) {
       vi.stubEnv("SITE_ENV", value);
       expect(robots().rules, value).toEqual({ userAgent: "*", disallow: "/" });
+      expect(robots().sitemap, value).toBeUndefined();
     }
   });
 });

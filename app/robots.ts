@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { isProduction } from "@/lib/env";
+import { canonicalOrigin, isProduction } from "@/lib/env";
 
 /**
  * Crawl policy.
@@ -8,8 +8,9 @@ import { isProduction } from "@/lib/env";
  * that drops the pages' noindex and X-Robots-Tag. Every other build, including a
  * Vercel production-target deployment without SITE_ENV, serves "Disallow: /"
  * (decided 12 Nov 2026, release runbook R2). The release runbook sets SITE_ENV for
- * the production scope at go-live. The Sitemap line is omitted until domain
- * cutover (runbook R1, step 3a): the sitemap lists another host's URLs.
+ * the production scope at go-live. The Sitemap line (runbook R1) is written on
+ * production builds only, so it first goes out with the go-live build; review
+ * builds disallow everything and carry no Sitemap line.
  *
  * Allowed builds crawl the public site and disallow `/api/` — the only private
  * route. There is no admin, draft, or preview path.
@@ -50,5 +51,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", ...rule },
       { userAgent: AI_AND_SEARCH_CRAWLERS, ...rule },
     ],
+    sitemap: `${canonicalOrigin}/sitemap.xml`,
   };
 }
