@@ -73,7 +73,7 @@ Same pattern as phase 8: a five-run TBT median swings by 100 ms or more on this 
 | `/zh-hant/knowledge-hub` | 1,088 | 1,132 | 86 | 93 | 1,050 | 1,052 |
 | `/zh-hant/contact` | 876 | 896 | 105 | 103 | 774 | 774 |
 
-- **Home:** the LCP element is now the first loop's poster (`img.c2-poster`), about 1.1 s in all three locales. The zh-Hant home grew by about 190 KB (550 to 743 KB), the loop posters. The English home is 398 KB, zh-Hans 641 KB.
+- **Home:** the LCP element is still the hero poster (`img.c2-poster`), unchanged by this PR, at about 1.1 s in all three locales. No loop takes priority. Transfer: zh-Hant 743 KB (550 KB in the phase 6 record), English 398 KB, zh-Hans 641 KB.
 - **Other pages:** transfer is within 5 KB of before; the LCP and TBT differences on them are within the run-to-run noise seen in phase 8, not a change to those pages.
 - **All 30 pages are within budget** (after the nine-run re-measure above).
 
