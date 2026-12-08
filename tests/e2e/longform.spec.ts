@@ -62,9 +62,9 @@ for (const path of ["/en/products/aip", "/zh-hant/products/geo", "/zh-hans/produ
     }
     expect(await steps.first().evaluate((li) => getComputedStyle(li).borderTopWidth)).toBe("0px");
     expect(await steps.first().evaluate((li) => getComputedStyle(li, "::before").content)).toMatch(/counter|0?1/);
-    // hero: the copy beside the brand plate
+    // hero: the copy beside the brand plate, or the loop or approved screen that replaces it (visual layer)
     const h1 = await page.locator("main h1").boundingBox();
-    const plate = await page.locator("main > div > section:first-child img.infographic").boundingBox();
+    const plate = await page.locator("main > div > section:first-child :is(img.infographic, .vl-hero-visual)").boundingBox();
     expect(plate!.x).toBeGreaterThan(h1!.x + h1!.width - 1);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();

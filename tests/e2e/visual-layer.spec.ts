@@ -227,3 +227,24 @@ test("home sections never fade: every reveal section is fully opaque at rest, en
     expect(moving, `${vp.width} sections mid-rise`).toBeGreaterThan(0);
   }
 });
+
+test("product heroes show the loop or an approved screen", async ({ page }) => {
+  const hero = () => page.locator(".v52-product > section").first();
+  for (const path of ["/en/products/geo", "/zh-hant/products/crm-ops", "/zh-hans/products/content-calendar"]) {
+    await page.goto(path);
+    await expect(hero().locator("[data-loop]"), path).toHaveCount(1);
+    await expect(hero().locator("[data-loop] img.vl-loop__poster"), path).toHaveAttribute("fetchpriority", "high");
+    await expect(hero().locator("img.infographic"), path).toHaveCount(0);
+  }
+
+  await page.goto("/en/products/ad-copilot");
+  await expect(hero().locator(".vl-feature")).toHaveCount(1);
+  await expect(hero().locator(".vl-feature img")).toHaveAttribute("fetchpriority", "high");
+  await expect(hero().locator(".vl-feature")).toBeVisible();
+  await expect(hero().locator("img.infographic")).toHaveCount(0);
+
+  await page.goto("/en/products/ai-ops");
+  await expect(hero().locator("img.infographic")).toHaveCount(1);
+  await expect(hero().locator("[data-loop]")).toHaveCount(0);
+  await expect(hero().locator(".vl-feature")).toHaveCount(0);
+});
