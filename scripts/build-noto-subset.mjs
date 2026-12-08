@@ -26,6 +26,14 @@
  * 490 KB) before their text could settle. With the home and chrome characters in their own files, the
  * home pages load only those, and every other page shares them from the cache. --check also fails when
  * a home or chrome character is not in a core file, so a content edit cannot quietly undo this.
+ *
+ * Order within "pages" and "archive" (phase 6 audit, 8 Dec 2026): those groups used to be cut in
+ * code-point order too, so a zh-Hant page that used about 25 of their characters still downloaded three
+ * "pages" files (about 300 KB), and a Knowledge Hub article two or three "archive" files on top. The
+ * characters are now ordered by how many built pages show them (most first), so the characters most
+ * pages share sit in the first files and the rarer ones in later files that few pages need. The counts come from the production build's HTML, so generating needs `npm run build`
+ * first; --check only needs the committed files. Characters no built page shows keep code-point order
+ * at the end of their group.
  * Needs network access to fonts.googleapis.com and fonts.gstatic.com (fetched with curl, which
  * honours the proxy settings). The runtime still has no font CDN: the files are committed.
  */
@@ -33,6 +41,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { resolveHtmlArtifacts } from "./v52/locale-html-artifacts.mjs";
 
 const root = join(import.meta.dirname, "..");
 const cssPath = join(root, "public/fonts/noto-sans-tc.css");
@@ -129,6 +138,44 @@ if (check) {
   process.exit(0);
 }
 
+/**
+ * How many built Chinese pages show each character, Knowledge Hub articles counted apart: what the
+ * "pages" and "archive" groups are ordered by. Text inside <head>, <script> and <style> is left out
+ * (it is not drawn with the web font).
+ */
+function builtPageCounts() {
+  let records;
+  try {
+    ({ records } = resolveHtmlArtifacts(root));
+  } catch (error) {
+    throw new Error(`the subsets are ordered by how many built pages show each character: run \`npm run build\` first (${error.message})`);
+  }
+  const pages = new Map();
+  const articles = new Map();
+  let counted = 0;
+  for (const record of records) {
+    if (!/^\/zh-han[st](\/|$)/.test(record.pathname) || !record.files.length) continue;
+    const html = readFileSync(record.files[0], "utf8");
+    const text = html.replace(/<head[\s\S]*?<\/head>|<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ");
+    const counts = record.pathname.includes("/knowledge-hub/") ? articles : pages;
+    for (const ch of new Set(text.match(CJK) ?? [])) counts.set(ch, (counts.get(ch) ?? 0) + 1);
+    counted += 1;
+  }
+  if (counted < 100) throw new Error(`only ${counted} built Chinese pages found: run \`npm run build\` first`);
+  return { pages, articles };
+}
+
+/** Most-shown first; characters no built page shows keep code-point order at the end. */
+function byUse(chars, ...counts) {
+  const key = (ch) => counts.map((c) => -(c.get(ch) ?? 0));
+  return [...chars].sort((a, b) => {
+    const ka = key(a);
+    const kb = key(b);
+    for (let i = 0; i < ka.length; i += 1) if (ka[i] !== kb[i]) return ka[i] - kb[i];
+    return a.codePointAt(0) - b.codePointAt(0);
+  });
+}
+
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
 const curl = (url, binary) => execFileSync("curl", ["-sSfL", "--max-time", "120", "-A", UA, url], { encoding: binary ? "buffer" : "utf8", maxBuffer: 64 * 1024 * 1024 });
 
@@ -140,15 +187,21 @@ function fetchSubset(chars) {
   return faces.map(([, url, range]) => ({ bytes: curl(url, true), range: range.trim() }));
 }
 
-const CHUNK = 450; // characters per request, to keep the URL well under the API's limit
+// Characters per file, keeping the request URL well under the API's limit. 450 in every group: with
+// 200 in the ordered groups, pages downloaded less but needed five files instead of three, and each file
+// that arrives re-lays out the page (four zh-Hant pages went from about 100 to 350–470 ms TBT).
+const CHUNK = { core: 450, pages: 450, archive: 450 };
 const groups = siteCharacters();
+const use = builtPageCounts();
+groups.pages = byUse(groups.pages, use.pages, use.articles);
+groups.archive = byUse(groups.archive, use.articles);
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 const rules = [];
 let total = 0;
 for (const [group, chars] of Object.entries(groups)) {
-  for (let i = 0; i < chars.length; i += CHUNK) {
-    for (const face of fetchSubset(chars.slice(i, i + CHUNK))) {
+  for (let i = 0; i < chars.length; i += CHUNK[group]) {
+    for (const face of fetchSubset(chars.slice(i, i + CHUNK[group]))) {
       if (face.bytes.subarray(0, 4).toString("latin1") !== "wOF2") throw new Error("subset is not WOFF2");
       const name = `noto-sans-tc-${group}-${createHash("sha256").update(face.bytes).digest("hex").slice(0, 10)}.woff2`;
       writeFileSync(join(outDir, name), face.bytes);
