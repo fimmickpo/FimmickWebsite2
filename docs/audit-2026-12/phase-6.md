@@ -94,7 +94,21 @@ zh-Hans pages fetch the same files and benefit the same way once their lower sec
 
 The decision to not preload them on zh-Hans is unchanged. The wording is corrected in `phase-5.md` and in the comment in `app/[locale]/page.tsx`.
 
-## 4. Build and checks
+## 4. A Lighthouse gate rule that failed a tie
+
+Main's CI failed on the phase 5 merge (654169c) at the Lighthouse gate (mobile `/en`). Phase 5 changed nothing `/en` serves.
+
+**What happened:**
+1. The gate's first ten runs had a median of 91, against a floor of 92.
+2. It then built main's previous commit and measured it on the same runner, ten pairs interleaved with this build. This build measured 92, and the base 92.
+3. The rule (`scripts/award-2/lighthouse-judge.mjs`) failed it anyway. It passed only when the base also missed the floor, so a build that met the floor beside its base still failed on its first, noisy median.
+
+**The fix:** the judge now also passes when this build's median over the interleaved runs meets the floor.
+- Every other rule is unchanged: a build under the floor beside a base that meets it still fails, and so does a real regression.
+- `tests/unit/lighthouse-judge.test.ts` adds the 654169c case.
+- The failed job on main was rerun.
+
+## 5. Build and checks
 
 - **Production build, type check and lint:** pass.
 - **Unit tests:** 1,175 pass, 10 skipped. They include `build-noto-subset --check` and `noto-preload.test.ts`, which holds the home preload to the regenerated core files.
