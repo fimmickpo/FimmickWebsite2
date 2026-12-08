@@ -79,8 +79,7 @@ All times are in ms. CLS is 0 on every page, apart from 0.002 on the zh-Hant ser
 - **TBT**: over the 300 ms budget (bold) on 6 of 30 pages.
 - **Traditional Chinese pages**:
   - They transfer about 500 KB more than English: 810–860 KB against 300–340 KB on the same templates. That is the Noto Sans TC web font.
-  - Their extra blocking time comes from parsing that font, so the fix is font subsetting (per page, or a common-character subset with a fallback).
-  - That change needs its own review of glyph coverage, so it is a follow-up, not part of this PR.
+  - Their extra blocking time was put down here to parsing that font. The phase 3 follow-up found otherwise: it is a whole-page restyle when the asynchronously loaded Noto stylesheet is applied, and no font change fixed it reliably in the lab. See [phase-3.md](phase-3.md), section 4.
 - **Service pages**: the extra time comes from the larger service-page bundle (198 KB of JS against 177–181 KB elsewhere).
 - **Noise**: lab TBT on a 4× slowdown varies by about ±100 ms between runs, so treat a single page's number as indicative.
 
