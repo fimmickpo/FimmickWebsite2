@@ -27,7 +27,24 @@ export function casesFor(filter: { industry?: IndustryId; service?: ServiceId; p
     .slice(0, limit);
 }
 
-export const servicesForProduct = (id: ProductId) => services.filter((s) => s.products.includes(id));
+/**
+ * Other case studies for a case page's "Related" rail, ranked by what they share with it: an industry
+ * counts 3, each service 2, each product 1. Ties keep the registry order. Ranking replaces "the first
+ * three that share anything", which always picked the cases listed early and left the later ones with
+ * almost no links from other case pages.
+ */
+export function relatedCases(c: CaseStudy, limit = 3): CaseStudy[] {
+  const shared = <T,>(a: T[], b: T[]) => a.filter((x) => b.includes(x)).length;
+  return cases
+    .filter((o) => o.slug !== c.slug)
+    .map((o, i) => ({ o, i, score: 3 * shared(o.industries, c.industries) + 2 * shared(o.services, c.services) + shared(o.products, c.products) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .slice(0, limit)
+    .map((x) => x.o);
+}
+
+export const servicesForProduct =(id: ProductId) => services.filter((s) => s.products.includes(id));
 export const industriesForProduct = (id: ProductId) => industries.filter((i) => i.products.includes(id));
 export const solutionForProduct = (id: ProductId) => solutions.find((s) => s.products.includes(id))!;
 export const productsForSolution = (id: SolutionId) => products.filter((p) => p.solution === id);

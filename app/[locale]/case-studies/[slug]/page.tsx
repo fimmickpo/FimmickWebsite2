@@ -16,6 +16,7 @@ import { ui } from "@/content/ui";
 import { PageHero, SectionHead, LinkButton, Chips } from "@/components/ui";
 import { casePhotos } from "@/content/photography";
 import { CaseCards, EnquirySection, RelatedSection } from "@/components/blocks";
+import { relatedCases } from "@/content/relations";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -38,7 +39,7 @@ export default async function CasePage({ params }: SlugParams) {
   const c = find((await params).slug);
   if (!c) notFound();
   const en = locale === "en";
-  const more = cases.filter((o) => o.slug !== c.slug && (o.industries.some((i) => c.industries.includes(i)) || o.services.some((s) => c.services.includes(s)))).slice(0, 3);
+  const more = relatedCases(c);
   const contact = paths.contact({ intent: c.kind === "internal-application" ? "transformation" : "general", case: c.slug });
   return (
     <>

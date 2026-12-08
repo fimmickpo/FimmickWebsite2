@@ -1,0 +1,162 @@
+#!/usr/bin/env node
+/**
+ * Whole-site HTML sweep against a running build (default http://localhost:3100). Fetches every URL in
+ * /sitemap.xml and checks, per page:
+ *  - status 200 and one <h1>;
+ *  - <link rel="canonical"> is the page's own URL on https://www.fimmick.com;
+ *  - hreflang alternates: en, zh-Hant, zh-Hans and x-default present, each pointing at a sitemap URL,
+ *    and reciprocal (the target lists this page back);
+ *  - every JSON-LD block parses and has @context and @type;
+ *  - every <img> has an alt attribute (empty is allowed: decorative);
+ *  - every internal link resolves: the path answers 200 (redirects followed, a 308 to a 200 is noted
+ *    separately) and a #fragment names an id on the target page.
+ * Also counts inbound internal links per sitemap URL (from other pages' <main>, nav and footer left
+ * out) and writes the weakest pages to --out, for internal-linking work.
+ *
+ *   npx next start -p 3100 &
+ *   node scripts/seo/site-sweep.mjs [--base http://localhost:3100] [--out site-sweep.json]
+ *
+ * Prints problems grouped by kind and exits 1 if there are any.
+ */
+import { writeFileSync } from "node:fs";
+
+const arg = (name, fallback) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : fallback);
+const base = arg("--base", "http://localhost:3100");
+const out = arg("--out", "");
+const origin = "https://www.fimmick.com";
+
+const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+const urls = [...new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&")))];
+const norm = (p) => { try { return decodeURIComponent(p); } catch { return p; } };
+const raw = new Map(urls.map((u) => [norm(u.replace(origin, "")), u.replace(origin, "")]));
+const paths = [...raw.keys()];
+const pathSet = new Set(paths);
+
+const problems = [];
+const report = (kind, page, detail) => problems.push({ kind, page, detail });
+const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+const attr = (tag, name) => {
+  const m = tag.match(new RegExp(`\\s${name}=("([^"]*)"|'([^']*)')`, "i"));
+  return m ? decode(m[2] ?? m[3]) : null;
+};
+
+const pages = new Map(); // path -> { ids, hreflang, links }
+async function pool(items, n, fn) {
+  let i = 0;
+  await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) await fn(items[i++]); }));
+}
+
+await pool(paths, 8, async (path) => {
+  const res = await fetch(base + raw.get(path), { redirect: "manual" });
+  if (res.status !== 200) return report("status", path, String(res.status));
+  const html = await res.text();
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => decode(m[1])));
+  const h1 = (html.match(/<h1[\s>]/g) || []).length;
+  if (h1 !== 1) report("h1", path, `${h1} <h1>`);
+
+  const canonical = [...html.matchAll(/<link[^>]*rel="canonical"[^>]*>/g)].map((m) => attr(m[0], "href"));
+  const want = origin + raw.get(path);
+  if (canonical.length !== 1) report("canonical", path, `${canonical.length} canonical links`);
+  else if (norm(canonical[0]) !== norm(want)) report("canonical", path, canonical[0]);
+
+  const hreflang = {};
+  for (const m of html.matchAll(/<link[^>]*hreflang=[^>]*>/gi)) hreflang[attr(m[0], "hreflang")] = attr(m[0], "href");
+  // An alternate is required only where the same path exists in that locale (archive articles are
+  // often published in one or two languages only); x-default goes with the English page.
+  const rest = path.split("/").slice(2).join("/");
+  for (const [lang, dir] of [["en", "en"], ["zh-Hant", "zh-hant"], ["zh-Hans", "zh-hans"], ["x-default", "en"]]) {
+    if (!pathSet.has(`/${dir}${rest ? `/${rest}` : ""}`)) continue;
+    if (!Object.keys(hreflang).some((k) => k.toLowerCase() === lang.toLowerCase())) report("hreflang-missing", path, lang);
+  }
+  for (const href of Object.values(hreflang)) {
+    const p = norm(href.replace(origin, ""));
+    if (!pathSet.has(p)) report("hreflang-target", path, href);
+  }
+
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      const data = JSON.parse(m[1]);
+      const items = Array.isArray(data) ? data : data["@graph"] ? data["@graph"] : [data];
+      if (!data["@context"] && !Array.isArray(data)) report("jsonld", path, "no @context");
+      for (const item of items) if (!item["@type"]) report("jsonld", path, `item without @type: ${JSON.stringify(item).slice(0, 80)}`);
+    } catch (e) {
+      report("jsonld", path, `does not parse: ${e.message.slice(0, 80)}`);
+    }
+  }
+
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (attr(m[0], "alt") === null) report("img-alt", path, (attr(m[0], "src") || "").slice(0, 80));
+
+  // Links in <main> only for the inbound count; all links for resolution.
+  const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+  const links = [...html.matchAll(/<a\b[^>]*>/g)].map((m) => attr(m[0], "href")).filter((h) => h && (h.startsWith("/") || h.startsWith("#") || h.startsWith(origin)));
+  const mainLinks = [...main.matchAll(/<a\b[^>]*>/g)].map((m) => attr(m[0], "href")).filter((h) => h && h.startsWith("/"));
+  pages.set(path, { ids, hreflang, links, mainLinks });
+});
+
+// hreflang reciprocity
+for (const [path, page] of pages) {
+  for (const href of Object.values(page.hreflang)) {
+    const p = norm(href.replace(origin, ""));
+    const other = pages.get(p);
+    if (!other || p === path) continue;
+    const back = Object.values(other.hreflang).map((h) => norm(h.replace(origin, "")));
+    if (!back.includes(path)) report("hreflang-reciprocal", path, `${p} does not list it back`);
+  }
+}
+
+// Link resolution
+const targets = new Map(); // target path -> Set of source pages
+for (const [path, page] of pages) {
+  for (const raw of page.links) {
+    const href = raw.startsWith(origin) ? raw.slice(origin.length) || "/" : raw.startsWith("#") ? path + raw : raw;
+    if (!targets.has(href)) targets.set(href, new Set());
+    targets.get(href).add(path);
+  }
+}
+const status = new Map();
+const fetched = new Map(); // path -> ids (for pages outside the sitemap)
+await pool([...new Set([...targets.keys()].map((h) => h.split("#")[0].split("?")[0]))], 8, async (p) => {
+  if (pathSet.has(norm(p))) return status.set(p, 200);
+  const res = await fetch(base + p, { redirect: "manual" });
+  let code = res.status;
+  if (code >= 300 && code < 400) {
+    const final = await fetch(base + p);
+    code = final.ok ? `${res.status}→200` : `${res.status}→${final.status}`;
+  } else if (code === 200) {
+    fetched.set(p, new Set([...(await res.text()).matchAll(/\sid="([^"]+)"/g)].map((m) => decode(m[1]))));
+  }
+  status.set(p, code);
+});
+for (const [href, sources] of targets) {
+  const p = href.split("#")[0].split("?")[0];
+  const code = status.get(p);
+  const first = [...sources].slice(0, 3).join(", ") + (sources.size > 3 ? ` +${sources.size - 3}` : "");
+  if (code !== 200) {
+    report(String(code).startsWith("30") && String(code).endsWith("200") ? "link-redirect" : "link-broken", href, `${code} from ${first}`);
+    continue;
+  }
+  const frag = href.includes("#") ? decodeURIComponent(href.split("#")[1]) : "";
+  if (frag && frag !== "top") {
+    const ids = pages.get(norm(p))?.ids ?? fetched.get(p);
+    if (ids && !ids.has(frag)) report("link-anchor", href, `no id "${frag}" (from ${first})`);
+  }
+}
+
+// Inbound links (from other pages' <main>)
+const inbound = new Map(paths.map((p) => [p, new Set()]));
+for (const [path, page] of pages) {
+  for (const h of page.mainLinks) {
+    const p = norm(h.split("#")[0].split("?")[0]);
+    if (p !== path && inbound.has(p)) inbound.get(p).add(path);
+  }
+}
+const weak = [...inbound].map(([p, s]) => ({ path: p, inbound: s.size })).sort((a, b) => a.inbound - b.inbound);
+
+const byKind = Object.groupBy(problems, (p) => p.kind);
+for (const [kind, list] of Object.entries(byKind)) {
+  console.log(`\n${kind}: ${list.length}`);
+  for (const p of list.slice(0, 15)) console.log(`  ${p.page}  ${p.detail}`);
+}
+console.log(`\n${paths.length} pages; ${problems.length} problem(s); ${weak.filter((w) => w.inbound === 0).length} page(s) with no inbound link from another page's <main>`);
+if (out) writeFileSync(out, JSON.stringify({ problems, weak }, null, 2));
+process.exit(problems.filter((p) => p.kind !== "link-redirect").length ? 1 : 0);

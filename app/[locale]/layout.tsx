@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -57,8 +59,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 /** Runs before paint: marks JS availability so reveal styles never hide content without JS. */
 const bootScript = `document.documentElement.classList.add('js');`;
 
-/** Switches the non-blocking Noto stylesheet on once it has loaded (or at once, if it already has). */
-const notoScript = `(function(l){if(!l)return;var on=function(){l.media='all'};if(l.sheet)on();else l.addEventListener('load',on)})(document.getElementById('noto-css'));`;
+/**
+ * Noto Sans TC's @font-face rules (public/fonts/noto-sans-tc.css, written by scripts/build-noto-subset.mjs),
+ * read at build time and inlined in the head of the Chinese pages, comments and line breaks removed
+ * (about 25 KB, 8 KB gzipped).
+ */
+const notoFaces = readFileSync(join(process.cwd(), "public/fonts/noto-sans-tc.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "");
 
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -68,18 +74,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         {locale !== "en" ? (
-          // Noto's unicode-range sheet stays off the English bundle (the 50 KB services budget). It only
-          // declares @font-face rules (font-display: swap), so it is not needed for the first paint: it
-          // loads as media="print" and is switched to all once loaded, off the render-blocking path.
-          <>
-            {/* eslint-disable-next-line @next/next/no-css-tags */}
-            <link rel="stylesheet" href="/fonts/noto-sans-tc.css" media="print" id="noto-css" />
-            <script dangerouslySetInnerHTML={{ __html: notoScript }} />
-            <noscript>
-              {/* eslint-disable-next-line @next/next/no-css-tags */}
-              <link rel="stylesheet" href="/fonts/noto-sans-tc.css" />
-            </noscript>
-          </>
+          // Phase 4 audit (8 Dec 2026): the rules used to load as a separate media="print" sheet switched on
+          // after load. On a slow phone it arrived at about 1.8 s, during hydration, and applying it restyled
+          // and re-shaped the whole page in one 400–900 ms task. Inlined, the faces are known at the first
+          // style pass: TBT on the zh-Hant hubs fell from 350–470 ms to about 110 ms and LCP improved, with
+          // the same fonts (font-display: swap). English pages still carry none of it.
+          <style id="noto-faces" dangerouslySetInnerHTML={{ __html: notoFaces }} />
         ) : null}
         <JsonLd data={{ ...organizationJsonLd(), hasOfferCatalog: productCatalog(locale) }} />
         <JsonLd data={websiteJsonLd(locale)} />

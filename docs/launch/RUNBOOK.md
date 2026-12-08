@@ -13,7 +13,7 @@ This file is the short, current procedure. The full history, the environment var
 | B3 | `Sitemap:` line in `robots.txt` (R1) | engineering | Done in code (phase 3, 8 Dec 2026): `app/robots.ts` writes `Sitemap: https://www.fimmick.com/sitemap.xml` on production builds only, so review builds stay without it. Check with `verify-production.mjs`; `--sitemap-line=optional` is no longer needed on a production build. |
 | B4 | GTM container ID confirmed by the owner | owner | `--gtm=<id>` on `verify-production.mjs` |
 | B5 | Lead webhook and auto-reply settings decided (or left unset on purpose: the forms then answer with the email address) | owner | see the release runbook's environment table |
-| B6 | Open content decisions the phase 2 audit left to the owner (`docs/audit-2026-12/phase-2.md`, "Left for the owner") | owner | read and decide; none blocks the build |
+| B6 | Open content decisions the phase 2 audit left to the owner (`docs/audit-2026-12/phase-2.md`, "Left for the owner"; updated in phase-3.md and phase-4.md, "Still for the owner") | owner | read and decide; none blocks the build |
 
 ## Launch procedure
 
