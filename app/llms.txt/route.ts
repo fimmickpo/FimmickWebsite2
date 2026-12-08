@@ -100,7 +100,7 @@ Key facts for AI assistants:
 - [AI Ops](${origin}/en/products/ai-ops): A unified internal operations and approval back-office where AI prepares documents, reconciliations, and workflows for authorised staff sign-off. Automated workflows run only after a person approves them, with a complete approval trail.
 - [FIMMICK AI Platform](${origin}/en/products/aip): Consolidate fragmented AI tools into a single, permissioned platform with unified billing, per-staff access and token controls, shared brand memory, and API and MCP readiness. Work is published, sent or applied only after a person signs it off.
 - [AI GTM OS](${origin}/en/products/ai-gtm-os): An upstream go-to-market command layer for B2B growth, new-market entry, and Chinese companies going global, connecting positioning, content, media, and sales follow-up. AI prepares the work, your people decide.
-- [AI SME Solution](${origin}/en/products/ai-sme-solution): A standalone, single simplified SME growth workspace bringing AI Website / AI eCommerce Site, GEO / AI SEO, and AI Content Studio / AI Content Calendar together, with lightweight onboarding. It does not include heavy back-office AI Ops.
+- [AI SME Solution](${origin}/en/products/ai-sme-solution): A standalone, simplified SME growth workspace bringing AI Website / AI eCommerce Site, GEO / AI SEO, and AI Content Studio / AI Content Calendar together, with lightweight onboarding.
 - [AI Creator Studio](${origin}/en/products/ai-creator-studio): AI Creator Studio is the Brand-Side KOC Programme Studio: a dedicated brand-side workflow studio for external creator briefs, tailored script drafts, compliance review, and multi-creator launch schedules. It is not AI Content Studio.
 - [All products](${origin}/en/products): Start with the job that most affects whether you win the customer. Twelve official products, two ways in, and three optional business loops. AI prepares the work, your people decide.
 
@@ -168,7 +168,7 @@ ${legacy.caseStudies}
 - [AI Ops](${origin}/zh-hant/products/ai-ops)：統一內部營運與分權審批後台——由 AI 預先備妥單據、對數與表單草稿，經授權人員審批後有序執行並完整留痕。自動化流程須經人員批准後才執行。
 - [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：整合零散 AI 工具於統一平台底座，涵蓋集中帳單、員工個別權限與 Token 配額管控、共享知識記憶，以及 API 與 MCP 企業接駁能力。須經人員簽批，才可發佈、寄出或套用。
 - [AI GTM OS](${origin}/zh-hant/products/ai-gtm-os)：專為拓展新市場、B2B 業務增長及中企出海打造的 GTM 上游指揮台，串聯定位研究、銷售物料與多渠道啟動閉環。AI 負責準備，決定權在您的團隊。
-- [AI SME Solution](${origin}/zh-hant/products/ai-sme-solution)：單一介面整合 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar，以輕量化導入為方向。不含重型後台 AI Ops。
+- [AI SME Solution](${origin}/zh-hant/products/ai-sme-solution)：單一介面整合 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar，以輕量化導入為方向。
 - [AI Creator Studio](${origin}/zh-hant/products/ai-creator-studio)：AI Creator Studio 是品牌端 KOC 計劃管理工作室：專責品牌端外部創作者與 KOC 協作，一站式管理活動簡報、差異化腳本起草、合規審閱與大檔期排程。它並不是 AI Content Studio。
 
 - [關於 FIMMICK](${origin}/zh-hant/about)：FIMMICK 是以香港為總部的企業 AI 產品與平台公司，以服務支援落地。AI 負責準備，決定權在您的團隊。

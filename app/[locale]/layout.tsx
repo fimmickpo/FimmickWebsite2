@@ -27,7 +27,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { homeDocumentTitle } from "@/content/home";
 import { isLocale, localeMeta, locales } from "@/lib/i18n";
 import { canonicalOrigin, isProduction } from "@/lib/env";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { localeUrl, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { hubChildren } from "@/lib/v52/hub-children";
 
 
 export const dynamicParams = false;
@@ -80,7 +81,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             </noscript>
           </>
         ) : null}
-        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={{ ...organizationJsonLd(), hasOfferCatalog: productCatalog(locale) }} />
         <JsonLd data={websiteJsonLd(locale)} />
       </head>
       <body>
@@ -93,4 +94,21 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       </body>
     </html>
   );
+}
+
+/**
+ * The products the /products hub lists, in its order and this locale's names: the same list the hub's
+ * ItemList and /llms.txt carry, so an answer engine reads one product line-up wherever it looks.
+ */
+function productCatalog(locale: (typeof locales)[number]) {
+  return {
+    "@type": "OfferCatalog",
+    name: locale === "en" ? "FIMMICK products" : locale === "zh-hant" ? "FIMMICK 產品" : "FIMMICK 产品",
+    url: localeUrl(locale, "/products"),
+    itemListElement: hubChildren(locale, "products").map((p, i) => ({
+      "@type": "Offer",
+      position: i + 1,
+      itemOffered: { "@type": "Service", name: p.name.replace(/\s*[|｜]\s*FIMMICK\s*$/, "").split(" — ")[0].trim(), url: localeUrl(locale, p.path) },
+    })),
+  };
 }

@@ -8,6 +8,7 @@
  * Prints, per page (and for the whole site), the page views and the p75 of each Core Web Vital with
  * its rating (good / needs improvement / poor, web.dev thresholds), then the script errors by count.
  */
+import { pathToFileURL } from "node:url";
 import { readFileSync } from "node:fs";
 
 export const THRESHOLDS = { lcp: [2500, 4000], inp: [200, 500], cls: [0.1, 0.25], fcp: [1800, 3000], ttfb: [800, 1800] };
@@ -73,7 +74,7 @@ export function summarise(reports, min = 1) {
   return { rows, errors: [...errors].sort((a, b) => b[1].count - a[1].count).map(([key, e]) => ({ error: key, count: e.count, pages: [...e.pages].slice(0, 3) })) };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const file = process.argv[2];
   if (!file) {
     console.error("usage: node scripts/monitoring/rum-summary.mjs <exported-logs.txt> [--min 5]");
