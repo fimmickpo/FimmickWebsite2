@@ -10,6 +10,7 @@
  *  - every <img> has an alt attribute (empty is allowed: decorative);
  *  - every internal link resolves: the path answers 200 (redirects followed, a 308 to a 200 is noted
  *    separately) and a #fragment names an id on the target page.
+ * The same link check covers /llms.txt, /llms-full.txt and the three Knowledge Hub feeds.
  * Also counts inbound internal links per sitemap URL (from other pages' <main>, nav and footer left
  * out) and writes the weakest pages to --out, for internal-linking work.
  *
@@ -113,6 +114,29 @@ for (const [path, page] of pages) {
     targets.get(href).add(path);
   }
 }
+// The files written for machines (phase 5): llms.txt and llms-full.txt for AI assistants, the Knowledge
+// Hub feeds for readers. Their links go through the same resolution as page links. llms.txt links to the
+// host that served it, the feeds to the canonical origin.
+for (const file of ["/llms.txt", "/llms-full.txt", "/en/knowledge-hub/feed.xml", "/zh-hant/knowledge-hub/feed.xml", "/zh-hans/knowledge-hub/feed.xml"]) {
+  const res = await fetch(base + file);
+  if (!res.ok) {
+    report("machine-file", file, `status ${res.status}`);
+    continue;
+  }
+  const text = decode(await res.text());
+  const found = [...text.matchAll(/(?:https?:\/\/[^\s)<>"\]]+)/g)].map((m) => m[0].replace(/[.,;:]+$/, ""));
+  let own = 0;
+  for (const url of found) {
+    const prefix = url.startsWith(origin) ? origin : url.startsWith(base) ? base : "";
+    if (!prefix) continue;
+    own += 1;
+    const href = url.slice(prefix.length) || "/";
+    if (!targets.has(href)) targets.set(href, new Set());
+    targets.get(href).add(file);
+  }
+  if (!own) report("machine-file", file, "no links to this site");
+}
+
 const status = new Map();
 const fetched = new Map(); // path -> ids (for pages outside the sitemap)
 await pool([...new Set([...targets.keys()].map((h) => h.split("#")[0].split("?")[0]))], 8, async (p) => {
