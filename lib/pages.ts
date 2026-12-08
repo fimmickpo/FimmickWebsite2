@@ -72,6 +72,7 @@ export function publicPages(): PublicPage[] {
     page("/partners", "hub", "2026-11-07"),
     page("/seminars", "hub", "2026-11-07"),
     page("/scan", "conversion", "2026-11-07"),
+    page("/search", "utility", "2026-12-08"),
     page("/products/aip", "product", "2026-11-07"),
     page("/products/ai-ops", "product", "2026-12-02"),
     page("/products/content-studio", "product", "2026-12-02"),
