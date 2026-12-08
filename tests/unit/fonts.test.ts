@@ -1,12 +1,11 @@
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 /** Every web font file the site serves, under public/ and app/fonts/. */
 function fontFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(dir, entry.name);
+    const path = `${dir}/${entry.name}`; // "/" on every OS, so the expected paths below match on Windows too
     if (entry.isDirectory()) return fontFiles(path);
     return /\.woff2?$/.test(entry.name) ? [path] : [];
   });
