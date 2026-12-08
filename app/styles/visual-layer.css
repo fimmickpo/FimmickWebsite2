@@ -290,7 +290,9 @@ ol.journey.solution-landing-steps.vl-diagram > li {
   ol.journey.solution-landing-steps.vl-diagram > li { padding: calc(var(--vl-chip) + 16px) 0 0; }
 }
 
-/* ---------- Hero visual wrapper ---------- */
+/* ---------- Product hero visual wrapper ---------- */
+/* A case page's owner photo: a plain figure at the end of the products section. */
+.vl-case-photo { margin: 24px 0 0; }
 .vl-hero-visual {
   position: relative;
   width: 100%;
@@ -347,6 +349,13 @@ ol.journey.solution-landing-steps.vl-diagram > li {
     }
     .js .vl-feature[data-screen-card]:not([data-priority]) {
       transition: opacity 400ms cubic-bezier(0.2, 0, 0, 1), transform 400ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* One mechanism per element: the items the site already lifts itself (v52-pages.css, 24 px) are not also
+       lifted with their section, so nothing rises more than once. (#p-how .step in the list gives this rule the
+       specificity to beat the id selectors there.) */
+    .vl-reveal :is(.pcard, .svc-card, .ccard, .job, .prod-group, figure.still-figure, #p-problem .bul > li, #p-how .step, #p-does .bul > li) {
+      animation: none;
     }
 
     .vl-reveal {
