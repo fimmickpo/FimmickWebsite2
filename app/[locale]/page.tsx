@@ -3,6 +3,7 @@ import "@/app/styles/v52-pages.css";
 // so experimental.inlineCss inlines it with the rest: after the v5.2 sheets, where its <link> used to load.
 import "@/app/styles/hero-c2.css";
 import "@/app/styles/hans-hero.css";
+import "@/app/styles/visual-layer.css";
 import type { Metadata } from "next";
 import { preload } from "react-dom";
 import { isLocale } from "@/lib/i18n";

@@ -1,0 +1,181 @@
+/* Visual layer: CSS-only reveals, process diagrams, product loops and feature screens.
+   Motion is optional. Everything below is fully visible and complete by default; the scroll-driven
+   animations only exist inside @supports (animation-timeline) + prefers-reduced-motion: no-preference,
+   so nothing is hidden waiting for an animation. Colours reuse the v52 tokens (v52-chrome.css). */
+
+/* ---------- Section reveal ---------- */
+.vl-reveal { display: block; }
+
+/* ---------- Process diagram: add .vl-diagram to an existing <ol> of steps ---------- */
+.vl-diagram {
+  --vl-chip: 40px;
+  --vl-line: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: vl-step;
+  display: grid;
+  gap: var(--s-6, 32px);
+}
+.vl-diagram > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 calc(var(--vl-chip) + 16px);
+  counter-increment: vl-step;
+  min-height: var(--vl-chip);
+}
+.vl-diagram > li::before {
+  content: counter(vl-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: var(--vl-chip);
+  height: var(--vl-chip);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-magenta-700, #c4007a);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+/* Connector to the next step: vertical below 900 px (the li's own bottom edge is the next chip). */
+.vl-diagram > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--vl-chip) / 2 - var(--vl-line) / 2);
+  top: calc(var(--vl-chip) + 4px);
+  bottom: calc(-1 * var(--s-6, 32px) + 4px);
+  width: var(--vl-line);
+  background: var(--c-magenta-700, #c4007a);
+  transform-origin: top;
+}
+
+@media (min-width: 900px) {
+  .vl-diagram {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--s-5, 24px);
+  }
+  .vl-diagram > li {
+    padding: calc(var(--vl-chip) + 16px) 0 0;
+  }
+  .vl-diagram > li:not(:last-child)::after {
+    left: calc(var(--vl-chip) + 4px);
+    right: calc(-1 * var(--s-5, 24px) + 4px);
+    top: calc(var(--vl-chip) / 2 - var(--vl-line) / 2);
+    bottom: auto;
+    width: auto;
+    height: var(--vl-line);
+    transform-origin: left;
+  }
+}
+
+/* ---------- Product loop ---------- */
+.vl-loop {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+.vl-loop__video,
+.vl-loop__poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.vl-loop__poster { position: absolute; inset: 0; }
+.vl-loop__btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--c-line, #e6e6e4);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--c-title, #000);
+  cursor: pointer;
+}
+.vl-loop__btn:hover { border-color: var(--c-magenta-700, #c4007a); color: var(--c-magenta-700, #c4007a); }
+/* Same ring as the site's global :focus-visible (base.css); the transparent outline shows in forced-colours mode. */
+.vl-loop__btn:focus-visible {
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--focus);
+}
+.vl-loop__caption {
+  margin: 8px 0 0;
+  color: var(--c-muted, #6b6b6a);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* ---------- Feature screen: the approved Mode A card, shown whole ---------- */
+.vl-feature {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--c-line, #e6e6e4);
+  border-radius: 16px;
+  box-shadow: none;
+  overflow: visible;
+}
+.vl-feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Hero visual wrapper ---------- */
+.vl-hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ---------- Motion: scroll-driven, optional ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Approximates the 400 ms card entry: 12 px rise and fade. */
+    @keyframes vl-reveal {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes vl-connect-y {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    @keyframes vl-connect-x {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .vl-reveal {
+      animation: vl-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    .vl-diagram > li:not(:last-child)::after {
+      animation: vl-connect-y linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    @media (min-width: 900px) {
+      .vl-diagram > li:not(:last-child)::after {
+        animation-name: vl-connect-x;
+      }
+    }
+  }
+}
