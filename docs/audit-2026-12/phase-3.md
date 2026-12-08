@@ -89,7 +89,7 @@ Phase 2 put zh-Hant's extra blocking time down to parsing the font. This phase f
   | render-blocking, `swap` | 95 | 104 | 98 | 2,200 |
 
   Through the proxy, `optional` helped. Served directly, it did not. The outcome depends on exactly when bytes arrive, so the lab cannot show a reliable win. Making the stylesheet render-blocking removes the late restyle, but costs 500–750 ms of LCP.
-- **Next step:**
+- **Next step** (superseded: [phase-4.md](phase-4.md), section 2, inlined the faces, and zh-Hant hub TBT fell to about 110 ms):
   - Decide with field data after launch (`scripts/monitoring/rum-summary.mjs`: INP and LCP on zh-Hant against EN).
   - The candidates are a smaller core `@font-face` sheet inlined in the head, with the rest loaded later, or `font-display: optional`.
   - Either one changes what first-time visitors see, so it is a brand decision.
