@@ -10,7 +10,8 @@
  *  - <link rel="canonical"> is the page's own URL on https://www.fimmick.com;
  *  - hreflang alternates: en, zh-Hant, zh-Hans and x-default present, each pointing at a sitemap URL,
  *    and reciprocal (the target lists this page back);
- *  - every JSON-LD block parses and has @context and @type;
+ *  - every JSON-LD block parses and has @context and @type, and every node typed Event or Article,
+ *    nested ones included, has what Google requires of it (phase 8: an untyped @id reference is fine);
  *  - every <img> has an alt attribute (empty is allowed: decorative);
  *  - every internal link resolves: the path answers 200 (redirects followed, a 308 to a 200 is noted
  *    separately) and a #fragment names an id on the target page.
@@ -38,6 +39,16 @@ const paths = [...raw.keys()];
 const pathSet = new Set(paths);
 
 const problems = [];
+// What Google's rich-result checks ask of these types: required (Event: name, startDate, location),
+// or recommended and present on every page of ours (Event image; Article headline, image,
+// datePublished). Checked on every node, so a typed stub inside another node is caught.
+const REQUIRED = { Event: ["name", "startDate", "location", "image"], Article: ["headline", "image", "datePublished"] };
+const walkNodes = (value, fn) => {
+  if (Array.isArray(value)) return value.forEach((v) => walkNodes(v, fn));
+  if (!value || typeof value !== "object") return;
+  fn(value);
+  for (const v of Object.values(value)) walkNodes(v, fn);
+};
 const meta = new Map(); // sitemap path -> { title, description }
 const report = (kind, page, detail) => problems.push({ kind, page, detail });
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
@@ -90,6 +101,14 @@ await pool(paths, 8, async (path) => {
       const items = Array.isArray(data) ? data : data["@graph"] ? data["@graph"] : [data];
       if (!data["@context"] && !Array.isArray(data)) report("jsonld", path, "no @context");
       for (const item of items) if (!item["@type"]) report("jsonld", path, `item without @type: ${JSON.stringify(item).slice(0, 80)}`);
+      walkNodes(data, (node) => {
+        const type = [].concat(node["@type"] ?? []);
+        for (const [t, fields] of Object.entries(REQUIRED)) {
+          if (!type.includes(t)) continue;
+          const missing = fields.filter((f) => !node[f]);
+          if (missing.length) report("jsonld-required", path, `${t} without ${missing.join(", ")}`);
+        }
+      });
     } catch (e) {
       report("jsonld", path, `does not parse: ${e.message.slice(0, 80)}`);
     }
