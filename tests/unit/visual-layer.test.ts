@@ -7,6 +7,10 @@ import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
 import { firstScreen, screenById } from "@/lib/v52/demos/screens";
 import { toHans } from "@/lib/hans";
 import type { Locale } from "@/lib/i18n";
+import { homeDetail } from "@/lib/v52/pages/home";
+import { productDetail } from "@/lib/v52/pages/products";
+import { isSlot, type TreeElementNode, type TreeNode } from "@/lib/v52/pages/tree";
+import { solutionScreen, withHomeVisuals, withProductHeroVisual } from "@/lib/v52/visual-layer";
 
 const CSS_PATH = join(process.cwd(), "app/styles/visual-layer.css");
 
@@ -146,5 +150,129 @@ describe("ScreenFeature", () => {
   it("firstScreen covers exactly the four products with approved screens", () => {
     expect(["geo", "content-studio", "crm-ops", "ad-copilot"].every((k) => firstScreen(k))).toBe(true);
     expect(firstScreen("ai-ops")).toBeUndefined();
+  });
+});
+
+describe("visual layer tree transforms", () => {
+  const LOCALES: Locale[] = ["en", "zh-hant", "zh-hans"];
+  const home = (l: Locale) => homeDetail("home", l)!;
+  const product = (slug: string, l: Locale) => productDetail(`products/${slug}`, l)!;
+
+  const walk = (nodes: TreeNode[], fn: (n: TreeNode) => void) => {
+    for (const n of nodes) {
+      fn(n);
+      if (typeof n === "object" && "c" in n && n.c) walk(n.c, fn);
+    }
+  };
+  const find = (nodes: TreeNode[], pred: (n: TreeElementNode) => boolean) => {
+    const out: TreeElementNode[] = [];
+    walk(nodes, (n) => {
+      if (typeof n === "object" && "el" in n && pred(n)) out.push(n);
+    });
+    return out;
+  };
+  const cls = (n: TreeNode) => (typeof n === "object" && "cls" in n ? (n.cls ?? "").split(/\s+/) : []);
+  const slots = (nodes: TreeNode[]) => {
+    const out: string[] = [];
+    walk(nodes, (n) => {
+      if (isSlot(n)) out.push(n.slot);
+    });
+    return out;
+  };
+  const text = (nodes: TreeNode[]) => {
+    let s = "";
+    walk(nodes, (n) => {
+      if (typeof n === "string") s += n;
+      else if ("faq" in n) s += JSON.stringify(n.faq);
+    });
+    return s;
+  };
+
+  it("withHomeVisuals adds one visual slot to each of the three jobs", () => {
+    for (const l of LOCALES) {
+      const out = withHomeVisuals(home(l));
+      const jobs = find(find(out, (n) => n.el === "section" && cls(n).includes("jobs")), (n) => n.el === "li" && cls(n).includes("job"));
+      expect(jobs).toHaveLength(3);
+      jobs.forEach((j, i) => expect(j.c![j.c!.length - 1]).toEqual({ slot: `job-visual-${i + 1}` }));
+      expect(slots(out).filter((s) => s.startsWith("job-visual-"))).toHaveLength(3);
+    }
+  });
+
+  it("withHomeVisuals marks loop steps and the review steps as diagrams", () => {
+    for (const l of LOCALES) {
+      const out = withHomeVisuals(home(l));
+      const loops = find(out, (n) => n.el === "ol" && cls(n).includes("loop-steps"));
+      expect(loops).toHaveLength(3);
+      loops.forEach((o) => expect(cls(o)).toContain("vl-diagram"));
+      const hitl = find(out, (n) => n.el === "ol" && cls(n).includes("hitl-flow"));
+      expect(hitl).toHaveLength(1);
+      expect(cls(hitl[0])).toContain("vl-diagram");
+      const top = out as TreeElementNode[];
+      const at = top.findIndex((s) => cls(s).includes("solutions"));
+      expect(find([top[at + 1]], (n) => n === hitl[0])).toHaveLength(1);
+      expect(cls(top[at + 1])).not.toContain("final");
+      for (const s of top) {
+        const skip = cls(s).includes("hero") || cls(s).includes("final");
+        expect(cls(s).includes("vl-reveal")).toBe(!skip);
+      }
+      expect(top.every((s) => cls(s).filter((c) => c === "vl-reveal").length <= 1)).toBe(true);
+    }
+  });
+
+  it("withHomeVisuals adds a loop slot only to the four catalogue cards with one", () => {
+    for (const l of LOCALES) {
+      const input = home(l);
+      const out = withHomeVisuals(input);
+      const loopSlots = slots(out).filter((s) => s.startsWith("catalog-loop-"));
+      expect(loopSlots.sort()).toEqual(["catalog-loop-content-calendar", "catalog-loop-content-studio", "catalog-loop-crm-ops", "catalog-loop-geo"]);
+      const infographics = (t: TreeNode[]) => find(t, (n) => n.el === "img" && cls(n).includes("infographic")).length;
+      expect(infographics(out)).toBe(infographics(input));
+      const geo = find(out, (n) => n.el === "article" && cls(n).includes("pcard") && JSON.stringify(n).includes(`/${l}/products/geo"`))[0];
+      const h3 = geo.c!.findIndex((c) => typeof c === "object" && "el" in c && c.el === "h3");
+      expect(geo.c![h3 + 1]).toEqual({ slot: "catalog-loop-geo" });
+    }
+  });
+
+  it("withHomeVisuals leaves every text node unchanged", () => {
+    for (const l of LOCALES) expect(text(withHomeVisuals(home(l)))).toBe(text(home(l)));
+  });
+
+  it("withHomeVisuals and withProductHeroVisual never mutate their input", () => {
+    for (const l of LOCALES) {
+      const h = home(l);
+      const hSnap = structuredClone(h);
+      withHomeVisuals(h);
+      expect(h).toEqual(hSnap);
+      const p = product("geo", l);
+      const pSnap = structuredClone(p);
+      withProductHeroVisual(p, "geo");
+      expect(p).toEqual(pSnap);
+    }
+  });
+
+  it("withProductHeroVisual adds a hero slot for geo and leaves ai-ops unchanged", () => {
+    for (const l of LOCALES) {
+      const geo = product("geo", l);
+      const out = withProductHeroVisual(geo, "geo");
+      expect(slots(out)).toEqual(["product-hero-visual"]);
+      const heroImgs = (t: TreeNode[]) => find([t[0]], (n) => n.el === "img" && cls(n).includes("infographic")).length;
+      expect(heroImgs(out)).toBe(0);
+      expect(heroImgs(geo)).toBe(1);
+      const top = out as TreeElementNode[];
+      expect(cls(top[0])).not.toContain("vl-reveal");
+      expect(cls(top[top.length - 1])).not.toContain("vl-reveal");
+      top.slice(1, -1).forEach((s) => expect(cls(s)).toContain("vl-reveal"));
+      expect(text(out)).toBe(text(geo));
+
+      const ops = product("ai-ops", l);
+      const opsOut = withProductHeroVisual(ops, "ai-ops");
+      expect(slots(opsOut)).toEqual([]);
+      expect(find([opsOut[0]], (n) => n.el === "img" && cls(n).includes("infographic"))).toHaveLength(1);
+    }
+  });
+
+  it("solutionScreen picks only a product the solution lists", () => {
+    expect(solutionScreen(["/products/ai-ops", "/products/crm-ops"])?.id).toBe("WA-CRM-01");
+    expect(solutionScreen(["/products/ai-ops"])).toBeUndefined();
   });
 });
