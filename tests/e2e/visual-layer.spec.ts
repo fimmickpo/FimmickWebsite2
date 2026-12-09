@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
 /**
@@ -377,5 +380,41 @@ test("solution pages draw their steps and show approved screens only for listed 
     sections.forEach((c, i) => expect(c.split(" ").includes("vl-reveal"), `${path} section ${i}`).toBe(i > 0 && i < sections.length - 1));
     await expect(main.getByText(/related case|相關個案|相关个案/i), path).toHaveCount(0);
     await expect(main.locator('a[href*="/cases/"]'), path).toHaveCount(0);
+  }
+});
+
+test("home solution cards show their approved product screen, byte for byte", async ({ page, request }) => {
+  for (const locale of ["en", "zh-hant", "zh-hans"]) {
+    await page.goto(`/${locale}`);
+    const shots = page.locator("section.solutions [data-screen-card]");
+    await expect(shots, locale).toHaveCount(3);
+    const cards = await shots.evaluateAll((figs) =>
+      figs.map((fig) => {
+        const img = fig.querySelector("img") as HTMLImageElement;
+        return {
+          src: img.getAttribute("src") ?? "",
+          loading: img.getAttribute("loading"),
+          w: Number(img.getAttribute("width")),
+          h: Number(img.getAttribute("height")),
+          caption: fig.querySelector("figcaption")?.textContent?.trim() ?? "",
+          inCard: Boolean(fig.closest("article.pcard")),
+          inLink: Boolean(fig.closest("a")),
+        };
+      }),
+    );
+    expect(new Set(cards.map((c) => c.src)).size, locale).toBe(3);
+    for (const c of cards) {
+      expect(c.loading, `${locale} ${c.src}`).toBe("lazy");
+      expect(c.w, c.src).toBeGreaterThan(0);
+      expect(c.h, c.src).toBeGreaterThan(0);
+      expect(c.caption.length, c.src).toBeGreaterThan(0);
+      expect(c.inCard, c.src).toBe(true);
+      expect(c.inLink, c.src).toBe(false);
+      const res = await request.get(c.src);
+      expect(res.ok(), c.src).toBe(true);
+      const served = createHash("sha256").update(await res.body()).digest("hex");
+      const onDisk = createHash("sha256").update(readFileSync(join(process.cwd(), "public", c.src))).digest("hex");
+      expect(served, `${locale} ${c.src}`).toBe(onDisk);
+    }
   }
 });

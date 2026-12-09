@@ -5,6 +5,8 @@
  */
 import { hasLoop } from "@/content/product-loops";
 import { firstScreen, type ProductScreen } from "@/lib/v52/demos/screens";
+import type { Locale } from "@/lib/i18n";
+import { solutionRelated } from "@/lib/v52/related-links";
 import type { TreeElementNode, TreeNode } from "@/lib/v52/pages/tree";
 
 /** Home job 01 is the AI-age brand (GEO), 02 on-brand creative production (Content Studio), 03 enquiry follow-up (AI CRM). */
@@ -30,7 +32,46 @@ const mapEl = (nodes: TreeNode[], fn: (n: TreeElementNode) => TreeNode): TreeNod
 const reveal = (tree: TreeNode[], skip: (n: TreeElementNode, i: number) => boolean): TreeNode[] =>
   tree.map((n, i) => (isTag(n, "section") && !skip(n, i) ? addCls(n, "vl-reveal") : n));
 
-export function withHomeVisuals(tree: TreeNode[]): TreeNode[] {
+/**
+ * For each home solution slug, in page order: the first screen of the first product (among the products the
+ * solution's own page lists, solutionRelated) that has screens and is not already pictured by an earlier
+ * solution. No solution-case link is invented; slugs with none are absent.
+ */
+export function homeSolutionScreens(slugs: readonly string[], locale: Locale): Map<string, ProductScreen> {
+  const out = new Map<string, ProductScreen>();
+  const pictured = new Set<string>();
+  for (const slug of slugs) {
+    const links = solutionRelated(slug, locale).find((g) => g.key === "products")?.links ?? [];
+    for (const link of links) {
+      const key = link.href.match(/\/products\/([^/?#]+)/)?.[1];
+      const screen = key && !pictured.has(key) ? firstScreen(key) : undefined;
+      if (!key || !screen) continue;
+      pictured.add(key);
+      out.set(slug, screen);
+      break;
+    }
+  }
+  return out;
+}
+
+/** The solution slugs of the home solutions grid, in page order (from each `a.card-title` href). */
+export function homeSolutionSlugs(tree: TreeNode[]): string[] {
+  const out: string[] = [];
+  const walk = (nodes: TreeNode[]) => {
+    for (const n of nodes) {
+      if (!isEl(n)) continue;
+      if (isTag(n, "a", "card-title")) {
+        const slug = n.href?.match(/^\/[^/]+\/solutions\/([^/?#]+)$/)?.[1];
+        if (slug) out.push(slug);
+      }
+      if (n.c) walk(n.c);
+    }
+  };
+  walk(tree.filter((n) => isTag(n, "section", "solutions")));
+  return out;
+}
+
+export function withHomeVisuals(tree: TreeNode[], solutionScreens: ReadonlySet<string> = new Set()): TreeNode[] {
   const out = mapEl(tree, (n) => {
     if (isTag(n, "ol", "loop-steps") || isTag(n, "ol", "hitl-flow")) return addCls(n, "vl-diagram");
     return n;
@@ -55,7 +96,18 @@ export function withHomeVisuals(tree: TreeNode[]): TreeNode[] {
     })[0];
   });
 
-  return reveal(withCatalog, (n) => hasCls(n, "hero") || hasCls(n, "final"));
+  const withSolutions = withCatalog.map((n) => {
+    if (!isTag(n, "section", "solutions")) return n;
+    return mapEl([n], (el) => {
+      if (!isTag(el, "article", "pcard") || !el.c) return el;
+      const h3 = el.c.find((c) => isTag(c, "h3"));
+      const link = isEl(h3) ? h3.c?.find((c) => isTag(c, "a", "card-title")) : undefined;
+      const slug = isEl(link) ? link.href?.match(/^\/[^/]+\/solutions\/([^/?#]+)$/)?.[1] : undefined;
+      return slug && solutionScreens.has(slug) ? { ...el, c: [...el.c, { slot: `solution-screen-${slug}` }] } : el;
+    })[0];
+  });
+
+  return reveal(withSolutions, (n) => hasCls(n, "hero") || hasCls(n, "final"));
 }
 
 export function withProductHeroVisual(tree: TreeNode[], slug: string): TreeNode[] {

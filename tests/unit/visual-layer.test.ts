@@ -4,13 +4,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ProductLoop } from "@/components/v52/media/ProductLoop";
 import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
-import { firstScreen, screenById } from "@/lib/v52/demos/screens";
+import { PRODUCT_SCREENS, firstScreen, screenById } from "@/lib/v52/demos/screens";
 import { toHans } from "@/lib/hans";
 import type { Locale } from "@/lib/i18n";
 import { homeDetail } from "@/lib/v52/pages/home";
 import { productDetail } from "@/lib/v52/pages/products";
+import { solutionRelated } from "@/lib/v52/related-links";
 import { isSlot, type TreeElementNode, type TreeNode } from "@/lib/v52/pages/tree";
-import { solutionScreen, withHomeVisuals, withProductHeroVisual, withSolutionVisuals } from "@/lib/v52/visual-layer";
+import { homeSolutionScreens, solutionScreen, withHomeVisuals, withProductHeroVisual, withSolutionVisuals } from "@/lib/v52/visual-layer";
 import { solutionDetail } from "@/lib/v52/pages/solutions";
 import solutionsData from "@/content/v52/pages/solutions.json";
 import { SolutionLanding } from "@/components/v52/pages/SolutionLanding";
@@ -261,6 +262,46 @@ describe("visual layer tree transforms", () => {
       const h3 = geo.c!.findIndex((c) => typeof c === "object" && "el" in c && c.el === "h3");
       expect(geo.c![h3 + 1]).toEqual({ slot: "catalog-loop-geo" });
     }
+  });
+
+  const SOLUTION_SLUGS = ["property", "management", "content-production", "customer-engagement", "market-intelligence", "website-operations"];
+  const homeSlugs = (nodes: TreeNode[]) => find(find(nodes, (n) => n.el === "section" && cls(n).includes("solutions")), (n) => n.el === "a" && cls(n).includes("card-title")).map((a) => (a as { href?: string }).href!.match(/\/solutions\/([^/?#]+)$/)![1]);
+
+  it("homeSolutionScreens gives each solution the first screen of its first unpictured product", () => {
+    for (const l of LOCALES) {
+      const picks = homeSolutionScreens(SOLUTION_SLUGS, l);
+      expect([...picks.keys()]).toEqual(["property", "content-production", "customer-engagement"]);
+      expect([...picks.values()].map((s) => s.id)).toEqual(["WA-GEO-01", "WA-STU-01", "WA-CRM-01"]);
+    }
+  });
+
+  it("homeSolutionScreens keeps its invariants in any order", () => {
+    for (const l of LOCALES) {
+      const picks = homeSolutionScreens([...SOLUTION_SLUGS].reverse(), l);
+      const ids = [...picks.values()].map((s) => s.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const [slug, screen] of picks) {
+        const products = (solutionRelated(slug, l).find((g) => g.key === "products")?.links ?? []).map((k) => k.href.split("/").pop()!);
+        expect(products.some((p) => PRODUCT_SCREENS[p]?.[0]?.screens[0]?.id === screen.id), `${slug} ${screen.id}`).toBe(true);
+      }
+    }
+  });
+
+  it("withHomeVisuals adds a solution-screen slot as the last child of exactly the chosen solution cards", () => {
+    for (const l of LOCALES) {
+      const picks = homeSolutionScreens(homeSlugs(home(l)), l);
+      const out = withHomeVisuals(home(l), new Set(picks.keys()));
+      expect(slots(out).filter((s) => s.startsWith("solution-screen-")).sort()).toEqual([...picks.keys()].map((k) => `solution-screen-${k}`).sort());
+      const section = find(out, (n) => n.el === "section" && cls(n).includes("solutions"));
+      const cards = find(section, (n) => n.el === "article" && cls(n).includes("pcard"));
+      const withSlot = cards.filter((c) => isSlot(c.c![c.c!.length - 1]) && (c.c![c.c!.length - 1] as { slot: string }).slot.startsWith("solution-screen-"));
+      expect(withSlot).toHaveLength(3);
+      expect(slots(section).filter((s) => s.startsWith("solution-screen-"))).toHaveLength(3);
+    }
+  });
+
+  it("withHomeVisuals adds no solution-screen slot without the set", () => {
+    for (const l of LOCALES) expect(slots(withHomeVisuals(home(l))).some((s) => s.startsWith("solution-screen-"))).toBe(false);
   });
 
   it("withHomeVisuals leaves every text node unchanged", () => {

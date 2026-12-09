@@ -256,6 +256,13 @@ ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
   margin-inline: 0;
   object-fit: contain;
 }
+/* A home solution card sits in a narrow grid column, so the still fills the column. A lazy image with
+   `width: auto` has no size until it loads (2 px wide), and the card then grows by ~170 px as it arrives
+   (craft 1.3 drift); a column-wide image reserves its height from its width/height attributes. */
+section.solutions .vl-feature.vl-feature--card img {
+  width: 100%;
+  max-height: none;
+}
 /* Left-aligned with the caption and the card's h3; the caption title sits a step below that h3. */
 .vl-feature.vl-feature--card figcaption { margin-top: 10px; }
 .vl-feature.vl-feature--card figcaption strong { font-size: 0.9375rem; }
