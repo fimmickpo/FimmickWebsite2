@@ -44,6 +44,36 @@ test("home renders its hero and sample card, with working navigation", async ({ 
   expect(problems).toEqual([]);
 });
 
+/**
+ * Phase 11: the English and Traditional home pages carry no site-Roboto preload (scripts/v52/home-font-hints.mjs),
+ * in the HTML or in the Flight data React replays at hydration. WebKit and Firefox used to fetch the font a second
+ * time from the re-inserted hint and warn that it was preloaded but not used.
+ */
+for (const route of ["/en", "/zh-hant"]) {
+  test(`${route} requests the site Roboto at most once and hydrates cleanly`, async ({ page }) => {
+    const problems = errors(page);
+    const fontRequests: string[] = [];
+    page.on("request", (request) => {
+      if (/roboto_latin_wght[^/]*\.woff2/.test(request.url())) fontRequests.push(request.url());
+    });
+    await page.goto(route);
+    // Interactive: the menu wired at hydration opens (the hamburger on narrow screens, a dropdown on wide ones).
+    const toggle = page.locator(".hamburger");
+    const opener = (await toggle.isVisible()) ? toggle : page.locator(".nav-item > button").first();
+    await expect(async () => {
+      await opener.click();
+      await expect(opener).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+    }).toPass();
+    await page.waitForLoadState("load");
+    // The hint React would insert at hydration is a <link rel=preload> in <head>; it must not be there.
+    await expect(page.locator('head link[rel="preload"][as="font"][href*="roboto_latin_wght"]')).toHaveCount(0);
+    // The re-inserted preload used to fetch the file again some 200 ms after navigation; give it that long.
+    await page.waitForTimeout(1000);
+    expect(fontRequests.length, fontRequests.join("\n")).toBeLessThanOrEqual(1);
+    expect(problems).toEqual([]);
+  });
+}
+
 test("platform lists its editorial rows", async ({ page }) => {
   await page.goto("/en/platform");
   await expect(page.locator("h1")).toBeVisible();

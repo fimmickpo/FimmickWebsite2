@@ -36,7 +36,7 @@ jobs:
         run: node scripts/v52/prove-cp1-gates.mjs --fixtures
 
       - name: Production build
-        run: npx next build && node scripts/v52/assert-unstamped-locale-nav.mjs && node scripts/v52/stamp-locale-hrefs.mjs && node scripts/v52/csp-meta.mjs && node scripts/v52/home-font-hints.mjs && node scripts/v52/mark-cp1-build.mjs --kind=production
+        run: npx next build && node scripts/v52/assert-unstamped-locale-nav.mjs && node scripts/v52/stamp-locale-hrefs.mjs && node scripts/v52/home-font-hints.mjs && node scripts/v52/csp-meta.mjs && node scripts/v52/mark-cp1-build.mjs --kind=production
         env:
           SITE_ENV: production
       - name: Production build is indexable
@@ -63,7 +63,7 @@ jobs:
           CP1B_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Review build (what previews serve)
-        run: npx next build && node scripts/v52/assert-unstamped-locale-nav.mjs && node scripts/v52/stamp-locale-hrefs.mjs && node scripts/v52/csp-meta.mjs && node scripts/v52/home-font-hints.mjs && node scripts/v52/mark-cp1-build.mjs --kind=review
+        run: npx next build && node scripts/v52/assert-unstamped-locale-nav.mjs && node scripts/v52/stamp-locale-hrefs.mjs && node scripts/v52/home-font-hints.mjs && node scripts/v52/csp-meta.mjs && node scripts/v52/mark-cp1-build.mjs --kind=review
       - name: Review build is not indexable
         run: node scripts/v52/assert-review-build.mjs
       - name: Review build locale nav, public notes, and expected routes
@@ -162,7 +162,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Review build (what previews serve)
-        run: npx next build && node scripts/v52/assert-unstamped-locale-nav.mjs && node scripts/v52/stamp-locale-hrefs.mjs && node scripts/v52/csp-meta.mjs && node scripts/v52/home-font-hints.mjs && node scripts/v52/mark-cp1-build.mjs --kind=review
+        run: npx next build && node scripts/v52/assert-unstamped-locale-nav.mjs && node scripts/v52/stamp-locale-hrefs.mjs && node scripts/v52/home-font-hints.mjs && node scripts/v52/csp-meta.mjs && node scripts/v52/mark-cp1-build.mjs --kind=review
       # As in `checks`: the main Ubuntu archive with short apt timeouts, so a mirror outage fails fast.
       - name: Use the main Ubuntu archive for browser OS packages
         run: |
