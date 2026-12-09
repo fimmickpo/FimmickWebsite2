@@ -56,3 +56,31 @@ export function playFailure(error: unknown, current: boolean): "ignore" | "sync"
   if (!current) return "ignore";
   return (error as { name?: string } | null)?.name === "AbortError" ? "sync" : "settle";
 }
+
+/** The loops' WebM type string; the MP4 is plain "video/mp4". */
+export const LOOP_WEBM_TYPE = 'video/webm; codecs="av01.0.04M.08"';
+export const LOOP_MP4_TYPE = "video/mp4";
+
+/** What a loop's WebM asks of the decoder (960x540 AV1 at about 120 kbps, 30 fps), for mediaCapabilities.decodingInfo. */
+export const LOOP_AV1_DECODING = {
+  type: "file",
+  video: { contentType: LOOP_WEBM_TYPE, width: 960, height: 540, bitrate: 120000, framerate: 30 },
+} as const;
+
+/**
+ * Which one source a loop gets. The WebM only when the browser says it decodes the AV1 clip and does so smoothly;
+ * otherwise (or with no answer: the API is missing or still pending) the MP4, which every engine plays.
+ * powerEfficient is ignored on purpose: Chromium and Firefox report false for it and play the WebM well.
+ */
+export function pickLoopSource(av1: { supported: boolean; smooth: boolean } | null): "webm" | "mp4" {
+  return av1 && av1.supported && av1.smooth ? "webm" : "mp4";
+}
+
+/**
+ * Whether a failed play should take the video's source off again (back to empty, so WebKit stops fetching).
+ * Only a refusal (NotAllowedError, e.g. iOS Low Power Mode) of a video that never reached "playing": a source
+ * that genuinely fails keeps it, so it is not stripped and fetched again on every later play.
+ */
+export function shouldEmptyAfterFailure(error: unknown, everPlayed: boolean): boolean {
+  return !everPlayed && (error as { name?: string } | null)?.name === "NotAllowedError";
+}

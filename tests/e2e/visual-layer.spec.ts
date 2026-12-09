@@ -19,6 +19,13 @@ async function scrollToLoop(page: Page, index = 0) {
 const isPaused = (page: Page, index = 0) =>
   page.locator("[data-loop] video").nth(index).evaluate((v) => (v as HTMLVideoElement).paused);
 
+const currentSrc = (page: Page, index = 0) =>
+  page.locator("[data-loop] video").nth(index).evaluate((v) => (v as HTMLVideoElement).currentSrc);
+
+// The one source LoopPlayer picks: the AV1 WebM where mediaCapabilities says it decodes smoothly (Chromium,
+// Firefox), else the MP4 (Playwright's WebKit has no navigator.mediaCapabilities, or no AV1 decoder).
+const expectedLoopFile = (browserName: string) => (browserName === "webkit" ? /\.mp4$/ : /\.webm$/);
+
 test("a loop below the fold loads only its poster until scrolled to", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (r) => {
@@ -31,8 +38,12 @@ test("a loop below the fold loads only its poster until scrolled to", async ({ p
 
   await scrollToLoop(page);
   await expect.poll(() => isPaused(page)).toBe(false);
-  // The request follows play() by a moment (WebKit on a phone: most of a second).
-  await expect.poll(() => requests.length).toBeGreaterThanOrEqual(1);
+  // The request follows play() by a moment (WebKit on a phone: most of a second). Playwright's Windows WebKit
+  // fetches an MP4 in its media player, outside the page's network events, so there the clip's metadata
+  // arriving (readyState >= HAVE_METADATA) is the evidence instead.
+  await expect
+    .poll(async () => requests.length > 0 || (await page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).readyState)) >= 1)
+    .toBe(true);
 });
 
 test.describe("loop sources", () => {
@@ -64,11 +75,56 @@ test.describe("loop sources", () => {
 
     await btn.click();
     await expect.poll(() => isPaused(page)).toBe(false);
-    await expect
-      .poll(() => page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).currentSrc))
-      .toMatch(/\.(webm|mp4)$/);
-    await expect(firstLoop(page).locator("video source")).toHaveCount(2);
+    await expect.poll(() => currentSrc(page)).toMatch(/\.(webm|mp4)$/);
+    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
   });
+
+  test("a played loop has one source, chosen by what the engine decodes, and abandons no request", async ({ page, browserName }) => {
+    const bad: string[] = [];
+    page.on("requestfailed", (r) => {
+      if (/-loop\./.test(r.url())) bad.push(`${r.url()} failed: ${r.failure()?.errorText}`);
+    });
+    page.on("response", (r) => {
+      if (/-loop\./.test(r.url()) && r.status() >= 400) bad.push(`${r.url()} ${r.status()}`);
+    });
+    await page.goto("/en");
+    await scrollToLoop(page);
+    await expect.poll(() => isPaused(page)).toBe(false);
+    await expect.poll(() => currentSrc(page)).toMatch(expectedLoopFile(browserName));
+    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
+    // Long enough for an engine to give up on a source and move to the next (what two sources did on WebKit).
+    await page.waitForTimeout(1500);
+    expect(bad).toEqual([]);
+    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
+  });
+
+  for (const [name, caps] of [
+    ["has no navigator.mediaCapabilities", "missing"],
+    ["has not answered yet", "pending"],
+  ] as const) {
+    test(`a browser that ${name} plays the MP4 and abandons no request`, async ({ page }) => {
+      await page.addInitScript((mode) => {
+        Object.defineProperty(Navigator.prototype, "mediaCapabilities", {
+          configurable: true,
+          get: () => (mode === "missing" ? undefined : { decodingInfo: () => new Promise(() => {}) }),
+        });
+      }, caps);
+      const bad: string[] = [];
+      page.on("requestfailed", (r) => {
+        if (/-loop\./.test(r.url())) bad.push(`${r.url()} failed: ${r.failure()?.errorText}`);
+      });
+      page.on("response", (r) => {
+        if (/-loop\./.test(r.url()) && r.status() >= 400) bad.push(`${r.url()} ${r.status()}`);
+      });
+      await page.goto("/en");
+      await scrollToLoop(page);
+      await expect.poll(() => isPaused(page)).toBe(false);
+      await expect.poll(() => currentSrc(page)).toMatch(/\.mp4$/);
+      await expect(firstLoop(page).locator("video source")).toHaveCount(1);
+      await page.waitForTimeout(1500);
+      expect(bad).toEqual([]);
+    });
+  }
 
   test("a second play does not duplicate sources", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -81,7 +137,7 @@ test.describe("loop sources", () => {
     await expect.poll(() => isPaused(page)).toBe(true);
     await btn.click();
     await expect.poll(() => isPaused(page)).toBe(false);
-    await expect(firstLoop(page).locator("video source")).toHaveCount(2);
+    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
   });
 });
 
@@ -125,15 +181,26 @@ test("a refused autoplay leaves no sources, and a later Play still plays", async
   await scrollToLoop(page);
   await expect.poll(() => page.evaluate(() => (window as unknown as { __playCalls: number }).__playCalls)).toBeGreaterThanOrEqual(1);
   const btn = firstLoop(page).locator(".vl-loop__btn");
+  // Settled: the refused play took its source off again, leaving the video empty (NETWORK_EMPTY) and paused.
+  await expect
+    .poll(() =>
+      page
+        .locator("[data-loop] video")
+        .first()
+        .evaluate((v) => ({ sources: v.querySelectorAll("source").length, network: (v as HTMLVideoElement).networkState, paused: (v as HTMLVideoElement).paused })),
+    )
+    .toEqual({ sources: 0, network: 0, paused: true });
   await expect(btn).toHaveText("Play");
-  await expect(firstLoop(page).locator("video source")).toHaveCount(0);
-  expect(await page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).networkState)).toBe(0); // NETWORK_EMPTY
 
-  // The visitor presses Play once playback is allowed: the sources go back on and the clip plays.
-  await page.evaluate(() => ((window as unknown as { __refuse: boolean }).__refuse = false));
+  // The visitor presses Play once playback is allowed: the source goes back on and the clip plays. Playback is
+  // allowed from the click itself (a capture listener runs before the player's), so an intersection update
+  // cannot autoplay the loop just before the click and turn that click into a Pause.
+  await page.evaluate(() =>
+    document.addEventListener("click", () => ((window as unknown as { __refuse: boolean }).__refuse = false), { capture: true, once: true }),
+  );
   await btn.click();
   await expect.poll(() => isPaused(page)).toBe(false);
-  await expect(firstLoop(page).locator("video source")).toHaveCount(2);
+  await expect(firstLoop(page).locator("video source")).toHaveCount(1);
   await expect(btn).toHaveText("Pause");
 });
 

@@ -1,21 +1,56 @@
 "use client";
 
 import { useEffect } from "react";
-import { chooseLoop, createPlayTokens, LOOP_IN_VIEW as IN_VIEW, playFailure } from "@/lib/v52/loop-choice";
+import {
+  chooseLoop,
+  createPlayTokens,
+  LOOP_AV1_DECODING,
+  LOOP_IN_VIEW as IN_VIEW,
+  LOOP_MP4_TYPE,
+  LOOP_WEBM_TYPE,
+  pickLoopSource,
+  playFailure,
+  shouldEmptyAfterFailure,
+} from "@/lib/v52/loop-choice";
+
+type Av1Answer = { supported: boolean; smooth: boolean };
+/** The browser's answer for the loops' AV1 WebM, asked once per page and kept for players mounted later. */
+let av1Answer: Av1Answer | null = null;
+let av1Query: Promise<Av1Answer | null> | null = null;
+
+/** Asks navigator.mediaCapabilities once; with no API (or a failed query) the answer stays null, i.e. MP4. */
+function queryAv1(): Promise<Av1Answer | null> {
+  if (av1Query) return av1Query;
+  const caps = typeof navigator !== "undefined" ? navigator.mediaCapabilities : undefined;
+  try {
+    av1Query =
+      caps && typeof caps.decodingInfo === "function"
+        ? caps.decodingInfo(LOOP_AV1_DECODING).then(
+            (r) => (av1Answer = { supported: r.supported, smooth: r.smooth }),
+            () => null,
+          )
+        : Promise.resolve(null);
+  } catch {
+    av1Query = Promise.resolve(null);
+  }
+  return av1Query;
+}
 
 /**
  * One per page. Finds every [data-loop] figure and plays the most visible one (at least half in view),
  * never overriding a visitor's pause or an explicit Play (which stands until Pause or the loop leaves view), never autoplaying under reduced motion, pausing everything while the
  * tab is hidden. The button always mirrors the video's real paused state. The videos ship with no <source>
- * (WebKit ignores preload="none" when sources are in the HTML); they are attached on a loop's first play, and
- * taken off again if that play is refused before the video ever played (WebKit would otherwise go on
- * downloading a clip nobody sees, e.g. under iOS Low Power Mode). The next play attaches them again.
+ * (WebKit ignores preload="none" when sources are in the HTML); one source is attached on a loop's first play:
+ * the AV1 WebM where mediaCapabilities says it decodes smoothly, else the MP4 (so no engine fetches a clip it
+ * then abandons). It is taken off again if that play is refused before the video ever played (WebKit would
+ * otherwise go on downloading a clip nobody sees, e.g. under iOS Low Power Mode). The next play attaches it again.
  */
 export function LoopPlayer() {
   useEffect(() => {
     const figures = Array.from(document.querySelectorAll<HTMLElement>("[data-loop]"));
     if (figures.length === 0) return;
 
+    void queryAv1();
     const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ratios = new Map<HTMLElement, number>();
     const cleanups: Array<() => void> = [];
@@ -47,32 +82,32 @@ export function LoopPlayer() {
     };
 
     /** After a refused or failed play: a video left unpaused (e.g. a failed source) is paused, so the button
-        goes back to Play. A video that never played is returned to empty (sources off, load()), so WebKit
-        stops fetching it; a later play re-attaches them. */
-    const settle = (fig: HTMLElement) => {
+        goes back to Play. A refused video that never played is returned to empty (source off, load()), so
+        WebKit stops fetching it; a later play re-attaches one. A source that genuinely failed stays, so it is
+        not fetched again on every later play. */
+    const settle = (fig: HTMLElement, error: unknown) => {
       const { video } = parts(fig);
       if (video && !video.paused) video.pause();
-      if (video && !played.has(video) && video.querySelector("source")) {
+      if (video && shouldEmptyAfterFailure(error, played.has(video)) && video.querySelector("source")) {
         video.querySelectorAll("source").forEach((s) => s.remove());
         video.load();
       }
       sync(fig);
     };
 
-    /** Adds the WebM then MP4 sources from the data attributes, once. No load(): that would abort a pending play. */
+    /** Adds the one chosen source (WebM or MP4, from the data attributes), once. No load(): that would abort a
+        pending play. With no answer yet from mediaCapabilities the MP4 is chosen; if a clip lacks the chosen
+        file, the other one is used. */
     const attachSources = (video: HTMLVideoElement) => {
       if (video.querySelector("source")) return;
       const { webm, mp4 } = video.dataset;
-      for (const [src, type] of [
-        [webm, 'video/webm; codecs="av01.0.04M.08"'],
-        [mp4, "video/mp4"],
-      ] as const) {
-        if (!src) continue;
-        const source = document.createElement("source");
-        source.src = src;
-        source.type = type;
-        video.appendChild(source);
-      }
+      const useWebm = webm ? pickLoopSource(av1Answer) === "webm" || !mp4 : false;
+      const src = useWebm ? webm : mp4;
+      if (!src) return;
+      const source = document.createElement("source");
+      source.src = src;
+      source.type = useWebm ? LOOP_WEBM_TYPE : LOOP_MP4_TYPE;
+      video.appendChild(source);
     };
 
     const play = (fig: HTMLElement) => {
@@ -87,11 +122,11 @@ export function LoopPlayer() {
             // A play that was since paused or replaced rejects with AbortError: it must not touch the newer state.
             const action = playFailure(e, tokens.isCurrent(fig, token));
             if (action === "sync") sync(fig);
-            else if (action === "settle") settle(fig);
+            else if (action === "settle") settle(fig, e);
           });
         }
-      } catch {
-        settle(fig);
+      } catch (e) {
+        settle(fig, e);
       }
     };
     const pause = (fig: HTMLElement) => {

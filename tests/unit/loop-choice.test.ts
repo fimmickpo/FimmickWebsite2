@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseLoop, createPlayTokens, playFailure } from "@/lib/v52/loop-choice";
+import { chooseLoop, createPlayTokens, pickLoopSource, playFailure, shouldEmptyAfterFailure } from "@/lib/v52/loop-choice";
 
 const figs = ["a", "b", "c"];
 const none = () => false;
@@ -52,5 +52,38 @@ describe("playFailure", () => {
     expect(playFailure({ name: "AbortError" }, true)).toBe("sync");
     expect(playFailure({ name: "NotAllowedError" }, true)).toBe("settle");
     expect(playFailure(null, true)).toBe("settle");
+  });
+});
+
+describe("pickLoopSource", () => {
+  it("picks the WebM only when AV1 decoding is supported and smooth", () => {
+    expect(pickLoopSource({ supported: true, smooth: true })).toBe("webm");
+  });
+  it("picks the MP4 when AV1 is unsupported or not smooth", () => {
+    expect(pickLoopSource({ supported: false, smooth: true })).toBe("mp4");
+    expect(pickLoopSource({ supported: true, smooth: false })).toBe("mp4");
+    expect(pickLoopSource({ supported: false, smooth: false })).toBe("mp4");
+  });
+  it("picks the MP4 when the API is missing or its answer is still pending", () => {
+    expect(pickLoopSource(null)).toBe("mp4");
+  });
+  it("ignores powerEfficient (Chromium and Firefox report false and play the WebM)", () => {
+    expect(pickLoopSource({ supported: true, smooth: true, powerEfficient: false } as { supported: boolean; smooth: boolean })).toBe("webm");
+  });
+});
+
+describe("shouldEmptyAfterFailure", () => {
+  it("empties a video whose play was refused before it ever played", () => {
+    expect(shouldEmptyAfterFailure(new DOMException("The request is not allowed.", "NotAllowedError"), false)).toBe(true);
+    expect(shouldEmptyAfterFailure({ name: "NotAllowedError" }, false)).toBe(true);
+  });
+  it("keeps the sources of a video that has played before", () => {
+    expect(shouldEmptyAfterFailure({ name: "NotAllowedError" }, true)).toBe(false);
+  });
+  it("keeps the source after any other failure, so a broken source is not re-fetched on each play", () => {
+    expect(shouldEmptyAfterFailure({ name: "NotSupportedError" }, false)).toBe(false);
+    expect(shouldEmptyAfterFailure(new Error("boom"), false)).toBe(false);
+    expect(shouldEmptyAfterFailure(null, false)).toBe(false);
+    expect(shouldEmptyAfterFailure(undefined, false)).toBe(false);
   });
 });
