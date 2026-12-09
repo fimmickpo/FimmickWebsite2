@@ -833,6 +833,33 @@ test.describe("sections that skip rendering until near the viewport", () => {
     });
   }
 
+  for (const path of ["/en/products/geo", "/zh-hant/products/geo"]) {
+    test(`${path}: a soft Back from a link in the page returns to the same section`, async ({ page }) => {
+      // An in-page link is an App Router navigation, so Back is a popstate in the same document: the navigation type stays
+      // the first load's, and the boot script's popstate listener (app/[locale]/layout.tsx) sets data-cv-off.
+      await page.setViewportSize({ width: 390, height: 844 });
+      const top = () => page.locator("#p-team h2").evaluate((el) => Math.round(el.getBoundingClientRect().top));
+      await page.goto(path, { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      await scrollThrough(page);
+      await page.locator("#p-team").evaluate((el) => { el.scrollIntoView({ behavior: "instant" }); window.scrollBy({ top: -120, behavior: "instant" }); });
+      await settle(page);
+      await page.waitForTimeout(300);
+      const before = await top();
+      await page.evaluate(() => { (window as unknown as { __sameDoc: boolean }).__sameDoc = true; });
+      // A script click, so Playwright does not scroll the link into view first.
+      await page.locator('main a[href$="/solutions/property"]').first().evaluate((a) => (a as HTMLAnchorElement).click());
+      await page.waitForURL(/\/solutions\/property$/);
+      await page.waitForTimeout(500);
+      await page.goBack();
+      await page.waitForURL(/\/products\/geo$/);
+      expect(await page.evaluate(() => (window as unknown as { __sameDoc?: boolean }).__sameDoc), "a soft navigation").toBe(true);
+      await expect(async () => expect(Math.abs((await top()) - before), "after Back").toBeLessThanOrEqual(24)).toPass({ timeout: 10_000 });
+      await page.waitForTimeout(500);
+      expect(Math.abs((await top()) - before), "after Back, settled").toBeLessThanOrEqual(24);
+    });
+  }
+
   test("Back and reload return to the same spot", async ({ page }) => {
     // Without the bfcache (Playwright's case, and many real ones) the browser restores the old scroll offset into a
     // freshly laid-out page; the layout's boot script marks those loads (data-cv-off) so every section has its real height.

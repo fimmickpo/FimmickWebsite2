@@ -59,9 +59,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * Runs before paint: marks JS availability so reveal styles never hide content without JS. A reload or a
  * Back/Forward load (not from the bfcache) also gets data-cv-off: the browser restores the old scroll offset,
  * which only lands on the same spot if every section above it has its real height, so the sections that
- * otherwise skip rendering until near the viewport (v52-pages.css, v52-chrome.css) render at once.
+ * otherwise skip rendering until near the viewport (v52-pages.css, v52-chrome.css) render at once. A soft
+ * Back/Forward (an App Router popstate: the navigation type stays the first load's) sets it too, from then on
+ * for this document. This listener is added before the router's, so it runs first and the restored page is
+ * laid out at full height before its scroll position is restored.
  */
-const bootScript = `document.documentElement.classList.add('js');try{var n=performance.getEntriesByType('navigation')[0];if(n&&(n.type==='reload'||n.type==='back_forward'))document.documentElement.setAttribute('data-cv-off','')}catch(e){}`;
+const bootScript = `document.documentElement.classList.add('js');try{var n=performance.getEntriesByType('navigation')[0];if(n&&(n.type==='reload'||n.type==='back_forward'))document.documentElement.setAttribute('data-cv-off','')}catch(e){}addEventListener('popstate',function(){document.documentElement.setAttribute('data-cv-off','')});`;
 
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;

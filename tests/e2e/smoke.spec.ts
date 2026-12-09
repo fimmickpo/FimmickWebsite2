@@ -50,7 +50,7 @@ test("home renders its hero and sample card, with working navigation", async ({ 
  * time from the re-inserted hint and warn that it was preloaded but not used.
  */
 for (const route of ["/en", "/zh-hant"]) {
-  test(`${route} requests the site Roboto at most once and hydrates cleanly`, async ({ page }) => {
+  test(`${route} requests the site Roboto exactly once and hydrates cleanly`, async ({ page }) => {
     const problems = errors(page);
     const fontRequests: string[] = [];
     page.on("request", (request) => {
@@ -69,7 +69,7 @@ for (const route of ["/en", "/zh-hant"]) {
     await expect(page.locator('head link[rel="preload"][as="font"][href*="roboto_latin_wght"]')).toHaveCount(0);
     // The re-inserted preload used to fetch the file again some 200 ms after navigation; give it that long.
     await page.waitForTimeout(1000);
-    expect(fontRequests.length, fontRequests.join("\n")).toBeLessThanOrEqual(1);
+    expect(fontRequests.length, fontRequests.join("\n")).toBe(1);
     expect(problems).toEqual([]);
   });
 }
