@@ -23,7 +23,8 @@ test.describe("contact booking form without JavaScript", () => {
     }
   });
 
-  test("a sent request comes back to #book-sent, and the message does not confirm a meeting", async ({ page }) => {
+  test("a sent request comes back to #book-sent, and the message does not confirm a meeting", async ({ page, browserName }) => {
+    test.skip(browserName === "webkit", "Playwright cannot fulfil a 303 in WebKit");
     await page.route("**/api/contact", (route) => route.fulfill({ status: 303, headers: { location: "/en/contact#book-sent" } }));
     await page.goto("/en/contact");
     await page.fill("#book-name", "Test Person");

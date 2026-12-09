@@ -323,4 +323,9 @@
     margin: 0;
     font-size: var(--fs-small);
   }
+
+  /* The approved screen (lib/v52/visual-layer.ts, last child) spans both columns, not the emblem's 3.5rem. */
+  .screen :global(.solutions .pcard > .vl-feature--card) {
+    grid-column: 1 / -1;
+  }
 }

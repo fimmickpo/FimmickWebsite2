@@ -17,6 +17,7 @@ import { ProductDetail } from "@/components/v52/pages/ProductDetail";
 import { THUMB_PRODUCTS, ProductThumb } from "@/components/v52/demos/ProductDemo";
 import { photoSlots } from "@/components/v52/media/SlotPhoto";
 import { ProofSection } from "@/components/v52/proof/ProofSection";
+import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
 import { ContentTree } from "@/components/v52/pages/ContentTree";
 import { linkCaseCards, tagCaseCards } from "@/lib/v52/pages/cases-hub";
 import { ScanLeadForm } from "@/components/v52/forms/ScanLeadForm";
@@ -26,7 +27,7 @@ import { SECTION_INDEX_PAGES, SECTION_INDEX_SLOT, withSectionIndex } from "@/lib
 import { solutionRelated } from "@/lib/v52/related-links";
 import { RelatedLinks } from "@/components/v52/pages/RelatedLinks";
 import type { TreeNode as Node } from "@/lib/v52/pages/tree";
-import { HOME_JOB_LOOPS, withHomeVisuals, withSolutionVisuals } from "@/lib/v52/visual-layer";
+import { HOME_JOB_LOOPS, homeSolutionScreens, homeSolutionSlugs, withHomeVisuals, withSolutionVisuals } from "@/lib/v52/visual-layer";
 import { PRODUCT_LOOPS } from "@/content/product-loops";
 import type { ProductVideoKey } from "@/content/product-videos";
 import { CATALOG_LOOP_SIZES, ProductLoop } from "@/components/v52/media/ProductLoop";
@@ -86,9 +87,13 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
       ...Object.fromEntries(HOME_JOB_LOOPS.map((key, i) => [`job-visual-${i + 1}`, <ProductLoop key={key} id={key} locale={locale} />])),
       ...Object.fromEntries(LOOP_KEYS.map((key) => [`catalog-loop-${key}`, <ProductLoop key={key} id={key} locale={locale} sizes={CATALOG_LOOP_SIZES} />])),
     };
+    // Each solution card shows the first screen of the first product its own solution page lists that no
+    // earlier card already pictures (homeSolutionScreens): lazy, never the LCP.
+    const solutionScreens = homeSolutionScreens(homeSolutionSlugs(home), locale);
+    const screens = Object.fromEntries([...solutionScreens].map(([slug, screen]) => [`solution-screen-${slug}`, <ScreenFeature key={slug} screen={screen} locale={locale} className="vl-feature--card" />]));
     return (
       <div className={styles.screen}>
-        <ContentTree content={withHomeVisuals(home)} locale={locale} slots={{ proof: <ProofSection locale={locale} />, ...loops }} />
+        <ContentTree content={withHomeVisuals(home, new Set(solutionScreens.keys()))} locale={locale} slots={{ proof: <ProofSection locale={locale} />, ...loops, ...screens }} />
         <LoopPlayer />
       </div>
     );

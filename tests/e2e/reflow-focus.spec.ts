@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { tabKey } from "./helpers/keys";
 
 /**
  * Audit phase 9: two WCAG checks axe does not make.
@@ -35,12 +36,14 @@ const focusSignature = () => {
 const frames = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
 
 for (const path of ["/en", "/zh-hant/products", "/en/services/seo-aeo", "/en/cases", "/en/contact"]) {
-  test(`${path}: every element Tab reaches shows focus`, async ({ page }) => {
+  test(`${path}: every element Tab reaches shows focus`, async ({ page, browserName }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path, { waitUntil: "load" });
     const invisible: string[] = [];
+    let checked = 0;
     for (let i = 0; i < 40; i++) {
-      await page.keyboard.press("Tab");
+      // Playwright's WebKit Tab reaches buttons and summaries only, so it presses Alt+Tab (helpers/keys.ts).
+      await page.keyboard.press(tabKey(browserName));
       await page.evaluate(frames);
       if (await page.evaluate(() => document.activeElement === document.body)) continue;
       const focused = await page.evaluate(focusSignature);
@@ -66,8 +69,11 @@ for (const path of ["/en", "/zh-hant/products", "/en/services/seo-aeo", "/en/cas
         el.removeAttribute("data-focus-probe");
         el.focus();
       });
+      checked++;
       if (focused === unfocused) invisible.push(name);
     }
+    // A run that never left <body> checked nothing.
+    expect(checked).toBeGreaterThan(0);
     expect(invisible).toEqual([]);
   });
 }

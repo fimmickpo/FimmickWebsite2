@@ -4,13 +4,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ProductLoop } from "@/components/v52/media/ProductLoop";
 import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
-import { firstScreen, screenById } from "@/lib/v52/demos/screens";
+import { PRODUCT_SCREENS, firstScreen, screenById } from "@/lib/v52/demos/screens";
 import { toHans } from "@/lib/hans";
 import type { Locale } from "@/lib/i18n";
 import { homeDetail } from "@/lib/v52/pages/home";
 import { productDetail } from "@/lib/v52/pages/products";
+import { solutionRelated } from "@/lib/v52/related-links";
 import { isSlot, type TreeElementNode, type TreeNode } from "@/lib/v52/pages/tree";
-import { solutionScreen, withHomeVisuals, withProductHeroVisual, withSolutionVisuals } from "@/lib/v52/visual-layer";
+import { homeSolutionScreens, solutionScreen, withHomeVisuals, withProductHeroVisual, withSolutionVisuals } from "@/lib/v52/visual-layer";
 import { solutionDetail } from "@/lib/v52/pages/solutions";
 import solutionsData from "@/content/v52/pages/solutions.json";
 import { SolutionLanding } from "@/components/v52/pages/SolutionLanding";
@@ -70,6 +71,23 @@ describe("visual-layer.css", () => {
     for (const b of withTimeline) expect(guarded(b), b.prelude).toBe(true);
   });
 
+  it("a screen card inside a .vl-reveal section does not rise on its own (one 12px rise only)", () => {
+    const pending = ".js .vl-feature[data-screen-card]:not([data-priority]):not([data-in])";
+    const inReveal = ".js .vl-reveal .vl-feature[data-screen-card]:not([data-priority]):not([data-in])";
+    const own = blocks.find((b) => b.prelude === pending);
+    const rule = blocks.find((b) => b.prelude === inReveal);
+    expect(own).toBeDefined();
+    expect(rule).toBeDefined();
+    expect(guarded(rule!)).toBe(true);
+    expect(direct(rule!)).toMatch(/transform\s*:\s*none/);
+    expect(direct(rule!)).not.toMatch(/opacity\s*:/);
+    // The card keeps its own opacity-0 pending state (and so its 400 ms opacity entry).
+    expect(direct(own!)).toMatch(/opacity\s*:\s*0/);
+    // Same condition wrappers as the rule it overrides, and later in the sheet.
+    expect(rule!.ancestors).toEqual(own!.ancestors);
+    expect(blocks.indexOf(rule!)).toBeGreaterThan(blocks.indexOf(own!));
+  });
+
   it("reveal keyframes rise 12px, transform only (text never fades)", () => {
     const reveal = blocks.find((b) => /^@keyframes vl-reveal$/.test(b.prelude));
     expect(reveal).toBeDefined();
@@ -110,11 +128,10 @@ describe("ProductLoop", () => {
     for (const attr of ["muted", "playsinline", "loop", 'preload="none"', 'aria-hidden="true"']) expect(video.toLowerCase()).toContain(attr); // HTML attribute names are case-insensitive (React emits playsInline)
     // The <img class="vl-loop__poster"> overlay is the poster; a video poster attribute would fetch it twice.
     expect(video).not.toContain("poster=");
-    expect(en.match(/<source /g)).toHaveLength(2);
-    expect(en.indexOf("video/webm")).toBeGreaterThan(-1);
-    expect(en.indexOf("video/webm")).toBeLessThan(en.indexOf("video/mp4"));
-    // The WebM is AV1: the codecs parameter lets a browser without an AV1 decoder skip it before downloading.
-    expect(en).toContain("video/webm; codecs=&quot;av01.0.04M.08&quot;");
+    // No <source> in the HTML (WebKit fetches them despite preload="none"); LoopPlayer attaches them on first play.
+    expect(en).not.toContain("<source");
+    expect(video).toMatch(/data-webm="[^"]*\.webm"/);
+    expect(video).toMatch(/data-mp4="[^"]*\.mp4"/);
     // True poster widths (the large poster is 1280 px, not the video's 960), and a narrow-slot sizes override.
     expect(en).toMatch(/srcSet="[^"]*-poster-640\.webp 640w, [^"]*-poster\.webp 1280w"/i);
     expect(renderToStaticMarkup(ProductLoop({ id: "geo", locale: "en", sizes: "(min-width: 1024px) 33vw, 100vw" }) ?? null)).toContain('sizes="(min-width: 1024px) 33vw, 100vw"');
@@ -153,7 +170,11 @@ describe("ScreenFeature", () => {
     const img = html.match(/<img[^>]*>/)?.[0] ?? "";
     expect(img).toContain(`src="${screen.src}"`);
     expect(img).toContain('loading="lazy"');
-    expect(img).not.toMatch(/srcset|style=/i);
+    expect(img).not.toMatch(/srcset/i);
+    expect(img).toContain(`width="${screen.width}"`);
+    expect(img).toContain(`height="${screen.height}"`);
+    // The only inline style is the still's own aspect ratio (a CSS variable that sizes the box, never the image).
+    expect(img.match(/style="([^"]*)"/)?.[1]).toBe(`--ar:${screen.width / screen.height}`);
     expect(html).toMatch(/<figcaption[^>]*>[\s\S]*Approving a suggestion does not mean it has been carried out on an external channel\./);
     expect(renderToStaticMarkup(ScreenFeature({ screen, locale: "en", priority: true }))).toMatch(/fetchPriority="high"|fetchpriority="high"/i);
     expect(renderToStaticMarkup(ScreenFeature({ screen, locale: "zh-hans" }))).toContain(toHans(screen.title["zh-hant"]));
@@ -243,6 +264,51 @@ describe("visual layer tree transforms", () => {
       const h3 = geo.c!.findIndex((c) => typeof c === "object" && "el" in c && c.el === "h3");
       expect(geo.c![h3 + 1]).toEqual({ slot: "catalog-loop-geo" });
     }
+  });
+
+  const SOLUTION_SLUGS = ["property", "management", "content-production", "customer-engagement", "market-intelligence", "website-operations"];
+  const homeSlugs = (nodes: TreeNode[]) => find(find(nodes, (n) => n.el === "section" && cls(n).includes("solutions")), (n) => n.el === "a" && cls(n).includes("card-title")).map((a) => (a as { href?: string }).href!.match(/\/solutions\/([^/?#]+)$/)![1]);
+
+  it("homeSolutionScreens gives each solution the first screen of its first unpictured product", () => {
+    for (const l of LOCALES) {
+      const picks = homeSolutionScreens(SOLUTION_SLUGS, l);
+      expect([...picks.keys()]).toEqual(["property", "content-production", "customer-engagement"]);
+      expect([...picks.values()].map((s) => s.id)).toEqual(["WA-GEO-01", "WA-STU-01", "WA-CRM-01"]);
+    }
+  });
+
+  it("homeSolutionScreens keeps its invariants in any order", () => {
+    for (const l of LOCALES) {
+      const picks = homeSolutionScreens([...SOLUTION_SLUGS].reverse(), l);
+      const ids = [...picks.values()].map((s) => s.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const [slug, screen] of picks) {
+        const products = (solutionRelated(slug, l).find((g) => g.key === "products")?.links ?? []).map((k) => k.href.split("/").pop()!);
+        expect(products.some((p) => PRODUCT_SCREENS[p]?.[0]?.screens[0]?.id === screen.id), `${slug} ${screen.id}`).toBe(true);
+      }
+    }
+  });
+
+  it("withHomeVisuals adds a solution-screen slot as the last child of exactly the chosen solution cards", () => {
+    for (const l of LOCALES) {
+      const picks = homeSolutionScreens(homeSlugs(home(l)), l);
+      const out = withHomeVisuals(home(l), new Set(picks.keys()));
+      expect(slots(out).filter((s) => s.startsWith("solution-screen-")).sort()).toEqual([...picks.keys()].map((k) => `solution-screen-${k}`).sort());
+      const section = find(out, (n) => n.el === "section" && cls(n).includes("solutions"));
+      const cards = find(section, (n) => n.el === "article" && cls(n).includes("pcard"));
+      const withSlot = cards.filter((c) => isSlot(c.c![c.c!.length - 1]) && (c.c![c.c!.length - 1] as { slot: string }).slot.startsWith("solution-screen-"));
+      expect(withSlot).toHaveLength(3);
+      // Each slot names the card it sits in: its own h3 > a.card-title slug.
+      for (const card of withSlot) {
+        const own = homeSlugs([{ el: "section", cls: "solutions", c: [card] } as TreeNode])[0];
+        expect((card.c![card.c!.length - 1] as { slot: string }).slot, own).toBe(`solution-screen-${own}`);
+      }
+      expect(slots(section).filter((s) => s.startsWith("solution-screen-"))).toHaveLength(3);
+    }
+  });
+
+  it("withHomeVisuals adds no solution-screen slot without the set", () => {
+    for (const l of LOCALES) expect(slots(withHomeVisuals(home(l))).some((s) => s.startsWith("solution-screen-"))).toBe(false);
   });
 
   it("withHomeVisuals leaves every text node unchanged", () => {

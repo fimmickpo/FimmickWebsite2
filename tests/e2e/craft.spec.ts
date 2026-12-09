@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { shiftTabKey, tabKey } from "./helpers/keys";
 
 /**
  * Award pass 2, Phase 1: craft breaks a juror hits without looking for them.
@@ -146,6 +147,10 @@ test.describe("1.3 lazily rendered bands keep a stable document height", () => {
     // 160px still fails a real lazy-band jump. The other 150px budgets stay.
     ["/en", 390, 844, 400], ["/zh-hant", 390, 844, 400], ["/en", 1440, 900, 160], ["/zh-hant", 1440, 900, 150],
     ["/en/platform", 390, 844, 0], ["/en/platform", 1440, 900, 0], ["/en/services", 390, 844, 0], ["/en/services", 1440, 900, 0],
+    // The lazy product screen in a solution card reserves its box (--ar, visual-layer.css): measured 0px in
+    // Chromium, Firefox, WebKit and iPhone 14 at both widths; with the old `width: auto` rule the card grew
+    // by 210px at 390px as the still arrived. 24px leaves room for engine rounding, not for that jump.
+    ["/en/solutions/content-production", 390, 844, 24], ["/en/solutions/content-production", 1440, 900, 24],
   ] as const) {
     test(`${path} at ${width}px drifts at most ${budget}px on the first scroll`, async ({ page }) => {
       await page.setViewportSize({ width, height });
@@ -166,7 +171,7 @@ test.describe("1.4 focus and contrast", () => {
     expect(top).toBeLessThan(80);
   });
 
-  test("keyboard focus stays visible in forced-colours mode", async ({ page }) => {
+  test("keyboard focus stays visible in forced-colours mode", async ({ page, browserName }) => {
     await page.emulateMedia({ forcedColors: "active" });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en/contact");
@@ -176,8 +181,14 @@ test.describe("1.4 focus and contrast", () => {
     const clip = { x: box.x - 8, y: box.y - 8, width: box.width + 16, height: box.height + 16 };
     const idle = await page.screenshot({ clip });
     await button.focus();
-    await page.keyboard.press("Shift+Tab");
-    await page.keyboard.press("Tab");
+    if (browserName === "webkit") {
+      // Playwright's WebKit does not tab to links even with Option held; a key press after focus() is
+      // enough to make :focus-visible match, which is what the ring needs.
+      await page.keyboard.press("Shift");
+    } else {
+      await page.keyboard.press(shiftTabKey(browserName));
+      await page.keyboard.press(tabKey(browserName));
+    }
     await expect(button).toBeFocused();
     const focused = await page.screenshot({ clip });
     expect(Buffer.compare(idle, focused)).not.toBe(0);
@@ -295,7 +306,8 @@ test.describe("1.6 small visible breaks", () => {
     });
   }
 
-  test("the explainer falls back to WebM when the MP4 source fails", async ({ page }) => {
+  test("the explainer falls back to WebM when the MP4 source fails", async ({ page, browserName }) => {
+    test.skip(browserName === "webkit", "WebKit keeps a cancelled <source> as currentSrc instead of advancing; Safari plays the MP4, so this fallback is a non-WebKit path");
     // Playwright's Chromium now decodes H.264, so a browser without it is simulated by failing the
     // MP4 request: the <source> error is what such a browser produces.
     await page.route(/\.mp4$/, (route) => route.abort());

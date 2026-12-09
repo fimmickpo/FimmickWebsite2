@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
 /**
@@ -8,8 +11,9 @@ const LOOP_FILES = /\/media\/product-loops\/.*\.(webm|mp4)/;
 
 const firstLoop = (page: Page) => page.locator("[data-loop]").first();
 
+// Instant, not the page's smooth scroll: Firefox keeps animating after the call, so a later click lands on a moving target.
 async function scrollToLoop(page: Page, index = 0) {
-  await page.locator("[data-loop]").nth(index).evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await page.locator("[data-loop]").nth(index).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
 }
 
 const isPaused = (page: Page, index = 0) =>
@@ -27,7 +31,58 @@ test("a loop below the fold loads only its poster until scrolled to", async ({ p
 
   await scrollToLoop(page);
   await expect.poll(() => isPaused(page)).toBe(false);
-  expect(requests.length).toBeGreaterThanOrEqual(1);
+  // The request follows play() by a moment (WebKit on a phone: most of a second).
+  await expect.poll(() => requests.length).toBeGreaterThanOrEqual(1);
+});
+
+test.describe("loop sources", () => {
+  test("server HTML ships no loop sources", async ({ request }) => {
+    const html = await (await request.get("/en")).text();
+    const tags = html.match(/<video class="vl-loop__video"[^>]*>.{0,10}/g) ?? [];
+    expect(tags.length).toBeGreaterThan(0);
+    for (const tag of tags) {
+      expect(tag).toContain("data-webm=");
+      expect(tag).toContain("data-mp4=");
+      expect(tag).toMatch(/>\s*<\/video>/);
+    }
+    expect(html).not.toMatch(/<video[^>]*vl-loop__video[^>]*>\s*<source/);
+  });
+
+  test("reduced motion fetches no loop video until Play", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const requests: string[] = [];
+    page.on("request", (r) => {
+      if (LOOP_FILES.test(r.url())) requests.push(r.url());
+    });
+    await page.goto("/en");
+    await expect(firstLoop(page)).toBeAttached();
+    await scrollToLoop(page);
+    await page.waitForTimeout(1500);
+    expect(requests).toHaveLength(0);
+    const btn = firstLoop(page).locator(".vl-loop__btn");
+    await expect(btn).toHaveText("Play");
+
+    await btn.click();
+    await expect.poll(() => isPaused(page)).toBe(false);
+    await expect
+      .poll(() => page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).currentSrc))
+      .toMatch(/\.(webm|mp4)$/);
+    await expect(firstLoop(page).locator("video source")).toHaveCount(2);
+  });
+
+  test("a second play does not duplicate sources", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/en");
+    await scrollToLoop(page);
+    const btn = firstLoop(page).locator(".vl-loop__btn");
+    await btn.click();
+    await expect.poll(() => isPaused(page)).toBe(false);
+    await btn.click();
+    await expect.poll(() => isPaused(page)).toBe(true);
+    await btn.click();
+    await expect.poll(() => isPaused(page)).toBe(false);
+    await expect(firstLoop(page).locator("video source")).toHaveCount(2);
+  });
 });
 
 test("a refused play leaves the poster and a Play button", async ({ page }) => {
@@ -53,15 +108,51 @@ test("a refused play leaves the poster and a Play button", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("a paused loop stays paused after scrolling away and back", async ({ page }) => {
+// iOS Low Power Mode refuses autoplay with NotAllowedError. WebKit starts fetching a clip as soon as it has
+// sources, so a refused first play must leave the video source-less again (LoopPlayer's settle).
+test("a refused autoplay leaves no sources, and a later Play still plays", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __refuse: boolean; __playCalls: number };
+    w.__refuse = true;
+    w.__playCalls = 0;
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      w.__playCalls++;
+      return w.__refuse ? Promise.reject(new DOMException("The request is not allowed.", "NotAllowedError")) : play.call(this);
+    };
+  });
+  await page.goto("/en");
+  await scrollToLoop(page);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __playCalls: number }).__playCalls)).toBeGreaterThanOrEqual(1);
+  const btn = firstLoop(page).locator(".vl-loop__btn");
+  await expect(btn).toHaveText("Play");
+  await expect(firstLoop(page).locator("video source")).toHaveCount(0);
+  expect(await page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).networkState)).toBe(0); // NETWORK_EMPTY
+
+  // The visitor presses Play once playback is allowed: the sources go back on and the clip plays.
+  await page.evaluate(() => ((window as unknown as { __refuse: boolean }).__refuse = false));
+  await btn.click();
+  await expect.poll(() => isPaused(page)).toBe(false);
+  await expect(firstLoop(page).locator("video source")).toHaveCount(2);
+  await expect(btn).toHaveText("Pause");
+});
+
+test("a paused loop stays paused after scrolling away and back", async ({ page, browserName }) => {
   await page.goto("/en");
   await scrollToLoop(page);
   await expect.poll(() => isPaused(page)).toBe(false);
+  // Firefox: pause a loop that is really playing (frames advancing), not one whose play() is still pending,
+  // or its smooth-scroll intersection updates race the click. Not on WebKit: Playwright's Linux WebKit (CI)
+  // ships without the decoders for these clips, so frames never advance there, and pausing a pending play
+  // is what a visitor on a slow connection does anyway.
+  if (browserName === "firefox") {
+    await expect.poll(() => page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
+  }
 
   await firstLoop(page).locator(".vl-loop__btn").click();
   await expect.poll(() => isPaused(page)).toBe(true);
 
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.waitForTimeout(500);
   await scrollToLoop(page);
   await page.waitForTimeout(800);
@@ -207,6 +298,7 @@ test("home sections never fade: every reveal section is fully opaque at rest, en
     for (const i of atRest) expect(await opacity(i), `${vp.width} at rest #${i}`).toBe("1");
 
     let moving = 0;
+    const scrollTimeline = await page.evaluate(() => CSS.supports("animation-timeline: view()"));
     for (let i = 0; i < n; i++) {
       // Entering: the section's top 40 px into the viewport, mid-way through the reveal's range.
       await sections.nth(i).evaluate((el) => {
@@ -223,8 +315,15 @@ test("home sections never fade: every reveal section is fully opaque at rest, en
       await page.waitForTimeout(100);
       expect(await opacity(i), `${vp.width} in view #${i}`).toBe("1");
     }
-    // Control: the reveal is running in this browser, so the opacity checks above saw it mid-motion.
-    expect(moving, `${vp.width} sections mid-rise`).toBeGreaterThan(0);
+    if (scrollTimeline) {
+      // Control: the reveal is running in this browser, so the opacity checks above saw it mid-motion.
+      expect(moving, `${vp.width} sections mid-rise`).toBeGreaterThan(0);
+    } else {
+      // No scroll-linked animation here (Firefox): the fallback is no animation at all (opacity is
+      // checked as 1 above).
+      const names = await sections.evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName));
+      for (const name of names) expect(name, `${vp.width} fallback`).toBe("none");
+    }
   }
 });
 
@@ -314,5 +413,74 @@ test("solution pages draw their steps and show approved screens only for listed 
     sections.forEach((c, i) => expect(c.split(" ").includes("vl-reveal"), `${path} section ${i}`).toBe(i > 0 && i < sections.length - 1));
     await expect(main.getByText(/related case|相關個案|相关个案/i), path).toHaveCount(0);
     await expect(main.locator('a[href*="/cases/"]'), path).toHaveCount(0);
+  }
+});
+
+test("home solution cards show their approved product screen, byte for byte", async ({ page, request }) => {
+  for (const locale of ["en", "zh-hant", "zh-hans"]) {
+    await page.goto(`/${locale}`);
+    const shots = page.locator("section.solutions [data-screen-card]");
+    await expect(shots, locale).toHaveCount(3);
+    const cards = await shots.evaluateAll((figs) =>
+      figs.map((fig) => {
+        const img = fig.querySelector("img") as HTMLImageElement;
+        return {
+          src: img.getAttribute("src") ?? "",
+          loading: img.getAttribute("loading"),
+          w: Number(img.getAttribute("width")),
+          h: Number(img.getAttribute("height")),
+          caption: fig.querySelector("figcaption")?.textContent?.trim() ?? "",
+          inCard: Boolean(fig.closest("article.pcard")),
+          inLink: Boolean(fig.closest("a")),
+        };
+      }),
+    );
+    expect(new Set(cards.map((c) => c.src)).size, locale).toBe(3);
+    for (const c of cards) {
+      expect(c.loading, `${locale} ${c.src}`).toBe("lazy");
+      expect(c.w, c.src).toBeGreaterThan(0);
+      expect(c.h, c.src).toBeGreaterThan(0);
+      expect(c.caption.length, c.src).toBeGreaterThan(0);
+      expect(c.inCard, c.src).toBe(true);
+      expect(c.inLink, c.src).toBe(false);
+      const res = await request.get(c.src);
+      expect(res.ok(), c.src).toBe(true);
+      const served = createHash("sha256").update(await res.body()).digest("hex");
+      const onDisk = createHash("sha256").update(readFileSync(join(process.cwd(), "public", c.src))).digest("hex");
+      expect(served, `${locale} ${c.src}`).toBe(onDisk);
+    }
+  }
+});
+
+test("screen cards reserve the still's box before it loads, whole, at most 320 px tall and card-wide", async ({ page }) => {
+  for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(vp);
+    for (const path of ["/en", "/en/solutions/content-production"]) {
+      // Read at load, before scrolling: the lazy stills below the fold have not arrived yet.
+      await page.goto(path, { waitUntil: "load" });
+      const boxes = await page.locator(".vl-feature--card").evaluateAll((figs) =>
+        figs.map((fig) => {
+          const img = fig.querySelector("img") as HTMLImageElement;
+          const card = fig.parentElement as HTMLElement; // the card: article.pcard (home) or article.card (solution pages)
+          const cs = getComputedStyle(card);
+          const r = img.getBoundingClientRect();
+          return {
+            src: img.getAttribute("src"),
+            ar: Number(img.getAttribute("width")) / Number(img.getAttribute("height")),
+            w: r.width,
+            h: r.height,
+            fig: fig.getBoundingClientRect().width,
+            content: card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+          };
+        }),
+      );
+      expect(boxes.length, path).toBeGreaterThan(0);
+      for (const b of boxes) {
+        const at = `${path} ${vp.width} ${b.src}`;
+        expect(b.fig, at).toBeGreaterThanOrEqual(b.content - 1);
+        expect(b.h, at).toBeLessThanOrEqual(320.5);
+        expect(Math.abs(b.w / b.h - b.ar) / b.ar, `${at} ${b.w}x${b.h}`).toBeLessThan(0.02);
+      }
+    }
   }
 });

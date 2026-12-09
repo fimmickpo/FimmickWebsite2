@@ -46,3 +46,13 @@ export function createPlayTokens<K>() {
     },
   };
 }
+
+/**
+ * What to do when a play() promise rejects. A play that was since paused or replaced is stale and must not
+ * touch the newer state; an AbortError (the browser cancelled it) only needs the button re-synced; anything
+ * else (a refusal, a failed source) leaves the video paused and the button on Play.
+ */
+export function playFailure(error: unknown, current: boolean): "ignore" | "sync" | "settle" {
+  if (!current) return "ignore";
+  return (error as { name?: string } | null)?.name === "AbortError" ? "sync" : "settle";
+}

@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
-import { chooseLoop, createPlayTokens, LOOP_IN_VIEW as IN_VIEW } from "@/lib/v52/loop-choice";
+import { chooseLoop, createPlayTokens, LOOP_IN_VIEW as IN_VIEW, playFailure } from "@/lib/v52/loop-choice";
 
 /**
  * One per page. Finds every [data-loop] figure and plays the most visible one (at least half in view),
  * never overriding a visitor's pause or an explicit Play (which stands until Pause or the loop leaves view), never autoplaying under reduced motion, pausing everything while the
- * tab is hidden. The button always mirrors the video's real paused state.
+ * tab is hidden. The button always mirrors the video's real paused state. The videos ship with no <source>
+ * (WebKit ignores preload="none" when sources are in the HTML); they are attached on a loop's first play, and
+ * taken off again if that play is refused before the video ever played (WebKit would otherwise go on
+ * downloading a clip nobody sees, e.g. under iOS Low Power Mode). The next play attaches them again.
  */
 export function LoopPlayer() {
   useEffect(() => {
@@ -19,6 +22,8 @@ export function LoopPlayer() {
     const tokens = createPlayTokens<HTMLElement>();
     /** The loop the visitor last started; kept while any of it is in view and until they pause it. */
     let preferred: HTMLElement | null = null;
+    /** Videos that have rendered frames at least once ("playing"); only these keep their sources after a refusal. */
+    const played = new WeakSet<HTMLVideoElement>();
 
     const parts = (fig: HTMLElement) => ({
       video: fig.querySelector<HTMLVideoElement>("video"),
@@ -42,25 +47,47 @@ export function LoopPlayer() {
     };
 
     /** After a refused or failed play: a video left unpaused (e.g. a failed source) is paused, so the button
-        goes back to Play. */
+        goes back to Play. A video that never played is returned to empty (sources off, load()), so WebKit
+        stops fetching it; a later play re-attaches them. */
     const settle = (fig: HTMLElement) => {
       const { video } = parts(fig);
       if (video && !video.paused) video.pause();
+      if (video && !played.has(video) && video.querySelector("source")) {
+        video.querySelectorAll("source").forEach((s) => s.remove());
+        video.load();
+      }
       sync(fig);
+    };
+
+    /** Adds the WebM then MP4 sources from the data attributes, once. No load(): that would abort a pending play. */
+    const attachSources = (video: HTMLVideoElement) => {
+      if (video.querySelector("source")) return;
+      const { webm, mp4 } = video.dataset;
+      for (const [src, type] of [
+        [webm, 'video/webm; codecs="av01.0.04M.08"'],
+        [mp4, "video/mp4"],
+      ] as const) {
+        if (!src) continue;
+        const source = document.createElement("source");
+        source.src = src;
+        source.type = type;
+        video.appendChild(source);
+      }
     };
 
     const play = (fig: HTMLElement) => {
       const { video } = parts(fig);
       if (!video || !video.paused) return;
       try {
+        attachSources(video);
         const token = tokens.next(fig);
         const p = video.play();
         if (p && typeof p.catch === "function") {
           p.catch((e: unknown) => {
             // A play that was since paused or replaced rejects with AbortError: it must not touch the newer state.
-            if (!tokens.isCurrent(fig, token)) return;
-            if ((e as { name?: string } | null)?.name === "AbortError") sync(fig);
-            else settle(fig);
+            const action = playFailure(e, tokens.isCurrent(fig, token));
+            if (action === "sync") sync(fig);
+            else if (action === "settle") settle(fig);
           });
         }
       } catch {
@@ -104,6 +131,7 @@ export function LoopPlayer() {
       };
       const onState = () => sync(fig);
       const onPlaying = () => {
+        played.add(video);
         hidePoster(fig);
         sync(fig);
       };

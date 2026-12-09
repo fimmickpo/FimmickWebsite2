@@ -17,7 +17,7 @@ vi.mock("@/content/case-photos", () => ({
   ],
 }));
 
-import { CaseDetail } from "@/components/v52/pages/CaseDetail";
+import { CaseDetail, visualIndex } from "@/components/v52/pages/CaseDetail";
 import { caseDetail } from "@/lib/v52/pages/cases";
 
 /** The text of the last h2 before index `at`. */
@@ -36,11 +36,29 @@ describe("case visual placement (with a mocked owner photo)", () => {
       const visual = html.indexOf("vl-case-photo");
       expect(visual, locale).toBeGreaterThan(html.indexOf("</h1>"));
       expect(headingBefore(html, visual), locale).toBe(expected[locale]);
-      // The next heading (if any) comes after the visual, so it sits inside the products section.
-      const nextH2 = html.indexOf("<h2", visual);
-      if (nextH2 !== -1) expect(nextH2, locale).toBeGreaterThan(visual);
+      // The visual sits inside the products section: no heading between the products heading and the visual,
+      // and the section closes after it.
+      const productsHeading = html.lastIndexOf("<h2", visual);
+      expect(html.slice(productsHeading + 1, visual), locale).not.toContain("<h2");
+      const sectionEnd = html.indexOf("</section>", productsHeading);
+      expect(sectionEnd, locale).toBeGreaterThan(visual);
       expect(visual, locale).toBeLessThan(html.indexOf("btn-primary"));
       expect(html.indexOf("vl-case-photo", visual + 1), locale).toBe(-1);
     }
+  });
+});
+
+describe("visualIndex without a products section", () => {
+  it("places the visual before the next-steps heading in every locale", () => {
+    for (const locale of ["en", "zh-hant", "zh-hans"] as const) {
+      const content = caseDetail("cases/b2b-exporter", locale);
+      if (!content) throw new Error(locale);
+      const sections = content.sections.filter((s) => !/^(Products \/ capabilities used|所用產品及能力|所用产品及能力)$/.test(s.heading));
+      const at = visualIndex(sections);
+      expect(sections[at].heading, locale).not.toBe("下一步");
+      // zh-Hans closes with 下一步; the visual goes under the section before it.
+      expect(at, locale).toBe(locale === "zh-hans" ? sections.length - 2 : sections.length - 1);
+    }
+    expect(visualIndex([{ heading: "下一步" }])).toBe(0);
   });
 });

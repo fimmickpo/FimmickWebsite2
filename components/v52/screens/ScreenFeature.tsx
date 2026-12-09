@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { ProductScreen } from "@/lib/v52/demos/screens";
 import { localizeDemoText } from "./ProductScreens";
@@ -10,6 +11,7 @@ import { ScreenReveal } from "./ScreenReveal";
  * A priority card is above the fold (the LCP candidate): `data-priority` exempts it from the hidden
  * start state (visual-layer.css), so it is never held back waiting for the entry motion.
  * `className` adds a variant, such as `vl-feature--card` (the compact screen inside a product card).
+ * `--ar` is the still's own aspect ratio, so a variant can size the image box before a lazy still loads.
  */
 export function ScreenFeature({ screen, locale, priority = false, className }: { screen: ProductScreen; locale: Locale; priority?: boolean; className?: string }) {
   const t = (text: ProductScreen["title"]) => localizeDemoText(text, locale);
@@ -20,6 +22,7 @@ export function ScreenFeature({ screen, locale, priority = false, className }: {
         src={screen.src}
         width={screen.width}
         height={screen.height}
+        style={{ "--ar": screen.width / screen.height } as CSSProperties}
         alt={t(screen.alt)}
         decoding="async"
         {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}

@@ -246,13 +246,16 @@ ol.hitl-flow.vl-diagram > li:has(+ li.hitl-loop)::after {
   border-radius: 0;
   background: transparent;
 }
-/* max-height scales the whole still (width follows, object-fit: contain), never crops it: plan Task 8 asks
-   for the 320 px cap. ProductScreens.module.css's "never max-height" note is about that module's own cards. */
+/* The 320 px cap is met by the width, not by max-height: the image is as wide as the card allows, but no wider
+   than 320 px of height at the still's own aspect ratio (--ar, set by ScreenFeature), and aspect-ratio reserves
+   its box before a lazy still loads, so the card never grows as it arrives (craft 1.3 drift). Whole and
+   undistorted (object-fit: contain), never cropped. ProductScreens.module.css's "never max-height" note is
+   about that module's own cards. */
 .vl-feature.vl-feature--card img {
-  width: auto;
+  width: min(100%, calc(320px * var(--ar)));
   max-width: 100%;
   height: auto;
-  max-height: 320px;
+  aspect-ratio: var(--ar);
   margin-inline: 0;
   object-fit: contain;
 }
@@ -351,10 +354,18 @@ ol.journey.solution-landing-steps.vl-diagram > li {
       transition: opacity 400ms cubic-bezier(0.2, 0, 0, 1), transform 400ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    /* One mechanism per element: the items the site already lifts itself (v52-pages.css, 24 px) are not also
-       lifted with their section, so nothing rises more than once. (#p-how .step in the list gives this rule the
-       specificity to beat the id selectors there.) */
-    .vl-reveal :is(.pcard, .svc-card, .ccard, .job, .prod-group, figure.still-figure, #p-problem .bul > li, #p-how .step, #p-does .bul > li) {
+    /* A screen card inside a .vl-reveal section keeps its 400 ms opacity but not its own 12 px rise: the
+       section already rises 12 px, so the card would move 24 px in all. Specificity (0,6,0) beats the
+       pending-state rule above (0,5,0). */
+    .js .vl-reveal .vl-feature[data-screen-card]:not([data-priority]):not([data-in]) {
+      transform: none;
+    }
+
+    /* One mechanism per element: the items the site already lifts itself (v52-pages.css) are not also lifted
+       with their section, so nothing rises more than once. It wins on specificity, not import order: the
+       site's ":is(.v52-page) :is(..., #p-how .step, ...)" takes the specificity of its most specific :is()
+       argument, (1,1,1), plus one class, (1,2,1); the doubled ".vl-reveal.vl-reveal" makes this (1,3,1). */
+    .vl-reveal.vl-reveal :is(.pcard, .svc-card, .ccard, .job, .prod-group, figure.still-figure, #p-problem .bul > li, #p-how .step, #p-does .bul > li) {
       animation: none;
     }
 
