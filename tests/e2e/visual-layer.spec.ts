@@ -137,12 +137,17 @@ test("a refused autoplay leaves no sources, and a later Play still plays", async
   await expect(btn).toHaveText("Pause");
 });
 
-test("a paused loop stays paused after scrolling away and back", async ({ page }) => {
+test("a paused loop stays paused after scrolling away and back", async ({ page, browserName }) => {
   await page.goto("/en");
   await scrollToLoop(page);
   await expect.poll(() => isPaused(page)).toBe(false);
-  // Pause a loop that is really playing (frames advancing), not one whose play() is still pending.
-  await expect.poll(() => page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
+  // Firefox: pause a loop that is really playing (frames advancing), not one whose play() is still pending,
+  // or its smooth-scroll intersection updates race the click. Not on WebKit: Playwright's Linux WebKit (CI)
+  // ships without the decoders for these clips, so frames never advance there, and pausing a pending play
+  // is what a visitor on a slow connection does anyway.
+  if (browserName === "firefox") {
+    await expect.poll(() => page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
+  }
 
   await firstLoop(page).locator(".vl-loop__btn").click();
   await expect.poll(() => isPaused(page)).toBe(true);
