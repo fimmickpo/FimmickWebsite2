@@ -13,6 +13,9 @@ import type { CaseBlock, CaseCta, CaseDetailContent } from "@/lib/v52/pages/case
 /** The "Products / capabilities used" section's heading in each locale; the case visual closes that section. */
 const PRODUCTS_HEADINGS = new Set(["Products / capabilities used", "所用產品及能力", toHans("所用產品及能力")]);
 const isProductsSection = (heading: string) => PRODUCTS_HEADINGS.has(heading.trim());
+/** The closing next-steps heading some zh-Hans cases print ("下一步"); the visual never goes under it. */
+const NEXT_STEPS_HEADINGS = new Set(["下一步", toHans("下一步")]);
+const isNextSteps = (heading: string) => NEXT_STEPS_HEADINGS.has(heading.trim());
 
 export function CaseDetail({ content, locale, slug }: { content: CaseDetailContent; locale: Locale; slug: string }) {
   const href = (cta: CaseCta) => (cta.book ? `/${locale}/contact#book` : cta.href);
@@ -89,10 +92,15 @@ function tessShown<T extends { paragraphs: string[] }>(sections: T[]): T[] {
   return sections.filter((section) => section.paragraphs.some((text) => text.trim()));
 }
 
-/** The index of the products section among the printed sections; the last one when there is none. */
-function visualIndex(sections: Array<{ heading: string }>): number {
+/**
+ * The index of the products section among the printed sections. With none, the last section that is not the
+ * next-steps one; the last section only when every section is a next-steps one.
+ */
+export function visualIndex(sections: Array<{ heading: string }>): number {
   const at = sections.findIndex((s) => isProductsSection(s.heading));
-  return at === -1 ? sections.length - 1 : at;
+  if (at !== -1) return at;
+  for (let i = sections.length - 1; i >= 0; i--) if (!isNextSteps(sections[i].heading)) return i;
+  return sections.length - 1;
 }
 
 /**

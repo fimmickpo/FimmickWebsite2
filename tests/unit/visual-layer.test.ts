@@ -70,6 +70,23 @@ describe("visual-layer.css", () => {
     for (const b of withTimeline) expect(guarded(b), b.prelude).toBe(true);
   });
 
+  it("a screen card inside a .vl-reveal section does not rise on its own (one 12px rise only)", () => {
+    const pending = ".js .vl-feature[data-screen-card]:not([data-priority]):not([data-in])";
+    const inReveal = ".js .vl-reveal .vl-feature[data-screen-card]:not([data-priority]):not([data-in])";
+    const own = blocks.find((b) => b.prelude === pending);
+    const rule = blocks.find((b) => b.prelude === inReveal);
+    expect(own).toBeDefined();
+    expect(rule).toBeDefined();
+    expect(guarded(rule!)).toBe(true);
+    expect(direct(rule!)).toMatch(/transform\s*:\s*none/);
+    expect(direct(rule!)).not.toMatch(/opacity\s*:/);
+    // The card keeps its own opacity-0 pending state (and so its 400 ms opacity entry).
+    expect(direct(own!)).toMatch(/opacity\s*:\s*0/);
+    // Same condition wrappers as the rule it overrides, and later in the sheet.
+    expect(rule!.ancestors).toEqual(own!.ancestors);
+    expect(blocks.indexOf(rule!)).toBeGreaterThan(blocks.indexOf(own!));
+  });
+
   it("reveal keyframes rise 12px, transform only (text never fades)", () => {
     const reveal = blocks.find((b) => /^@keyframes vl-reveal$/.test(b.prelude));
     expect(reveal).toBeDefined();

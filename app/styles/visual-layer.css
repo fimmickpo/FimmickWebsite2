@@ -351,9 +351,18 @@ ol.journey.solution-landing-steps.vl-diagram > li {
       transition: opacity 400ms cubic-bezier(0.2, 0, 0, 1), transform 400ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    /* One mechanism per element: the items the site already lifts itself (v52-pages.css, 24 px) are not also
-       lifted with their section, so nothing rises more than once. (#p-how .step in the list gives this rule the
-       specificity to beat the id selectors there.) */
+    /* A screen card inside a .vl-reveal section keeps its 400 ms opacity but not its own 12 px rise: the
+       section already rises 12 px, so the card would move 24 px in all. Specificity (0,6,0) beats the
+       pending-state rule above (0,5,0). */
+    .js .vl-reveal .vl-feature[data-screen-card]:not([data-priority]):not([data-in]) {
+      transform: none;
+    }
+
+    /* One mechanism per element: the items the site already lifts itself (v52-pages.css) are not also lifted
+       with their section, so nothing rises more than once. This does not win on specificity: the site's
+       ":is(.v52-page) :is(..., #p-how .step, ...)" and this ".vl-reveal :is(...)" each take the specificity
+       of the most specific :is() argument, (1,1,1), plus one class, so both are (1,2,1) for every item. It
+       wins because this sheet is imported after v52-pages.css on the routes that use both. */
     .vl-reveal :is(.pcard, .svc-card, .ccard, .job, .prod-group, figure.still-figure, #p-problem .bul > li, #p-how .step, #p-does .bul > li) {
       animation: none;
     }
