@@ -108,6 +108,35 @@ test("a refused play leaves the poster and a Play button", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+// iOS Low Power Mode refuses autoplay with NotAllowedError. WebKit starts fetching a clip as soon as it has
+// sources, so a refused first play must leave the video source-less again (LoopPlayer's settle).
+test("a refused autoplay leaves no sources, and a later Play still plays", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __refuse: boolean; __playCalls: number };
+    w.__refuse = true;
+    w.__playCalls = 0;
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      w.__playCalls++;
+      return w.__refuse ? Promise.reject(new DOMException("The request is not allowed.", "NotAllowedError")) : play.call(this);
+    };
+  });
+  await page.goto("/en");
+  await scrollToLoop(page);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __playCalls: number }).__playCalls)).toBeGreaterThanOrEqual(1);
+  const btn = firstLoop(page).locator(".vl-loop__btn");
+  await expect(btn).toHaveText("Play");
+  await expect(firstLoop(page).locator("video source")).toHaveCount(0);
+  expect(await page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).networkState)).toBe(0); // NETWORK_EMPTY
+
+  // The visitor presses Play once playback is allowed: the sources go back on and the clip plays.
+  await page.evaluate(() => ((window as unknown as { __refuse: boolean }).__refuse = false));
+  await btn.click();
+  await expect.poll(() => isPaused(page)).toBe(false);
+  await expect(firstLoop(page).locator("video source")).toHaveCount(2);
+  await expect(btn).toHaveText("Pause");
+});
+
 test("a paused loop stays paused after scrolling away and back", async ({ page }) => {
   await page.goto("/en");
   await scrollToLoop(page);
