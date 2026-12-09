@@ -197,6 +197,53 @@ test.describe("loop sources", () => {
     await expect(firstLoop(page).locator(".vl-loop__btn")).toHaveText("Pause");
   });
 
+  // iOS Low Power Mode with a dead WebM on a device that answers smooth AV1: autoplay is refused; Play fails
+  // the WebM and swaps to the MP4, whose play (from the error event, outside the gesture) is refused too and
+  // strips it. The next Play must bring back the MP4, not the dead WebM.
+  test("after a swap, a refused play re-attaches the file it swapped to", async ({ page, browserName }) => {
+    test.skip(browserName === "webkit", "media requests are not routable in Playwright's WebKit");
+    await page.addInitScript(() => {
+      const w = window as unknown as { __allow: boolean; __playCalls: number };
+      w.__allow = false;
+      w.__playCalls = 0;
+      // Only a play made inside a visitor's click is allowed; every other play is refused like Low Power Mode.
+      document.addEventListener("click", () => (w.__allow = true), { capture: true });
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+        w.__playCalls++;
+        if (!w.__allow) return Promise.reject(new DOMException("The request is not allowed.", "NotAllowedError"));
+        w.__allow = false;
+        return play.call(this);
+      };
+    });
+    const requests: string[] = [];
+    page.on("request", (r) => {
+      if (LOOP_FILES.test(r.url())) requests.push(r.url());
+    });
+    await page.goto("/en");
+    const engine = await loopEngine(page);
+    const other = otherKind(engine.chosen);
+    test.skip(!engine.playable[other], `this engine cannot play the ${other} fallback`);
+    await page.route(new RegExp(`-loop\\.${engine.chosen}$`), (route) => route.fulfill({ status: 404, body: "" }));
+    const video = page.locator("[data-loop] video").first();
+    const state = () => video.evaluate((v) => ({ sources: v.querySelectorAll("source").length, paused: (v as HTMLVideoElement).paused }));
+    await scrollToLoop(page);
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __playCalls: number }).__playCalls)).toBeGreaterThanOrEqual(1);
+    await expect.poll(state).toEqual({ sources: 0, paused: true });
+
+    const btn = firstLoop(page).locator(".vl-loop__btn");
+    await btn.click(); // the chosen file 404s, the swap's play is refused, and the swapped-to source is stripped
+    await expect.poll(() => requests.some((u) => u.endsWith(`.${engine.chosen}`))).toBe(true);
+    await expect.poll(state).toEqual({ sources: 0, paused: true });
+    await expect(btn).toHaveText("Play");
+
+    await btn.click();
+    await expect.poll(() => isPaused(page)).toBe(false);
+    await expect.poll(() => currentSrc(page)).toMatch(endsWith(other));
+    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
+    await expect(btn).toHaveText("Pause");
+  });
+
   test("a loop whose files both fail stays paused on Play and stops trying", async ({ page, browserName }) => {
     test.skip(browserName === "webkit", "media requests are not routable in Playwright's WebKit");
     const requests: string[] = [];
@@ -344,6 +391,47 @@ test("hiding the tab pauses the playing loop", async ({ page }) => {
   await expect.poll(() => isPaused(page)).toBe(true);
   await setHidden(false);
   await expect.poll(() => isPaused(page)).toBe(false);
+});
+
+test("a loop whose files both fail gives up the autoplay slot and its Play pauses nothing", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "media requests are not routable in Playwright's WebKit");
+  await page.setViewportSize({ width: 1440, height: 2400 });
+  await page.goto("/en");
+  await skipUnlessLoopsPlay(page);
+  const loops = page.locator("[data-loop]");
+  await expect.poll(() => loops.count()).toBeGreaterThanOrEqual(2);
+  const files = await loops.first().locator("video").evaluate((v) => [(v as HTMLVideoElement).dataset.webm!, (v as HTMLVideoElement).dataset.mp4!]);
+  const second = await loops.nth(1).locator("video").evaluate((v) => (v as HTMLVideoElement).dataset.webm);
+  expect(second).not.toBe(files[0]);
+  await page.route((url) => files.includes(url.pathname), (route) => route.fulfill({ status: 404, body: "" }));
+  // The first loop wholly in view and the second at least half (but less): the broken first loop is the more
+  // visible, so only skipping it lets the second autoplay.
+  // Repeated: sections below the fold skip rendering (content-visibility: auto) until near, so the first
+  // scroll can move the layout.
+  for (let i = 0; i < 4; i++) {
+    await page.evaluate(() => {
+      const [a, b] = Array.from(document.querySelectorAll("[data-loop]")).map((el) => el.getBoundingClientRect());
+      const top = window.scrollY + b.bottom - window.innerHeight - b.height * 0.2; // b ends 20% below the fold
+      window.scrollTo({ top: Math.min(top, window.scrollY + a.top), behavior: "instant" });
+    });
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))));
+  }
+  const ratio = (i: number) =>
+    loops.nth(i).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return (Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0))) / r.height;
+    });
+  expect(await ratio(0)).toBeGreaterThan(await ratio(1));
+  expect(await ratio(1)).toBeGreaterThanOrEqual(0.5);
+  const playingIndexes = () =>
+    page.locator("[data-loop] video").evaluateAll((vs) => vs.flatMap((v, i) => ((v as HTMLVideoElement).paused ? [] : [i])));
+  await expect.poll(playingIndexes).toEqual([1]);
+  await expect(loops.first().locator(".vl-loop__btn")).toHaveText("Play");
+
+  await loops.first().locator(".vl-loop__btn").click();
+  await page.waitForTimeout(800);
+  expect(await playingIndexes()).toEqual([1]);
+  await expect(loops.first().locator(".vl-loop__btn")).toHaveText("Play");
 });
 
 test("only one loop plays at once, and a visitor's Play wins", async ({ page }) => {

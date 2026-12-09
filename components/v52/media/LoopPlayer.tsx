@@ -9,7 +9,7 @@ import {
   LOOP_IN_VIEW as IN_VIEW,
   LOOP_MP4_TYPE,
   LOOP_WEBM_TYPE,
-  pickLoopSource,
+  loopSourceKind,
   playFailure,
   shouldEmptyAfterFailure,
 } from "@/lib/v52/loop-choice";
@@ -67,6 +67,13 @@ export function LoopPlayer() {
     const swapped = new WeakSet<HTMLVideoElement>();
     /** Videos whose files both failed: left paused on the poster and not started again. */
     const broken = new WeakSet<HTMLVideoElement>();
+    /** The file each video last used (its first choice, or the one it swapped to), so a re-attach after a
+        refusal never brings back a file that already failed. */
+    const kinds = new WeakMap<HTMLVideoElement, "webm" | "mp4">();
+    const isBroken = (fig: HTMLElement) => {
+      const { video } = parts(fig);
+      return !!video && broken.has(video);
+    };
 
     const parts = (fig: HTMLElement) => ({
       video: fig.querySelector<HTMLVideoElement>("video"),
@@ -111,6 +118,7 @@ export function LoopPlayer() {
       source.src = src;
       source.type = kind === "webm" ? LOOP_WEBM_TYPE : LOOP_MP4_TYPE;
       source.addEventListener("error", () => onSourceError(fig, video, source, kind), { once: true });
+      kinds.set(video, kind);
       video.appendChild(source);
     };
 
@@ -133,16 +141,17 @@ export function LoopPlayer() {
       tokens.next(fig);
       if (!video.paused) video.pause();
       sync(fig);
+      // It gives up the autoplay slot now, not at the next intersection update: another loop in view may play.
+      choose();
     };
 
     /** Adds the one chosen source (WebM or MP4, from the data attributes), once. No load(): that would abort a
         pending play. With no answer yet from mediaCapabilities the MP4 is chosen; if a clip lacks the chosen
-        file, the other one is used. */
+        file, the other one is used; a video that already used a file (or swapped to one) keeps it. */
     const attachSources = (fig: HTMLElement, video: HTMLVideoElement) => {
       if (video.querySelector("source")) return;
-      const { webm, mp4 } = video.dataset;
-      const useWebm = webm ? pickLoopSource(av1Answer) === "webm" || !mp4 : false;
-      appendSource(fig, video, useWebm ? "webm" : "mp4");
+      const kind = loopSourceKind(av1Answer, kinds.get(video), video.dataset);
+      if (kind) appendSource(fig, video, kind);
     };
 
     const play = (fig: HTMLElement) => {
@@ -173,7 +182,7 @@ export function LoopPlayer() {
 
     const choose = () => {
       const hidden = document.hidden || document.visibilityState === "hidden";
-      const choice = chooseLoop({ figures, ratios, preferred, userPaused: (f) => f.hasAttribute("data-user-paused") });
+      const choice = chooseLoop({ figures, ratios, preferred, userPaused: (f) => f.hasAttribute("data-user-paused"), unavailable: isBroken });
       preferred = choice.preferred;
       const best = choice.best;
       for (const fig of figures) {
@@ -188,6 +197,8 @@ export function LoopPlayer() {
       const { video, btn } = parts(fig);
       if (!video || !btn) continue;
       const onClick = () => {
+        // A loop whose files both failed cannot play: its Play press leaves the other loops alone.
+        if (broken.has(video)) return sync(fig);
         if (video.paused) {
           fig.removeAttribute("data-user-paused");
           preferred = fig;

@@ -8,22 +8,25 @@ export type LoopChoiceInput<T> = {
   /** The loop the visitor last started with Play, if any. */
   preferred: T | null;
   userPaused: (fig: T) => boolean;
+  /** Loops that cannot play (both files failed); they never take the autoplay slot or keep a preference. */
+  unavailable?: (fig: T) => boolean;
 };
 
 /**
  * Which loop should be playing. A visitor's explicit Play stands while any of that loop is in view (it ends when
  * they press Pause or the loop leaves the viewport entirely); otherwise the most visible loop that is at least
- * half in view, never one the visitor paused. Returns the loop to play and the (possibly cleared) preference.
+ * half in view, never one the visitor paused nor one that cannot play. Returns the loop to play and the
+ * (possibly cleared) preference.
  */
-export function chooseLoop<T>({ figures, ratios, preferred, userPaused }: LoopChoiceInput<T>): { best: T | null; preferred: T | null } {
+export function chooseLoop<T>({ figures, ratios, preferred, userPaused, unavailable = () => false }: LoopChoiceInput<T>): { best: T | null; preferred: T | null } {
   let pref = preferred;
-  if (pref && ((ratios.get(pref) ?? 0) <= 0 || userPaused(pref))) pref = null;
+  if (pref && ((ratios.get(pref) ?? 0) <= 0 || userPaused(pref) || unavailable(pref))) pref = null;
   if (pref) return { best: pref, preferred: pref };
   let best: T | null = null;
   let bestRatio = 0;
   for (const fig of figures) {
     const r = ratios.get(fig) ?? 0;
-    if (r >= LOOP_IN_VIEW && r > bestRatio && !userPaused(fig)) {
+    if (r >= LOOP_IN_VIEW && r > bestRatio && !userPaused(fig) && !unavailable(fig)) {
       best = fig;
       bestRatio = r;
     }
@@ -93,5 +96,21 @@ export function shouldEmptyAfterFailure(error: unknown, everPlayed: boolean): bo
 export function fallbackSource(failed: "webm" | "mp4", alreadySwapped: boolean, files: { webm?: string; mp4?: string }): "webm" | "mp4" | null {
   if (alreadySwapped) return null;
   const other = failed === "webm" ? "mp4" : "webm";
+  return files[other] ? other : null;
+}
+
+/**
+ * Which file to attach to a loop. The kind it last used (its first choice, or the file it swapped to after a
+ * failure) wins, so a refusal that strips the source never brings back a file that already failed; otherwise
+ * the decoder's answer (pickLoopSource). Falls back to whichever file the clip has; null if it has none.
+ */
+export function loopSourceKind(
+  av1: { supported: boolean; smooth: boolean } | null,
+  remembered: "webm" | "mp4" | undefined,
+  files: { webm?: string; mp4?: string },
+): "webm" | "mp4" | null {
+  const want = remembered ?? pickLoopSource(av1);
+  if (files[want]) return want;
+  const other = want === "webm" ? "mp4" : "webm";
   return files[other] ? other : null;
 }
