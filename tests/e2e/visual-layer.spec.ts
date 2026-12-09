@@ -11,8 +11,9 @@ const LOOP_FILES = /\/media\/product-loops\/.*\.(webm|mp4)/;
 
 const firstLoop = (page: Page) => page.locator("[data-loop]").first();
 
+// Instant, not the page's smooth scroll: Firefox keeps animating after the call, so a later click lands on a moving target.
 async function scrollToLoop(page: Page, index = 0) {
-  await page.locator("[data-loop]").nth(index).evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await page.locator("[data-loop]").nth(index).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
 }
 
 const isPaused = (page: Page, index = 0) =>
@@ -111,11 +112,13 @@ test("a paused loop stays paused after scrolling away and back", async ({ page }
   await page.goto("/en");
   await scrollToLoop(page);
   await expect.poll(() => isPaused(page)).toBe(false);
+  // Pause a loop that is really playing (frames advancing), not one whose play() is still pending.
+  await expect.poll(() => page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
 
   await firstLoop(page).locator(".vl-loop__btn").click();
   await expect.poll(() => isPaused(page)).toBe(true);
 
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.waitForTimeout(500);
   await scrollToLoop(page);
   await page.waitForTimeout(800);
