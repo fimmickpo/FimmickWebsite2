@@ -2,7 +2,7 @@
 
 Follows [phase-9.md](phase-9.md) and the three visual-layer notes ([PR 1](visual-layer-pr1.md), [PR 2](visual-layer-pr2.md), [PR 3](visual-layer-pr3.md)). This phase hardens the site for browsers other than Chromium, and gives the home page's solution cards their product screens.
 
-**Result:** the end-to-end suite now runs on Firefox and WebKit as well as Chromium, and every failure that showed up was fixed. WebKit no longer downloads the home page's loop videos before anyone plays one. No copy, figures, claims or names were added.
+**Result:** the end-to-end suite now runs on Firefox and WebKit as well as Chromium, and every failure that showed up was fixed, or skipped with its reason where an engine cannot run the test. WebKit no longer downloads the home page's loop videos before anyone plays one. No copy, figures, claims or names were added.
 
 ## 1. Why: what WebKit showed
 
@@ -119,4 +119,4 @@ New in this phase:
 - **Source order.** AV1 comes first, so Safari makes one cancelled request for each loop that is played.
 - **Three appearances on home.** GEO, Studio and CRM now appear as job loops, as catalogue loops and as solution-card screens. Whether that is too many is a design call.
 - **First Ubuntu CI run.** Watch its wall time and WebKit stability.
-- **`/en/products/geo` TBT.** It reads 350 to 450 ms on this machine now and about 100 ms earlier,, and the same on the code from before this phase. Worth a re-measure on another machine before treating it as a budget miss.
+- **`/en/products/geo` TBT.** It reads 350 to 450 ms on this machine now and about 100 ms earlier, and the same on the code from before this phase. Worth a re-measure on another machine before treating it as a budget miss.
