@@ -55,8 +55,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** Runs before paint: marks JS availability so reveal styles never hide content without JS. */
-const bootScript = `document.documentElement.classList.add('js');`;
+/**
+ * Runs before paint: marks JS availability so reveal styles never hide content without JS. A reload or a
+ * Back/Forward load (not from the bfcache) also gets data-cv-off: the browser restores the old scroll offset,
+ * which only lands on the same spot if every section above it has its real height, so the sections that
+ * otherwise skip rendering until near the viewport (v52-pages.css, v52-chrome.css) render at once.
+ */
+const bootScript = `document.documentElement.classList.add('js');try{var n=performance.getEntriesByType('navigation')[0];if(n&&(n.type==='reload'||n.type==='back_forward'))document.documentElement.setAttribute('data-cv-off','')}catch(e){}`;
 
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;

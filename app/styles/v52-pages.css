@@ -774,6 +774,9 @@ html[data-searching] .v52-page .site-search-browse{display:none}
   /* A page opened at (or sent to) an anchor in its body renders in full: the smooth scroll to the target is aimed once, so
      sections drawn on the way, whose real height differs from the reserved one, would make it land off target. */
   main:has(:target) :is(.v52-product>section,.c2-hero~section){content-visibility:visible}
+  /* So does a reload or a Back/Forward load (data-cv-off, app/[locale]/layout.tsx): the restored scroll offset is only right
+     if the sections above it have their real heights. */
+  html[data-cv-off] :is(.v52-product>section,.c2-hero~section){content-visibility:visible}
   .v52-product>#p-who{--cv-h:var(--cv-p-who)}
   .v52-product>#p-problem{--cv-h:var(--cv-p-problem)}
   .v52-product>#p-how{--cv-h:var(--cv-p-how)}

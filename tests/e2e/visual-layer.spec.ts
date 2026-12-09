@@ -568,12 +568,55 @@ test.describe("sections that skip rendering until near the viewport", () => {
         expect(r.opacity, r.id).toBe("1");
         expect(["none", "matrix(1, 0, 0, 1, 0, 0)"], r.id).toContain(r.transform);
       }
-      // Every screen card (the home page's solution cards) has entered: ScreenReveal's IntersectionObserver saw it.
+      // Every screen card has entered: ScreenReveal's IntersectionObserver saw it. The home pages have them (the solution
+      // cards); the GEO pages render none (their screens are still figures), so there the check is empty.
       const cards = page.locator("[data-screen-card]");
       if (path === "/en") expect(await cards.count()).toBeGreaterThan(0);
       await expect.poll(() => cards.evaluateAll((els) => els.filter((el) => !el.hasAttribute("data-in")).length)).toBe(0);
     });
   }
+
+  test("Back and reload return to the same spot", async ({ page }) => {
+    // Without the bfcache (Playwright's case, and many real ones) the browser restores the old scroll offset into a
+    // freshly laid-out page; the layout's boot script marks those loads (data-cv-off) so every section has its real height.
+    const top = () => page.locator("#p-context h2").evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    await page.goto("/en/products/geo", { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+    await scrollThrough(page);
+    await page.locator("#p-context").evaluate((el) => { el.scrollIntoView({ behavior: "instant" }); window.scrollBy({ top: -120, behavior: "instant" }); });
+    await settle(page);
+    await page.waitForTimeout(300);
+    const before = await top();
+    expect(await page.evaluate(() => document.documentElement.hasAttribute("data-cv-off"))).toBe(false);
+
+    await page.goto("/en/products/ai-website", { waitUntil: "load" });
+    await page.goBack({ waitUntil: "load" });
+    await expect(async () => expect(Math.abs((await top()) - before), "after Back").toBeLessThanOrEqual(24)).toPass({ timeout: 10_000 });
+    await page.waitForTimeout(500);
+    expect(Math.abs((await top()) - before), "after Back, settled").toBeLessThanOrEqual(24);
+
+    await page.reload({ waitUntil: "load" });
+    await expect(async () => expect(Math.abs((await top()) - before), "after reload").toBeLessThanOrEqual(24)).toPass({ timeout: 10_000 });
+    await page.waitForTimeout(500);
+    expect(Math.abs((await top()) - before), "after reload, settled").toBeLessThanOrEqual(24);
+  });
+
+  test("nothing in the first viewport skips rendering", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "a selector check; one engine is enough");
+    for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+      await page.setViewportSize(vp);
+      for (const path of ["/en", "/zh-hant", "/en/products/geo", "/zh-hant/products/geo"]) {
+        await page.goto(path, { waitUntil: "load" });
+        await page.evaluate(() => document.fonts.ready);
+        const visibleAuto = await page.evaluate(() => [...document.querySelectorAll("body *")]
+          .filter((el) => getComputedStyle(el).contentVisibility === "auto" && el.getBoundingClientRect().top < window.innerHeight)
+          .map((el) => `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}.${String(el.className).split(" ")[0]}`));
+        expect(visibleAuto, `${path} at ${vp.width}`).toEqual([]);
+        // Control: the rule is live on this page, below the fold.
+        expect(await page.evaluate(() => [...document.querySelectorAll("main section")].some((el) => getComputedStyle(el).contentVisibility === "auto")), path).toBe(true);
+      }
+    }
+  });
 
   test("printing renders every section", async ({ page }) => {
     for (const path of ["/en", "/en/products/geo"]) {

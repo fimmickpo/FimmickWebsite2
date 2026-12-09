@@ -128,6 +128,7 @@
   main:has(.v52-product,.c2-hero)+.v52-chrome>.site-footer{content-visibility:auto;contain-intrinsic-block-size:auto 1710px}
   @media (min-width:700px){main:has(.v52-product,.c2-hero)+.v52-chrome>.site-footer{contain-intrinsic-block-size:auto 1380px}}
   @media (min-width:1024px){main:has(.v52-product,.c2-hero)+.v52-chrome>.site-footer{contain-intrinsic-block-size:auto 610px}}
+  html[data-cv-off] main:has(.v52-product,.c2-hero)+.v52-chrome>.site-footer{content-visibility:visible} /* a reload or Back/Forward load: layout.tsx */
 }
 :is(.v52-page, .v52-chrome) .mm-group.is-collapsed .mm-sub{display:none}
 :is(.v52-page, .v52-chrome) .mm-group.is-collapsed .mm-row .chev{transform:rotate(45deg) translateY(-3px)}
