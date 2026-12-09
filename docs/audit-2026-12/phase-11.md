@@ -82,7 +82,6 @@ The first mobile axe run failed with 12 `target-size` violations on 33 nodes, on
 - **`data-cv-off` stays for the document.** A page reloaded or reached by Back/Forward draws everything, and so does every page after a soft Back (an App Router popstate, the usual Back since `AppLink`): the flag is set then and stays for the rest of that document, so later pages draw in full. Only the saving is lost; the scroll position is kept.
 - **`solutions/[slug]`** still ships the whole diagram module (about 33 KB) for the one before/after diagram it draws.
 - **Linux WebKit loop behaviour** is first exercised by CI's `browsers` job; locally only Playwright's Windows WebKit was run. One Mobile Safari "home sections never fade" timeout passed on rerun and is worth watching.
-- **Font count in the smoke test** is "at most one", not "exactly one", Roboto request per home page.
 - A pre-existing race remains in iPhone WebKit: opening a URL with a fragment can overshoot by about 197 px when Roboto swaps in during the smooth scroll (3 of 8 runs, with or without this phase).
 
 ## Still for the owner
