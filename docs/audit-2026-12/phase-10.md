@@ -32,9 +32,10 @@ Five tests are skipped on the engines that cannot run them, each with its reason
 - iPad landscape stays on the smoke set.
 - The WebKit projects have a 15 s budget for expectations that wait for playback to start.
 - There are no retries.
-- The Playwright step has a 25-minute timeout, so a hang fails that step and not the whole job.
+- Firefox, WebKit, iPhone 14 and iPad run in a separate `browsers` job, in parallel with the main `checks` job (follow-up to PR 140), so the run takes as long as the slower job.
+- Each browser-test step has its own timeout (20 minutes for Chromium, 25 for the others), so a hang fails that step and not the whole job.
 
-**Measured:** locally, `CI=1 npx playwright test` on all projects: 608 passed, 5 skipped, 0 failed, in about 6.5 minutes. On the first Ubuntu CI run the step took 18.2 minutes (9.5 on main before this phase), and one test failed in WebKit and Mobile Safari: Playwright's Linux WebKit cannot decode these clips, so a wait for frames to advance never ended. That wait now runs only on Firefox, where it was needed. To leave room for the longer run, the Playwright step limit is 25 minutes and the job limit 50 (was 40).
+**Measured:** locally, `CI=1 npx playwright test` on all projects: 608 passed, 5 skipped, 0 failed, in about 6.5 minutes. On the first Ubuntu CI run the step took 18.2 minutes (9.5 on main before this phase), and one test failed in WebKit and Mobile Safari: Playwright's Linux WebKit cannot decode these clips, so a wait for frames to advance never ended. That wait now runs only on Firefox, where it was needed. The merged run took 39 minutes in all (browser tests 22.8). The follow-up moves the other engines into a parallel job, and the main job's limit is back to 40 minutes.
 
 ## 3. Home solution cards show a product screen
 
@@ -118,5 +119,5 @@ New in this phase:
 - **Unused-preload warnings.** WebKit reports the Roboto woff2 and the content-studio poster as preloaded but not used.
 - **Source order.** AV1 comes first, so Safari makes one cancelled request for each loop that is played.
 - **Three appearances on home.** GEO, Studio and CRM now appear as job loops, as catalogue loops and as solution-card screens. Whether that is too many is a design call.
-- **CI time.** The browser tests now take about 18 minutes on Ubuntu (about 9.5 before). If that grows, the Firefox and Safari projects could move to a parallel job.
+- **CI time.** Watch the two jobs' times; the `browsers` job is not a required check unless branch protection is added to `main`.
 - **`/en/products/geo` TBT.** It reads 350 to 450 ms on this machine now and about 100 ms earlier, and the same on the code from before this phase. Worth a re-measure on another machine before treating it as a budget miss.
