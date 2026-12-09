@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, t, zh, type Locale } from "@/lib/i18n";
 import { isFaq, isSlot, type TreeNode } from "@/lib/v52/pages/tree";
 import { solutionRelated } from "@/lib/v52/related-links";
@@ -90,7 +90,7 @@ export function SolutionLanding({ id, tree, locale }: { id: string; tree: TreeNo
                 <article key={p.href} className="card card--link card--stretch">
                   {p.screen ? <ScreenFeature screen={p.screen} locale={locale} className="vl-feature--card" /> : null}
                   <h3>
-                    <Link className="card-stretch-link" href={href(locale, p.href)} prefetch={false}>{p.label}</Link>
+                    <Link className="card-stretch-link" href={href(locale, p.href)}>{p.label}</Link>
                   </h3>
                   {p.description ? <p className="small muted">{p.description}</p> : null}
                   <span className="card-foot">

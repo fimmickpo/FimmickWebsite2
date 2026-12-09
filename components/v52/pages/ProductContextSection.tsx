@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, zh, type Locale } from "@/lib/i18n";
 import { productContext, type ContextLink } from "@/lib/v52/product-context";
 
@@ -24,7 +24,7 @@ export function ProductContextSection({ slug, name, locale }: { slug: string; na
       {links.map((link) => (
         <li key={link.href}>
           {/* English-only names (the services, like the menu) are marked as English on Chinese pages. */}
-          <Link href={href(locale, link.href)} prefetch={false}>{!en && !/[㐀-鿿]/.test(link.label) ? <span lang="en">{link.label}</span> : link.label}</Link>
+          <Link href={href(locale, link.href)}>{!en && !/[㐀-鿿]/.test(link.label) ? <span lang="en">{link.label}</span> : link.label}</Link>
         </li>
       ))}
     </ul>

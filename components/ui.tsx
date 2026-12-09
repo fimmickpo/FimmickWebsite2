@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import type { ReactNode } from "react";
 import { href, t, type L, type Locale } from "@/lib/i18n";
 import { ui } from "@/content/ui";
@@ -19,7 +19,7 @@ export function Crumbs({ locale, items }: { locale: Locale; items: { label: stri
         {all.map((item, index) =>
           item.path && index < all.length - 1 ? (
             <li key={index}>
-              <Link href={href(locale, item.path)} prefetch={false}>{item.label}</Link>
+              <Link href={href(locale, item.path)}>{item.label}</Link>
             </li>
           ) : (
             <li key={index} aria-current="page">
@@ -99,7 +99,7 @@ export function SectionHead({ eyebrow, title, accent, lead, action, as = "h2" }:
 export function LinkButton({ to, children, variant = "primary", small }: { to: string; children: ReactNode; variant?: "primary" | "accent" | "ghost" | "light"; small?: boolean }) {
   const cls = ["btn", variant === "primary" ? "" : `btn--${variant}`, small ? "btn--small" : ""].filter(Boolean).join(" ");
   return (
-    <Link className={cls} href={to} prefetch={false}>
+    <Link className={cls} href={to}>
       {children} <span className="arrow" aria-hidden="true">→</span>
     </Link>
   );

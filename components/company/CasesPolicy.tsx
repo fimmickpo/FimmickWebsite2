@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, t, zh, type Locale } from "@/lib/i18n";
 import { casePolicy, patterns } from "@/content/credential";
 import { CoSection, NumberedCards } from "./Company";

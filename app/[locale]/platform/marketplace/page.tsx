@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -62,8 +62,8 @@ export default async function TemplatesPage({ params }: LocaleParams) {
                     <div><dt style={{ fontWeight: 800, color: "var(--lime-ink)" }}>{en ? "Reviewer" : zh("審閱人", locale)}</dt><dd style={{ margin: 0 }}>{t(w.review, locale)}</dd></div>
                   </dl>
                   <p className="small" style={{ marginTop: 14 }}>
-                    {w.product && isPromotedProduct(w.product) ? <><Link href={href(locale, paths.product(w.product))} prefetch={false}>{productById(w.product).name}</Link>{link ? " · " : null}</> : null}
-                    {link ? <Link href={href(locale, link.to)} prefetch={false}>{link.label}</Link> : null}
+                    {w.product && isPromotedProduct(w.product) ? <><Link href={href(locale, paths.product(w.product))}>{productById(w.product).name}</Link>{link ? " · " : null}</> : null}
+                    {link ? <Link href={href(locale, link.to)}>{link.label}</Link> : null}
                   </p>
                 </article>
               );

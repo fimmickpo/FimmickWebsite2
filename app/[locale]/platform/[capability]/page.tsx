@@ -3,7 +3,7 @@ import "@/app/styles/diagrams.css";
 import "@/app/styles/examples.css";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
 import { href, locales, t, zh } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/page";

@@ -2,7 +2,7 @@
 import "@/app/styles/v52-pages.css";
 import "@/app/styles/diagrams.css";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { Shell } from "@/components/shell/Shell";
 import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
 import { localePath } from "@/lib/v52/server-pathname";

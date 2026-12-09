@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/components.css";
@@ -27,10 +27,10 @@ export default function GlobalNotFound() {
             <p className="lead" lang="zh-Hant-HK">找不到此頁面</p>
             <div className="btn-row" style={{ marginTop: 24 }}>
               {/* A 404 is a dead end, not a page to prefetch from (8.2.2). */}
-              <Link className="btn" href="/en" prefetch={false}>English home</Link>
-              <Link className="btn btn--ghost" href="/zh-hant" lang="zh-Hant-HK" prefetch={false}>繁體中文首頁</Link>
-              <Link className="btn btn--ghost" href="/zh-hans" lang="zh-Hans" prefetch={false}>简体中文首页</Link>
-              <Link className="btn btn--ghost" href="/en/contact" prefetch={false}>Contact</Link>
+              <Link className="btn" href="/en">English home</Link>
+              <Link className="btn btn--ghost" href="/zh-hant" lang="zh-Hant-HK">繁體中文首頁</Link>
+              <Link className="btn btn--ghost" href="/zh-hans" lang="zh-Hans">简体中文首页</Link>
+              <Link className="btn btn--ghost" href="/en/contact">Contact</Link>
             </div>
           </div>
         </main>

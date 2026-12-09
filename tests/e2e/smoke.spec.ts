@@ -117,7 +117,7 @@ test("the video either plays or offers its transcript, never a broken frame", as
 });
 
 // Pages whose links lead to pages with hero preloads (a product's loop poster, the home hero, a solution banner).
-for (const path of ["/en/solutions/content-production", "/en/services/content-creative", "/en/industries/beauty-luxury", "/en/platform/marketplace"]) {
+for (const path of ["/en/solutions/content-production", "/en/services/content-creative", "/en/industries/beauty-luxury", "/en/platform/marketplace", "/en/platform", "/en/industries", "/en/cases", "/en/case-studies/ai-assisted-lead-generation", "/en/knowledge-hub/4-types-of-crm-system", "/en/how-to-start"]) {
   test(`${path} does not preload the heroes of the routes it links to`, async ({ page }) => {
     const heavy: string[] = [];
     const preloadWarnings: string[] = [];
@@ -139,7 +139,11 @@ for (const path of ["/en/solutions/content-production", "/en/services/content-cr
     expect(heavy).toEqual([]);
     expect(preloadWarnings).toEqual([]);
     // Clicking a link that no longer prefetches still navigates.
-    await page.locator(".breadcrumbs a").first().click();
-    await expect(page).not.toHaveURL(new RegExp(path.split("/").pop()! + "$"));
+    const start = page.url();
+    const crumb = page.locator(".breadcrumbs a");
+    const link = (await crumb.count()) ? crumb.first() : page.locator('main a[href^="/en/"]').first();
+    await link.scrollIntoViewIfNeeded();
+    await link.click();
+    await expect.poll(() => page.url()).not.toBe(start);
   });
 }

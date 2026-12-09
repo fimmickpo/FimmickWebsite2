@@ -11,7 +11,7 @@ import { ui } from "@/content/ui";
 import type { ProductId, ServiceId } from "@/content/types";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
 import { CaseCards, EnquirySection, IndustryCards, ProductCards, RelatedSection, ServiceCards } from "@/components/blocks";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 
 /**
  * A service page in the industry-page layout (hero with a starting-scope card, the work, a suggested
@@ -156,7 +156,7 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
           {catalogProducts.length ? (
             <div className="related-grid">
               {catalogProducts.map((p) => (
-                <Link key={p.path} className="card card--link" href={href(locale, p.path)} prefetch={false}>
+                <Link key={p.path} className="card card--link" href={href(locale, p.path)}>
                   <h3>{p.name}</h3>
                   {p.line ? <p className="small muted">{p.line}</p> : null}
                   <span className="card-foot">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import type { Locale } from "@/lib/i18n";
 import type { SearchEntry, SearchKind } from "@/lib/search/types";
 import { highlight, searchEntries, type SearchHit } from "@/lib/search/match";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, locales, t, zh, type Locale } from "@/lib/i18n";
 import { localeUrl, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { feedPath } from "@/lib/knowledge-feed";
@@ -61,7 +61,7 @@ export function KnowledgeHubView({ locale, page }: { locale: Locale; page: numbe
             <div className="filter-group">
               <span className="filter-label">{locale === "en" ? "Category" : zh("分類", locale)}</span>
               {knowledgeCategories.filter((c) => categoryLocales(c.sections).includes(locale)).map((c) => (
-                <Link key={c.slug} className="filter-pill" prefetch={false} href={href(locale, `/knowledge-hub/category/${encodeURIComponent(c.slug)}`)}>
+                <Link key={c.slug} className="filter-pill" href={href(locale, `/knowledge-hub/category/${encodeURIComponent(c.slug)}`)}>
                   {c.slug}
                 </Link>
               ))}

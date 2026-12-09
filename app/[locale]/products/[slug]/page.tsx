@@ -5,7 +5,7 @@ import "@/app/styles/examples.css";
 import "@/app/styles/products.css";
 import "@/app/styles/visual-layer.css";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
 import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
 import { v52ProductIds } from "@/lib/v52/routes";

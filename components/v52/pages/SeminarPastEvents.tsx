@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { formatDate, href, zh, type Locale } from "@/lib/i18n";
 import { eventIsoDate, legacyEvents } from "@/lib/resources";
 

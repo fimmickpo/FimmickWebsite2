@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, zh, type Locale } from "@/lib/i18n";
 import type { RelatedGroup } from "@/lib/v52/related-links";
 
@@ -22,7 +22,7 @@ export function RelatedLinks({ groups, heading, locale, id }: { groups: RelatedG
             <ul>
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={href(locale, link.href)} prefetch={false}>{link.label}</Link>
+                  <Link href={href(locale, link.href)}>{link.label}</Link>
                 </li>
               ))}
             </ul>
