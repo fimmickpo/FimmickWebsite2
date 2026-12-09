@@ -46,6 +46,7 @@ import * as platform from "@/app/[locale]/platform/page";
 import * as platformPricing from "@/app/[locale]/platform/pricing/page";
 import * as productSlug from "@/app/[locale]/products/[slug]/page";
 import * as products from "@/app/[locale]/products/page";
+import * as productWhatsapp from "@/app/[locale]/products/whatsapp-aigc/page";
 import * as guides from "@/app/[locale]/resources/guides/page";
 import * as resources from "@/app/[locale]/resources/page";
 import * as videos from "@/app/[locale]/resources/videos/page";
@@ -101,6 +102,7 @@ export const SEARCH_ROUTES: [pattern: string, module: PageModule][] = [
   ["/platform/pricing", platformPricing],
   ["/products/[slug]", productSlug],
   ["/products", products],
+  ["/products/whatsapp-aigc", productWhatsapp],
   ["/resources/guides", guides],
   ["/resources", resources],
   ["/resources/videos", videos],
