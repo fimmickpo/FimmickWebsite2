@@ -18,10 +18,13 @@ describe("route sheets and components", () => {
     for (const word of heavy) expect(src, word).not.toContain(word);
   });
 
-  it("whatsapp-aigc keeps the example block and its sheet", () => {
+  it("whatsapp-aigc keeps the example block and its sheets (diagrams.css styles the FlowStrip it renders)", () => {
     const src = read("app/[locale]/products/whatsapp-aigc/page.tsx");
     expect(src).toContain("blocks-examples");
     expect(src).toContain("examples.css");
+    expect(src).toContain("diagrams.css");
+    const sheets = [...src.matchAll(/import "@\/app\/styles\/([a-z0-9-]+\.css)"/g)].map((m) => m[1]);
+    expect(sheets).toEqual(["v52-pages.css", "diagrams.css", "examples.css", "products.css", "visual-layer.css"]);
   });
 
   it("solution slugs are exactly the v5.2 ones", () => {
