@@ -2,7 +2,7 @@
 import "@/app/styles/diagrams.css";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -12,7 +12,8 @@ import { ui } from "@/content/ui";
 import { Shell } from "@/components/shell/Shell";
 import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero, SectionHead } from "@/components/ui";
-import { EnquirySection, IndustryMapBlock, IndustryMatrix } from "@/components/blocks";
+import { EnquirySection, IndustryMatrix } from "@/components/blocks";
+import { IndustryMapBlock } from "@/components/blocks-diagrams";
 
 const copy = {
   title: { en: "Industries", zh: "行業應用" },

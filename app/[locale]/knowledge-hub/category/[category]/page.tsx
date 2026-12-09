@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
 import { formatDate, href, locales, zh, type LegacyLocale } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/page";
@@ -80,7 +80,7 @@ export default async function CategoryPage({ params }: Props) {
               const { meta, own } = articleListing(a, locale);
               const lang = contentLang(meta.contentLanguage, locale);
               return (
-                <Link key={a.slug} className="card card--link" prefetch={false} href={href(locale, `/knowledge-hub/${a.slug}`)}>
+                <Link key={a.slug} className="card card--link" href={href(locale, `/knowledge-hub/${a.slug}`)}>
                   <span className="card-meta">{formatDate(a.published, locale)}{own ? null : <span>· {meta.contentLanguage === "en" ? (en ? "English" : zh("英文原文", locale)) : zh("原文", locale)}</span>}</span>
                   {/* Card titles sit directly under the h1 (a listing page). */}
                   <h2 lang={lang}>{meta.title}</h2>

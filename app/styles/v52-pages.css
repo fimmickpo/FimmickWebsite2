@@ -308,7 +308,6 @@ p.disclaimer{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #8BC540;c
 ol.hitl-flow{display:grid;gap:.75rem;margin-top:var(--s-4)}
 ol.hitl-flow li{padding-top:.75rem;border-top:1px solid #8BC540}
 ol.hitl-flow li.hitl-loop{border-top-style:dashed}
-@media (min-width:900px){.hitl-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
 img.still{object-fit:contain;background:#f5f5f4}
 img.motion-fallback{display:none}
 @media (prefers-reduced-motion:reduce){video.motion-plate{display:none}img.motion-fallback{display:block}}
@@ -762,3 +761,48 @@ img.motion-fallback{display:none}
 .v52-page .site-search-browse-list p{margin:4px 0 0;font-size:15px;line-height:24px;font-weight:300}
 html[data-searching] .v52-page .site-search-browse{display:none}
 .v52-page.site-search-page{padding-top:0}
+/* Phase 11: on the product and home templates, the sections below the first screen skip layout and paint until they come near
+   the viewport (their footer too: v52-chrome.css), so the relayout when Roboto (and the zh-Hant Noto subsets) arrives covers
+   only the first screen. Lab (template-vitals, LoAF median): half or less of the blocking after first paint on these pages.
+   Content stays in the DOM, the accessibility tree and find-in-page; print shows everything (base.css). The hero and the
+   section after it always render, and from 1024 px the third too (at 1440x900 it can start above the fold). No sticky or fixed
+   UI lives in these sections, and their counters reset inside them (style containment). Each section reserves a measured
+   height (below); `auto` then remembers its real one, so the page settles after the first pass. */
+@supports (content-visibility:auto){
+  .v52-product>section:nth-of-type(n+3),.c2-hero~section:nth-of-type(n+3){content-visibility:auto;contain-intrinsic-block-size:auto var(--cv-h,500px)}
+  @media (min-width:1024px){.v52-product>section:nth-of-type(3){content-visibility:visible}}
+  /* A page opened at (or sent to) an anchor in its body renders in full: the smooth scroll to the target is aimed once, so
+     sections drawn on the way, whose real height differs from the reserved one, would make it land off target. */
+  main:has(:target) :is(.v52-product>section,.c2-hero~section){content-visibility:visible}
+  /* So does a reload or a Back/Forward load (data-cv-off, app/[locale]/layout.tsx): the restored scroll offset is only right
+     if the sections above it have their real heights. */
+  html[data-cv-off] :is(.v52-product>section,.c2-hero~section){content-visibility:visible}
+  .v52-product>#p-who{--cv-h:var(--cv-p-who)}
+  .v52-product>#p-problem{--cv-h:var(--cv-p-problem)}
+  .v52-product>#p-how{--cv-h:var(--cv-p-how)}
+  .v52-product>#p-does{--cv-h:var(--cv-p-does)}
+  .v52-product>#p-value{--cv-h:var(--cv-p-value)}
+  .v52-product>#p-team{--cv-h:var(--cv-p-team)}
+  .v52-product>#p-screens{--cv-h:var(--cv-p-screens)}
+  .v52-product>#p-context{--cv-h:var(--cv-p-context)}
+  .v52-product>.final{--cv-h:var(--cv-p-final)}
+  .c2-hero~.ways{--cv-h:var(--cv-h-ways)}
+  .c2-hero~.loops{--cv-h:var(--cv-h-loops)}
+  .c2-hero~.catalog{--cv-h:var(--cv-h-catalog)}
+  .c2-hero~.solutions{--cv-h:var(--cv-h-solutions)}
+  .c2-hero~section:has(.hitl-layout){--cv-h:var(--cv-h-review)}
+  .c2-hero~.final{--cv-h:var(--cv-h-final)}
+}
+/* Measured content-box heights (median over the twelve product pages, and the home page, after every section had rendered;
+   Chromium at 390x844, 820x1180 and 1440x900, standing for <700, 700-1023 and >=1024 px). English and Chinese differ by up to
+   400 px a section on phones, so each has its own set. Re-measure after a change to these pages' copy or layout. */
+html{--cv-p-who:260px;--cv-p-problem:530px;--cv-p-how:710px;--cv-p-does:590px;--cv-p-value:510px;--cv-p-team:550px;--cv-p-screens:810px;--cv-p-context:330px;--cv-p-final:310px;--cv-h-ways:920px;--cv-h-loops:1230px;--cv-h-catalog:5500px;--cv-h-solutions:2120px;--cv-h-review:660px;--cv-h-final:370px}
+html:lang(zh){--cv-p-who:200px;--cv-p-problem:470px;--cv-p-how:580px;--cv-p-does:460px;--cv-p-value:420px;--cv-p-team:450px;--cv-p-screens:950px;--cv-p-context:330px;--cv-p-final:310px;--cv-h-ways:850px;--cv-h-loops:1140px;--cv-h-catalog:5100px;--cv-h-solutions:1940px;--cv-h-review:690px;--cv-h-final:370px}
+@media (min-width:700px){
+  html{--cv-p-who:200px;--cv-p-problem:360px;--cv-p-how:500px;--cv-p-does:320px;--cv-p-value:310px;--cv-p-team:360px;--cv-p-screens:1550px;--cv-p-context:210px;--cv-p-final:280px;--cv-h-ways:710px;--cv-h-loops:1080px;--cv-h-catalog:3070px;--cv-h-solutions:1640px;--cv-h-review:600px;--cv-h-final:350px}
+  html:lang(zh){--cv-p-who:140px;--cv-p-problem:310px;--cv-p-how:450px;--cv-p-does:270px;--cv-p-value:280px;--cv-p-team:330px;--cv-p-screens:1520px;--cv-p-context:210px;--cv-p-final:250px;--cv-h-ways:690px;--cv-h-loops:1030px;--cv-h-catalog:2940px;--cv-h-solutions:1500px;--cv-h-review:660px;--cv-h-final:320px}
+}
+@media (min-width:1024px){
+  html{--cv-p-problem:200px;--cv-p-how:310px;--cv-p-does:270px;--cv-p-value:290px;--cv-p-team:390px;--cv-p-screens:1280px;--cv-p-context:210px;--cv-p-final:280px;--cv-h-ways:550px;--cv-h-loops:670px;--cv-h-catalog:1890px;--cv-h-solutions:1310px;--cv-h-review:510px;--cv-h-final:280px}
+  html:lang(zh){--cv-p-problem:170px;--cv-p-how:260px;--cv-p-does:210px;--cv-p-value:250px;--cv-p-team:330px;--cv-p-screens:960px;--cv-p-context:210px;--cv-p-final:280px;--cv-h-ways:490px;--cv-h-loops:570px;--cv-h-catalog:1770px;--cv-h-solutions:1220px;--cv-h-review:570px;--cv-h-final:280px}
+}

@@ -151,6 +151,13 @@ test.describe("1.3 lazily rendered bands keep a stable document height", () => {
     // Chromium, Firefox, WebKit and iPhone 14 at both widths; with the old `width: auto` rule the card grew
     // by 210px at 390px as the still arrived. 24px leaves room for engine rounding, not for that jump.
     ["/en/solutions/content-production", 390, 844, 24], ["/en/solutions/content-production", 1440, 900, 24],
+    // Phase 11: product sections below the first screen are content-visibility: auto and reserve the median height of
+    // that section over the twelve products (v52-pages.css); `auto` then keeps the real one. GEO runs longer than the
+    // median, so the page grows as it is first scrolled: measured 770-914 px at 390 and 328-424 px at 1440 (en),
+    // 519-697 and 142-256 px (zh-Hant) across Chromium, Firefox, WebKit and iPhone 14. Nothing on screen moves (the
+    // growth is below the viewport; visual-layer.spec.ts checks layout shift and anchors). The budgets catch reserved
+    // heights gone stale: a copy or layout change that moves GEO further from the medians than about 10 %.
+    ["/en/products/geo", 390, 844, 1000], ["/en/products/geo", 1440, 900, 480], ["/zh-hant/products/geo", 390, 844, 760], ["/zh-hant/products/geo", 1440, 900, 300],
   ] as const) {
     test(`${path} at ${width}px drifts at most ${budget}px on the first scroll`, async ({ page }) => {
       await page.setViewportSize({ width, height });

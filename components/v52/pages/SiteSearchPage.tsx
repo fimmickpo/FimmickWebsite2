@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { zh, type Locale } from "@/lib/i18n";
 import type { SearchEntry } from "@/lib/search/types";
 import { SiteSearch, type SiteSearchText } from "@/components/v52/pages/SiteSearch";

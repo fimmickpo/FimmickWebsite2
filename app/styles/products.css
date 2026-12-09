@@ -135,5 +135,6 @@
 @media (min-width:768px){.v52-product #p-context .ctx-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 .v52-product #p-context h3{margin:0 0 var(--s-3);font-size:17px;line-height:1.4;font-weight:800;color:var(--c-title)}
 .v52-product #p-context ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-2)}
-.v52-product #p-context a{font-size:16px;line-height:1.5;color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-underline-offset:3px}
+/* inline-block so the link box is the 24px line, not the 19px glyph box (WCAG 2.5.8 target size; axe target-size). */
+.v52-product #p-context a{display:inline-block;font-size:16px;line-height:1.5;color:var(--c-title);text-decoration:underline;text-decoration-color:var(--c-green);text-underline-offset:3px}
 .v52-product #p-context a:hover{text-decoration-thickness:2px}

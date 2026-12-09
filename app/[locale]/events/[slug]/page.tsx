@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { href, formatDate, localeMeta, zh } from "@/lib/i18n";

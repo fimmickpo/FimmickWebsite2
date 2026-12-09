@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, zh, type Locale } from "@/lib/i18n";
 import { productContext, type ContextLink } from "@/lib/v52/product-context";
 

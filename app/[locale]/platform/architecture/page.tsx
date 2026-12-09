@@ -2,7 +2,7 @@
 import "@/app/styles/diagrams.css";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -11,7 +11,8 @@ import { buildingBlocks, runSteps } from "@/content/platform-pages";
 import { governanceBoundary, integrationNotes } from "@/content/platform";
 import { ui } from "@/content/ui";
 import { PageHero, SectionHead, LinkButton, TableWrap } from "@/components/ui";
-import { EnquirySection, PlatformLayersBlock } from "@/components/blocks";
+import { EnquirySection } from "@/components/blocks";
+import { PlatformLayersBlock } from "@/components/blocks-diagrams";
 
 const copy = {
   title: { en: "Platform architecture", zh: "平台架構" },

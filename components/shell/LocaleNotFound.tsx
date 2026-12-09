@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { Headline } from "@/components/motion/Headline";
@@ -52,14 +52,14 @@ export function LocaleNotFound() {
             {links.map(([path, label]) => (
               <li key={path}>
                 {/* A 404 is a dead end, not a page to prefetch from (8.2.2). */}
-                <Link className="chip" href={`${base}${path}`} prefetch={false}>
+                <Link className="chip" href={`${base}${path}`}>
                   {label}
                 </Link>
               </li>
             ))}
           </ul>
           <p style={{ marginTop: 24 }}>
-            <Link className="btn" href={base} prefetch={false}>
+            <Link className="btn" href={base}>
               {chinese ? zh("返回首頁", locale) : "Go to the homepage"}
             </Link>
           </p>

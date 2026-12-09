@@ -1,7 +1,7 @@
 // Route sheets (8.2.3), first so they keep their place before component sheets.
 import "@/app/styles/diagrams.css";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, t, zh } from "@/lib/i18n";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -11,7 +11,8 @@ import { members, memberGroups, ecosystemBoundary } from "@/content/ecosystem";
 import { Shell } from "@/components/shell/Shell";
 import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
-import { EcosystemMapBlock, EnquirySection } from "@/components/blocks";
+import { EnquirySection } from "@/components/blocks";
+import { EcosystemMapBlock } from "@/components/blocks-diagrams";
 
 const copy = {
   title: { en: "FIMMICK Ecosystem", zh: "FIMMICK 生態系統" },

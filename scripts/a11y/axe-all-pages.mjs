@@ -38,6 +38,10 @@ async function worker() {
     const path = pages[next++];
     try {
       await page.goto(base + path, { waitUntil: "load", timeout: 30_000 });
+      // Below-the-fold sections are `content-visibility: auto` (Phase 11), so until a visitor scrolls near them they are
+      // not laid out, and axe reads collapsed boxes from them (target-size then reports links as "partially obscured" by a
+      // link several screens further down). Audit the page as it is when read: everything rendered, as print does.
+      await page.addStyleTag({ content: "*{content-visibility:visible !important}" });
       await page.addScriptTag({ content: axeSource });
       const violations = await page.evaluate(async () => {
         const result = await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });

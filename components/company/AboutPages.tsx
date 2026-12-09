@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, t, zh, type L, type Locale } from "@/lib/i18n";
 import {
   architecture,

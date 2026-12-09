@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, formatDate, localeMeta, t, zh, type LegacyLocale, type Locale } from "@/lib/i18n";
 import { KNOWLEDGE_PAGE_SIZE, eventIsoDate, articleBody, articleBySlug, articleDescription, articleLinkLocale, articleCanonical, articleListing, articleLocales, contentLang as langFor, isArchiveArticle, isSummaryFixed, knowledgeArticles } from "@/lib/resources";
 import { resolveLegacyHref } from "@/lib/redirects";
@@ -186,7 +186,7 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
                 <span>{meta.author}</span>
                 {meta.section ? (
                   // The section links to its Knowledge Hub category page when that page lists this article.
-                  category ? <Link className="chip" href={href(shellLocale, `/knowledge-hub/category/${encodeURIComponent(category)}`)} prefetch={false}>{meta.section}</Link> : <span className="chip">{meta.section}</span>
+                  category ? <Link className="chip" href={href(shellLocale, `/knowledge-hub/category/${encodeURIComponent(category)}`)}>{meta.section}</Link> : <span className="chip">{meta.section}</span>
                 ) : null}
               </p>
               <div className="prose" lang={bodyLang} style={{ marginTop: 32 }}>
@@ -201,7 +201,7 @@ export async function ArticleView({ slug, locale, shellLocale }: { slug: string;
                         {/* A target only in another language says so before the click. */}
                         {b.titleLocale !== source ? ` · ${languageName[source][b.titleLocale]}` : null}
                       </span>
-                      <Link href={href(articleLinkLocale(b.slug, shellLocale), paths.article(b.slug))} prefetch={false} lang={localeMeta[b.titleLocale].htmlLang}>
+                      <Link href={href(articleLinkLocale(b.slug, shellLocale), paths.article(b.slug))} lang={localeMeta[b.titleLocale].htmlLang}>
                         {b.title} <span aria-hidden="true">→</span>
                       </Link>
                     </p>

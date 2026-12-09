@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { href, t, zh, type Locale } from "@/lib/i18n";
 import { isFaq, isSlot, type TreeNode } from "@/lib/v52/pages/tree";
 import { solutionRelated } from "@/lib/v52/related-links";

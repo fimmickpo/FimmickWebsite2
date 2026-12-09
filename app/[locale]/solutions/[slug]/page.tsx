@@ -19,7 +19,9 @@ import type { SolutionId } from "@/content/types";
 import { casesFor } from "@/content/relations";
 import { PageHero, SectionHead, LinkButton, Faq, Chips } from "@/components/ui";
 import { solutionPhotos } from "@/content/photography";
-import { BeforeAfterBlock, CaseCards, EnquirySection, ExampleBlock, FlowStrip, IndustryCards, RelatedSection, ServiceCards, StatusPanel } from "@/components/blocks";
+import { CaseCards, EnquirySection, FlowStrip, IndustryCards, RelatedSection, ServiceCards, StatusPanel } from "@/components/blocks";
+import { BeforeAfterBlock } from "@/components/blocks-diagrams";
+import { ExampleBlock } from "@/components/blocks-examples";
 
 export const dynamicParams = false;
 export function generateStaticParams() {

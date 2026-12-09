@@ -3,7 +3,7 @@ import "@/app/styles/diagrams.css";
 import "@/app/styles/examples.css";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
 import { href, locales, t, zh } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/page";
@@ -13,7 +13,8 @@ import type { EnquiryContext } from "@/lib/intent";
 import { capabilities, type Capability } from "@/content/platform-pages";
 import { ui } from "@/content/ui";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
-import { EnquirySection, ExampleBlock, FlowStrip, FunctionCards, IndustryCards, ProductCards, RelatedSection, ServiceCards, SolutionCards } from "@/components/blocks";
+import { EnquirySection, FlowStrip, FunctionCards, IndustryCards, ProductCards, RelatedSection, ServiceCards, SolutionCards } from "@/components/blocks";
+import { ExampleBlock } from "@/components/blocks-examples";
 
 type Props = { params: Promise<{ locale: string; capability: string }> };
 

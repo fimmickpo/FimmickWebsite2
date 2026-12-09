@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { useState } from "react";
 
 export type RoadmapStep = { id: string; number: string; name: string; decision: string; inputs: string; deliverable: string; humanRole: string; link?: { label: string; href: string } };

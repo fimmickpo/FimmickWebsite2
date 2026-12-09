@@ -11,7 +11,7 @@ import { ui } from "@/content/ui";
 import type { ProductId, ServiceId } from "@/content/types";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
 import { CaseCards, EnquirySection, IndustryCards, ProductCards, RelatedSection, ServiceCards } from "@/components/blocks";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 
 /**
  * A service page in the industry-page layout (hero with a starting-scope card, the work, a suggested

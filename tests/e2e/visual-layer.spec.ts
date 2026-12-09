@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { LOOP_AV1_DECODING, LOOP_MP4_TYPE, LOOP_WEBM_TYPE } from "@/lib/v52/loop-choice";
 
 /**
  * Product loops (components/v52/media): poster first, one plays at a time, never against the visitor.
@@ -19,6 +20,86 @@ async function scrollToLoop(page: Page, index = 0) {
 const isPaused = (page: Page, index = 0) =>
   page.locator("[data-loop] video").nth(index).evaluate((v) => (v as HTMLVideoElement).paused);
 
+const currentSrc = (page: Page, index = 0) =>
+  page.locator("[data-loop] video").nth(index).evaluate((v) => (v as HTMLVideoElement).currentSrc);
+
+type LoopKind = "webm" | "mp4";
+type LoopEngine = { chosen: LoopKind; playable: Record<LoopKind, boolean> };
+
+/**
+ * What this engine tells the page, read the way LoopPlayer reads it: the player picks the AV1 WebM exactly when
+ * decodingInfo (same config) says supported && smooth, else the MP4; canPlayType says which files it can play
+ * at all (Linux WebKit in CI may decode neither). Decided in the page, not by browser name. `noAnswer` skips
+ * the query, for a page whose decodingInfo is stubbed never to answer (the player then takes the MP4).
+ */
+const loopEngine = (page: Page, noAnswer = false): Promise<LoopEngine> =>
+  page.evaluate(
+    async ({ config, webmType, mp4Type, noAnswer }) => {
+      let smoothAv1 = false;
+      try {
+        const mc = navigator.mediaCapabilities;
+        if (!noAnswer && mc && typeof mc.decodingInfo === "function") {
+          const r = await mc.decodingInfo(config as MediaDecodingConfiguration);
+          smoothAv1 = r.supported && r.smooth;
+        }
+      } catch {
+        smoothAv1 = false;
+      }
+      const v = document.createElement("video");
+      return {
+        chosen: (smoothAv1 ? "webm" : "mp4") as "webm" | "mp4",
+        playable: { webm: v.canPlayType(webmType) !== "", mp4: v.canPlayType(mp4Type) !== "" },
+      };
+    },
+    { config: LOOP_AV1_DECODING, webmType: LOOP_WEBM_TYPE, mp4Type: LOOP_MP4_TYPE, noAnswer },
+  );
+
+const otherKind = (k: LoopKind): LoopKind => (k === "webm" ? "mp4" : "webm");
+/** The file the loop should end up playing: the chosen one, else (after the one-time swap) the other, else none. */
+const playsFile = ({ chosen, playable }: LoopEngine): LoopKind | null =>
+  playable[chosen] ? chosen : playable[otherKind(chosen)] ? otherKind(chosen) : null;
+const endsWith = (k: LoopKind) => (k === "webm" ? /\.webm$/ : /\.mp4$/);
+
+/** Skips a test whose premise is a playing loop in an engine that can play neither file. */
+async function skipUnlessLoopsPlay(page: Page) {
+  test.skip(playsFile(await loopEngine(page)) === null, "this engine can play neither loop file (canPlayType is empty for both)");
+}
+
+/** Records every -loop. request that fails or comes back 400+. */
+function watchLoopRequests(page: Page) {
+  const bad: string[] = [];
+  page.on("requestfailed", (r) => {
+    if (/-loop\./.test(r.url())) bad.push(`${r.url()} failed: ${r.failure()?.errorText}`);
+  });
+  page.on("response", (r) => {
+    if (/-loop\./.test(r.url()) && r.status() >= 400) bad.push(`${r.url()} ${r.status()}`);
+  });
+  return bad;
+}
+
+/**
+ * After the first loop was asked to play: exactly one source. Where the chosen file plays, it is the one
+ * playing and no loop request failed; where only the other plays, the one-time swap plays that; where neither
+ * plays, the loop is left paused with the button on Play (the structural part still holds).
+ */
+async function expectLoopOutcome(page: Page, engine: LoopEngine, bad: string[]) {
+  const sources = firstLoop(page).locator("video source");
+  await expect(sources).toHaveCount(1);
+  const file = playsFile(engine);
+  if (file) {
+    await expect.poll(() => isPaused(page)).toBe(false);
+    await expect.poll(() => currentSrc(page)).toMatch(endsWith(file));
+    // Long enough for an engine to give up on a source and move to the next (what two sources did on WebKit).
+    await page.waitForTimeout(1500);
+    if (file === engine.chosen) expect(bad).toEqual([]);
+  } else {
+    await expect.poll(() => isPaused(page)).toBe(true);
+    await expect(firstLoop(page).locator(".vl-loop__btn")).toHaveText("Play");
+    expect([LOOP_WEBM_TYPE, LOOP_MP4_TYPE]).toContain(await sources.first().getAttribute("type"));
+  }
+  await expect(sources).toHaveCount(1);
+}
+
 test("a loop below the fold loads only its poster until scrolled to", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (r) => {
@@ -28,11 +109,16 @@ test("a loop below the fold loads only its poster until scrolled to", async ({ p
   await expect(firstLoop(page)).toBeAttached();
   await page.waitForTimeout(1000);
   expect(requests).toHaveLength(0);
+  await skipUnlessLoopsPlay(page);
 
   await scrollToLoop(page);
   await expect.poll(() => isPaused(page)).toBe(false);
-  // The request follows play() by a moment (WebKit on a phone: most of a second).
-  await expect.poll(() => requests.length).toBeGreaterThanOrEqual(1);
+  // The request follows play() by a moment (WebKit on a phone: most of a second). Playwright's Windows WebKit
+  // fetches an MP4 in its media player, outside the page's network events, so there the clip's metadata
+  // arriving (readyState >= HAVE_METADATA) is the evidence instead.
+  await expect
+    .poll(async () => requests.length > 0 || (await page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).readyState)) >= 1)
+    .toBe(true);
 });
 
 test.describe("loop sources", () => {
@@ -62,17 +148,132 @@ test.describe("loop sources", () => {
     const btn = firstLoop(page).locator(".vl-loop__btn");
     await expect(btn).toHaveText("Play");
 
+    const engine = await loopEngine(page);
+    await btn.click();
+    await expectLoopOutcome(page, engine, []);
+  });
+
+  test("a played loop has one source, chosen by what the engine decodes, and abandons no request", async ({ page }) => {
+    const bad = watchLoopRequests(page);
+    await page.goto("/en");
+    const engine = await loopEngine(page);
+    await scrollToLoop(page);
+    await expectLoopOutcome(page, engine, bad);
+  });
+
+  for (const [name, caps] of [
+    ["has no navigator.mediaCapabilities", "missing"],
+    ["has not answered yet", "pending"],
+  ] as const) {
+    test(`a browser that ${name} plays the MP4 and abandons no request`, async ({ page }) => {
+      await page.addInitScript((mode) => {
+        Object.defineProperty(Navigator.prototype, "mediaCapabilities", {
+          configurable: true,
+          get: () => (mode === "missing" ? undefined : { decodingInfo: () => new Promise(() => {}) }),
+        });
+      }, caps);
+      const bad = watchLoopRequests(page);
+      await page.goto("/en");
+      // The stub hides the engine's answer from loopEngine too, so it reports "mp4" like the player.
+      const engine = await loopEngine(page, caps === "pending");
+      expect(engine.chosen).toBe("mp4");
+      await scrollToLoop(page);
+      await expectLoopOutcome(page, engine, bad);
+    });
+  }
+
+  test("a loop whose chosen file fails plays the other one, once", async ({ page, browserName }) => {
+    // Playwright's Windows WebKit fetches media outside the page's network, so a route cannot fail it there.
+    test.skip(browserName === "webkit", "media requests are not routable in Playwright's WebKit");
+    await page.goto("/en");
+    const engine = await loopEngine(page);
+    const other = otherKind(engine.chosen);
+    test.skip(!engine.playable[other], `this engine cannot play the ${other} fallback`);
+    await page.route(new RegExp(`-loop\\.${engine.chosen}$`), (route) => route.fulfill({ status: 404, body: "" }));
+    await scrollToLoop(page);
+    await expect.poll(() => isPaused(page)).toBe(false);
+    await expect.poll(() => currentSrc(page)).toMatch(endsWith(other));
+    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
+    await expect(firstLoop(page).locator(".vl-loop__btn")).toHaveText("Pause");
+  });
+
+  // iOS Low Power Mode with a dead WebM on a device that answers smooth AV1: autoplay is refused; Play fails
+  // the WebM and swaps to the MP4, whose play (from the error event, outside the gesture) is refused too and
+  // strips it. The next Play must bring back the MP4, not the dead WebM.
+  test("after a swap, a refused play re-attaches the file it swapped to", async ({ page, browserName }) => {
+    test.skip(browserName === "webkit", "media requests are not routable in Playwright's WebKit");
+    await page.addInitScript(() => {
+      const w = window as unknown as { __allow: boolean; __playCalls: number };
+      w.__allow = false;
+      w.__playCalls = 0;
+      // Only a play made inside a visitor's click is allowed; every other play is refused like Low Power Mode.
+      document.addEventListener("click", () => (w.__allow = true), { capture: true });
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+        w.__playCalls++;
+        if (!w.__allow) return Promise.reject(new DOMException("The request is not allowed.", "NotAllowedError"));
+        w.__allow = false;
+        return play.call(this);
+      };
+    });
+    const requests: string[] = [];
+    page.on("request", (r) => {
+      if (LOOP_FILES.test(r.url())) requests.push(r.url());
+    });
+    await page.goto("/en");
+    const engine = await loopEngine(page);
+    const other = otherKind(engine.chosen);
+    test.skip(!engine.playable[other], `this engine cannot play the ${other} fallback`);
+    await page.route(new RegExp(`-loop\\.${engine.chosen}$`), (route) => route.fulfill({ status: 404, body: "" }));
+    const video = page.locator("[data-loop] video").first();
+    const state = () => video.evaluate((v) => ({ sources: v.querySelectorAll("source").length, paused: (v as HTMLVideoElement).paused }));
+    await scrollToLoop(page);
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __playCalls: number }).__playCalls)).toBeGreaterThanOrEqual(1);
+    await expect.poll(state).toEqual({ sources: 0, paused: true });
+
+    const btn = firstLoop(page).locator(".vl-loop__btn");
+    await btn.click(); // the chosen file 404s, the swap's play is refused, and the swapped-to source is stripped
+    await expect.poll(() => requests.some((u) => u.endsWith(`.${engine.chosen}`))).toBe(true);
+    await expect.poll(state).toEqual({ sources: 0, paused: true });
+    await expect(btn).toHaveText("Play");
+
     await btn.click();
     await expect.poll(() => isPaused(page)).toBe(false);
-    await expect
-      .poll(() => page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).currentSrc))
-      .toMatch(/\.(webm|mp4)$/);
-    await expect(firstLoop(page).locator("video source")).toHaveCount(2);
+    await expect.poll(() => currentSrc(page)).toMatch(endsWith(other));
+    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
+    await expect(btn).toHaveText("Pause");
+  });
+
+  test("a loop whose files both fail stays paused on Play and stops trying", async ({ page, browserName }) => {
+    test.skip(browserName === "webkit", "media requests are not routable in Playwright's WebKit");
+    const requests: string[] = [];
+    page.on("request", (r) => {
+      if (LOOP_FILES.test(r.url())) requests.push(r.url());
+    });
+    await page.route(/-loop\.(webm|mp4)$/, (route) => route.fulfill({ status: 404, body: "" }));
+    await page.goto("/en");
+    await scrollToLoop(page);
+    await expect.poll(() => requests.some((u) => u.endsWith(".webm")) && requests.some((u) => u.endsWith(".mp4"))).toBe(true);
+    await expect.poll(() => isPaused(page)).toBe(true);
+    const btn = firstLoop(page).locator(".vl-loop__btn");
+    await expect(btn).toHaveText("Play");
+    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
+    // No retry loop: scrolling away and back, or pressing Play, fetches nothing more.
+    const seen = requests.length;
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(300);
+    await scrollToLoop(page);
+    await btn.click();
+    await page.waitForTimeout(1500);
+    expect(requests.length).toBe(seen);
+    expect(await isPaused(page)).toBe(true);
+    await expect(btn).toHaveText("Play");
   });
 
   test("a second play does not duplicate sources", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/en");
+    await skipUnlessLoopsPlay(page);
     await scrollToLoop(page);
     const btn = firstLoop(page).locator(".vl-loop__btn");
     await btn.click();
@@ -81,7 +282,7 @@ test.describe("loop sources", () => {
     await expect.poll(() => isPaused(page)).toBe(true);
     await btn.click();
     await expect.poll(() => isPaused(page)).toBe(false);
-    await expect(firstLoop(page).locator("video source")).toHaveCount(2);
+    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
   });
 });
 
@@ -125,20 +326,33 @@ test("a refused autoplay leaves no sources, and a later Play still plays", async
   await scrollToLoop(page);
   await expect.poll(() => page.evaluate(() => (window as unknown as { __playCalls: number }).__playCalls)).toBeGreaterThanOrEqual(1);
   const btn = firstLoop(page).locator(".vl-loop__btn");
+  // Settled: the refused play took its source off again, leaving the video empty (NETWORK_EMPTY) and paused.
+  await expect
+    .poll(() =>
+      page
+        .locator("[data-loop] video")
+        .first()
+        .evaluate((v) => ({ sources: v.querySelectorAll("source").length, network: (v as HTMLVideoElement).networkState, paused: (v as HTMLVideoElement).paused })),
+    )
+    .toEqual({ sources: 0, network: 0, paused: true });
   await expect(btn).toHaveText("Play");
-  await expect(firstLoop(page).locator("video source")).toHaveCount(0);
-  expect(await page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).networkState)).toBe(0); // NETWORK_EMPTY
+  await skipUnlessLoopsPlay(page);
 
-  // The visitor presses Play once playback is allowed: the sources go back on and the clip plays.
-  await page.evaluate(() => ((window as unknown as { __refuse: boolean }).__refuse = false));
+  // The visitor presses Play once playback is allowed: the source goes back on and the clip plays. Playback is
+  // allowed from the click itself (a capture listener runs before the player's), so an intersection update
+  // cannot autoplay the loop just before the click and turn that click into a Pause.
+  await page.evaluate(() =>
+    document.addEventListener("click", () => ((window as unknown as { __refuse: boolean }).__refuse = false), { capture: true, once: true }),
+  );
   await btn.click();
   await expect.poll(() => isPaused(page)).toBe(false);
-  await expect(firstLoop(page).locator("video source")).toHaveCount(2);
+  await expect(firstLoop(page).locator("video source")).toHaveCount(1);
   await expect(btn).toHaveText("Pause");
 });
 
 test("a paused loop stays paused after scrolling away and back", async ({ page, browserName }) => {
   await page.goto("/en");
+  await skipUnlessLoopsPlay(page);
   await scrollToLoop(page);
   await expect.poll(() => isPaused(page)).toBe(false);
   // Firefox: pause a loop that is really playing (frames advancing), not one whose play() is still pending,
@@ -162,6 +376,7 @@ test("a paused loop stays paused after scrolling away and back", async ({ page, 
 
 test("hiding the tab pauses the playing loop", async ({ page }) => {
   await page.goto("/en");
+  await skipUnlessLoopsPlay(page);
   await scrollToLoop(page);
   await expect.poll(() => isPaused(page)).toBe(false);
 
@@ -178,9 +393,51 @@ test("hiding the tab pauses the playing loop", async ({ page }) => {
   await expect.poll(() => isPaused(page)).toBe(false);
 });
 
+test("a loop whose files both fail gives up the autoplay slot and its Play pauses nothing", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "media requests are not routable in Playwright's WebKit");
+  await page.setViewportSize({ width: 1440, height: 2400 });
+  await page.goto("/en");
+  await skipUnlessLoopsPlay(page);
+  const loops = page.locator("[data-loop]");
+  await expect.poll(() => loops.count()).toBeGreaterThanOrEqual(2);
+  const files = await loops.first().locator("video").evaluate((v) => [(v as HTMLVideoElement).dataset.webm!, (v as HTMLVideoElement).dataset.mp4!]);
+  const second = await loops.nth(1).locator("video").evaluate((v) => (v as HTMLVideoElement).dataset.webm);
+  expect(second).not.toBe(files[0]);
+  await page.route((url) => files.includes(url.pathname), (route) => route.fulfill({ status: 404, body: "" }));
+  // The first loop wholly in view and the second at least half (but less): the broken first loop is the more
+  // visible, so only skipping it lets the second autoplay.
+  // Repeated: sections below the fold skip rendering (content-visibility: auto) until near, so the first
+  // scroll can move the layout.
+  for (let i = 0; i < 4; i++) {
+    await page.evaluate(() => {
+      const [a, b] = Array.from(document.querySelectorAll("[data-loop]")).map((el) => el.getBoundingClientRect());
+      const top = window.scrollY + b.bottom - window.innerHeight - b.height * 0.2; // b ends 20% below the fold
+      window.scrollTo({ top: Math.min(top, window.scrollY + a.top), behavior: "instant" });
+    });
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))));
+  }
+  const ratio = (i: number) =>
+    loops.nth(i).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return (Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0))) / r.height;
+    });
+  expect(await ratio(0)).toBeGreaterThan(await ratio(1));
+  expect(await ratio(1)).toBeGreaterThanOrEqual(0.5);
+  const playingIndexes = () =>
+    page.locator("[data-loop] video").evaluateAll((vs) => vs.flatMap((v, i) => ((v as HTMLVideoElement).paused ? [] : [i])));
+  await expect.poll(playingIndexes).toEqual([1]);
+  await expect(loops.first().locator(".vl-loop__btn")).toHaveText("Play");
+
+  await loops.first().locator(".vl-loop__btn").click();
+  await page.waitForTimeout(800);
+  expect(await playingIndexes()).toEqual([1]);
+  await expect(loops.first().locator(".vl-loop__btn")).toHaveText("Play");
+});
+
 test("only one loop plays at once, and a visitor's Play wins", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 2400 });
   await page.goto("/en");
+  await skipUnlessLoopsPlay(page);
   const loops = page.locator("[data-loop]");
   await expect.poll(() => loops.count()).toBeGreaterThanOrEqual(2);
   // Centre the span from the first loop's top to the second's bottom (the two job loops are a job apart,
@@ -483,4 +740,178 @@ test("screen cards reserve the still's box before it loads, whole, at most 320 p
       }
     }
   }
+});
+
+/**
+ * Phase 11: the product and home sections below the first screen are `content-visibility: auto`
+ * (v52-pages.css), so the browser skips their layout until they near the viewport. They must still be
+ * reachable, steady, revealed and printed.
+ */
+test.describe("sections that skip rendering until near the viewport", () => {
+  const settle = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))));
+
+  /** Scrolls from top to bottom in steps of 80 % of the viewport, waiting for each step to render. */
+  async function scrollThrough(page: Page) {
+    for (let i = 0; i < 80; i++) {
+      const done = await page.evaluate(() => {
+        window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: "instant" });
+        return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      });
+      await settle(page);
+      await page.waitForTimeout(60);
+      if (done) break;
+    }
+  }
+
+  test("an in-page anchor into a skipped section lands on its heading", async ({ page }) => {
+    // Another product page first, so the site fonts are cached: WebKit aims the smooth fragment scroll once, and a
+    // Roboto swap during it overshoots by about 200 px on iPhone 14 even with content-visibility switched off (3 of 8
+    // runs, Phase 11). That race is not what this test is about.
+    await page.goto("/en/products/crm-ops", { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.goto("/en/products/geo#p-context", { waitUntil: "load" });
+    // Below the fixed header and inside the viewport: the smooth scroll is aimed once, so it lands right only if
+    // the sections it passes keep their height as they are drawn (v52-pages.css renders them all for a target).
+    const place = () => page.locator("#p-context h2").evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return { top: Math.round(r.top), bottom: Math.round(r.bottom), header: Math.round(document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0), height: window.innerHeight };
+    });
+    const landed = async () => {
+      const p = await place();
+      expect(p.top, JSON.stringify(p)).toBeGreaterThanOrEqual(p.header - 1);
+      expect(p.bottom, JSON.stringify(p)).toBeLessThanOrEqual(p.height);
+    };
+    await expect(landed).toPass({ timeout: 10_000 });
+    // Still there once the page has settled.
+    await page.waitForTimeout(500);
+    await landed();
+
+    // A link to the same anchor from the top of the page (a same-document jump) lands there too.
+    await page.goto("/en/products/geo", { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => { location.hash = "p-context"; });
+    await expect(landed).toPass({ timeout: 10_000 });
+  });
+
+  for (const path of ["/en/products/geo", "/zh-hant/products/geo", "/en", "/zh-hant"]) {
+    test(`${path}: scrolling to the end shifts nothing, and every reveal ends whole`, async ({ page }) => {
+      await page.addInitScript(() => {
+        const w = window as unknown as { __shift: number };
+        w.__shift = 0;
+        if (PerformanceObserver.supportedEntryTypes?.includes("layout-shift")) {
+          new PerformanceObserver((list) => {
+            for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) w.__shift += e.value;
+          }).observe({ type: "layout-shift", buffered: true });
+        }
+      });
+      await page.goto(path, { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      // The rule is live in engines that support it (a control, so the checks below are not vacuous).
+      if (await page.evaluate(() => CSS.supports("content-visibility: auto"))) {
+        const skipped = await page.locator("main section").evaluateAll((els) => els.filter((el) => getComputedStyle(el).contentVisibility === "auto").length);
+        expect(skipped).toBeGreaterThan(0);
+      }
+      await scrollThrough(page);
+      await page.waitForTimeout(300);
+      expect(await page.evaluate(() => (window as unknown as { __shift: number }).__shift)).toBeLessThanOrEqual(0.1);
+
+      // Every reveal section has played and stays whole: fully opaque, at rest.
+      const reveals = await page.locator(".vl-reveal").evaluateAll((els) => els.map((el) => {
+        const cs = getComputedStyle(el);
+        return { id: el.id || el.className, opacity: cs.opacity, transform: cs.transform };
+      }));
+      expect(reveals.length).toBeGreaterThan(0);
+      for (const r of reveals) {
+        expect(r.opacity, r.id).toBe("1");
+        expect(["none", "matrix(1, 0, 0, 1, 0, 0)"], r.id).toContain(r.transform);
+      }
+      // Every screen card has entered: ScreenReveal's IntersectionObserver saw it. The home pages have them (the solution
+      // cards); the GEO pages render none (their screens are still figures), so there the check is empty.
+      const cards = page.locator("[data-screen-card]");
+      if (path === "/en") expect(await cards.count()).toBeGreaterThan(0);
+      await expect.poll(() => cards.evaluateAll((els) => els.filter((el) => !el.hasAttribute("data-in")).length)).toBe(0);
+    });
+  }
+
+  for (const path of ["/en/products/geo", "/zh-hant/products/geo"]) {
+    test(`${path}: a soft Back from a link in the page returns to the same section`, async ({ page }) => {
+      // An in-page link is an App Router navigation, so Back is a popstate in the same document: the navigation type stays
+      // the first load's, and the boot script's popstate listener (app/[locale]/layout.tsx) sets data-cv-off.
+      await page.setViewportSize({ width: 390, height: 844 });
+      const top = () => page.locator("#p-team h2").evaluate((el) => Math.round(el.getBoundingClientRect().top));
+      await page.goto(path, { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      await scrollThrough(page);
+      await page.locator("#p-team").evaluate((el) => { el.scrollIntoView({ behavior: "instant" }); window.scrollBy({ top: -120, behavior: "instant" }); });
+      await settle(page);
+      await page.waitForTimeout(300);
+      const before = await top();
+      await page.evaluate(() => { (window as unknown as { __sameDoc: boolean }).__sameDoc = true; });
+      // A script click, so Playwright does not scroll the link into view first.
+      await page.locator('main a[href$="/solutions/property"]').first().evaluate((a) => (a as HTMLAnchorElement).click());
+      await page.waitForURL(/\/solutions\/property$/);
+      await page.waitForTimeout(500);
+      await page.goBack();
+      await page.waitForURL(/\/products\/geo$/);
+      expect(await page.evaluate(() => (window as unknown as { __sameDoc?: boolean }).__sameDoc), "a soft navigation").toBe(true);
+      await expect(async () => expect(Math.abs((await top()) - before), "after Back").toBeLessThanOrEqual(24)).toPass({ timeout: 10_000 });
+      await page.waitForTimeout(500);
+      expect(Math.abs((await top()) - before), "after Back, settled").toBeLessThanOrEqual(24);
+    });
+  }
+
+  test("Back and reload return to the same spot", async ({ page }) => {
+    // Without the bfcache (Playwright's case, and many real ones) the browser restores the old scroll offset into a
+    // freshly laid-out page; the layout's boot script marks those loads (data-cv-off) so every section has its real height.
+    const top = () => page.locator("#p-context h2").evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    await page.goto("/en/products/geo", { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+    await scrollThrough(page);
+    await page.locator("#p-context").evaluate((el) => { el.scrollIntoView({ behavior: "instant" }); window.scrollBy({ top: -120, behavior: "instant" }); });
+    await settle(page);
+    await page.waitForTimeout(300);
+    const before = await top();
+    expect(await page.evaluate(() => document.documentElement.hasAttribute("data-cv-off"))).toBe(false);
+
+    await page.goto("/en/products/ai-website", { waitUntil: "load" });
+    await page.goBack({ waitUntil: "load" });
+    await expect(async () => expect(Math.abs((await top()) - before), "after Back").toBeLessThanOrEqual(24)).toPass({ timeout: 10_000 });
+    await page.waitForTimeout(500);
+    expect(Math.abs((await top()) - before), "after Back, settled").toBeLessThanOrEqual(24);
+
+    await page.reload({ waitUntil: "load" });
+    await expect(async () => expect(Math.abs((await top()) - before), "after reload").toBeLessThanOrEqual(24)).toPass({ timeout: 10_000 });
+    await page.waitForTimeout(500);
+    expect(Math.abs((await top()) - before), "after reload, settled").toBeLessThanOrEqual(24);
+  });
+
+  test("nothing in the first viewport skips rendering", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "a selector check; one engine is enough");
+    for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+      await page.setViewportSize(vp);
+      for (const path of ["/en", "/zh-hant", "/en/products/geo", "/zh-hant/products/geo"]) {
+        await page.goto(path, { waitUntil: "load" });
+        await page.evaluate(() => document.fonts.ready);
+        const visibleAuto = await page.evaluate(() => [...document.querySelectorAll("body *")]
+          .filter((el) => getComputedStyle(el).contentVisibility === "auto" && el.getBoundingClientRect().top < window.innerHeight)
+          .map((el) => `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}.${String(el.className).split(" ")[0]}`));
+        expect(visibleAuto, `${path} at ${vp.width}`).toEqual([]);
+        // Control: the rule is live on this page, below the fold.
+        expect(await page.evaluate(() => [...document.querySelectorAll("main section")].some((el) => getComputedStyle(el).contentVisibility === "auto")), path).toBe(true);
+      }
+    }
+  });
+
+  test("printing renders every section", async ({ page }) => {
+    for (const path of ["/en", "/en/products/geo"]) {
+      await page.goto(path, { waitUntil: "load" });
+      if (!(await page.evaluate(() => CSS.supports("content-visibility: auto")))) continue;
+      const sections = page.locator("main section, footer.site-footer");
+      expect(await sections.evaluateAll((els) => els.filter((el) => getComputedStyle(el).contentVisibility === "auto").length), path).toBeGreaterThan(0);
+      await page.emulateMedia({ media: "print" });
+      const values = await sections.evaluateAll((els) => [...new Set(els.map((el) => getComputedStyle(el).contentVisibility))]);
+      expect(values, path).toEqual(["visible"]);
+      await page.emulateMedia({ media: "screen" });
+    }
+  });
 });

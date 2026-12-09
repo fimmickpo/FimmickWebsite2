@@ -15,7 +15,9 @@ import { ui } from "@/content/ui";
 import { Shell } from "@/components/shell/Shell";
 import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
-import { BeforeAfterBlock, EditorialList, EnquirySection, ExampleBlock, PlatformLayersBlock } from "@/components/blocks";
+import { EditorialList, EnquirySection } from "@/components/blocks";
+import { BeforeAfterBlock, PlatformLayersBlock } from "@/components/blocks-diagrams";
+import { ExampleBlock } from "@/components/blocks-examples";
 import { FlowScene } from "@/components/diagrams/FlowScene";
 
 const copy = {
