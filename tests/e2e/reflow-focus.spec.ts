@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { tabKey } from "./helpers/keys";
 
 /**
  * Audit phase 9: two WCAG checks axe does not make.
@@ -35,12 +36,12 @@ const focusSignature = () => {
 const frames = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
 
 for (const path of ["/en", "/zh-hant/products", "/en/services/seo-aeo", "/en/cases", "/en/contact"]) {
-  test(`${path}: every element Tab reaches shows focus`, async ({ page }) => {
+  test(`${path}: every element Tab reaches shows focus`, async ({ page, browserName }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path, { waitUntil: "load" });
     const invisible: string[] = [];
     for (let i = 0; i < 40; i++) {
-      await page.keyboard.press("Tab");
+      await page.keyboard.press(tabKey(browserName));
       await page.evaluate(frames);
       if (await page.evaluate(() => document.activeElement === document.body)) continue;
       const focused = await page.evaluate(focusSignature);

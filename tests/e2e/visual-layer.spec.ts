@@ -258,6 +258,7 @@ test("home sections never fade: every reveal section is fully opaque at rest, en
     for (const i of atRest) expect(await opacity(i), `${vp.width} at rest #${i}`).toBe("1");
 
     let moving = 0;
+    const scrollTimeline = await page.evaluate(() => CSS.supports("animation-timeline: view()"));
     for (let i = 0; i < n; i++) {
       // Entering: the section's top 40 px into the viewport, mid-way through the reveal's range.
       await sections.nth(i).evaluate((el) => {
@@ -274,8 +275,19 @@ test("home sections never fade: every reveal section is fully opaque at rest, en
       await page.waitForTimeout(100);
       expect(await opacity(i), `${vp.width} in view #${i}`).toBe("1");
     }
-    // Control: the reveal is running in this browser, so the opacity checks above saw it mid-motion.
-    expect(moving, `${vp.width} sections mid-rise`).toBeGreaterThan(0);
+    if (scrollTimeline) {
+      // Control: the reveal is running in this browser, so the opacity checks above saw it mid-motion.
+      expect(moving, `${vp.width} sections mid-rise`).toBeGreaterThan(0);
+    } else {
+      // No scroll-linked animation here (Firefox): the fallback is no animation at all, fully visible.
+      const states = await sections.evaluateAll((els) =>
+        els.map((el) => {
+          const s = getComputedStyle(el);
+          return { name: s.animationName, opacity: s.opacity };
+        }),
+      );
+      for (const s of states) expect(s.name === "none" || s.opacity === "1", `${vp.width} fallback ${JSON.stringify(s)}`).toBe(true);
+    }
   }
 });
 

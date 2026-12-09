@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { tabKey } from "./helpers/keys";
 
 /** Award pass 2, Phase 4: footer, mega menu, contact disclosure, share images and the wide hero. */
 
@@ -78,13 +79,13 @@ test.describe("4.2 mega menu", () => {
     await expect(page.locator(".mega-scrim")).toHaveCount(0);
   });
 
-  test("Tab out of the nav closes the panel", async ({ page }) => {
+  test("Tab out of the nav closes the panel", async ({ page, browserName }) => {
     await page.goto("/en");
     const last = page.locator(".nav-desktop button.nav-link").first();
     await last.click();
     await expect(last).toHaveAttribute("aria-expanded", "true");
     await page.locator(".nav-item.is-open a").last().focus();
-    await page.keyboard.press("Tab");
+    await page.keyboard.press(tabKey(browserName));
     await expect(last).toHaveAttribute("aria-expanded", "false");
   });
 
