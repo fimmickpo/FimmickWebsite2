@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseLoop, createPlayTokens, pickLoopSource, playFailure, shouldEmptyAfterFailure } from "@/lib/v52/loop-choice";
+import { chooseLoop, createPlayTokens, fallbackSource, pickLoopSource, playFailure, shouldEmptyAfterFailure } from "@/lib/v52/loop-choice";
 
 const figs = ["a", "b", "c"];
 const none = () => false;
@@ -85,5 +85,21 @@ describe("shouldEmptyAfterFailure", () => {
     expect(shouldEmptyAfterFailure(new Error("boom"), false)).toBe(false);
     expect(shouldEmptyAfterFailure(null, false)).toBe(false);
     expect(shouldEmptyAfterFailure(undefined, false)).toBe(false);
+  });
+});
+
+describe("fallbackSource", () => {
+  const both = { webm: "/a.webm", mp4: "/a.mp4" };
+  it("swaps a failed source for the other file, once", () => {
+    expect(fallbackSource("webm", false, both)).toBe("mp4");
+    expect(fallbackSource("mp4", false, both)).toBe("webm");
+  });
+  it("gives up after one swap, so a page where both fail does not loop", () => {
+    expect(fallbackSource("mp4", true, both)).toBeNull();
+    expect(fallbackSource("webm", true, both)).toBeNull();
+  });
+  it("gives up when the clip has no other file", () => {
+    expect(fallbackSource("webm", false, { webm: "/a.webm" })).toBeNull();
+    expect(fallbackSource("mp4", false, { mp4: "/a.mp4", webm: "" })).toBeNull();
   });
 });

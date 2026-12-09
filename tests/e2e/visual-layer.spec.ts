@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { LOOP_AV1_DECODING, LOOP_MP4_TYPE, LOOP_WEBM_TYPE } from "@/lib/v52/loop-choice";
 
 /**
  * Product loops (components/v52/media): poster first, one plays at a time, never against the visitor.
@@ -22,9 +23,82 @@ const isPaused = (page: Page, index = 0) =>
 const currentSrc = (page: Page, index = 0) =>
   page.locator("[data-loop] video").nth(index).evaluate((v) => (v as HTMLVideoElement).currentSrc);
 
-// The one source LoopPlayer picks: the AV1 WebM where mediaCapabilities says it decodes smoothly (Chromium,
-// Firefox), else the MP4 (Playwright's WebKit has no navigator.mediaCapabilities, or no AV1 decoder).
-const expectedLoopFile = (browserName: string) => (browserName === "webkit" ? /\.mp4$/ : /\.webm$/);
+type LoopKind = "webm" | "mp4";
+type LoopEngine = { chosen: LoopKind; playable: Record<LoopKind, boolean> };
+
+/**
+ * What this engine tells the page, read the way LoopPlayer reads it: the player picks the AV1 WebM exactly when
+ * decodingInfo (same config) says supported && smooth, else the MP4; canPlayType says which files it can play
+ * at all (Linux WebKit in CI may decode neither). Decided in the page, not by browser name. `noAnswer` skips
+ * the query, for a page whose decodingInfo is stubbed never to answer (the player then takes the MP4).
+ */
+const loopEngine = (page: Page, noAnswer = false): Promise<LoopEngine> =>
+  page.evaluate(
+    async ({ config, webmType, mp4Type, noAnswer }) => {
+      let smoothAv1 = false;
+      try {
+        const mc = navigator.mediaCapabilities;
+        if (!noAnswer && mc && typeof mc.decodingInfo === "function") {
+          const r = await mc.decodingInfo(config as MediaDecodingConfiguration);
+          smoothAv1 = r.supported && r.smooth;
+        }
+      } catch {
+        smoothAv1 = false;
+      }
+      const v = document.createElement("video");
+      return {
+        chosen: (smoothAv1 ? "webm" : "mp4") as "webm" | "mp4",
+        playable: { webm: v.canPlayType(webmType) !== "", mp4: v.canPlayType(mp4Type) !== "" },
+      };
+    },
+    { config: LOOP_AV1_DECODING, webmType: LOOP_WEBM_TYPE, mp4Type: LOOP_MP4_TYPE, noAnswer },
+  );
+
+const otherKind = (k: LoopKind): LoopKind => (k === "webm" ? "mp4" : "webm");
+/** The file the loop should end up playing: the chosen one, else (after the one-time swap) the other, else none. */
+const playsFile = ({ chosen, playable }: LoopEngine): LoopKind | null =>
+  playable[chosen] ? chosen : playable[otherKind(chosen)] ? otherKind(chosen) : null;
+const endsWith = (k: LoopKind) => (k === "webm" ? /\.webm$/ : /\.mp4$/);
+
+/** Skips a test whose premise is a playing loop in an engine that can play neither file. */
+async function skipUnlessLoopsPlay(page: Page) {
+  test.skip(playsFile(await loopEngine(page)) === null, "this engine can play neither loop file (canPlayType is empty for both)");
+}
+
+/** Records every -loop. request that fails or comes back 400+. */
+function watchLoopRequests(page: Page) {
+  const bad: string[] = [];
+  page.on("requestfailed", (r) => {
+    if (/-loop\./.test(r.url())) bad.push(`${r.url()} failed: ${r.failure()?.errorText}`);
+  });
+  page.on("response", (r) => {
+    if (/-loop\./.test(r.url()) && r.status() >= 400) bad.push(`${r.url()} ${r.status()}`);
+  });
+  return bad;
+}
+
+/**
+ * After the first loop was asked to play: exactly one source. Where the chosen file plays, it is the one
+ * playing and no loop request failed; where only the other plays, the one-time swap plays that; where neither
+ * plays, the loop is left paused with the button on Play (the structural part still holds).
+ */
+async function expectLoopOutcome(page: Page, engine: LoopEngine, bad: string[]) {
+  const sources = firstLoop(page).locator("video source");
+  await expect(sources).toHaveCount(1);
+  const file = playsFile(engine);
+  if (file) {
+    await expect.poll(() => isPaused(page)).toBe(false);
+    await expect.poll(() => currentSrc(page)).toMatch(endsWith(file));
+    // Long enough for an engine to give up on a source and move to the next (what two sources did on WebKit).
+    await page.waitForTimeout(1500);
+    if (file === engine.chosen) expect(bad).toEqual([]);
+  } else {
+    await expect.poll(() => isPaused(page)).toBe(true);
+    await expect(firstLoop(page).locator(".vl-loop__btn")).toHaveText("Play");
+    expect([LOOP_WEBM_TYPE, LOOP_MP4_TYPE]).toContain(await sources.first().getAttribute("type"));
+  }
+  await expect(sources).toHaveCount(1);
+}
 
 test("a loop below the fold loads only its poster until scrolled to", async ({ page }) => {
   const requests: string[] = [];
@@ -35,6 +109,7 @@ test("a loop below the fold loads only its poster until scrolled to", async ({ p
   await expect(firstLoop(page)).toBeAttached();
   await page.waitForTimeout(1000);
   expect(requests).toHaveLength(0);
+  await skipUnlessLoopsPlay(page);
 
   await scrollToLoop(page);
   await expect.poll(() => isPaused(page)).toBe(false);
@@ -73,29 +148,17 @@ test.describe("loop sources", () => {
     const btn = firstLoop(page).locator(".vl-loop__btn");
     await expect(btn).toHaveText("Play");
 
+    const engine = await loopEngine(page);
     await btn.click();
-    await expect.poll(() => isPaused(page)).toBe(false);
-    await expect.poll(() => currentSrc(page)).toMatch(/\.(webm|mp4)$/);
-    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
+    await expectLoopOutcome(page, engine, []);
   });
 
-  test("a played loop has one source, chosen by what the engine decodes, and abandons no request", async ({ page, browserName }) => {
-    const bad: string[] = [];
-    page.on("requestfailed", (r) => {
-      if (/-loop\./.test(r.url())) bad.push(`${r.url()} failed: ${r.failure()?.errorText}`);
-    });
-    page.on("response", (r) => {
-      if (/-loop\./.test(r.url()) && r.status() >= 400) bad.push(`${r.url()} ${r.status()}`);
-    });
+  test("a played loop has one source, chosen by what the engine decodes, and abandons no request", async ({ page }) => {
+    const bad = watchLoopRequests(page);
     await page.goto("/en");
+    const engine = await loopEngine(page);
     await scrollToLoop(page);
-    await expect.poll(() => isPaused(page)).toBe(false);
-    await expect.poll(() => currentSrc(page)).toMatch(expectedLoopFile(browserName));
-    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
-    // Long enough for an engine to give up on a source and move to the next (what two sources did on WebKit).
-    await page.waitForTimeout(1500);
-    expect(bad).toEqual([]);
-    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
+    await expectLoopOutcome(page, engine, bad);
   });
 
   for (const [name, caps] of [
@@ -109,26 +172,61 @@ test.describe("loop sources", () => {
           get: () => (mode === "missing" ? undefined : { decodingInfo: () => new Promise(() => {}) }),
         });
       }, caps);
-      const bad: string[] = [];
-      page.on("requestfailed", (r) => {
-        if (/-loop\./.test(r.url())) bad.push(`${r.url()} failed: ${r.failure()?.errorText}`);
-      });
-      page.on("response", (r) => {
-        if (/-loop\./.test(r.url()) && r.status() >= 400) bad.push(`${r.url()} ${r.status()}`);
-      });
+      const bad = watchLoopRequests(page);
       await page.goto("/en");
+      // The stub hides the engine's answer from loopEngine too, so it reports "mp4" like the player.
+      const engine = await loopEngine(page, caps === "pending");
+      expect(engine.chosen).toBe("mp4");
       await scrollToLoop(page);
-      await expect.poll(() => isPaused(page)).toBe(false);
-      await expect.poll(() => currentSrc(page)).toMatch(/\.mp4$/);
-      await expect(firstLoop(page).locator("video source")).toHaveCount(1);
-      await page.waitForTimeout(1500);
-      expect(bad).toEqual([]);
+      await expectLoopOutcome(page, engine, bad);
     });
   }
+
+  test("a loop whose chosen file fails plays the other one, once", async ({ page, browserName }) => {
+    // Playwright's Windows WebKit fetches media outside the page's network, so a route cannot fail it there.
+    test.skip(browserName === "webkit", "media requests are not routable in Playwright's WebKit");
+    await page.goto("/en");
+    const engine = await loopEngine(page);
+    const other = otherKind(engine.chosen);
+    test.skip(!engine.playable[other], `this engine cannot play the ${other} fallback`);
+    await page.route(new RegExp(`-loop\\.${engine.chosen}$`), (route) => route.fulfill({ status: 404, body: "" }));
+    await scrollToLoop(page);
+    await expect.poll(() => isPaused(page)).toBe(false);
+    await expect.poll(() => currentSrc(page)).toMatch(endsWith(other));
+    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
+    await expect(firstLoop(page).locator(".vl-loop__btn")).toHaveText("Pause");
+  });
+
+  test("a loop whose files both fail stays paused on Play and stops trying", async ({ page, browserName }) => {
+    test.skip(browserName === "webkit", "media requests are not routable in Playwright's WebKit");
+    const requests: string[] = [];
+    page.on("request", (r) => {
+      if (LOOP_FILES.test(r.url())) requests.push(r.url());
+    });
+    await page.route(/-loop\.(webm|mp4)$/, (route) => route.fulfill({ status: 404, body: "" }));
+    await page.goto("/en");
+    await scrollToLoop(page);
+    await expect.poll(() => requests.some((u) => u.endsWith(".webm")) && requests.some((u) => u.endsWith(".mp4"))).toBe(true);
+    await expect.poll(() => isPaused(page)).toBe(true);
+    const btn = firstLoop(page).locator(".vl-loop__btn");
+    await expect(btn).toHaveText("Play");
+    await expect(firstLoop(page).locator("video source")).toHaveCount(1);
+    // No retry loop: scrolling away and back, or pressing Play, fetches nothing more.
+    const seen = requests.length;
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(300);
+    await scrollToLoop(page);
+    await btn.click();
+    await page.waitForTimeout(1500);
+    expect(requests.length).toBe(seen);
+    expect(await isPaused(page)).toBe(true);
+    await expect(btn).toHaveText("Play");
+  });
 
   test("a second play does not duplicate sources", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/en");
+    await skipUnlessLoopsPlay(page);
     await scrollToLoop(page);
     const btn = firstLoop(page).locator(".vl-loop__btn");
     await btn.click();
@@ -191,6 +289,7 @@ test("a refused autoplay leaves no sources, and a later Play still plays", async
     )
     .toEqual({ sources: 0, network: 0, paused: true });
   await expect(btn).toHaveText("Play");
+  await skipUnlessLoopsPlay(page);
 
   // The visitor presses Play once playback is allowed: the source goes back on and the clip plays. Playback is
   // allowed from the click itself (a capture listener runs before the player's), so an intersection update
@@ -206,6 +305,7 @@ test("a refused autoplay leaves no sources, and a later Play still plays", async
 
 test("a paused loop stays paused after scrolling away and back", async ({ page, browserName }) => {
   await page.goto("/en");
+  await skipUnlessLoopsPlay(page);
   await scrollToLoop(page);
   await expect.poll(() => isPaused(page)).toBe(false);
   // Firefox: pause a loop that is really playing (frames advancing), not one whose play() is still pending,
@@ -229,6 +329,7 @@ test("a paused loop stays paused after scrolling away and back", async ({ page, 
 
 test("hiding the tab pauses the playing loop", async ({ page }) => {
   await page.goto("/en");
+  await skipUnlessLoopsPlay(page);
   await scrollToLoop(page);
   await expect.poll(() => isPaused(page)).toBe(false);
 
@@ -248,6 +349,7 @@ test("hiding the tab pauses the playing loop", async ({ page }) => {
 test("only one loop plays at once, and a visitor's Play wins", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 2400 });
   await page.goto("/en");
+  await skipUnlessLoopsPlay(page);
   const loops = page.locator("[data-loop]");
   await expect.poll(() => loops.count()).toBeGreaterThanOrEqual(2);
   // Centre the span from the first loop's top to the second's bottom (the two job loops are a job apart,

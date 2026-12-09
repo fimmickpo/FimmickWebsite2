@@ -84,3 +84,14 @@ export function pickLoopSource(av1: { supported: boolean; smooth: boolean } | nu
 export function shouldEmptyAfterFailure(error: unknown, everPlayed: boolean): boolean {
   return !everPlayed && (error as { name?: string } | null)?.name === "NotAllowedError";
 }
+
+/**
+ * Which file to try after a loop's one source failed (its <source> fired `error`: a refused decoder or a 404).
+ * The other file, once per video; null when a swap was already made or the clip has no other file, so a page
+ * where both fail does not keep swapping.
+ */
+export function fallbackSource(failed: "webm" | "mp4", alreadySwapped: boolean, files: { webm?: string; mp4?: string }): "webm" | "mp4" | null {
+  if (alreadySwapped) return null;
+  const other = failed === "webm" ? "mp4" : "webm";
+  return files[other] ? other : null;
+}

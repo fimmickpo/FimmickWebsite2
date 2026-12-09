@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import {
   chooseLoop,
   createPlayTokens,
+  fallbackSource,
   LOOP_AV1_DECODING,
   LOOP_IN_VIEW as IN_VIEW,
   LOOP_MP4_TYPE,
@@ -44,12 +45,15 @@ function queryAv1(): Promise<Av1Answer | null> {
  * the AV1 WebM where mediaCapabilities says it decodes smoothly, else the MP4 (so no engine fetches a clip it
  * then abandons). It is taken off again if that play is refused before the video ever played (WebKit would
  * otherwise go on downloading a clip nobody sees, e.g. under iOS Low Power Mode). The next play attaches it again.
+ * If the source fails (a decoder that refuses it, a 404), the other file is tried once; if that fails too, the
+ * loop stays paused on its poster with the button on Play.
  */
 export function LoopPlayer() {
   useEffect(() => {
     const figures = Array.from(document.querySelectorAll<HTMLElement>("[data-loop]"));
     if (figures.length === 0) return;
 
+    // A loop already in view at mount may play before this answer arrives and so takes the MP4: intended.
     void queryAv1();
     const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ratios = new Map<HTMLElement, number>();
@@ -59,6 +63,10 @@ export function LoopPlayer() {
     let preferred: HTMLElement | null = null;
     /** Videos that have rendered frames at least once ("playing"); only these keep their sources after a refusal. */
     const played = new WeakSet<HTMLVideoElement>();
+    /** Videos that already swapped a failed source for the other file (once only). */
+    const swapped = new WeakSet<HTMLVideoElement>();
+    /** Videos whose files both failed: left paused on the poster and not started again. */
+    const broken = new WeakSet<HTMLVideoElement>();
 
     const parts = (fig: HTMLElement) => ({
       video: fig.querySelector<HTMLVideoElement>("video"),
@@ -95,26 +103,54 @@ export function LoopPlayer() {
       sync(fig);
     };
 
-    /** Adds the one chosen source (WebM or MP4, from the data attributes), once. No load(): that would abort a
-        pending play. With no answer yet from mediaCapabilities the MP4 is chosen; if a clip lacks the chosen
-        file, the other one is used. */
-    const attachSources = (video: HTMLVideoElement) => {
-      if (video.querySelector("source")) return;
-      const { webm, mp4 } = video.dataset;
-      const useWebm = webm ? pickLoopSource(av1Answer) === "webm" || !mp4 : false;
-      const src = useWebm ? webm : mp4;
+    /** Appends the `kind` file from the data attributes as the video's source, watching it for failure. */
+    const appendSource = (fig: HTMLElement, video: HTMLVideoElement, kind: "webm" | "mp4") => {
+      const src = video.dataset[kind];
       if (!src) return;
       const source = document.createElement("source");
       source.src = src;
-      source.type = useWebm ? LOOP_WEBM_TYPE : LOOP_MP4_TYPE;
+      source.type = kind === "webm" ? LOOP_WEBM_TYPE : LOOP_MP4_TYPE;
+      source.addEventListener("error", () => onSourceError(fig, video, source, kind), { once: true });
       video.appendChild(source);
+    };
+
+    /** The source failed: swap once to the other file (playing on if a play was wanted), else stop for good. */
+    const onSourceError = (fig: HTMLElement, video: HTMLVideoElement, source: HTMLSourceElement, kind: "webm" | "mp4") => {
+      if (source.parentNode !== video) return; // already taken off (a refused play emptied the video)
+      const next = fallbackSource(kind, swapped.has(video), video.dataset);
+      if (next) {
+        const wanted = !video.paused;
+        swapped.add(video);
+        source.remove();
+        appendSource(fig, video, next);
+        video.load(); // rejects the pending play (AbortError); the play below retires its token first
+        if (wanted) play(fig);
+        else sync(fig);
+        return;
+      }
+      // Both files failed. The source stays (nothing is fetched again) and the loop stays on its poster.
+      broken.add(video);
+      tokens.next(fig);
+      if (!video.paused) video.pause();
+      sync(fig);
+    };
+
+    /** Adds the one chosen source (WebM or MP4, from the data attributes), once. No load(): that would abort a
+        pending play. With no answer yet from mediaCapabilities the MP4 is chosen; if a clip lacks the chosen
+        file, the other one is used. */
+    const attachSources = (fig: HTMLElement, video: HTMLVideoElement) => {
+      if (video.querySelector("source")) return;
+      const { webm, mp4 } = video.dataset;
+      const useWebm = webm ? pickLoopSource(av1Answer) === "webm" || !mp4 : false;
+      appendSource(fig, video, useWebm ? "webm" : "mp4");
     };
 
     const play = (fig: HTMLElement) => {
       const { video } = parts(fig);
       if (!video || !video.paused) return;
+      if (broken.has(video)) return sync(fig);
       try {
-        attachSources(video);
+        attachSources(fig, video);
         const token = tokens.next(fig);
         const p = video.play();
         if (p && typeof p.catch === "function") {
