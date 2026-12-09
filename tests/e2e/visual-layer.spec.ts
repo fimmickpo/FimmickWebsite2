@@ -484,3 +484,107 @@ test("screen cards reserve the still's box before it loads, whole, at most 320 p
     }
   }
 });
+
+/**
+ * Phase 11: the product and home sections below the first screen are `content-visibility: auto`
+ * (v52-pages.css), so the browser skips their layout until they near the viewport. They must still be
+ * reachable, steady, revealed and printed.
+ */
+test.describe("sections that skip rendering until near the viewport", () => {
+  const settle = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))));
+
+  /** Scrolls from top to bottom in steps of 80 % of the viewport, waiting for each step to render. */
+  async function scrollThrough(page: Page) {
+    for (let i = 0; i < 80; i++) {
+      const done = await page.evaluate(() => {
+        window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: "instant" });
+        return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      });
+      await settle(page);
+      await page.waitForTimeout(60);
+      if (done) break;
+    }
+  }
+
+  test("an in-page anchor into a skipped section lands on its heading", async ({ page }) => {
+    // Another product page first, so the site fonts are cached: WebKit aims the smooth fragment scroll once, and a
+    // Roboto swap during it overshoots by about 200 px on iPhone 14 even with content-visibility switched off (3 of 8
+    // runs, Phase 11). That race is not what this test is about.
+    await page.goto("/en/products/crm-ops", { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.goto("/en/products/geo#p-context", { waitUntil: "load" });
+    // Below the fixed header and inside the viewport: the smooth scroll is aimed once, so it lands right only if
+    // the sections it passes keep their height as they are drawn (v52-pages.css renders them all for a target).
+    const place = () => page.locator("#p-context h2").evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return { top: Math.round(r.top), bottom: Math.round(r.bottom), header: Math.round(document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0), height: window.innerHeight };
+    });
+    const landed = async () => {
+      const p = await place();
+      expect(p.top, JSON.stringify(p)).toBeGreaterThanOrEqual(p.header - 1);
+      expect(p.bottom, JSON.stringify(p)).toBeLessThanOrEqual(p.height);
+    };
+    await expect(landed).toPass({ timeout: 10_000 });
+    // Still there once the page has settled.
+    await page.waitForTimeout(500);
+    await landed();
+
+    // A link to the same anchor from the top of the page (a same-document jump) lands there too.
+    await page.goto("/en/products/geo", { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => { location.hash = "p-context"; });
+    await expect(landed).toPass({ timeout: 10_000 });
+  });
+
+  for (const path of ["/en/products/geo", "/zh-hant/products/geo", "/en", "/zh-hant"]) {
+    test(`${path}: scrolling to the end shifts nothing, and every reveal ends whole`, async ({ page }) => {
+      await page.addInitScript(() => {
+        const w = window as unknown as { __shift: number };
+        w.__shift = 0;
+        if (PerformanceObserver.supportedEntryTypes?.includes("layout-shift")) {
+          new PerformanceObserver((list) => {
+            for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) w.__shift += e.value;
+          }).observe({ type: "layout-shift", buffered: true });
+        }
+      });
+      await page.goto(path, { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      // The rule is live in engines that support it (a control, so the checks below are not vacuous).
+      if (await page.evaluate(() => CSS.supports("content-visibility: auto"))) {
+        const skipped = await page.locator("main section").evaluateAll((els) => els.filter((el) => getComputedStyle(el).contentVisibility === "auto").length);
+        expect(skipped).toBeGreaterThan(0);
+      }
+      await scrollThrough(page);
+      await page.waitForTimeout(300);
+      expect(await page.evaluate(() => (window as unknown as { __shift: number }).__shift)).toBeLessThanOrEqual(0.1);
+
+      // Every reveal section has played and stays whole: fully opaque, at rest.
+      const reveals = await page.locator(".vl-reveal").evaluateAll((els) => els.map((el) => {
+        const cs = getComputedStyle(el);
+        return { id: el.id || el.className, opacity: cs.opacity, transform: cs.transform };
+      }));
+      expect(reveals.length).toBeGreaterThan(0);
+      for (const r of reveals) {
+        expect(r.opacity, r.id).toBe("1");
+        expect(["none", "matrix(1, 0, 0, 1, 0, 0)"], r.id).toContain(r.transform);
+      }
+      // Every screen card (the home page's solution cards) has entered: ScreenReveal's IntersectionObserver saw it.
+      const cards = page.locator("[data-screen-card]");
+      if (path === "/en") expect(await cards.count()).toBeGreaterThan(0);
+      await expect.poll(() => cards.evaluateAll((els) => els.filter((el) => !el.hasAttribute("data-in")).length)).toBe(0);
+    });
+  }
+
+  test("printing renders every section", async ({ page }) => {
+    for (const path of ["/en", "/en/products/geo"]) {
+      await page.goto(path, { waitUntil: "load" });
+      if (!(await page.evaluate(() => CSS.supports("content-visibility: auto")))) continue;
+      const sections = page.locator("main section, footer.site-footer");
+      expect(await sections.evaluateAll((els) => els.filter((el) => getComputedStyle(el).contentVisibility === "auto").length), path).toBeGreaterThan(0);
+      await page.emulateMedia({ media: "print" });
+      const values = await sections.evaluateAll((els) => [...new Set(els.map((el) => getComputedStyle(el).contentVisibility))]);
+      expect(values, path).toEqual(["visible"]);
+      await page.emulateMedia({ media: "screen" });
+    }
+  });
+});
