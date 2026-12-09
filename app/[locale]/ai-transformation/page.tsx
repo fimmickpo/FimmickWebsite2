@@ -14,7 +14,8 @@ import { readinessTopics, workstreams, workstreamById } from "@/content/transfor
 import { caseBySlug } from "@/content/cases";
 import { ui } from "@/content/ui";
 import { PageHero, SectionHead, LinkButton, Faq } from "@/components/ui";
-import { CaseCards, EnquirySection, HeatmapTable, RoadmapBlock, ServiceCards } from "@/components/blocks";
+import { CaseCards, EnquirySection, HeatmapTable, ServiceCards } from "@/components/blocks";
+import { RoadmapBlock } from "@/components/blocks-diagrams";
 
 const copy = {
   title: { en: "AI Transformation", zh: "AI 轉型" },

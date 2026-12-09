@@ -11,7 +11,8 @@ import { members, memberGroups, ecosystemBoundary } from "@/content/ecosystem";
 import { Shell } from "@/components/shell/Shell";
 import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero, SectionHead, LinkButton } from "@/components/ui";
-import { EcosystemMapBlock, EnquirySection } from "@/components/blocks";
+import { EnquirySection } from "@/components/blocks";
+import { EcosystemMapBlock } from "@/components/blocks-diagrams";
 
 const copy = {
   title: { en: "FIMMICK Ecosystem", zh: "FIMMICK 生態系統" },

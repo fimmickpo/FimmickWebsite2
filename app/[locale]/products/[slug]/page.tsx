@@ -18,7 +18,8 @@ import { solutionById } from "@/content/solutions";
 import { ui } from "@/content/ui";
 import { casesFor, industriesForProduct } from "@/content/relations";
 import { PageHero, SectionHead, LinkButton, Faq } from "@/components/ui";
-import { CaseCards, EnquirySection, ExampleBlock, FlowStrip, IndustryCards, RelatedSection, ServiceCards, StatusPanel } from "@/components/blocks";
+import { CaseCards, EnquirySection, FlowStrip, IndustryCards, RelatedSection, ServiceCards, StatusPanel } from "@/components/blocks";
+import { ExampleBlock } from "@/components/blocks-examples";
 
 export const dynamicParams = false;
 export function generateStaticParams() {

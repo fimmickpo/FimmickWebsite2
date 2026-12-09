@@ -9,7 +9,8 @@ import { paths } from "@/lib/routes";
 import { governanceBoundary, governancePrinciples } from "@/content/platform";
 import { workstreamById } from "@/content/transformation";
 import { PageHero, SectionHead, LinkButton, TextLink } from "@/components/ui";
-import { EnquirySection, PlatformLayersBlock } from "@/components/blocks";
+import { EnquirySection } from "@/components/blocks";
+import { PlatformLayersBlock } from "@/components/blocks-diagrams";
 
 const copy = {
   title: { en: "Governance", zh: "管治" },

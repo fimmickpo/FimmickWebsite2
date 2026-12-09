@@ -11,7 +11,8 @@ import { buildingBlocks, runSteps } from "@/content/platform-pages";
 import { governanceBoundary, integrationNotes } from "@/content/platform";
 import { ui } from "@/content/ui";
 import { PageHero, SectionHead, LinkButton, TableWrap } from "@/components/ui";
-import { EnquirySection, PlatformLayersBlock } from "@/components/blocks";
+import { EnquirySection } from "@/components/blocks";
+import { PlatformLayersBlock } from "@/components/blocks-diagrams";
 
 const copy = {
   title: { en: "Platform architecture", zh: "平台架構" },

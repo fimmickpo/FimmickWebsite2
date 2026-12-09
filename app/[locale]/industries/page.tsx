@@ -12,7 +12,8 @@ import { ui } from "@/content/ui";
 import { Shell } from "@/components/shell/Shell";
 import { localePath } from "@/lib/v52/server-pathname";
 import { PageHero, SectionHead } from "@/components/ui";
-import { EnquirySection, IndustryMapBlock, IndustryMatrix } from "@/components/blocks";
+import { EnquirySection, IndustryMatrix } from "@/components/blocks";
+import { IndustryMapBlock } from "@/components/blocks-diagrams";
 
 const copy = {
   title: { en: "Industries", zh: "行業應用" },
