@@ -130,11 +130,13 @@ for (const path of ["/en/solutions/content-production", "/en/services/content-cr
     await page.goto(path);
     await expect(page.locator("main h1")).toBeVisible();
     // Scroll to the bottom in steps so every link passes through the viewport, then give prefetches time to land.
-    for (let i = 0; i < 40; i++) {
+    // Loop until the end (hub pages run past 24,000 px on a phone), with a cap so a page that keeps growing fails.
+    const atBottom = () => page.evaluate(() => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2);
+    for (let i = 0; i < 200 && !(await atBottom()); i++) {
       await page.evaluate(() => window.scrollBy(0, 600));
       await page.waitForTimeout(150);
     }
-    expect(await page.evaluate(() => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2)).toBe(true);
+    expect(await atBottom()).toBe(true);
     await page.waitForTimeout(3000);
     expect(heavy).toEqual([]);
     expect(preloadWarnings).toEqual([]);
