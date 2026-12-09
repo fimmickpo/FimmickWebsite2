@@ -147,6 +147,10 @@ test.describe("1.3 lazily rendered bands keep a stable document height", () => {
     // 160px still fails a real lazy-band jump. The other 150px budgets stay.
     ["/en", 390, 844, 400], ["/zh-hant", 390, 844, 400], ["/en", 1440, 900, 160], ["/zh-hant", 1440, 900, 150],
     ["/en/platform", 390, 844, 0], ["/en/platform", 1440, 900, 0], ["/en/services", 390, 844, 0], ["/en/services", 1440, 900, 0],
+    // The lazy product screen in a solution card reserves its box (--ar, visual-layer.css): measured 0px in
+    // Chromium, Firefox, WebKit and iPhone 14 at both widths; with the old `width: auto` rule the card grew
+    // by 210px at 390px as the still arrived. 24px leaves room for engine rounding, not for that jump.
+    ["/en/solutions/content-production", 390, 844, 24], ["/en/solutions/content-production", 1440, 900, 24],
   ] as const) {
     test(`${path} at ${width}px drifts at most ${budget}px on the first scroll`, async ({ page }) => {
       await page.setViewportSize({ width, height });

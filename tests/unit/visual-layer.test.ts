@@ -172,7 +172,11 @@ describe("ScreenFeature", () => {
     const img = html.match(/<img[^>]*>/)?.[0] ?? "";
     expect(img).toContain(`src="${screen.src}"`);
     expect(img).toContain('loading="lazy"');
-    expect(img).not.toMatch(/srcset|style=/i);
+    expect(img).not.toMatch(/srcset/i);
+    expect(img).toContain(`width="${screen.width}"`);
+    expect(img).toContain(`height="${screen.height}"`);
+    // The only inline style is the still's own aspect ratio (a CSS variable that sizes the box, never the image).
+    expect(img.match(/style="([^"]*)"/)?.[1]).toBe(`--ar:${screen.width / screen.height}`);
     expect(html).toMatch(/<figcaption[^>]*>[\s\S]*Approving a suggestion does not mean it has been carried out on an external channel\./);
     expect(renderToStaticMarkup(ScreenFeature({ screen, locale: "en", priority: true }))).toMatch(/fetchPriority="high"|fetchpriority="high"/i);
     expect(renderToStaticMarkup(ScreenFeature({ screen, locale: "zh-hans" }))).toContain(toHans(screen.title["zh-hant"]));

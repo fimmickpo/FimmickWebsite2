@@ -421,3 +421,36 @@ test("home solution cards show their approved product screen, byte for byte", as
     }
   }
 });
+
+test("screen cards reserve the still's box before it loads, whole, at most 320 px tall and card-wide", async ({ page }) => {
+  for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(vp);
+    for (const path of ["/en", "/en/solutions/content-production"]) {
+      // Read at load, before scrolling: the lazy stills below the fold have not arrived yet.
+      await page.goto(path, { waitUntil: "load" });
+      const boxes = await page.locator(".vl-feature--card").evaluateAll((figs) =>
+        figs.map((fig) => {
+          const img = fig.querySelector("img") as HTMLImageElement;
+          const card = fig.parentElement as HTMLElement; // the card: article.pcard (home) or article.card (solution pages)
+          const cs = getComputedStyle(card);
+          const r = img.getBoundingClientRect();
+          return {
+            src: img.getAttribute("src"),
+            ar: Number(img.getAttribute("width")) / Number(img.getAttribute("height")),
+            w: r.width,
+            h: r.height,
+            fig: fig.getBoundingClientRect().width,
+            content: card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+          };
+        }),
+      );
+      expect(boxes.length, path).toBeGreaterThan(0);
+      for (const b of boxes) {
+        const at = `${path} ${vp.width} ${b.src}`;
+        expect(b.fig, at).toBeGreaterThanOrEqual(b.content - 1);
+        expect(b.h, at).toBeLessThanOrEqual(320.5);
+        expect(Math.abs(b.w / b.h - b.ar) / b.ar, `${at} ${b.w}x${b.h}`).toBeLessThan(0.02);
+      }
+    }
+  }
+});
