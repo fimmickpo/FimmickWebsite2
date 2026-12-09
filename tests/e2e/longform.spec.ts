@@ -14,7 +14,7 @@ for (const path of ["/en/solutions/property", "/zh-hans/solutions/property"]) {
     const [pains, help] = await page.locator(".solution-landing-why > .io-card").evaluateAll((cs) => cs.map((c) => c.getBoundingClientRect().toJSON()));
     expect(Math.abs(pains.top - help.top), "the two cards share a row").toBeLessThanOrEqual(2);
     expect(pains.right).toBeLessThanOrEqual(help.left);
-    const cards = page.locator("main .section--surface .related-grid > a.card");
+    const cards = page.locator("main .section--surface .related-grid > .card:has(h3 > a)");
     expect(await cards.count()).toBeGreaterThanOrEqual(3);
     await expect(cards.filter({ hasText: "AI Ops" })).toHaveCount(1);
     expect(await page.locator("main").innerText()).not.toMatch(/`|\/products\/ai-ops/);
@@ -62,9 +62,9 @@ for (const path of ["/en/products/aip", "/zh-hant/products/geo", "/zh-hans/produ
     }
     expect(await steps.first().evaluate((li) => getComputedStyle(li).borderTopWidth)).toBe("0px");
     expect(await steps.first().evaluate((li) => getComputedStyle(li, "::before").content)).toMatch(/counter|0?1/);
-    // hero: the copy beside the brand plate
+    // hero: the copy beside the brand plate, or the loop or approved screen that replaces it (visual layer)
     const h1 = await page.locator("main h1").boundingBox();
-    const plate = await page.locator("main > div > section:first-child img.infographic").boundingBox();
+    const plate = await page.locator("main > div > section:first-child :is(img.infographic, .vl-hero-visual)").boundingBox();
     expect(plate!.x).toBeGreaterThan(h1!.x + h1!.width - 1);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();

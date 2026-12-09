@@ -10,7 +10,10 @@ import type { Locale } from "@/lib/i18n";
 import { homeDetail } from "@/lib/v52/pages/home";
 import { productDetail } from "@/lib/v52/pages/products";
 import { isSlot, type TreeElementNode, type TreeNode } from "@/lib/v52/pages/tree";
-import { solutionScreen, withHomeVisuals, withProductHeroVisual } from "@/lib/v52/visual-layer";
+import { solutionScreen, withHomeVisuals, withProductHeroVisual, withSolutionVisuals } from "@/lib/v52/visual-layer";
+import { solutionDetail } from "@/lib/v52/pages/solutions";
+import solutionsData from "@/content/v52/pages/solutions.json";
+import { SolutionLanding } from "@/components/v52/pages/SolutionLanding";
 
 const CSS_PATH = join(process.cwd(), "app/styles/visual-layer.css");
 
@@ -278,5 +281,113 @@ describe("visual layer tree transforms", () => {
   it("solutionScreen picks only a product the solution lists", () => {
     expect(solutionScreen(["/products/ai-ops", "/products/crm-ops"])?.id).toBe("WA-CRM-01");
     expect(solutionScreen(["/products/ai-ops"])).toBeUndefined();
+  });
+});
+
+describe("solution pages", () => {
+  const SOLUTIONS = Object.keys(solutionsData);
+  const LOCALES: Locale[] = ["en", "zh-hant", "zh-hans"];
+  const tree = (slug: string, l: Locale) => solutionDetail(`solutions/${slug}`, l)!;
+  const walk = (nodes: TreeNode[], fn: (n: TreeNode) => void) => {
+    for (const n of nodes) {
+      fn(n);
+      if (typeof n === "object" && "c" in n && n.c) walk(n.c, fn);
+    }
+  };
+  const els = (nodes: TreeNode[], el: string) => {
+    const out: TreeElementNode[] = [];
+    walk(nodes, (n) => {
+      if (typeof n === "object" && "el" in n && n.el === el) out.push(n);
+    });
+    return out;
+  };
+  const cls = (n: TreeNode) => (typeof n === "object" && "cls" in n ? (n.cls ?? "").split(/\s+/) : []);
+  const text = (nodes: TreeNode[]) => {
+    let s = "";
+    walk(nodes, (n) => {
+      if (typeof n === "string") s += n;
+      else if ("faq" in n) s += JSON.stringify(n.faq);
+      else if ("slot" in n) s += `{slot:${n.slot}}`;
+    });
+    return s;
+  };
+  /** A real tree whose process list carries three steps (the published copy has one line at most). */
+  const withSteps = (t: TreeNode[], tag: "ol" | "ul"): TreeNode[] =>
+    JSON.parse(
+      JSON.stringify(t).replace(/("el":"ul","cls":"bul","c":\[\{"el":"li","c":\["[^"]*"\]\}\])(?![\s\S]*"el":"ul","cls":"bul")/, () =>
+        JSON.stringify({ el: tag, cls: "bul", c: ["Step one", "Step two", "Step three"].map((s) => ({ el: "li", c: [s] })) }).slice(1, -1),
+      ),
+    );
+
+  it("withSolutionVisuals keeps text and marks the steps", () => {
+    for (const slug of SOLUTIONS) {
+      const input = tree(slug, "zh-hant");
+      const snap = structuredClone(input);
+      const out = withSolutionVisuals(input);
+      expect(input).toEqual(snap);
+      expect(text(out)).toBe(text(input));
+      const top = out as TreeElementNode[];
+      const sections = top.filter((n) => n.el === "section");
+      sections.forEach((s, i) => expect(cls(s).includes("vl-reveal"), `${slug} section ${i}`).toBe(i > 0 && !cls(s).includes("final")));
+      els(out, "ol").forEach((o) => expect(cls(o)).toContain("vl-diagram"));
+      els(out, "ul").forEach((u) => expect(cls(u)).not.toContain("vl-diagram"));
+
+      const stepped = withSolutionVisuals(withSteps(input, "ol"));
+      const ols = els(stepped, "ol");
+      expect(ols, slug).toHaveLength(1);
+      expect(cls(ols[0])).toEqual(["bul", "vl-diagram"]);
+      expect(text(stepped)).toBe(text(withSteps(input, "ol")));
+    }
+  });
+
+  const render = (slug: string, l: Locale, t = tree(slug, l)) => renderToStaticMarkup(SolutionLanding({ id: `solutions/${slug}`, tree: t, locale: l }));
+
+  it("SolutionLanding draws its steps as a diagram and reveals every section but the hero and the closing call to action", () => {
+    for (const l of LOCALES) {
+      const html = render("content-production", l, withSteps(tree("content-production", l), "ul"));
+      expect(html).toMatch(/<ol class="journey solution-landing-steps vl-diagram">(<li><p>Step (one|two|three)<\/p><\/li>){3}<\/ol>/);
+      const sections = [...html.matchAll(/<section class="([^"]*)"/g)].map((m) => m[1].split(" "));
+      expect(sections.length).toBeGreaterThan(3);
+      expect(sections[0]).toContain("page-hero");
+      sections.forEach((c, i) => expect(c.includes("vl-reveal"), `${l} section ${i}`).toBe(i > 0 && i < sections.length - 1));
+    }
+  });
+
+  it("SolutionLanding shows a product card's screen only for the product that card links to", () => {
+    for (const slug of SOLUTIONS) {
+      for (const l of LOCALES) {
+        const html = render(slug, l);
+        // Each card is an <article> whose h3 holds the one link, stretched over the card: the link's
+        // accessible name is the product name, never the screen's alt or caption.
+        const cards = [...html.matchAll(/<article class="card card--link card--stretch">([\s\S]*?)<\/article>/g)].map(([, body]) => {
+          const link = body.match(/<a class="card-stretch-link" href="\/[^/]+\/products\/([^"/?#]+)">([\s\S]*?)<\/a>/);
+          expect(link, `${slug} ${l}`).toBeTruthy();
+          expect(body.match(/<a[\s>]/g)?.length, `${slug} ${l}: one link per card`).toBe(1);
+          return { key: link![1], body, linkText: link![2] };
+        });
+        expect(cards.length, `${slug} ${l}`).toBeGreaterThan(0);
+        for (const { key, body, linkText } of cards) {
+          const screen = firstScreen(key);
+          const figure = body.match(/<figure class="vl-feature vl-feature--card"[\s\S]*?<\/figure>/)?.[0];
+          expect(linkText, `${slug} ${l} ${key}: the link text is the product name only`).not.toMatch(/<(figure|img|figcaption)/);
+          if (!screen) {
+            expect(figure, `${slug} ${l} ${key}`).toBeUndefined();
+            continue;
+          }
+          expect(figure, `${slug} ${l} ${key}`).toBeDefined();
+          expect(body.indexOf(figure!)).toBeLessThan(body.indexOf("<h3>"));
+          const caption = figure!.match(/<figcaption>([\s\S]*?)<\/figcaption>/)![1].replace(/<[^>]+>/g, "").trim();
+          expect(caption.length).toBeGreaterThan(0);
+          const alt = figure!.match(/<img[^>]*alt="([^"]+)"/)![1];
+          expect(linkText, `${slug} ${l} ${key}: no caption in the link`).not.toContain(caption);
+          expect(linkText, `${slug} ${l} ${key}: no alt in the link`).not.toContain(alt);
+          expect(figure!.match(/<img[^>]*src="([^"]+)"/)?.[1]).toBe(screen.src);
+          expect(figure).toContain('loading="lazy"');
+          expect(figure).toContain(l === "en" ? screen.title.en : l === "zh-hans" ? toHans(screen.title["zh-hant"]) : screen.title["zh-hant"]);
+        }
+        expect(html.match(/<figure class="vl-feature/g)?.length ?? 0).toBe(cards.filter(({ key }) => firstScreen(key)).length);
+        expect(html).not.toMatch(/related[- ]case|相關個案|相关个案/i);
+      }
+    }
   });
 });

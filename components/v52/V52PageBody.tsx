@@ -26,7 +26,7 @@ import { SECTION_INDEX_PAGES, SECTION_INDEX_SLOT, withSectionIndex } from "@/lib
 import { solutionRelated } from "@/lib/v52/related-links";
 import { RelatedLinks } from "@/components/v52/pages/RelatedLinks";
 import type { TreeNode as Node } from "@/lib/v52/pages/tree";
-import { HOME_JOB_LOOPS, withHomeVisuals } from "@/lib/v52/visual-layer";
+import { HOME_JOB_LOOPS, withHomeVisuals, withSolutionVisuals } from "@/lib/v52/visual-layer";
 import { PRODUCT_LOOPS } from "@/content/product-loops";
 import type { ProductVideoKey } from "@/content/product-videos";
 import { ProductLoop } from "@/components/v52/media/ProductLoop";
@@ -105,11 +105,13 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
   if (solution && from === locale) return <SolutionLanding id={id} tree={solution} locale={locale} />;
   if (solution) {
     // Before the closing call to action: the products the site already connects to this solution
-    // (lib/v52/related-links.ts). The typed content is unchanged.
+    // (lib/v52/related-links.ts). The typed content is unchanged; the visual layer adds its classes only
+    // (withSolutionVisuals: the process diagram and the section reveals, no screens).
     const related = solutionRelated(id.slice("solutions/".length), locale);
-    const final = solution.findIndex((node) => typeof node === "object" && "el" in node && node.el === "section" && (node as { cls?: string }).cls === "final");
-    const at = final < 0 ? solution.length : final;
-    const withRelated: Node[] = related.length ? [...solution.slice(0, at), { slot: "solution-related" }, ...solution.slice(at)] : solution;
+    const visual = withSolutionVisuals(solution);
+    const final = visual.findIndex((node) => typeof node === "object" && "el" in node && node.el === "section" && (node as { cls?: string }).cls === "final");
+    const at = final < 0 ? visual.length : final;
+    const withRelated: Node[] = related.length ? [...visual.slice(0, at), { slot: "solution-related" }, ...visual.slice(at)] : visual;
     const relatedSection = (
       <section className="sec solution-related">
         <div className="container">

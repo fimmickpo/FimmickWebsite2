@@ -78,3 +78,14 @@ export function solutionScreen(productHrefs: string[]): ProductScreen | undefine
   }
   return undefined;
 }
+
+/**
+ * The zh-Hans fallback of a solution page (V52PageBody renders another locale's tree through ContentTree):
+ * the process `ol` becomes a diagram and every section after the hero, except the closing call to action,
+ * rises in. No screens: the fallback has no product cards to map a screen onto.
+ */
+export function withSolutionVisuals(tree: TreeNode[]): TreeNode[] {
+  const firstAt = tree.findIndex((n) => isTag(n, "section"));
+  const out = mapEl(tree, (n) => (isTag(n, "ol") ? addCls(n, "vl-diagram") : n));
+  return reveal(out, (n, i) => i === firstAt || hasCls(n, "final"));
+}

@@ -227,3 +227,92 @@ test("home sections never fade: every reveal section is fully opaque at rest, en
     expect(moving, `${vp.width} sections mid-rise`).toBeGreaterThan(0);
   }
 });
+
+test("product heroes show the loop or an approved screen", async ({ page }) => {
+  const hero = () => page.locator(".v52-product > section").first();
+  for (const path of ["/en/products/geo", "/zh-hant/products/crm-ops", "/zh-hans/products/content-calendar"]) {
+    await page.goto(path);
+    await expect(hero().locator("[data-loop]"), path).toHaveCount(1);
+    await expect(hero().locator("[data-loop] img.vl-loop__poster"), path).toHaveAttribute("fetchpriority", "high");
+    await expect(hero().locator("img.infographic"), path).toHaveCount(0);
+  }
+
+  await page.goto("/en/products/ad-copilot");
+  await expect(hero().locator(".vl-feature")).toHaveCount(1);
+  await expect(hero().locator(".vl-feature img")).toHaveAttribute("fetchpriority", "high");
+  await expect(hero().locator(".vl-feature")).toBeVisible();
+  await expect(hero().locator("img.infographic")).toHaveCount(0);
+
+  await page.goto("/en/products/ai-ops");
+  await expect(hero().locator("img.infographic")).toHaveCount(1);
+  await expect(hero().locator("[data-loop]")).toHaveCount(0);
+  await expect(hero().locator(".vl-feature")).toHaveCount(0);
+});
+
+test("solution pages draw their steps and show approved screens only for listed products", async ({ page }) => {
+  for (const path of ["/en/solutions/content-production", "/zh-hant/solutions/customer-engagement", "/zh-hans/solutions/property"]) {
+    await page.goto(path);
+    const main = page.locator("main");
+    // Every steps list is a diagram. (The published solution copy has at most one process line, which
+    // titles the product list, so no page renders a steps list today: see the Task 8 report.)
+    await expect(main.locator("ol.solution-landing-steps:not(.vl-diagram)"), path).toHaveCount(0);
+
+    // Screens: each one sits in a product card and is that product's own approved screen. The card's one
+    // link is its h3 (stretched over the card), so the screen is in the card but not in the link.
+    const cards = await main.locator(".card--stretch").evaluateAll((articles) =>
+      articles.map((card) => {
+        const links = card.querySelectorAll("a");
+        const caption = card.querySelector(".vl-feature figcaption")?.textContent?.trim() ?? "";
+        return {
+          href: links[0]?.getAttribute("href") ?? "",
+          links: links.length,
+          linkInH3: links[0]?.parentElement?.tagName === "H3",
+          figureInLink: Boolean(card.querySelector("a .vl-feature, a figure, a img")),
+          linkText: links[0]?.textContent?.trim() ?? "",
+          caption,
+          srcs: Array.from(card.querySelectorAll(".vl-feature img")).map((img) => img.getAttribute("src") ?? ""),
+        };
+      }),
+    );
+    expect(cards.length, path).toBeGreaterThan(0);
+    for (const card of cards) {
+      expect(card.links, `${path} ${card.href}: one link per card`).toBe(1);
+      expect(card.linkInH3, `${path} ${card.href}`).toBe(true);
+      expect(card.figureInLink, `${path} ${card.href}: the screen is outside the link`).toBe(false);
+      if (card.caption) expect(card.linkText, `${path} ${card.href}: no caption in the link`).not.toContain(card.caption);
+    }
+    // The link's accessible name is the product name alone (not the screen's alt or caption).
+    for (const link of await main.locator(".card--stretch h3 a").all()) {
+      const name = (await link.textContent())?.trim() ?? "";
+      await expect(link).toHaveAccessibleName(name);
+    }
+    const linkedKeys = cards.map((c) => c.href.match(/\/products\/([^/?#]+)/)?.[1]).filter(Boolean) as string[];
+    const allFeatureSrcs = await main.locator(".vl-feature img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src") ?? ""));
+    expect(allFeatureSrcs.length, path).toBeGreaterThan(0);
+    expect(allFeatureSrcs.length, `${path}: every screen is inside a product card`).toBe(cards.reduce((n, c) => n + c.srcs.length, 0));
+    const SCREEN_FILE: Record<string, RegExp> = { geo: /\/geo-/, "content-studio": /\/studio-/, "crm-ops": /\/crm-/, "ad-copilot": /\/ads-/ };
+    for (const card of cards) {
+      if (!card.srcs.length) continue;
+      const key = card.href.match(/\/products\/([^/?#]+)/)?.[1] ?? "";
+      expect(linkedKeys, path).toContain(key);
+      expect(card.srcs, `${path} ${card.href}`).toHaveLength(1);
+      expect(card.srcs[0], `${path} ${card.href}`).toMatch(/^\/media\/product-screens\//);
+      expect(card.srcs[0], `${path} ${card.href}`).toMatch(SCREEN_FILE[key] ?? /^$/);
+    }
+
+    // Each screen is shown whole (natural aspect ratio) and no taller than 320 px.
+    for (const box of await main.locator(".vl-feature--card img").evaluateAll((imgs) =>
+      (imgs as HTMLImageElement[]).map((i) => ({ w: i.clientWidth, h: i.clientHeight, nw: Number(i.getAttribute("width")), nh: Number(i.getAttribute("height")) })),
+    )) {
+      expect(box.h).toBeLessThanOrEqual(320);
+      expect(Math.abs(box.w / box.h - box.nw / box.nh)).toBeLessThan(0.02);
+    }
+
+    // Sections after the hero rise in, except the closing call to action; nothing about a related case.
+    const sections = await main.locator("section").evaluateAll((s) => s.filter((el) => !el.parentElement?.closest("section")).map((el) => el.className));
+    expect(sections[0], path).toContain("page-hero");
+    sections.forEach((c, i) => expect(c.split(" ").includes("vl-reveal"), `${path} section ${i}`).toBe(i > 0 && i < sections.length - 1));
+    await expect(main.getByText(/related case|相關個案|相关个案/i), path).toHaveCount(0);
+    await expect(main.locator('a[href*="/cases/"]'), path).toHaveCount(0);
+  }
+});

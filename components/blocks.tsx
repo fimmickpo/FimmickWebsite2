@@ -553,9 +553,11 @@ export function CaseCards({ locale, items, heading = "h3", pages = [] }: { local
   );
 }
 
-export function RelatedSection({ title, children, tint }: { title: string; children: ReactNode; tint?: boolean }) {
+export function RelatedSection({ title, children, tint, reveal }: { title: string; children: ReactNode; tint?: boolean; reveal?: boolean }) {
+  // `reveal`: the visual layer's transform-only rise (app/styles/visual-layer.css).
+  const cls = ["section section--tight", tint ? "section--surface" : "", reveal ? "vl-reveal" : ""].filter(Boolean).join(" ");
   return (
-    <section className={tint ? "section section--tight section--surface" : "section section--tight"}>
+    <section className={cls}>
       <div className="container related-block">
         <h2>{title}</h2>
         {children}
