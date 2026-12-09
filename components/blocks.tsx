@@ -382,7 +382,7 @@ export function ProductCards({ locale, ids }: { locale: Locale; ids: ProductId[]
       {shown.map((id) => {
         const p = productById(id);
         return (
-          <Link key={id} className="card card--link" href={href(locale, paths.product(id))}>
+          <Link key={id} className="card card--link" href={href(locale, paths.product(id))} prefetch={false}>
             <span className="card-meta">{tr(solutionById(p.solution).short, locale)}</span>
             <h3>{p.name}</h3>
             <p className="small muted">{tr(p.descriptor, locale)}</p>
@@ -402,7 +402,7 @@ export function ServiceCards({ locale, ids }: { locale: Locale; ids: ServiceId[]
       {ids.map((id) => {
         const s = serviceById(id);
         return (
-          <Link key={id} className="card card--link" href={href(locale, paths.service(id))}>
+          <Link key={id} className="card card--link" href={href(locale, paths.service(id))} prefetch={false}>
             <span className="card-meta">{tr(s.eyebrow, locale)}</span>
             <h3>{tr(s.name, locale)}</h3>
             <p className="small muted">{tr(s.summary, locale)}</p>
@@ -422,7 +422,7 @@ export function IndustryCards({ locale, ids }: { locale: Locale; ids: IndustryId
       {ids.map((id) => {
         const i = industryById(id);
         return (
-          <Link key={id} className="card card--link" href={href(locale, paths.industry(id))}>
+          <Link key={id} className="card card--link" href={href(locale, paths.industry(id))} prefetch={false}>
             <h3>{tr(i.name, locale)}</h3>
             <p className="small muted">{tr(i.output, locale)}</p>
             <span className="card-foot">
@@ -441,7 +441,7 @@ export function SolutionCards({ locale, ids }: { locale: Locale; ids: SolutionId
       {ids.map((id) => {
         const s = solutionById(id);
         return (
-          <Link key={id} className="card card--link" href={href(locale, paths.solution(id))}>
+          <Link key={id} className="card card--link" href={href(locale, paths.solution(id))} prefetch={false}>
             <span className="card-meta">{promotedProductIds(s.products).map((p) => productById(p).name).join(" · ")}</span>
             <h3>{tr(s.name, locale)}</h3>
             <p className="small muted">{tr(s.job, locale)}</p>
@@ -461,7 +461,7 @@ export function FunctionCards({ locale, ids }: { locale: Locale; ids: FunctionId
       {ids.map((id) => {
         const f = functionById(id);
         return (
-          <Link key={id} className="card card--link" href={href(locale, paths.function(id))}>
+          <Link key={id} className="card card--link" href={href(locale, paths.function(id))} prefetch={false}>
             <span className="card-meta">{tr(f.owner, locale)}</span>
             <h3>{tr(f.name, locale)}</h3>
             <p className="small muted">{tr(f.summary, locale)}</p>
@@ -502,7 +502,7 @@ export function SampleRecord({ locale, label, rows, id }: { locale: Locale; labe
 /** `heading` is h2 where the cards sit directly under the page h1 (the case-studies hub). */
 export function CaseCard({ locale, c, heading: Heading = "h3" }: { locale: Locale; c: CaseStudy; heading?: "h2" | "h3" }) {
   return (
-    <Link className="card card--link" href={href(locale, paths.case(c.slug))}>
+    <Link className="card card--link" href={href(locale, paths.case(c.slug))} prefetch={false}>
       <span className="card-meta">
         <span className={c.kind === "client-work" ? "chip chip--sky" : "chip chip--lime"}>{tr(caseKindLabel[c.kind], locale)}</span>
         {tr(c.sector, locale)} · {tr(c.market, locale)}
@@ -526,7 +526,7 @@ export function CasePageCard({ locale, slug }: { locale: Locale; slug: string })
   const first = page.sections[0];
   const opening = (first && ("blocks" in first ? first.blocks.find((b) => b.type === "p")?.text : first.paragraphs[0]))?.trim();
   return (
-    <Link className="card card--link" href={href(locale, `/cases/${slug}`)}>
+    <Link className="card card--link" href={href(locale, `/cases/${slug}`)} prefetch={false}>
       <span className="card-meta">
         <span className="chip chip--sky">{locale === "en" ? "Case" : zh("案例", locale)}</span>
       </span>

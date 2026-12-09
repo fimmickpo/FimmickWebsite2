@@ -116,27 +116,30 @@ test("the video either plays or offers its transcript, never a broken frame", as
   else await expect(video.locator("track[srclang='en']")).toHaveAttribute("default", "");
 });
 
-test("a solution page does not preload the heroes of the routes it links to", async ({ page }) => {
-  const heavy: string[] = [];
-  const preloadWarnings: string[] = [];
-  page.on("request", (r) => {
-    if (/hero-orb-v2-poster|Roboto-VariableFont_wdth,wght\.woff2|-loop-poster/.test(r.url())) heavy.push(r.url());
+// Pages whose links lead to pages with hero preloads (a product's loop poster, the home hero, a solution banner).
+for (const path of ["/en/solutions/content-production", "/en/services/content-creative", "/en/industries/beauty-luxury", "/en/platform/marketplace"]) {
+  test(`${path} does not preload the heroes of the routes it links to`, async ({ page }) => {
+    const heavy: string[] = [];
+    const preloadWarnings: string[] = [];
+    page.on("request", (r) => {
+      if (/hero-orb-v2-poster|Roboto-VariableFont_wdth,wght\.woff2|-loop-poster/.test(r.url())) heavy.push(r.url());
+    });
+    page.on("console", (m) => {
+      if (/preloaded/i.test(m.text())) preloadWarnings.push(m.text());
+    });
+    await page.goto(path);
+    await expect(page.locator("main h1")).toBeVisible();
+    // Scroll to the bottom in steps so every link passes through the viewport, then give prefetches time to land.
+    for (let i = 0; i < 40; i++) {
+      await page.evaluate(() => window.scrollBy(0, 600));
+      await page.waitForTimeout(150);
+    }
+    expect(await page.evaluate(() => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2)).toBe(true);
+    await page.waitForTimeout(3000);
+    expect(heavy).toEqual([]);
+    expect(preloadWarnings).toEqual([]);
+    // Clicking a link that no longer prefetches still navigates.
+    await page.locator(".breadcrumbs a").first().click();
+    await expect(page).not.toHaveURL(new RegExp(path.split("/").pop()! + "$"));
   });
-  page.on("console", (m) => {
-    if (/preloaded/i.test(m.text())) preloadWarnings.push(m.text());
-  });
-  await page.goto("/en/solutions/content-production");
-  await expect(page.locator("main h1")).toBeVisible();
-  // Scroll to the bottom in steps so every link passes through the viewport, then give prefetches time to land.
-  for (let i = 0; i < 20; i++) {
-    await page.evaluate(() => window.scrollBy(0, 600));
-    await page.waitForTimeout(150);
-  }
-  await page.waitForTimeout(3000);
-  expect(heavy).toEqual([]);
-  expect(preloadWarnings).toEqual([]);
-  // Clicking a link that no longer prefetches still navigates.
-  const crumb = page.locator(".breadcrumbs a").first();
-  await crumb.click();
-  await expect(page).not.toHaveURL(/content-production/);
-});
+}
