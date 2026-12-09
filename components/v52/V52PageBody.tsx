@@ -29,7 +29,7 @@ import type { TreeNode as Node } from "@/lib/v52/pages/tree";
 import { HOME_JOB_LOOPS, withHomeVisuals, withSolutionVisuals } from "@/lib/v52/visual-layer";
 import { PRODUCT_LOOPS } from "@/content/product-loops";
 import type { ProductVideoKey } from "@/content/product-videos";
-import { ProductLoop } from "@/components/v52/media/ProductLoop";
+import { CATALOG_LOOP_SIZES, ProductLoop } from "@/components/v52/media/ProductLoop";
 import { LoopPlayer } from "@/components/v52/media/LoopPlayer";
 
 /** Every product with a loop; withHomeVisuals adds a `catalog-loop-<key>` slot only for catalogue cards among them. */
@@ -74,7 +74,7 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
   if (service && from === locale) return <ServiceLanding id={id} content={service} locale={locale} />;
   if (service) return <div><ServiceDetail id={id} content={service} locale={locale} /></div>;
   const caseStudy = caseDetail(id, from);
-  if (caseStudy) return <div><CaseDetail content={caseStudy} locale={locale} /></div>;
+  if (caseStudy) return <div><CaseDetail content={caseStudy} locale={locale} slug={id.slice("cases/".length)} /></div>;
   const product = productDetail(id, from);
   if (product) return <div className="v52-product"><ProductDetail slug={id.slice("products/".length)} content={product} locale={locale} /></div>;
   const home = homeDetail(id, from);
@@ -84,7 +84,7 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
     // loops once at mount, so it lives in the page body, not in a layout that outlives a navigation.
     const loops = {
       ...Object.fromEntries(HOME_JOB_LOOPS.map((key, i) => [`job-visual-${i + 1}`, <ProductLoop key={key} id={key} locale={locale} />])),
-      ...Object.fromEntries(LOOP_KEYS.map((key) => [`catalog-loop-${key}`, <ProductLoop key={key} id={key} locale={locale} />])),
+      ...Object.fromEntries(LOOP_KEYS.map((key) => [`catalog-loop-${key}`, <ProductLoop key={key} id={key} locale={locale} sizes={CATALOG_LOOP_SIZES} />])),
     };
     return (
       <div className={styles.screen}>

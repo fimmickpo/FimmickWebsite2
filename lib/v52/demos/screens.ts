@@ -30,6 +30,8 @@ export type ProductScreen = {
   title: DemoText;
   caption: DemoText;
   alt: DemoText;
+  /** True when the still shows a score or other number (even an illustrative one). Case pages publish no figures, so they never pick these. */
+  showsFigure?: boolean;
 };
 
 export type ScreenGroup = { product: string; screens: ProductScreen[] };
@@ -61,6 +63,7 @@ export const PRODUCT_SCREENS: Record<string, ScreenGroup[]> = {
       screens: [
         {
           id: "WA-GEO-01",
+          showsFigure: true, // the illustrative readiness score "72"
           formLine: "L236",
           src: "/media/product-screens/geo-scan.png",
           sha256: "cd920547466220632a5c19dbbf96b630cd05083f24e94f2b6e13203eee1747a3",
@@ -78,6 +81,7 @@ export const PRODUCT_SCREENS: Record<string, ScreenGroup[]> = {
         },
         {
           id: "WA-GEO-02",
+          showsFigure: true, // the sample report's fictional 62/100 score and trend
           formLine: "L241",
           src: "/media/product-screens/geo-sample-report.png",
           sha256: "f6af01e3f7f324ec569655d5fd7001d6cef36274b2dd3e417983bff919cadcd7",

@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-
-const IN_VIEW = 0.5;
+import { chooseLoop, createPlayTokens, LOOP_IN_VIEW as IN_VIEW } from "@/lib/v52/loop-choice";
 
 /**
  * One per page. Finds every [data-loop] figure and plays the most visible one (at least half in view),
- * never overriding a visitor's pause, never autoplaying under reduced motion, pausing everything while the
+ * never overriding a visitor's pause or an explicit Play (which stands until Pause or the loop leaves view), never autoplaying under reduced motion, pausing everything while the
  * tab is hidden. The button always mirrors the video's real paused state.
  */
 export function LoopPlayer() {
@@ -17,7 +16,8 @@ export function LoopPlayer() {
     const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ratios = new Map<HTMLElement, number>();
     const cleanups: Array<() => void> = [];
-    /** The loop the visitor last started; favoured while it stays at least half in view. */
+    const tokens = createPlayTokens<HTMLElement>();
+    /** The loop the visitor last started; kept while any of it is in view and until they pause it. */
     let preferred: HTMLElement | null = null;
 
     const parts = (fig: HTMLElement) => ({
@@ -53,39 +53,36 @@ export function LoopPlayer() {
       const { video } = parts(fig);
       if (!video || !video.paused) return;
       try {
+        const token = tokens.next(fig);
         const p = video.play();
-        if (p && typeof p.catch === "function") p.catch(() => settle(fig));
+        if (p && typeof p.catch === "function") {
+          p.catch((e: unknown) => {
+            // A play that was since paused or replaced rejects with AbortError: it must not touch the newer state.
+            if (!tokens.isCurrent(fig, token)) return;
+            if ((e as { name?: string } | null)?.name === "AbortError") sync(fig);
+            else settle(fig);
+          });
+        }
       } catch {
         settle(fig);
       }
     };
     const pause = (fig: HTMLElement) => {
       const { video } = parts(fig);
+      tokens.next(fig);
       if (video && !video.paused) video.pause();
     };
 
     const choose = () => {
       const hidden = document.hidden || document.visibilityState === "hidden";
-      let best: HTMLElement | null = null;
-      let bestRatio = 0;
-      if (preferred && (ratios.get(preferred) ?? 0) < IN_VIEW) preferred = null;
-      if (preferred && !preferred.hasAttribute("data-user-paused")) {
-        best = preferred;
-        bestRatio = ratios.get(preferred) ?? 0;
-      }
-      for (const fig of figures) {
-        if (best === preferred && preferred) break;
-        const r = ratios.get(fig) ?? 0;
-        if (r >= IN_VIEW && r > bestRatio && !fig.hasAttribute("data-user-paused")) {
-          best = fig;
-          bestRatio = r;
-        }
-      }
+      const choice = chooseLoop({ figures, ratios, preferred, userPaused: (f) => f.hasAttribute("data-user-paused") });
+      preferred = choice.preferred;
+      const best = choice.best;
       for (const fig of figures) {
         if (hidden) pause(fig);
         else if (fig === best && !reduced) play(fig);
-        // Under reduced motion nothing is started for the visitor, but a loop they started stops when it leaves view.
-        else if (!reduced || (ratios.get(fig) ?? 0) < IN_VIEW) pause(fig);
+        // Under reduced motion nothing is started for the visitor; a loop they started plays until it leaves view.
+        else if (!reduced || fig !== best) pause(fig);
       }
     };
 

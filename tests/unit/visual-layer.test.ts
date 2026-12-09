@@ -113,6 +113,11 @@ describe("ProductLoop", () => {
     expect(en.match(/<source /g)).toHaveLength(2);
     expect(en.indexOf("video/webm")).toBeGreaterThan(-1);
     expect(en.indexOf("video/webm")).toBeLessThan(en.indexOf("video/mp4"));
+    // The WebM is AV1: the codecs parameter lets a browser without an AV1 decoder skip it before downloading.
+    expect(en).toContain("video/webm; codecs=&quot;av01.0.04M.08&quot;");
+    // True poster widths (the large poster is 1280 px, not the video's 960), and a narrow-slot sizes override.
+    expect(en).toMatch(/srcSet="[^"]*-poster-640\.webp 640w, [^"]*-poster\.webp 1280w"/i);
+    expect(renderToStaticMarkup(ProductLoop({ id: "geo", locale: "en", sizes: "(min-width: 1024px) 33vw, 100vw" }) ?? null)).toContain('sizes="(min-width: 1024px) 33vw, 100vw"');
     expect(en).toMatch(/<div[^>]*style="[^"]*aspect-ratio:\s*960\s*\/\s*540/);
     expect(en).toMatch(/<img class="vl-loop__poster"[^>]*alt=""[^>]*width="960"[^>]*height="540"/);
     expect(en).toContain('loading="lazy"');
