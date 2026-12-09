@@ -314,14 +314,10 @@ test("home sections never fade: every reveal section is fully opaque at rest, en
       // Control: the reveal is running in this browser, so the opacity checks above saw it mid-motion.
       expect(moving, `${vp.width} sections mid-rise`).toBeGreaterThan(0);
     } else {
-      // No scroll-linked animation here (Firefox): the fallback is no animation at all, fully visible.
-      const states = await sections.evaluateAll((els) =>
-        els.map((el) => {
-          const s = getComputedStyle(el);
-          return { name: s.animationName, opacity: s.opacity };
-        }),
-      );
-      for (const s of states) expect(s.name === "none" || s.opacity === "1", `${vp.width} fallback ${JSON.stringify(s)}`).toBe(true);
+      // No scroll-linked animation here (Firefox): the fallback is no animation at all (opacity is
+      // checked as 1 above).
+      const names = await sections.evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName));
+      for (const name of names) expect(name, `${vp.width} fallback`).toBe("none");
     }
   }
 });

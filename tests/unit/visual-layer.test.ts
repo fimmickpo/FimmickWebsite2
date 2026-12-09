@@ -130,10 +130,8 @@ describe("ProductLoop", () => {
     expect(video).not.toContain("poster=");
     // No <source> in the HTML (WebKit fetches them despite preload="none"); LoopPlayer attaches them on first play.
     expect(en).not.toContain("<source");
-    expect(video).toContain('data-webm="');
-    expect(video).toContain('data-mp4="');
-    expect(video).toMatch(/data-webm="[^"]*.webm"/);
-    expect(video).toMatch(/data-mp4="[^"]*.mp4"/);
+    expect(video).toMatch(/data-webm="[^"]*\.webm"/);
+    expect(video).toMatch(/data-mp4="[^"]*\.mp4"/);
     // True poster widths (the large poster is 1280 px, not the video's 960), and a narrow-slot sizes override.
     expect(en).toMatch(/srcSet="[^"]*-poster-640\.webp 640w, [^"]*-poster\.webp 1280w"/i);
     expect(renderToStaticMarkup(ProductLoop({ id: "geo", locale: "en", sizes: "(min-width: 1024px) 33vw, 100vw" }) ?? null)).toContain('sizes="(min-width: 1024px) 33vw, 100vw"');
@@ -300,6 +298,11 @@ describe("visual layer tree transforms", () => {
       const cards = find(section, (n) => n.el === "article" && cls(n).includes("pcard"));
       const withSlot = cards.filter((c) => isSlot(c.c![c.c!.length - 1]) && (c.c![c.c!.length - 1] as { slot: string }).slot.startsWith("solution-screen-"));
       expect(withSlot).toHaveLength(3);
+      // Each slot names the card it sits in: its own h3 > a.card-title slug.
+      for (const card of withSlot) {
+        const own = homeSlugs([{ el: "section", cls: "solutions", c: [card] } as TreeNode])[0];
+        expect((card.c![card.c!.length - 1] as { slot: string }).slot, own).toBe(`solution-screen-${own}`);
+      }
       expect(slots(section).filter((s) => s.startsWith("solution-screen-"))).toHaveLength(3);
     }
   });

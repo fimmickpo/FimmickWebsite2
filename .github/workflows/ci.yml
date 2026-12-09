@@ -108,6 +108,7 @@ jobs:
       # smoke, visual-layer, reflow-focus, menu-a11y, enquiry and craft specs; iPad landscape runs
       # the smoke set (playwright.config.ts).
       - name: End-to-end, accessibility and craft tests
+        timeout-minutes: 20
         run: npx playwright test
       # Lighthouse mobile /en, median of 5 (10 when under the floor), against the CI baseline in
       # docs/redesign/award-2/quality-baseline.json: fails on a drop of more than 2 points. When the

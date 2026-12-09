@@ -54,16 +54,22 @@ export function homeSolutionScreens(slugs: readonly string[], locale: Locale): M
   return out;
 }
 
-/** The solution slugs of the home solutions grid, in page order (from each `a.card-title` href). */
+/** The solution slug of a home solution card: `article.pcard > h3 > a.card-title` linking to `/<locale>/solutions/<slug>`. */
+function solutionSlugOf(card: TreeNode): string | undefined {
+  if (!isTag(card, "article", "pcard")) return undefined;
+  const h3 = card.c?.find((c) => isTag(c, "h3"));
+  const link = isEl(h3) ? h3.c?.find((c) => isTag(c, "a", "card-title")) : undefined;
+  return isEl(link) ? link.href?.match(/^\/[^/]+\/solutions\/([^/?#]+)$/)?.[1] : undefined;
+}
+
+/** The solution slugs of the home solutions grid, in page order (solutionSlugOf on each card). */
 export function homeSolutionSlugs(tree: TreeNode[]): string[] {
   const out: string[] = [];
   const walk = (nodes: TreeNode[]) => {
     for (const n of nodes) {
       if (!isEl(n)) continue;
-      if (isTag(n, "a", "card-title")) {
-        const slug = n.href?.match(/^\/[^/]+\/solutions\/([^/?#]+)$/)?.[1];
-        if (slug) out.push(slug);
-      }
+      const slug = solutionSlugOf(n);
+      if (slug) out.push(slug);
       if (n.c) walk(n.c);
     }
   };
@@ -99,11 +105,8 @@ export function withHomeVisuals(tree: TreeNode[], solutionScreens: ReadonlySet<s
   const withSolutions = withCatalog.map((n) => {
     if (!isTag(n, "section", "solutions")) return n;
     return mapEl([n], (el) => {
-      if (!isTag(el, "article", "pcard") || !el.c) return el;
-      const h3 = el.c.find((c) => isTag(c, "h3"));
-      const link = isEl(h3) ? h3.c?.find((c) => isTag(c, "a", "card-title")) : undefined;
-      const slug = isEl(link) ? link.href?.match(/^\/[^/]+\/solutions\/([^/?#]+)$/)?.[1] : undefined;
-      return slug && solutionScreens.has(slug) ? { ...el, c: [...el.c, { slot: `solution-screen-${slug}` }] } : el;
+      const slug = solutionSlugOf(el);
+      return slug && solutionScreens.has(slug) ? { ...el, c: [...(el.c ?? []), { slot: `solution-screen-${slug}` }] } : el;
     })[0];
   });
 

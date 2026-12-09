@@ -362,11 +362,10 @@ ol.journey.solution-landing-steps.vl-diagram > li {
     }
 
     /* One mechanism per element: the items the site already lifts itself (v52-pages.css) are not also lifted
-       with their section, so nothing rises more than once. This does not win on specificity: the site's
-       ":is(.v52-page) :is(..., #p-how .step, ...)" and this ".vl-reveal :is(...)" each take the specificity
-       of the most specific :is() argument, (1,1,1), plus one class, so both are (1,2,1) for every item. It
-       wins because this sheet is imported after v52-pages.css on the routes that use both. */
-    .vl-reveal :is(.pcard, .svc-card, .ccard, .job, .prod-group, figure.still-figure, #p-problem .bul > li, #p-how .step, #p-does .bul > li) {
+       with their section, so nothing rises more than once. It wins on specificity, not import order: the
+       site's ":is(.v52-page) :is(..., #p-how .step, ...)" takes the specificity of its most specific :is()
+       argument, (1,1,1), plus one class, (1,2,1); the doubled ".vl-reveal.vl-reveal" makes this (1,3,1). */
+    .vl-reveal.vl-reveal :is(.pcard, .svc-card, .ccard, .job, .prod-group, figure.still-figure, #p-problem .bul > li, #p-how .step, #p-does .bul > li) {
       animation: none;
     }
 

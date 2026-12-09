@@ -7,9 +7,11 @@ import { defineConfig, devices } from "@playwright/test";
  * real message can be sent during tests.
  */
 const ENGINE_SET = /(smoke|visual-layer|reflow-focus|menu-a11y|enquiry|craft)\.spec\.ts/;
-// WebKit starts playback and settles layout later than Blink under four parallel workers (the loop
-// players are the visible case), so its polling assertions get a longer budget than the 5s default.
-// Fewer workers or retries would slow Chromium or hide real failures; this only widens the wait.
+// A playback-start budget: WebKit starts playback and settles layout later than Blink under four
+// parallel workers (the loop players are the visible case). It is set as the project's expect timeout,
+// so it applies to every WebKit assertion, not only the loop ones: each polling assertion on the two
+// WebKit projects waits up to 15s instead of the 5s default. Fewer workers or retries would slow
+// Chromium or hide real failures; this only widens the wait.
 const WEBKIT_EXPECT = { timeout: 15_000 };
 const PORT = Number(process.env.E2E_PORT || 3100);
 

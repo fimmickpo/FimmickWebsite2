@@ -40,7 +40,9 @@ for (const path of ["/en", "/zh-hant/products", "/en/services/seo-aeo", "/en/cas
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path, { waitUntil: "load" });
     const invisible: string[] = [];
+    let checked = 0;
     for (let i = 0; i < 40; i++) {
+      // Playwright's WebKit Tab reaches buttons and summaries only, so it presses Alt+Tab (helpers/keys.ts).
       await page.keyboard.press(tabKey(browserName));
       await page.evaluate(frames);
       if (await page.evaluate(() => document.activeElement === document.body)) continue;
@@ -67,8 +69,11 @@ for (const path of ["/en", "/zh-hant/products", "/en/services/seo-aeo", "/en/cas
         el.removeAttribute("data-focus-probe");
         el.focus();
       });
+      checked++;
       if (focused === unfocused) invisible.push(name);
     }
+    // A run that never left <body> checked nothing.
+    expect(checked).toBeGreaterThan(0);
     expect(invisible).toEqual([]);
   });
 }
