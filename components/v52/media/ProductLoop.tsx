@@ -33,8 +33,10 @@ function strings(locale: Locale, product: string, subtitled: boolean) {
 }
 
 /**
- * A silent, poster-first product loop. The server renders only the poster, the (empty-preload) video and
- * the button; LoopPlayer, once per page, plays the most visible loop and keeps the button in step.
+ * A silent, poster-first product loop. The server renders only the poster, a source-less video (its files are
+ * named in data-webm / data-mp4) and the button. LoopPlayer attaches the <source> elements on first play:
+ * WebKit ignores preload="none" when sources are in the HTML and fetches every loop at load, so a loop
+ * that is never played (reduced motion, never in view, no JS) must carry none. LoopPlayer, once per page, plays the most visible loop and keeps the button in step.
  * The video and poster sit in a box with the clip's own aspect ratio so nothing shifts when it loads.
  */
 /** The posters are 640 and 1280 px wide (scripts/media/cut-product-loops.mjs); the video is 960. */
@@ -52,10 +54,7 @@ export function ProductLoop({ id, locale, priority = false, sizes }: { id: Produ
   return (
     <figure className="vl-loop" data-loop={id}>
       <div style={{ position: "relative", aspectRatio: `${loop.width} / ${loop.height}` }}>
-        <video className="vl-loop__video" muted playsInline loop preload="none" aria-hidden="true">
-          <source src={loop.webm} type='video/webm; codecs="av01.0.04M.08"' />
-          <source src={loop.mp4} type="video/mp4" />
-        </video>
+        <video className="vl-loop__video" muted playsInline loop preload="none" aria-hidden="true" data-webm={loop.webm} data-mp4={loop.mp4} />
         {/* The poster: decorative (the caption describes the clip and the video is hidden from assistive tech).
             The video has no poster attribute of its own, so the image is fetched once. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}

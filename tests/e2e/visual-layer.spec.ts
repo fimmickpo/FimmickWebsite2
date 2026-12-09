@@ -27,7 +27,58 @@ test("a loop below the fold loads only its poster until scrolled to", async ({ p
 
   await scrollToLoop(page);
   await expect.poll(() => isPaused(page)).toBe(false);
-  expect(requests.length).toBeGreaterThanOrEqual(1);
+  // The request follows play() by a moment (WebKit on a phone: most of a second).
+  await expect.poll(() => requests.length).toBeGreaterThanOrEqual(1);
+});
+
+test.describe("loop sources", () => {
+  test("server HTML ships no loop sources", async ({ request }) => {
+    const html = await (await request.get("/en")).text();
+    const tags = html.match(/<video class="vl-loop__video"[^>]*>.{0,10}/g) ?? [];
+    expect(tags.length).toBeGreaterThan(0);
+    for (const tag of tags) {
+      expect(tag).toContain("data-webm=");
+      expect(tag).toContain("data-mp4=");
+      expect(tag).toMatch(/>\s*<\/video>/);
+    }
+    expect(html).not.toMatch(/<video[^>]*vl-loop__video[^>]*>\s*<source/);
+  });
+
+  test("reduced motion fetches no loop video until Play", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const requests: string[] = [];
+    page.on("request", (r) => {
+      if (LOOP_FILES.test(r.url())) requests.push(r.url());
+    });
+    await page.goto("/en");
+    await expect(firstLoop(page)).toBeAttached();
+    await scrollToLoop(page);
+    await page.waitForTimeout(1500);
+    expect(requests).toHaveLength(0);
+    const btn = firstLoop(page).locator(".vl-loop__btn");
+    await expect(btn).toHaveText("Play");
+
+    await btn.click();
+    await expect.poll(() => isPaused(page)).toBe(false);
+    await expect
+      .poll(() => page.locator("[data-loop] video").first().evaluate((v) => (v as HTMLVideoElement).currentSrc))
+      .toMatch(/\.(webm|mp4)$/);
+    await expect(firstLoop(page).locator("video source")).toHaveCount(2);
+  });
+
+  test("a second play does not duplicate sources", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/en");
+    await scrollToLoop(page);
+    const btn = firstLoop(page).locator(".vl-loop__btn");
+    await btn.click();
+    await expect.poll(() => isPaused(page)).toBe(false);
+    await btn.click();
+    await expect.poll(() => isPaused(page)).toBe(true);
+    await btn.click();
+    await expect.poll(() => isPaused(page)).toBe(false);
+    await expect(firstLoop(page).locator("video source")).toHaveCount(2);
+  });
 });
 
 test("a refused play leaves the poster and a Play button", async ({ page }) => {

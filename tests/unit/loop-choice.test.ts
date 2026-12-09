@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseLoop, createPlayTokens } from "@/lib/v52/loop-choice";
+import { chooseLoop, createPlayTokens, playFailure } from "@/lib/v52/loop-choice";
 
 const figs = ["a", "b", "c"];
 const none = () => false;
@@ -40,5 +40,17 @@ describe("createPlayTokens", () => {
     expect(t.isCurrent("a", first)).toBe(false);
     expect(t.isCurrent("a", second)).toBe(true);
     expect(t.isCurrent("b", first)).toBe(false);
+  });
+});
+
+describe("playFailure", () => {
+  it("ignores a rejection for a play that is no longer current", () => {
+    expect(playFailure(new DOMException("x", "AbortError"), false)).toBe("ignore");
+    expect(playFailure(undefined, false)).toBe("ignore");
+  });
+  it("syncs after an AbortError and settles after any other failure", () => {
+    expect(playFailure({ name: "AbortError" }, true)).toBe("sync");
+    expect(playFailure({ name: "NotAllowedError" }, true)).toBe("settle");
+    expect(playFailure(null, true)).toBe("settle");
   });
 });

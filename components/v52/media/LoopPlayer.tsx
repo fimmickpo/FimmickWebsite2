@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { chooseLoop, createPlayTokens, LOOP_IN_VIEW as IN_VIEW } from "@/lib/v52/loop-choice";
+import { chooseLoop, createPlayTokens, LOOP_IN_VIEW as IN_VIEW, playFailure } from "@/lib/v52/loop-choice";
 
 /**
  * One per page. Finds every [data-loop] figure and plays the most visible one (at least half in view),
  * never overriding a visitor's pause or an explicit Play (which stands until Pause or the loop leaves view), never autoplaying under reduced motion, pausing everything while the
- * tab is hidden. The button always mirrors the video's real paused state.
+ * tab is hidden. The button always mirrors the video's real paused state. The videos ship with no <source>
+ * (WebKit ignores preload="none" when sources are in the HTML); they are attached on a loop's first play.
  */
 export function LoopPlayer() {
   useEffect(() => {
@@ -49,18 +50,35 @@ export function LoopPlayer() {
       sync(fig);
     };
 
+    /** Adds the WebM then MP4 sources from the data attributes, once. No load(): that would abort a pending play. */
+    const attachSources = (video: HTMLVideoElement) => {
+      if (video.querySelector("source")) return;
+      const { webm, mp4 } = video.dataset;
+      for (const [src, type] of [
+        [webm, 'video/webm; codecs="av01.0.04M.08"'],
+        [mp4, "video/mp4"],
+      ] as const) {
+        if (!src) continue;
+        const source = document.createElement("source");
+        source.src = src;
+        source.type = type;
+        video.appendChild(source);
+      }
+    };
+
     const play = (fig: HTMLElement) => {
       const { video } = parts(fig);
       if (!video || !video.paused) return;
       try {
+        attachSources(video);
         const token = tokens.next(fig);
         const p = video.play();
         if (p && typeof p.catch === "function") {
           p.catch((e: unknown) => {
             // A play that was since paused or replaced rejects with AbortError: it must not touch the newer state.
-            if (!tokens.isCurrent(fig, token)) return;
-            if ((e as { name?: string } | null)?.name === "AbortError") sync(fig);
-            else settle(fig);
+            const action = playFailure(e, tokens.isCurrent(fig, token));
+            if (action === "sync") sync(fig);
+            else if (action === "settle") settle(fig);
           });
         }
       } catch {

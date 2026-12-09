@@ -110,11 +110,12 @@ describe("ProductLoop", () => {
     for (const attr of ["muted", "playsinline", "loop", 'preload="none"', 'aria-hidden="true"']) expect(video.toLowerCase()).toContain(attr); // HTML attribute names are case-insensitive (React emits playsInline)
     // The <img class="vl-loop__poster"> overlay is the poster; a video poster attribute would fetch it twice.
     expect(video).not.toContain("poster=");
-    expect(en.match(/<source /g)).toHaveLength(2);
-    expect(en.indexOf("video/webm")).toBeGreaterThan(-1);
-    expect(en.indexOf("video/webm")).toBeLessThan(en.indexOf("video/mp4"));
-    // The WebM is AV1: the codecs parameter lets a browser without an AV1 decoder skip it before downloading.
-    expect(en).toContain("video/webm; codecs=&quot;av01.0.04M.08&quot;");
+    // No <source> in the HTML (WebKit fetches them despite preload="none"); LoopPlayer attaches them on first play.
+    expect(en).not.toContain("<source");
+    expect(video).toContain('data-webm="');
+    expect(video).toContain('data-mp4="');
+    expect(video).toMatch(/data-webm="[^"]*.webm"/);
+    expect(video).toMatch(/data-mp4="[^"]*.mp4"/);
     // True poster widths (the large poster is 1280 px, not the video's 960), and a narrow-slot sizes override.
     expect(en).toMatch(/srcSet="[^"]*-poster-640\.webp 640w, [^"]*-poster\.webp 1280w"/i);
     expect(renderToStaticMarkup(ProductLoop({ id: "geo", locale: "en", sizes: "(min-width: 1024px) 33vw, 100vw" }) ?? null)).toContain('sizes="(min-width: 1024px) 33vw, 100vw"');
