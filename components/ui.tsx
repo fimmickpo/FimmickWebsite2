@@ -19,7 +19,7 @@ export function Crumbs({ locale, items }: { locale: Locale; items: { label: stri
         {all.map((item, index) =>
           item.path && index < all.length - 1 ? (
             <li key={index}>
-              <Link href={href(locale, item.path)}>{item.label}</Link>
+              <Link href={href(locale, item.path)} prefetch={false}>{item.label}</Link>
             </li>
           ) : (
             <li key={index} aria-current="page">
@@ -99,7 +99,7 @@ export function SectionHead({ eyebrow, title, accent, lead, action, as = "h2" }:
 export function LinkButton({ to, children, variant = "primary", small }: { to: string; children: ReactNode; variant?: "primary" | "accent" | "ghost" | "light"; small?: boolean }) {
   const cls = ["btn", variant === "primary" ? "" : `btn--${variant}`, small ? "btn--small" : ""].filter(Boolean).join(" ");
   return (
-    <Link className={cls} href={to}>
+    <Link className={cls} href={to} prefetch={false}>
       {children} <span className="arrow" aria-hidden="true">→</span>
     </Link>
   );

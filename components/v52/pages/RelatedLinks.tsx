@@ -22,7 +22,7 @@ export function RelatedLinks({ groups, heading, locale, id }: { groups: RelatedG
             <ul>
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={href(locale, link.href)}>{link.label}</Link>
+                  <Link href={href(locale, link.href)} prefetch={false}>{link.label}</Link>
                 </li>
               ))}
             </ul>

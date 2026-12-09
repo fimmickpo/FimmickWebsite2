@@ -90,7 +90,7 @@ export function SolutionLanding({ id, tree, locale }: { id: string; tree: TreeNo
                 <article key={p.href} className="card card--link card--stretch">
                   {p.screen ? <ScreenFeature screen={p.screen} locale={locale} className="vl-feature--card" /> : null}
                   <h3>
-                    <Link className="card-stretch-link" href={href(locale, p.href)}>{p.label}</Link>
+                    <Link className="card-stretch-link" href={href(locale, p.href)} prefetch={false}>{p.label}</Link>
                   </h3>
                   {p.description ? <p className="small muted">{p.description}</p> : null}
                   <span className="card-foot">
