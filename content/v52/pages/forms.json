@@ -28,17 +28,6 @@
                     ]
                   },
                   {
-                    "el": "img",
-                    "cls": "infographic",
-                    "attrs": {
-                      "src": "/media/brand/dark/16x9/03-geo-readiness-scan.svg",
-                      "alt": "",
-                      "width": "1600",
-                      "height": "900",
-                      "aria-hidden": "true"
-                    }
-                  },
-                  {
                     "el": "p",
                     "c": [
                       "Our GEO (Generative Engine Optimisation) scan shows how ready your website is to be found and recommended by AI search, and which three changes to make first. No sign-up needed for the scan."
@@ -343,17 +332,6 @@
                     ]
                   },
                   {
-                    "el": "img",
-                    "cls": "infographic",
-                    "attrs": {
-                      "src": "/media/brand/dark/16x9/03-geo-readiness-scan.svg",
-                      "alt": "",
-                      "width": "1600",
-                      "height": "900",
-                      "aria-hidden": "true"
-                    }
-                  },
-                  {
                     "el": "p",
                     "c": [
                       "我們的 GEO（生成式引擎優化）體檢會顯示您的網站是否準備就緒，能被 AI 搜尋找到並推薦，以及應優先處理的三項修改。掃描毋須註冊。"
@@ -653,17 +631,6 @@
                     "c": [
                       "GEO 就绪度体检：查看就绪程度，以及应优先处理的修正。"
                     ]
-                  },
-                  {
-                    "el": "img",
-                    "cls": "infographic",
-                    "attrs": {
-                      "src": "/media/brand/dark/16x9/03-geo-readiness-scan.svg",
-                      "alt": "",
-                      "width": "1600",
-                      "height": "900",
-                      "aria-hidden": "true"
-                    }
                   },
                   {
                     "el": "p",

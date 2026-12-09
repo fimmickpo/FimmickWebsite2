@@ -966,18 +966,6 @@
             "cls": "container",
             "c": [
               {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/brand/dark/16x9/03-geo-readiness-scan.svg",
-                  "alt": "",
-                  "width": "1600",
-                  "height": "900",
-                  "loading": "lazy",
-                  "aria-hidden": "true"
-                }
-              },
-              {
                 "el": "figure",
                 "cls": "still-figure",
                 "c": [
@@ -1508,18 +1496,6 @@
             "el": "div",
             "cls": "container",
             "c": [
-              {
-                "el": "img",
-                "cls": "infographic",
-                "attrs": {
-                  "src": "/media/brand/dark/16x9/03-geo-readiness-scan.svg",
-                  "alt": "",
-                  "width": "1600",
-                  "height": "900",
-                  "loading": "lazy",
-                  "aria-hidden": "true"
-                }
-              },
               {
                 "el": "figure",
                 "cls": "still-figure",
@@ -3757,18 +3733,6 @@
                 "cls": "hitl-layout",
                 "c": [
                   {
-                    "el": "img",
-                    "cls": "infographic",
-                    "attrs": {
-                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
-                      "alt": "",
-                      "width": "1600",
-                      "height": "900",
-                      "loading": "lazy",
-                      "aria-hidden": "true"
-                    }
-                  },
-                  {
                     "el": "div",
                     "c": [
                       {
@@ -4313,18 +4277,6 @@
                 "el": "div",
                 "cls": "hitl-layout",
                 "c": [
-                  {
-                    "el": "img",
-                    "cls": "infographic",
-                    "attrs": {
-                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
-                      "alt": "",
-                      "width": "1600",
-                      "height": "900",
-                      "loading": "lazy",
-                      "aria-hidden": "true"
-                    }
-                  },
                   {
                     "el": "div",
                     "c": [
@@ -5345,18 +5297,6 @@
                 "cls": "hitl-layout",
                 "c": [
                   {
-                    "el": "img",
-                    "cls": "infographic",
-                    "attrs": {
-                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
-                      "alt": "",
-                      "width": "1600",
-                      "height": "900",
-                      "loading": "lazy",
-                      "aria-hidden": "true"
-                    }
-                  },
-                  {
                     "el": "div",
                     "c": [
                       {
@@ -5893,18 +5833,6 @@
                 "el": "div",
                 "cls": "hitl-layout",
                 "c": [
-                  {
-                    "el": "img",
-                    "cls": "infographic",
-                    "attrs": {
-                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
-                      "alt": "",
-                      "width": "1600",
-                      "height": "900",
-                      "loading": "lazy",
-                      "aria-hidden": "true"
-                    }
-                  },
                   {
                     "el": "div",
                     "c": [
@@ -6939,18 +6867,6 @@
                 "cls": "hitl-layout",
                 "c": [
                   {
-                    "el": "img",
-                    "cls": "infographic",
-                    "attrs": {
-                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
-                      "alt": "",
-                      "width": "1600",
-                      "height": "900",
-                      "loading": "lazy",
-                      "aria-hidden": "true"
-                    }
-                  },
-                  {
                     "el": "div",
                     "c": [
                       {
@@ -7515,18 +7431,6 @@
                 "el": "div",
                 "cls": "hitl-layout",
                 "c": [
-                  {
-                    "el": "img",
-                    "cls": "infographic",
-                    "attrs": {
-                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
-                      "alt": "",
-                      "width": "1600",
-                      "height": "900",
-                      "loading": "lazy",
-                      "aria-hidden": "true"
-                    }
-                  },
                   {
                     "el": "div",
                     "c": [
@@ -9381,18 +9285,6 @@
                 "cls": "hitl-layout",
                 "c": [
                   {
-                    "el": "img",
-                    "cls": "infographic",
-                    "attrs": {
-                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
-                      "alt": "",
-                      "width": "1600",
-                      "height": "900",
-                      "loading": "lazy",
-                      "aria-hidden": "true"
-                    }
-                  },
-                  {
                     "el": "div",
                     "c": [
                       {
@@ -9962,18 +9854,6 @@
                 "el": "div",
                 "cls": "hitl-layout",
                 "c": [
-                  {
-                    "el": "img",
-                    "cls": "infographic",
-                    "attrs": {
-                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
-                      "alt": "",
-                      "width": "1600",
-                      "height": "900",
-                      "loading": "lazy",
-                      "aria-hidden": "true"
-                    }
-                  },
                   {
                     "el": "div",
                     "c": [
@@ -10551,18 +10431,6 @@
                 "el": "div",
                 "cls": "hitl-layout",
                 "c": [
-                  {
-                    "el": "img",
-                    "cls": "infographic",
-                    "attrs": {
-                      "src": "/media/brand/dark/16x9/02-human-in-the-loop-trust.svg",
-                      "alt": "",
-                      "width": "1600",
-                      "height": "900",
-                      "loading": "lazy",
-                      "aria-hidden": "true"
-                    }
-                  },
                   {
                     "el": "div",
                     "c": [
