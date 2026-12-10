@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { shiftTabKey, tabKey } from "./helpers/keys";
+import { openMenu } from "./helpers/menu";
 import { v52ProductIds } from "@/lib/v52/routes";
 
 /**
@@ -18,17 +19,6 @@ const PRODUCTS = Object.keys(v52ProductIds);
 const CROSS_ENGINE_PRODUCTS = new Set(["geo", "content-studio", "content-calendar", "ad-copilot", "social-listening"]);
 /** GEO at 1000 px, between the 980 and 1024 px points (1.3 below): measured drift + 16 px (en 27, zh-Hant 37, Chromium). */
 const GEO_1000 = { en: 43, "zh-hant": 53 };
-/**
- * Opens the drawer. The hamburger does nothing until the page has hydrated, and since the HTML no longer carries a second
- * copy of its styles (Phase 12) the button is on screen sooner, so a first tap on a busy CI runner can land before that.
- * Tap again until the drawer opens, as menu-a11y.spec.ts does; what each test checks starts after that.
- */
-async function openMenu(page: Page) {
-  await expect(async () => {
-    await page.locator(".hamburger").click();
-    await expect(page.locator("#mm")).toHaveClass(/is-open/, { timeout: 1000 });
-  }).toPass();
-}
 const frames = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 /** WCAG relative-luminance contrast between two computed `rgb()` colours. */

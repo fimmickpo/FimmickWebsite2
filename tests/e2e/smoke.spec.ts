@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openMenu } from "./helpers/menu";
 import { decodeFlight, flightCssProblem, flightPushes, headInlinedStyles, inlinedCssRowIds } from "../../scripts/v52/flight-css.mjs";
 
 /**
@@ -21,7 +22,7 @@ function errors(page: Page) {
 async function navigationWorks(page: Page) {
   const toggle = page.locator(".hamburger");
   if (await toggle.isVisible()) {
-    await toggle.click();
+    await openMenu(page);
     const drawer = page.locator("#mm");
     await expect(drawer).toBeVisible();
     await expect(drawer.getByRole("button", { name: "Products" })).toBeVisible();

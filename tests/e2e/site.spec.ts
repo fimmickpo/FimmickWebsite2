@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openMenu } from "./helpers/menu";
 import { toHans } from "@/lib/hans";
 
 const keyPages = [
@@ -172,7 +173,7 @@ test.describe("navigation", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en");
     const toggle = page.getByRole("button", { name: "Menu" });
-    await toggle.click();
+    await openMenu(page);
     const drawer = page.getByRole("dialog");
     // 7 Dec 2026 menu: five sections; Cases sits inside Resources, never as a top-level row.
     for (const label of ["Products", "Solutions", "Services", "Resources", "About"]) {
@@ -194,7 +195,7 @@ test.describe("navigation", () => {
       ["/zh-hans", "产品", "被搜索", "GEO / AI SEO"],
     ]) {
       await page.goto(route);
-      await page.getByRole("button", { name: /^(Menu|選單|菜单)$/ }).or(page.locator(".hamburger")).first().click();
+      await openMenu(page);
       const drawer = page.getByRole("dialog");
       const row = drawer.getByRole("button", { name: section, exact: true });
       await expect(row, route).toHaveAttribute("aria-expanded", "false");
