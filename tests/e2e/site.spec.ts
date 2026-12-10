@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openMenu } from "./helpers/menu";
+import { openMenu, openNavPanel } from "./helpers/menu";
 import { toHans } from "@/lib/hans";
 
 const keyPages = [
@@ -160,9 +160,7 @@ test.describe("navigation", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en");
     const trigger = page.getByRole("button", { name: "Services", exact: true });
-    await trigger.focus();
-    await page.keyboard.press("Enter");
-    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await openNavPanel(page, trigger, "Enter");
     await expect(page.getByRole("link", { name: "CRM & Sales Automation" }).first()).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
