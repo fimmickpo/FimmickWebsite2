@@ -1,4 +1,3 @@
-import styles from "./Pages.module.css";
 import type { Locale } from "@/lib/i18n";
 import { serviceDetail } from "@/lib/v52/pages/services";
 import { caseDetail } from "@/lib/v52/pages/cases";
@@ -13,11 +12,7 @@ import { ServiceDetail } from "@/components/v52/pages/ServiceDetail";
 import { ServiceLanding } from "@/components/v52/pages/ServiceLanding";
 import { SolutionLanding } from "@/components/v52/pages/SolutionLanding";
 import { CaseDetail } from "@/components/v52/pages/CaseDetail";
-import { ProductDetail } from "@/components/v52/pages/ProductDetail";
-import { THUMB_PRODUCTS, ProductThumb } from "@/components/v52/demos/ProductDemo";
-import { photoSlots } from "@/components/v52/media/SlotPhoto";
-import { ProofSection } from "@/components/v52/proof/ProofSection";
-import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
+import { photoSlots } from "@/components/v52/pages/SlotPhoto";
 import { ContentTree } from "@/components/v52/pages/ContentTree";
 import { linkCaseCards, tagCaseCards } from "@/lib/v52/pages/cases-hub";
 import { ScanLeadForm } from "@/components/v52/forms/ScanLeadForm";
@@ -27,14 +22,7 @@ import { SECTION_INDEX_PAGES, SECTION_INDEX_SLOT, withSectionIndex } from "@/lib
 import { solutionRelated } from "@/lib/v52/related-links";
 import { RelatedLinks } from "@/components/v52/pages/RelatedLinks";
 import type { TreeNode as Node } from "@/lib/v52/pages/tree";
-import { HOME_JOB_LOOPS, homeSolutionScreens, homeSolutionSlugs, withHomeVisuals, withSolutionVisuals } from "@/lib/v52/visual-layer";
-import { PRODUCT_LOOPS } from "@/content/product-loops";
-import type { ProductVideoKey } from "@/content/product-videos";
-import { CATALOG_LOOP_SIZES, ProductLoop } from "@/components/v52/media/ProductLoop";
-import { LoopPlayer } from "@/components/v52/media/LoopPlayer";
-
-/** Every product with a loop; withHomeVisuals adds a `catalog-loop-<key>` slot only for catalogue cards among them. */
-const LOOP_KEYS = Object.keys(PRODUCT_LOOPS) as ProductVideoKey[];
+import { withSolutionVisuals } from "@/lib/v52/visual-layer";
 
 /** The content tree of a v5.2 page (null for the fixed-schema families: services and cases). */
 export function v52PageTree(id: string, locale: Locale): TreeNode[] | null {
@@ -56,18 +44,30 @@ export function hasV52PageBody(id: string, locale: Locale): boolean {
  * names are the ones the catalog HTML was rendered in, so the v5.2 styles apply unchanged.
  */
 export function V52PageBody({ id, locale }: { id: string; locale: Locale }) {
-  // A zh-Hans page without its own override renders the English content in zh-Hans (its links, such as
-  // the booking form, stay in /zh-hans), as the catalog did: v52Doc("zh-hans", id) fell back to English.
-  if (locale === "zh-hans" && !hasOwnBody(id, locale)) return <V52Body id={id} content="en" locale={locale} />;
-  return <V52Body id={id} content={locale} locale={locale} />;
+  return <V52Body id={id} content={v52ContentLocale(id, locale)} locale={locale} />;
+}
+
+/**
+ * The locale whose content a page renders: a zh-Hans page without its own override renders the English
+ * content in zh-Hans (its links, such as the booking form, stay in /zh-hans), as the catalog did:
+ * v52Doc("zh-hans", id) fell back to English.
+ */
+export function v52ContentLocale(id: string, locale: Locale): Locale {
+  return locale === "zh-hans" && !hasOwnBody(id, locale) ? "en" : locale;
+}
+
+/**
+ * The pages that play or show product media (players, loops, screens, thumbnails): the products, home and
+ * the /products hub. Their bodies live in V52MediaBody, which their routes pass to V52Screen, so the media
+ * code reaches only the routes that render it (a route's client code is collected from its imports).
+ */
+export function rendersV52Media(id: string, content: Locale): boolean {
+  return Boolean(productDetail(id, content) ?? homeDetail(id, content)) || id === "products";
 }
 
 function hasOwnBody(id: string, locale: Locale) {
   return Boolean(serviceDetail(id, locale) ?? caseDetail(id, locale) ?? v52PageTree(id, locale));
 }
-
-/** The /products hub: cards for products with captured screens show the first one as a thumbnail. */
-const productPreviews = () => Object.fromEntries(THUMB_PRODUCTS.map((slug) => [`product-preview-${slug}`, <ProductThumb key={slug} id={slug} />]));
 
 function V52Body({ id, content: from, locale }: { id: string; content: Locale; locale: Locale }) {
   const service = serviceDetail(id, from);
@@ -76,28 +76,7 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
   if (service) return <div><ServiceDetail id={id} content={service} locale={locale} /></div>;
   const caseStudy = caseDetail(id, from);
   if (caseStudy) return <div><CaseDetail content={caseStudy} locale={locale} slug={id.slice("cases/".length)} /></div>;
-  const product = productDetail(id, from);
-  if (product) return <div className="v52-product"><ProductDetail slug={id.slice("products/".length)} content={product} locale={locale} /></div>;
-  const home = homeDetail(id, from);
-  if (home) {
-    // The visual layer (lib/v52/visual-layer.ts): a loop per job and per catalogue card that has one,
-    // diagrams and reveals. No loop takes priority: the hero poster is the LCP. LoopPlayer scans the
-    // loops once at mount, so it lives in the page body, not in a layout that outlives a navigation.
-    const loops = {
-      ...Object.fromEntries(HOME_JOB_LOOPS.map((key, i) => [`job-visual-${i + 1}`, <ProductLoop key={key} id={key} locale={locale} />])),
-      ...Object.fromEntries(LOOP_KEYS.map((key) => [`catalog-loop-${key}`, <ProductLoop key={key} id={key} locale={locale} sizes={CATALOG_LOOP_SIZES} />])),
-    };
-    // Each solution card shows the first screen of the first product its own solution page lists that no
-    // earlier card already pictures (homeSolutionScreens): lazy, never the LCP.
-    const solutionScreens = homeSolutionScreens(homeSolutionSlugs(home), locale);
-    const screens = Object.fromEntries([...solutionScreens].map(([slug, screen]) => [`solution-screen-${slug}`, <ScreenFeature key={slug} screen={screen} locale={locale} className="vl-feature--card" />]));
-    return (
-      <div className={styles.screen}>
-        <ContentTree content={withHomeVisuals(home, new Set(solutionScreens.keys()))} locale={locale} slots={{ proof: <ProofSection locale={locale} />, ...loops, ...screens }} />
-        <LoopPlayer />
-      </div>
-    );
-  }
+  if (rendersV52Media(id, from)) throw new Error(`v5.2 page ${id} renders media: pass <V52MediaBody> from its route`);
   const form = formPageDetail(id, from);
   if (form) return <div><ContentTree content={form} locale={locale} slots={{ "scan-form": <ScanLeadForm locale={locale} />, "booking-form": <BookingForm locale={locale} /> }} /></div>;
   const legal = legalDetail(id, from);
@@ -129,6 +108,6 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
   const hub = legal ?? hubDetail(id, from);
   // The case cards link to their case pages (lib/v52/pages/cases-hub.ts); the copy is unchanged.
   const tree = hub && id === "cases" ? tagCaseCards(linkCaseCards(hub, locale)) : hub;
-  if (tree) return <div className={id === "products" ? "v52-products" : id === "solutions" ? "v52-solutions" : undefined}><ContentTree content={tree} locale={locale} slots={{ ...photoSlots(locale, id), ...(id === "products" ? productPreviews() : {}) }} /></div>;
+  if (tree) return <div className={id === "solutions" ? "v52-solutions" : undefined}><ContentTree content={tree} locale={locale} slots={photoSlots(locale, id)} /></div>;
   throw new Error(`V52PageBody: no typed content for "${id}" (${locale})`);
 }

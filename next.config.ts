@@ -103,8 +103,10 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
     // Inline each route's bundled CSS as one <style> in <head> instead of render-blocking <link>s
     // (R12). With real mobile throttling, LCP on the v5.2 detail pages fell from about 2.2 s to
-    // 1.0–1.3 s. The cost: HTML is larger (the CSS also rides in the RSC payload) and the CSS is no
-    // longer cached separately. style-src allows 'unsafe-inline' (report-only), so this needs no hash.
+    // 1.0–1.3 s. The cost: HTML is larger by the CSS and the CSS is no longer cached separately. Next
+    // also writes a second copy into the inline Flight data; scripts/v52/flight-css.mjs empties it after
+    // the build, so in the HTML the CSS rides once (the .rsc files still carry it for client navigations).
+    // style-src allows 'unsafe-inline' (report-only), so this needs no hash.
     inlineCss: true,
   },
   images: {

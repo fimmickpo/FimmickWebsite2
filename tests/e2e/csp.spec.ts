@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openMenu } from "./helpers/menu";
 
 /**
  * R10: the enforced script policy (a per-page <meta> of inline-script hashes, scripts/v52/csp-meta.mjs)
@@ -27,8 +28,7 @@ test.describe("enforced script policy", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     const response = await page.goto("/en/this-page-does-not-exist");
     expect(response?.status()).toBe(404);
-    await page.locator(".hamburger").click();
-    await expect(page.locator("#mm")).toHaveClass(/is-open/);
+    await openMenu(page);
     await expect(page.locator(".hamburger")).toHaveAttribute("aria-expanded", "true");
     await page.locator("#mm .mm-close").click();
     await expect(page.locator("#mm")).not.toHaveClass(/is-open/);

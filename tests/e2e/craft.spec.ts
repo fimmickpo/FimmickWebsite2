@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { shiftTabKey, tabKey } from "./helpers/keys";
+import { openMenu } from "./helpers/menu";
+import { v52ProductIds } from "@/lib/v52/routes";
 
 /**
  * Award pass 2, Phase 1: craft breaks a juror hits without looking for them.
@@ -8,6 +10,15 @@ import { shiftTabKey, tabKey } from "./helpers/keys";
 
 /** Instant scroll: the page sets `scroll-behavior: smooth`, which would still be moving when we measure. */
 const jump = (page: Page, top: number) => page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+const PRODUCTS = Object.keys(v52ProductIds);
+/**
+ * Products the Firefox and WebKit projects check (1.3 below); Chromium, in the `checks` CI job, checks all twelve. These five
+ * are the longest pages and the ones whose lines wrap differently across engines. All twelve in four projects added about
+ * 250 slow tests to the `browsers` job, which then ran past its 25-minute limit and failed unrelated tests on a busy runner.
+ */
+const CROSS_ENGINE_PRODUCTS = new Set(["geo", "content-studio", "content-calendar", "ad-copilot", "social-listening"]);
+/** GEO at 1000 px, between the 980 and 1024 px points (1.3 below): measured drift + 16 px (en 27, zh-Hant 37, Chromium). */
+const GEO_1000 = { en: 43, "zh-hant": 53 };
 const frames = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 /** WCAG relative-luminance contrast between two computed `rgb()` colours. */
@@ -101,7 +112,7 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
   test("the menu is a full-screen dialog and the close button returns focus", async ({ page }) => {
     await page.setViewportSize({ width: 820, height: 1180 });
     await page.goto("/en");
-    await page.locator(".hamburger").click();
+    await openMenu(page);
     const drawer = page.locator("#mm");
     await expect(drawer).toBeVisible();
     const rect = await drawer.boundingBox();
@@ -117,13 +128,14 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
   test("on phones the drawer stays full-screen", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en");
-    await page.locator(".hamburger").click();
+    await openMenu(page);
     const rect = await page.locator("#mm").boundingBox();
     expect(rect).toEqual({ x: 0, y: 0, width: 390, height: 844 });
   });
 });
 
 test.describe("1.3 lazily rendered bands keep a stable document height", () => {
+  const PRODUCT_DRIFT = 57;
   async function drift(page: Page, path: string) {
     await page.goto(path, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
@@ -151,15 +163,29 @@ test.describe("1.3 lazily rendered bands keep a stable document height", () => {
     // Chromium, Firefox, WebKit and iPhone 14 at both widths; with the old `width: auto` rule the card grew
     // by 210px at 390px as the still arrived. 24px leaves room for engine rounding, not for that jump.
     ["/en/solutions/content-production", 390, 844, 24], ["/en/solutions/content-production", 1440, 900, 24],
-    // Phase 11: product sections below the first screen are content-visibility: auto and reserve the median height of
-    // that section over the twelve products (v52-pages.css); `auto` then keeps the real one. GEO runs longer than the
-    // median, so the page grows as it is first scrolled: measured 770-914 px at 390 and 328-424 px at 1440 (en),
-    // 519-697 and 142-256 px (zh-Hant) across Chromium, Firefox, WebKit and iPhone 14. Nothing on screen moves (the
-    // growth is below the viewport; visual-layer.spec.ts checks layout shift and anchors). The budgets catch reserved
-    // heights gone stale: a copy or layout change that moves GEO further from the medians than about 10 %.
-    ["/en/products/geo", 390, 844, 1000], ["/en/products/geo", 1440, 900, 480], ["/zh-hant/products/geo", 390, 844, 760], ["/zh-hant/products/geo", 1440, 900, 300],
+    // Phase 12: product sections below the first screen are content-visibility: auto and reserve this page's own measured
+    // height per locale and width point (lib/v52/cv-heights.json, scripts/v52/cv-heights.mjs); `auto` then keeps the real
+    // one. Measured on the first scroll, all twelve products, en and zh-Hant: 1-6 px at 390 and 1440 px and 0-2 px at 820 px
+    // in Chromium, Firefox and WebKit (Phase 11's shared medians: 16-1,753 px at 390 and 1440, GEO 770-914 px at 390).
+    // The table is measured in Chromium on Windows. On Linux (CI) Chromium wraps a few lines differently: the first CI run
+    // measured 26-41 px on nine of the 72 product rows (zh-Hant content-calendar at 1440 px the largest). PRODUCT_DRIFT allows
+    // that + 16 px. A stale table (a copy or layout change) shows hundreds of px here; smaller staleness fails
+    // `node scripts/v52/cv-heights.mjs --check` (16 px per section): re-run the script.
+    // Between points the reserved value is the nearest point's: GEO measured 81-164 px at 412 px, 24-37 px at 1000 px and
+    // 21-109 px at 1100 px; over all 24 pages, 10-69 px at 700 and 9-69 px at 1000 px.
+    // Firefox on Windows wraps three zh-Hant sections a line apart (drift 31-41 px), within the same allowance.
+    ...PRODUCTS.flatMap((slug) => ["en", "zh-hant"].flatMap((locale) => [
+      [`/${locale}/products/${slug}`, 390, 844, PRODUCT_DRIFT], [`/${locale}/products/${slug}`, 820, 1180, PRODUCT_DRIFT], [`/${locale}/products/${slug}`, 1440, 900, PRODUCT_DRIFT],
+    ] as const)),
+    ["/en/products/geo", 412, 915, 300], ["/zh-hant/products/geo", 412, 915, 300], ["/en/products/geo", 1100, 900, 300], ["/zh-hant/products/geo", 1100, 900, 300],
+    ["/en/products/geo", 1000, 900, GEO_1000.en], ["/zh-hant/products/geo", 1000, 900, GEO_1000["zh-hant"]],
   ] as const) {
-    test(`${path} at ${width}px drifts at most ${budget}px on the first scroll`, async ({ page }) => {
+    test(`${path} at ${width}px drifts at most ${budget}px on the first scroll`, async ({ page }, testInfo) => {
+      // The emulated iPhone checks phone widths only: tablet and desktop widths run on the three desktop engines, and on CI's
+      // Linux runner they took up to a minute each there, pushing the browsers job past its 25-minute limit.
+      test.skip(testInfo.project.name === "Mobile Safari" && width > 430, "phone widths only on the emulated iPhone");
+      const product = /\/products\/([^/]+)$/.exec(path)?.[1];
+      test.skip(testInfo.project.name !== "chromium" && product !== undefined && !CROSS_ENGINE_PRODUCTS.has(product), "all twelve products run in Chromium");
       await page.setViewportSize({ width, height });
       expect(await drift(page, path)).toBeLessThanOrEqual(budget);
     });
@@ -264,7 +290,7 @@ test.describe("1.5 drawer and route-change coordination", () => {
   test("resizing past the breakpoint closes the drawer and unlocks the page", async ({ page }) => {
     await page.setViewportSize({ width: 1000, height: 800 });
     await page.goto("/en");
-    await page.locator(".hamburger").click();
+    await openMenu(page);
     await expect(page.locator("#mm")).toBeVisible();
     await page.setViewportSize({ width: 1300, height: 800 });
     await expect(page.locator("body")).toHaveAttribute("data-menu-open", "false");

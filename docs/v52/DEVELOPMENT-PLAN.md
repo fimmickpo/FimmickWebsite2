@@ -60,7 +60,7 @@ Each item needs an approved string or asset before engineering touches it. Once 
 
 | ID | Item | Pages | Owner | Size once approved |
 |---|---|---|---|---|
-| B1 | Approved images or captions for the "image TBD" slots (G3). **Interim, decided 24 Nov 2026:** the boxes show the labelled illustrative photographs (`photo-<id>` slots, `components/v52/media/SlotPhoto.tsx`); swap a slot name to place an approved image | 47 page views: `/services`, `/solutions`, `/solutions/{property,management}`, three locales | Willy / design | M (assets, crops, alt text in three languages) |
+| B1 | Approved images or captions for the "image TBD" slots (G3). **Interim, decided 24 Nov 2026:** the boxes show the labelled illustrative photographs (`photo-<id>` slots, `components/v52/pages/SlotPhoto.tsx`); swap a slot name to place an approved image | 47 page views: `/services`, `/solutions`, `/solutions/{property,management}`, three locales | Willy / design | M (assets, crops, alt text in three languages) |
 | B2 | MK-03 scan "Unwired · static": the F02 sentence and mailto wording | `/en/scan` | Fiona | S |
 | B3 | D8 PDPO wording | AI CRM page, two annotations | Legal | S |
 | B4 | D6 metadata translations (zh-Hant and zh-Hans titles and descriptions) | about 20 pages | Fiona / Tess | M (also shrinks the zh-Hans metadata allowlist) |

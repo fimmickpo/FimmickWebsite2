@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openMenu } from "./helpers/menu";
+import { decodeFlight, flightCssProblem, flightPushes, headInlinedStyles, inlinedCssRowIds } from "../../scripts/v52/flight-css.mjs";
 
 /**
  * Smoke set (award pass 2, Phase 9): home, platform, services, contact, 404 and the video, run in
@@ -20,7 +22,7 @@ function errors(page: Page) {
 async function navigationWorks(page: Page) {
   const toggle = page.locator(".hamburger");
   if (await toggle.isVisible()) {
-    await toggle.click();
+    await openMenu(page);
     const drawer = page.locator("#mm");
     await expect(drawer).toBeVisible();
     await expect(drawer.getByRole("button", { name: "Products" })).toBeVisible();
@@ -149,3 +151,61 @@ for (const path of ["/en/solutions/content-production", "/en/services/content-cr
     await expect.poll(() => page.url()).not.toBe(start);
   });
 }
+
+/** The served page's inline Flight data against its head <style>: the T rows that repeat its text (by byte size). */
+function inlinedCssInFlight(html: string) {
+  const styles = headInlinedStyles(html);
+  const stream = flightPushes(html).map((push) => push.text as string).join("");
+  const rows = decodeFlight(stream);
+  return {
+    styleBytes: styles.join("").length,
+    tRows: rows.filter((row) => row.tag === "T").length,
+    cssRows: inlinedCssRowIds(stream).length,
+    repeated: rows.filter((row) => row.tag === "T" && row.text && row.text.length >= 32 && styles.some((css) => css.includes(row.text!))).map((row) => `${row.id}:${row.text!.length}`),
+    problem: flightCssProblem(html),
+  };
+}
+
+/**
+ * Phase 12 (scripts/v52/flight-css.mjs): the inlined CSS is sent once, in the <head> <style>; the copy Next also
+ * wrote into the inline Flight data is emptied after the build. Hydration must not miss it, and a soft navigation
+ * to an article (which needs a sheet the hub lacks, 390dwz-l64pfh.css in the Phase 12 build) still brings that
+ * sheet from its RSC response.
+ */
+test("the knowledge hub sends its CSS once and a soft navigation still styles the article", async ({ page }) => {
+  const problems = errors(page);
+  page.on("console", (m) => {
+    if (m.type() === "warning" && /hydrat/i.test(m.text())) problems.push(m.text());
+  });
+  await page.goto("/en/knowledge-hub");
+  await page.waitForLoadState("load");
+  // Next's client empties self.__next_f as soon as it has read it (next/dist/client/app-index.js), so the check reads
+  // the HTML as served: decode its push scripts row by row and compare the T rows with the head <style>.
+  const flight = inlinedCssInFlight(await (await page.request.get("/en/knowledge-hub")).text());
+  expect(flight.styleBytes).toBeGreaterThan(10_000);
+  expect(flight.tRows).toBeGreaterThan(0);
+  expect(flight.cssRows).toBeGreaterThan(0);
+  expect(flight.repeated).toEqual([]);
+  expect(flight.problem).toBeNull();
+  // Soft navigation: the page is not reloaded (the marker survives) and the article's own sheet arrives.
+  await page.evaluate(() => ((window as unknown as { __softNav: number }).__softNav = 1));
+  const article = page.locator('main a[href^="/en/knowledge-hub/"]:not([href*="/category/"]):not([href*="/page/"]):not([href$=".xml"]):visible').first();
+  const href = (await article.getAttribute("href"))!;
+  await article.scrollIntoViewIfNeeded();
+  await article.click();
+  await page.waitForURL((url) => url.pathname === href);
+  await expect(page.locator(".article-toc")).toHaveCount(1);
+  expect(await page.evaluate(() => (window as unknown as { __softNav?: number }).__softNav)).toBe(1);
+  // Styled only by the article sheet: hidden below 1,000 px, an unnumbered list with a rule beside it above.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const toc = document.querySelector(".article-toc")!;
+        if (window.innerWidth < 1000) return getComputedStyle(toc).display;
+        const list = getComputedStyle(toc.querySelector("ol")!);
+        return `${list.listStyleType} ${list.borderLeftWidth}`;
+      }),
+    )
+    .toBe(await page.evaluate(() => (window.innerWidth < 1000 ? "none" : "none 1px")));
+  expect(problems).toEqual([]);
+});

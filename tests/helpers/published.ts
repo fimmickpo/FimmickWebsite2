@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { V52PageBody } from "@/components/v52/V52PageBody";
+import { V52MediaBody } from "@/components/v52/V52MediaBody";
 import { LocaleChrome, LocaleFooter } from "@/components/v52/LocaleChrome";
 import type { Locale } from "@/lib/i18n";
 import { tokens } from "./html-tokens";
@@ -15,7 +15,7 @@ const plainQuotes = (html: string) => html.split(/(<[^>]+>)/).map((part) => (par
 
 /** The published HTML of a v5.2 page body (what the site renders, from typed content). */
 export function publishedMain(locale: Locale, id: string): string {
-  return plainQuotes(renderToStaticMarkup(createElement(V52PageBody, { id, locale })));
+  return plainQuotes(renderToStaticMarkup(createElement(V52MediaBody, { id, locale })));
 }
 
 /** React 19 emits a preload hint for the header logo; Next hoists it into <head>, it is not chrome markup. */

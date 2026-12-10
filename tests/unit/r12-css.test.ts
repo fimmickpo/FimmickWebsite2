@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { stripCssComments } from "../../scripts/v52/emit-not-found-styles.mjs";
 
 /**
  * R12: the v5.2 rules are split into v52-chrome.css (every page) and v52-pages.css (only the routes that
@@ -79,6 +80,6 @@ describe("R12 v5.2 sheets", () => {
   it("gives the 404 only the chrome sheet", () => {
     const doc = readFileSync("lib/v52/not-found-document.ts", "utf8");
     expect(doc).toContain("v52ChromeCss");
-    expect(readFileSync("lib/v52/not-found-styles.ts", "utf8")).toContain(JSON.stringify(readFileSync(SHEETS[0], "utf8")));
+    expect(readFileSync("lib/v52/not-found-styles.ts", "utf8")).toContain(JSON.stringify(stripCssComments(readFileSync(SHEETS[0], "utf8"))));
   });
 });
