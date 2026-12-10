@@ -33,7 +33,11 @@
  *
  * This edits Next's private Flight format. --check (CI) fails if any page's Flight data still carries the
  * text of its head <style>, or no longer decodes row by row with the lengths it declares (the guard against a
- * Next or React upgrade changing the format). It changes inline scripts, so it runs BEFORE csp-meta.mjs,
+ * Next or React upgrade changing the format). So that a format change cannot make it pass by reading nothing, it
+ * also fails when a self.__next_f.push( call is in a script it cannot read, when the Flight data names precedence
+ * styles but no <style data-precedence> is found in <head>, when any inline script holds a 200-character run of a
+ * head style (as is or push-encoded, whatever the row format), and when a page with inlined CSS shows no emptied
+ * CSS row (positive evidence the edit happened). It changes inline scripts, so it runs BEFORE csp-meta.mjs,
  * which hashes them (csp-meta --check catches a wrong order).
  *
  * Files come from the shared resolver (locale-html-artifacts.mjs): .next/server/app locally (including Next's
@@ -48,26 +52,62 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { relative } from "node:path";
 import { resolveHtmlArtifacts } from "./locale-html-artifacts.mjs";
 
-const PUSH = /<script(?: nonce="[^"]*")?>self\.__next_f\.push\(([\s\S]*?)\)<\/script>/g;
+// Inline scripts are matched whatever their attributes (nonce, async, id...); a Flight push is one whose whole body
+// is a self.__next_f.push(...) call. --check also counts the calls, so a push written some other way is not missed.
+const INLINE_SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script>/g;
+const PUSH_CALL = "self.__next_f.push(";
 const STYLE_ELEMENT = /\["\$","style",(?:"[^"]*"|null),\{(?:"nonce":"[^"]*",)?"precedence":"next","href":"[^"]+\.css(?:\?[^"]*)?","children":"\$([0-9a-f]+)"\}\]/g;
-const HEAD_STYLE = /<style\b[^>]*\bdata-precedence="next"[^>]*>([\s\S]*?)<\/style>/g;
+// The styles React hoisted into <head> (Next's inlined CSS): any <style> with a data-precedence attribute, in any order.
+const HEAD_STYLE = /<style\b([^>]*)>([\s\S]*?)<\/style>/g;
 // React's Flight client (processBinaryChunk): rows with these tags carry a hex byte length; all others end at "\n".
 const LENGTH_TAGS = new Set("TAOobUSsLlGgMmV");
 // <, >, & and the two JS line terminators U+2028, U+2029 (built from char codes to keep this file plain ASCII).
 const ESCAPES = new RegExp(`[&><${String.fromCharCode(0x2028, 0x2029)}]`, "g");
-const encodePush = (text) => JSON.stringify([1, text]).replace(ESCAPES, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+const encodePush = (text) => escapeForScript(JSON.stringify([1, text]));
 
 /** The inline Flight pushes of an HTML page: [{ start, end, type, text }] (start/end: the push argument in the HTML). */
 export function flightPushes(html) {
   const pushes = [];
-  for (const match of html.matchAll(PUSH)) {
-    const start = match.index + match[0].indexOf("(") + 1;
-    const value = JSON.parse(match[1]);
-    if (!Array.isArray(value)) throw new Error(`unexpected Flight push ${match[1].slice(0, 40)}`);
-    if (value[0] === 0) continue; // the bootstrap push([0])
-    pushes.push({ start, end: start + match[1].length, type: value[0], text: value[1] });
+  for (const match of html.matchAll(INLINE_SCRIPT)) {
+    const [, attributes, body] = match;
+    if (/\bsrc=/.test(attributes) || !body.startsWith(PUSH_CALL) || !body.endsWith(")")) continue;
+    const argument = body.slice(PUSH_CALL.length, -1);
+    const start = match.index + "<script".length + attributes.length + 1 + PUSH_CALL.length;
+    const value = JSON.parse(argument);
+    if (!Array.isArray(value)) throw new Error(`unexpected Flight push ${argument.slice(0, 40)}`);
+    if (value[0] === 0) continue; // a bootstrap push([0])
+    pushes.push({ start, end: start + argument.length, type: value[0], text: value[1] });
   }
   return pushes;
+}
+
+/** The text of the styles React hoisted into <head> with a data-precedence (Next's inlined CSS). */
+export function headInlinedStyles(html) {
+  const end = html.indexOf("</head>");
+  const head = end < 0 ? html : html.slice(0, end);
+  return [...head.matchAll(HEAD_STYLE)].filter((m) => /(?:^|\s)data-precedence=/.test(m[1])).map((m) => m[2]);
+}
+
+/** The bodies of the page's inline scripts (no src), as written in the HTML. */
+const inlineScripts = (html) => [...html.matchAll(INLINE_SCRIPT)].filter((m) => !/\bsrc=/.test(m[1])).map((m) => m[2]);
+const escapeForScript = (text) => text.replace(ESCAPES, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+
+/**
+ * Whether any inline script carries a run of a head style's text, as is or as Next encodes it in a push (a JSON
+ * string, then <, >, &, U+2028, U+2029 escaped). It samples 16 windows of 200 characters across each style, so it
+ * does not depend on the Flight row format at all.
+ */
+export function stylesRepeatedInScripts(html) {
+  const scripts = inlineScripts(html).join("\n");
+  for (const css of headInlinedStyles(html)) {
+    if (css.length < 200) continue;
+    const step = Math.max(200, Math.floor((css.length - 200) / 15));
+    for (let at = 0; at + 200 <= css.length; at += step) {
+      const sample = css.slice(at, at + 200);
+      if (scripts.includes(sample) || scripts.includes(escapeForScript(JSON.stringify(sample).slice(1, -1)))) return true;
+    }
+  }
+  return false;
 }
 
 /** The ids of the T rows that next-precedence `style` elements name as their children, in order. */
@@ -167,6 +207,10 @@ export function flightCssProblem(html) {
   let stream;
   try {
     pushes = flightPushes(html);
+    // Every push call must be one this step reads: a push in a form it does not know would otherwise pass unseen.
+    const calls = html.split(PUSH_CALL).length - 1;
+    const read = inlineScripts(html).filter((body) => body.startsWith(PUSH_CALL) && body.endsWith(")")).length;
+    if (calls !== read) throw new Error(`has ${calls} self.__next_f.push( calls but only ${read} push scripts this step can read`);
     ({ stream } = streamBytes(pushes));
   } catch (error) {
     return error.message;
@@ -177,20 +221,24 @@ export function flightCssProblem(html) {
   } catch (error) {
     return error.message;
   }
-  const head = html.slice(0, html.indexOf("</head>") + 1 || html.length);
-  const styles = [...head.matchAll(HEAD_STYLE)].map((m) => m[1]).filter(Boolean);
-  if (!styles.length) return null;
+  const styles = headInlinedStyles(html).filter(Boolean);
+  if (!styles.length) {
+    // A page with no CSS at all (Next's _global-error) has neither; Flight data naming a precedence style with no
+    // matching head <style> means the head markup changed and this check would be blind.
+    return stream.includes('"precedence":') ? "has Flight data with precedence styles but no inlined <style data-precedence> found in its head" : null;
+  }
   const ids = new Set(inlinedCssRowIds(pushes.map((p) => p.text).join("")));
   const repeated = rows.filter(
-    (row) => row.tag === "T" && row.text && ((ids.has(row.id)) || (row.text.length >= 32 && styles.some((css) => css.includes(row.text)))),
+    (row) => row.tag === "T" && row.text && (ids.has(row.id) || (row.text.length >= 32 && styles.some((css) => css.includes(row.text)))),
   );
-  // In case a new format carries the CSS some other way than a T row: the start of each <style>, as is or JSON-escaped.
-  const text = stream.toString("utf8");
-  const prefixes = styles.map((css) => css.slice(0, 200)).filter((p) => p.length >= 32);
-  const inline = prefixes.some((p) => text.includes(p) || text.includes(JSON.stringify(p).slice(1, -1)));
-  if (repeated.length || inline) {
+  // The direct guard, independent of the Flight format: no run of a head style's text in any inline script.
+  if (repeated.length || stylesRepeatedInScripts(html)) {
     const which = repeated.map((row) => `${row.id} (${Buffer.byteLength(row.text)} B)`).join(", ");
     return `still carries the text of its inlined <style> in its Flight data${which ? `: rows ${which}` : ""}`;
+  }
+  // Positive evidence that the edit happened: the style elements still name their T rows, now empty.
+  if (!rows.some((row) => row.tag === "T" && ids.has(row.id) && row.end === row.textStart)) {
+    return "names no emptied CSS row in its Flight data (the step did nothing, or the style element format changed)";
   }
   return null;
 }

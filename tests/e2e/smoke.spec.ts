@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { decodeFlight, flightCssProblem, flightPushes, headInlinedStyles, inlinedCssRowIds } from "../../scripts/v52/flight-css.mjs";
 
 /**
  * Smoke set (award pass 2, Phase 9): home, platform, services, contact, 404 and the video, run in
@@ -150,6 +151,20 @@ for (const path of ["/en/solutions/content-production", "/en/services/content-cr
   });
 }
 
+/** The served page's inline Flight data against its head <style>: the T rows that repeat its text (by byte size). */
+function inlinedCssInFlight(html: string) {
+  const styles = headInlinedStyles(html);
+  const stream = flightPushes(html).map((push) => push.text as string).join("");
+  const rows = decodeFlight(stream);
+  return {
+    styleBytes: styles.join("").length,
+    tRows: rows.filter((row) => row.tag === "T").length,
+    cssRows: inlinedCssRowIds(stream).length,
+    repeated: rows.filter((row) => row.tag === "T" && row.text && row.text.length >= 32 && styles.some((css) => css.includes(row.text!))).map((row) => `${row.id}:${row.text!.length}`),
+    problem: flightCssProblem(html),
+  };
+}
+
 /**
  * Phase 12 (scripts/v52/flight-css.mjs): the inlined CSS is sent once, in the <head> <style>; the copy Next also
  * wrote into the inline Flight data is emptied after the build. Hydration must not miss it, and a soft navigation
@@ -163,37 +178,14 @@ test("the knowledge hub sends its CSS once and a soft navigation still styles th
   });
   await page.goto("/en/knowledge-hub");
   await page.waitForLoadState("load");
-  // Decode the inline Flight data row by row (T rows carry a hex UTF-8 byte length) and compare with the head <style>.
-  const flight = await page.evaluate(() => {
-    const chunks = ((self as unknown as { __next_f: unknown[][] }).__next_f ?? []).filter((c) => c[0] === 1).map((c) => c[1] as string);
-    const bytes = new TextEncoder().encode(chunks.join(""));
-    const ascii = (from: number, to: number) => String.fromCharCode(...bytes.subarray(from, to));
-    const lengthTags = "TAOobUSsLlGgMmV";
-    const tRows: string[] = [];
-    let i = 0;
-    let decodes = true;
-    while (i < bytes.length) {
-      const colon = bytes.indexOf(0x3a, i);
-      if (colon < 0) { decodes = false; break; }
-      const tag = String.fromCharCode(bytes[colon + 1]);
-      if (lengthTags.includes(tag)) {
-        const comma = bytes.indexOf(0x2c, colon + 2);
-        const end = comma + 1 + parseInt(ascii(colon + 2, comma), 16);
-        if (comma < 0 || end > bytes.length) { decodes = false; break; }
-        if (tag === "T") tRows.push(new TextDecoder().decode(bytes.subarray(comma + 1, end)));
-        i = end;
-      } else {
-        const newline = bytes.indexOf(0x0a, colon);
-        if (newline < 0) { decodes = false; break; }
-        i = newline + 1;
-      }
-    }
-    const styles = [...document.querySelectorAll('head style[data-precedence="next"]')].map((s) => s.textContent ?? "");
-    return { decodes, tRows: tRows.length, styleBytes: styles.join("").length, repeated: tRows.filter((t) => t.length >= 32 && styles.some((css) => css.includes(t))).length };
-  });
-  expect(flight.decodes).toBe(true);
+  // Next's client empties self.__next_f as soon as it has read it (next/dist/client/app-index.js), so the check reads
+  // the HTML as served: decode its push scripts row by row and compare the T rows with the head <style>.
+  const flight = inlinedCssInFlight(await (await page.request.get("/en/knowledge-hub")).text());
   expect(flight.styleBytes).toBeGreaterThan(10_000);
-  expect(flight.repeated).toBe(0);
+  expect(flight.tRows).toBeGreaterThan(0);
+  expect(flight.cssRows).toBeGreaterThan(0);
+  expect(flight.repeated).toEqual([]);
+  expect(flight.problem).toBeNull();
   // Soft navigation: the page is not reloaded (the marker survives) and the article's own sheet arrives.
   await page.evaluate(() => ((window as unknown as { __softNav: number }).__softNav = 1));
   const article = page.locator('main a[href^="/en/knowledge-hub/"]:not([href*="/category/"]):not([href*="/page/"]):not([href$=".xml"]):visible').first();
