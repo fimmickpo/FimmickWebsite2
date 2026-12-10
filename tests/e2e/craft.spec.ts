@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { shiftTabKey, tabKey } from "./helpers/keys";
+import { v52ProductIds } from "@/lib/v52/routes";
 
 /**
  * Award pass 2, Phase 1: craft breaks a juror hits without looking for them.
@@ -8,6 +9,11 @@ import { shiftTabKey, tabKey } from "./helpers/keys";
 
 /** Instant scroll: the page sets `scroll-behavior: smooth`, which would still be moving when we measure. */
 const jump = (page: Page, top: number) => page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+const PRODUCTS = Object.keys(v52ProductIds);
+/** Drift budgets above 24 px for product rows Firefox lays out a line apart from Chromium (1.3 below). */
+const FIREFOX_WRAP: Record<string, number> = {
+  "/zh-hant/products/content-calendar 1440": 57, "/zh-hant/products/social-listening 1440": 54, "/zh-hant/products/ad-copilot 390": 47,
+};
 const frames = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 /** WCAG relative-luminance contrast between two computed `rgb()` colours. */
@@ -151,13 +157,20 @@ test.describe("1.3 lazily rendered bands keep a stable document height", () => {
     // Chromium, Firefox, WebKit and iPhone 14 at both widths; with the old `width: auto` rule the card grew
     // by 210px at 390px as the still arrived. 24px leaves room for engine rounding, not for that jump.
     ["/en/solutions/content-production", 390, 844, 24], ["/en/solutions/content-production", 1440, 900, 24],
-    // Phase 11: product sections below the first screen are content-visibility: auto and reserve the median height of
-    // that section over the twelve products (v52-pages.css); `auto` then keeps the real one. GEO runs longer than the
-    // median, so the page grows as it is first scrolled: measured 770-914 px at 390 and 328-424 px at 1440 (en),
-    // 519-697 and 142-256 px (zh-Hant) across Chromium, Firefox, WebKit and iPhone 14. Nothing on screen moves (the
-    // growth is below the viewport; visual-layer.spec.ts checks layout shift and anchors). The budgets catch reserved
-    // heights gone stale: a copy or layout change that moves GEO further from the medians than about 10 %.
-    ["/en/products/geo", 390, 844, 1000], ["/en/products/geo", 1440, 900, 480], ["/zh-hant/products/geo", 390, 844, 760], ["/zh-hant/products/geo", 1440, 900, 300],
+    // Phase 12: product sections below the first screen are content-visibility: auto and reserve this page's own measured
+    // height per locale and width point (lib/v52/cv-heights.json, scripts/v52/cv-heights.mjs); `auto` then keeps the real
+    // one. Measured on the first scroll at 390 and 1440 px, all twelve products, en and zh-Hant: 0-6 px in Chromium,
+    // Firefox and WebKit (Phase 11's shared medians: 18-1,753 px, GEO 770-914 px at 390). 24 px leaves room for engine
+    // rounding; more means the table is stale (a copy or layout change): re-run the script. Between points the reserved
+    // value is the nearest point's: GEO measured 72-164 px at 412 px and 21-109 px at 1100 px.
+    // Firefox wraps three zh-Hant sections differently from Chromium, where the table is measured: the closing section at
+    // 1440 px keeps one line fewer (242 px against 279; drift 41 px on content-calendar, 38 on social-listening) and
+    // ad-copilot's #p-who at 390 px one line more (201 against 169; drift 31 px). Those rows allow the measured drift + 16 px.
+    ...PRODUCTS.flatMap((slug) => ["en", "zh-hant"].flatMap((locale) => [
+      [`/${locale}/products/${slug}`, 390, 844, FIREFOX_WRAP[`/${locale}/products/${slug} 390`] ?? 24],
+      [`/${locale}/products/${slug}`, 1440, 900, FIREFOX_WRAP[`/${locale}/products/${slug} 1440`] ?? 24],
+    ] as const)),
+    ["/en/products/geo", 412, 915, 300], ["/zh-hant/products/geo", 412, 915, 300], ["/en/products/geo", 1100, 900, 300], ["/zh-hant/products/geo", 1100, 900, 300],
   ] as const) {
     test(`${path} at ${width}px drifts at most ${budget}px on the first scroll`, async ({ page }) => {
       await page.setViewportSize({ width, height });

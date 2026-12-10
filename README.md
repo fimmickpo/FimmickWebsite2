@@ -49,10 +49,11 @@ Page copy and markup live in `content/v52/pages/*.json` (typed content since R9,
 1. `npm run i18n:hans` when Chinese source text changed (Traditional → Simplified table, `lib/hans-table.ts`), and `node scripts/build-noto-subset.mjs` when new Chinese characters appear.
 2. `node scripts/v52/emit-not-found-styles.mjs` when `app/styles` changed. When the header, menus or footer changed, update the 404 document's own chrome copy (`lib/v52/not-found-chrome.json`) to match: `tests/unit/cp2-scope.test.ts` fails until it does.
 3. `SITE_ENV=production npm run build`.
-4. `node scripts/v52/zh-hans-meta-from-build.mjs` when a zh-Hans title or description changed (refreshes `zh-hans-metadata-allowlist.json` from the build).
-5. `node scripts/v52/generate-cp1b-baseline.mjs --keep-kh-pins` when page HTML changed (`known-baseline.json`; keeps the Knowledge Hub pins and the 404 rows).
-6. `CP1B_WRITE_ROUTES=1 npx vitest run tests/unit/cp1b-expected-routes.test.ts` when routes were added, removed or redirected (`scripts/v52/fixtures/expected-routes.json`).
-7. Run the gates above (`assert-cp1-build-output`, `assert-known-baseline --part=html`, `run-locale-404`), `npm test`, and the Playwright suite. Review every fixture diff in the PR: a fixture change must be explained by the copy or route change.
+4. When a product page's copy or layout changed: start the build (`npx next start -p 3300`) and run `node scripts/v52/cv-heights.mjs --check`. If it reports values more than 40 px off, run it without `--check` to rewrite `lib/v52/cv-heights.json` (the heights each product section reserves before it renders) and build again. It needs a running server and Playwright, so CI does not run it; the craft drift tests (`tests/e2e/craft.spec.ts` 1.3) fail on a stale table. It also prints the footer heights kept in `app/styles/v52-chrome.css`.
+5. `node scripts/v52/zh-hans-meta-from-build.mjs` when a zh-Hans title or description changed (refreshes `zh-hans-metadata-allowlist.json` from the build).
+6. `node scripts/v52/generate-cp1b-baseline.mjs --keep-kh-pins` when page HTML changed (`known-baseline.json`; keeps the Knowledge Hub pins and the 404 rows).
+7. `CP1B_WRITE_ROUTES=1 npx vitest run tests/unit/cp1b-expected-routes.test.ts` when routes were added, removed or redirected (`scripts/v52/fixtures/expected-routes.json`).
+8. Run the gates above (`assert-cp1-build-output`, `assert-known-baseline --part=html`, `run-locale-404`), `npm test`, and the Playwright suite. Review every fixture diff in the PR: a fixture change must be explained by the copy or route change.
 
 ## Script policy (CSP)
 

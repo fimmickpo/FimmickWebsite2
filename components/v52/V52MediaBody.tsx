@@ -15,6 +15,7 @@ import type { ProductVideoKey } from "@/content/product-videos";
 import { CATALOG_LOOP_SIZES, ProductLoop } from "@/components/v52/media/ProductLoop";
 import { LoopPlayer } from "@/components/v52/media/LoopPlayer";
 import { V52PageBody, rendersV52Media, v52ContentLocale } from "@/components/v52/V52PageBody";
+import { cvHeightStyle } from "@/lib/v52/cv-heights";
 
 /** Every product with a loop; withHomeVisuals adds a `catalog-loop-<key>` slot only for catalogue cards among them. */
 const LOOP_KEYS = Object.keys(PRODUCT_LOOPS) as ProductVideoKey[];
@@ -31,7 +32,11 @@ export function V52MediaBody({ id, locale }: { id: string; locale: Locale }) {
   const from = v52ContentLocale(id, locale);
   if (!rendersV52Media(id, from)) return <V52PageBody id={id} locale={locale} />;
   const product = productDetail(id, from);
-  if (product) return <div className="v52-product"><ProductDetail slug={id.slice("products/".length)} content={product} locale={locale} /></div>;
+  if (product) {
+    const slug = id.slice("products/".length);
+    // Each lazily rendered section reserves this page's own measured height (lib/v52/cv-heights.ts, v52-pages.css).
+    return <div className="v52-product" style={cvHeightStyle(slug, locale)}><ProductDetail slug={slug} content={product} locale={locale} /></div>;
+  }
   const home = homeDetail(id, from);
   if (home) {
     // The visual layer (lib/v52/visual-layer.ts): a loop per job and per catalogue card that has one,

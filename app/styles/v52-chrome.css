@@ -123,11 +123,13 @@
 @media (max-width:1023px){:is(.v52-page, .v52-chrome) .site-footer{padding-bottom:calc(var(--s-6) + 110px)}}
 /* Phase 11: below the product and home pages (whose lower sections skip rendering too, v52-pages.css), the footer skips
    layout and paint until it nears the viewport. It reserves its measured content-box height (the same in every locale:
-   1706, 1379 and 607 px at 390, 820 and 1440 px); `auto` then remembers the real one. Print shows it (base.css). */
+   1706, 1379 and 607 px at 390, 820 and 1440 px; Phase 12: 1003 px from 1024 to 1199 px, where its columns still wrap, and
+   607 px from 1200 px, scripts/v52/cv-heights.mjs prints both); `auto` then remembers the real one. Print shows it (base.css). */
 @supports (content-visibility:auto){
   main:has(.v52-product,.c2-hero)+.v52-chrome>.site-footer{content-visibility:auto;contain-intrinsic-block-size:auto 1710px}
   @media (min-width:700px){main:has(.v52-product,.c2-hero)+.v52-chrome>.site-footer{contain-intrinsic-block-size:auto 1380px}}
-  @media (min-width:1024px){main:has(.v52-product,.c2-hero)+.v52-chrome>.site-footer{contain-intrinsic-block-size:auto 610px}}
+  @media (min-width:1024px){main:has(.v52-product,.c2-hero)+.v52-chrome>.site-footer{contain-intrinsic-block-size:auto 1003px}}
+  @media (min-width:1200px){main:has(.v52-product,.c2-hero)+.v52-chrome>.site-footer{contain-intrinsic-block-size:auto 610px}}
   html[data-cv-off] main:has(.v52-product,.c2-hero)+.v52-chrome>.site-footer{content-visibility:visible} /* a reload or Back/Forward load: layout.tsx */
 }
 :is(.v52-page, .v52-chrome) .mm-group.is-collapsed .mm-sub{display:none}
