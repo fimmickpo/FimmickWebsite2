@@ -75,7 +75,7 @@ export const PRODUCT_PAGE_COPY = {
         ],
       },
       faqs: [
-        { q: { en: "Does it post to Xiaohongshu for us?", zh: "會代我們在小紅書發文嗎？" }, a: { en: "No. Xiaohongshu has no publishing API: post it yourself on Xiaohongshu, then mark it as published here. Marking only changes the calendar status.", zh: "不會。小紅書沒有發佈 API：請先到小紅書手動發文，再回來標記為已發佈。標記只會更改日曆狀態。" } },
+        { q: { en: "Does it post to Xiaohongshu for us?", zh: "會代我們在小紅書發文嗎？" }, a: { en: "No. Xiaohongshu has no publishing API: post it yourself on Xiaohongshu, then mark it as published here. Marking only changes the calendar status.", zh: "不會。小紅書沒有發布 API：請先到小紅書手動發文，再回來標記為已發布。標記只會更改日曆狀態。" } },
         { q: { en: "Which platforms can we plan for?", zh: "可以為哪些平台規劃內容？" }, a: { en: "Xiaohongshu, Instagram and Facebook are platform options in the post flow.", zh: "貼文流程的平台選項包括小紅書、Instagram 及 Facebook。" } },
         { q: { en: "Who checks a post before it goes out?", zh: "帖文發出前由誰檢查？" }, a: { en: "Your team. The pre-post check helps, and drafts need human checks; publishing arrangements are agreed separately.", zh: "由您的團隊檢查。發文前檢查可提供協助，草稿須經人工檢查；發布安排另行議定。" } },
       ],
@@ -96,7 +96,7 @@ export const PRODUCT_PAGE_COPY = {
           formLine: "L593",
           text: {
             en: "Xiaohongshu has no publishing API: post it yourself on Xiaohongshu, then mark it as published here. Marking only changes the calendar status.",
-            zh: "小紅書沒有發佈 API：請先到小紅書手動發文，再回來標記為已發佈。標記只會更改日曆狀態。",
+            zh: "小紅書沒有發布 API：請先到小紅書手動發文，再回來標記為已發布。標記只會更改日曆狀態。",
           },
         },
         { formLine: "L594", text: { en: "Instagram grid preview.", zh: "IG 格狀預覽。" } },

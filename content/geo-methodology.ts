@@ -63,7 +63,7 @@ export const NEW_GEO_METHOD_COPY_FOR_APPROVAL = {
       ],
     },
   ],
-  toConfirmTitle: { en: "To confirm before publishing", zh: "發佈前須確認" },
+  toConfirmTitle: { en: "To confirm before publishing", zh: "發布前須確認" },
   toConfirm: [
     { en: "The full list of checks in each group (Core, Extended, GEO), in plain words.", zh: "每組（Core、Extended、GEO）的完整檢查清單，以淺白文字列出。" },
     { en: "How the readiness result is calculated: the scale, and how much each group counts.", zh: "就緒程度結果的計算方法：分數範圍及各組所佔比重。" },
