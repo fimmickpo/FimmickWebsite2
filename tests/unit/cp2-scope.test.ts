@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { notFoundChrome, notFoundChromeHtml } from "@/lib/v52/not-found-chrome";
 import { NOT_FOUND_FONT_ROBOTO, notFoundDocument } from "@/lib/v52/not-found-document";
 import { localeSheetNames, localeSheetsCss, prefixlessSheetNames, prefixlessSheetsCss } from "@/lib/v52/not-found-styles";
+import { stripCssComments } from "../../scripts/v52/emit-not-found-styles.mjs";
 import { applyLocaleNav, localeSwitchHref } from "@/lib/v52/locale-switch";
 import { presentPublicHtml } from "@/lib/v52/public-surface";
 import { tokens } from "../helpers/html-tokens";
@@ -135,10 +136,10 @@ describe("visible locale 404 document", () => {
     expect(closure.status, closure.stdout + closure.stderr).toBe(0);
   });
 
-  it("inlines the original stylesheets and does not read them at runtime", () => {
+  it("inlines the original stylesheets, without their comments, and does not read them at runtime", () => {
     const source = readFileSync("lib/v52/not-found-document.ts", "utf8");
     expect(source).not.toMatch(/readFileSync|node:fs|from "node:path"/);
-    const read = (names: readonly string[]) => names.map((name) => readFileSync(join("app/styles", name), "utf8")).join("\n");
+    const read = (names: readonly string[]) => stripCssComments(names.map((name) => readFileSync(join("app/styles", name), "utf8")).join("\n"));
     expect(localeSheetsCss).toBe(read(localeSheetNames));
     expect(prefixlessSheetsCss).toBe(read(prefixlessSheetNames));
     expect(notFoundDocument("/en/nope")).toContain("--fs-micro: 0.8125rem");
