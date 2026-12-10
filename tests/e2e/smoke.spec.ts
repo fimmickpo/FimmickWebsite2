@@ -149,3 +149,70 @@ for (const path of ["/en/solutions/content-production", "/en/services/content-cr
     await expect.poll(() => page.url()).not.toBe(start);
   });
 }
+
+/**
+ * Phase 12 (scripts/v52/flight-css.mjs): the inlined CSS is sent once, in the <head> <style>; the copy Next also
+ * wrote into the inline Flight data is emptied after the build. Hydration must not miss it, and a soft navigation
+ * to an article (which needs a sheet the hub lacks, 390dwz-l64pfh.css in the Phase 12 build) still brings that
+ * sheet from its RSC response.
+ */
+test("the knowledge hub sends its CSS once and a soft navigation still styles the article", async ({ page }) => {
+  const problems = errors(page);
+  page.on("console", (m) => {
+    if (m.type() === "warning" && /hydrat/i.test(m.text())) problems.push(m.text());
+  });
+  await page.goto("/en/knowledge-hub");
+  await page.waitForLoadState("load");
+  // Decode the inline Flight data row by row (T rows carry a hex UTF-8 byte length) and compare with the head <style>.
+  const flight = await page.evaluate(() => {
+    const chunks = ((self as unknown as { __next_f: unknown[][] }).__next_f ?? []).filter((c) => c[0] === 1).map((c) => c[1] as string);
+    const bytes = new TextEncoder().encode(chunks.join(""));
+    const ascii = (from: number, to: number) => String.fromCharCode(...bytes.subarray(from, to));
+    const lengthTags = "TAOobUSsLlGgMmV";
+    const tRows: string[] = [];
+    let i = 0;
+    let decodes = true;
+    while (i < bytes.length) {
+      const colon = bytes.indexOf(0x3a, i);
+      if (colon < 0) { decodes = false; break; }
+      const tag = String.fromCharCode(bytes[colon + 1]);
+      if (lengthTags.includes(tag)) {
+        const comma = bytes.indexOf(0x2c, colon + 2);
+        const end = comma + 1 + parseInt(ascii(colon + 2, comma), 16);
+        if (comma < 0 || end > bytes.length) { decodes = false; break; }
+        if (tag === "T") tRows.push(new TextDecoder().decode(bytes.subarray(comma + 1, end)));
+        i = end;
+      } else {
+        const newline = bytes.indexOf(0x0a, colon);
+        if (newline < 0) { decodes = false; break; }
+        i = newline + 1;
+      }
+    }
+    const styles = [...document.querySelectorAll('head style[data-precedence="next"]')].map((s) => s.textContent ?? "");
+    return { decodes, tRows: tRows.length, styleBytes: styles.join("").length, repeated: tRows.filter((t) => t.length >= 32 && styles.some((css) => css.includes(t))).length };
+  });
+  expect(flight.decodes).toBe(true);
+  expect(flight.styleBytes).toBeGreaterThan(10_000);
+  expect(flight.repeated).toBe(0);
+  // Soft navigation: the page is not reloaded (the marker survives) and the article's own sheet arrives.
+  await page.evaluate(() => ((window as unknown as { __softNav: number }).__softNav = 1));
+  const article = page.locator('main a[href^="/en/knowledge-hub/"]:not([href*="/category/"]):not([href*="/page/"]):not([href$=".xml"]):visible').first();
+  const href = (await article.getAttribute("href"))!;
+  await article.scrollIntoViewIfNeeded();
+  await article.click();
+  await page.waitForURL((url) => url.pathname === href);
+  await expect(page.locator(".article-toc")).toHaveCount(1);
+  expect(await page.evaluate(() => (window as unknown as { __softNav?: number }).__softNav)).toBe(1);
+  // Styled only by the article sheet: hidden below 1,000 px, an unnumbered list with a rule beside it above.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const toc = document.querySelector(".article-toc")!;
+        if (window.innerWidth < 1000) return getComputedStyle(toc).display;
+        const list = getComputedStyle(toc.querySelector("ol")!);
+        return `${list.listStyleType} ${list.borderLeftWidth}`;
+      }),
+    )
+    .toBe(await page.evaluate(() => (window.innerWidth < 1000 ? "none" : "none 1px")));
+  expect(problems).toEqual([]);
+});
