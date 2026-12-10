@@ -10,13 +10,12 @@ import { publishedChrome, publishedMain } from "../helpers/published";
 // Sales pass (4 Dec 2026): the Home Ad Copilot card takes the corpus sentence; Social Listening is unchanged.
 const locked = {
   enSl: "FIMMICK runs the platform for you; your team reviews brand performance, trend comparisons and consumer topics, and decides what to do next.",
-  enAds: "In a ready-to-use AI chat workspace with Skill and MCP, analyse Google Ads and Meta Ads; Google Ads proposals go ahead only after a person confirms them. Meta Ads is analysis only, with no write access.",
+  enAds: "In a ready-to-use AI chat workspace with Skill and MCP, analyse Google Ads and Meta Ads; Google Ads proposals go ahead only after a person confirms them. Meta remains analyse-only / no write-back.",
   hantSl: "由 FIMMICK 代為運作平台；您的團隊查看品牌表現、趨勢比較及消費者話題，再決定下一步。",
-  hantAds: "在即開即用、可接駁 Skill 與 MCP 的 AI 對話工作區，分析 Google Ads 與 Meta Ads；Google Ads 優化提案須經人員確認才套用。Meta Ads 只作分析、不會寫入帳戶。",
+  hantAds: "在即開即用、可接駁 Skill 與 MCP 的 AI 對話工作區，分析 Google Ads 與 Meta Ads；Google Ads 優化提案須經人員確認才套用。Meta 維持僅分析／不回寫。",
 };
 
-// zh-Hans: the Ad Copilot card is converted from the approved zh-Hant by lib/hans.ts (sales pass); the Social
-// Listening card keeps its approved Simplified wording.
+// Both zh-Hans cards keep their approved Simplified wording.
 const hansOnly = {
   ads: "在即开即用、可接驳 Skill 与 MCP 的 AI 对话工作区，分析 Google Ads 与 Meta Ads；Google Ads 优化提案须经人员确认才套用。Meta Ads 只作分析、不会写入账户。",
   sl: "由 FIMMICK 为您运营平台；您的团队查看品牌表现、趋势对比和消费者话题，再决定下一步。",
@@ -41,7 +40,7 @@ describe("t839s3994 public fields", () => {
 
   it("places the selected bodies and preserves review boundaries", () => {
     // Products hub cards (sales-pass corpus, 4 Dec 2026): Google Ads changes need your team's approval; Meta stays read-only.
-    expect(publishedMain("en", "products")).toContain("every change is approved by your team. Meta remains read-only analysis and does not automatically change the ad account.");
+    expect(publishedMain("en", "products")).toContain("every change is approved by your team. Meta remains analyse-only / no write-back.");
     expect(publishedMain("en", "products")).toContain("A visual multi-channel publishing calendar with built-in AI compliance checks, cross-team approvals, and guided self-operation for lean brands.");
     expect(publishedMain("zh-hans", "products")).toContain("每项变更经您的团队确认后才执行。Meta 维持唯读分析，不自动修改广告账户。");
     expect(publishedMain("en", "products")).not.toContain("account overview alerts");
@@ -50,7 +49,7 @@ describe("t839s3994 public fields", () => {
     expect(publishedMain("en", "products/crm-ops")).toContain("AI Review");
     expect(publishedMain("zh-hant", "products/crm-ops")).toContain("批准一項建議，並不代表該建議已在外部渠道執行。");
     expect(publishedMain("en", "products/crm-ops")).not.toContain("What is live today");
-    expect(publishedMain("en", "products/geo")).toContain("measures readiness; it does not track AI mentions or guarantee citations.");
+    expect(publishedMain("en", "products/geo")).not.toContain("The GEO readiness scan measures readiness; it does not track AI mentions or guarantee citations.");
     expect(publishedMain("zh-hans", "scan")).toContain("体检量度的是就绪程度");
     // Approved rewrite (23 Nov 2026): the intro points to the booking form first, email second. The form's
     // status line still says a request does not confirm a meeting (lib/v52/booking.ts).

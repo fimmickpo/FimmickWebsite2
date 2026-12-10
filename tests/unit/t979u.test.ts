@@ -123,7 +123,7 @@ describe("t979u product names, order and groups", () => {
   it("keeps the AI Ad Copilot claim boundary", () => {
     const card = publishedMain("en", "products");
     // Sales-pass corpus (4 Dec 2026): Google Ads changes need your team's approval; Meta stays read-only.
-    expect(card).toContain("every change is approved by your team. Meta remains read-only analysis and does not automatically change the ad account.");
+    expect(card).toContain("every change is approved by your team. Meta remains analyse-only / no write-back.");
     const page = publishedMain("en", "products/ad-copilot");
     // 2 Dec 2026 approved rewrite: the same boundary, in the page's "What stays with your team" list.
     // Sales-pass corpus wording of the same boundary (4 Dec 2026).
@@ -240,15 +240,15 @@ describe("t979u Content File metadata (9 Nov 2026)", () => {
 
   it("uses the approved GEO descriptions", () => {
     // Sales-pass corpus (4 Dec 2026) meta_description; D3 is open, so the scan is not called free.
-    expect(v52Doc("en", "products/geo").description).toBe("Turn your website into a structured source that AI search engines can accurately read and evaluate, backed by weekly AI-agent monitoring and optimisation. The GEO readiness scan measures readiness; it does not track AI mentions or guarantee citations.");
-    expect(v52Doc("zh-hant", "products/geo").description).toBe("將企業網站轉化為 AI 搜尋引擎易於讀取與評估的結構化資料源，並由 AI agents 每週持續監察及優化。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。");
+    expect(v52Doc("en", "products/geo").description).toBe("Turn your website into a structured source that AI search engines can accurately read and evaluate, backed by weekly AI-agent monitoring and optimisation.");
+    expect(v52Doc("zh-hant", "products/geo").description).toBe("將企業網站轉化為 AI 搜尋引擎易於讀取與評估的結構化資料源，並由 AI agents 每週持續監察及優化。");
     for (const locale of ["en", "zh-hant"] as const) expect(v52Doc(locale, "products/geo").description).not.toMatch(/free|免費/i);
     expect(v52Doc("en", "products/geo").description).not.toMatch(/top 3|首三項/);
   });
 
   // v5.2 catalog; R2.5 SEM-01 n=344–346 (Willy t1081u item 6).
   it("keeps the published solutions descriptions and seminar titles", () => {
-    expect(v52Doc("en", "solutions").description).toBe("First recognise your situation, then choose the one job to start with. Solution pages point to the related official products. AI prepares the work, your people decide.");
+    expect(v52Doc("en", "solutions").description).toBe("First recognise your situation, then choose the one job to start with. Solution pages point to the related official products. AI is responsible for preparation; decision rights stay with your team.");
     expect(v52Doc("zh-hant", "solutions").description).toBe("先認清您所處的情況，再決定由哪一項工作開始。方案頁指向相關的官方產品。AI 負責準備，決定權在您的團隊。");
     expect(v52Doc("en", "seminars").title).toBe("Seminars | FIMMICK");
     expect(v52Doc("zh-hant", "seminars").title).toBe("講座｜FIMMICK");

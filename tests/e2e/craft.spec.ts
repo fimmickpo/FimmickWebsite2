@@ -208,7 +208,7 @@ test.describe("1.4 focus and contrast", () => {
     await page.emulateMedia({ forcedColors: "active" });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en/contact");
-    const button = page.getByRole("link", { name: "Book a 20-minute call" }).first();
+    const button = page.getByRole("link", { name: "Book a 20-minute consultation" }).first();
     await button.scrollIntoViewIfNeeded();
     const box = (await button.boundingBox())!;
     const clip = { x: box.x - 8, y: box.y - 8, width: box.width + 16, height: box.height + 16 };
@@ -328,7 +328,7 @@ test.describe("1.6 small visible breaks", () => {
     });
   }
 
-  for (const [path, width, height, cta] of [["/en", 1440, 900, "Book a 20-minute call"], ["/en", 390, 844, "Book a 20-minute call"], ["/zh-hant", 1440, 900, "預約 20 分鐘諮詢"]] as const) {
+  for (const [path, width, height, cta] of [["/en", 1440, 900, "Book a 20-minute consultation"], ["/en", 390, 844, "Book a 20-minute consultation"], ["/zh-hant", 1440, 900, "預約 20 分鐘諮詢"]] as const) {
     test(`the consultation call stays in the hero (${path} at ${width}px)`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(path);
