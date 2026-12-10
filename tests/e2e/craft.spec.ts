@@ -10,7 +10,9 @@ import { v52ProductIds } from "@/lib/v52/routes";
 /** Instant scroll: the page sets `scroll-behavior: smooth`, which would still be moving when we measure. */
 const jump = (page: Page, top: number) => page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
 const PRODUCTS = Object.keys(v52ProductIds);
-/** Drift budgets above 24 px for product rows Firefox lays out a line apart from Chromium (1.3 below). */
+/** GEO at 1000 px, between the 980 and 1024 px points (1.3 below): measured drift + 16 px (en 27, zh-Hant 37, Chromium). */
+const GEO_1000 = { en: 43, "zh-hant": 53 };
+/** Firefox-only drift budgets above 24 px for product rows it lays out a line apart from Chromium (1.3 below). */
 const FIREFOX_WRAP: Record<string, number> = {
   "/zh-hant/products/content-calendar 1440": 57, "/zh-hant/products/social-listening 1440": 54, "/zh-hant/products/ad-copilot 390": 47,
 };
@@ -159,22 +161,24 @@ test.describe("1.3 lazily rendered bands keep a stable document height", () => {
     ["/en/solutions/content-production", 390, 844, 24], ["/en/solutions/content-production", 1440, 900, 24],
     // Phase 12: product sections below the first screen are content-visibility: auto and reserve this page's own measured
     // height per locale and width point (lib/v52/cv-heights.json, scripts/v52/cv-heights.mjs); `auto` then keeps the real
-    // one. Measured on the first scroll at 390 and 1440 px, all twelve products, en and zh-Hant: 0-6 px in Chromium,
-    // Firefox and WebKit (Phase 11's shared medians: 18-1,753 px, GEO 770-914 px at 390). 24 px leaves room for engine
-    // rounding; more means the table is stale (a copy or layout change): re-run the script. Between points the reserved
-    // value is the nearest point's: GEO measured 72-164 px at 412 px and 21-109 px at 1100 px.
-    // Firefox wraps three zh-Hant sections differently from Chromium, where the table is measured: the closing section at
-    // 1440 px keeps one line fewer (242 px against 279; drift 41 px on content-calendar, 38 on social-listening) and
-    // ad-copilot's #p-who at 390 px one line more (201 against 169; drift 31 px). Those rows allow the measured drift + 16 px.
+    // one. Measured on the first scroll, all twelve products, en and zh-Hant: 1-6 px at 390 and 1440 px and 0-2 px at 820 px
+    // in Chromium, Firefox and WebKit (Phase 11's shared medians: 18-1,753 px at 390 and 1440, GEO 770-914 px at 390).
+    // 24 px leaves room for engine rounding; more means the table is stale (a copy or layout change): re-run the script.
+    // Between points the reserved value is the nearest point's: GEO measured 81-164 px at 412 px, 24-37 px at 1000 px and
+    // 21-109 px at 1100 px; over all 24 pages, 10-69 px at 700 and 9-69 px at 1000 px.
+    // Firefox only: it wraps three zh-Hant sections differently from Chromium, where the table is measured: the closing
+    // section at 1440 px keeps one line fewer (242 px against 279; drift 41 px on content-calendar, 38 on social-listening)
+    // and ad-copilot's #p-who at 390 px one line more (201 against 169; drift 31 px). FIREFOX_WRAP allows measured + 16 px.
     ...PRODUCTS.flatMap((slug) => ["en", "zh-hant"].flatMap((locale) => [
-      [`/${locale}/products/${slug}`, 390, 844, FIREFOX_WRAP[`/${locale}/products/${slug} 390`] ?? 24],
-      [`/${locale}/products/${slug}`, 1440, 900, FIREFOX_WRAP[`/${locale}/products/${slug} 1440`] ?? 24],
+      [`/${locale}/products/${slug}`, 390, 844, 24], [`/${locale}/products/${slug}`, 820, 1180, 24], [`/${locale}/products/${slug}`, 1440, 900, 24],
     ] as const)),
     ["/en/products/geo", 412, 915, 300], ["/zh-hant/products/geo", 412, 915, 300], ["/en/products/geo", 1100, 900, 300], ["/zh-hant/products/geo", 1100, 900, 300],
+    ["/en/products/geo", 1000, 900, GEO_1000.en], ["/zh-hant/products/geo", 1000, 900, GEO_1000["zh-hant"]],
   ] as const) {
-    test(`${path} at ${width}px drifts at most ${budget}px on the first scroll`, async ({ page }) => {
+    test(`${path} at ${width}px drifts at most ${budget}px on the first scroll`, async ({ page, browserName }) => {
       await page.setViewportSize({ width, height });
-      expect(await drift(page, path)).toBeLessThanOrEqual(budget);
+      const limit = browserName === "firefox" ? (FIREFOX_WRAP[`${path} ${width}`] ?? budget) : budget;
+      expect(await drift(page, path)).toBeLessThanOrEqual(limit);
     });
   }
 });

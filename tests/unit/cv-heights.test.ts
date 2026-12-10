@@ -8,8 +8,8 @@ type Heights = Record<string, number[]>;
 const pages = table.pages as Record<string, Record<string, Heights>>;
 
 describe("cv heights", () => {
-  it("measures at the seven width points the CSS chooses between", () => {
-    expect(table.points).toEqual([360, 390, 430, 600, 768, 1024, 1280]);
+  it("measures at the ten width points the CSS chooses between", () => {
+    expect(table.points).toEqual([360, 390, 430, 600, 720, 820, 900, 980, 1024, 1280]);
   });
 
   it("has an entry for every v5.2 product, in English and Traditional Chinese", () => {
@@ -26,20 +26,20 @@ describe("cv heights", () => {
     const expected: string[] = [];
     for (const [section, values] of Object.entries(pages.geo.en)) {
       expect(CV_SECTIONS).toContain(section);
-      expect(values).toHaveLength(7);
+      expect(values).toHaveLength(table.points.length);
       values.forEach((v, i) => { if (v > 0) expected.push(`--cv-p-${section.replace(/^p-/, "")}-${i + 1}`); });
     }
     expect(Object.keys(style).sort()).toEqual(expected.sort());
     for (const value of Object.values(style)) expect(value).toMatch(/^\d+px$/);
     // Every section but the third (#p-who, rendered from 1024 px) is lazily rendered at every point.
-    expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-who-")).sort()).toEqual(["1", "2", "3", "4", "5"].map((i) => `--cv-p-who-${i}`));
-    expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-how-"))).toHaveLength(7);
+    expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-who-")).sort()).toEqual(["1", "2", "3", "4", "5", "6", "7", "8"].map((i) => `--cv-p-who-${i}`));
+    expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-how-"))).toHaveLength(table.points.length);
   });
 
   it("only reserves sections the CSS reserves: #p-who below 1024 px, the others at every point", () => {
     for (const [slug, byLocale] of Object.entries(pages)) for (const [locale, heights] of Object.entries(byLocale)) for (const [section, values] of Object.entries(heights)) {
       values.forEach((v, i) => {
-        const lazy = section !== "p-who" || i < 5;
+        const lazy = section !== "p-who" || table.points[i] < 1024;
         expect(v > 0, `${slug} ${locale} ${section} @${table.points[i]}`).toBe(lazy);
         expect(Number.isInteger(v), `${slug} ${locale} ${section} @${table.points[i]}`).toBe(true);
       });

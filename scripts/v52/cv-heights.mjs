@@ -3,15 +3,16 @@
  * Measures each v5.2 product page's lazily rendered sections (content-visibility: auto, app/styles/v52-pages.css) per
  * locale and width point, with every section forced visible, and writes lib/v52/cv-heights.json: the content-box height
  * (what contain-intrinsic-block-size sizes) rounded to the pixel, or 0 where the section always renders at that point.
- * Not to 10 px: rounding every section up by up to 9 px let a page shrink by 16-44 px (Chromium) and up to 62 px (Firefox,
- * WebKit) as it was first scrolled, over the craft budget of 24 px; whole pixels measured 0-24 px.
+ * Not to 10 px: rounding every section up by up to 9 px let a page shrink by 16-44 px (Chromium), 20-61 px (Firefox) and
+ * 23-62 px (WebKit) at 390 and 1440 px as it was first scrolled, over the craft budget of 24 px; whole pixels measured 1-6 px
+ * (Firefox up to 41 px on three zh-Hant rows it wraps differently, tests/e2e/craft.spec.ts).
  * lib/v52/cv-heights.ts puts a page's values on its product wrapper as --cv-p-<section>-<i>.
  * Also prints the footer's content-box height at 1024, 1199 and 1200 px (its columns stop wrapping at 1200 px;
  * app/styles/v52-chrome.css keeps those values by hand).
  *
  * Run against a production build (npm run build && npx next start -p 3300):
  *   node scripts/v52/cv-heights.mjs [--base http://localhost:3300]           rewrite the table
- *   node scripts/v52/cv-heights.mjs --check [--base http://localhost:3300]   exit 1 if any value is off by more than 40 px
+ *   node scripts/v52/cv-heights.mjs --check [--base http://localhost:3300]   exit 1 if any value is off by more than 16 px
  * Re-run after a copy or layout change to a product page; the craft drift tests (tests/e2e/craft.spec.ts) fail on a stale table.
  */
 import fs from "node:fs";
@@ -21,17 +22,17 @@ const arg = (name, fallback) => (process.argv.includes(name) ? process.argv[proc
 const base = arg("--base", "http://localhost:3300");
 const check = process.argv.includes("--check");
 const FILE = new URL("../../lib/v52/cv-heights.json", import.meta.url);
-const POINTS = [360, 390, 430, 600, 768, 1024, 1280];
+const POINTS = [360, 390, 430, 600, 720, 820, 900, 980, 1024, 1280];
 const SECTIONS = ["p-who", "p-problem", "p-how", "p-does", "p-value", "p-team", "p-screens", "p-context", "final"];
 const HANS_TOLERANCE = 10;
-const CHECK_TOLERANCE = 40;
+const CHECK_TOLERANCE = 16;
 const FOOTER = "main:has(.v52-product,.c2-hero)+.v52-chrome>.site-footer";
 
 // The slugs, from lib/v52/routes.ts (a TS module): the keys of v52ProductIds.
 const routes = fs.readFileSync(new URL("../../lib/v52/routes.ts", import.meta.url), "utf8");
 const block = routes.slice(routes.indexOf("v52ProductIds"), routes.indexOf("};", routes.indexOf("v52ProductIds")));
 const slugs = [...block.matchAll(/^\s*"?([\w-]+)"?:\s*"products\//gm)].map((m) => m[1]);
-if (slugs.length !== 12) throw new Error(`cv-heights: expected 12 v5.2 products in lib/v52/routes.ts, found ${slugs.length}`);
+if (!slugs.length) throw new Error("cv-heights: found no v5.2 products in lib/v52/routes.ts (v52ProductIds)");
 
 /** Content-box heights of the product sections and the footer, after forcing all of them visible; `lazy` is the CSS state before. */
 async function measure(page, url, selectors) {
