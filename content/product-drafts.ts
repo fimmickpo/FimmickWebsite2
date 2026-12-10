@@ -40,7 +40,7 @@ export const PRODUCT_PAGE_COPY = {
   how: { en: "How it works", zh: "運作方式" },
   faq: { en: "Questions", zh: "常見問題" },
   proof: { en: "In client work", zh: "客戶實例" },
-  finalTitle: { en: "Talk it through on a 20-minute call.", zh: "與我們詳細商討。" },
+  finalTitle: { en: "Talk it through in a 20-minute consultation.", zh: "與我們詳細商討。" },
   cta: { en: "Book a 20-minute consultation", zh: "預約 20 分鐘諮詢" },
   back: { en: "All products", zh: "所有產品" },
   pages: {

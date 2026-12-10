@@ -53,7 +53,7 @@ export const sections = {
 export const cinema = {
   /** Subtitle under the tagline: the full brand line. */
   heroBrand: {
-    en: "AI prepares the work, your people decide.",
+    en: "AI is responsible for preparation; decision rights stay with your team.",
     zh: "AI 負責準備，決定權在您的團隊。",
   } as L,
   heroCard: {

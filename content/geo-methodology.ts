@@ -72,5 +72,5 @@ export const NEW_GEO_METHOD_COPY_FOR_APPROVAL = {
     { en: "How industry and region change the checks.", zh: "行業及地區如何影響檢查項目。" },
     { en: "The version and date of the current check set, and how changes are announced.", zh: "現行檢查項目的版本及日期，以及如何公佈更新。" },
   ],
-  cta: { en: "Scan your site for free", zh: "免費體檢您的網站" },
+  cta: { en: "Start a GEO readiness scan", zh: "開始 GEO 就緒度體檢" },
 } as const satisfies Record<string, unknown>;
