@@ -162,7 +162,7 @@ test.describe("1.3 lazily rendered bands keep a stable document height", () => {
     // Phase 12: product sections below the first screen are content-visibility: auto and reserve this page's own measured
     // height per locale and width point (lib/v52/cv-heights.json, scripts/v52/cv-heights.mjs); `auto` then keeps the real
     // one. Measured on the first scroll, all twelve products, en and zh-Hant: 1-6 px at 390 and 1440 px and 0-2 px at 820 px
-    // in Chromium, Firefox and WebKit (Phase 11's shared medians: 18-1,753 px at 390 and 1440, GEO 770-914 px at 390).
+    // in Chromium, Firefox and WebKit (Phase 11's shared medians: 16-1,753 px at 390 and 1440, GEO 770-914 px at 390).
     // 24 px leaves room for engine rounding; more means the table is stale (a copy or layout change): re-run the script.
     // Between points the reserved value is the nearest point's: GEO measured 81-164 px at 412 px, 24-37 px at 1000 px and
     // 21-109 px at 1100 px; over all 24 pages, 10-69 px at 700 and 9-69 px at 1000 px.
