@@ -34,8 +34,9 @@ export function V52MediaBody({ id, locale }: { id: string; locale: Locale }) {
   const product = productDetail(id, from);
   if (product) {
     const slug = id.slice("products/".length);
-    // Each lazily rendered section reserves this page's own measured height (lib/v52/cv-heights.ts, v52-pages.css).
-    return <div className="v52-product" style={cvHeightStyle(slug, locale)}><ProductDetail slug={slug} content={product} locale={locale} /></div>;
+    // Each lazily rendered section reserves this page's own measured height (lib/v52/cv-heights.ts, v52-pages.css),
+    // keyed on the content locale rendered: a zh-Hans page without its own content shows English, so English heights.
+    return <div className="v52-product" style={cvHeightStyle(slug, from)}><ProductDetail slug={slug} content={product} locale={locale} /></div>;
   }
   const home = homeDetail(id, from);
   if (home) {
