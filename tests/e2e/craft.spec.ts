@@ -128,8 +128,6 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
 });
 
 test.describe("1.3 lazily rendered bands keep a stable document height", () => {
-  // The emulated iPhone on Linux needed over 60 s for content-studio at 1440 px (its long screen gallery, scrolled step by step).
-  test.setTimeout(120_000);
   const PRODUCT_DRIFT = 57;
   async function drift(page: Page, path: string) {
     await page.goto(path, { waitUntil: "load" });
@@ -175,7 +173,10 @@ test.describe("1.3 lazily rendered bands keep a stable document height", () => {
     ["/en/products/geo", 412, 915, 300], ["/zh-hant/products/geo", 412, 915, 300], ["/en/products/geo", 1100, 900, 300], ["/zh-hant/products/geo", 1100, 900, 300],
     ["/en/products/geo", 1000, 900, GEO_1000.en], ["/zh-hant/products/geo", 1000, 900, GEO_1000["zh-hant"]],
   ] as const) {
-    test(`${path} at ${width}px drifts at most ${budget}px on the first scroll`, async ({ page }) => {
+    test(`${path} at ${width}px drifts at most ${budget}px on the first scroll`, async ({ page }, testInfo) => {
+      // The emulated iPhone checks phone widths only: tablet and desktop widths run on the three desktop engines, and on CI's
+      // Linux runner they took up to a minute each there, pushing the browsers job past its 25-minute limit.
+      test.skip(testInfo.project.name === "Mobile Safari" && width > 430, "phone widths only on the emulated iPhone");
       await page.setViewportSize({ width, height });
       expect(await drift(page, path)).toBeLessThanOrEqual(budget);
     });
