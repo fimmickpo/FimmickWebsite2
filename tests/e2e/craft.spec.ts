@@ -18,6 +18,17 @@ const PRODUCTS = Object.keys(v52ProductIds);
 const CROSS_ENGINE_PRODUCTS = new Set(["geo", "content-studio", "content-calendar", "ad-copilot", "social-listening"]);
 /** GEO at 1000 px, between the 980 and 1024 px points (1.3 below): measured drift + 16 px (en 27, zh-Hant 37, Chromium). */
 const GEO_1000 = { en: 43, "zh-hant": 53 };
+/**
+ * Opens the drawer. The hamburger does nothing until the page has hydrated, and since the HTML no longer carries a second
+ * copy of its styles (Phase 12) the button is on screen sooner, so a first tap on a busy CI runner can land before that.
+ * Tap again until the drawer opens, as menu-a11y.spec.ts does; what each test checks starts after that.
+ */
+async function openMenu(page: Page) {
+  await expect(async () => {
+    await page.locator(".hamburger").click();
+    await expect(page.locator("#mm")).toHaveClass(/is-open/, { timeout: 1000 });
+  }).toPass();
+}
 const frames = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 /** WCAG relative-luminance contrast between two computed `rgb()` colours. */
@@ -111,7 +122,7 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
   test("the menu is a full-screen dialog and the close button returns focus", async ({ page }) => {
     await page.setViewportSize({ width: 820, height: 1180 });
     await page.goto("/en");
-    await page.locator(".hamburger").click();
+    await openMenu(page);
     const drawer = page.locator("#mm");
     await expect(drawer).toBeVisible();
     const rect = await drawer.boundingBox();
@@ -127,7 +138,7 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
   test("on phones the drawer stays full-screen", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en");
-    await page.locator(".hamburger").click();
+    await openMenu(page);
     const rect = await page.locator("#mm").boundingBox();
     expect(rect).toEqual({ x: 0, y: 0, width: 390, height: 844 });
   });
@@ -289,7 +300,7 @@ test.describe("1.5 drawer and route-change coordination", () => {
   test("resizing past the breakpoint closes the drawer and unlocks the page", async ({ page }) => {
     await page.setViewportSize({ width: 1000, height: 800 });
     await page.goto("/en");
-    await page.locator(".hamburger").click();
+    await openMenu(page);
     await expect(page.locator("#mm")).toBeVisible();
     await page.setViewportSize({ width: 1300, height: 800 });
     await expect(page.locator("body")).toHaveAttribute("data-menu-open", "false");

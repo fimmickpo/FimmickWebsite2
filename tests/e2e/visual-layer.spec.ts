@@ -532,6 +532,8 @@ test("the home page shows three job loops, four catalogue loops and the diagrams
 });
 
 test("home sections never fade: every reveal section is fully opaque at rest, entering and in view", async ({ page }) => {
+  // Two viewports, each scrolled through the whole home page: the emulated iPhone took 49 s of the 60 s default on main.
+  test.setTimeout(120_000);
   // Motion on (no reduced motion): the scroll-linked reveal runs, and it must move text, never dim it.
   // At 390x844 the jobs section sits at the fold at rest; at 1280x720 the hero fills the first viewport.
   for (const { minAtRest, ...vp } of [
