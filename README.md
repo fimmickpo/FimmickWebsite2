@@ -33,6 +33,7 @@ node scripts/qa-sweep.mjs                 # overflow, console and link sweep (se
 node scripts/content/assert-public-copy.mjs  # after a build: no 待確認 / TBC / TODO-style marker on any published page
 npm run i18n:hans                         # regenerate the Traditional → Simplified table after changing Chinese copy
 node scripts/build-noto-subset.mjs        # re-subset Noto Sans TC after new Chinese characters appear (network; npm test runs its --check)
+node scripts/fonts/noto-load-chars.mjs    # measure the CJK characters zh-Hant pages draw at load (server on :3100); kept for a future subset re-cut, nothing reads it
 node scripts/i18n/check-hans.mjs          # scan built zh-Hans pages for leftover Traditional text (server on :3100)
 node scripts/v52/assert-cp1-build-output.mjs --expect=production --checks=nav,notes,routes  # locale nav, 169 public notes, expected routes
 node scripts/v52/assert-review-build.mjs   # after a review build: exact X-Robots-Tag noindex, separate from the production indexability check

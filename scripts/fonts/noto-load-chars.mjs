@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * The CJK characters zh-Hant pages draw at load (phase 12, 10 Dec 2026), for grouping the Noto subsets of
- * scripts/build-noto-subset.mjs by what a first screen needs.
+ * The CJK characters zh-Hant pages draw at load (phase 12, 10 Dec 2026). A measurement kept for a future re-cut
+ * of the Noto subsets: nothing reads noto-load-chars.json today, and scripts/build-noto-subset.mjs does not use it.
  *
- * Measured and declined (phase 12): one core file plus a "pages" group that starts with these characters cut
- * the files fetched at load from 3–4 to 2–3, but the merged core then arrived after the first "pages" file and
- * its swap ran as one 450–710 ms long task on the hubs and services (TBT 137 → 664 ms on /zh-hant/products,
- * 165 → 566 ms on /zh-hant/services/seo-aeo, both over budget), with LoAF unchanged. The subsets were left as
- * they are; this file is kept as the measurement.
+ * Why the re-cut was reverted (phase 12, Task 5): one core file plus a "pages" group that starts with these
+ * characters cut the files fetched at load from 3–4 to 2–3, but the merged core then arrived later, after the
+ * first "pages" file, and its swap ran as one 450–710 ms long task on the hubs and services (TBT 137 → 664 ms
+ * on /zh-hant/products, 165 → 566 ms on /zh-hant/services/seo-aeo, both over budget), with LoAF unchanged. The
+ * subsets were left as they are.
  *
  *   npx next start -p 3100 &
  *   node scripts/fonts/noto-load-chars.mjs [--base http://localhost:3100]
@@ -20,7 +20,8 @@
  *
  * Writes scripts/fonts/noto-load-chars.json: { measured, pages, widths, chars } (chars in code-point order).
  * Uses Playwright's Chromium only (nothing downloaded). The page list comes from the built HTML, so run it
- * after `npm run build`; re-run it, then build-noto-subset.mjs, when templates or first screens change much.
+ * after `npm run build`. Re-running it changes nothing else on the site; it is the input a future re-cut would
+ * start from, so re-measure before attempting one.
  */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
