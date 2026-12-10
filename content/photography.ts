@@ -58,12 +58,6 @@ export const illustrativeLabel: L = { en: "Illustrative photograph", zh: "示意
 export const photoCaption: L = { en: "Photographs are generated illustrations.", zh: "相片均為生成的示意圖。" };
 
 /** Which photograph illustrates each page family (pages without an entry show no photograph). */
-export const solutionPhotos: Record<string, PhotoId> = {
-  "market-intelligence": "proposal-table",
-  "content-production": "specialist-studio",
-  "customer-engagement": "hotel-desk",
-  "website-operations": "retail-counter",
-};
 export const industryPhotos: Record<string, PhotoId> = {
   "property-real-estate": "property-gallery",
   "retail-ecommerce": "retail-counter",

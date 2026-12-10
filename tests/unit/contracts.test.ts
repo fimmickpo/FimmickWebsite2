@@ -265,7 +265,7 @@ describe("Simplified Chinese rendering", () => {
 describe("editorial photography", () => {
   it("every scene has bilingual alt text, delivery files and a provenance entry", async () => {
     const fs = await import("node:fs");
-    const { photos, solutionPhotos, industryPhotos, casePhotos } = await import("@/content/photography");
+    const { photos, industryPhotos, casePhotos } = await import("@/content/photography");
     const scenes = (await import("@/assets-src/photography/scenes.json")).default.scenes;
     const provenance = fs.readFileSync("docs/redesign/cinematic/photography-provenance.md", "utf8");
     for (const scene of scenes) {
@@ -281,10 +281,9 @@ describe("editorial photography", () => {
       }
       expect(provenance, `provenance for ${scene.id}`).toContain(`\`${scene.id}\``);
     }
-    for (const id of [...Object.values(solutionPhotos), ...Object.values(industryPhotos), ...Object.values(casePhotos)]) {
+    for (const id of [...Object.values(industryPhotos), ...Object.values(casePhotos)]) {
       expect(photos[id], id).toBeTruthy();
     }
-    expect(Object.keys(solutionPhotos).sort()).toEqual(solutions.map((s) => s.id).sort());
     expect(Object.keys(industryPhotos).every((id) => industries.some((i) => i.id === id))).toBe(true);
     expect(Object.keys(casePhotos).every((slug) => cases.some((c) => c.slug === slug))).toBe(true);
   });
