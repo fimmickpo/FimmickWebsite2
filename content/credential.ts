@@ -138,14 +138,14 @@ export const capabilities = {
 export const governance = {
   title: { en: "Human authority and governance", zh: "人類掌權與治理" } as L,
   principle: { en: "AI prepares the work; the team holds the key decisions.", zh: "AI 準備工作；團隊掌握關鍵決定。" } as L,
-  body: { en: "Responsibility for data use, content acceptance and external publication is placed in the process.", zh: "把資料使用、內容接受與對外發佈的責任，放在流程裡。" } as L,
-  limit: { en: "Tools will not automatically publish, use the budget on their own, automatically reply or automatically execute.", zh: "工具不會自動發佈、自行動用預算、自動回覆或自動執行。" } as L,
+  body: { en: "Responsibility for data use, content acceptance and external publication is placed in the process.", zh: "把資料使用、內容接受與對外發布的責任，放在流程裡。" } as L,
+  limit: { en: "Tools will not automatically publish, use the budget on their own, automatically reply or automatically execute.", zh: "工具不會自動發布、自行動用預算、自動回覆或自動執行。" } as L,
   processTitle: { en: "Source, review and takeover", zh: "來源、審閱與接管" } as L,
   process: [
     { role: { en: "Source owner", zh: "來源負責人" }, body: { en: "Confirms the data and the scope of use.", zh: "確認資料與使用範圍。" } },
     { role: { en: "Preparation", zh: "準備工作" }, body: { en: "Generates, organises and revises drafts.", zh: "生成、整理與修正草稿。" } },
     { role: { en: "Designated reviewer", zh: "指定審閱者" }, body: { en: "Checks, approves or requests changes.", zh: "核對、批准或要求修改。" } },
-    { role: { en: "Records and human takeover", zh: "記錄與人工接管" }, body: { en: "If there is a question, return to the source to verify; export or publish only after approval, and only under authorisation.", zh: "有疑問則返回來源核實；批准後才按授權匯出或發佈。" } },
+    { role: { en: "Records and human takeover", zh: "記錄與人工接管" }, body: { en: "If there is a question, return to the source to verify; export or publish only after approval, and only under authorisation.", zh: "有疑問則返回來源核實；批准後才按授權匯出或發布。" } },
   ] as { role: L; body: L }[],
 };
 
@@ -155,7 +155,7 @@ export const records = {
   items: [
     { label: { en: "Source", zh: "來源" }, q: { en: "Who provides the source", zh: "誰提供來源" }, body: { en: "The source owner confirms the data and the scope of use.", zh: "來源負責人確認資料與使用範圍。" } },
     { label: { en: "Approval", zh: "審批" }, q: { en: "Who approves", zh: "誰批准" }, body: { en: "The designated reviewer checks, approves or requests changes.", zh: "指定審閱者核對、批准或要求修改。" } },
-    { label: { en: "Records", zh: "紀錄" }, q: { en: "What records are kept", zh: "留下甚麼紀錄" }, body: { en: "If there is a question, return to the source to verify; export or publish only after approval, and only under authorisation.", zh: "有疑問則返回來源核實；批准後才按授權匯出或發佈。" } },
+    { label: { en: "Records", zh: "紀錄" }, q: { en: "What records are kept", zh: "留下甚麼紀錄" }, body: { en: "If there is a question, return to the source to verify; export or publish only after approval, and only under authorisation.", zh: "有疑問則返回來源核實；批准後才按授權匯出或發布。" } },
   ] as { label: L; q: L; body: L }[],
 };
 
@@ -165,10 +165,10 @@ export const realWork = {
   lead: { en: "Examples taken from operating limits already set out on the product pages.", zh: "以下以產品頁已說明的運作邊界為例。" } as L,
   items: [
     { product: "GEO / AI SEO", slug: "geo", body: { en: "The GEO / AI SEO work package is checked by a person; the tool will not change the site on its own.", zh: "GEO / AI SEO 工作包由人核對，工具不自行改站。" } },
-    { product: "AI Content Calendar", slug: "content-calendar", body: { en: "A post must be approved by a person before publication.", zh: "發佈前須人批准。" } },
+    { product: "AI Content Calendar", slug: "content-calendar", body: { en: "A post must be approved by a person before publication.", zh: "發布前須人批准。" } },
     { product: "AI Ad Copilot", slug: "ad-copilot", body: { en: "An optimisation proposal is executed only after a person has confirmed it.", zh: "優化提案須經人員確認才會執行。" } },
     { product: "AI CRM", slug: "crm-ops", body: { en: "Approving a recommendation does not mean that it has already been executed on an external channel.", zh: "批准一項建議，並不代表該建議已在外部渠道執行。" } },
-    { product: "FIMMICK AI Platform", slug: "aip", body: { en: "Without a clear human sign-off, it will not publish, send or apply.", zh: "沒有明確人為簽字，不會發佈、寄出或套用。" } },
+    { product: "FIMMICK AI Platform", slug: "aip", body: { en: "Without a clear human sign-off, it will not publish, send or apply.", zh: "沒有明確人為簽字，不會發布、寄出或套用。" } },
   ] as { product: string; slug: string; body: L }[],
 };
 
@@ -379,7 +379,7 @@ export const patterns = {
         { label: { en: "Reviews", zh: "評論" }, body: { en: "Visibility needs to be more consistent.", zh: "可見度要更一致。" } },
       ],
       products: [
-        { name: "AI Content Calendar", slug: "content-calendar", body: { en: "Plan content by day, week or month, manage drafts, and complete pre-publication checks before your team approves each post.", zh: "按日、週或月規劃內容、管理草稿，並在您的團隊批准每篇帖文前完成發佈前檢查。" } },
+        { name: "AI Content Calendar", slug: "content-calendar", body: { en: "Plan content by day, week or month, manage drafts, and complete pre-publication checks before your team approves each post.", zh: "按日、週或月規劃內容、管理草稿，並在您的團隊批准每篇帖文前完成發布前檢查。" } },
         { name: "AI Content Studio", slug: "content-studio", body: { en: "On a free-layout canvas, produce campaign graphics, retouch product images and add animation, then export images or MP4 and hand them to your team for review.", zh: "在自由排版畫布上製作活動圖文、修飾產品圖片及加入動畫，再輸出圖片或 MP4，交由您的團隊審閱。" } },
       ],
       limit: { en: "No local-search action figures, and no store names that have not been cleared.", zh: "不上本地搜索行動類數字，不借用未清關的門店名稱。" },

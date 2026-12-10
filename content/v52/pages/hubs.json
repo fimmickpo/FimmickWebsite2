@@ -492,7 +492,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "Continuous Google Ads and Meta Ads diagnostics in a ready-to-use AI chat workspace. The product provides bid and budget optimisation recommendations; every change is approved by your team. Meta remains read-only analysis and does not automatically change the ad account."
+                              "Continuous Google Ads and Meta Ads diagnostics in a ready-to-use AI chat workspace. The product provides bid and budget optimisation recommendations; every change is approved by your team. Meta remains analyse-only / no write-back."
                             ]
                           }
                         ]
@@ -888,7 +888,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   },
                   {
@@ -1426,7 +1426,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "專責品牌端外部創作者與 KOC 協作的工作室，一站式管理活動簡報、差異化腳本起草、合規審閱與大檔期排程。"
+                              "專責品牌端外部創作者與 KOC 協作的工作室，集中管理活動簡報、差異化腳本起草、合規審閱與大檔期排程。"
                             ]
                           }
                         ]
@@ -1489,7 +1489,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "全天候監測 Google Ads 與 Meta Ads 表現，並提供出價與預算優化建議；每項變更經您的團隊確認後才執行。Meta 維持唯讀分析，不自動修改廣告帳戶。"
+                              "全天候監測 Google Ads 與 Meta Ads 表現，並提供出價與預算優化建議；每項變更經您的團隊確認後才執行。Meta 維持僅分析／不回寫。"
                             ]
                           }
                         ]
@@ -1710,7 +1710,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "整合零散 AI 工具於統一平台底座，涵蓋集中帳單、員工個別權限與 Token 配額管控、共享知識記憶，以及 API 與 MCP 企業接駁能力。須經人員簽批，才可發佈、寄出或套用。"
+                              "整合零散 AI 工具於統一平台底座，涵蓋集中帳單、員工個別權限與 Token 配額管控、共享知識記憶，以及 API 與 MCP 企業接駁能力。須經人員簽批，才可發布、寄出或套用。"
                             ]
                           }
                         ]
@@ -2972,7 +2972,7 @@
                         "book": true,
                         "id": "hero-cta",
                         "c": [
-                          "Book a 20-minute call"
+                          "Book a 20-minute consultation"
                         ]
                       }
                     ]
@@ -3772,7 +3772,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   },
                   {
@@ -5761,7 +5761,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Talk through your own workflow on a 20-minute call."
+                  "Talk through your own workflow in a 20-minute consultation."
                 ]
               },
               {
@@ -5773,7 +5773,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   },
                   {
@@ -6945,7 +6945,7 @@
               {
                 "el": "p",
                 "c": [
-                  "The urgent job is not the same in every industry or team. FIMMICK first helps you see the decision and the risk in your situation. AI prepares the work, your people decide. Before work starts, we confirm the job, the material required, and the review steps."
+                  "The urgent job is not the same in every industry or team. FIMMICK first helps you see the decision and the risk in your situation. AI is responsible for preparation; decision rights stay with your team. Before work starts, we confirm the job, the material required, and the review steps."
                 ]
               }
             ]
@@ -7892,7 +7892,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   }
                 ]
@@ -9943,7 +9943,7 @@
                     "el": "p",
                     "cls": "brandline-hero",
                     "c": [
-                      "AI prepares the work, your people decide."
+                      "AI is responsible for preparation; decision rights stay with your team."
                     ]
                   }
                 ]
@@ -9967,7 +9967,7 @@
                   {
                     "el": "h2",
                     "c": [
-                      "AI prepares the work, your people decide."
+                      "AI is responsible for preparation; decision rights stay with your team."
                     ]
                   },
                   {
@@ -10100,7 +10100,7 @@
                         "cls": "btn btn-primary btn-lg",
                         "book": true,
                         "c": [
-                          "Book a 20-minute call"
+                          "Book a 20-minute consultation"
                         ]
                       },
                       {
@@ -11625,7 +11625,7 @@
                     "cls": "btn btn-primary",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   }
                 ]

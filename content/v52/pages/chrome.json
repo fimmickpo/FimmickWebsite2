@@ -1786,7 +1786,7 @@
                 "cls": "btn btn-primary btn-sm header-cta",
                 "book": true,
                 "c": [
-                  "Book a 20-minute call"
+                  "Book a 20-minute consultation"
                 ]
               },
               {
@@ -3092,7 +3092,7 @@
                 "cls": "btn btn-primary",
                 "book": true,
                 "c": [
-                  "Book a 20-minute call"
+                  "Book a 20-minute consultation"
                 ]
               },
               {
@@ -3150,7 +3150,7 @@
                         "el": "p",
                         "cls": "brandline",
                         "c": [
-                          "AI prepares the work, your people decide."
+                          "AI is responsible for preparation; decision rights stay with your team."
                         ]
                       },
                       {
@@ -3882,14 +3882,14 @@
         "cls": "sticky-bar",
         "id": "stickybar",
         "role": "region",
-        "label": "Book a 20-minute call",
+        "label": "Book a 20-minute consultation",
         "c": [
           {
             "el": "a",
             "cls": "btn btn-primary",
             "book": true,
             "c": [
-              "Book a 20-minute call"
+              "Book a 20-minute consultation"
             ]
           },
           {

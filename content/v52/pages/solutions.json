@@ -182,7 +182,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   }
                 ]
@@ -652,7 +652,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Management needs a starting point it can explain internally: which job to handle first, which steps a person must review, and how colleagues will take responsibility for that work. Without a shared plan, trials scatter and ownership is unclear. FIMMICK first narrows the scope with you. AI prepares the work, your people decide."
+                  "Management needs a starting point it can explain internally: which job to handle first, which steps a person must review, and how colleagues will take responsibility for that work. Without a shared plan, trials scatter and ownership is unclear. FIMMICK first narrows the scope with you. AI is responsible for preparation; decision rights stay with your team."
                 ]
               }
             ]
@@ -774,7 +774,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   }
                 ]
@@ -1347,7 +1347,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   }
                 ]
@@ -1414,7 +1414,7 @@
               {
                 "el": "p",
                 "c": [
-                  "每次宣傳若由零開始，產品資料便容易在不同版本之間走樣；審閱若只留在聊天記錄，事後也無從追查。FIMMICK 以官方產品，在畫布上準備活動圖文與產品圖片，並可按日、週或月管理草稿；輸出或發佈前，由您的團隊審閱。"
+                  "每次宣傳若由零開始，產品資料便容易在不同版本之間走樣；審閱若只留在聊天記錄，事後也無從追查。FIMMICK 以官方產品，在畫布上準備活動圖文與產品圖片，並可按日、週或月管理草稿；輸出或發布前，由您的團隊審閱。"
                 ]
               }
             ]
@@ -1462,7 +1462,7 @@
               {
                 "el": "p",
                 "c": [
-                  "AI 在自由排版畫布上協助準備活動圖文、產品圖片修飾及動畫，亦可協助規劃草稿與發佈前檢查。您的團隊審閱後，才決定是否採用或發出。"
+                  "AI 在自由排版畫布上協助準備活動圖文、產品圖片修飾及動畫，亦可協助規劃草稿與發布前檢查。您的團隊審閱後，才決定是否採用或發出。"
                 ]
               },
               {
@@ -1504,7 +1504,7 @@
               {
                 "faq": [
                   {
-                    "q": "內容會不會自動發佈？",
+                    "q": "內容會不會自動發布？",
                     "a": "不會。輸出或草稿交由您的團隊審閱；是否採用或發出，由您決定。"
                   },
                   {
@@ -1928,7 +1928,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   }
                 ]
@@ -2503,7 +2503,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   }
                 ]
@@ -3068,7 +3068,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   }
                 ]

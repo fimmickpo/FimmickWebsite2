@@ -80,7 +80,7 @@
                 "el": "p",
                 "cls": "c2-sub",
                 "c": [
-                  "AI prepares the work, your people decide."
+                  "AI is responsible for preparation; decision rights stay with your team."
                 ]
               },
               {
@@ -93,7 +93,7 @@
                     "id": "hero-cta",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call",
+                      "Book a 20-minute consultation",
                       {
                         "el": "svg",
                         "attrs": {
@@ -119,7 +119,7 @@
                     "cls": "c2-scan",
                     "href": "/en/scan",
                     "c": [
-                      "Scan your site for free"
+                      "Start a GEO readiness scan"
                     ]
                   }
                 ]
@@ -1157,7 +1157,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "In a ready-to-use AI chat workspace with Skill and MCP, analyse Google Ads and Meta Ads; Google Ads proposals go ahead only after a person confirms them. Meta Ads is analysis only, with no write access."
+                          "In a ready-to-use AI chat workspace with Skill and MCP, analyse Google Ads and Meta Ads; Google Ads proposals go ahead only after a person confirms them. Meta remains analyse-only / no write-back."
                         ]
                       }
                     ]
@@ -1902,7 +1902,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "AI prepares the work, your people decide."
+                          "AI is responsible for preparation; decision rights stay with your team."
                         ]
                       }
                     ]
@@ -1954,7 +1954,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   },
                   {
@@ -2117,7 +2117,7 @@
                     "cls": "c2-scan",
                     "href": "/zh-hant/scan",
                     "c": [
-                      "免費體檢您的網站"
+                      "開始 GEO 就緒度體檢"
                     ]
                   }
                 ]
@@ -2334,7 +2334,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "人手緊張會拖慢宣傳節奏，倉促發佈又容易偏離品牌標準，令每一次曝光都大打折扣。AI 協助您的團隊研究題目、起草符合品牌風格的高價值圖文及排程草稿，減省重複的籌備工作；最終每一篇內容是否發出，始終由您的團隊審閱並決定。"
+                          "人手緊張會拖慢宣傳節奏，倉促發布又容易偏離品牌標準，令每一次曝光都大打折扣。AI 協助您的團隊研究題目、起草符合品牌風格的高價值圖文及排程草稿，減省重複的籌備工作；最終每一篇內容是否發出，始終由您的團隊審閱並決定。"
                         ]
                       },
                       {
@@ -3102,7 +3102,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "按日、週或月規劃符合品牌的內容，即使缺乏社群營運經驗亦可取得靈感與草稿，並在您的團隊批准每篇帖文前完成發佈前檢查。"
+                          "按日、週或月規劃符合品牌的內容，即使缺乏社群營運經驗亦可取得靈感與草稿，並在您的團隊批准每篇帖文前完成發布前檢查。"
                         ]
                       }
                     ]
@@ -3163,7 +3163,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "在即開即用、可接駁 Skill 與 MCP 的 AI 對話工作區，分析 Google Ads 與 Meta Ads；Google Ads 優化提案須經人員確認才套用。Meta Ads 只作分析、不會寫入帳戶。"
+                          "在即開即用、可接駁 Skill 與 MCP 的 AI 對話工作區，分析 Google Ads 與 Meta Ads；Google Ads 優化提案須經人員確認才套用。Meta 維持僅分析／不回寫。"
                         ]
                       }
                     ]
@@ -3413,7 +3413,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "企業級多 Agent 工作入口，統一帳單、員工個別存取權限與紀錄、Token 配額、Team Access，以及 API 與 MCP 接駁準備。須經您的團隊簽批，才可發佈、寄出或套用。"
+                          "企業級多 Agent 工作入口，統一帳單、員工個別存取權限與紀錄、Token 配額、Team Access，以及 API 與 MCP 接駁準備。須經您的團隊簽批，才可發布、寄出或套用。"
                         ]
                       }
                     ]
