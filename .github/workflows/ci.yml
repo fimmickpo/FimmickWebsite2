@@ -155,7 +155,7 @@ jobs:
   # build as `checks` (the e2e suite's noindex assertions describe it).
   browsers:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -176,7 +176,7 @@ jobs:
         timeout-minutes: 15
         run: npx playwright install --with-deps firefox webkit
       - name: End-to-end tests on Firefox, WebKit, iPhone 14 and iPad
-        timeout-minutes: 25
+        timeout-minutes: 30
         run: npx playwright test --project=firefox --project=webkit --project="Mobile Safari" --project="iPad landscape"
       - uses: actions/upload-artifact@v6
         if: failure()

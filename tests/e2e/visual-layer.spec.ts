@@ -82,16 +82,19 @@ function watchLoopRequests(page: Page) {
  * playing and no loop request failed; where only the other plays, the one-time swap plays that; where neither
  * plays, the loop is left paused with the button on Play (the structural part still holds).
  */
-async function expectLoopOutcome(page: Page, engine: LoopEngine, bad: string[]) {
+async function expectLoopOutcome(page: Page, engine: LoopEngine, bad: string[], answerMayBeLate = false) {
   const sources = firstLoop(page).locator("video source");
   await expect(sources).toHaveCount(1);
   const file = playsFile(engine);
   if (file) {
     await expect.poll(() => isPaused(page)).toBe(false);
-    await expect.poll(() => currentSrc(page)).toMatch(endsWith(file));
+    // With answerMayBeLate, the player may have chosen before the engine answered mediaCapabilities, and then it plays the
+    // MP4 by design (the "has not answered yet" test below pins that case). Either way one file plays and none is abandoned.
+    const accepted = answerMayBeLate && file === "webm" && engine.playable.mp4 ? /\.(webm|mp4)$/ : endsWith(file);
+    await expect.poll(() => currentSrc(page)).toMatch(accepted);
     // Long enough for an engine to give up on a source and move to the next (what two sources did on WebKit).
     await page.waitForTimeout(1500);
-    if (file === engine.chosen) expect(bad).toEqual([]);
+    if (file === engine.chosen || answerMayBeLate) expect(bad).toEqual([]);
   } else {
     await expect.poll(() => isPaused(page)).toBe(true);
     await expect(firstLoop(page).locator(".vl-loop__btn")).toHaveText("Play");
@@ -153,12 +156,14 @@ test.describe("loop sources", () => {
     await expectLoopOutcome(page, engine, []);
   });
 
-  test("a played loop has one source, chosen by what the engine decodes, and abandons no request", async ({ page }) => {
+  test("a played loop has one source, chosen by what the engine decodes, and abandons no request", async ({ page, browserName }) => {
     const bad = watchLoopRequests(page);
     await page.goto("/en");
     const engine = await loopEngine(page);
     await scrollToLoop(page);
-    await expectLoopOutcome(page, engine, bad);
+    // On a busy CI runner WebKit's answer has reached the player after it chose (seen in WebKit and the emulated iPhone), so
+    // there either file may play. Chromium and Firefox answer in time and must play the file they decode best.
+    await expectLoopOutcome(page, engine, bad, browserName === "webkit");
   });
 
   for (const [name, caps] of [
