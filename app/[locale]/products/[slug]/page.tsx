@@ -5,6 +5,7 @@ import "@/app/styles/visual-layer.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
+import { V52MediaBody } from "@/components/v52/V52MediaBody";
 import { v52ProductIds } from "@/lib/v52/routes";
 import { localeSlugParams, resolveLocale, type SlugParams } from "@/lib/page";
 
@@ -25,5 +26,5 @@ export default async function ProductPage({ params }: SlugParams) {
   const locale = await resolveLocale(params);
   const v52 = v52ProductIds[(await params).slug];
   if (!v52) notFound();
-  return <V52Screen locale={locale} id={v52} />;
+  return <V52Screen locale={locale} id={v52} body={<V52MediaBody id={v52} locale={locale} />} />;
 }

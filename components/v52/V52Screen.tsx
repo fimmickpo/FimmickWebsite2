@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { preload } from "react-dom";
 import { JsonLd } from "@/components/JsonLd";
 import { zh, type Locale } from "@/lib/i18n";
@@ -51,8 +52,11 @@ const HERO_POSTER = "/media/motion/hero-orb-v2-poster.webp";
 const HERO_TC_BOLD_WOFF2 = "/assets/hero/NotoSansTC-Bold-hero-v0.2.3.woff2";
 export { hubChildren };
 
-/** Renders one locked v5.2 page body. The route shell supplies the nav and footer. */
-export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
+/**
+ * Renders one locked v5.2 page body. The route shell supplies the nav and footer. A route whose page plays
+ * product media passes `body={<V52MediaBody … />}` (components/v52/V52MediaBody.tsx); it replaces V52PageBody.
+ */
+export function V52Screen({ locale, id, body }: { locale: Locale; id: string; body?: ReactNode }) {
   const doc = v52Doc(locale, id);
   // The service landing hero draws a visible trail that emits its own BreadcrumbList.
   const crumbs = isServiceLanding(id, locale) || isSolutionLanding(id, locale) ? null : v52Crumbs(locale, id, doc.title);
@@ -88,7 +92,7 @@ export function V52Screen({ locale, id }: { locale: Locale; id: string }) {
       {software ? <JsonLd data={software} /> : null}
       {faq ? <JsonLd data={faq} /> : null}
       {page ? <JsonLd data={page} /> : null}
-      <V52PageBody id={id} locale={locale} />
+      {body ?? <V52PageBody id={id} locale={locale} />}
     </>
   );
 }

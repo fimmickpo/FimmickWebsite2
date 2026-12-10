@@ -9,6 +9,7 @@ import { preload } from "react-dom";
 import { isLocale } from "@/lib/i18n";
 import { Shell } from "@/components/shell/Shell";
 import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";
+import { V52MediaBody } from "@/components/v52/V52MediaBody";
 import { resolveLocale } from "@/lib/page";
 import { localePath } from "@/lib/v52/server-pathname";
 import { notoCore } from "@/lib/noto";
@@ -32,7 +33,7 @@ export default async function HomePage({ params }: Props) {
   if (locale === "zh-hant") for (const href of notoCore) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <Shell locale={locale} pathname={localePath(locale)}>
-      <V52Screen locale={locale} id="home" />
+      <V52Screen locale={locale} id="home" body={<V52MediaBody id="home" locale={locale} />} />
     </Shell>
   );
 }

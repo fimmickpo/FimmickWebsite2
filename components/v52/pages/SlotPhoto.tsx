@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { photos, type PhotoId } from "@/content/photography";
 import { Photo } from "@/components/media/Photo";
-import styles from "./SlotPhoto.module.css";
+// The sheet keeps its place beside the media components, so its class names in the built pages do not change.
+import styles from "@/components/v52/media/SlotPhoto.module.css";
 
 /** Slot name for a photograph in a v5.2 content tree: "photo-<id>" (content/photography.ts ids). */
 export const PHOTO_SLOTS = (Object.keys(photos) as PhotoId[]).map((id) => `photo-${id}`);
