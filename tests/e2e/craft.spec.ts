@@ -10,6 +10,12 @@ import { v52ProductIds } from "@/lib/v52/routes";
 /** Instant scroll: the page sets `scroll-behavior: smooth`, which would still be moving when we measure. */
 const jump = (page: Page, top: number) => page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
 const PRODUCTS = Object.keys(v52ProductIds);
+/**
+ * Products the Firefox and WebKit projects check (1.3 below); Chromium, in the `checks` CI job, checks all twelve. These five
+ * are the longest pages and the ones whose lines wrap differently across engines. All twelve in four projects added about
+ * 250 slow tests to the `browsers` job, which then ran past its 25-minute limit and failed unrelated tests on a busy runner.
+ */
+const CROSS_ENGINE_PRODUCTS = new Set(["geo", "content-studio", "content-calendar", "ad-copilot", "social-listening"]);
 /** GEO at 1000 px, between the 980 and 1024 px points (1.3 below): measured drift + 16 px (en 27, zh-Hant 37, Chromium). */
 const GEO_1000 = { en: 43, "zh-hant": 53 };
 const frames = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -177,6 +183,8 @@ test.describe("1.3 lazily rendered bands keep a stable document height", () => {
       // The emulated iPhone checks phone widths only: tablet and desktop widths run on the three desktop engines, and on CI's
       // Linux runner they took up to a minute each there, pushing the browsers job past its 25-minute limit.
       test.skip(testInfo.project.name === "Mobile Safari" && width > 430, "phone widths only on the emulated iPhone");
+      const product = /\/products\/([^/]+)$/.exec(path)?.[1];
+      test.skip(testInfo.project.name !== "chromium" && product !== undefined && !CROSS_ENGINE_PRODUCTS.has(product), "all twelve products run in Chromium");
       await page.setViewportSize({ width, height });
       expect(await drift(page, path)).toBeLessThanOrEqual(budget);
     });
