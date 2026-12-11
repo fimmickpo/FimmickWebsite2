@@ -32,7 +32,7 @@ export default async function IndustriesPage({ params }: LocaleParams) {
     <Shell locale={locale} pathname={localePath(locale, "industries")}>
     <>
       <JsonLd data={webPageJsonLd({ locale, path: "/industries", title: t(copy.title, locale), description: t(copy.lead, locale), type: "CollectionPage", items: industries.map((i) => ({ name: t(i.name, locale), path: paths.industry(i.id) })) })} />
-      <PageHero locale={locale} crumbs={[{ label: t(copy.title, locale) }]} eyebrow={t(copy.title, locale)} title={en ? "One set of products, configured for your sector." : zh("同一套產品，按您的行業配置。", locale)} accent={en ? "configured for your sector." : zh("按您的行業配置", locale)} lead={t(copy.lead, locale)} />
+      <PageHero locale={locale} crumbs={[{ label: t(copy.title, locale) }]} eyebrow={t(copy.title, locale)} title={en ? "One set of products. See how your sector can use them." : zh("看看您的行業如何運用這套產品。", locale)} accent={en ? "See how your sector can use them." : zh("如何運用這套產品", locale)} lead={t(copy.lead, locale)} />
       <section className="section">
         <div className="container">
           <div className="grid grid-4">

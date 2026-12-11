@@ -96,11 +96,11 @@ function Artifact({ id, locale }: { id: WorkstreamId; locale: Locale }) {
         <h3>{en ? "Workflow blueprint (sample: product launch content)" : zh("流程藍圖（示例：新品推出內容）", locale)}</h3>
         <FlowStrip locale={locale} steps={[
           { title: x("Trigger: launch brief approved", "觸發：新品簡報獲批"), copy: x("Inputs: brief, approved facts, formats.", "輸入：簡報、已確認資料、格式。") },
-          { title: x("Task: prepare variants", "任務：準備不同版本"), copy: x("Allowed: draft copy from facts. Not allowed: add claims, publish.", "獲准：根據資料草擬；不准：加入宣稱、發佈。") },
+          { title: x("Task: prepare variants", "任務：準備不同版本"), copy: x("Allowed: draft copy from facts. Not allowed: add claims, publish.", "只可按既有資料草擬文案，不可加入新宣稱或發佈內容。") },
           { title: x("Decision: brand review", "決定：品牌審閱"), copy: x("Approve, edit or return. Edits reset approval.", "批准、修改或退回；修改後須重新批准。") },
           { title: x("Output: export + record", "輸出：匯出＋記錄"), copy: x("Exception route: missing facts go back to the product team.", "例外路線：缺漏資料交回產品團隊。") },
         ]} />
-        <h3>{en ? "Input/output contract (sample)" : zh("輸入／輸出規格（示例）", locale)}</h3>
+        <h3>{en ? "What the task needs and delivers (example)" : zh("任務需要的資料及應交付的成果（示例）", locale)}</h3>
         <Table locale={locale} caption={sampleCaption} head={[x("Step", "步驟"), x("Required input", "必需輸入"), x("Permitted actions", "獲准行動"), x("Output", "輸出"), x("Quality criteria", "質素準則")]} rows={[
           [x("Prepare variants", "準備版本"), x("Approved facts; format list", "已確認資料；格式清單"), x("Draft text", "草擬文字"), x("2 variants per format", "每格式 2 個版本"), x("Only listed facts; no price", "只用所列資料；不提價錢")],
           [x("Brand review", "品牌審閱"), x("Drafts with facts shown", "附資料的草稿"), x("Approve / edit / return", "批准／修改／退回"), x("Decision + notes", "決定＋意見"), x("Named reviewer recorded", "記錄指定審閱人")],

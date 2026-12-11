@@ -26,7 +26,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Make Your Brand Machine-Readable and Ready for AI Search"
+                  "Help AI Search Understand Your Brand"
                 ]
               },
               {
@@ -83,7 +83,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Buyers no longer rely solely on traditional search links; they increasingly ask ChatGPT, Perplexity, and Google AI to shortlist and compare vendors. GEO / AI SEO audits how ready your website is for AI discovery, surfaces structured content and technical Schema gaps, and benchmarks your brand visibility against competitors."
+                  "Buyers increasingly ask ChatGPT, Perplexity and Google AI to shortlist and compare vendors. GEO / AI SEO checks how easily AI can find and understand your website, identifies gaps in your content and site setup, and compares your brand’s visibility with competitors’."
                 ]
               },
               {
@@ -199,7 +199,7 @@
                           "Enter your site address."
                         ]
                       },
-                      " Add an industry, region or sitemap if you like."
+                      " You can also include your industry, region or sitemap (the list of pages on your site)."
                     ]
                   },
                   {
@@ -212,7 +212,7 @@
                           "Readiness checks run."
                         ]
                       },
-                      " Core, Extended and GEO checks give a 0–100 score and an A+ to F grade, covering readiness for ChatGPT, Perplexity, Claude and Gemini. Figures on sample screens are illustrations, not a live result."
+                      " Core, Extended and GEO checks give a 0–100 score and an A+ to F grade, covering readiness for ChatGPT, Perplexity, Claude and Gemini. The sample screens use illustrative figures rather than live scan results."
                     ]
                   },
                   {
@@ -238,7 +238,7 @@
                           "Your team decides on fixes."
                         ]
                       },
-                      " Authorised accounts can draft a GEO / AI SEO implementation pack (for example llms.txt, robots.txt patches and FAQ JSON-LD). A person reviews it and applies it through your own site process."
+                      " With an authorised account, you can draft a GEO / AI SEO implementation pack for your web team. It can include llms.txt, suggested changes to robots.txt and FAQ JSON-LD for your FAQ content. A person reviews the draft and applies it through your own site process."
                     ]
                   },
                   {
@@ -294,7 +294,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Structured content, schema and technical GEO work, prepared as drafts for your web team"
+                      "Draft changes your web team can review to help AI search read your content, from the way answers are organised to the labels behind them"
                     ]
                   },
                   {
@@ -343,7 +343,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Turn the public site into a structured source that AI search engines can accurately read and evaluate"
+                      "Help AI search engines read your public website and accurately assess what you offer"
                     ]
                   },
                   {
@@ -398,7 +398,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "A GEO / AI SEO implementation pack is a draft and may contain mistakes. Your team checks and applies it; approving a version records the decision and publishes nothing."
+                      "Check the GEO / AI SEO implementation pack for errors before your team applies any changes. Approving a draft records your decision only. It does not publish changes."
                     ]
                   },
                   {
@@ -410,7 +410,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "For public conversation and brand topics, see AI Social Listening / Insight Discovery. Building or hosting the site itself belongs to AI Website / AI eCommerce Site."
+                      "For public conversation and brand topics, see AI Social Listening / Insight Discovery. If you need someone to build or host your site, see AI Website / AI eCommerce Site."
                     ]
                   }
                 ]
@@ -437,7 +437,7 @@
                     "cls": "still",
                     "attrs": {
                       "src": "/media/product-screens/geo-scan.png",
-                      "alt": "GEO scan page with an unpressed scan button. The score on screen is an illustration, not a result.",
+                      "alt": "GEO scan page before a scan starts, showing an example score rather than a scan result.",
                       "width": "1920",
                       "height": "1072",
                       "loading": "lazy"
@@ -460,7 +460,7 @@
                     "cls": "still",
                     "attrs": {
                       "src": "/media/product-screens/geo-sample-report.png",
-                      "alt": "Full-height synthetic GEO sample report. Figures on screen are not a result.",
+                      "alt": "Full GEO sample report with fictional figures for illustration only.",
                       "width": "1905",
                       "height": "2407",
                       "loading": "lazy"
@@ -568,7 +568,7 @@
               {
                 "el": "p",
                 "c": [
-                  "將企業網站轉化為 AI 搜尋引擎易於讀取與評估的結構化資料源，並由 AI agents 每週持續監察及優化品牌呈現。"
+                  "讓 AI 搜尋引擎更容易讀懂您的網站，準確評估您的服務。AI 助手每週檢視您的品牌在搜尋中的呈現，並提出網站修改建議，供團隊審閱。"
                 ]
               },
               {
@@ -608,7 +608,7 @@
               {
                 "el": "p",
                 "c": [
-                  "客戶尋找及比較供應商的方式正在轉變，愈來愈多決策者直接向 ChatGPT、Perplexity 及 Google AI 查詢推薦名單。GEO / AI SEO 為您的網站進行系統化的 AI 搜尋就緒度體檢，梳理結構化內容、Schema 及技術層面的優先修正清單，並對比競品在 AI 搜尋中的可見度與內容缺口。"
+                  "客戶尋找及比較供應商的方式正在轉變，愈來愈多決策者直接向 ChatGPT、Perplexity 及 Google AI 查詢推薦名單。GEO / AI SEO 檢查 AI 搜尋能否讀懂您的網站，列出應優先改善的內容與網站設定，並比較您與競爭對手在 AI 搜尋中的曝光情況及內容差距。"
                 ]
               },
               {
@@ -724,7 +724,7 @@
                           "輸入網站地址。"
                         ]
                       },
-                      "亦可選擇加上行業、地區或網站地圖。"
+                      "如有需要，您也可補充行業、地區或網站地圖（列出網站各頁的清單）。"
                     ]
                   },
                   {
@@ -737,7 +737,7 @@
                           "進行就緒度檢查。"
                         ]
                       },
-                      "核心、進階及 GEO 檢查會得出 0 至 100 的分數及 A+ 至 F 的等級，涵蓋 ChatGPT、Perplexity、Claude 及 Gemini 的就緒情況。樣本畫面中的數字僅供示意，並非即時結果。"
+                      "核心、進階及 GEO 檢查會得出 0 至 100 的分數及 A+ 至 F 的等級，涵蓋 ChatGPT、Perplexity、Claude 及 Gemini 的就緒情況。示範畫面採用樣本數字，並非即時掃描結果。"
                     ]
                   },
                   {
@@ -763,7 +763,7 @@
                           "由團隊決定修正。"
                         ]
                       },
-                      "已授權帳戶可產生 GEO / AI SEO 工作包草稿（例如 llms.txt、robots.txt 修補檔及 FAQ JSON-LD），由人員審閱後，再透過自己的網站流程套用。"
+                      "如帳戶已獲授權，您可為網站團隊擬備 GEO / AI SEO 工作包，當中可包括 llms.txt、robots.txt 修補檔，以及用於常見問題的 FAQ JSON-LD。草稿由人員審閱，再按您的網站流程套用。"
                     ]
                   },
                   {
@@ -819,7 +819,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "準備結構化內容、Schema 及技術 GEO 優化草稿，交由您的網站團隊處理"
+                      "為網站團隊擬備內容編排、網頁標記及其他技術修改建議，協助 AI 搜尋讀懂您的網站"
                     ]
                   },
                   {
@@ -868,7 +868,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "讓公開網站成為 AI 搜尋引擎易於讀取與評估的結構化資料源"
+                      "讓 AI 搜尋引擎更容易讀懂您的公開網站，準確評估您的服務"
                     ]
                   },
                   {
@@ -923,7 +923,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "GEO / AI SEO 工作包是草稿，可能有錯誤，須由團隊核對及套用；批准版本只記錄決定，不會發佈。"
+                      "GEO / AI SEO 工作包屬草稿，可能有錯誤，請由團隊核對後自行套用。批准草稿只會留下決定紀錄，不會發佈任何內容。"
                     ]
                   },
                   {
@@ -962,7 +962,7 @@
                     "cls": "still",
                     "attrs": {
                       "src": "/media/product-screens/geo-scan.png",
-                      "alt": "GEO 體檢頁，掃描按鈕尚未按下。畫面上的分數只供示意，並非結果。",
+                      "alt": "GEO 體檢頁，掃描尚未開始。分數僅作示範，並非掃描結果。",
                       "width": "1920",
                       "height": "1072",
                       "loading": "lazy"
@@ -985,7 +985,7 @@
                     "cls": "still",
                     "attrs": {
                       "src": "/media/product-screens/geo-sample-report.png",
-                      "alt": "完整高度的 GEO 樣本報告。畫面上的數字並非結果。",
+                      "alt": "GEO 樣本報告全貌，所列數字只供示範，並非掃描結果。",
                       "width": "1905",
                       "height": "2407",
                       "loading": "lazy"
@@ -1620,7 +1620,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Purpose-built websites and eCommerce storefronts engineered for both human conversion and AI search discovery, with ongoing AI-assisted maintenance."
+                  "Help visitors take the next step and make your brand easier to find in AI search with a website or online store built for your business. AI helps with ongoing maintenance."
                 ]
               },
               {
@@ -1660,7 +1660,7 @@
               {
                 "el": "p",
                 "c": [
-                  "A modern corporate site must serve two audiences at once: prospective customers evaluating your credibility, and AI assistants indexing your capabilities. AI Website / AI eCommerce Site delivers a bespoke, AI-friendly brand or commerce storefront with GEO and SEO structure built into its architecture from day one."
+                  "Prospective customers want to know why they can trust you. AI assistants need to understand what you offer. AI Website / AI eCommerce Site builds your brand website or online store around both needs, with GEO and SEO included from the start."
                 ]
               },
               {
@@ -1942,7 +1942,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Bespoke e-commerce is built around your business. Checkout, payment processing and storefront operations follow the configuration you approve; they are not an unsupervised live system."
+                      "Your online store is built around your business. Your team oversees the live store and approves how checkout, payments and day-to-day operations work."
                     ]
                   },
                   {
@@ -2041,7 +2041,7 @@
               {
                 "el": "p",
                 "c": [
-                  "將靜態官網升級為兼顧人類體驗與 AI 收錄的增長引擎"
+                  "讓訪客更容易使用您的官網，也讓 AI 搜尋更容易找到您的業務"
                 ]
               },
               {
@@ -3177,7 +3177,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Best fit: in-house brand content production, sold as a monthly workspace (and optionally packaged with AI Content Calendar). Scheduling and publishing belong to AI Content Calendar. Creator and KOC programme work belongs to AI Creator Studio."
+                  "Produce brand content in-house with a monthly workspace, available on its own or with AI Content Calendar. Use AI Content Calendar to schedule and publish posts, and AI Creator Studio to manage creator and KOC programmes."
                 ]
               }
             ]
@@ -4501,7 +4501,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Managing social publishing through scattered chats and spreadsheets creates version confusion, delayed sign-offs, and avoidable brand risk. AI Content Calendar unifies weekly and monthly planning into one visual calendar with Instagram grid previews, pre-publish AI tone and compliance checks, and auditable cross-department approval trails."
+                  "When teams plan posts across chats and spreadsheets, it is easy to approve the wrong version or miss a deadline. AI Content Calendar brings weekly and monthly plans into one visual calendar. Preview your Instagram grid, check tone and compliance with AI before publishing, and see who approved each post across departments."
                 ]
               },
               {
@@ -4693,7 +4693,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "On-brand inspiration and drafts, designed so small brands can run Facebook, Instagram and Xiaohongshu without needing social-media experience (finished volume production belongs to AI Content Studio)"
+                      "Get ideas and drafts that fit your brand, even if you have no social media experience. Use them to run Facebook, Instagram and Xiaohongshu. For finished content at scale, see AI Content Studio."
                     ]
                   },
                   {
@@ -4954,7 +4954,7 @@
               {
                 "el": "p",
                 "c": [
-                  "系統同時兼顧沒有專職社媒人員的中小品牌需要，自動提供貼合品牌的選題靈感與內容建議，協助團隊輕鬆自主營運 Facebook、Instagram 及小紅書。經授權的 Facebook 與 Instagram 貼文可按時發佈；小紅書則維持人手發文，配狀態標記及月度數據回顧，形成穩健的內容治理閉環。"
+                  "即使沒有專職社交媒體人員，中小品牌也可利用系統提供的選題靈感與內容建議，自行營運 Facebook、Instagram 及小紅書。Facebook 與 Instagram 貼文獲授權後可按時發佈，小紅書則由人手發文。您的團隊可查看貼文狀態，每月回顧表現。"
                 ]
               }
             ]
@@ -5984,7 +5984,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Continuous Google Ads and Meta Ads diagnostics paired with a ready-to-use AI chat workspace — structured proposals prepared by AI, every budget change approved by your team. The product provides bid and budget optimisation recommendations."
+                  "Monitor Google Ads and Meta Ads around the clock and review bid and budget suggestions in an AI chat workspace. Your team approves every Google Ads change. Meta Ads is analysis only."
                 ]
               },
               {
@@ -6030,7 +6030,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Through its ready-to-use AI chat workspace connected to your brand memory and bidding strategy via Skills and MCP, teams can plan campaigns and review structured bid and budget optimisation recommendations. Every recommendation passes through a mandatory human approval gate with full change logs, keeping spend transparent, auditable, and strictly under your team's control."
+                  "Plan campaigns in an AI chat workspace that draws on your brand information and bidding strategy. Review suggested changes to bids and budgets before deciding what to approve. Your team approves each Google Ads change and can check the full change history. Meta Ads is analysis only."
                 ]
               }
             ]
@@ -6147,7 +6147,7 @@
                           "Ask your accounts in the chat workspace."
                         ]
                       },
-                      " Ask about Google Ads or Meta Ads performance for a linked account. Each answer says which period, campaigns and search terms it looked at. Skill and MCP can connect the workspace to your own tools and strategy memory."
+                      " Ask about Google Ads or Meta Ads performance for a linked account. Each answer says which period, campaigns and search terms it looked at. The workspace can connect to your existing tools and saved strategy."
                     ]
                   },
                   {
@@ -6228,7 +6228,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "A ready-to-use AI chat interface with Skill and MCP, so your own AI, memory and strategy can inform placement and bidding proposals."
+                      "Use your own AI, saved brand information and strategy in a ready-to-use chat workspace to shape placement and bidding proposals."
                     ]
                   }
                 ]
@@ -6285,7 +6285,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Best fit: a monthly workspace, with optional managed-media support. The difference is the approval gate plus a Skill and MCP chat workspace that uses your own strategy."
+                  "Use the workspace on a monthly basis, with managed-media support if needed. The chat draws on your strategy, and your team decides which recommendations to approve."
                 ]
               }
             ]
@@ -6332,7 +6332,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Where a workspace still runs confirmed Google Ads proposals in verification mode, you see the verification result, and the account itself is not changed until that status is agreed with you."
+                      "If your workspace is still in verification mode for confirmed Google Ads proposals, you can see the check results. Your account stays as it is until we agree the status with you."
                     ]
                   },
                   {
@@ -6472,7 +6472,7 @@
               {
                 "el": "p",
                 "c": [
-                  "全天候監測 Google Ads 與 Meta Ads 表現，結合支援 Skill 及 MCP 的即用型 AI 對話介面，由系統提供出價與預算優化建議，經您的團隊拍板後才執行。"
+                  "全天候監測 Google Ads 與 Meta Ads 表現，在即用的 AI 對話工作區查閱出價與預算建議。Google Ads 的變更須經您的團隊批准，Meta Ads 只作分析。"
                 ]
               },
               {
@@ -6518,7 +6518,7 @@
               {
                 "el": "p",
                 "c": [
-                  "透過接駁企業品牌記憶與投放策略的即用型 AI 對話介面（支援 Skill 與 MCP），團隊可更順暢地規劃投放，並由系統提供出價與預算優化建議。所有建議均須經人手審批閘口確認後方會落實並完整留痕，杜絕黑箱自動動用預算。"
+                  "您可在即用的 AI 對話工作區按品牌資料與投放策略規劃廣告，並審閱出價及預算建議。Google Ads 的每項變更都須由人員批准，每次變更都有紀錄。Meta Ads 只作分析。"
                 ]
               }
             ]
@@ -6635,7 +6635,7 @@
                           "在對話工作區查詢帳戶。"
                         ]
                       },
-                      "可查詢已連結的 Google Ads 或 Meta Ads 表現。每個答案都會說明所涵蓋的期間、廣告系列及搜尋字詞。Skill 與 MCP 可將工作區接駁至您的既有工具與策略記憶。"
+                      "可查詢已連結的 Google Ads 或 Meta Ads 表現。每個答案都會說明所涵蓋的期間、廣告系列及搜尋字詞。工作區可接駁您現有的工具，參考已儲存的投放策略。"
                     ]
                   },
                   {
@@ -6716,7 +6716,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "即開即用的 AI 對話介面，接駁 Skill 與 MCP，讓自家 AI、記憶與策略協助提出落單及調價建議。"
+                      "在即用的對話工作區，您可利用自家的 AI、已儲存的資料及策略，擬備投放及調價建議。"
                     ]
                   }
                 ]
@@ -6773,7 +6773,7 @@
               {
                 "el": "p",
                 "c": [
-                  "最適合獨立的月費工作區，亦可按需要加上代投支援。差異化在於審批閘口，以及運用自家策略的 Skill／MCP 對話工作區。"
+                  "您可按月使用工作區，亦可按需要選用代投支援。在對話中按自家策略審閱建議，再由團隊決定是否批准。"
                 ]
               }
             ]
@@ -6820,7 +6820,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "若工作區仍以驗證模式執行已確認的 Google Ads 提案，您會看到驗證結果；在與您確認該狀態之前，帳戶本身不會被改動。"
+                      "如工作區仍在核對已確認的 Google Ads 提案，您可查看核對結果。我們與您確認核對狀態後，才可改動帳戶。"
                     ]
                   },
                   {
@@ -7604,7 +7604,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Managed social intelligence calibrated for Hong Kong Cantonese nuance, with source-traceable insights linked back to monitored public posts to inform risk response and content strategy."
+                  "Understand what people are saying in Hong Kong Cantonese and check the original public posts behind each insight. Our managed service helps you decide how to respond to risks and what content to plan."
                 ]
               },
               {
@@ -7644,7 +7644,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Generic global listening tools frequently misread Hong Kong Cantonese slang, irony, and local community context. AI Social Listening / Insight Discovery tracks brand, competitor, and industry conversations across Threads, Instagram, and Facebook, distilling noise into structured executive digests and early-warning risk signals."
+                  "Global listening tools can miss Hong Kong Cantonese slang, irony and local context. AI Social Listening / Insight Discovery tracks conversations about your brand, competitors and industry across Threads, Instagram and Facebook. Your leadership team gets a concise summary of what matters and early warnings of potential risks."
                 ]
               },
               {
@@ -9128,7 +9128,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Built-in AI Review (a core module of AI CRM): AI drafts replies, quotes and follow-ups; a person approves them; a person sends them, with a record"
+                      "With AI Review built into AI CRM, AI drafts replies, quotes and follow-ups. A person approves each draft before a team member sends it, with a record kept."
                     ]
                   },
                   {
@@ -9472,7 +9472,7 @@
               {
                 "el": "p",
                 "c": [
-                  "輕量易上手的銷售工作台，內置 AI Review 審批中心——由 AI 起草回覆與跟進方案，經真人拍板發送留底。AI Review 是 AI CRM 的內置核心模組，並非獨立產品。"
+                  "在同一個銷售工作台審閱 AI 擬備的回覆與跟進草稿，由團隊成員批准後親自發送並留底。AI Review 是 AI CRM 的內置審批功能，不設獨立產品。"
                 ]
               },
               {
@@ -9518,7 +9518,7 @@
               {
                 "el": "p",
                 "c": [
-                  "系統內置核心模組 AI Review，按已核准的業務資料起草客戶回覆、報價大綱與跟進內容，由銷售人員審視確認後方由真人發送並保留紀錄。企業無須經歷漫長的重型系統導入，即可讓精簡團隊維持專業、一致且不漏單的銷售跟進效率。"
+                  "AI CRM 內置的 AI Review 會按已核准的業務資料，起草客戶回覆、報價大綱與跟進內容。銷售人員核對並批准後，再由人員發送及留底。精簡團隊也能一致地跟進每宗查詢，省卻引入大型系統的漫長過程。"
                 ]
               }
             ]
@@ -9543,7 +9543,7 @@
               {
                 "el": "p",
                 "c": [
-                  "希望把線索、續約及任務集中一處，由 AI 建議下一步、由人員批准的精簡銷售與客戶團隊。亦可與 AI Website / AI eCommerce Site 及 AI GTM OS 銜接，形成由查詢到跟進的閉環。"
+                  "適合希望集中處理銷售線索、續約及任務的精簡團隊。AI 建議下一步，由人員決定是否批准。您也可接駁 AI Website / AI eCommerce Site 及 AI GTM OS，從收到查詢一路跟進。"
                 ]
               }
             ]
@@ -9661,7 +9661,7 @@
                           "由人員發送。"
                         ]
                       },
-                      "已批准的訊息會進入審批交接；由您的團隊人員發送，並記錄參考編號。"
+                      "訊息獲批後，會交給您的團隊成員發送，並記下參考編號以便查閱。"
                     ]
                   }
                 ]
@@ -9698,7 +9698,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "內置 AI Review（AI CRM 的核心模組）：由 AI 起草回覆、報價與跟進，經人員批准後，再由人員發送並留底"
+                      "使用 AI CRM 內置的 AI Review，由 AI 擬備回覆、報價及跟進草稿，經人員批准後，再由人員發送並留底"
                     ]
                   },
                   {
@@ -9918,7 +9918,7 @@
                     "cls": "still",
                     "attrs": {
                       "src": "/media/product-screens/crm-overview.png",
-                      "alt": "AI CRM 工作總覽，數字為虛構樣本。",
+                      "alt": "AI CRM 工作總覽，展示虛構的示範數字。",
                       "width": "1920",
                       "height": "1072",
                       "loading": "lazy"
@@ -10674,7 +10674,7 @@
               {
                 "el": "p",
                 "c": [
-                  "AI prepares draft forms, document packs, reconciliations, and routine response templates ahead of time; authorised managers review through role-based approval gates before execution proceeds, leaving a clear audit trail for governance-intensive, multi-department environments such as property management, healthcare, and financial operations."
+                  "AI prepares draft forms, document packs, reconciliations and templates for routine replies. Work proceeds only after the manager authorised for that task approves it. Teams in property management, healthcare and financial operations can trace those decisions across departments."
                 ]
               }
             ]
@@ -10817,7 +10817,7 @@
                           "A person approves."
                         ]
                       },
-                      " Replies go out only after a staff check, and automated workflows run only after a person approves them. An audit trail is kept."
+                      " Replies go out only after a staff check, and automated workflows run only after a person approves them. Your team can review the record afterwards."
                     ]
                   }
                 ]
@@ -10964,7 +10964,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "For your public website see AI Website / AI eCommerce Site; for the enterprise access, billing and token layer, see FIMMICK AI Platform."
+                      "To build your public website, see AI Website / AI eCommerce Site. To manage staff access, billing and AI usage allowances across your business, see FIMMICK AI Platform."
                     ]
                   }
                 ]
@@ -11109,7 +11109,7 @@
               {
                 "el": "p",
                 "c": [
-                  "AI 負責預先整理單據、對數資料、表單與日常查詢草稿，並透過分權審批閘口交由相關主管核准後方執行，全程保留清晰可稽核的審批紀錄，特別適合對流程治理與合規要求嚴謹的中大型機構、物業管理、醫療及金融後台團隊。"
+                  "AI 預先整理單據、對數資料、表單及日常查詢的回覆草稿。每項工作都須由具相應權限的主管批准後才執行，審批過程有紀錄可查，方便中大型機構，以及物業管理、醫療和金融後台團隊跟進合規要求。"
                 ]
               }
             ]
@@ -11252,7 +11252,7 @@
                           "由人員批准。"
                         ]
                       },
-                      "回覆須經職員檢查後才發出，自動化流程須經人員批准後才執行，並保留可稽核紀錄。"
+                      "回覆由職員檢查後才發出，自動化流程亦須經人員批准才執行。您的團隊可隨時翻查相關紀錄。"
                     ]
                   }
                 ]
@@ -11399,7 +11399,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "公開網站請參閱 AI Website / AI eCommerce Site；企業權限、帳單及 Token 層請參閱 FIMMICK AI Platform。"
+                      "如需建立公開網站，可參閱 AI Website / AI eCommerce Site。如需集中管理員工權限、帳單及 AI 用量配額，可參閱 FIMMICK AI Platform。"
                     ]
                   }
                 ]
@@ -11935,7 +11935,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Consolidate fragmented AI tools into a single, permissioned platform with unified billing, per-staff access and token controls, shared brand memory, and API and MCP readiness. Nothing is published, sent or applied until a person on your team signs it off."
+                  "Bring your AI tools together with one bill, shared brand memory and access and usage limits for each employee. The platform can connect to tools you already use. Nothing is published, sent or applied until a person on your team signs it off."
                 ]
               },
               {
@@ -11975,13 +11975,13 @@
               {
                 "el": "p",
                 "c": [
-                  "Adopting isolated AI tools across departments quickly creates shadow accounts, inconsistent brand outputs, and governance blind spots. FIMMICK AI Platform serves as your enterprise foundation: a unified multi-agent workspace built on shared brand and knowledge memory, per-project data isolation, role-based access control (RBAC), and structured human approval gates."
+                  "When departments adopt AI tools separately, unapproved accounts can go unnoticed and teams can give customers inconsistent messages. With FIMMICK AI Platform, your teams and their AI agents share brand information and company knowledge. Each project’s data stays separate, access depends on each person’s role, and people approve the work."
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "Designed for IT, compliance, and executive oversight, the platform unifies billing, per-staff access and token governance, and enterprise API and MCP connectivity under one roof. Organisations can begin with a single modular product and expand across departments at their own pace, keeping every workflow and institutional memory asset firmly in-house."
+                  "IT, compliance and leadership can oversee billing, staff access, individual usage limits and connections to existing tools in one place. Start with one product and expand across departments at your own pace, keeping every workflow and your organisation’s accumulated knowledge in-house."
                 ]
               }
             ]
@@ -12098,7 +12098,7 @@
                           "It lands in a review queue."
                         ]
                       },
-                      " Each item waits for the person you name. Role-based access and project isolation apply."
+                      " Each item waits for the person you name. Each person’s role determines what they can access, and each project’s data stays separate."
                     ]
                   },
                   {
@@ -12121,10 +12121,10 @@
                       {
                         "el": "strong",
                         "c": [
-                          "Administrators manage billing, Team Access, each staff member's access and history, and token allocation."
+                          "Administrators manage billing and Team Access, set access and usage limits for each employee, and review each person’s history."
                         ]
                       },
-                      " API and MCP connections to your existing tools can be enabled, with an audit record."
+                      " You can enable connections to your existing tools and check the record of what was linked."
                     ]
                   }
                 ]
@@ -12161,25 +12161,25 @@
                   {
                     "el": "li",
                     "c": [
-                      "Project data isolation, role-based access and a single sign-off gate"
+                      "Keep each project’s data separate, set access by role and use one sign-off process"
                     ]
                   },
                   {
                     "el": "li",
                     "c": [
-                      "Modular setup: GEO / AI SEO, content, AI CRM, AI Ops and other official products can run on their own, or together on this platform"
+                      "Use GEO / AI SEO, content, AI CRM, AI Ops and other products individually or together on the platform"
                     ]
                   },
                   {
                     "el": "li",
                     "c": [
-                      "Skill and MCP connections to your existing tools and data sources, with a full audit record"
+                      "Connect existing tools and data sources and keep a complete record of those connections"
                     ]
                   },
                   {
                     "el": "li",
                     "c": [
-                      "Enterprise billing, per-staff access and history, token allocation, Team Access, and API and MCP readiness"
+                      "Manage enterprise billing and Team Access, check each employee’s access and history, set individual usage limits and connect existing tools when ready"
                     ]
                   }
                 ]
@@ -12216,7 +12216,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Give IT, compliance and leadership a clear view of who can do what, what was approved, and how token usage is allocated"
+                      "See who has access, what was approved and how much AI usage each employee is allocated, so IT, compliance and leadership can oversee the work"
                     ]
                   },
                   {
@@ -12228,7 +12228,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Start with one product and, if you choose, expand to more teams on the same platform. Other official products can be bought on their own; this platform is not a prerequisite"
+                      "Start with one product and expand to more teams on the same platform when you choose. You can also buy the other products independently"
                     ]
                   }
                 ]
@@ -12271,7 +12271,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Administrators remain responsible for access, token allocation and what is connected through API or MCP."
+                      "Your administrators decide who has access, how much each employee can use and which tools to connect."
                     ]
                   }
                 ]
@@ -12291,7 +12291,7 @@
               {
                 "el": "p",
                 "c": [
-                  "To discuss which research, drafts or reports to hand to AI agents first, and how access and token allocation should be set, book a call."
+                  "To discuss what AI agents could prepare first, from research to drafts and reports, and agree on staff access and usage limits, book a call."
                 ]
               },
               {
@@ -12370,7 +12370,7 @@
               {
                 "el": "p",
                 "c": [
-                  "整合零散 AI 工具於統一平台底座，涵蓋集中帳單、員工個別權限與 Token 配額管控、共享知識記憶，以及 API 與 MCP 企業接駁能力。須經您的團隊人員簽批，才可發佈、寄出或套用。"
+                  "在同一個平台整合零散的 AI 工具、集中處理帳單、共享品牌知識，並為每位員工設定權限和用量上限。平台可接駁您現有的工作工具。須經您的團隊人員簽批，才可發佈、寄出或套用。"
                 ]
               },
               {
@@ -12410,13 +12410,13 @@
               {
                 "el": "p",
                 "c": [
-                  "當各部門各自採用零散的單點 AI 工具，企業很快會面對帳號分散、品牌口徑不一及資料外洩與合規難題。FIMMICK AI Platform 是面向集團與中大型企業的旗艦平台底座，以共享品牌與知識庫記憶、專案資料隔離、角色權限分級（RBAC）及統一簽批閘口為核心，讓多個 AI agents 在同一治理框架下協同運作。"
+                  "各部門分別採用不同的 AI 工具，容易出現未經批准的帳戶、品牌口徑不一，以及資料外洩與合規難題。集團與中大型企業可透過 FIMMICK AI Platform，讓多個 AI 助手按同一套規則協作，共用品牌資料與企業知識。各項目的資料分開存放，員工按職責取得權限，工作統一由人員簽批。"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "平台針對企業 IT、合規與管理層的管治需要，將統一帳單、員工個別權限與 Token 配額管控，以及企業級 API 與 MCP 接駁收斂於同一底座。企業可先由單一模組試點起步，再按業務節奏擴展至全集團協同，讓 AI 記憶與工作流真正沉澱為企業自有資產。"
+                  "資訊科技、合規與管理團隊可在同一處查看統一帳單、管理每位員工的權限及用量上限，並接駁現有工具。您可先試用一項產品，再按業務需要擴展至全集團。累積的 AI 記憶與工作流程均由企業自行掌握。"
                 ]
               }
             ]
@@ -12533,7 +12533,7 @@
                           "進入審閱佇列。"
                         ]
                       },
-                      "每項工作等候您指定的人員處理，並套用角色權限與專案隔離。"
+                      "每項工作都由您指定的人員處理。員工按職責取得權限，各項目的資料亦分開存放。"
                     ]
                   },
                   {
@@ -12556,10 +12556,10 @@
                       {
                         "el": "strong",
                         "c": [
-                          "管理員管理帳單、Team Access、各員工的存取權限與紀錄，以及 Token 配額。"
+                          "管理員可處理帳單及 Team Access，查看每位員工的使用紀錄，並設定個別權限和用量上限。"
                         ]
                       },
-                      "亦可啟用 API 與 MCP，接駁您現有的工具，並保留審計紀錄。"
+                      "您亦可接駁現有工具，並翻查每項連接的紀錄。"
                     ]
                   }
                 ]
@@ -12596,25 +12596,25 @@
                   {
                     "el": "li",
                     "c": [
-                      "專案資料隔離、角色權限分級，以及統一簽批閘口"
+                      "各項目的資料分開存放，員工按職責取得權限，工作統一由人員簽批"
                     ]
                   },
                   {
                     "el": "li",
                     "c": [
-                      "模組化設定：GEO / AI SEO、內容、AI CRM、AI Ops 及其他官方產品可獨立使用，亦可在此平台上協同"
+                      "GEO / AI SEO、內容、AI CRM、AI Ops 及其他產品均可獨立使用，亦可在同一平台配合使用"
                     ]
                   },
                   {
                     "el": "li",
                     "c": [
-                      "以 Skill 與 MCP 接駁企業現有工具與數據源，並保留完整審計紀錄"
+                      "接駁您現有的工具與數據來源，並保留完整連接紀錄以供查核"
                     ]
                   },
                   {
                     "el": "li",
                     "c": [
-                      "企業級帳單、員工個別存取權限與紀錄、Token 配額、Team Access，以及 API 與 MCP 接駁準備"
+                      "集中處理企業帳單及 Team Access，查看各員工的權限與紀錄、設定用量上限，並按需要接駁現有工具"
                     ]
                   }
                 ]
@@ -12651,7 +12651,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "讓資訊科技、合規與管理層看清誰可做甚麼、何人已批准，以及 Token 用量如何分配"
+                      "讓資訊科技、合規與管理團隊清楚掌握每位員工的權限及用量配額，亦可查閱誰批准了哪項工作"
                     ]
                   },
                   {
@@ -12663,7 +12663,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "可由單項產品開始，其後如有需要，再在同一平台擴展至更多團隊。其他官方產品均可獨立購買；本平台並非使用其他產品的前提"
+                      "可先選用一項產品，再按需要讓更多團隊在同一平台協作。您也可單獨購買其他產品"
                     ]
                   }
                 ]
@@ -12706,7 +12706,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "存取權限、Token 配額，以及透過 API 或 MCP 接駁的內容，仍由管理員負責。"
+                      "由管理員決定誰可使用、每位員工的用量上限，以及接駁哪些現有工具。"
                     ]
                   }
                 ]
@@ -12726,7 +12726,7 @@
               {
                 "el": "p",
                 "c": [
-                  "如需討論應先把哪些研究、草稿或報告交給 AI agents，以及如何設定權限與 Token 配額，歡迎預約諮詢。"
+                  "如需討論哪些研究、草稿或報告適合先交給 AI 助手準備，以及如何為員工設定權限和用量上限，歡迎預約諮詢。"
                 ]
               },
               {
@@ -13242,7 +13242,7 @@
               {
                 "el": "p",
                 "c": [
-                  "An upstream go-to-market command layer for B2B growth, new-market entry, and Chinese companies going global — connecting positioning, content, media, and sales follow-up. AI prepares ICP research, messaging, outreach drafts and launch progress; your team reviews and decides every next step."
+                  "Coordinate positioning, content, media and sales follow-up as you grow your B2B business, enter a new market or expand overseas from China. AI prepares target-customer research, messaging, outreach drafts and launch updates. Your team reviews the work and decides each next step."
                 ]
               },
               {
@@ -13282,7 +13282,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Entering a new market or launching a B2B proposition typically stalls when market research, messaging, campaigns, and sales outreach operate in separate silos. AI GTM OS serves as your upstream command centre, combining ideal-customer-profile (ICP) research, competitor intelligence, and market-entry positioning with rapid drafting of proposals, sales collateral, and outreach sequences — all reviewed and approved by your team before release."
+                  "A B2B launch can stall when research, messaging, campaigns and sales outreach are planned separately. AI GTM OS brings customer and competitor research together to help you position your offer in a new market. It helps draft proposals, sales materials and outreach sequences for your team to review and approve before release."
                 ]
               },
               {
@@ -13389,7 +13389,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "Bring target-customer research, competitor notes and positioning into one command view."
+                          "Review target-customer research, competitor notes and positioning side by side."
                         ]
                       }
                     ]
@@ -13414,7 +13414,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "Use the command layer to line up GEO / AI SEO, AI Content Studio, AI Ad Copilot and AI CRM when you are ready to start, in the order you choose."
+                          "When you’re ready to launch, choose the order in which to bring in GEO / AI SEO, AI Content Studio, AI Ad Copilot and AI CRM."
                         ]
                       },
                       " Each product remains available on its own."
@@ -13473,7 +13473,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "An upstream command view that can connect GEO / AI SEO, AI Content Studio, AI Ad Copilot and AI CRM when you start a launch"
+                      "Coordinate GEO / AI SEO, AI Content Studio, AI Ad Copilot and AI CRM from one place when you launch"
                     ]
                   },
                   {
@@ -13542,7 +13542,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Best fit: a GTM strategy and launch command layer, after a short pilot if you wish, then a longer subscription. It sits upstream of AI CRM, not in place of it."
+                  "Plan your go-to-market strategy and coordinate your launch with a longer subscription, starting with a short pilot if you prefer. Use it ahead of AI CRM, which continues to handle customer relationships."
                 ]
               }
             ]
@@ -13682,7 +13682,7 @@
               {
                 "el": "p",
                 "c": [
-                  "專為拓展新市場、B2B 業務增長及中企出海打造的 GTM 上游指揮台，串聯定位研究、銷售物料與多渠道啟動閉環。AI 準備目標客群研究、話術、外展草稿與上市進度；每一步都由您的團隊審閱並決定。"
+                  "無論是拓展 B2B 業務、進軍新市場，還是協助中國企業開拓海外業務，您都可從定位研究、銷售物料到各渠道的推廣安排，一併規劃。AI 準備目標客群研究、推廣訊息、聯絡草稿及上市進度摘要，每一步都由您的團隊審閱並決定。"
                 ]
               },
               {
@@ -13722,7 +13722,7 @@
               {
                 "el": "p",
                 "c": [
-                  "企業推出新產品、進軍新市場或籌備出海時，最常見的瓶頸在於市場研究、定位話術、營銷內容與銷售觸達各自割裂，耗時數月仍難以形成轉化閉環。AI GTM OS 作為上游策略與啟動指揮台，整合目標客群（ICP）研究、競品情報與切入定位引擎，並協助起草商業提案、銷售物料與外展序列，交由您的團隊審閱定稿。"
+                  "推出新產品或開拓海外及其他新市場時，若研究、定位、推廣和銷售各自進行，即使準備數月也難以將查詢轉為生意。AI GTM OS 協助您參考目標客群與競爭對手的研究，釐定市場定位，再擬備商業提案、銷售物料及各階段的聯絡草稿，由您的團隊審閱定稿。"
                 ]
               },
               {
@@ -13829,7 +13829,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "將目標客群研究、競品筆記與定位，集中在同一個指揮視圖。"
+                          "在同一處查看目標客群研究、競爭對手資料及市場定位。"
                         ]
                       }
                     ]
@@ -13854,7 +13854,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "在您準備啟動時，可用此指揮層協調 GEO / AI SEO、AI Content Studio、AI Ad Copilot 與 AI CRM，次序由您決定。"
+                          "準備推出市場時，您可自行決定運用 GEO / AI SEO、AI Content Studio、AI Ad Copilot 與 AI CRM 的次序。"
                         ]
                       },
                       "各單品仍可獨立使用。"
@@ -13913,7 +13913,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "上游指揮視圖，可在啟動時串聯 GEO / AI SEO、AI Content Studio、AI Ad Copilot 與 AI CRM"
+                      "推出市場時，在同一處協調 GEO / AI SEO、AI Content Studio、AI Ad Copilot 與 AI CRM 的工作"
                     ]
                   },
                   {
@@ -13982,7 +13982,7 @@
               {
                 "el": "p",
                 "c": [
-                  "最適合作為 GTM 策略與啟動指揮層，可先作短期試點，再轉為較長期的訂閱。本產品位於 AI CRM 的上游，並不取代 AI CRM。"
+                  "適合需要規劃市場策略及統籌推出安排的團隊。您可先作短期試點，再選用較長期的訂閱。產品協助您做好前期規劃，後續客戶關係仍由 AI CRM 管理。"
                 ]
               }
             ]
@@ -14564,7 +14564,7 @@
               {
                 "el": "p",
                 "c": [
-                  "A standalone, simplified SME growth workspace bringing AI Website / AI eCommerce Site, GEO / AI SEO, and AI Content Studio / AI Content Calendar together, with lightweight onboarding."
+                  "Get started with a straightforward setup for your small or medium-sized business. One standalone workspace brings together AI Website / AI eCommerce Site, GEO / AI SEO, and AI Content Studio / AI Content Calendar."
                 ]
               },
               {
@@ -14862,7 +14862,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Prices, plan names and any promotional terms are quoted after a conversation. This page does not list fees or trial periods."
+                      "Talk to us about the right plan for your business. We’ll quote the fees and any promotional terms after that conversation, and clarify whether a trial is available."
                     ]
                   }
                 ]
@@ -15007,7 +15007,7 @@
               {
                 "el": "p",
                 "c": [
-                  "方案以清晰固定範圍交付，減少冗長客製磨合、實現輕量化導入。隨着企業業務壯大，可按需要另行升級至進階單品或 FIMMICK AI Platform。"
+                  "服務範圍一開始便已訂明，讓您省卻反覆商討訂製細節的時間，更快開始使用。隨着業務壯大，您可按需要另行升級至進階單品或 FIMMICK AI Platform。"
                 ]
               }
             ]
@@ -15259,7 +15259,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "價格、方案名稱及任何推廣條款，只會在諮詢後報價。本頁不列出費用或試用期。"
+                      "歡迎與我們商討合適的方案。我們會在諮詢後提供方案名稱、報價及適用的推廣條款，您亦可查詢有沒有試用安排。"
                     ]
                   }
                 ]
@@ -15757,7 +15757,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Orchestrate Brand-Side Creator & KOC Campaigns Without the Coordination Bottleneck"
+                  "Manage Creator and KOC Campaigns Without the Coordination Delays"
                 ]
               },
               {

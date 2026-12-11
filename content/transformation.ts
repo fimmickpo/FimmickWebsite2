@@ -87,7 +87,7 @@ export const workstreams: Workstream[] = [
     ],
     stages: [
       { title: { en: "Frame", zh: "定框架" }, copy: { en: "Translate ambition into a small set of measurable outcomes.", zh: "把抱負轉化為少量可衡量的成果。" }, details: { en: ["Outcome hierarchy", "Principles", "Scope boundaries"], zh: ["成果層級", "原則", "範圍界限"] } },
-      { title: { en: "Architect", zh: "定架構" }, copy: { en: "Connect priority workflows to shared data, platform and team capabilities.", zh: "把重點流程連繫到共用的資料、平台及團隊能力。" }, details: { en: ["Capability architecture", "Workflow portfolio", "Reusable foundations"], zh: ["能力架構", "流程組合", "可重用基礎"] } },
+      { title: { en: "Architect", zh: "規劃共用資源" }, copy: { en: "Connect priority workflows to shared data, platform and team capabilities.", zh: "把重點流程連繫到共用的資料、平台及團隊能力。" }, details: { en: ["The capabilities your team can share", "Workflow portfolio", "Reusable foundations"], zh: ["團隊可共用的能力", "流程組合", "可重用基礎"] } },
       { title: { en: "Sequence", zh: "排次序" }, copy: { en: "Balance early evidence with the groundwork needed for scale.", zh: "在早期成果與規模化所需的基礎工作之間取得平衡。" }, details: { en: ["Illustrative roadmap", "Dependencies", "Decision gates"], zh: ["示例路線圖", "依賴條件", "決策關卡"] } },
       { title: { en: "Govern", zh: "定管治" }, copy: { en: "Set investment ownership, value tracking and a review cadence.", zh: "訂立投資責任、價值追蹤及檢討周期。" }, details: { en: ["Steering model", "Value tracking", "Review cadence"], zh: ["督導模式", "價值追蹤", "檢討周期"] } },
     ],
@@ -96,7 +96,7 @@ export const workstreams: Workstream[] = [
       { title: { en: "Value thesis", zh: "價值論證" }, copy: { en: "A concise link between priorities, workflow change and how progress will be measured.", zh: "簡明說明業務重點、流程轉變及進度衡量方式之間的關係。" } },
       { title: { en: "Target operating model", zh: "目標營運模式" }, copy: { en: "Roles, decision rights and the relationship between people, AI tasks and systems.", zh: "角色、決策權，以及人員、AI 任務與系統之間的關係。" } },
       { title: { en: "Prioritised roadmap", zh: "優先路線圖" }, copy: { en: "Sequenced workflows with owners, dependencies and decision gates.", zh: "按次序排列的流程，附負責人、依賴條件及決策關卡。" } },
-      { title: { en: "Capability architecture", zh: "能力架構" }, copy: { en: "The reusable data, integration and review layers behind the portfolio.", zh: "支撐整個組合的可重用資料、串接及審閱層面。" } },
+      { title: { en: "The capabilities your team can share", zh: "團隊可共用的能力" }, copy: { en: "The reusable data, integration and review layers behind the portfolio.", zh: "支撐整個組合的可重用資料、串接及審閱層面。" } },
     ],
     scope: {
       en: "Usually follows a readiness assessment. Output is a plan and operating model; delivery is scoped separately.",
@@ -116,8 +116,8 @@ export const workstreams: Workstream[] = [
     },
     questionAccent: { en: "where must people decide?", zh: "哪些地方必須由人決定" },
     answer: {
-      en: "FIMMICK starts from the work itself: triggers, inputs, tasks, handoffs, standards and exceptions. We then define each AI task’s permitted actions and the human decisions around it, so the outcome always has an owner.",
-      zh: "FIMMICK 由工作本身出發：觸發點、輸入、任務、交接、標準及例外情況；再界定每項 AI 任務可採取的行動，以及周邊的人手決策，確保每個結果都有負責人。",
+      en: "We start by looking at how your team works today, from what starts a task and what information it needs to who takes over, what standards apply and how you handle exceptions. Together we agree what AI can do and who makes each decision, so someone is responsible for every outcome.",
+      zh: "我們先了解團隊平日如何工作：由甚麼事情開始、需要哪些資料、每一步由誰接手、要符合甚麼標準，以及遇到例外時如何處理。然後一起議定哪些工作可交給 AI、哪些決定由人作出，讓每個結果都有專人負責。",
     },
     buyerFit: {
       en: "Operations and functional leaders with a chosen workflow who need a design their team and IT can build and run.",
@@ -132,21 +132,21 @@ export const workstreams: Workstream[] = [
       zh: ["選定的流程及其負責人", "真實例子，包括較棘手的個案", "流程涉及的系統及資料", "質素標準及批核規則"],
     },
     lenses: [
-      { title: { en: "Task boundaries", zh: "任務界限" }, copy: { en: "Each AI task has a purpose, approved sources, permitted actions and a defined output.", zh: "每項 AI 任務都有目的、已確認來源、獲准行動及明確輸出。" } },
+      { title: { en: "Task boundaries", zh: "任務界限" }, copy: { en: "Each AI task has a purpose, approved sources, permitted actions and a defined output.", zh: "每項 AI 任務都列明要完成甚麼、可使用哪些已確認的資料、可以做甚麼，以及要交付甚麼。" } },
       { title: { en: "Minimum context", zh: "最少必要資料" }, copy: { en: "The least data each step needs — access is not widened by default.", zh: "每個步驟所需的最少資料，預設不會擴大存取權限。" } },
       { title: { en: "Human decisions", zh: "人手決策" }, copy: { en: "People at publication, sending, spend, sensitive data and exceptions.", zh: "發佈、發送、支出、敏感資料及例外情況均由專人決定。" } },
       { title: { en: "Quality criteria", zh: "質素準則" }, copy: { en: "How a good output is recognised, and what happens when one is not good enough.", zh: "如何判斷輸出合格，以及不合格時如何處理。" } },
     ],
     stages: [
-      { title: { en: "Map", zh: "描繪" }, copy: { en: "Document the current flow, hidden handoffs and failure modes.", zh: "記錄現行流程、隱藏的交接及常見出錯情況。" }, details: { en: ["Trigger map", "Decision inventory", "Exception analysis"], zh: ["觸發點地圖", "決策清單", "例外分析"] } },
-      { title: { en: "Design", zh: "設計" }, copy: { en: "Split the work into human, AI and system responsibilities.", zh: "把工作拆分為人員、AI 及系統的責任。" }, details: { en: ["Task contracts", "Input/output contract", "Approval design"], zh: ["任務規格", "輸入／輸出規格", "批核設計"] } },
+      { title: { en: "Map", zh: "描繪" }, copy: { en: "Trace how work moves between people, including informal steps and places where things can go wrong.", zh: "梳理工作如何在同事之間傳遞，包括私下協調的步驟及容易出錯的地方。" }, details: { en: ["Trigger map", "Decision inventory", "Exception analysis"], zh: ["觸發點地圖", "決策清單", "例外分析"] } },
+      { title: { en: "Design", zh: "設計" }, copy: { en: "Split the work into human, AI and system responsibilities.", zh: "把工作拆分為人員、AI 及系統的責任。" }, details: { en: ["Task contracts", "What each task needs and delivers", "Approval design"], zh: ["各項任務的要求", "各項任務需要的資料及應交付的成果", "批核設計"] } },
       { title: { en: "Test", zh: "測試" }, copy: { en: "Run realistic examples, including edge cases, against the quality criteria.", zh: "以真實例子（包括特殊情況）按質素準則測試。" }, details: { en: ["Scenario tests", "Quality rubric", "Exception routes"], zh: ["情境測試", "質素評分準則", "例外處理路線"] } },
       { title: { en: "Hand over", zh: "移交" }, copy: { en: "Document the operating playbook and train the owners.", zh: "整理營運手冊並培訓負責人。" }, details: { en: ["Operating playbook", "Owner training", "Improvement loop"], zh: ["營運手冊", "負責人培訓", "持續改善機制"] } },
     ],
     artifactLabel: { en: "Workflow blueprint (sample)", zh: "流程藍圖（示例）" },
     deliverables: [
-      { title: { en: "Workflow blueprint", zh: "流程藍圖" }, copy: { en: "The end-to-end flow across triggers, tasks, decisions, handoffs and exceptions.", zh: "涵蓋觸發點、任務、決策、交接及例外情況的端到端流程。" } },
-      { title: { en: "Input/output contract", zh: "輸入／輸出規格" }, copy: { en: "Required inputs, allowed actions and the expected output for each step.", zh: "每個步驟的必需輸入、獲准行動及預期輸出。" } },
+      { title: { en: "Workflow blueprint", zh: "流程藍圖" }, copy: { en: "See what starts the work, who handles each task and decision, and how your team handles handovers and exceptions.", zh: "了解工作如何開始、各項任務與決定由誰負責，以及團隊如何交接和處理例外情況。" } },
+      { title: { en: "What each task needs and delivers", zh: "各項任務需要的資料及應交付的成果" }, copy: { en: "Required inputs, allowed actions and the expected output for each step.", zh: "每個步驟的必需輸入、獲准行動及預期輸出。" } },
       { title: { en: "Human decision map", zh: "人手決策地圖" }, copy: { en: "Where people review, approve, intervene and recover.", zh: "專人在哪些環節審閱、批准、介入及補救。" } },
       { title: { en: "Quality and exception criteria", zh: "質素及例外準則" }, copy: { en: "How outputs are judged and what happens when they fail.", zh: "如何評估輸出，以及輸出不合格時的處理方法。" } },
     ],
@@ -190,7 +190,7 @@ export const workstreams: Workstream[] = [
       { title: { en: "Enablement", zh: "能力建立" }, copy: { en: "Practical training for leaders, operators and reviewers on their real work.", zh: "以實際工作為本，為管理層、操作人員及審閱人提供培訓。" } },
     ],
     stages: [
-      { title: { en: "Define", zh: "界定" }, copy: { en: "Set boundaries, risk tiers, review thresholds and owners.", zh: "訂立界限、風險級別、審閱門檻及負責人。" }, details: { en: ["Policy architecture", "Risk tiers", "Responsibility matrix"], zh: ["政策架構", "風險級別", "責任矩陣"] } },
+      { title: { en: "Define", zh: "界定" }, copy: { en: "Set boundaries, risk tiers, review thresholds and owners.", zh: "訂立界限、風險級別、審閱門檻及負責人。" }, details: { en: ["How your policies fit together", "Risk tiers", "Responsibility matrix"], zh: ["各項政策如何配合", "風險級別", "責任矩陣"] } },
       { title: { en: "Embed", zh: "嵌入" }, copy: { en: "Put approvals, records and exception routes into the workflow.", zh: "把批核、記錄及例外路線嵌入流程。" }, details: { en: ["Approval controls", "Review checklist", "Incident route"], zh: ["批核控制", "審閱清單", "事故處理路線"] } },
       { title: { en: "Enable", zh: "培訓" }, copy: { en: "Train each role through realistic scenarios.", zh: "以真實情境培訓每個角色。" }, details: { en: ["Role-based sessions", "Reviewer calibration", "Practice cases"], zh: ["按角色培訓", "審閱人標準校準", "練習個案"] } },
       { title: { en: "Measure adoption", zh: "衡量推行" }, copy: { en: "Track use, corrections and exceptions to improve rules and training.", zh: "追蹤使用情況、修改及例外，以改善規則及培訓。" }, details: { en: ["Adoption plan", "Review cadence", "Policy updates"], zh: ["推行計劃", "檢討周期", "政策更新"] } },
@@ -219,7 +219,7 @@ export const workstreams: Workstream[] = [
 export const programme: ProgrammeStep[] = [
   { id: "audit", number: "01", name: { en: "Audit & maturity assessment", zh: "審視與成熟度評估" }, decision: { en: "Where are we ready, and where not yet?", zh: "我們在哪些方面已準備好？哪些方面仍未？" }, inputs: { en: "Objectives, workflow inventory, systems map", zh: "目標、流程清單、系統地圖" }, deliverable: { en: "Readiness heatmap and constraint register", zh: "準備度熱圖及限制清單" }, humanRole: { en: "Leadership sets priorities and confirms findings", zh: "管理層訂立優先次序並確認評估結果" }, workstream: "ai-readiness-maturity" },
   { id: "identify", number: "02", name: { en: "Workflow identification", zh: "流程識別" }, decision: { en: "Which workflow should change first?", zh: "應先改變哪個流程？" }, inputs: { en: "Candidate workflows with volume and pain points", zh: "候選流程的工作量及痛點" }, deliverable: { en: "Opportunity portfolio and first-workflow thesis", zh: "機會組合及首個流程論證" }, humanRole: { en: "Function heads choose and own the first workflow", zh: "部門主管選定並負責首個流程" }, workstream: "strategy-roadmap" },
-  { id: "design", number: "03", name: { en: "Workflow & agent design", zh: "流程與智能體設計" }, decision: { en: "What does AI prepare, and where do people decide?", zh: "AI 準備甚麼？人在哪裏決定？" }, inputs: { en: "Real examples, rules, systems touched", zh: "真實例子、規則、涉及的系統" }, deliverable: { en: "Workflow blueprint and input/output contract", zh: "流程藍圖及輸入／輸出規格" }, humanRole: { en: "Workflow owner approves the design", zh: "流程負責人批准設計" }, workstream: "workflow-agent-design" },
+  { id: "design", number: "03", name: { en: "Workflow & agent design", zh: "流程與智能體設計" }, decision: { en: "What does AI prepare, and where do people decide?", zh: "AI 準備甚麼？人在哪裏決定？" }, inputs: { en: "Real examples, rules, systems touched", zh: "真實例子、規則、涉及的系統" }, deliverable: { en: "Workflow blueprint and input/output contract", zh: "流程藍圖及各項任務需要的資料及應交付的成果" }, humanRole: { en: "Workflow owner approves the design", zh: "流程負責人批准設計" }, workstream: "workflow-agent-design" },
   { id: "integrate", number: "04", name: { en: "Systems integration", zh: "系統串接" }, decision: { en: "Which connections are needed, and what may they do?", zh: "需要哪些串接？這些串接可以做甚麼？" }, inputs: { en: "Access to systems in scope, data rules", zh: "範圍內系統的存取權限、資料規則" }, deliverable: { en: "Tested connections or export routines", zh: "已測試的串接或匯出程序" }, humanRole: { en: "IT and data owners approve access", zh: "IT 及資料負責人批准存取" }, service: "data-hub" },
   { id: "enable", number: "05", name: { en: "Team enablement", zh: "團隊培訓" }, decision: { en: "Can the team run and review this confidently?", zh: "團隊能否有信心地運作及審閱？" }, inputs: { en: "Roles, the designed workflow, practice cases", zh: "角色、已設計的流程、練習個案" }, deliverable: { en: "Role-based training and operating playbook", zh: "按角色培訓及營運手冊" }, humanRole: { en: "Managers confirm readiness to go live", zh: "經理確認可以正式運作" }, service: "ai-training" },
   { id: "govern", number: "06", name: { en: "Governance & optimisation", zh: "管治與優化" }, decision: { en: "Is it working, and what should change?", zh: "成效如何？有甚麼需要改變？" }, inputs: { en: "Review records, corrections, exceptions", zh: "審閱紀錄、修改、例外" }, deliverable: { en: "Review cadence, adoption measures, rule updates", zh: "檢討周期、推行指標、規則更新" }, humanRole: { en: "Owners review evidence and decide changes", zh: "負責人檢視證據並決定改動" }, workstream: "governance-adoption" },

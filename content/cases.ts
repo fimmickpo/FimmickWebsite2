@@ -41,8 +41,8 @@ export const cases: CaseStudy[] = [
     publicationBasis: { en: "FIMMICK’s own operating experience, described by the company.", zh: "由 FIMMICK 描述的自身營運經驗。" },
     period: { en: "2024 onwards (company timeline)", zh: "2024 年起（公司發展時間線）" },
     context: {
-      en: "FIMMICK spent years running campaigns, content, CRM, social and reporting work for brands. From 2024 the company began turning its own recurring delivery work into configured AI workflows.",
-      zh: "FIMMICK 多年來為品牌處理宣傳、內容、CRM、社交及報告工作。由 2024 年起，公司開始把自身的經常性交付工作轉化為已配置的 AI 流程。",
+      en: "FIMMICK spent years running campaigns, content, CRM, social and reporting work for brands. In 2024, FIMMICK began building AI workflows for tasks its own teams handled regularly.",
+      zh: "FIMMICK 多年來為品牌處理宣傳、內容、CRM、社交及報告工作。由 2024 年起，FIMMICK 開始為內部團隊經常處理的工作建立 AI 流程。",
     },
     problem: {
       en: "Research, content preparation, reporting and follow-up were repeated by hand for every client, and quality depended on who happened to do the work.",
@@ -69,7 +69,7 @@ export const cases: CaseStudy[] = [
     workflowBefore: { en: ["Scattered reports checked by hand", "No shared definitions"], zh: ["人手翻查分散的報告", "沒有共同定義"] },
     workflowAfter: { en: ["Key signals unified in one view", "AI-prepared performance summaries", "Management review of budget and content shifts"], zh: ["主要訊號整合於同一視圖", "由 AI 準備成效摘要", "管理層審閱預算及內容調整"] },
     humanDecisions: { en: "The management team reviewed the reports and made final budget and campaign decisions.", zh: "管理團隊審閱報告，並作出最終預算及宣傳決定。" },
-    dataFoundation: { en: "POS, e-commerce platform, CRM records, media platform APIs, social metrics.", zh: "POS、網店平台、CRM 紀錄、媒體平台介面、社交數據。" },
+    dataFoundation: { en: "In-store sales, the online shop, CRM records, data from connected media platforms and social media metrics.", zh: "POS、網店平台、CRM 紀錄、媒體平台介面、社交數據。" },
     outcome: { en: "Key signals now sit in one view; AI prepares the performance summaries, and management reviews budget and content shifts from them.", zh: "主要訊號整合於同一視圖；成效摘要由 AI 準備，管理層據此審閱預算及內容調整。" },
     reusable: { en: "A retail performance reporting workflow.", zh: "零售成效報告流程。" },
   }),
@@ -133,7 +133,7 @@ export const cases: CaseStudy[] = [
     workflowBefore: { en: ["Channel reports viewed separately", "Unclear attribution"], zh: ["分開查看各渠道報告", "成效歸因不清"] },
     workflowAfter: { en: ["Connected touchpoint view", "Attribution and insight analysis", "Dashboards for leadership"], zh: ["連接各接觸點的視圖", "歸因及洞察分析", "供管理層使用的儀表板"] },
     humanDecisions: { en: "Marketing and management teams used the dashboards for strategic decisions.", zh: "市場及管理團隊以儀表板作策略決定。" },
-    dataFoundation: { en: "First-party customer data, boutique POS, e-commerce, media APIs, campaign tools.", zh: "第一方顧客資料、專門店 POS、網店、媒體介面、宣傳工具。" },
+    dataFoundation: { en: "The brand’s own customer data, boutique sales, online sales, data from connected media platforms and campaign tools.", zh: "第一方顧客資料、專門店 POS、網店、媒體介面、宣傳工具。" },
     outcome: { en: "Touchpoints sit in one connected view, attribution and insight analysis run on it, and leadership reads the results from dashboards.", zh: "各接觸點連接於同一視圖，歸因及洞察分析以此為基礎，管理層透過儀表板查看結果。" },
     reusable: { en: "Customer insight and attribution model.", zh: "顧客洞察及歸因模型。" },
   }),

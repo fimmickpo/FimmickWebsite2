@@ -455,7 +455,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Small and medium-sized teams can begin with ",
+                          "Small and medium-sized teams can start with ",
                           {
                             "el": "a",
                             "href": "/en/products/ai-sme-solution",
@@ -463,7 +463,7 @@
                               "AI SME Solution"
                             ]
                           },
-                          ", a standalone, simplified acquisition workspace designed for lightweight onboarding. They can add a single product later if they need it."
+                          ", a standalone workspace that makes it easy to start finding customers. Add another product later if you need it."
                         ]
                       },
                       {
@@ -505,7 +505,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Mid-sized and larger organisations can start with one high-value product, then extend into a closed loop, and — if they choose — use FIMMICK AI Platform as the enterprise foundation."
+                          "Mid-sized and larger organisations can start with one product for a priority task. As needs grow, you can combine products and choose FIMMICK AI Platform to manage them centrally."
                         ]
                       },
                       {
@@ -579,13 +579,13 @@
                   {
                     "el": "h2",
                     "c": [
-                      "Three high-value business loops"
+                      "Three ways to combine products"
                     ]
                   },
                   {
                     "el": "p",
                     "c": [
-                      "These are starting combinations, not fixed packages. Each official product can also be used on its own."
+                      "Choose the combination that fits your team, or use any product on its own."
                     ]
                   }
                 ]
@@ -611,7 +611,7 @@
                       {
                         "el": "h3",
                         "c": [
-                          "Acquisition and going-global loop"
+                          "Find customers at home and abroad"
                         ]
                       },
                       {
@@ -687,7 +687,7 @@
                       {
                         "el": "h3",
                         "c": [
-                          "Brand, reputation and content loop"
+                          "Plan content around your brand’s reputation"
                         ]
                       },
                       {
@@ -806,7 +806,7 @@
                           {
                             "el": "li",
                             "c": [
-                              "If you need unified permissions, billing, token allocation and API or MCP connections, extend to ",
+                              "If you need one place to manage access, billing and staff usage limits and connect your existing tools, consider ",
                               {
                                 "el": "a",
                                 "href": "/en/products/aip",
@@ -974,7 +974,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "A website built around your business, with GEO-ready structure and AI modules where they fit."
+                          "A website built around your business, with GEO-ready structure and AI features where they fit."
                         ]
                       }
                     ]
@@ -1279,7 +1279,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Keep every lead, renewal and task in one place, with AI Review — a built-in module of AI CRM — suggesting next steps for your team to approve."
+                          "Track leads, renewals and tasks together. Within AI CRM, AI Review suggests what to do next for your team to approve."
                         ]
                       }
                     ]
@@ -1401,7 +1401,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "The enterprise workspace for multiple AI agents, with unified billing, per-staff access and history, token allocation, Team Access, and API and MCP readiness. Your team signs off before work is published, sent or applied."
+                          "Manage multiple AI agents in one workspace with shared billing, individual access and activity history, staff usage limits and Team Access. The platform is ready to connect to your existing tools. Your team signs off before work is published, sent or applied."
                         ]
                       }
                     ]
@@ -1446,7 +1446,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "A go-to-market command layer for new markets, B2B growth and teams taking a business global."
+                          "Plan how to enter a new market, grow B2B sales or take your business abroad."
                         ]
                       }
                     ]
@@ -1507,7 +1507,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "A standalone, simplified acquisition workspace for small and medium-sized businesses, designed for lightweight onboarding."
+                          "An easy way for small and medium-sized businesses to start finding customers in one standalone workspace."
                         ]
                       }
                     ]
@@ -1601,7 +1601,7 @@
                   {
                     "el": "h2",
                     "c": [
-                      "Six official solutions"
+                      "Six ways to tackle your business priorities"
                     ]
                   }
                 ]
@@ -1919,7 +1919,7 @@
                 "faq": [
                   {
                     "q": "Which of the twelve products should we start with? Do we need the whole Platform?",
-                    "a": "Start with the job that most affects whether you win the customer. A call first narrows the scope; you do not need to take every product at once. Small and medium-sized teams can start with AI SME Solution. Mid-sized and larger organisations can start with one product. FIMMICK AI Platform is a standalone official product, not a prerequisite for using the others. AI GTM OS can be added in parallel when you are entering a new market or going global."
+                    "a": "Start with the job that most affects whether you win the customer. A call first narrows the scope; you do not need to take every product at once. Small and medium-sized teams can start with AI SME Solution. Mid-sized and larger organisations can start with one product. You can use FIMMICK AI Platform on its own, and choose any other product independently. AI GTM OS can be added in parallel when you are entering a new market or going global."
                   },
                   {
                     "q": "What does the GEO readiness scan actually measure?",
@@ -2469,7 +2469,7 @@
                               "AI SME Solution"
                             ]
                           },
-                          " 開始，這是獨立的單一精簡獲客工作區，以輕量化導入為方向。其後如有需要再加購單項產品。"
+                          " 開始，在一個獨立工作區直接開展獲客工作。日後有需要時，可再加購其他產品。"
                         ]
                       },
                       {
@@ -2511,7 +2511,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "中大型機構可由一項高價值產品開始，再延伸為閉環組合，並可按需要以 FIMMICK AI Platform 作為企業底座。"
+                          "中大型機構可先選一項產品，處理當前最重要的業務需要，之後加入其他合適產品，亦可選用 FIMMICK AI Platform 集中管理。"
                         ]
                       },
                       {
@@ -2585,13 +2585,13 @@
                   {
                     "el": "h2",
                     "c": [
-                      "三套高價值業務閉環"
+                      "三個產品組合"
                     ]
                   },
                   {
                     "el": "p",
                     "c": [
-                      "以下是起步組合，並不是固定套餐。每項官方產品亦可獨立使用。"
+                      "您可按團隊需要選擇合適的組合，亦可獨立使用任何一項產品。"
                     ]
                   }
                 ]
@@ -2617,7 +2617,7 @@
                       {
                         "el": "h3",
                         "c": [
-                          "獲客與出海閉環"
+                          "發展本地及海外客源"
                         ]
                       },
                       {
@@ -2693,7 +2693,7 @@
                       {
                         "el": "h3",
                         "c": [
-                          "品牌聲譽與內容閉環"
+                          "掌握品牌聲譽，策劃合適內容"
                         ]
                       },
                       {
@@ -2812,7 +2812,7 @@
                           {
                             "el": "li",
                             "c": [
-                              "若需要統一權限、帳單、Token 配額及 API 或 MCP 接駁，再延伸至 ",
+                              "若您需要集中管理權限、帳單和員工用量上限，並接駁現有工作系統，可考慮 ",
                               {
                                 "el": "a",
                                 "href": "/zh-hant/products/aip",
@@ -2980,7 +2980,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "為您的業務度身訂造的網站，內置 GEO 就緒結構，並在適當之處加入 AI 模組。"
+                          "為您的業務度身訂造的網站，內置 GEO 就緒結構，並在適當之處加入 AI 支援。"
                         ]
                       }
                     ]
@@ -3285,7 +3285,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "將每個銷售線索、續約及任務集中一處，由 AI Review（AI CRM 的內置模組）提出下一步建議，交您的團隊批准。"
+                          "集中跟進銷售線索、續約及任務。AI CRM 內置的 AI Review 會建議下一步，交由您的團隊批准。"
                         ]
                       },
                       {
@@ -3413,7 +3413,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "企業級多 Agent 工作入口，統一帳單、員工個別存取權限與紀錄、Token 配額、Team Access，以及 API 與 MCP 接駁準備。須經您的團隊簽批，才可發佈、寄出或套用。"
+                          "在同一工作區管理多個 AI 助理，統一帳單、查閱個別員工的使用紀錄，並管理權限和用量上限。平台支援 Team Access，亦已為接駁現有系統做好準備。須經您的團隊簽批，才可發佈、寄出或套用。"
                         ]
                       }
                     ]
@@ -3458,7 +3458,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "面向新市場、B2B 增長及企業出海的市場啟動指揮層。"
+                          "為您的團隊規劃市場推廣及銷售工作，進入新市場、B2B 業務或海外客源。"
                         ]
                       }
                     ]
@@ -3519,7 +3519,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "為中小企而設的獨立單一精簡獲客工作區，以輕量化導入為方向。"
+                          "讓中小企在一個獨立工作區直接開展獲客工作。"
                         ]
                       }
                     ]
@@ -3613,7 +3613,7 @@
                   {
                     "el": "h2",
                     "c": [
-                      "六個官方方案"
+                      "配合業務需要的六個方案"
                     ]
                   }
                 ]
@@ -3938,7 +3938,7 @@
                 "faq": [
                   {
                     "q": "十二項產品應由哪一項開始？是否必須採用整個 Platform？",
-                    "a": "建議先處理眼前最影響您贏得客戶的那一項工作。諮詢會先協助您釐清重點、收窄範圍，您毋須一次過採用所有產品。中小企團隊可以 AI SME Solution 開始。中大型機構可由單項產品開始。FIMMICK AI Platform 是獨立官方產品，並非使用其他產品的前提。若您正在進入新市場或出海，亦可平行加購 AI GTM OS。"
+                    "a": "建議先處理眼前最影響您贏得客戶的那一項工作。諮詢會先協助您釐清重點、收窄範圍，您毋須一次過採用所有產品。中小企團隊可以 AI SME Solution 開始。中大型機構可由單項產品開始。您可單獨選用 FIMMICK AI Platform，亦可獨立使用其他產品。若您正在進入新市場或出海，亦可平行加購 AI GTM OS。"
                   },
                   {
                     "q": "GEO 就緒度體檢實際量度甚麼？",

@@ -114,19 +114,19 @@ export const industries = {
 
 /** Work-system architecture. The four layer names are English on every locale, as in the credential. */
 export const architecture = {
-  title: { en: "Work-system architecture", zh: "工作系統架構" } as L,
+  title: { en: "How the work system operates", zh: "團隊的工作系統如何運作" } as L,
   lead: { en: "How the system is composed, rather than another tool catalogue.", zh: "說明系統如何組成，而不是再列工具目錄。" } as L,
   layers: [
     { name: "Data Foundation", body: { en: "Integrates first-party data, search and social signals, internal knowledge and market intelligence.", zh: "整合第一方資料、搜尋與社群訊號、內部知識與市場情報。" } },
     { name: "Agent Orchestration", body: { en: "Dedicated agents collaborate by role: detect, analyse, create, execute and report.", zh: "專屬 Agents 依角色協作：偵測、分析、創作、執行與回報。" } },
     { name: "Workflow & Governance", body: { en: "Connects to existing systems and sets up approval, permissions, records and human takeover.", zh: "連接現有系統，設定審批、權限、記錄與人工接管。" } },
-    { name: "Continuous Learning", body: { en: "Continuously adjusts prompts, rules, content and resource allocation based on real results. Customer production data is not used to train shared models.", zh: "以真實結果持續調整提示、規則、內容與資源配置。不用客戶生產資料訓練共用模型。" } },
+    { name: "Continuous Learning", body: { en: "Uses actual results to refine AI instructions, rules and content and to adjust how resources are used. Customer production data is not used to train shared models.", zh: "以真實結果持續調整提示、規則、內容與資源配置。不用客戶生產資料訓練共用模型。" } },
   ] as { name: string; body: L }[],
 };
 
 export const capabilities = {
   title: { en: "Capability view: growth, operations, customers and decisions", zh: "能力視角：增長、營運、客戶與決策" } as L,
-  lead: { en: "Capabilities can be grouped by work. External product names follow the twelve official products.", zh: "可按工作組成能力；對外產品名稱以官方 12 項為準。" } as L,
+  lead: { en: "Explore the twelve products by the work your team needs to do.", zh: "按團隊需要處理的工作，認識可供選擇的 12 項產品。" } as L,
   items: [
     { title: { en: "Intelligence and content", zh: "情報與內容" }, body: { en: "Market intelligence and competitor monitoring, as well as content and creative work; also includes work related to GEO / AI SEO visibility.", zh: "市場情報與競品監測，以及內容與創意工作；亦包括 GEO / AI SEO 可見度相關工作。" } },
     { title: { en: "Process and operations", zh: "流程與營運" }, body: { en: "Document and report preparation, cross-system task collaboration, and SOP, quality and exception handling.", zh: "文件與報告準備、跨系統任務協作，以及 SOP、品質與例外處理。" } },
@@ -164,7 +164,7 @@ export const realWork = {
   title: { en: "How governance operates in real work", zh: "治理如何在真實工作中運作" } as L,
   lead: { en: "Examples taken from operating limits already set out on the product pages.", zh: "以下以產品頁已說明的運作邊界為例。" } as L,
   items: [
-    { product: "GEO / AI SEO", slug: "geo", body: { en: "The GEO / AI SEO work package is checked by a person; the tool will not change the site on its own.", zh: "GEO / AI SEO 工作包由人核對，工具不自行改站。" } },
+    { product: "GEO / AI SEO", slug: "geo", body: { en: "The GEO / AI SEO work package is checked by a person; the tool will not change the site on its own.", zh: "GEO / AI SEO 工作包會先交由專人核對，工具不會自行更改您的網站。" } },
     { product: "AI Content Calendar", slug: "content-calendar", body: { en: "A post must be approved by a person before publication.", zh: "發佈前須人批准。" } },
     { product: "AI Ad Copilot", slug: "ad-copilot", body: { en: "An optimisation proposal is executed only after a person has confirmed it.", zh: "優化提案須經人員確認才會執行。" } },
     { product: "AI CRM", slug: "crm-ops", body: { en: "Approving a recommendation does not mean that it has already been executed on an external channel.", zh: "批准一項建議，並不代表該建議已在外部渠道執行。" } },
@@ -185,7 +185,7 @@ export const modes = {
     {
       title: { en: "Assisted implementation", zh: "協助導入" },
       sub: { en: "Build a usable process together", zh: "一起建立可用流程" },
-      body: { en: "Configure data, products and agreed integrations. Complete testing and team enablement.", zh: "配置資料、產品及約定整合。完成測試與團隊啟用。" },
+      body: { en: "We prepare your data, set up the products and connect the systems we agreed on. Complete testing and team enablement.", zh: "我們會整理您的資料、設定產品，並連接雙方議定的系統。完成測試與團隊啟用。" },
       fit: { en: "You need support to land the work.", zh: "需要落地支援。" },
     },
     {
@@ -204,7 +204,7 @@ export const gates = {
   lead: { en: "Start from one verifiable scope, rather than an immediate full transformation.", zh: "由一個可驗證的範圍開始，而不是即時全面轉型。" } as L,
   items: [
     { title: { en: "Diagnosis", zh: "診斷" }, body: { en: "Confirm one verifiable scope: one work item, one source, one review path. Five to ten samples as the starting point for discussion.", zh: "確認一項可驗證的範圍：1 項工作、1 個來源、1 條審閱路徑。5–10 件樣本為討論起點。" } },
-    { title: { en: "Build", zh: "建置" }, body: { en: "Configure data, products, templates and handover, and complete testing; only then enter the trial.", zh: "配置資料、產品、模板與交接，並完成測試，才進入試行。" } },
+    { title: { en: "Build", zh: "建置" }, body: { en: "Before the trial, we prepare your data, set up the products and templates, agree how your team will take over and complete testing.", zh: "試行前，我們會整理資料、設定產品和範本，議定團隊如何接手，並完成測試。" } },
     { title: { en: "Trial", zh: "試行" }, body: { en: "Complete real tasks in the specified scope, and record revisions and adoption.", zh: "在指定範圍完成真實任務，並記錄修改與採用。" } },
     { title: { en: "Go-live", zh: "上線" }, body: { en: "Move to the next step only after passing the gate; you may decide to expand, adjust or stop.", zh: "通過關卡後才進入下一步；可決定擴大、調整或停止。" } },
   ] as { title: L; body: L }[],
@@ -228,7 +228,7 @@ export const gap = {
   question: { en: "First judge whether what is missing is a function, a connection, operating resources — or whether no new tool is needed at all.", zh: "先判斷缺的是功能、連接、操作資源，還是根本不需要新增工具。" } as L,
   items: [
     { title: { en: "Keep first", zh: "先保留" }, when: { en: "Existing tools are already enough", zh: "現有工具已足夠" }, body: { en: "Organise ways of working, responsibilities and existing functions; there is no need to buy again just for AI.", zh: "整理操作方式、責任及現有功能，不必為了 AI 而重新買一次。" } },
-    { title: { en: "Configure first", zh: "先配置" }, when: { en: "There is a clear work gap", zh: "有一個明確工作缺口" }, body: { en: "Choose one suitable product or one workflow, and use a clear handover with the existing systems.", zh: "選一款合適產品或一條工作流，與現有系統採用清楚交接。" } },
+    { title: { en: "Set up your first workflow", zh: "設定首個工作流程" }, when: { en: "There is a clear work gap", zh: "有一個明確工作缺口" }, body: { en: "Choose one suitable product or one workflow, and use a clear handover with the existing systems.", zh: "選擇一款合適的產品或一個流程，議定工作如何在新舊系統之間交接。" } },
     { title: { en: "Then assess the platform", zh: "再評估平台" }, when: { en: "Cross-department and cross-system collaboration is needed", zh: "需要跨部門與系統協作" }, body: { en: "Confirm data, permissions, integration and management needs, then decide the platform scope.", zh: "確認資料、權限、整合與管理需要，再決定平台範圍。" } },
   ] as { title: L; when: L; body: L }[],
   or: { en: "or", zh: "或" } as L,
@@ -247,7 +247,7 @@ export const concerns = {
     { concern: { en: "Unsure whether it is worthwhile", zh: "不確定值不值得" }, arrangement: { en: "Validate with a shared baseline and scope", zh: "用共同基線與範圍驗證" }, detail: { en: "First look at one piece of work; do not pre-commit to a company-wide rollout.", zh: "先看一條工作，不預先綁定全公司擴展。" } },
   ] as { concern: L; arrangement: L; detail: L }[],
   notes: [
-    { en: "FIMMICK AI Platform can set permissions and a Token usage budget by employee.", zh: "FIMMICK AI Platform 可按員工設定權限與 Token 用量預算。" },
+    { en: "With FIMMICK AI Platform, you can set access permissions and AI usage limits for each employee.", zh: "您可透過 FIMMICK AI Platform 為每位員工設定使用權限及 AI 用量上限。" },
     { en: "A pilot measures the actual performance of one piece of work against a shared baseline; it does not pre-commit to a return-on-investment figure.", zh: "試點以共同基線量度一條工作的實際表現，不預先承諾投資回報數字。" },
   ] as L[],
 };
@@ -276,8 +276,8 @@ export const confirmations = {
     { title: { en: "Product, implementation and services written separately", zh: "產品／導入／服務分開寫" }, body: { en: "A formal quotation writes product, implementation and services separately.", zh: "正式報價會分開寫產品、導入與服務。" } },
     { title: { en: "Subject to a formal quotation", zh: "以正式報價為準" }, body: { en: "Functions, integration, usage, fees, timetable and controls are subject to the confirmed version and the formal quotation.", zh: "功能、整合、用量、費用、時程及控制，以已確認版本與正式報價為準。" } },
     { title: { en: "Not an on-the-spot quotation", zh: "不是即場報價" }, body: { en: "This website does not constitute a quotation and shows no amounts or package prices.", zh: "本網站不構成報價，亦不出現任何金額或方案價。" } },
-    { title: { en: "Product / platform", zh: "產品／平台" }, body: { en: "Functions, accounts, usage and product support. FIMMICK AI Platform can set employee permissions and a Token budget.", zh: "功能、帳戶、用量及產品支援。FIMMICK AI Platform 可設定員工權限與 Token 預算。" } },
-    { title: { en: "Implementation", zh: "導入" }, body: { en: "Configuration, data preparation, testing and agreed integration.", zh: "配置、資料整理、測試及約定整合。" } },
+    { title: { en: "Product / platform", zh: "產品／平台" }, body: { en: "Functions, accounts, usage and product support. With FIMMICK AI Platform, you can set each employee’s access permissions and AI usage limits.", zh: "功能、帳戶、用量及產品支援。您可透過 FIMMICK AI Platform 設定每位員工的使用權限及 AI 用量上限。" } },
+    { title: { en: "Implementation", zh: "導入" }, body: { en: "We set up the product, prepare your data, test it and connect the systems we agreed on.", zh: "我們會設定產品、整理資料、完成測試，並連接雙方議定的系統。" } },
     { title: { en: "Ongoing operations", zh: "持續營運" }, body: { en: "Delivery scope and service arrangements.", zh: "交付範圍與服務安排。" } },
   ] as { title: L; body: L }[],
   note: { en: "Other items, such as third-party fees or non-standard integration, are confirmed separately. A pilot measures actual performance against a shared baseline; it does not promise a return-on-investment figure.", zh: "其他項目（第三方費用或非標準整合）另行確認。試點以共同基線量度實際表現，不承諾投資回報數字。" } as L,
@@ -307,7 +307,7 @@ export const tracks = {
   lead: { en: "Choose the fast track or the dedicated track by client type. Each product can be bought on its own; they need not all be used at once, in one sequence.", zh: "按客戶類型選擇快軌或專軌。各單品可獨立購買，不必依單一順序一次用齊。" } as L,
   items: [
     { title: { en: "SME fast track", zh: "中小企快軌" }, body: { en: "Start quickly with AI SME Solution, then add customer-acquisition products as needed, for example GEO / AI SEO, AI Website / AI eCommerce Site, AI Content Studio and AI Content Calendar.", zh: "由 AI SME Solution 快速起步，再按需要擴充獲客單品，例如 GEO / AI SEO、AI Website / AI eCommerce Site、AI Content Studio 與 AI Content Calendar。" } },
-    { title: { en: "Mid-market and large-enterprise track", zh: "中大企專軌" }, body: { en: "Start with a single-point pilot, then form a cross-module closed loop, and move up to the FIMMICK AI Platform enterprise foundation. AI Ops belongs on this track, as the internal back office.", zh: "由單點試點開始，再組成跨模組閉環，升級至 FIMMICK AI Platform 企業底座。AI Ops 歸此專軌，作為內部後台。" } },
+    { title: { en: "Mid-market and large-enterprise track", zh: "中大企專軌" }, body: { en: "Pilot one task first. Then connect the steps across products so the outcome of one step informs the next, and expand to FIMMICK AI Platform for use across the business. AI Ops supports your internal back-office work on this track.", zh: "先選一項工作試行，再串連不同產品，讓上一步的結果指引下一步工作，逐步擴展至全公司使用 FIMMICK AI Platform。在這個階段，AI Ops 可支援您的內部行政工作。" } },
     { title: { en: "AI GTM OS: an on-demand branch", zh: "AI GTM OS：按需支線" }, body: { en: "For opening new markets, B2B and going overseas; it can run in parallel with both tracks, and is not a required next-level upgrade.", zh: "為開拓新市場、B2B 及中企出海的按需支線，可與兩條主軌並行，並非必須的下一級升級。" } },
   ] as { title: L; body: L }[],
   note: { en: "These are common ways to enter and expand, not required thresholds. You can also start directly from an individual product or from the Platform.", zh: "此為常見切入與擴展方式，並非必經門檻。亦可直接由單品或 Platform 起步。" } as L,
@@ -316,9 +316,9 @@ export const tracks = {
 /** Case-use policy (credential pp. 45, 60, 65, 66), written as rules. No client is named here. */
 export const casePolicy = {
   title: { en: "How we write about our work", zh: "我們如何陳述工作" } as L,
-  lead: { en: "Showcased configurations, proposals and formal deployments are stated separately. Only the type of work and the industry or market are written.", zh: "展示配置、提案與正式部署分開陳述；只寫工作類型與行業／市場。" } as L,
+  lead: { en: "Showcased configurations, proposals and formal deployments are stated separately. Only the type of work and the industry or market are written.", zh: "每個例子都會列明工作類型及行業或市場，並說明屬於示範、提案還是已正式投入使用的項目。" } as L,
   principles: [
-    { title: { en: "Keep showcases and deployments separate", zh: "展示與部署分開" }, body: { en: "Showcased configurations, proposals and formal deployments are not treated as the same thing.", zh: "已展示的配置、提案與正式部署，不混為一談。" } },
+    { title: { en: "Keep showcases and deployments separate", zh: "展示與部署分開" }, body: { en: "Showcased configurations, proposals and formal deployments are not treated as the same thing.", zh: "您可以辨別哪些做法已作示範、哪些仍屬提案，以及哪些已正式投入使用。" } },
     { title: { en: "Name a client only once cleared", zh: "客戶清關後才具名" }, body: { en: "A client is named only after they have cleared it. Every case on this website is anonymised.", zh: "客戶確認清關後才會具名。本網站的案例全部匿名。" } },
     { title: { en: "Write only the scope of work", zh: "只寫工作範圍" }, body: { en: "No scores, project duration or piece counts.", zh: "不上分數、工期或件數。" } },
     { title: { en: "If unnamed, use industry anonymity", zh: "無名則用行業匿名" }, body: { en: "Unnamed work is described by industry, and unverified KPIs are not included.", zh: "未具名者以行業匿名說明，亦不上未核實的 KPI。" } },
@@ -326,7 +326,7 @@ export const casePolicy = {
   stagesTitle: { en: "Demonstration, proposal and deployment are kept separate", zh: "示範、提案與正式部署要分開" } as L,
   stagesLead: { en: "Do not read a demonstration or a work reference as a full go-live or as reproducible performance.", zh: "不要把示範說明或作品參考，讀成已全面上線或可複製的成效。" } as L,
   stages: [
-    { label: { en: "Demonstration", zh: "示範" }, title: { en: "Shown configurations and demonstrations", zh: "已展示配置／示範" }, body: { en: "A demonstration is not reproducible performance, and is not a full go-live.", zh: "示範說明不是可複製的成效，也不是已全面上線。" } },
+    { label: { en: "Demonstration", zh: "示範" }, title: { en: "Shown configurations and demonstrations", zh: "已展示的設定及示範" }, body: { en: "A demonstration is not reproducible performance, and is not a full go-live.", zh: "示範說明不是可複製的成效，也不是已全面上線。" } },
     { label: { en: "Proposal", zh: "提案" }, title: { en: "A submitted proposal or blueprint", zh: "已提交的提案或藍圖" }, body: { en: "A submitted proposal or blueprint is not the same as formal deployment.", zh: "已提交的提案或藍圖，不等於正式部署。" } },
     { label: { en: "Deployment", zh: "部署" }, title: { en: "Formal deployment and ongoing operations", zh: "正式部署與持續營運" }, body: { en: "Creative work references are marked “Not all produced by AI.”", zh: "創意作品參考會註明「非全部由 AI 製作」。" } },
   ] as { label: L; title: L; body: L }[],

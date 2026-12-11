@@ -71,8 +71,8 @@ export const PRODUCT_SCREENS: Record<string, ScreenGroup[]> = {
           height: 1072,
           title: T("GEO readiness scan", "GEO 就緒度體檢"),
           caption: T(
-            `Enter a website address to start; no sign-up and no credit card. The 72 on this page is an illustration, not a result. ${GEO_LIMIT.en}`,
-            `輸入網址即可開始，毋須註冊，亦毋須信用卡。頁面上的 72 為示意插圖，並非掃描結果。${GEO_LIMIT["zh-hant"]}`,
+            `Enter a website address to start; no sign-up and no credit card. The sample score of 72 illustrates the scale and does not represent a scan result. ${GEO_LIMIT.en}`,
+            `輸入網址即可開始，毋須註冊，亦毋須信用卡。示範分數 72 只用作說明評分方式，並非掃描結果。${GEO_LIMIT["zh-hant"]}`,
           ),
           alt: T(
             "The scan page: a website address field with an unpressed scan button, and an illustration of a readiness score beside it.",
@@ -152,7 +152,7 @@ export const PRODUCT_SCREENS: Record<string, ScreenGroup[]> = {
           width: 1920,
           height: 1072,
           title: T("Work overview", "工作總覽"),
-          caption: T("Figures and company names are fictional sample data.", "畫面上的數字及公司名稱均為虛構示範資料。"),
+          caption: T("This example uses fictional figures and company names.", "此示範採用虛構的數字及公司名稱。"),
           alt: T("The AI CRM work overview with summary figures and a record list.", "AI CRM 工作總覽，包括數字卡及記錄列表。"),
         },
         {
@@ -187,7 +187,7 @@ export const PRODUCT_SCREENS: Record<string, ScreenGroup[]> = {
           width: 1920,
           height: 1072,
           title: T("Account overview", "帳戶總覽"),
-          caption: T("Accounts, spend and items that need attention in a sample workspace. All figures are sample data.", "示範空間的帳戶、花費及需要留意的項目。所有數字均為示範資料。"),
+          caption: T("See how to review accounts, spend and items needing attention. All figures in this example are sample data.", "示範空間的帳戶、花費及需要留意的項目。所有數字均為示範資料。"),
           alt: T("The overview of a sample workspace: summary cards, one item that needs attention and two sample accounts.", "示範空間總覽：摘要卡、一項需要留意的項目及兩個示範帳戶。"),
         },
         {

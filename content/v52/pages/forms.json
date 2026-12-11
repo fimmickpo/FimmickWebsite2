@@ -78,7 +78,7 @@
                     "el": "p",
                     "cls": "hint",
                     "c": [
-                      "The scan starts from the address you enter and also checks site-wide files such as robots.txt, llms.txt and your sitemap. It does not check every page of your site."
+                      "We start with the address you enter and check how AI tools can find and read your pages using files such as robots.txt, llms.txt and your sitemap. The scan does not cover every page."
                     ]
                   }
                 ]
@@ -130,7 +130,7 @@
                           {
                             "el": "b",
                             "c": [
-                              "Add an llms.txt file."
+                              "Introduce your site to AI tools with llms.txt."
                             ]
                           },
                           " Give AI tools a short, plain summary of your site and its key pages. Your web team reviews the file before it goes live."
@@ -142,10 +142,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "Let AI crawlers read your site."
+                              "Choose which pages AI tools can read."
                             ]
                           },
-                          " Your robots.txt may block some AI crawlers. A short patch lets them read the pages you choose."
+                          " Your robots.txt file may prevent some AI tools from reading your site. A small change can give them access to the pages you choose."
                         ]
                       },
                       {
@@ -154,10 +154,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "Add FAQ structured data."
+                              "Make your FAQs easier for AI tools to read."
                             ]
                           },
-                          " Mark up your common questions with FAQ JSON-LD, in a format AI tools can read. Your web team reviews it first."
+                          " FAQ JSON-LD puts your questions and answers in a format AI tools can read. Your web team reviews it first."
                         ]
                       }
                     ]
@@ -285,7 +285,7 @@
                       },
                       {
                         "q": "Does the scan cover my whole website?",
-                        "a": "Not every page. It starts from the address you enter and also checks site-wide files such as robots.txt, llms.txt and your sitemap."
+                        "a": "The scan covers the address you enter and checks how AI tools can find and read your pages using files such as robots.txt, llms.txt and your sitemap. It does not cover every page."
                       },
                       {
                         "q": "Does a higher score mean AI will recommend us?",
@@ -382,7 +382,7 @@
                     "el": "p",
                     "cls": "hint",
                     "c": [
-                      "體檢由您輸入的網址開始，並會檢查 robots.txt、llms.txt 及網站地圖等全站檔案，但不會逐一檢查網站每一頁。"
+                      "我們由您輸入的網址開始，透過 robots.txt、llms.txt 及網站地圖等檔案，檢查 AI 工具可如何找到及讀取網站內容。體檢不會逐頁檢查整個網站。"
                     ]
                   }
                 ]
@@ -431,7 +431,7 @@
                           {
                             "el": "b",
                             "c": [
-                              "新增 llms.txt 檔案。"
+                              "用 llms.txt 向 AI 工具介紹您的網站。"
                             ]
                           },
                           " 為 AI 工具提供網站及主要頁面的簡明摘要，由您的網站團隊審閱後才上載。"
@@ -443,10 +443,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "讓 AI 爬蟲讀取您的網站。"
+                              "選擇哪些頁面可供 AI 工具讀取。"
                             ]
                           },
-                          " 您的 robots.txt 或會阻擋部分 AI 爬蟲，一份簡短的修補檔可讓它們讀取您選定的頁面。"
+                          " 您的 robots.txt 檔案可能限制部分 AI 工具讀取網站。只需稍作修改，即可開放您選定的頁面。"
                         ]
                       },
                       {
@@ -455,10 +455,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "加入 FAQ 結構化資料。"
+                              "讓 AI 工具更容易讀取常見問題。"
                             ]
                           },
-                          " 以 FAQ JSON-LD 標示常見問題，採用 AI 工具可讀取的格式，並先由您的網站團隊審閱。"
+                          " FAQ JSON-LD 可將問題及答案整理成 AI 工具可讀取的格式，先交由您的網站團隊審閱。"
                         ]
                       }
                     ]
@@ -586,7 +586,7 @@
                       },
                       {
                         "q": "體檢是否涵蓋整個網站？",
-                        "a": "不會逐一檢查每一頁。體檢由您輸入的網址開始，並會檢查 robots.txt、llms.txt 及網站地圖等全站檔案。"
+                        "a": "體檢不會逐頁檢查整個網站。我們由您輸入的網址開始，透過 robots.txt、llms.txt 及網站地圖等檔案，檢查 AI 工具可如何找到及讀取網站內容。"
                       },
                       {
                         "q": "分數愈高，是否代表 AI 會推薦我們？",

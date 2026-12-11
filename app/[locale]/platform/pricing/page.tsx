@@ -22,7 +22,7 @@ const copy = {
 
 const faqs = [
   { q: { en: "Why are there no prices on this page?", zh: "為何此頁沒有列出價格？" }, a: { en: "Two workflows with the same name can differ widely in volume, sources and review needs. A number without that context would mislead, so we quote per scope.", zh: "兩個名稱相同的流程，在數量、來源及審閱需要上可以相差很大；缺乏這些背景的數字會造成誤導，因此我們按範圍報價。" } },
-  { q: { en: "What happened to the plans published here before?", zh: "以前在此公布的方案怎樣了？" }, a: { en: "The plans previously published on this page have been withdrawn and no longer apply. Existing agreements continue on their own terms.", zh: "以前在此頁公布的方案已經撤回，不再適用；現有協議按其條款繼續有效。" } },
+  { q: { en: "Do the previous pricing plans still apply?", zh: "以往的收費方案仍然適用嗎？" }, a: { en: "We have withdrawn the previous pricing plans. Existing agreements continue on their own terms.", zh: "以往的收費方案已撤回，現有協議則按原有條款繼續有效。" } },
   { q: { en: "Can we start small?", zh: "可以由小規模開始嗎？" }, a: { en: "Yes. Most engagements start with one workflow and a defined review period before anything is extended.", zh: "可以。大部分合作都由一個流程及一段既定的檢討期開始，之後才考慮擴展。" } },
   { q: { en: "Are third-party costs included?", zh: "是否包括第三方費用？" }, a: { en: "Licences, media spend and messaging fees are listed separately in the proposal so you can see them clearly.", zh: "授權費、媒體費用及訊息費用會在建議書中分開列出，讓您看得清楚。" } },
 ];
@@ -44,7 +44,7 @@ export default async function PricingPage({ params }: LocaleParams) {
         eyebrow={en ? "Platform" : zh("平台", locale)}
         title={en ? "Price the workflow, not just the software." : zh("按流程定價，而不只是按軟件定價。", locale)} accent={en ? "not just the software." : zh("而不只是按軟件定價", locale)}
         lead={t(copy.lead, locale)}
-        notice={en ? "Price plans previously published on this page have been withdrawn and no longer apply." : zh("以前在此頁公布的價格方案已經撤回，不再適用。", locale)}
+        notice={en ? "We have withdrawn the previous pricing plans." : zh("以往的收費方案已撤回，不再適用。", locale)}
         actions={
           <>
             <LinkButton to={href(locale, paths.contact({ intent: "configuration" }))} variant="accent">{t(ui.discussScope, locale)}</LinkButton>

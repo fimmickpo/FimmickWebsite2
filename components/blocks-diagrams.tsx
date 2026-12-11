@@ -70,7 +70,7 @@ export function BeforeAfterBlock({ locale }: { locale: Locale }) {
     <BeforeAfter
       before={before}
       after={after}
-      labels={en ? { before: "Before: manual handoffs", after: "After: reviewed workflow", group: "Compare workflows", note: "Process comparison only. No time or cost savings are claimed; results depend on your workflow and are measured after a first deployment." } : { before: zh("之前：人手交接", locale), after: zh("之後：經審閱的流程", locale), group: zh("比較流程", locale), note: zh("此為流程比較，並不聲稱節省任何時間或成本；實際成效視乎您的流程，並於首次部署後量度。", locale) }}
+      labels={en ? { before: "Before: passing work on by hand", after: "After: reviewed workflow", group: "Compare workflows", note: "Process comparison only. No time or cost savings are claimed; results depend on your workflow and are measured after a first deployment." } : { before: zh("之前：由人手把工作交給下一位同事", locale), after: zh("之後：經審閱的流程", locale), group: zh("比較流程", locale), note: zh("此為流程比較，並不聲稱節省任何時間或成本；實際成效視乎您的流程，並於首次部署後量度。", locale) }}
     />
   );
 }

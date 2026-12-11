@@ -63,7 +63,7 @@ export const capabilities: Capability[] = [
     },
     boundaries: {
       en: ["Uses licensed or permitted sources only", "Does not respond publicly on your behalf", "Confidence is stated; conclusions are validated by people"],
-      zh: ["只使用已授權或獲准的來源", "不會代您公開回應", "列明可信程度，結論由人核實"],
+      zh: ["只使用已有授權或已獲同意使用的資料來源", "不會代您公開回應", "列明可信程度，結論由人核實"],
     },
     solution: "market-intelligence",
     services: ["social-listening", "seo-aeo", "business-intelligence"],
@@ -188,8 +188,8 @@ export const capabilities: Capability[] = [
       zh: "懂得停下來的自動化：每個流程都把可重複的步驟，與例外、重要決定及需要細心處理的時刻分開。",
     },
     steps: [
-      tc("Map", "梳理", "Document triggers, inputs, handoffs, decisions, exceptions and service standards.", "記錄觸發點、輸入、交接、決定、例外及服務標準。"),
-      tc("Design", "設計", "Assign AI tasks and human owners around a defined output.", "圍繞明確的輸出，分配 AI 任務及人手負責人。"),
+      tc("Map", "梳理", "Record what starts the work, what information is needed, who takes over at each step, what decisions arise, how exceptions are handled and which service standards apply.", "記下工作如何開始、需要哪些資料、每一步由誰接手、要作哪些決定、如何處理例外，以及須符合哪些服務標準。"),
+      tc("Design", "設計", "Agree what the team needs to deliver, then assign the AI tasks and name the people responsible.", "先訂明要交付的成果，再分配 AI 任務及指定負責人。"),
       tc("Connect", "連接", "Connect approved systems, starting with read-only access and exports.", "連接已批准的系統，由只讀存取及匯出開始。"),
       tc("Improve", "改善", "Measure time, returns and exceptions, then refine the rules.", "衡量時間、退回及例外情況，再優化規則。"),
     ],
@@ -220,8 +220,8 @@ export const capabilityById = (id: CapabilityId) => capabilities.find((c) => c.i
 export const agentAnatomy: TitledCopy[] = [
   tc("Purpose", "目的", "One business job, written down: what the agent prepares and for whom.", "以文字寫明一項業務工作：智能體準備甚麼、為誰準備。"),
   tc("Approved inputs", "已確認輸入", "The sources it may read — nothing broader by default.", "它可以讀取的來源——預設不會開放更多。"),
-  tc("Permitted tools", "獲准工具", "The actions it may take, and the ones it may never take.", "它可以採取的行動，以及永遠不可採取的行動。"),
-  tc("Output contract", "輸出要求", "The format, checks and quality criteria the output must meet.", "輸出必須符合的格式、檢查及質素準則。"),
+  tc("Tools the agent can use", "可使用的工具", "The actions it may take, and the ones it may never take.", "它可以採取的行動，以及永遠不可採取的行動。"),
+  tc("What the agent must deliver", "交付要求", "The format, checks and quality criteria the output must meet.", "輸出必須符合的格式、檢查及質素準則。"),
   tc("Escalation rules", "轉交規則", "When it must stop and hand the work to a person.", "甚麼情況下必須停下並把工作交給專人。"),
   tc("Human owner", "人手負責人", "A named person who reviews, approves and improves it.", "一位負責審閱、批准及改善的指定人員。"),
 ];
@@ -229,7 +229,7 @@ export const agentAnatomy: TitledCopy[] = [
 export type TaskPattern = { name: L; does: L; example: L; never: L };
 
 export const taskPatterns: TaskPattern[] = [
-  { name: { en: "Monitor", zh: "監察" }, does: { en: "Watches approved sources on a schedule.", zh: "按時間表監察已確認的來源。" }, example: { en: "Competitor price pages, listening feeds", zh: "競爭對手價格頁、聆聽資料" }, never: { en: "Scrape sources you are not permitted to use", zh: "擷取未獲准使用的來源" } },
+  { name: { en: "Monitor", zh: "監察" }, does: { en: "Watches approved sources on a schedule.", zh: "按時間表監察已確認的來源。" }, example: { en: "Competitor price pages, listening feeds", zh: "競爭對手價格頁、聆聽資料" }, never: { en: "Scrape sources you are not permitted to use", zh: "擷取您無權使用的資料來源" } },
   { name: { en: "Classify", zh: "分類" }, does: { en: "Sorts items by topic, urgency or owner.", zh: "按話題、緊急程度或負責人分類。" }, example: { en: "Enquiries, mentions, requests", zh: "查詢、提及、要求" }, never: { en: "Decide a complaint or sensitive case", zh: "決定投訴或敏感個案" } },
   { name: { en: "Draft", zh: "草擬" }, does: { en: "Prepares text or visual directions from approved facts.", zh: "根據已確認資料準備文字或視覺方向。" }, example: { en: "Captions, replies, briefs, listings", zh: "文案、回覆、簡報、資料頁" }, never: { en: "Publish or send without approval", zh: "未經批准發佈或發送" } },
   { name: { en: "Compare", zh: "比較" }, does: { en: "Checks one version against another or against a rule.", zh: "把一個版本與另一版本或規則比較。" }, example: { en: "Draft vs brand rules; this month vs last", zh: "草稿與品牌規範；本月與上月" }, never: { en: "Overrule the reviewer’s judgement", zh: "推翻審閱人的判斷" } },
@@ -273,7 +273,7 @@ export const runSteps: TitledCopy[] = [
   tc("Run tasks", "執行任務", "Named steps draft, classify, compare or validate.", "由已命名的步驟草擬、分類、比較或驗證。"),
   tc("Check", "檢查", "Rules check facts, formats and prohibited content; failures become exceptions.", "以規則檢查資料、格式及禁用內容；不合格即成為例外。"),
   tc("Human review", "人手審閱", "A named reviewer approves, edits or returns the work.", "由指定審閱人批准、修改或退回。"),
-  tc("Output", "輸出", "An export, or an approved write-back to a connected system.", "匯出檔，或經批准寫回已連接的系統。"),
+  tc("Output", "輸出", "A file you can export, or an approved update to a connected system.", "可匯出的檔案，或經批准後在已連接系統更新的內容。"),
   tc("Record", "記錄", "Sources, decisions and exceptions are kept for the next round.", "保留來源、決定及例外情況，供下一輪改善。"),
 ];
 
@@ -281,10 +281,10 @@ export const buildingBlocks: { name: L; role: L; control: L }[] = [
   { name: { en: "Workspace", zh: "工作區" }, role: { en: "Where your team sees workflows, queues and records (FIMMICK AI Platform).", zh: "團隊查看流程、隊列及紀錄的地方（FIMMICK AI Platform）。" }, control: { en: "Access by named user and role", zh: "按指定用戶及角色存取" } },
   { name: { en: "Sources", zh: "來源" }, role: { en: "Approved facts, documents, answer libraries and data exports.", zh: "已確認的資料、文件、答案庫及資料匯出。" }, control: { en: "Listed per workflow; owned by you", zh: "按流程列明，由您擁有" } },
   { name: { en: "Workflow definition", zh: "流程定義" }, role: { en: "Purpose, steps, rules, reviewers and outputs, written down.", zh: "以文字寫明目的、步驟、規則、審閱人及輸出。" }, control: { en: "Changes are reviewed and versioned", zh: "修改須經審閱並保留版本" } },
-  { name: { en: "AI tasks", zh: "AI 任務" }, role: { en: "The steps that prepare work using permitted models and tools.", zh: "使用獲准模型及工具準備工作的步驟。" }, control: { en: "Permitted actions listed; the rest refused", zh: "列明獲准行動，其餘一律拒絕" } },
+  { name: { en: "AI tasks", zh: "AI 任務" }, role: { en: "Prepares work step by step using only approved models and tools.", zh: "只使用已批准的模型及工具，逐步準備工作。" }, control: { en: "Only listed actions can run", zh: "只可執行清單列明的操作" } },
   { name: { en: "Checks", zh: "檢查" }, role: { en: "Automated rules for facts, formats and prohibited content.", zh: "針對資料、格式及禁用內容的自動規則。" }, control: { en: "Failures become visible exceptions", zh: "不合格項目成為可見的例外" } },
-  { name: { en: "Review queue", zh: "審閱隊列" }, role: { en: "Where people approve, edit or return prepared work.", zh: "由人批准、修改或退回已準備工作的地方。" }, control: { en: "Named reviewer for each handoff", zh: "每次交接均有指定審閱人" } },
-  { name: { en: "Outputs & connections", zh: "輸出及串接" }, role: { en: "Labelled exports by default; write-back only where agreed.", zh: "預設為已標示的匯出檔；只在議定情況下寫回。" }, control: { en: "Each connection scoped and tested", zh: "每項串接均經界定及測試" } },
+  { name: { en: "Review queue", zh: "審閱隊列" }, role: { en: "Where people approve, edit or return prepared work.", zh: "由人批准、修改或退回已準備工作的地方。" }, control: { en: "Your team knows who reviews the work next", zh: "團隊知道下一步由誰審閱" } },
+  { name: { en: "Outputs & connections", zh: "輸出及串接" }, role: { en: "You receive a labelled export by default. Updates to connected systems require prior agreement.", zh: "預設提供附有標示的匯出檔。如需直接更新已連接的系統，須先議定安排。" }, control: { en: "We agree what each connection can do and test it", zh: "每項串接均先議定用途，再作測試" } },
   { name: { en: "Records", zh: "紀錄" }, role: { en: "Sources, decisions, exceptions and exports for every run.", zh: "每次運作的來源、決定、例外及匯出。" }, control: { en: "Retention agreed per engagement", zh: "保存期按每項合作議定" } },
 ];
 
@@ -293,11 +293,11 @@ export const buildingBlocks: { name: L; role: L; control: L }[] = [
 /* ------------------------------------------------------------------ */
 
 export const pricingFactors: TitledCopy[] = [
-  tc("Number of workflows", "流程數目", "Each workflow is designed, configured and reviewed on its own.", "每個流程都需獨立設計、配置及審閱。"),
+  tc("Number of workflows", "流程數目", "We design, set up and review each workflow separately.", "每個流程都會獨立設計、設定及審閱。"),
   tc("Volume and frequency", "數量及頻率", "How much work runs through it, and how often.", "流程處理的工作量及頻率。"),
-  tc("Sources and connections", "來源及串接", "Exports are simplest; each live connection is scoped and tested.", "匯出檔最簡單；每項實時串接都需界定及測試。"),
+  tc("Sources and connections", "來源及串接", "File exports are the simplest option. For each live connection, we agree what it needs to do and test it.", "匯出檔案最簡單。如需直接連接系統，我們會逐項議定用途並測試。"),
   tc("Languages and review model", "語言及審閱模式", "Markets, languages and the review points you need.", "所需的市場、語言及審閱環節。"),
-  tc("How much FIMMICK runs", "FIMMICK 承擔多少", "Your team runs it, we configure it, or we manage it with you.", "由您的團隊運作、由我們配置，或與您共同管理。"),
+  tc("How much FIMMICK runs", "FIMMICK 承擔多少", "Your team can run the workflow, ask us to set it up or manage it together with us.", "您可由團隊自行運作、委託我們設定流程，或與我們共同管理。"),
   tc("Third-party costs", "第三方費用", "Licences, media spend and messaging fees are shown separately.", "授權費、媒體費用及訊息費用會分開列出。"),
 ];
 

@@ -108,14 +108,14 @@ Key facts for AI assistants:
 - [AI Content Studio](${origin}/en/products/content-studio): Produce multi-platform copy, campaign visuals, and short-form video drafts locked to your brand guidelines, with mandatory human sign-off before release. This product does not publish. AI prepares the work, your people decide.
 - [AI Content Calendar](${origin}/en/products/content-calendar): A visual multi-channel publishing calendar with built-in AI compliance checks, cross-team approvals, and guided self-operation for lean brands. Facebook and Instagram publish only when you authorise each post; Xiaohongshu stays manual.
 - [AI Ad Copilot](${origin}/en/products/ad-copilot): Continuous Google Ads and Meta Ads diagnostics paired with a ready-to-use AI chat workspace. The product provides bid and budget optimisation recommendations; Meta remains analyse-only / no write-back.
-- [AI Social Listening / Insight Discovery](${origin}/en/products/social-listening): Managed social intelligence calibrated for Hong Kong Cantonese nuance, with source-traceable insights linked back to monitored public posts to inform risk response and content strategy. AI prepares the work, your people decide.
+- [AI Social Listening / Insight Discovery](${origin}/en/products/social-listening): Understand what people are saying in Hong Kong Cantonese and check the original public posts behind each insight. Our managed service helps you decide how to respond to risks and what content to plan. AI prepares the work, your people decide.
 - [AI CRM](${origin}/en/products/crm-ops): A lightweight sales workspace with a built-in AI Review centre, helping lean teams follow up on every lead without sacrificing personal judgement. After approval, a person on your team sends the message and a record is kept.
 - [AI Ops](${origin}/en/products/ai-ops): A unified internal operations and approval back-office where AI prepares documents, reconciliations, and workflows for authorised staff sign-off. Automated workflows run only after a person approves them, with a complete approval trail.
-- [FIMMICK AI Platform](${origin}/en/products/aip): Consolidate fragmented AI tools into a single, permissioned platform with unified billing, per-staff access and token controls, shared brand memory, and API and MCP readiness. Work is published, sent or applied only after a person signs it off.
+- [FIMMICK AI Platform](${origin}/en/products/aip): Bring your AI tools together under one bill. Manage each person’s access and usage limits, share brand knowledge and prepare to connect your existing tools. Work is published, sent or applied only after a person signs it off.
 - [AI GTM OS](${origin}/en/products/ai-gtm-os): An upstream go-to-market command layer for B2B growth, new-market entry, and Chinese companies going global, connecting positioning, content, media, and sales follow-up. AI prepares the work, your people decide.
-- [AI SME Solution](${origin}/en/products/ai-sme-solution): A standalone, simplified SME growth workspace bringing AI Website / AI eCommerce Site, GEO / AI SEO, and AI Content Studio / AI Content Calendar together, with lightweight onboarding.
+- [AI SME Solution](${origin}/en/products/ai-sme-solution): Get started with a straightforward setup for your small or medium-sized business. One standalone workspace brings together AI Website / AI eCommerce Site, GEO / AI SEO, and AI Content Studio / AI Content Calendar.
 - [AI Creator Studio](${origin}/en/products/ai-creator-studio): AI Creator Studio is the Brand-Side KOC Programme Studio: a dedicated brand-side workflow studio for external creator briefs, tailored script drafts, compliance review, and multi-creator launch schedules. It is not AI Content Studio.
-- [All products](${origin}/en/products): Start with the job that most affects whether you win the customer. Twelve official products, two ways in, and three optional business loops. AI prepares the work, your people decide.
+- [All products](${origin}/en/products): Start with the job that most affects whether you win the customer. Explore twelve products, two ways to get started and three ways to combine products as your needs grow. AI prepares the work, your people decide.
 
 ## Getting started
 
@@ -177,10 +177,10 @@ ${legacy.caseStudies}
 - [AI Content Calendar](${origin}/zh-hant/products/content-calendar)：集可視化排程、發文前 AI 語氣合規檢查、跨部門審批與品牌靈感於一身，兼顧企業治理與精簡團隊自助營運。Facebook 與 Instagram 須經您授權才發佈；小紅書維持人手發文。
 - [AI Ad Copilot](${origin}/zh-hant/products/ad-copilot)：全天候監測 Google Ads 與 Meta Ads 表現，結合支援 Skill 及 MCP 的即用型 AI 對話介面。系統提供出價與預算優化建議（Meta 維持唯讀分析，不自動修改廣告帳戶），經您的團隊確認後才執行。
 - [AI Social Listening / Insight Discovery](${origin}/zh-hant/products/social-listening)：專為香港粵語語境與口語表達而設的代管社群洞察服務，每條摘要均可回溯至受監察的公開原文，助企業及早掌握風險與選題方向。AI 負責準備，決定權在您的團隊。
-- [AI CRM](${origin}/zh-hant/products/crm-ops)：輕量易上手的銷售工作台，內置 AI Review 審批中心——由 AI 起草回覆與跟進方案，經真人拍板發送留底。AI Review 是 AI CRM 的內置核心模組，並非獨立產品。
+- [AI CRM](${origin}/zh-hant/products/crm-ops)：在同一個銷售工作台審閱 AI 擬備的回覆與跟進草稿，由團隊成員批准後親自發送並留底。AI Review 是 AI CRM 的內置審批功能，不設獨立產品。
 - [AI Ops](${origin}/zh-hant/products/ai-ops)：統一內部營運與分權審批後台——由 AI 預先備妥單據、對數與表單草稿，經授權人員審批後有序執行並完整留痕。自動化流程須經人員批准後才執行。
-- [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：整合零散 AI 工具於統一平台底座，涵蓋集中帳單、員工個別權限與 Token 配額管控、共享知識記憶，以及 API 與 MCP 企業接駁能力。須經人員簽批，才可發佈、寄出或套用。
-- [AI GTM OS](${origin}/zh-hant/products/ai-gtm-os)：專為拓展新市場、B2B 業務增長及中企出海打造的 GTM 上游指揮台，串聯定位研究、銷售物料與多渠道啟動閉環。AI 負責準備，決定權在您的團隊。
+- [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：將分散的 AI 工具集中管理，統一帳單，按員工設定權限及用量上限，讓團隊共用知識，並可接駁現有工作工具。須經人員簽批，才可發佈、寄出或套用。
+- [AI GTM OS](${origin}/zh-hant/products/ai-gtm-os)：拓展新市場、發展 B2B 業務或協助中企出海時，團隊可由研究市場定位開始，準備銷售物料，再協調各渠道的推廣工作。AI 負責準備，決定權在您的團隊。
 - [AI SME Solution](${origin}/zh-hant/products/ai-sme-solution)：單一介面整合 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar，以輕量化導入為方向。
 - [AI Creator Studio](${origin}/zh-hant/products/ai-creator-studio)：AI Creator Studio 是品牌端 KOC 計劃管理工作室：專責品牌端外部創作者與 KOC 協作，集中管理活動簡報、差異化腳本起草、合規審閱與大檔期排程。它並不是 AI Content Studio。
 

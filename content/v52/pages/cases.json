@@ -29,7 +29,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "We ran our GEO (Generative Engine Optimisation) scan as a baseline, then delivered a fixed-scope GEO + SEO programme: technical fixes to the site, structured data (schema) across the product catalogue, answer-ready content for common buyer questions, and a review of the site in Google Search Console. We then re-scanned the site to check the fixes."
+              "text": "We ran our GEO (Generative Engine Optimisation) scan to see where the site needed work. Within the agreed GEO + SEO scope, we fixed site issues, organised product details across the catalogue so search engines could read them, wrote answers to common buyer questions and reviewed the site in Google Search Console. We then re-scanned the site to check the fixes."
             }
           ]
         },
@@ -49,7 +49,7 @@
               "type": "ul",
               "items": [
                 "GEO + SEO: GEO / AI SEO scan and re-scan",
-                "GEO / AEO readiness work: technical fixes, structured data, answer-ready content"
+                "GEO / AEO readiness work covering site fixes, product details search engines can read and clear answers for buyers"
               ]
             }
           ]
@@ -93,7 +93,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "我們先以 GEO（生成式引擎優化）掃描建立基線，然後執行一項範圍明確的 GEO + SEO 計劃：修正網站技術問題、為產品目錄加入結構化資料（schema）、就買家常見問題撰寫便於 AI 引用的答案內容，並透過 Google Search Console 檢視網站狀況。完成後再次掃描，核實修正。"
+              "text": "我們先以 GEO（生成式引擎優化）掃描了解網站現況，再按議定的 GEO + SEO 範圍修正網站問題、整理整個產品目錄的資料，讓搜尋引擎更易讀懂。我們亦就買家常見問題撰寫便於 AI 引用的答案，並透過 Google Search Console 檢視網站狀況。完成後再次掃描，核實修正。"
             }
           ]
         },
@@ -113,7 +113,7 @@
               "type": "ul",
               "items": [
                 "GEO + SEO：GEO / AI SEO 掃描及再次掃描",
-                "GEO／AEO 就緒度工作：技術修正、結構化資料、答案式內容"
+                "為 GEO／AEO 做好準備，修正網站問題、整理產品資料供搜尋引擎讀取，並解答買家常見問題"
               ]
             }
           ]

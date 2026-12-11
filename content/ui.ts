@@ -14,7 +14,7 @@ export const ui = {
   overview: { en: "Overview", zh: "概覽" },
   /** Object-specific link labels for the hub rows (award pass 2, 5.4); zh drafted, for native review. */
   howItWorks: { en: "How it works", zh: "了解運作方式" },
-  readArchitecture: { en: "Read the architecture", zh: "閱讀平台架構" },
+  readArchitecture: { en: "Follow a workflow", zh: "看一項工作如何完成" },
   meetAgents: { en: "Meet the agents", zh: "認識智能體" },
   seeTemplates: { en: "See the templates", zh: "查看流程範本" },
   seeDeliverables: { en: "See the deliverables", zh: "查看交付內容" },
@@ -46,7 +46,7 @@ export const ui = {
   availabilityDiscuss: { en: "Set up for your workflow. We confirm fit and timing when we scope it together.", zh: "按您的流程設定。我們會在一同界定範圍時，確認是否合適及時間安排。" },
   availabilityAvailable: { en: "Available", zh: "現已提供" },
   availabilityConfigured: { en: "Available as a configured workflow", zh: "以已配置流程形式提供" },
-  modeSample: { en: "Illustrative example — sample data", zh: "互動示例·資料為虛構" },
+  modeSample: { en: "Example using sample data", zh: "互動示例使用虛構資料" },
   modeRecorded: { en: "Recorded demonstration", zh: "錄製示範" },
   modeLive: { en: "Live product", zh: "實際產品" },
   reset: { en: "Reset example", zh: "重設示例" },

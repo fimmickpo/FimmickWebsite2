@@ -17,7 +17,7 @@ const copy = {
   headline: { en: "Watch one workflow go from brief to record.", zh: "看一個流程由簡報走到紀錄。" },
   accent: { en: "from brief to record.", zh: "由簡報走到紀錄" },
   title: { en: "Videos & demos", zh: "影片與示範" },
-  lead: { en: "A short product demonstration with captions and a full transcript. The film uses the same sample data as the interactive examples.", zh: "附字幕及完整文字稿的簡短產品示範；影片使用與互動示例相同的示例資料。" },
+  lead: { en: "A short product demonstration with captions and a full transcript. Follow the same sample data in the video and the interactive examples.", zh: "附字幕及完整文字稿的簡短產品示範；影片使用與互動示例相同的示例資料。" },
 };
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {

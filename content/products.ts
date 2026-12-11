@@ -155,7 +155,7 @@ export const products: Product[] = [
     },
     whoFor: { en: "Brands that collect content materials from many people in the field.", zh: "需要從前線多人收集內容素材的品牌。" },
     supportedActions: {
-      en: ["Receive submitted materials through a configured number", "Check submissions against required fields", "Prepare content drafts from the materials", "Queue drafts for brand review"],
+      en: ["Collect participant submissions through the WhatsApp number set up for your programme", "Check submissions against required fields", "Prepare content drafts from the materials", "Queue drafts for brand review"],
       zh: ["透過已設定的號碼接收提交素材", "按必填項目檢查提交內容", "根據素材準備內容草稿", "把草稿排入品牌審閱隊列"],
     },
     exclusions: {
@@ -163,7 +163,7 @@ export const products: Product[] = [
       zh: ["客戶服務對話或查詢回覆", "群發推廣訊息", "未經審閱即發佈"],
     },
     dependencies: {
-      en: ["A configured WhatsApp Business number and provider", "Participant consent and submission rules", "A brand reviewer"],
+      en: ["A WhatsApp Business number set up with your provider", "Participant consent and submission rules", "A brand reviewer"],
       zh: ["已設定的 WhatsApp Business 號碼及供應商", "參與者同意及提交規則", "品牌審閱人"],
     },
     output: { en: "Review-ready content drafts linked to the submitted materials.", zh: "連結提交素材、可供審閱的內容草稿。" },

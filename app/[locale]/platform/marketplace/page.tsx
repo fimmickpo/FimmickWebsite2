@@ -16,8 +16,8 @@ import { EnquirySection } from "@/components/blocks";
 const copy = {
   title: { en: "Workflow templates", zh: "流程範本" },
   lead: {
-    en: "Reusable starting patterns for common workflows. A template speeds up design, but every workflow that runs is configured around your own data, rules, reviewers and systems.",
-    zh: "常見流程的可重用起步範本。範本可加快設計，但每個實際運作的流程都會按您的資料、規則、審閱人及系統配置。",
+    en: "Save design time with a template for a recurring job. Before the workflow runs, we adapt it to your data, rules, reviewers and systems.",
+    zh: "從常見工作的範本入手，可節省設計時間。流程啟用前，我們會按您的資料、規則、審閱安排及系統調整範本。",
   },
 };
 
@@ -36,7 +36,7 @@ export default async function TemplatesPage({ params }: LocaleParams) {
         locale={locale}
         crumbs={[{ label: en ? "Platform" : zh("平台", locale), path: "/platform" }, { label: t(copy.title, locale) }]}
         eyebrow={en ? "Template library" : zh("範本庫", locale)}
-        title={en ? "Start from a proven pattern. Configure it for your work." : zh("由成熟的範本開始，按您的工作配置。", locale)} accent={en ? "Configure it for your work." : zh("按您的工作配置", locale)}
+        title={en ? "Start with a proven template. Adapt it to your work." : zh("由成熟的範本開始，配合團隊的工作方式。", locale)} accent={en ? "Adapt it to your work." : zh("配合團隊的工作方式", locale)}
         lead={t(copy.lead, locale)}
         actions={<LinkButton to={href(locale, paths.contact({ intent: "configuration" }))} variant="accent">{t(ui.discussConfiguration, locale)}</LinkButton>}
         notice={en ? "Templates are design starting points, not ready-to-buy apps. Availability of each is confirmed when we scope your workflow." : zh("範本是設計的起點，並非可直接購買的應用程式；每個範本的供應安排會在界定流程範圍時確認。", locale)}
@@ -75,7 +75,7 @@ export default async function TemplatesPage({ params }: LocaleParams) {
         <div className="container split">
           <div className="stack">
             <p className="eyebrow">{en ? "From template to running workflow" : zh("由範本到實際運作", locale)}</p>
-            <h2>{en ? "What changes when a template is configured" : zh("範本配置後有何改變", locale)}</h2>
+            <h2>{en ? "How we adapt a template to your team" : zh("我們如何按團隊需要調整範本", locale)}</h2>
           </div>
           <ol className="steps">
             <li><h3>{en ? "Your sources" : zh("您的來源", locale)}</h3><p>{en ? "The template’s inputs are replaced with your approved facts, libraries and exports." : zh("以您已確認的資料、答案庫及匯出檔取代範本輸入。", locale)}</p></li>

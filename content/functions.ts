@@ -128,7 +128,7 @@ export const businessFunctions: BusinessFunction[] = [
       w({ en: "KPI monitoring", zh: "KPI 監察" }, { en: "Agreed KPI definitions, source exports", zh: "議定的 KPI 定義、來源匯出檔" }, { en: "Movement notes with the likely driver", zh: "附可能成因的變動提示" }, { en: "Finance owner decides whether a movement is material", zh: "由財務負責人判斷提示是否重要" }),
       w({ en: "Variance commentary drafts", zh: "差異分析草稿" }, { en: "Budget, actuals, prior commentary", zh: "預算、實際數字、過往評述" }, { en: "Draft variance notes with source references", zh: "附來源參考的差異說明草稿" }, { en: "Controller edits and approves the commentary", zh: "由財務總監修改及批准評述" }),
       w({ en: "Management pack assembly", zh: "管理報告整合" }, { en: "Approved figures, pack template", zh: "已批准數字、報告範本" }, { en: "Draft pack with charts and open questions", zh: "附圖表及待釐清問題的報告草稿" }, { en: "Finance lead signs off", zh: "由財務主管簽核" }),
-      w({ en: "Commercial analysis requests", zh: "商務分析要求" }, { en: "Question, permitted datasets", zh: "問題、獲准使用的資料集" }, { en: "Short analysis with method and caveats", zh: "列明方法及限制的簡短分析" }, { en: "Analyst checks before the answer is shared", zh: "由分析員檢查後才分享" }),
+      w({ en: "Commercial analysis requests", zh: "商務分析要求" }, { en: "Your question and the data approved for analysis", zh: "您想了解的問題，以及可用作分析的資料" }, { en: "Short analysis with method and caveats", zh: "列明方法及限制的簡短分析" }, { en: "Analyst checks before the answer is shared", zh: "由分析員檢查後才分享" }),
     ],
     boundaries: {
       en: ["Posting journals", "Approving payments", "Changing forecasts or budgets", "External financial reporting"],

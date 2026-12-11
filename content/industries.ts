@@ -9,8 +9,8 @@ export const industryGroups: { id: Industry["group"]; name: L }[] = [
 ];
 
 const suggested: L = {
-  en: "Suggested application. The workflow below shows how the same products are configured for this sector; it is not a report of a specific deployment.",
-  zh: "建議應用。以下流程展示同一套產品如何為此行業配置，並非某一個實際部署的報告。",
+  en: "Suggested application. This example shows how your sector could use these products. It illustrates a possible workflow and does not describe a specific deployment.",
+  zh: "建議應用。這個示例說明業內團隊可以如何運用這套產品，並非個別企業的實際使用情況。",
 };
 
 export const industries: Industry[] = [
