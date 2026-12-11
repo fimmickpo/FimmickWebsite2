@@ -74,7 +74,7 @@
   },
   "services/business-intelligence": {
     "en": "Agree what you are measuring and who owns the reading before anyone asks for another dashboard.",
-    "zh-hant": "在任何人要求另一個儀表板之前，先協定您量度甚麼、誰擁有解讀。",
+    "zh-hant": "在建立另一個儀表板之前，建議先與我們協定您需要量度甚麼，以及由誰負責解讀。",
     "zh-hans": "当各团队以不同方式计算同一项工作，报告便难以使用。起步时，先确认报告应解答的问题、各项指标的定义，以及由谁对结论负责。"
   },
   "services/content-creative": {
@@ -84,26 +84,26 @@
   },
   "services/crm-sales": {
     "en": "Before any follow-up automation, name who drafts, who reviews, and who sends.",
-    "zh-hant": "任何跟進自動化之前，先點名誰起草、誰審核、誰發送。"
+    "zh-hant": "在推行任何跟進自動化之前，建議先確定誰負責起草、誰負責審核、誰負責發送。"
   },
   "services/customer-experience": {
-    "zh-hant": "此處的客戶體驗工作，指清晰的回答路徑與點名的下一步——不是 CX 平台產品。",
+    "zh-hant": "FIMMICK 的客戶體驗工作，着重為客戶提供清晰的回答路徑，並確定下一步行動。",
     "zh-hans": "当例行问题与复杂个案走同一条路径，服务工作便难以处理。起步时，先确认哪些问题可按已确认资料作答、查询应如何分流，以及何时必须交由专人处理。",
     "en": "CX work here means a clear answer path and a named next step — not a CX platform product."
   },
   "services/data-hub": {
     "en": "Integration work starts with provenance and permission — not a new Data Hub product.",
-    "zh-hant": "整合工作由出處與權限開始——不是新的 Data Hub 產品。",
+    "zh-hant": "數據整合工作，由釐清數據來源與使用權限開始。",
     "zh-hans": "当同一记录存放于多处，或用途及权限并不清楚，接驳后的工作便会承接下来的问题。起步时，先确认来源是什么、由谁负责，以及获准的用途。"
   },
   "services/digital-experience": {
-    "zh-hant": "每個公開頁在談裝飾之前，先要有工作。上線決定權留在您的團隊。",
+    "zh-hant": "每個公開頁面，在考慮設計之前，都應先釐清它要達成的目的。上線與否，由您的團隊決定。",
     "zh-hans": "当页面、推广活动与下一步各自表述不同，网站便难以使用。起步时，先确认每个页面的目的、访客应能完成的任务，以及内容如何结构化，让团队可持续更新。",
     "en": "Every public page needs a job before it needs decoration. Go-live stays with your team."
   },
   "services/digitalmarketing": {
     "en": "Campaign work spans creative drafts, schedule governance, and paid-media proposals. At FIMMICK those sit on three official products — not one merged product.",
-    "zh-hant": "活動工作橫跨素材草稿、檔期管治，以及付費媒體提案。在 FIMMICK，這些落在三個官方產品——不是合併成一個產品。"
+    "zh-hant": "活動工作橫跨素材草稿、檔期管治，以及付費媒體提案。FIMMICK 由 AI Content Studio、AI Content Calendar 與 AI Ad Copilot 三項官方產品分別支援這些工作。"
   },
   "services/ecommerce-growth": {
     "en": "An online store is difficult to improve when product pages are incomplete and it is unclear which step a visitor finds hard to finish.",
@@ -112,16 +112,16 @@
   },
   "services/koc-community": {
     "en": "Agree the programme brief, the shortlist criteria your brand owns, and the review gates (brief approval, draft review, compliance check).",
-    "zh-hant": "協定計劃簡報、品牌擁有的候選名單準則，以及審核把關（簡報批准、草稿審核、合規檢查）。",
+    "zh-hant": "我們會與您協定計劃簡報、由品牌訂立的候選名單準則，以及審核把關（簡報批准、草稿審核、合規檢查）。",
     "zh-hans": "当简报不清楚、名单又难以比较，创作者计划便难以推行。起步时，先确认工作目的、简报必须包含的内容，以及团队将如何审阅名单及内容。"
   },
   "services/marketing-automation": {
     "en": "Automation fails when only the message is designed. Name the conditions, owners, and stop rules first.",
-    "zh-hant": "只設計訊息的自動化容易失敗。請先點名條件、擁有人與停止規則。"
+    "zh-hant": "只設計訊息的自動化，往往難以達到預期效果。建議先確定觸發條件、負責人與停止規則。"
   },
   "services/seo-aeo": {
     "en": "Teams who search for SEO or AEO agencies in Hong Kong often need to agree which search work matters now: classic SEO reporting, or readiness for AI-search evaluation.",
-    "zh-hant": "在香港搜尋 SEO 或 AEO 代理的團隊，往往需要先同意：現在重要的是經典 SEO 報告，還是 AI 搜尋評估的就緒。"
+    "zh-hant": "如果您正在香港尋找 SEO 或 AEO 服務夥伴，建議先釐清目前的優先事項：是傳統 SEO 報告，還是為 AI 搜尋評估作好準備。"
   },
   "services/social-listening": {
     "en": "Insight means evidence you can show beside the reading — not auto-reply, not exact SOV%, and not private-message access.",
@@ -135,7 +135,7 @@
   },
   "services/workflow-automation": {
     "en": "Happy-path diagrams are not enough. Name the exceptions, the authorised sign-off, and what AI may prepare.",
-    "zh-hant": "只有順路徑圖不足夠。請點名例外、獲授權簽署，以及 AI 可準備甚麼。AI 負責準備；獲授權人員簽署。",
+    "zh-hant": "只規劃順利進行的流程並不足夠，還需要預先訂明例外情況、獲授權的簽署人，以及 AI 可以準備的內容。AI 負責準備；由獲授權人員簽署。",
     "zh-hans": "若只说明惯常步骤、却未说明例外，流程便难以改善。起步时，先确认现行步骤、何处必须由人决定，以及例外将如何被看见及处理。"
   },
   "services": {

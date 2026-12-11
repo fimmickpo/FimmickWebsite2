@@ -225,15 +225,15 @@
       "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
       "title": "商業智慧與分析：開儀表板之前先定義指標",
       "intro": [
-        "在任何人要求另一個儀表板之前，先協定您量度甚麼、誰擁有解讀。證據工作對應 **Market Intelligence & AI Search Readiness**（市場洞察與 AI 搜尋就緒）；公開對話證據則對應 **AI Social Listening / Insight Discovery**。",
-        "服務工作是**先定義指標**——問題、證據來源、更新節奏，以及負責解讀的人——再談工具。市場與 AI 搜尋就緒證據屬 **Market Intelligence & AI Search Readiness**；當指標是就緒時包括 **GEO / AI SEO**。公開對話證據對應 **AI Social Listening / Insight Discovery**。"
+        "在建立另一個儀表板之前，建議先與我們協定您需要量度甚麼，以及由誰負責解讀。市場證據工作由 **Market Intelligence & AI Search Readiness**（市場洞察與 AI 搜尋就緒）方案支援；公開對話證據則由 **AI Social Listening / Insight Discovery** 支援。",
+        "這項服務**先定義指標**——要回答的問題、證據來源、更新節奏，以及負責解讀的人員——然後才選擇工具。市場與 AI 搜尋就緒的證據，由 **Market Intelligence & AI Search Readiness** 方案支援；如指標涉及就緒程度，則由 **GEO / AI SEO** 支援。公開對話證據由 **AI Social Listening / Insight Discovery** 支援。"
       ],
       "lead": [
         {
           "type": "ul",
           "items": [
-            "方案：[Market Intelligence & AI Search Readiness](/zh-hant/solutions/market-intelligence)",
-            "[GEO / AI SEO](/zh-hant/products/geo) — 當指標是就緒時：**體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。**",
+            "方案：市場洞察與 AI 搜尋就緒（[Market Intelligence & AI Search Readiness](/zh-hant/solutions/market-intelligence)）",
+            "[GEO / AI SEO](/zh-hant/products/geo) — 如需了解 AI 搜尋準備程度：**體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。**",
             "[AI Social Listening / Insight Discovery](/zh-hant/products/social-listening) — 洞察包，不是自動回覆；不承諾即時警示、精確 SOV 或私人訊息。"
           ]
         },
@@ -248,7 +248,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "BI 平台產品、排名或引用承諾、精確 SOV%，以及在未點名指標前就把儀表板當交付物。"
+              "text": "本服務並非 BI 平台產品，不承諾排名或引用，不保證精確的聲量佔有率（SOV），亦不會在未定義指標前就把儀表板作為交付成果。"
             }
           ]
         },
@@ -257,7 +257,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "寫下團隊必須做的一個決定、會改變該決定的指標、證據來源，以及擁有解讀的閱讀人。"
+              "text": "起步時，建議先選定一個團隊必須作出的決定，並列出會影響該決定的指標、證據來源，以及負責解讀的人員。"
             }
           ]
         },
@@ -269,7 +269,7 @@
               "items": [
                 {
                   "q": "是否出售 BI 儀表板產品？",
-                  "a": "不是。本頁定義指標，並指向市場洞察與社交聆聽產品／方案。"
+                  "a": "不是。商業智慧服務着重先定義指標，相關的市場洞察與社交聆聽工作，分別由相應的產品及方案支援。"
                 },
                 {
                   "q": "就緒指標能否保證 AI 引用？",
@@ -277,11 +277,11 @@
                 },
                 {
                   "q": "社交聆聽會否自動回覆留言？",
-                  "a": "不會。它把證據與解讀一齊保留，供人工決策。服務頁：[社交聆聽](/zh-hant/services/social-listening)。"
+                  "a": "不會。[社交聆聽](/zh-hant/services/social-listening)會把證據與解讀一併保留，供人員作出決策。詳情請參閱社交聆聽服務。"
                 },
                 {
-                  "q": "搜尋就緒應去哪裡？",
-                  "a": "[SEO、GEO 與 AEO](/zh-hant/services/seo-aeo) → **GEO / AI SEO**。"
+                  "q": "搜尋就緒屬於哪項服務？",
+                  "a": "搜尋就緒屬於 [SEO、GEO 與 AEO](/zh-hant/services/seo-aeo) 服務，由 **GEO / AI SEO** 支援。"
                 }
               ]
             }
@@ -645,8 +645,8 @@
       "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
       "title": "CRM 與銷售（AI CRM）：自動化之前先定責任",
       "intro": [
-        "任何跟進自動化之前，先點名誰起草、誰審核、誰發送。在 FIMMICK，該路徑是 **Customer Engagement & Follow-up**（客戶互動與商機跟進）下的 **AI CRM**。",
-        "官方產品路徑是 **AI CRM**。運作序列為草稿 → **AI Review**→ 人工發送。**AI 負責準備，決定權在您的團隊。**"
+        "在推行任何跟進自動化之前，建議先確定誰負責起草、誰負責審核、誰負責發送。FIMMICK 的這項工作，由 **Customer Engagement & Follow-up**（客戶互動與商機跟進）方案下的 **AI CRM** 支援。",
+        "這項工作由官方產品 **AI CRM** 支援，流程為：草擬內容 → **AI Review** → 由人員發送。**AI 負責準備，決定權在您的團隊。**"
       ],
       "sections": [
         {
@@ -654,7 +654,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "協定對話與跟進規則、草稿準備、審核把關，以及點名發送人。產品：[**AI CRM**](/zh-hant/products/crm-ops)。方案：[Customer Engagement & Follow-up](/zh-hant/solutions/customer-engagement)。"
+              "text": "我們會與您協定對話與跟進規則、準備草稿、設立審核把關，並確定負責發送的人員。產品：[**AI CRM**](/zh-hant/products/crm-ops)。方案：客戶互動與商機跟進（[Customer Engagement & Follow-up](/zh-hant/solutions/customer-engagement)）。"
             }
           ]
         },
@@ -663,7 +663,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "點名一個跟進情境、起草人、AI Review 擁有人，以及負責發送的人。第一輪只留在該情境。"
+              "text": "起步時，建議先選定一個跟進情境，並確定起草人、AI Review 負責人，以及負責發送的人員。第一輪只處理該情境。"
             }
           ]
         },
@@ -682,8 +682,8 @@
                   "a": "不是。AI Review 是 AI CRM 的模組。"
                 },
                 {
-                  "q": "旅程條件（不只訊息）應去哪裡？",
-                  "a": "[市場推廣自動化](/zh-hant/services/marketing-automation)——仍對應 **AI CRM**，內容排期則加 **AI Content Calendar**。"
+                  "q": "如果需要設計旅程條件（而不只是訊息），應選擇哪項服務？",
+                  "a": "可參閱[市場推廣自動化](/zh-hant/services/marketing-automation)服務；該服務同樣由 **AI CRM** 支援，如涉及內容排期，則另加 **AI Content Calendar**。"
                 }
               ]
             }
@@ -774,7 +774,7 @@
       "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
       "title": "客戶體驗顧問：定義答案與下一步",
       "intro": [
-        "此處的客戶體驗工作，指清晰的回答路徑與點名的下一步——不是 CX 平台產品。跟進對應 **AI CRM**；公開網站表面對應 **AI Website / AI eCommerce Site**。",
+        "FIMMICK 的客戶體驗工作，着重為客戶提供清晰的回答路徑，並確定下一步行動；這是一項顧問服務，而不是客戶體驗平台產品。跟進工作由 **AI CRM** 支援；公開網站則由 **AI Website / AI eCommerce Site** 支援。",
         "工作是定義客戶應收到的**答案**，以及您的團隊擁有的**下一步**。對話與跟進責任對應 **Customer Engagement & Follow-up**（客戶互動與商機跟進）下的 **AI CRM**。承載要約與路徑的公開表面，對應 **Website & Operations**（網站與日常營運）下的 **AI Website / AI eCommerce Site**。"
       ],
       "lead": [
@@ -783,7 +783,7 @@
           "items": [
             "[**AI CRM**](/zh-hant/products/crm-ops)",
             "[**AI Website / AI eCommerce Site**](/zh-hant/products/ai-website)",
-            "方案：[Customer Engagement & Follow-up](/zh-hant/solutions/customer-engagement)、[Website & Operations](/zh-hant/solutions/website-operations)"
+            "方案：客戶互動與商機跟進（[Customer Engagement & Follow-up](/zh-hant/solutions/customer-engagement)）、網站與日常營運（[Website & Operations](/zh-hant/solutions/website-operations)）"
           ]
         },
         {
@@ -797,7 +797,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "寫下一個客戶問題、已批准答案、下一步，以及它屬於跟進（AI CRM）還是公開網站（AI Website / AI eCommerce Site）。"
+              "text": "起步時，建議先選定一個客戶問題，整理已批准的答案及下一步行動，並與我們一起判斷應由跟進工作（AI CRM）還是公開網站（AI Website / AI eCommerce Site）處理。"
             }
           ]
         },
@@ -808,8 +808,8 @@
               "type": "faq",
               "items": [
                 {
-                  "q": "有否 Customer Experience 產品？",
-                  "a": "沒有。此服務工作對應 AI CRM 與 AI Website / AI eCommerce Site。"
+                  "q": "FIMMICK 是否提供客戶體驗（Customer Experience）產品？",
+                  "a": "沒有。客戶體驗是一項服務，由 AI CRM 與 AI Website / AI eCommerce Site 支援。"
                 },
                 {
                   "q": "客戶體驗工作會否自動回覆？",
@@ -817,7 +817,7 @@
                 },
                 {
                   "q": "這與數碼體驗或 CRM 與銷售有何不同？",
-                  "a": "頁面用途與上線：[數碼體驗](/zh-hant/services/digital-experience)。自動化之前先定跟進責任：[CRM 與銷售](/zh-hant/services/crm-sales)。"
+                  "a": "如需釐清頁面用途及上線安排，請參閱[數碼體驗](/zh-hant/services/digital-experience)服務；如需在自動化之前先確定跟進責任，請參閱 [CRM 與銷售](/zh-hant/services/crm-sales)服務。"
                 }
               ]
             }
@@ -985,7 +985,7 @@
       "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
       "title": "數據中樞與整合：先弄清來源與允許用途",
       "intro": [
-        "整合工作由出處與權限開始——不是新的 Data Hub 產品。",
+        "數據整合工作，由釐清數據來源與使用權限開始。",
         "在 FIMMICK **沒有** Data Hub 產品。點名來源系統、允許用途、可批准存取的擁有人，以及哪個官方產品工作流會使用該數據。當您選擇時，**FIMMICK AI Platform** 可作為團隊存取與 Token 的可選基礎——其他官方產品可獨立購買。"
       ],
       "sections": [
@@ -994,7 +994,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "對應來源、允許用途，以及交接至官方產品工作流（例如 [Market Intelligence & AI Search Readiness](/zh-hant/solutions/market-intelligence) 下的市場洞察證據包、CRM 跟進規則，或內容管治）。若選擇平台：[**FIMMICK AI Platform**](/zh-hant/products/aip)。"
+              "text": "我們會整理數據來源及獲准用途，並安排把數據交接至相關官方產品的工作流程，例如 [Market Intelligence & AI Search Readiness](/zh-hant/solutions/market-intelligence)（市場洞察與 AI 搜尋就緒）方案下的市場洞察證據包、CRM 跟進規則，或內容管治。如選擇採用平台，可由 [**FIMMICK AI Platform**](/zh-hant/products/aip) 支援。"
             }
           ]
         },
@@ -1003,11 +1003,11 @@
           "blocks": [
             {
               "type": "p",
-              "text": "不是 Data Hub 產品、不是無限制倉庫存取承諾，亦不是要求每個產品都先購買 **FIMMICK AI Platform**。"
+              "text": "本服務並非 Data Hub 產品，不承諾無限制的數據倉庫存取，亦不要求您先購買 **FIMMICK AI Platform** 才能使用其他產品。"
             },
             {
               "type": "p",
-              "text": "當整合數據餵給草稿或自動化時：**AI 負責準備，決定權在您的團隊。**"
+              "text": "當整合後的數據用於準備草稿或支援自動化時：**AI 負責準備，決定權在您的團隊。**"
             }
           ]
         },
@@ -1016,7 +1016,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "列出一個來源、一項允許用途、一位批准擁有人，以及將使用第一條資料流的官方產品。"
+              "text": "起步時，建議先選定一個數據來源、一項獲准用途，以及一位有權批准的負責人，並確定哪一項官方產品會使用第一條資料流。"
             }
           ]
         },
@@ -1028,11 +1028,11 @@
               "items": [
                 {
                   "q": "Data Hub 是否 FIMMICK 產品？",
-                  "a": "不是。"
+                  "a": "不是。數據中樞與整合是一項服務，着重釐清數據來源與獲准用途。"
                 },
                 {
                   "q": "是否必須先購買 FIMMICK AI Platform？",
-                  "a": "不必。它屬可選。其他官方產品可獨立開始。"
+                  "a": "不必。FIMMICK AI Platform 屬可選項目，其他官方產品亦可獨立使用。"
                 },
                 {
                   "q": "整合會否自動發佈或自動發送？",
@@ -1198,9 +1198,9 @@
       "eyebrow": "Digital Experience",
       "eyebrowLang": "en",
       "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
-      "title": "數碼體驗（AI Website / AI eCommerce Site）：給頁面一個清晰用途",
+      "title": "數碼體驗（AI Website / AI eCommerce Site）：為頁面訂明清晰目的",
       "intro": [
-        "每個公開頁在談裝飾之前，先要有工作。該工作對應 **Website & Operations**（網站與日常營運）下的 **AI Website / AI eCommerce Site**。上線決定權留在您的團隊。",
+        "每個公開頁面，在考慮設計之前，都應先釐清它要達成的目的。這項工作由 **Website & Operations**（網站與日常營運）方案下的 **AI Website / AI eCommerce Site** 支援。上線與否，由您的團隊決定。",
         "本服務頁只保留一項工作：**給頁面清晰用途**——為誰而設、帶甚麼答案、提供甚麼下一步。官方產品是 **AI Website / AI eCommerce Site**。可以協助準備；**上線仍由您的團隊決定。**"
       ],
       "lead": [
@@ -1218,7 +1218,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "網站自動上線，以及「一站式」體驗平台承諾。"
+              "text": "本服務不包括網站自動上線，亦不作「一站式」體驗平台的承諾。"
             }
           ]
         },
@@ -1227,7 +1227,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "點名一個網址（或模板）、對象、唯一用途，以及批准上線的人。"
+              "text": "起步時，建議先選定一個網址（或頁面範本），並確定目標對象、該頁面的唯一用途，以及負責批准上線的人員。"
             }
           ]
         },
@@ -1238,16 +1238,16 @@
               "type": "faq",
               "items": [
                 {
-                  "q": "哪個產品擁有此工作？",
-                  "a": "**Website & Operations** 下的 **AI Website / AI eCommerce Site**。"
+                  "q": "這項工作由哪一項產品支援？",
+                  "a": "由網站與日常營運（**Website & Operations**）方案下的 **AI Website / AI eCommerce Site** 支援。"
                 },
                 {
                   "q": "網站會否自動上線？",
-                  "a": "不會。上線留在您的團隊。**AI 負責準備，決定權在您的團隊。**"
+                  "a": "不會。上線與否，由您的團隊決定。**AI 負責準備，決定權在您的團隊。**"
                 },
                 {
-                  "q": "若需要的是客戶答案與下一步，而不是頁面用途？",
-                  "a": "[客戶體驗](/zh-hant/services/customer-experience) → **AI CRM**，以及公開表面上的 **AI Website / AI eCommerce Site**。"
+                  "q": "如果需要的是客戶答案與下一步，而不是頁面用途，應選擇哪項服務？",
+                  "a": "可參閱[客戶體驗](/zh-hant/services/customer-experience)服務；跟進工作由 **AI CRM** 支援，公開網站則由 **AI Website / AI eCommerce Site** 支援。"
                 }
               ]
             }
@@ -1427,8 +1427,8 @@
       "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
       "title": "數碼市場推廣（AI Content Studio、AI Content Calendar、AI Ad Copilot）：把整場活動作為整體來規劃",
       "intro": [
-        "活動工作橫跨素材草稿、檔期管治，以及付費媒體提案。在 FIMMICK，這些落在三個官方產品——不是合併成一個產品。",
-        "有用的下一步是把整場活動作為整體來規劃：甚麼要起草、甚麼要排期，以及哪些付費提案需要人工把關。在 FIMMICK，該地圖是 **Content & Creative Production**（內容創作與品牌素材）下的 **AI Content Studio**、**AI Content Calendar** 與 **AI Ad Copilot**。"
+        "活動工作橫跨素材草稿、檔期管治，以及付費媒體提案。FIMMICK 由 AI Content Studio、AI Content Calendar 與 AI Ad Copilot 三項官方產品分別支援這些工作。",
+        "有用的下一步，是把整場活動作為整體來規劃：釐清哪些內容需要起草、哪些需要排期，以及哪些付費提案需要人工把關。在 FIMMICK，這項工作由 **Content & Creative Production**（內容創作與品牌素材）方案下的 **AI Content Studio**、**AI Content Calendar** 與 **AI Ad Copilot** 支援。"
       ],
       "sections": [
         {
@@ -1461,7 +1461,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "合併的「數碼市場推廣產品」、自動發佈、價目表與排名承諾。創作者計劃工作在「KOC 與社群」頁與 **AI Creator Studio**——不在此頁。"
+              "text": "本服務不包括合併的「數碼市場推廣產品」、自動發佈、價目表或排名承諾。創作者計劃工作請參閱「KOC 與社群」服務及 **AI Creator Studio**。"
             }
           ]
         },
@@ -1470,7 +1470,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "點名一場活動波次、Studio 草稿擁有人、Calendar 檔期批核人，以及審視 Ad Copilot 提案的人。第一輪只聚焦該波次。"
+              "text": "起步時，建議先選定一輪活動，並確定 AI Content Studio 草稿、AI Content Calendar 檔期批核，以及審視 AI Ad Copilot 提案的負責人。第一輪只聚焦該輪活動。"
             }
           ]
         },
@@ -1482,7 +1482,7 @@
               "items": [
                 {
                   "q": "數碼市場推廣是否 FIMMICK 單一產品？",
-                  "a": "不是。這是服務工作，對應 Studio、Calendar 與 Ad Copilot。"
+                  "a": "不是。數碼市場推廣是一項服務，由 AI Content Studio、AI Content Calendar 與 AI Ad Copilot 支援。"
                 },
                 {
                   "q": "AI Ad Copilot 會否把變更寫入 Meta Ads？",
@@ -1490,15 +1490,15 @@
                 },
                 {
                   "q": "內容會否自動發佈？",
-                  "a": "不會。Calendar 與 Studio 在發佈前保留人工批核。**AI 負責準備，決定權在您的團隊。**"
+                  "a": "不會。AI Content Calendar 與 AI Content Studio 在發佈前保留人工批核。**AI 負責準備，決定權在您的團隊。**"
                 },
                 {
-                  "q": "KOC／網紅計劃應去哪裡？",
+                  "q": "KOC／網紅計劃屬於哪項服務？",
                   "a": "[KOC 與社群](/zh-hant/services/koc-community) → **AI Creator Studio**（[AI Creator Studio](/zh-hant/products/ai-creator-studio)），不是 AI Content Studio。"
                 },
                 {
-                  "q": "搜尋就緒應去哪裡？",
-                  "a": "[SEO、GEO 與 AEO](/zh-hant/services/seo-aeo) → **GEO / AI SEO**——先講清楚哪些搜尋工作最重要，與本頁的活動規劃分開。"
+                  "q": "搜尋就緒屬於哪項服務？",
+                  "a": "搜尋就緒屬於 [SEO、GEO 與 AEO](/zh-hant/services/seo-aeo) 服務，由 **GEO / AI SEO** 支援；該服務着重釐清哪些搜尋工作最重要，與活動規劃分開處理。"
                 }
               ]
             }
@@ -1815,7 +1815,7 @@
       "title": "KOC 與社群（AI Creator Studio）：清晰簡報，慎重候選名單",
       "intro": [
         "在 FIMMICK，品牌側計劃路徑是 **AI Creator Studio**（品牌端 KOC 計劃管理工作室）——不是 **AI Content Studio**，亦不是另一份種草劇本。",
-        "本頁點名工作：**清晰的活動簡報** 與**慎重的候選名單**，並在任何對外發出前設人工把關。官方產品是 **Content & Creative Production**（內容創作與品牌素材）下的 **AI Creator Studio**。它是品牌側計劃控制，用於與外部創作者的活動簡報、草稿與合規審核。它**不是** AI Content Studio（內部畫布），不是創作者市集，亦不是自動發佈。"
+        "本服務着重**清晰的活動簡報**與**慎重的候選名單**，並在任何內容對外發出前設有人工把關。這項工作由 **Content & Creative Production**（內容創作與品牌素材）方案下的官方產品 **AI Creator Studio** 支援，協助品牌管理與外部創作者合作時的活動簡報、草稿及合規審核。AI Creator Studio 與 AI Content Studio 不同，既**不是**創作者市集，亦不會自動發佈內容。"
       ],
       "sections": [
         {
@@ -1823,7 +1823,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "協定計劃簡報、品牌擁有的候選名單準則，以及審核把關（簡報批准、草稿審核、合規檢查）。產品：[AI Creator Studio](/zh-hant/products/ai-creator-studio)。方案：[Content & Creative Production](/zh-hant/solutions/content-production)。**AI 負責準備，決定權在您的團隊。**"
+              "text": "我們會與您協定計劃簡報、由品牌訂立的候選名單準則，以及審核把關（簡報批准、草稿審核、合規檢查）。產品：[AI Creator Studio](/zh-hant/products/ai-creator-studio)。方案：內容創作與品牌素材（[Content & Creative Production](/zh-hant/solutions/content-production)）。**AI 負責準備，決定權在您的團隊。**"
             }
           ]
         },
@@ -1832,7 +1832,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "不是 KOC／KOL 種草劇本、不是以網絡配對創作者、不是 **AI Content Studio**，亦不是自動發佈創作者帖文。沒有外部創作者的內部素材起草，留在 AI Content Studio：[AI Content Studio](/zh-hant/products/content-studio)。"
+              "text": "本服務並非 KOC／KOL 內容推廣範本，不以人脈網絡配對創作者，亦不會自動發佈創作者帖文；它與 [AI Content Studio](/zh-hant/products/content-studio) 不同。不涉及外部創作者的內部素材起草，由 **AI Content Studio** 支援。"
             }
           ]
         },
@@ -1841,7 +1841,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "點名一個創作者計劃或活動波次、負責活動簡報與草稿的品牌審核人，以及第一輪不會打破的候選名單規則。"
+              "text": "起步時，建議先選定一個創作者計劃或一輪活動，確定負責審核活動簡報與草稿的品牌人員，以及第一輪必須遵守的候選名單規則。"
             }
           ]
         },
@@ -1853,11 +1853,11 @@
               "items": [
                 {
                   "q": "FIMMICK 是香港的 KOL／網紅代理嗎？",
-                  "a": "本頁對應品牌側計劃，落在 **AI Creator Studio**——清晰簡報、慎重候選名單，並設人工把關。不是人才網絡，亦不是種草劇本。"
+                  "a": "FIMMICK 的 KOC 與社群服務，着重品牌方的計劃管理，由 **AI Creator Studio** 支援：以清晰簡報、慎重候選名單，並設有人工把關。這不是人才網絡，亦不是一套固定的內容推廣範本。"
                 },
                 {
-                  "q": "這是哪個產品？",
-                  "a": "**AI Creator Studio**——不是 AI Content Studio。"
+                  "q": "這項服務由哪一項產品支援？",
+                  "a": "由 **AI Creator Studio** 支援，而非 AI Content Studio。"
                 },
                 {
                   "q": "會否自動發佈創作者帖文？",
@@ -1865,15 +1865,15 @@
                 },
                 {
                   "q": "這是否創作者市集？",
-                  "a": "不是。這是品牌側計劃控制。"
+                  "a": "不是。AI Creator Studio 是供品牌方管理 KOC 計劃的工具。"
                 },
                 {
-                  "q": "內部社交素材應去哪裡？",
-                  "a": "**AI Content Studio**（檔期管治用 **AI Content Calendar**），不是 Creator Studio。"
+                  "q": "內部社交素材應由哪一項產品支援？",
+                  "a": "內部社交素材由 **AI Content Studio** 支援，檔期管治則由 **AI Content Calendar** 支援。"
                 },
                 {
-                  "q": "整場活動規劃應去哪裡？",
-                  "a": "[數碼市場推廣](/zh-hant/services/digitalmarketing)——Studio、Calendar 與 Ad Copilot。創作者計劃留在本頁。"
+                  "q": "整場活動規劃屬於哪項服務？",
+                  "a": "整場活動規劃屬於[數碼市場推廣](/zh-hant/services/digitalmarketing)服務，由 AI Content Studio、AI Content Calendar 與 AI Ad Copilot 支援。創作者計劃則屬於本服務。"
                 }
               ]
             }
@@ -2029,8 +2029,8 @@
       "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
       "title": "市場推廣自動化服務：先設計條件，不只寫訊息",
       "intro": [
-        "只設計訊息的自動化容易失敗。請先點名條件、擁有人與停止規則。FIMMICK **沒有** Marketing Automation 產品——工作對應 **AI CRM**，內容旅程則對應 **AI Content Calendar**。",
-        "工作是設計**條件**——觸發、排除、審核把關，以及誰可發送或發佈——而不只是文案。跟進與對話規則對應 **AI CRM**。若旅程是已排期內容，對應 **AI Content Calendar**。**AI 負責準備，決定權在您的團隊。**"
+        "只設計訊息的自動化，往往難以達到預期效果。建議先確定觸發條件、負責人與停止規則。市場推廣自動化是一項服務，跟進工作由 **AI CRM** 支援，內容旅程則由 **AI Content Calendar** 支援。",
+        "這項工作是設計**條件**——觸發、排除、審核把關，以及誰可以發送或發佈——而不只是撰寫文案。跟進與對話規則由 **AI CRM** 支援；如果旅程屬於已排期內容，則由 **AI Content Calendar** 支援。**AI 負責準備，決定權在您的團隊。**"
       ],
       "lead": [
         {
@@ -2048,7 +2048,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "為一條旅程寫下一組條件：進入規則、排除、審核人，以及發送或發佈的人。跑通該組條件後，才加第二條旅程。"
+              "text": "起步時，建議先為一條旅程訂立一組條件：進入規則、排除條件、審核人，以及負責發送或發佈的人員。待該組條件運作順暢後，才加入第二條旅程。"
             }
           ]
         },
@@ -2060,15 +2060,15 @@
               "items": [
                 {
                   "q": "FIMMICK 有否 Marketing Automation 產品？",
-                  "a": "沒有。此服務工作對應 AI CRM，內容旅程則對應 AI Content Calendar。"
+                  "a": "沒有。市場推廣自動化是一項服務，由 AI CRM 支援；內容旅程則由 AI Content Calendar 支援。"
                 },
                 {
                   "q": "旅程會否自動發送？",
-                  "a": "不會。由人發送並批核發佈。**AI 負責準備，決定權在您的團隊。**"
+                  "a": "不會。由人員發送，並批核發佈。**AI 負責準備，決定權在您的團隊。**"
                 },
                 {
-                  "q": "自動化之前先定責任應去哪裡？",
-                  "a": "[CRM 與銷售](/zh-hant/services/crm-sales) → **AI CRM**（草稿 → AI Review → 人工發送）。"
+                  "q": "如需在自動化之前先確定責任，應選擇哪項服務？",
+                  "a": "可參閱 [CRM 與銷售](/zh-hant/services/crm-sales)服務，由 **AI CRM** 支援，流程為：草擬內容 → AI Review → 由人員發送。"
                 }
               ]
             }
@@ -2171,8 +2171,8 @@
       "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
       "title": "SEO、GEO 與 AEO（GEO / AI SEO）：先講清楚哪些搜尋工作最重要",
       "intro": [
-        "在 FIMMICK，就緒工作落在 **Market Intelligence & AI Search Readiness**（市場洞察與 AI 搜尋就緒）下的 **GEO / AI SEO**——不是排名承諾。",
-        "在香港搜尋 SEO 或 AEO 代理的團隊，往往需要先同意：現在重要的是經典 SEO 報告，還是 AI 搜尋評估的就緒。就緒工作的官方產品是 **GEO / AI SEO**。**體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。**"
+        "FIMMICK 的搜尋就緒工作，由 **Market Intelligence & AI Search Readiness**（市場洞察與 AI 搜尋就緒）方案下的 **GEO / AI SEO** 支援。就緒工作不等於排名承諾。",
+        "如果您正在香港尋找 SEO 或 AEO 服務夥伴，建議先釐清目前的優先事項：是傳統 SEO 報告，還是為 AI 搜尋評估作好準備。FIMMICK 的就緒工作由官方產品 **GEO / AI SEO** 支援。**體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。**"
       ],
       "sections": [
         {
@@ -2189,7 +2189,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "不是工具總覽、不是引用 KPI 計劃、不是排名或 AI 提及保證。"
+              "text": "本服務並非工具總覽或引用次數 KPI 計劃，亦不保證排名或 AI 提及。"
             },
             {
               "type": "p",
@@ -2202,7 +2202,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "點名第一個要就緒審視的公開表面，以及擁有發現結果的審核人。第一輪只聚焦該表面。"
+              "text": "起步時，建議先選定第一個需要進行就緒審視的公開網站或頁面，並確定負責審核結果的人員。第一輪只聚焦該範圍。"
             }
           ]
         },
@@ -2213,8 +2213,8 @@
               "type": "faq",
               "items": [
                 {
-                  "q": "正在尋找香港的 AEO 或 AI SEO 代理？",
-                  "a": "此處的工作是協定 AI 搜尋評估的就緒工作——不是長期顧問聘用菜單，亦不是工具清單。請把該工作對應到 **GEO / AI SEO**。"
+                  "q": "FIMMICK 在香港提供 AEO 或 AI SEO 服務嗎？",
+                  "a": "FIMMICK 的 AEO 及 AI SEO 服務，重點是與您協定 AI 搜尋評估的就緒工作，而不是長期顧問聘用安排或工具清單。這項工作由 **GEO / AI SEO** 支援。"
                 },
                 {
                   "q": "就緒是否保證被引用或排名？",
@@ -2226,7 +2226,7 @@
                 },
                 {
                   "q": "這與商業智慧或數碼市場推廣服務有何不同？",
-                  "a": "搜尋就緒留在本頁 → **GEO / AI SEO**。開儀表板前先定義指標見 [商業智慧](/zh-hant/services/business-intelligence)。把整場活動作為整體規劃見 [數碼市場推廣](/zh-hant/services/digitalmarketing)。"
+                  "a": "搜尋就緒由本服務處理，並由 **GEO / AI SEO** 支援。如需在建立儀表板前先定義指標，請參閱[商業智慧](/zh-hant/services/business-intelligence)服務；如需把整場活動作為整體規劃，請參閱[數碼市場推廣](/zh-hant/services/digitalmarketing)服務。"
                 }
               ]
             }
@@ -2315,7 +2315,7 @@
       "eyebrow": "Social Listening",
       "eyebrowLang": "en",
       "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
-      "title": "社交聆聽（AI Social Listening / Insight Discovery）：把證據與解讀一齊保留",
+      "title": "社交聆聽（AI Social Listening / Insight Discovery）：把證據與解讀一併保留",
       "intro": [
         "洞察指您可與解讀並排展示的證據——不是自動回覆、不是精確 SOV%，亦不是私人訊息存取。官方產品是 **AI Social Listening / Insight Discovery**。",
         "工作是**把證據與解讀一齊保留**：團隊可審視的受管洞察包。官方產品是 **AI Social Listening / Insight Discovery**。當 AI 準備洞察包時：**AI 負責準備，決定權在您的團隊。**",
@@ -2327,7 +2327,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "不承諾即時警示產品、不保證精確 SOV%、不承諾私人訊息或私人 DM 存取，亦不自動回覆公開留言。"
+              "text": "本服務不承諾提供即時警示產品，不保證精確的聲量佔有率（SOV），不涉及私人訊息存取，亦不會自動回覆公開留言。"
             }
           ]
         },
@@ -2336,7 +2336,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "寫下一個聆聽問題、範圍內的公開來源、擁有解讀的分析人，以及該包必須支援的決定。"
+              "text": "起步時，建議先訂立一個聆聽問題，確定範圍內的公開來源、負責解讀的分析人員，以及這份洞察需要支援的決定。"
             }
           ]
         },
@@ -2356,11 +2356,11 @@
                 },
                 {
                   "q": "聆聽會否自動回覆客戶？",
-                  "a": "不會。洞察準備不是自動化聲譽回覆。**AI 負責準備，決定權在您的團隊。**"
+                  "a": "不會。準備洞察與自動回覆客戶是兩回事；本服務不會自動回覆客戶。**AI 負責準備，決定權在您的團隊。**"
                 },
                 {
-                  "q": "這與商業智慧或 SEO／AEO 服務如何並存？",
-                  "a": "開儀表板前先定義指標：[商業智慧](/zh-hant/services/business-intelligence)。搜尋就緒：[SEO、GEO 與 AEO](/zh-hant/services/seo-aeo)。"
+                  "q": "這項服務與商業智慧或 SEO／AEO 服務有何分別？",
+                  "a": "如需在建立儀表板前先定義指標，請參閱[商業智慧](/zh-hant/services/business-intelligence)服務；如需處理搜尋就緒，請參閱 [SEO、GEO 與 AEO](/zh-hant/services/seo-aeo) 服務。"
                 }
               ]
             }
@@ -2725,7 +2725,7 @@
       "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
       "title": "工作流自動化（AI Ops）：步驟之外，也要畫出例外",
       "intro": [
-        "只有順路徑圖不足夠。請點名例外、獲授權簽署，以及 AI 可準備甚麼。官方產品是 **AI Ops**。",
+        "只規劃順利進行的流程並不足夠，還需要預先訂明例外情況、獲授權的簽署人，以及 AI 可以準備的內容。這項工作由官方產品 **AI Ops** 支援。",
         "真實營運需要把**例外**與步驟一齊畫出：誰升級、誰可批准、甚麼會停止執行。在 FIMMICK，該產品是 **AI Ops**。AI 負責準備；獲授權人員簽署。**AI 負責準備，決定權在您的團隊。**",
         "[AI Ops](/zh-hant/products/ai-ops)"
       ],
@@ -2744,7 +2744,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "記錄一條內部批核工作流、首三個例外、各例外的獲授權簽署人，以及簽署前 AI 準備甚麼。"
+              "text": "起步時，建議先選定一條內部批核工作流程，列出首三個例外情況、各例外的獲授權簽署人，以及簽署前由 AI 準備的內容。"
             }
           ]
         },
@@ -2760,7 +2760,7 @@
                 },
                 {
                   "q": "AI Ops 會否發送客戶訊息？",
-                  "a": "不會。客戶發送路徑是 **AI CRM**，見 [CRM 與銷售](/zh-hant/services/crm-sales)。AI Ops 是內部批核與後台工作流。"
+                  "a": "不會。向客戶發送訊息由 **AI CRM** 處理，詳情請參閱 [CRM 與銷售](/zh-hant/services/crm-sales)服務。AI Ops 用於內部批核與後台工作流程。"
                 },
                 {
                   "q": "例外會否自動批准？",

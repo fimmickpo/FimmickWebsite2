@@ -28,7 +28,10 @@ describe("service pages: fixed sentences from the 7 Dec 2026 copy", () => {
         expect(text).toContain(LOCK[locale].pack);
         expect(page.cta.label).toBe(LOCK[locale].cta);
         if (slug === "seo-aeo" || slug === "business-intelligence") expect(text).toContain(LOCK[locale].geo);
-        if (text.includes("AI Ad Copilot")) expect(text).toContain(LOCK[locale].meta);
+        // The Meta non-write-back sentence stays on the digital marketing page. Naming AI Ad Copilot
+        // on another service (the approved KOC answer) does not add that sentence.
+        if (slug === "digitalmarketing") expect(text).toContain(LOCK[locale].meta);
+        // 發佈 is the approved Traditional Chinese wording, so the older 發布 is the one rejected here.
         expect(text).not.toMatch(/\bAIP\b|Buyer OS|AISO|GEOAIMax|Book a 20-minute call|運營|發布|待確認|INTERNAL DRAFT|\bSKU\b/);
       });
     }
