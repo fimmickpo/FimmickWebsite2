@@ -1157,7 +1157,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "In a ready-to-use AI chat workspace with Skill and MCP, analyse Google Ads and Meta Ads; Google Ads proposals go ahead only after a person confirms them. Meta Ads is analysis only, with no write access."
+                          "In a ready-to-use AI chat workspace with Skill and MCP, analyse Google Ads and Meta Ads; Google Ads proposals go ahead only after a person confirms them. Meta remains analyse-only / no write-back."
                         ]
                       }
                     ]
@@ -3163,7 +3163,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "在即開即用、可接駁 Skill 與 MCP 的 AI 對話工作區，分析 Google Ads 與 Meta Ads；Google Ads 優化提案須經人員確認才套用。Meta Ads 只作分析、不會寫入帳戶。"
+                          "在即開即用、可接駁 Skill 與 MCP 的 AI 對話工作區，分析 Google Ads 與 Meta Ads；Google Ads 優化提案須經人員確認才套用。Meta 維持僅分析／不回寫。"
                         ]
                       }
                     ]

@@ -492,7 +492,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "Continuous Google Ads and Meta Ads diagnostics in a ready-to-use AI chat workspace. The product provides bid and budget optimisation recommendations; every change is approved by your team. Meta remains read-only analysis and does not automatically change the ad account."
+                              "Continuous Google Ads and Meta Ads diagnostics in a ready-to-use AI chat workspace. The product provides bid and budget optimisation recommendations; every change is approved by your team. Meta remains analyse-only / no write-back."
                             ]
                           }
                         ]
@@ -1426,7 +1426,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "專責品牌端外部創作者與 KOC 協作的工作室，一站式管理活動簡報、差異化腳本起草、合規審閱與大檔期排程。"
+                              "專責品牌端外部創作者與 KOC 協作的工作室，集中管理活動簡報、差異化腳本起草、合規審閱與大檔期排程。"
                             ]
                           }
                         ]
@@ -1489,7 +1489,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "全天候監測 Google Ads 與 Meta Ads 表現，並提供出價與預算優化建議；每項變更經您的團隊確認後才執行。Meta 維持唯讀分析，不自動修改廣告帳戶。"
+                              "全天候監測 Google Ads 與 Meta Ads 表現，並提供出價與預算優化建議；每項變更經您的團隊確認後才執行。Meta 維持僅分析／不回寫。"
                             ]
                           }
                         ]
