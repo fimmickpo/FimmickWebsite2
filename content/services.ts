@@ -203,7 +203,7 @@ export const services: Service[] = [
     process: [
       { ...p("Select", "篩選"), copy: { en: "Fit, audience and brand safety.", zh: "適配度、受眾及品牌安全。" } },
       { ...p("Brief", "簡報"), copy: { en: "Clear mandatories and checklist.", zh: "清晰的必要事項及清單。" } },
-      { ...p("Review", "審閱"), copy: { en: "Content checked before posting.", zh: "發布前檢查內容。" } },
+      { ...p("Review", "審閱"), copy: { en: "Content checked before posting.", zh: "發佈前檢查內容。" } },
       { ...p("Measure", "衡量"), copy: { en: "Results against the objective.", zh: "按目標衡量成效。" } },
     ],
     aiRole: { en: "Helps shortlist, checks submissions against the brief and drafts reports.", zh: "協助篩選、按簡報檢查提交內容及草擬報告。" },
