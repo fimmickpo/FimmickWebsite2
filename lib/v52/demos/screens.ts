@@ -69,7 +69,7 @@ export const PRODUCT_SCREENS: Record<string, ScreenGroup[]> = {
           sha256: "cd920547466220632a5c19dbbf96b630cd05083f24e94f2b6e13203eee1747a3",
           width: 1920,
           height: 1072,
-          title: T("Free public readiness scan", "免費公開就緒掃描"),
+          title: T("GEO readiness scan", "GEO 就緒度體檢"),
           caption: T(
             `Enter a website address to start; no sign-up and no credit card. The 72 on this page is an illustration, not a result. ${GEO_LIMIT.en}`,
             `輸入網址即可開始，毋須註冊，亦毋須信用卡。頁面上的 72 為示意插圖，並非掃描結果。${GEO_LIMIT["zh-hant"]}`,

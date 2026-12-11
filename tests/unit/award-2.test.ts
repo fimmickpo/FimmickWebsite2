@@ -76,14 +76,14 @@ describe("award pass 2 — microcopy (3.2)", () => {
   });
 
   it("the demo call to action is the booking CTA", () => {
-    expect(ui.requestDemo.en).toBe("Book a 20-minute call");
+    expect(ui.requestDemo.en).toBe("Book a 20-minute consultation");
     expect(ui.requestDemo.zh).toBe("預約 20 分鐘諮詢");
-    expect(intentLabels.demo.en).toBe("Book a 20-minute call");
+    expect(intentLabels.demo.en).toBe("Book a 20-minute consultation");
     expect(intentLabels.demo.zh).toBe("預約 20 分鐘諮詢");
   });
 
   it("buttons are in sentence case", () => {
-    expect(ui.requestDemo.en).toBe("Book a 20-minute call");
+    expect(ui.requestDemo.en).toBe("Book a 20-minute consultation");
     expect(ui.exploreSolutions.en).toBe("Explore solutions");
     expect(ui.discussConfiguration.en).toBe("Scope this product");
   });

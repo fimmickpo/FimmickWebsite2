@@ -41,7 +41,7 @@ export const PRODUCT_PAGE_COPY = {
   faq: { en: "Questions", zh: "常見問題" },
   proof: { en: "In client work", zh: "客戶實例" },
   finalTitle: { en: "Talk it through on a 20-minute call.", zh: "與我們詳細商討。" },
-  cta: { en: "Book a 20-minute call", zh: "預約 20 分鐘諮詢" },
+  cta: { en: "Book a 20-minute consultation", zh: "預約 20 分鐘諮詢" },
   back: { en: "All products", zh: "所有產品" },
   pages: {
     "content-calendar": {
@@ -77,7 +77,7 @@ export const PRODUCT_PAGE_COPY = {
       faqs: [
         { q: { en: "Does it post to Xiaohongshu for us?", zh: "會代我們在小紅書發文嗎？" }, a: { en: "No. Xiaohongshu has no publishing API: post it yourself on Xiaohongshu, then mark it as published here. Marking only changes the calendar status.", zh: "不會。小紅書沒有發佈 API：請先到小紅書手動發文，再回來標記為已發佈。標記只會更改日曆狀態。" } },
         { q: { en: "Which platforms can we plan for?", zh: "可以為哪些平台規劃內容？" }, a: { en: "Xiaohongshu, Instagram and Facebook are platform options in the post flow.", zh: "貼文流程的平台選項包括小紅書、Instagram 及 Facebook。" } },
-        { q: { en: "Who checks a post before it goes out?", zh: "帖文發出前由誰檢查？" }, a: { en: "Your team. The pre-post check helps, and drafts need human checks; publishing arrangements are agreed separately.", zh: "由您的團隊檢查。發文前檢查可提供協助，草稿須經人工檢查；發布安排另行議定。" } },
+        { q: { en: "Who checks a post before it goes out?", zh: "帖文發出前由誰檢查？" }, a: { en: "Your team. The pre-post check helps, and drafts need human checks; publishing arrangements are agreed separately.", zh: "由您的團隊檢查。發文前檢查可提供協助，草稿須經人工檢查；發佈安排另行議定。" } },
       ],
       proof: {
         text: { en: "A food and beverage group runs a shared menu promotion calendar with variants for each branch, and each branch manager reviews every post before it goes out.", zh: "一個餐飲集團以共用的餐單推廣日曆，為每間分店準備不同版本，每間分店的經理在發出前審閱每篇內容。" },
@@ -86,7 +86,7 @@ export const PRODUCT_PAGE_COPY = {
       },
       boundary: {
         en: "Publishing arrangements and supported actions are agreed separately; drafts need human checks.",
-        zh: "發布安排與可支援操作另行議定；草稿須經人工檢查。",
+        zh: "發佈安排與可支援操作另行議定；草稿須經人工檢查。",
       },
       features: [
         { formLine: "L590", text: { en: "Month and week calendar views.", zh: "月及週日曆檢視。" } },
@@ -114,7 +114,7 @@ export const PRODUCT_PAGE_COPY = {
       },
       lead: {
         en: "Review advertising analysis, account snapshots and Google Ads weekly reports in one workspace. Your team reviews the recommendations; the tool does not automatically create, change or publish ads.",
-        zh: "在同一工作空間檢視廣告分析、帳戶快照及 Google Ads 週報。您的團隊審閱建議；工具不會自動建立、更改或發布廣告。",
+        zh: "在同一工作空間檢視廣告分析、帳戶快照及 Google Ads 週報。您的團隊審閱建議；工具不會自動建立、更改或發佈廣告。",
       },
       pains: {
         heading: { en: "Why ad reviews take so long", zh: "為何檢視廣告總是費時" },
@@ -134,7 +134,7 @@ export const PRODUCT_PAGE_COPY = {
         ],
       },
       faqs: [
-        { q: { en: "Will it change our ads?", zh: "它會更改我們的廣告嗎？" }, a: { en: "No. It analyses and recommends. Your team reviews the recommendations; the tool does not create, change or publish ads on its own.", zh: "不會。它負責分析及提出建議，由您的團隊審閱；工具不會自行建立、更改或發布廣告。" } },
+        { q: { en: "Will it change our ads?", zh: "它會更改我們的廣告嗎？" }, a: { en: "No. It analyses and recommends. Your team reviews the recommendations; the tool does not create, change or publish ads on its own.", zh: "不會。它負責分析及提出建議，由您的團隊審閱；工具不會自行建立、更改或發佈廣告。" } },
         { q: { en: "Which ad platforms does it cover?", zh: "涵蓋哪些廣告平台？" }, a: { en: "Conversation-based analysis covers Google Ads and Meta Ads accounts assigned to your workspace. Weekly reports cover Google Ads.", zh: "對話式分析涵蓋工作區已指派的 Google Ads 及 Meta Ads 帳戶；週報涵蓋 Google Ads。" } },
         { q: { en: "How does the confirmation work?", zh: "確認如何運作？" }, a: { en: "The permission mode is shown on screen: confirm each time.", zh: "畫面顯示「權限模式：每次確認」。" } },
       ],

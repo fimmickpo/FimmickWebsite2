@@ -16,7 +16,7 @@ const copy = {
   title: { en: "Growth solutions", zh: "增長方案" },
   lead: {
     en: "Acquire, convert and retain customers with one connected system: specialist services for each stage, AI workflows that prepare the repeated work, and people deciding what goes live.",
-    zh: "以一套互相連繫的系統獲客、轉化及留客：每個階段都有專業服務，AI 流程負責準備重複工作，發布內容則由人決定。",
+    zh: "以一套互相連繫的系統獲客、轉化及留客：每個階段都有專業服務，AI 流程負責準備重複工作，發佈內容則由人決定。",
   },
 };
 

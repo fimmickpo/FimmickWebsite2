@@ -56,7 +56,7 @@ export default async function CasePage({ params }: SlugParams) {
         actions={<LinkButton to={href(locale, contact)} variant="accent">{en ? "Discuss similar work" : zh("討論類似工作", locale)}</LinkButton>}
         aside={
           <dl className="status-panel">
-            <div><dt>{en ? "Publication basis" : zh("發布依據", locale)}</dt><dd className="small">{t(c.publicationBasis, locale)}</dd></div>
+            <div><dt>{en ? "Publication basis" : zh("發佈依據", locale)}</dt><dd className="small">{t(c.publicationBasis, locale)}</dd></div>
             {c.period ? <div><dt>{en ? "Period" : zh("期間", locale)}</dt><dd>{t(c.period, locale)}</dd></div> : null}
           </dl>
         }

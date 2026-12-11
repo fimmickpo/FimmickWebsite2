@@ -89,7 +89,7 @@ export const PRODUCT_VIDEOS = {
     note: { en: "Recorded in the product with sample data; nothing was scheduled or published.", zh: "以示範資料在產品內拍攝，未有排程或發佈任何內容。" },
     scenes: [
       { start: 0, text: "AI Content Calendar" },
-      { start: 2.5, text: "2026年11月的月曆，格子裡是示範標題和佔位圖。看得到「草稿」「已發佈」「靈感」等狀態。「已發佈」是畫面上已有的狀態，不是這次示範發布。" },
+      { start: 2.5, text: "2026年11月的月曆，格子裡是示範標題和佔位圖。看得到「草稿」「已發佈」「靈感」等狀態。「已發佈」是畫面上已有的狀態，不是這次示範發佈。" },
       { start: 20, text: "週檢視，Nov 23 至 Nov 29，同樣是示範內容。11月29日看得到 19:00 和 20:00 兩個時段。本次沒有排程，也沒有發佈。" },
       { start: 34, text: "IG 格狀預覽。帳號是示範品牌 · @demo_brand。格內是幾何佔位圖，不是真實 Instagram 內容。本次沒有點選格內項目。" },
       { start: 48, text: "AI Content Calendar　按日、週或月規劃內容、管理草稿，並在您的團隊批准每篇帖文前完成發佈前檢查。　本片未示範該等步驟。　AI 負責準備，決定權在您的團隊。" },

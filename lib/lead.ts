@@ -104,7 +104,7 @@ export function parseScanLead(input: Input): LeadResult {
 }
 
 /**
- * Call request (the "Book a 20-minute call" form on /contact#book, lib/v52/booking.ts): name, work
+ * Call request (the "Book a 20-minute consultation" form on /contact#book, lib/v52/booking.ts): name, work
  * email, company, optional phone, optional preferred time, optional message, contact consent.
  */
 export const PREFERRED_TIMES = ["weekday-morning", "weekday-afternoon", "any"] as const;

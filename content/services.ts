@@ -203,7 +203,7 @@ export const services: Service[] = [
     process: [
       { ...p("Select", "篩選"), copy: { en: "Fit, audience and brand safety.", zh: "適配度、受眾及品牌安全。" } },
       { ...p("Brief", "簡報"), copy: { en: "Clear mandatories and checklist.", zh: "清晰的必要事項及清單。" } },
-      { ...p("Review", "審閱"), copy: { en: "Content checked before posting.", zh: "發布前檢查內容。" } },
+      { ...p("Review", "審閱"), copy: { en: "Content checked before posting.", zh: "發佈前檢查內容。" } },
       { ...p("Measure", "衡量"), copy: { en: "Results against the objective.", zh: "按目標衡量成效。" } },
     ],
     aiRole: { en: "Helps shortlist, checks submissions against the brief and drafts reports.", zh: "協助篩選、按簡報檢查提交內容及草擬報告。" },
@@ -356,7 +356,7 @@ export const services: Service[] = [
     specialistRole: { en: "Writers, designers and producers craft and refine.", zh: "文案、設計師及製作人員負責創作及修飾。" },
     reviewResponsibility: { en: "Your brand team approves final assets.", zh: "由您的品牌團隊批准最終素材。" },
     included: { en: ["Agreed volume and formats", "Two review rounds"], zh: ["議定的數量及格式", "兩輪審閱"] },
-    excluded: { en: ["Stock or talent licences unless agreed", "Publishing"], zh: ["圖庫或演員授權（另有協議除外）", "發布"] },
+    excluded: { en: ["Stock or talent licences unless agreed", "Publishing"], zh: ["圖庫或演員授權（另有協議除外）", "發佈"] },
     thirdParty: { en: "Licensed assets follow their licence terms.", zh: "授權素材須按其授權條款使用。" },
     sample: { label: { en: "Sample asset record", zh: "素材紀錄示例" }, rows: { en: [["Asset", "Launch caption — 繁中"], ["Source facts", "4 of 4 used"], ["Review", "Approved with edits"], ["Export", "Campaign pack v2 (sample)"]], zh: [["素材", "推出文案——繁中"], ["來源資料", "已使用 4 項中的 4 項"], ["審閱", "修改後批准"], ["匯出", "宣傳套件 v2（示例）"]] } },
     startingScope: { en: "One campaign’s content pack in two languages.", zh: "一次宣傳的雙語內容套件。" },

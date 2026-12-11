@@ -888,7 +888,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   },
                   {
@@ -1147,7 +1147,7 @@
                             "el": "li",
                             "cls": "hitl-step",
                             "c": [
-                              "03 團隊決定並執行"
+                              "03 團隊決定下一步"
                             ]
                           },
                           {
@@ -2972,7 +2972,7 @@
                         "book": true,
                         "id": "hero-cta",
                         "c": [
-                          "Book a 20-minute call"
+                          "Book a 20-minute consultation"
                         ]
                       }
                     ]
@@ -3772,7 +3772,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   },
                   {
@@ -5773,7 +5773,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   },
                   {
@@ -7892,7 +7892,7 @@
                     "cls": "btn btn-primary btn-lg",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   }
                 ]
@@ -10100,7 +10100,7 @@
                         "cls": "btn btn-primary btn-lg",
                         "book": true,
                         "c": [
-                          "Book a 20-minute call"
+                          "Book a 20-minute consultation"
                         ]
                       },
                       {
@@ -11625,7 +11625,7 @@
                     "cls": "btn btn-primary",
                     "book": true,
                     "c": [
-                      "Book a 20-minute call"
+                      "Book a 20-minute consultation"
                     ]
                   }
                 ]

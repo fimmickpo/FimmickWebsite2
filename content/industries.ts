@@ -103,7 +103,7 @@ export const industries: Industry[] = [
     journey: [
       { step: { en: "Trend and conversation brief", zh: "潮流及討論簡報" }, product: "social-listening", copy: { en: "Evidence-linked themes.", zh: "附證據的主題。" } },
       { step: { en: "Creator materials submitted", zh: "創作者提交素材" }, product: "whatsapp-aigc", copy: { en: "Checked against the brief.", zh: "按簡報檢查。" } },
-      { step: { en: "Brand claim review", zh: "品牌宣稱審閱" }, human: true, copy: { en: "Claims checked before posting.", zh: "發布前檢查宣稱。" } },
+      { step: { en: "Brand claim review", zh: "品牌宣稱審閱" }, human: true, copy: { en: "Claims checked before posting.", zh: "發佈前檢查宣稱。" } },
       { step: { en: "Variants exported", zh: "匯出不同版本" }, product: "creativemax", copy: { en: "Per market and language.", zh: "按市場及語言。" } },
     ],
     reviewPoints: { en: ["Brand approves every claim", "Creator content checked against mandatories"], zh: ["每項宣稱由品牌批准", "按必要事項檢查創作者內容"] },
@@ -122,7 +122,7 @@ export const industries: Industry[] = [
     group: "consumer",
     problem: {
       en: "Each outlet posts its own promotions and answers its own messages, so menus, hours and offers drift out of sync online.",
-      zh: "各分店各自發布優惠、回覆訊息，令網上的餐牌、營業時間及優惠資料不一致。",
+      zh: "各分店各自發佈優惠、回覆訊息，令網上的餐牌、營業時間及優惠資料不一致。",
     },
     sources: { en: ["Outlet records (hours, menus)", "Promotion calendar", "Review and message history"], zh: ["分店資料（營業時間、餐牌）", "優惠日程", "評論及訊息記錄"] },
     journey: [
@@ -199,7 +199,7 @@ export const industries: Industry[] = [
     featured: true,
     problem: {
       en: "Expertise sits in people’s heads and past proposals. Enquiries wait while partners are busy, and thought leadership is published irregularly.",
-      zh: "專業知識存在於同事腦海及過往建議書之中；合夥人忙碌時查詢便要等待，專業觀點文章亦未能定期發布。",
+      zh: "專業知識存在於同事腦海及過往建議書之中；合夥人忙碌時查詢便要等待，專業觀點文章亦未能定期發佈。",
     },
     sources: { en: ["Service descriptions and credentials", "Past proposals (approved for reuse)", "Enquiry records", "Expert interviews"], zh: ["服務說明及資歷", "過往建議書（已批准重用）", "查詢紀錄", "專家訪談"] },
     journey: [
@@ -208,8 +208,8 @@ export const industries: Industry[] = [
       { step: { en: "Partner decides", zh: "合夥人決定" }, human: true, copy: { en: "Edits, sends, sets next step.", zh: "修改、發送並訂立下一步。" } },
       { step: { en: "Insight article prepared", zh: "準備觀點文章" }, product: "creativemax", copy: { en: "From expert interview notes, reviewed.", zh: "根據專家訪談筆記撰寫並經審閱。" } },
     ],
-    reviewPoints: { en: ["Partner approves client communication", "Expert approves published opinions"], zh: ["合夥人批准客戶通訊", "專家批准發布的觀點"] },
-    output: { en: "Owned enquiries with timely first responses, and a steady cadence of reviewed insight content.", zh: "有人負責、及時回覆的查詢，以及穩定發布、經審閱的觀點內容。" },
+    reviewPoints: { en: ["Partner approves client communication", "Expert approves published opinions"], zh: ["合夥人批准客戶通訊", "專家批准發佈的觀點"] },
+    output: { en: "Owned enquiries with timely first responses, and a steady cadence of reviewed insight content.", zh: "有人負責、及時回覆的查詢，以及穩定發佈、經審閱的觀點內容。" },
     transformationNeed: { en: "Capture reusable knowledge with clear permission for reuse.", zh: "在清晰的重用許可下，整理可重用的專業知識。" },
     startingScope: { en: "One practice area’s enquiries and a monthly insight article.", zh: "一個業務範疇的查詢及每月一篇觀點文章。" },
     products: ["customer-ops", "creativemax", "aiso"],

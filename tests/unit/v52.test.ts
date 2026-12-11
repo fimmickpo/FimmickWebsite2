@@ -65,7 +65,7 @@ describe("v5.2 public catalog", () => {
     expect(baked).not.toContain("this draft");
     const contact = publishedMain("en", "contact") + publishedMain("zh-hant", "contact");
     // The contact page's booking button pair is the on-site request form (audit fix 2); the email link stays.
-    expect(contact).toContain('<button class="btn btn-primary" type="submit">Book a 20-minute call</button>');
+    expect(contact).toContain('<button class="btn btn-primary" type="submit">Book a 20-minute consultation</button>');
     expect(contact).toContain('<button class="btn btn-primary" type="submit">預約 20 分鐘諮詢</button>');
     expect(contact).toContain('href="mailto:business@fimmick.com"');
   });

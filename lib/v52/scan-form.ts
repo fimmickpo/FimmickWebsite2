@@ -42,7 +42,7 @@ type Labels = { name: string; email: string; company: string; url: string; indus
 
 /** The catalog's current (approved) labels, matched exactly. */
 const LABELS: Record<Locale, Labels> = {
-  en: { name: "Name", email: "Work email", company: "Company", url: "Website URL", industry: "Industry", source: "How did you hear about us?", referred: "Referred by partner", phone: "WhatsApp / phone (optional)", consent: "I agree to be contacted about my scan result.", updates: "Send me occasional updates on AI and AI search from FIMMICK.", button: "Book a 20-minute call" },
+  en: { name: "Name", email: "Work email", company: "Company", url: "Website URL", industry: "Industry", source: "How did you hear about us?", referred: "Referred by partner", phone: "WhatsApp / phone (optional)", consent: "I agree to be contacted about my scan result.", updates: "Send me occasional updates on AI and AI search from FIMMICK.", button: "Book a 20-minute consultation" },
   "zh-hant": { name: "姓名", email: "工作電郵", company: "公司", url: "網站", industry: "行業", source: "您如何得知我們？", referred: "經合作夥伴轉介", phone: "WhatsApp／電話（選填）", consent: "本人同意 FIMMICK 就體檢結果與本人聯絡。", updates: "本人願意接收 FIMMICK 不定期發出的 AI 及 AI 搜尋資訊。", button: "預約 20 分鐘諮詢" },
   "zh-hans": { name: "姓名", email: "工作电邮", company: "公司", url: "网站", industry: "行业", source: "您如何得知我们？", referred: "经合作伙伴转介", phone: "WhatsApp／电话（选填）", consent: "本人同意 FIMMICK 就体检结果与本人联系。", updates: "本人愿意接收 FIMMICK 不定期发出的 AI 及 AI 搜索资讯。", button: "预约 20 分钟咨询" },
 };

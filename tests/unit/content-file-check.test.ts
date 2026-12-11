@@ -35,7 +35,7 @@ const SAMPLE = `# FIMMICK — Content File (sample)
 ## 主 CTA
 | Role | EN | 繁中 | Target |
 |---|---|---|---|
-| Primary | Book a 20-minute call | 預約 20 分鐘諮詢 | mailto:business@fimmick.com |
+| Primary | Book a 20-minute consultation | 預約 20 分鐘諮詢 | mailto:business@fimmick.com |
 
 # home — \`/en\`
 
@@ -91,7 +91,7 @@ describe("content-file parser", () => {
       "AI Solutions for the AI Age",
       "為 AI 時代而設的 AI 方案",
       "GEO / AI SEO",
-      "Book a 20-minute call",
+      "Book a 20-minute consultation",
       "預約 20 分鐘諮詢",
     ]);
     const home = sections.find((s) => s.slug === "home")!;

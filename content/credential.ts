@@ -14,7 +14,7 @@ import { t, type L, type Locale } from "@/lib/i18n";
 export const tagline: L = { en: "AI Solutions for the AI Age", zh: "為 AI 時代而設的 AI 方案" };
 /** Exact. Do not rewrite. */
 export const coreLine: L = {
-  en: "AI is responsible for preparation; decision rights stay with your team.",
+  en: "AI prepares the work, your people decide.",
   zh: "AI 負責準備，決定權在您的團隊。",
 };
 /** Exact contact line, used as written. */

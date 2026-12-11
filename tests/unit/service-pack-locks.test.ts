@@ -8,7 +8,7 @@ import data from "@/content/v52/pages/services.json";
  */
 const SLUGS = ["digitalmarketing", "seo-aeo", "crm-sales", "marketing-automation", "data-hub", "customer-experience", "business-intelligence", "koc-community", "digital-experience", "workflow-automation", "social-listening"];
 const LOCK = {
-  en: { pack: "AI is responsible for preparation; decision rights stay with your team.", cta: "Book a 20-minute consultation", geo: "It measures readiness; it does not track AI mentions or guarantee citations.", meta: "Meta remains analyse-only / no write-back" },
+  en: { pack: "AI prepares the work, your people decide.", cta: "Book a 20-minute consultation", geo: "It measures readiness; it does not track AI mentions or guarantee citations.", meta: "Meta remains analyse-only / no write-back" },
   "zh-hant": { pack: "AI 負責準備，決定權在您的團隊。", cta: "預約 20 分鐘諮詢", geo: "體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。", meta: "Meta 維持僅分析／不回寫" },
 } as const;
 const pages = data as unknown as Record<string, Record<string, { cta: { label: string } }>>;
@@ -29,7 +29,7 @@ describe("service pages: fixed sentences from the 7 Dec 2026 copy", () => {
         expect(page.cta.label).toBe(LOCK[locale].cta);
         if (slug === "seo-aeo" || slug === "business-intelligence") expect(text).toContain(LOCK[locale].geo);
         if (text.includes("AI Ad Copilot")) expect(text).toContain(LOCK[locale].meta);
-        expect(text).not.toMatch(/\bAIP\b|Buyer OS|AISO|GEOAIMax|Book a 20-minute call|運營|發佈|待確認|INTERNAL DRAFT|\bSKU\b/);
+        expect(text).not.toMatch(/\bAIP\b|Buyer OS|AISO|GEOAIMax|Book a 20-minute call|運營|發布|待確認|INTERNAL DRAFT|\bSKU\b/);
       });
     }
   }
