@@ -1231,7 +1231,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "將企業網站轉化為 AI 搜尋引擎易於讀取與評估的結構化資料源，並由 AI agents 每週持續監察及優化。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                              "讓 AI 搜尋引擎更容易讀懂及評估您的網站，並由 AI agents 每週持續監察及優化。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
                             ]
                           }
                         ]
@@ -3554,7 +3554,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "know the source and the permitted use"
+                          "see where your data comes from and how you may use it"
                         ]
                       }
                     ]

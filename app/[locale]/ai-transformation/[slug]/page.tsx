@@ -101,7 +101,7 @@ function Artifact({ id, locale }: { id: WorkstreamId; locale: Locale }) {
           { title: x("Output: export + record", "輸出：匯出＋記錄"), copy: x("Exception route: missing facts go back to the product team.", "例外路線：缺漏資料交回產品團隊。") },
         ]} />
         <h3>{en ? "What the task needs and delivers (example)" : zh("任務需要的資料及應交付的成果（示例）", locale)}</h3>
-        <Table locale={locale} caption={sampleCaption} head={[x("Step", "步驟"), x("Required input", "必需輸入"), x("Permitted actions", "獲准行動"), x("Output", "輸出"), x("Quality criteria", "質素準則")]} rows={[
+        <Table locale={locale} caption={sampleCaption} head={[x("Step", "步驟"), x("Required input", "必需輸入"), x("What this step may do", "這一步可執行的操作"), x("Output", "輸出"), x("Quality criteria", "質素準則")]} rows={[
           [x("Prepare variants", "準備版本"), x("Approved facts; format list", "已確認資料；格式清單"), x("Draft text", "草擬文字"), x("2 variants per format", "每格式 2 個版本"), x("Only listed facts; no price", "只用所列資料；不提價錢")],
           [x("Brand review", "品牌審閱"), x("Drafts with facts shown", "附資料的草稿"), x("Approve / edit / return", "批准／修改／退回"), x("Decision + notes", "決定＋意見"), x("Named reviewer recorded", "記錄指定審閱人")],
           [x("Export", "匯出"), x("Approved items", "已批准內容"), x("Create file", "建立檔案"), x("Labelled export", "已標示的匯出檔"), x("Record ID attached", "附紀錄編號")],

@@ -485,7 +485,7 @@
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "Enterprise billing, access, tokens and review in one place"
+                                          "Manage billing, access, staff AI usage and reviews in one place"
                                         ]
                                       }
                                     ]
@@ -1365,7 +1365,7 @@
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "know the source and the permitted use"
+                                          "see where your data comes from and how you may use it"
                                         ]
                                       }
                                     ]
@@ -2116,7 +2116,7 @@
                               {
                                 "el": "small",
                                 "c": [
-                                  "Enterprise billing, access, tokens and review in one place"
+                                  "Manage billing, access, staff AI usage and reviews in one place"
                                 ]
                               }
                             ]
@@ -2781,7 +2781,7 @@
                               {
                                 "el": "small",
                                 "c": [
-                                  "know the source and the permitted use"
+                                  "see where your data comes from and how you may use it"
                                 ]
                               }
                             ]
@@ -4390,7 +4390,7 @@
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "在同一處管理企業帳單、權限、Token 與審閱"
+                                          "在同一處管理企業帳單、權限、員工 AI 用量及審閱工作"
                                         ]
                                       }
                                     ]
@@ -6034,7 +6034,7 @@
                               {
                                 "el": "small",
                                 "c": [
-                                  "在同一處管理企業帳單、權限、Token 與審閱"
+                                  "在同一處管理企業帳單、權限、員工 AI 用量及審閱工作"
                                 ]
                               }
                             ]

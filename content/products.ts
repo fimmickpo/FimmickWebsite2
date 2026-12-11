@@ -21,8 +21,8 @@ export const products: Product[] = [
     availability: "discuss",
     exampleMode: "illustrative-sample",
     summary: {
-      en: "Turns permitted public conversation about your brand and competitors into a source-linked insight brief.",
-      zh: "把獲准使用的公開討論（品牌及競爭對手）整理成連結來源的洞察簡報。",
+      en: "Turns authorised public conversation about your brand and competitors into an insight brief with source links.",
+      zh: "把可以使用的公開討論（品牌及競爭對手）整理成附來源連結的洞察簡報。",
     },
     whoFor: { en: "Brand, marketing and insight teams who need evidence, not screenshots.", zh: "需要證據而非截圖的品牌、市場推廣及市場研究團隊。" },
     supportedActions: {
@@ -40,7 +40,7 @@ export const products: Product[] = [
     output: { en: "Insight brief with themes, evidence links, priority list and open questions.", zh: "包含主題、證據連結、優先清單及待釐清問題的洞察簡報。" },
     workflow: [
       { title: { en: "Topic set", zh: "話題組合" }, copy: { en: "Brands, competitors, products and exclusions are agreed.", zh: "確認品牌、競爭對手、產品及排除字詞。" } },
-      { title: { en: "Collection", zh: "收集" }, copy: { en: "Mentions are gathered from permitted sources for the period.", zh: "於指定期間從獲准來源收集提及內容。" } },
+      { title: { en: "Collection", zh: "收集" }, copy: { en: "We collect mentions from authorised sources for the period covered by your brief.", zh: "於指定期間從可以使用的來源收集提及內容。" } },
       { title: { en: "Themes and draft", zh: "主題與草稿" }, copy: { en: "AI groups themes and drafts the brief with links.", zh: "AI 歸納主題並草擬附連結的簡報。" } },
       { title: { en: "Analyst sign-off", zh: "分析師確認" }, copy: { en: "An analyst checks, edits and prioritises before sharing.", zh: "分析師檢查、修改及排序後才發出。" } },
     ],
@@ -51,7 +51,7 @@ export const products: Product[] = [
     example: "intelligence",
     faqs: [
       { q: { en: "How is this different from the Social Listening service?", zh: "與社交聆聽服務有何分別？" }, a: { en: "The product prepares the evidence and draft brief. The service adds FIMMICK analysts who define scope, interpret results and present recommendations.", zh: "產品負責整理證據及草擬簡報；服務則加入 FIMMICK 分析師，負責界定範圍、解讀結果及提出建議。" } },
-      { q: { en: "How often is a brief produced?", zh: "多久出一份簡報？" }, a: { en: "The cadence is agreed during configuration — commonly monthly, with ad-hoc alerts reviewed by an analyst.", zh: "頻率在配置時議定，一般為每月一次，另由分析師審閱不定期警示。" } },
+      { q: { en: "How often is a brief produced?", zh: "多久出一份簡報？" }, a: { en: "We agree the schedule with you at the start. Briefs are usually monthly, and an analyst reviews ad-hoc alerts.", zh: "我們會在開始時與您議定簡報頻率，一般為每月一次，另由分析師審閱不定期警示。" } },
     ],
     services: ["social-listening", "business-intelligence"],
   },
@@ -201,7 +201,7 @@ export const products: Product[] = [
       zh: ["每個查詢建立一份紀錄", "建議查詢意圖、負責人及優先次序", "根據已確認答案草擬回覆", "追蹤下一步工作及跟進日期"],
     },
     exclusions: {
-      en: ["Sending messages without an approved, configured channel", "Changing CRM records without a configured connection", "Handling categories you mark as human-only"],
+      en: ["Sending messages before the channel is set up and approved", "Changing CRM records before a connection is set up", "Handling categories you mark as human-only"],
       zh: ["未經批准及設定渠道即發送訊息", "未經設定串接即更改 CRM 紀錄", "處理您標示為只限專人處理的類別"],
     },
     dependencies: {
@@ -216,12 +216,12 @@ export const products: Product[] = [
       { title: { en: "Follow up", zh: "跟進" }, copy: { en: "Next task tracked to close.", zh: "追蹤下一步直至完成。" } },
     ],
     distinction: {
-      en: "Preparing a response is different from sending it, and recording a next task is different from updating a CRM. Each action is configured and approved separately.",
+      en: "Preparing a response is different from sending it, and recording a next task is different from updating a CRM. Each action needs its own setup and approval.",
       zh: "準備回覆不等於發送回覆；記錄下一步工作亦不等於更新 CRM。每項行動均需分別設定及批准。",
     },
     example: "follow-up",
     faqs: [
-      { q: { en: "Can it work with our CRM?", zh: "可以配合我們的 CRM 嗎？" }, a: { en: "It can run alongside one. Writing to a CRM is a configured connection that we scope and test with you.", zh: "可以並行使用；寫入 CRM 屬需與您一同界定及測試的配置串接。" } },
+      { q: { en: "Can it work with our CRM?", zh: "可以配合我們的 CRM 嗎？" }, a: { en: "It can run alongside one. Before it can update your CRM, we agree with you what the connection can do and test it together.", zh: "可以並行使用；寫入 CRM 前，我們會與您一同界定串接可做甚麼並一併測試。" } },
     ],
     services: ["crm-sales", "customer-experience", "whatsapp-automation"],
   },
@@ -239,7 +239,7 @@ export const products: Product[] = [
     },
     whoFor: { en: "Teams maintaining product, property, service or location pages.", zh: "負責維護產品、物業、服務或分店頁面的團隊。" },
     supportedActions: {
-      en: ["Validate structured records", "Draft page copy from record fields", "Show before/after field changes", "Export or publish approved updates through a configured CMS"],
+      en: ["Validate structured records", "Draft page copy from record fields", "Show before/after field changes", "Export or publish approved updates through the content management system set up for your updates"],
       zh: ["驗證結構化紀錄", "根據紀錄欄位草擬頁面文字", "顯示欄位更新前後對照", "透過已設定的 CMS 匯出或發佈已批准更新"],
     },
     exclusions: {

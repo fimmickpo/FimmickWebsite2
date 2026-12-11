@@ -146,7 +146,7 @@ export const workstreams: Workstream[] = [
     artifactLabel: { en: "Workflow blueprint (sample)", zh: "流程藍圖（示例）" },
     deliverables: [
       { title: { en: "Workflow blueprint", zh: "流程藍圖" }, copy: { en: "See what starts the work, who handles each task and decision, and how your team handles handovers and exceptions.", zh: "了解工作如何開始、各項任務與決定由誰負責，以及團隊如何交接和處理例外情況。" } },
-      { title: { en: "What each task needs and delivers", zh: "各項任務需要的資料及應交付的成果" }, copy: { en: "Required inputs, allowed actions and the expected output for each step.", zh: "每個步驟的必需輸入、獲准行動及預期輸出。" } },
+      { title: { en: "What each task needs and delivers", zh: "各項任務需要的資料及應交付的成果" }, copy: { en: "See what each step needs, what it may do and what it should deliver.", zh: "了解每個步驟需要哪些資料、可以執行哪些操作，以及應交付甚麼成果。" } },
       { title: { en: "Human decision map", zh: "人手決策地圖" }, copy: { en: "Where people review, approve, intervene and recover.", zh: "專人在哪些環節審閱、批准、介入及補救。" } },
       { title: { en: "Quality and exception criteria", zh: "質素及例外準則" }, copy: { en: "How outputs are judged and what happens when they fail.", zh: "如何評估輸出，以及輸出不合格時的處理方法。" } },
     ],

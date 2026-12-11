@@ -316,9 +316,9 @@ export const tracks = {
 /** Case-use policy (credential pp. 45, 60, 65, 66), written as rules. No client is named here. */
 export const casePolicy = {
   title: { en: "How we write about our work", zh: "我們如何陳述工作" } as L,
-  lead: { en: "Showcased configurations, proposals and formal deployments are stated separately. Only the type of work and the industry or market are written.", zh: "每個例子都會列明工作類型及行業或市場，並說明屬於示範、提案還是已正式投入使用的項目。" } as L,
+  lead: { en: "Each example tells you whether the work was demonstrated, proposed or put into use. Only the type of work and the industry or market are written.", zh: "每個例子都會列明工作類型及行業或市場，並說明屬於示範、提案還是已正式投入使用的項目。" } as L,
   principles: [
-    { title: { en: "Keep showcases and deployments separate", zh: "展示與部署分開" }, body: { en: "Showcased configurations, proposals and formal deployments are not treated as the same thing.", zh: "您可以辨別哪些做法已作示範、哪些仍屬提案，以及哪些已正式投入使用。" } },
+    { title: { en: "Keep showcases and deployments separate", zh: "展示與部署分開" }, body: { en: "You can see which approaches we demonstrated, which we proposed and which went into use.", zh: "您可以辨別哪些做法已作示範、哪些仍屬提案，以及哪些已正式投入使用。" } },
     { title: { en: "Name a client only once cleared", zh: "客戶清關後才具名" }, body: { en: "A client is named only after they have cleared it. Every case on this website is anonymised.", zh: "客戶確認清關後才會具名。本網站的案例全部匿名。" } },
     { title: { en: "Write only the scope of work", zh: "只寫工作範圍" }, body: { en: "No scores, project duration or piece counts.", zh: "不上分數、工期或件數。" } },
     { title: { en: "If unnamed, use industry anonymity", zh: "無名則用行業匿名" }, body: { en: "Unnamed work is described by industry, and unverified KPIs are not included.", zh: "未具名者以行業匿名說明，亦不上未核實的 KPI。" } },
@@ -326,7 +326,7 @@ export const casePolicy = {
   stagesTitle: { en: "Demonstration, proposal and deployment are kept separate", zh: "示範、提案與正式部署要分開" } as L,
   stagesLead: { en: "Do not read a demonstration or a work reference as a full go-live or as reproducible performance.", zh: "不要把示範說明或作品參考，讀成已全面上線或可複製的成效。" } as L,
   stages: [
-    { label: { en: "Demonstration", zh: "示範" }, title: { en: "Shown configurations and demonstrations", zh: "已展示的設定及示範" }, body: { en: "A demonstration is not reproducible performance, and is not a full go-live.", zh: "示範說明不是可複製的成效，也不是已全面上線。" } },
+    { label: { en: "Demonstration", zh: "示範" }, title: { en: "Examples of how the work could run", zh: "已展示的設定及示範" }, body: { en: "A demonstration is not reproducible performance, and is not a full go-live.", zh: "示範說明不是可複製的成效，也不是已全面上線。" } },
     { label: { en: "Proposal", zh: "提案" }, title: { en: "A submitted proposal or blueprint", zh: "已提交的提案或藍圖" }, body: { en: "A submitted proposal or blueprint is not the same as formal deployment.", zh: "已提交的提案或藍圖，不等於正式部署。" } },
     { label: { en: "Deployment", zh: "部署" }, title: { en: "Formal deployment and ongoing operations", zh: "正式部署與持續營運" }, body: { en: "Creative work references are marked “Not all produced by AI.”", zh: "創意作品參考會註明「非全部由 AI 製作」。" } },
   ] as { label: L; title: L; body: L }[],

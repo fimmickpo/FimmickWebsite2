@@ -20,8 +20,8 @@ export const solutions: Solution[] = [
       zh: "附來源連結的洞察簡報，以及具明確範圍的 AI 搜尋檢視和優先改善清單。",
     },
     inputs: {
-      en: ["Approved topics, brands and competitors", "Permitted public sources or supplied exports", "A defined set of AI-search questions", "Your website pages and approved facts"],
-      zh: ["已確認的話題、品牌及競爭對手", "獲准使用的公開來源或客戶提供的匯出資料", "一組已界定的 AI 搜尋問題", "您的網站頁面及已確認資料"],
+      en: ["Approved topics, brands and competitors", "Public sources we may use, or data you supply as an export", "A defined set of AI-search questions", "Your website pages and approved facts"],
+      zh: ["已確認的話題、品牌及競爭對手", "我們可以使用的公開來源，或您提供的匯出資料", "一組已界定的 AI 搜尋問題", "您的網站頁面及已確認資料"],
     },
     outputs: {
       en: ["Insight brief with linked evidence", "Themes, sentiment notes and open questions", "AI-search answer review for the defined questions", "Prioritised content and page improvements"],
@@ -31,7 +31,7 @@ export const solutions: Solution[] = [
     example: "intelligence",
     workflow: [
       { title: { en: "Define the question", zh: "界定問題" }, copy: { en: "Agree the topics, competitors, markets and AI-search questions that matter to a decision.", zh: "先確認與決策相關的話題、競爭對手、市場及 AI 搜尋問題。" } },
-      { title: { en: "Collect permitted evidence", zh: "收集獲准使用的證據" }, copy: { en: "Listening and AI-search checks run on separate, permitted sources. The two datasets are never mixed.", zh: "社交聆聽與 AI 搜尋檢查各自使用獲准來源，兩組資料不會混合計算。" } },
+      { title: { en: "Gather evidence from sources we may use", zh: "從可以使用的來源收集證據" }, copy: { en: "We use separate, authorised sources for social listening and AI-search checks. The two datasets are never mixed.", zh: "社交聆聽與 AI 搜尋檢查各自使用我們可以使用的來源，兩組資料不會混合計算。" } },
       { title: { en: "Prepare the brief", zh: "整理簡報" }, copy: { en: "AI groups themes, drafts the interpretation and links every point to its source.", zh: "AI 歸納主題、草擬解讀，並把每一點連結到來源。" } },
       { title: { en: "Analyst review", zh: "分析師審閱" }, copy: { en: "A person checks significance, removes weak evidence and sets the priority list.", zh: "由專人判斷重要性、剔除證據不足的內容，並訂定優先次序。" } },
     ],
@@ -49,7 +49,7 @@ export const solutions: Solution[] = [
     },
     faqs: [
       { q: { en: "Is AI-search visibility the same as social listening?", zh: "AI 搜尋曝光與社交聆聽是同一回事嗎？" }, a: { en: "No. Listening looks at public conversation. Our GEO scan shows how ready your website is to be found and recommended by AI search; it measures readiness, it does not track AI mentions or guarantee citations. The two use different data and are reported separately.", zh: "不是。社交聆聽著眼於網上公開討論；GEO 體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。兩者資料來源不同，會分開報告。" } },
-      { q: { en: "Which sources can you monitor?", zh: "可以監察哪些來源？" }, a: { en: "Only sources that are permitted for the engagement — typically public platforms available through licensed tools, or exports you supply. We confirm coverage before starting.", zh: "只限合作範圍內獲准使用的來源，一般是透過授權工具取得的公開平台資料，或由您提供的匯出檔。開始前會先確認覆蓋範圍。" } },
+      { q: { en: "Which sources can you monitor?", zh: "可以監察哪些來源？" }, a: { en: "Only sources we have permission to use for your project — typically public platforms available through licensed tools, or exports you supply. We confirm coverage before starting.", zh: "我們只會使用這次合作可以使用的來源，一般是透過授權工具取得的公開平台資料，或由您提供的匯出檔。開始前會先確認覆蓋範圍。" } },
       { q: { en: "Do you guarantee a ranking in AI answers?", zh: "你們會保證 AI 答案中的排名嗎？" }, a: { en: "No one can guarantee how an AI assistant will answer. We define the questions, record the answers on a date and recommend improvements you can act on.", zh: "沒有人能保證 AI 助手會如何回答。我們會界定問題、按日期記錄答案，並提出您可以執行的改善建議。" } },
     ],
     services: ["social-listening", "seo-aeo", "business-intelligence"],
@@ -103,7 +103,7 @@ export const solutions: Solution[] = [
     },
     faqs: [
       { q: { en: "Who owns the approved content?", zh: "已批准的內容由誰擁有？" }, a: { en: "Content ownership follows your agreement with FIMMICK. The workflow records who approved each item.", zh: "內容擁有權按您與 FIMMICK 的協議處理；流程會記錄每項內容由誰批准。" } },
-      { q: { en: "Can we use our own brand guidelines?", zh: "可以使用我們自己的品牌指引嗎？" }, a: { en: "Yes. Your tone, claims and visual rules are configured as the approved inputs for each workflow.", zh: "可以。您的語調、宣稱及視覺規範會設定為每個流程的已確認輸入。" } },
+      { q: { en: "Can we use our own brand guidelines?", zh: "可以使用我們自己的品牌指引嗎？" }, a: { en: "Yes. Each workflow follows your approved guidance on tone, claims and visuals.", zh: "可以。您的語調、宣稱及視覺規範會設定為每個流程的已確認輸入。" } },
     ],
     services: ["content-creative", "digitalmarketing", "koc-community"],
     industries: ["retail-ecommerce", "beauty-luxury", "food-beverage", "hospitality-travel"],
@@ -143,7 +143,7 @@ export const solutions: Solution[] = [
       { title: { en: "Track the next task", zh: "跟進下一步" }, copy: { en: "The next task and its date stay visible until it is closed.", zh: "下一步工作及日期會一直顯示，直至完成為止。" } },
     ],
     humanDecision: {
-      en: "The assigned owner decides what is sent and when. Preparing a response is not the same as sending it, and no CRM record changes without a configured, approved connection.",
+      en: "The assigned owner decides what is sent and when. Preparing a response is not the same as sending it, and no CRM record changes until the connection is set up and approved.",
       zh: "由獲分派的負責人決定發送內容及時間。準備回覆不等於發送回覆；未經設定及批准的系統串接，不會更改任何 CRM 紀錄。",
     },
     evidence: {
@@ -194,7 +194,7 @@ export const solutions: Solution[] = [
       { title: { en: "Update the record", zh: "更新紀錄" }, copy: { en: "A change starts in the structured record, not in page copy.", zh: "每項變更都由結構化紀錄開始，而不是直接改動頁面文字。" } },
       { title: { en: "Validate fields", zh: "驗證欄位" }, copy: { en: "Required fields and rules are checked; gaps are flagged instead of guessed.", zh: "檢查必填欄位及規則；缺漏會被標示，而不是自行猜測填補。" } },
       { title: { en: "Review the change", zh: "審閱變更" }, copy: { en: "The owner sees the before/after fields and the page preview, then approves or returns it.", zh: "負責人查看更新前後的欄位及頁面預覽，再決定批准或退回。" } },
-      { title: { en: "Export and log", zh: "匯出與記錄" }, copy: { en: "The approved update is exported or published through your configured CMS, with history kept.", zh: "已批准的更新透過已設定的 CMS 匯出或發佈，並保留紀錄。" } },
+      { title: { en: "Export and log", zh: "匯出與記錄" }, copy: { en: "Once your content management system is set up, approved updates can be exported or published through it. A record of each change is kept.", zh: "已批准的更新透過已設定的 CMS 匯出或發佈，並保留紀錄。" } },
     ],
     humanDecision: {
       en: "A content owner approves each change before it reaches a page. Listing preparation does not include inventory, payment, refund or order management.",

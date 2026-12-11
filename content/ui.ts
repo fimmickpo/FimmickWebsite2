@@ -45,7 +45,7 @@ export const ui = {
   exampleMode: { en: "Example mode", zh: "示例性質" },
   availabilityDiscuss: { en: "Set up for your workflow. We confirm fit and timing when we scope it together.", zh: "按您的流程設定。我們會在一同界定範圍時，確認是否合適及時間安排。" },
   availabilityAvailable: { en: "Available", zh: "現已提供" },
-  availabilityConfigured: { en: "Available as a configured workflow", zh: "以已配置流程形式提供" },
+  availabilityConfigured: { en: "Available as a workflow set up for your team", zh: "可按您團隊的需要設定流程" },
   modeSample: { en: "Example using sample data", zh: "互動示例使用虛構資料" },
   modeRecorded: { en: "Recorded demonstration", zh: "錄製示範" },
   modeLive: { en: "Live product", zh: "實際產品" },

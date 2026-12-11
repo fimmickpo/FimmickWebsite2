@@ -909,10 +909,10 @@
       "eyebrow": "Data Hub & Integration",
       "eyebrowLang": "en",
       "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
-      "title": "Data hub & integration: know the source and the permitted use",
+      "title": "Data hub & integration: see where your data comes from and how you may use it",
       "intro": [
         "Integration work starts with provenance and permission — not a new Data Hub product.",
-        "Data integration is a service. FIMMICK offers **no Data Hub product**. Start by identifying where the data comes from, how you may use it, who can approve access and which product will use it. You can choose **FIMMICK AI Platform** to manage team access and tokens, or buy other products independently."
+        "Data integration is a service. FIMMICK offers **no Data Hub product**. Start by identifying where the data comes from, how you may use it, who can approve access and which product will use it. You can choose **FIMMICK AI Platform** to manage team access and staff AI usage, or buy other products independently."
       ],
       "sections": [
         {
@@ -986,7 +986,7 @@
       "title": "數據中樞與整合：先釐清數據來自哪裏、可以怎樣用",
       "intro": [
         "數據整合工作，由釐清數據來源與使用權限開始。",
-        "FIMMICK 提供的是整合服務，**沒有**獨立的 Data Hub 產品。我們會與您確認數據來自哪個系統、可以怎樣使用、誰有權批准存取，以及哪項產品會使用這些數據。您可選用 **FIMMICK AI Platform** 管理團隊的存取權限與 Token，亦可獨立購買其他產品。"
+        "FIMMICK 提供的是整合服務，**沒有**獨立的 Data Hub 產品。我們會與您確認數據來自哪個系統、可以怎樣使用、誰有權批准存取，以及哪項產品會使用這些數據。您可選用 **FIMMICK AI Platform** 管理團隊的存取權限及員工 AI 用量，亦可獨立購買其他產品。"
       ],
       "sections": [
         {

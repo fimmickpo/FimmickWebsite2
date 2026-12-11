@@ -158,8 +158,8 @@ const BOOKING = "/contact#book";
 
 /** The approved sentence the other solution pages use to introduce their product list. */
 const PRODUCTS_BELOW: Record<Locale, string> = {
-  en: "The official products below correspond to this work.",
-  "zh-hant": "下列官方產品對應這項工作。",
+  en: "Explore the products that can help with this work.",
+  "zh-hant": "看看哪些產品可協助您處理這項工作。",
   "zh-hans": "下列官方产品对应这项工作。",
 };
 

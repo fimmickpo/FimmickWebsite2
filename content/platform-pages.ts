@@ -269,8 +269,8 @@ export const workflowTemplates: WorkflowTemplate[] = [
 
 export const runSteps: TitledCopy[] = [
   tc("Trigger", "觸發", "A schedule, a new request or a person starts the workflow.", "由時間表、新要求或人手啟動流程。"),
-  tc("Assemble context", "整合資料", "Only the approved sources for this workflow are loaded.", "只載入此流程已確認的來源。"),
-  tc("Run tasks", "執行任務", "Named steps draft, classify, compare or validate.", "由已命名的步驟草擬、分類、比較或驗證。"),
+  tc("Gather approved sources", "整合資料", "Only the approved sources for this workflow are loaded.", "只載入此流程已確認的來源。"),
+  tc("Run tasks", "執行任務", "The workflow drafts, sorts, compares or checks information one step at a time.", "由已命名的步驟草擬、分類、比較或驗證。"),
   tc("Check", "檢查", "Rules check facts, formats and prohibited content; failures become exceptions.", "以規則檢查資料、格式及禁用內容；不合格即成為例外。"),
   tc("Human review", "人手審閱", "A named reviewer approves, edits or returns the work.", "由指定審閱人批准、修改或退回。"),
   tc("Output", "輸出", "A file you can export, or an approved update to a connected system.", "可匯出的檔案，或經批准後在已連接系統更新的內容。"),
@@ -280,9 +280,9 @@ export const runSteps: TitledCopy[] = [
 export const buildingBlocks: { name: L; role: L; control: L }[] = [
   { name: { en: "Workspace", zh: "工作區" }, role: { en: "Where your team sees workflows, queues and records (FIMMICK AI Platform).", zh: "團隊查看流程、隊列及紀錄的地方（FIMMICK AI Platform）。" }, control: { en: "Access by named user and role", zh: "按指定用戶及角色存取" } },
   { name: { en: "Sources", zh: "來源" }, role: { en: "Approved facts, documents, answer libraries and data exports.", zh: "已確認的資料、文件、答案庫及資料匯出。" }, control: { en: "Listed per workflow; owned by you", zh: "按流程列明，由您擁有" } },
-  { name: { en: "Workflow definition", zh: "流程定義" }, role: { en: "Purpose, steps, rules, reviewers and outputs, written down.", zh: "以文字寫明目的、步驟、規則、審閱人及輸出。" }, control: { en: "Changes are reviewed and versioned", zh: "修改須經審閱並保留版本" } },
+  { name: { en: "How the work is done", zh: "流程定義" }, role: { en: "Purpose, steps, rules, reviewers and outputs, written down.", zh: "以文字寫明目的、步驟、規則、審閱人及輸出。" }, control: { en: "Changes are reviewed and versioned", zh: "修改須經審閱並保留版本" } },
   { name: { en: "AI tasks", zh: "AI 任務" }, role: { en: "Prepares work step by step using only approved models and tools.", zh: "只使用已批准的模型及工具，逐步準備工作。" }, control: { en: "Only listed actions can run", zh: "只可執行清單列明的操作" } },
-  { name: { en: "Checks", zh: "檢查" }, role: { en: "Automated rules for facts, formats and prohibited content.", zh: "針對資料、格式及禁用內容的自動規則。" }, control: { en: "Failures become visible exceptions", zh: "不合格項目成為可見的例外" } },
+  { name: { en: "Checks", zh: "檢查" }, role: { en: "Automated rules for facts, formats and prohibited content.", zh: "針對資料、格式及禁用內容的自動規則。" }, control: { en: "See which items failed a check", zh: "不合格項目成為可見的例外" } },
   { name: { en: "Review queue", zh: "審閱隊列" }, role: { en: "Where people approve, edit or return prepared work.", zh: "由人批准、修改或退回已準備工作的地方。" }, control: { en: "Your team knows who reviews the work next", zh: "團隊知道下一步由誰審閱" } },
   { name: { en: "Outputs & connections", zh: "輸出及串接" }, role: { en: "You receive a labelled export by default. Updates to connected systems require prior agreement.", zh: "預設提供附有標示的匯出檔。如需直接更新已連接的系統，須先議定安排。" }, control: { en: "We agree what each connection can do and test it", zh: "每項串接均先議定用途，再作測試" } },
   { name: { en: "Records", zh: "紀錄" }, role: { en: "Sources, decisions, exceptions and exports for every run.", zh: "每次運作的來源、決定、例外及匯出。" }, control: { en: "Retention agreed per engagement", zh: "保存期按每項合作議定" } },
