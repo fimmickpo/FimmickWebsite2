@@ -240,8 +240,8 @@ describe("t979u Content File metadata (9 Nov 2026)", () => {
 
   it("uses the approved GEO descriptions", () => {
     // Sales-pass corpus (4 Dec 2026) meta_description; D3 is open, so the scan is not called free.
-    expect(v52Doc("en", "products/geo").description).toBe("Turn your website into a structured source that AI search engines can accurately read and evaluate, backed by weekly AI-agent monitoring and optimisation. The GEO readiness scan measures readiness; it does not track AI mentions or guarantee citations.");
-    expect(v52Doc("zh-hant", "products/geo").description).toBe("將企業網站轉化為 AI 搜尋引擎易於讀取與評估的結構化資料源，並由 AI agents 每週持續監察及優化。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。");
+    expect(v52Doc("en", "products/geo").description).toBe("Turn your website into a structured source that AI search engines can accurately read and evaluate, backed by weekly AI-agent monitoring and optimisation.");
+    expect(v52Doc("zh-hant", "products/geo").description).toBe("將企業網站轉化為 AI 搜尋引擎易於讀取與評估的結構化資料源，並由 AI agents 每週持續監察及優化。");
     for (const locale of ["en", "zh-hant"] as const) expect(v52Doc(locale, "products/geo").description).not.toMatch(/free|免費/i);
     expect(v52Doc("en", "products/geo").description).not.toMatch(/top 3|首三項/);
   });

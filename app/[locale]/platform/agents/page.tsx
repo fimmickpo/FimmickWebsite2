@@ -51,7 +51,7 @@ export default async function AgentsPage({ params }: LocaleParams) {
             <ul className="x-list small">
               <li>{en ? "A replacement employee or a headcount figure" : zh("取代員工，或一個人手數字", locale)}</li>
               <li>{en ? "Free to use any data it can reach" : zh("可隨意使用任何能接觸到的資料", locale)}</li>
-              <li>{en ? "Able to publish, send or spend on its own" : zh("可自行發布、發送或支出", locale)}</li>
+              <li>{en ? "Able to publish, send or spend on its own" : zh("可自行發佈、發送或支出", locale)}</li>
             </ul>
           </div>
         }

@@ -96,7 +96,7 @@ function Artifact({ id, locale }: { id: WorkstreamId; locale: Locale }) {
         <h3>{en ? "Workflow blueprint (sample: product launch content)" : zh("流程藍圖（示例：新品推出內容）", locale)}</h3>
         <FlowStrip locale={locale} steps={[
           { title: x("Trigger: launch brief approved", "觸發：新品簡報獲批"), copy: x("Inputs: brief, approved facts, formats.", "輸入：簡報、已確認資料、格式。") },
-          { title: x("Task: prepare variants", "任務：準備不同版本"), copy: x("Allowed: draft copy from facts. Not allowed: add claims, publish.", "獲准：根據資料草擬；不准：加入宣稱、發布。") },
+          { title: x("Task: prepare variants", "任務：準備不同版本"), copy: x("Allowed: draft copy from facts. Not allowed: add claims, publish.", "獲准：根據資料草擬；不准：加入宣稱、發佈。") },
           { title: x("Decision: brand review", "決定：品牌審閱"), copy: x("Approve, edit or return. Edits reset approval.", "批准、修改或退回；修改後須重新批准。") },
           { title: x("Output: export + record", "輸出：匯出＋記錄"), copy: x("Exception route: missing facts go back to the product team.", "例外路線：缺漏資料交回產品團隊。") },
         ]} />

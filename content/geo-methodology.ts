@@ -45,7 +45,7 @@ export const NEW_GEO_METHOD_COPY_FOR_APPROVAL = {
         { en: "A readiness result: one view of how ready the site is for AI search.", zh: "就緒程度結果：一目了然地顯示網站為 AI 搜尋準備得如何。" },
         { en: "Each check, with what the scan found, and the three fixes to take first.", zh: "每項檢查及體檢的發現，以及應先處理的三項修正。" },
         { en: "The report notes evidence coverage.", zh: "報告會註明證據覆蓋範圍。" },
-        { en: "No sign-up is needed for the scan. With a free GEO account you can save the result and share it with a link; your browser can print it to PDF.", zh: "體檢無需註冊。開設免費 GEO 帳戶即可保存結果並以連結分享；亦可透過瀏覽器列印為 PDF。" },
+        { en: "No sign-up is needed for the scan. With a GEO account you can save the result and share it with a link; your browser can print it to PDF.", zh: "體檢無需註冊。開設 GEO 帳戶即可保存結果並以連結分享；亦可透過瀏覽器列印為 PDF。" },
       ],
     },
     {
@@ -72,5 +72,5 @@ export const NEW_GEO_METHOD_COPY_FOR_APPROVAL = {
     { en: "How industry and region change the checks.", zh: "行業及地區如何影響檢查項目。" },
     { en: "The version and date of the current check set, and how changes are announced.", zh: "現行檢查項目的版本及日期，以及如何公佈更新。" },
   ],
-  cta: { en: "Scan your site for free", zh: "免費體檢您的網站" },
+  cta: { en: "Start a GEO readiness scan", zh: "開始 GEO 就緒度體檢" },
 } as const satisfies Record<string, unknown>;

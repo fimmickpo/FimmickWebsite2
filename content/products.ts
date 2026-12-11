@@ -116,7 +116,7 @@ export const products: Product[] = [
     },
     exclusions: {
       en: ["Publishing to channels", "Media buying", "Making claims that are not in the approved facts"],
-      zh: ["發布到各渠道", "媒體採購", "作出已確認資料以外的宣稱"],
+      zh: ["發佈到各渠道", "媒體採購", "作出已確認資料以外的宣稱"],
     },
     dependencies: {
       en: ["Approved product facts and brand rules", "A named reviewer", "Agreed channel formats"],
@@ -131,7 +131,7 @@ export const products: Product[] = [
     ],
     distinction: {
       en: "AI Content Studio prepares and organises content for review. Publishing, scheduling and media buying stay with your team or the relevant service.",
-      zh: "AI Content Studio 負責準備及整理內容供審閱；發布、排程及媒體採購仍由您的團隊或相關服務處理。",
+      zh: "AI Content Studio 負責準備及整理內容供審閱；發佈、排程及媒體採購仍由您的團隊或相關服務處理。",
     },
     example: "content",
     faqs: [
@@ -160,7 +160,7 @@ export const products: Product[] = [
     },
     exclusions: {
       en: ["Customer-service chat or enquiry replies", "Broadcast marketing messages", "Publishing without review"],
-      zh: ["客戶服務對話或查詢回覆", "群發推廣訊息", "未經審閱即發布"],
+      zh: ["客戶服務對話或查詢回覆", "群發推廣訊息", "未經審閱即發佈"],
     },
     dependencies: {
       en: ["A configured WhatsApp Business number and provider", "Participant consent and submission rules", "A brand reviewer"],
@@ -240,22 +240,22 @@ export const products: Product[] = [
     whoFor: { en: "Teams maintaining product, property, service or location pages.", zh: "負責維護產品、物業、服務或分店頁面的團隊。" },
     supportedActions: {
       en: ["Validate structured records", "Draft page copy from record fields", "Show before/after field changes", "Export or publish approved updates through a configured CMS"],
-      zh: ["驗證結構化紀錄", "根據紀錄欄位草擬頁面文字", "顯示欄位更新前後對照", "透過已設定的 CMS 匯出或發布已批准更新"],
+      zh: ["驗證結構化紀錄", "根據紀錄欄位草擬頁面文字", "顯示欄位更新前後對照", "透過已設定的 CMS 匯出或發佈已批准更新"],
     },
     exclusions: {
       en: ["Inventory, payment, refund or order management", "Publishing without an approval rule", "Inventing missing field values"],
-      zh: ["庫存、付款、退款或訂單管理", "未設批核規則即發布", "虛構缺漏的欄位資料"],
+      zh: ["庫存、付款、退款或訂單管理", "未設批核規則即發佈", "虛構缺漏的欄位資料"],
     },
     dependencies: {
       en: ["A structured data source", "Page templates", "CMS access if publishing is in scope"],
-      zh: ["結構化資料來源", "頁面範本", "如包括發布，需可存取 CMS"],
+      zh: ["結構化資料來源", "頁面範本", "如包括發佈，需可存取 CMS"],
     },
     output: { en: "Validated record, reviewed page update, preview/export and change history.", zh: "已驗證紀錄、經審閱的頁面更新、預覽／匯出檔及變更紀錄。" },
     workflow: [
       { title: { en: "Record", zh: "紀錄" }, copy: { en: "Change the source record.", zh: "更新來源紀錄。" } },
       { title: { en: "Validate", zh: "驗證" }, copy: { en: "Rules checked, gaps flagged.", zh: "檢查規則，標示缺漏。" } },
       { title: { en: "Review", zh: "審閱" }, copy: { en: "Before/after and preview approved.", zh: "批核更新前後對照及預覽。" } },
-      { title: { en: "Export", zh: "匯出" }, copy: { en: "Export or publish with history.", zh: "匯出或發布並保留紀錄。" } },
+      { title: { en: "Export", zh: "匯出" }, copy: { en: "Export or publish with history.", zh: "匯出或發佈並保留紀錄。" } },
     ],
     distinction: {
       en: "Website / CMS manages content accuracy. It does not run your shop’s transactions.",
