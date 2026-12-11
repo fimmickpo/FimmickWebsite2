@@ -239,16 +239,16 @@ export const products: Product[] = [
     },
     whoFor: { en: "Teams maintaining product, property, service or location pages.", zh: "負責維護產品、物業、服務或分店頁面的團隊。" },
     supportedActions: {
-      en: ["Validate structured records", "Draft page copy from record fields", "Show before/after field changes", "Export or publish approved updates through the content management system set up for your updates"],
-      zh: ["驗證結構化紀錄", "根據紀錄欄位草擬頁面文字", "顯示欄位更新前後對照", "透過已設定的 CMS 匯出或發佈已批准更新"],
+      en: ["Check each record against its rules", "Draft page copy from record fields", "Show before/after field changes", "Export or publish approved updates through the content management system set up for your updates"],
+      zh: ["按規則核對每份紀錄", "根據紀錄欄位草擬頁面文字", "顯示欄位更新前後對照", "透過已設定的內容管理系統匯出或發佈已獲批准的更新"],
     },
     exclusions: {
       en: ["Inventory, payment, refund or order management", "Publishing without an approval rule", "Inventing missing field values"],
       zh: ["庫存、付款、退款或訂單管理", "未設批核規則即發佈", "虛構缺漏的欄位資料"],
     },
     dependencies: {
-      en: ["A structured data source", "Page templates", "CMS access if publishing is in scope"],
-      zh: ["結構化資料來源", "頁面範本", "如包括發佈，需可存取 CMS"],
+      en: ["A structured data source", "Page templates", "Access to your content management system if publishing is included"],
+      zh: ["結構化資料來源", "頁面範本", "如服務範圍包括發佈，便須有內容管理系統的存取權限"],
     },
     output: { en: "Validated record, reviewed page update, preview/export and change history.", zh: "已驗證紀錄、經審閱的頁面更新、預覽／匯出檔及變更紀錄。" },
     workflow: [
@@ -263,7 +263,7 @@ export const products: Product[] = [
     },
     example: "website-ops",
     faqs: [
-      { q: { en: "Do we need a new CMS?", zh: "需要換新的 CMS 嗎？" }, a: { en: "Not necessarily. We check whether your current CMS can receive updates; otherwise the output is an export.", zh: "未必。我們會檢查現有 CMS 能否接收更新；如不能，輸出會以匯出檔形式提供。" } },
+      { q: { en: "Do we need a new content management system?", zh: "需要更換現有的內容管理系統嗎？" }, a: { en: "Not necessarily. We check whether your current system can receive updates. If it can’t, we provide an export file.", zh: "未必。我們會檢查您現有的系統能否接收更新。如未能接收，我們會提供匯出檔。" } },
     ],
     services: ["ecommerce-growth", "workflow-automation", "data-hub"],
   },

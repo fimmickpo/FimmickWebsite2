@@ -12035,7 +12035,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Agent output is scattered across tools, so no one sees what is ready for review."
+                      "When the work AI prepares is spread across different tools, your team can’t see what’s ready for review."
                     ]
                   },
                   {
@@ -12470,7 +12470,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Agent 產出散落在不同工具，沒有人看清哪些已可審閱。"
+                      "AI 準備的工作分散在不同工具中，團隊難以看清哪些已可審閱。"
                     ]
                   },
                   {

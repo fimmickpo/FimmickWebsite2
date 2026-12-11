@@ -132,7 +132,7 @@ export const workstreams: Workstream[] = [
       zh: ["選定的流程及其負責人", "真實例子，包括較棘手的個案", "流程涉及的系統及資料", "質素標準及批核規則"],
     },
     lenses: [
-      { title: { en: "Task boundaries", zh: "任務界限" }, copy: { en: "Each AI task has a purpose, approved sources, permitted actions and a defined output.", zh: "每項 AI 任務都列明要完成甚麼、可使用哪些已確認的資料、可以做甚麼，以及要交付甚麼。" } },
+      { title: { en: "Task boundaries", zh: "任務界限" }, copy: { en: "For each task, we specify what AI should achieve, which approved sources it can use, what it may do and what it should deliver.", zh: "每項 AI 任務都列明要完成甚麼、可使用哪些已確認的資料、可以做甚麼，以及要交付甚麼。" } },
       { title: { en: "Minimum context", zh: "最少必要資料" }, copy: { en: "The least data each step needs — access is not widened by default.", zh: "每個步驟所需的最少資料，預設不會擴大存取權限。" } },
       { title: { en: "Human decisions", zh: "人手決策" }, copy: { en: "People at publication, sending, spend, sensitive data and exceptions.", zh: "發佈、發送、支出、敏感資料及例外情況均由專人決定。" } },
       { title: { en: "Quality criteria", zh: "質素準則" }, copy: { en: "How a good output is recognised, and what happens when one is not good enough.", zh: "如何判斷輸出合格，以及不合格時如何處理。" } },

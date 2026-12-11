@@ -103,7 +103,7 @@ export const solutions: Solution[] = [
     },
     faqs: [
       { q: { en: "Who owns the approved content?", zh: "已批准的內容由誰擁有？" }, a: { en: "Content ownership follows your agreement with FIMMICK. The workflow records who approved each item.", zh: "內容擁有權按您與 FIMMICK 的協議處理；流程會記錄每項內容由誰批准。" } },
-      { q: { en: "Can we use our own brand guidelines?", zh: "可以使用我們自己的品牌指引嗎？" }, a: { en: "Yes. Each workflow follows your approved guidance on tone, claims and visuals.", zh: "可以。您的語調、宣稱及視覺規範會設定為每個流程的已確認輸入。" } },
+      { q: { en: "Can we use our own brand guidelines?", zh: "可以使用我們自己的品牌指引嗎？" }, a: { en: "Yes. Each workflow follows your approved guidance on tone, claims and visuals.", zh: "可以。每個流程都遵循您已批准的品牌指引，包括用語風格、宣傳聲稱及視覺要求。" } },
     ],
     services: ["content-creative", "digitalmarketing", "koc-community"],
     industries: ["retail-ecommerce", "beauty-luxury", "food-beverage", "hospitality-travel"],
@@ -137,7 +137,7 @@ export const solutions: Solution[] = [
     products: ["customer-ops"],
     example: "follow-up",
     workflow: [
-      { title: { en: "Capture", zh: "記錄" }, copy: { en: "Each enquiry becomes one structured record, whichever channel it came from.", zh: "無論來自哪個渠道，每個查詢都成為一份結構化紀錄。" } },
+      { title: { en: "Capture", zh: "記錄" }, copy: { en: "Each enquiry becomes one record, whichever channel it came from.", zh: "無論來自哪個渠道，每個查詢都成為一份紀錄。" } },
       { title: { en: "Classify and propose", zh: "分類與建議" }, copy: { en: "AI suggests intent, owner and priority, and drafts a response from approved answers.", zh: "AI 建議查詢意圖、負責人及優先次序，並根據已確認答案草擬回覆。" } },
       { title: { en: "Owner decides", zh: "負責人決定" }, copy: { en: "The owner accepts or changes the assignment and edits the response before anything is sent.", zh: "負責人確認或更改分派，並在發送前修改回覆。" } },
       { title: { en: "Track the next task", zh: "跟進下一步" }, copy: { en: "The next task and its date stay visible until it is closed.", zh: "下一步工作及日期會一直顯示，直至完成為止。" } },
@@ -181,8 +181,8 @@ export const solutions: Solution[] = [
       zh: "結構化紀錄、經審閱的內容更新、頁面預覽或匯出檔，以及變更紀錄。",
     },
     inputs: {
-      en: ["Structured records (products, listings, services)", "Field rules and required values", "Page templates", "Approval owner for each content type"],
-      zh: ["結構化紀錄（產品、物業、服務）", "欄位規則及必填資料", "頁面範本", "各類內容的批核負責人"],
+      en: ["Product, listing or service records organised by field", "Field rules and required values", "Page templates", "Approval owner for each content type"],
+      zh: ["按欄位整理的產品、物業或服務紀錄", "欄位規則及必填資料", "頁面範本", "各類內容的批核負責人"],
     },
     outputs: {
       en: ["Validated record with flagged gaps", "Before/after field comparison", "Page preview or export", "Change history"],
@@ -194,7 +194,7 @@ export const solutions: Solution[] = [
       { title: { en: "Update the record", zh: "更新紀錄" }, copy: { en: "A change starts in the structured record, not in page copy.", zh: "每項變更都由結構化紀錄開始，而不是直接改動頁面文字。" } },
       { title: { en: "Validate fields", zh: "驗證欄位" }, copy: { en: "Required fields and rules are checked; gaps are flagged instead of guessed.", zh: "檢查必填欄位及規則；缺漏會被標示，而不是自行猜測填補。" } },
       { title: { en: "Review the change", zh: "審閱變更" }, copy: { en: "The owner sees the before/after fields and the page preview, then approves or returns it.", zh: "負責人查看更新前後的欄位及頁面預覽，再決定批准或退回。" } },
-      { title: { en: "Export and log", zh: "匯出與記錄" }, copy: { en: "Once your content management system is set up, approved updates can be exported or published through it. A record of each change is kept.", zh: "已批准的更新透過已設定的 CMS 匯出或發佈，並保留紀錄。" } },
+      { title: { en: "Export and log", zh: "匯出與記錄" }, copy: { en: "Once your content management system is set up, approved updates can be exported or published through it. A record of each change is kept.", zh: "內容管理系統設定完成後，便可透過系統匯出或發佈已獲批准的更新。每項變更均有紀錄。" } },
     ],
     humanDecision: {
       en: "A content owner approves each change before it reaches a page. Listing preparation does not include inventory, payment, refund or order management.",
@@ -210,7 +210,7 @@ export const solutions: Solution[] = [
     },
     faqs: [
       { q: { en: "Do you manage stock, payments or orders?", zh: "你們會管理庫存、付款或訂單嗎？" }, a: { en: "No. This solution prepares and reviews content. Commerce transactions stay in your commerce platform.", zh: "不會。此方案負責準備及審閱內容；交易仍在您的電商平台處理。" } },
-      { q: { en: "Which CMS do you work with?", zh: "支援哪些 CMS？" }, a: { en: "We confirm compatibility during scoping. Where publishing is not connected, the output is an export your team uploads.", zh: "我們會在界定範圍時確認兼容性；如未連接發佈功能，輸出會是由團隊自行上載的匯出檔。" } },
+      { q: { en: "Which content management systems do you work with?", zh: "支援哪些內容管理系統？" }, a: { en: "We confirm compatibility during scoping. Where publishing is not connected, the output is an export your team uploads.", zh: "我們會在界定範圍時確認兼容性；如未連接發佈功能，輸出會是由團隊自行上載的匯出檔。" } },
       { q: { en: "Can updates go live without approval?", zh: "更新可以不經負責人批准便上線嗎？" }, a: { en: "No. Every change needs its owner’s approval before it reaches a page, and the change history shows who approved it.", zh: "不可以。每項變更在上載頁面前都需要負責人批准，變更紀錄亦會顯示由誰批准。" } },
     ],
     services: ["ecommerce-growth", "workflow-automation", "data-hub"],
