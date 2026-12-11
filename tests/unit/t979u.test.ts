@@ -127,7 +127,7 @@ describe("t979u product names, order and groups", () => {
     const page = publishedMain("en", "products/ad-copilot");
     // 2 Dec 2026 approved rewrite: the same boundary, in the page's "What stays with your team" list.
     // Sales-pass corpus wording of the same boundary (4 Dec 2026).
-    expect(page).toContain("Meta remains analyse-only / no write-back: no proposals are written into the account, and no account changes are made.");
+    expect(page).toContain("Meta Ads is analysis only: no proposals are written into the account, and no account changes are made.");
     expect(page).toContain("verification mode");
   });
 

@@ -6170,7 +6170,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "Meta remains analyse-only / no write-back."
+                          "Meta Ads remains analysis only."
                         ]
                       },
                       " You can review performance and suggestions; the copilot does not write to the Meta account."
@@ -6320,7 +6320,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Meta remains analyse-only / no write-back: no proposals are written into the account, and no account changes are made."
+                      "Meta Ads is analysis only: no proposals are written into the account, and no account changes are made."
                     ]
                   },
                   {
@@ -6658,7 +6658,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "Meta 維持僅分析／不回寫。"
+                          "Meta Ads 只作分析。"
                         ]
                       },
                       "您可以查看表現與建議；系統不會寫入 Meta 帳戶。"
@@ -6808,7 +6808,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Meta 維持僅分析／不回寫：不會將提案寫入帳戶，亦不會改動帳戶。"
+                      "Meta Ads 只作分析：不會將提案寫入帳戶，亦不會改動帳戶。"
                     ]
                   },
                   {
