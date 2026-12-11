@@ -9,11 +9,11 @@ import { publishedChrome, publishedMain } from "../helpers/published";
 describe("booking links (fix 2)", () => {
   it("points only the booking label at the form; email links stay mailto", () => {
     const html =
-      '<a class="btn btn-primary" href="mailto:business@fimmick.com">Book a 20-minute call<svg aria-hidden="true"></svg></a>' +
+      '<a class="btn btn-primary" href="mailto:business@fimmick.com">Book a 20-minute consultation<svg aria-hidden="true"></svg></a>' +
       '<a class="link-arrow" href="mailto:business@fimmick.com">business@fimmick.com</a>' +
       '<a class="btn" href="mailto:business@fimmick.com">Email us about partnerships</a>';
     const out = rewriteBookingLinks(html, "zh-hant");
-    expect(out).toContain('href="/zh-hant/contact#book">Book a 20-minute call<svg');
+    expect(out).toContain('href="/zh-hant/contact#book">Book a 20-minute consultation<svg');
     expect(out.match(/mailto:/g)?.length).toBe(2);
   });
 
@@ -21,7 +21,7 @@ describe("booking links (fix 2)", () => {
     const cat = v52Catalog();
     const sources = [publishedChrome(locale).header, publishedChrome(locale).footer, ...Object.keys(cat.pages).map((id) => publishedMain(locale, id))];
     const left = sources.flatMap((html) => [...presentPublicHtml(html, locale).matchAll(/<a\b[^>]*href="mailto:[^"]*"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim()));
-    expect(left.filter((text) => /Book a 20-minute call|預約 20 分鐘諮詢|预约 20 分钟咨询/.test(text))).toEqual([]);
+    expect(left.filter((text) => /Book a 20-minute consultation|Book a 20-minute call|預約 20 分鐘諮詢|预约 20 分钟咨询/.test(text))).toEqual([]);
   });
 });
 

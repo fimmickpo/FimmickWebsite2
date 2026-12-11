@@ -62,7 +62,7 @@
       "cta": {
         "heading": "Define the work before choosing the solution.",
         "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
-        "label": "Book a 20-minute call"
+        "label": "Book a 20-minute consultation"
       },
       "back": {
         "href": "/en/services#ai-training-and-enablement",
@@ -123,7 +123,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "學習重點、合適工具及工作應用規則由您的團隊確認。參與工作坊不代表獲授權使用機密資料、自行發布或進行未經審閱的系統修改。學習活動不保證採用程度或業務成果。"
+              "text": "學習重點、合適工具及工作應用規則由您的團隊確認。參與工作坊不代表獲授權使用機密資料、自行發佈或進行未經審閱的系統修改。學習活動不保證採用程度或業務成果。"
             }
           ]
         }
@@ -160,7 +160,7 @@
         },
         {
           "type": "p",
-          "text": "When AI prepares evidence packs: **AI is responsible for preparation; decision rights stay with your team.**"
+          "text": "When AI prepares evidence packs: **AI prepares the work, your people decide.**"
         }
       ],
       "sections": [
@@ -431,7 +431,7 @@
       "cta": {
         "heading": "Define the work before choosing the solution.",
         "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
-        "label": "Book a 20-minute call"
+        "label": "Book a 20-minute consultation"
       },
       "back": {
         "href": "/en/services",
@@ -492,7 +492,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "草稿、版本及完成的素材是否採用，均由您的團隊決定。此服務不包括代為發布，亦不保證特定推廣成果。"
+              "text": "草稿、版本及完成的素材是否採用，均由您的團隊決定。此服務不包括代為發佈，亦不保證特定推廣成果。"
             }
           ]
         }
@@ -585,7 +585,7 @@
       "title": "CRM & sales via AI CRM: define responsibility before automation",
       "intro": [
         "Before any follow-up automation, name who drafts, who reviews, and who sends. At FIMMICK that path is **AI CRM** under **Customer Engagement & Follow-up**.",
-        "At FIMMICK the product path is **AI CRM** under **Customer Engagement & Follow-up**. The working sequence is draft → **AI Review** → human send. **AI is responsible for preparation; decision rights stay with your team.**"
+        "At FIMMICK the product path is **AI CRM** under **Customer Engagement & Follow-up**. The working sequence is draft → **AI Review** → human send. **AI prepares the work, your people decide.**"
       ],
       "sections": [
         {
@@ -614,7 +614,7 @@
               "items": [
                 {
                   "q": "Does AI CRM send messages on its own?",
-                  "a": "No. Humans send. **AI is responsible for preparation; decision rights stay with your team.**"
+                  "a": "No. Humans send. **AI prepares the work, your people decide.**"
                 },
                 {
                   "q": "Is AI Review a separate product?",
@@ -722,7 +722,7 @@
         },
         {
           "type": "p",
-          "text": "**AI is responsible for preparation; decision rights stay with your team.**"
+          "text": "**AI prepares the work, your people decide.**"
         }
       ],
       "sections": [
@@ -747,7 +747,7 @@
                 },
                 {
                   "q": "Does CX work send replies automatically?",
-                  "a": "No. Humans send. **AI is responsible for preparation; decision rights stay with your team.**"
+                  "a": "No. Humans send. **AI prepares the work, your people decide.**"
                 },
                 {
                   "q": "How is this different from digital experience or CRM & sales?",
@@ -933,7 +933,7 @@
             },
             {
               "type": "p",
-              "text": "When integrated data feeds drafts or automation: **AI is responsible for preparation; decision rights stay with your team.**"
+              "text": "When integrated data feeds drafts or automation: **AI prepares the work, your people decide.**"
             }
           ]
         },
@@ -962,7 +962,7 @@
                 },
                 {
                   "q": "Will integration auto-publish or auto-send?",
-                  "a": "No. **AI is responsible for preparation; decision rights stay with your team.**"
+                  "a": "No. **AI prepares the work, your people decide.**"
                 }
               ]
             }
@@ -1173,7 +1173,7 @@
                 },
                 {
                   "q": "Does the site go live automatically?",
-                  "a": "No. Go-live stays with your team. **AI is responsible for preparation; decision rights stay with your team.**"
+                  "a": "No. Go-live stays with your team. **AI prepares the work, your people decide.**"
                 },
                 {
                   "q": "Looking for the customer answer and next step instead of page purpose?",
@@ -1358,7 +1358,7 @@
             },
             {
               "type": "p",
-              "text": "When drafts move toward publish or paid changes: **AI is responsible for preparation; decision rights stay with your team.**"
+              "text": "When drafts move toward publish or paid changes: **AI prepares the work, your people decide.**"
             }
           ]
         },
@@ -1396,7 +1396,7 @@
                 },
                 {
                   "q": "Does content publish automatically?",
-                  "a": "No. Calendar and Studio keep human approval before publish. **AI is responsible for preparation; decision rights stay with your team.**"
+                  "a": "No. Calendar and Studio keep human approval before publish. **AI prepares the work, your people decide.**"
                 },
                 {
                   "q": "Where do KOC / influencer programmes go?",
@@ -1452,7 +1452,7 @@
             },
             {
               "type": "p",
-              "text": "當草稿走向發布或付費變更時：**AI 負責準備，決定權在您的團隊。**"
+              "text": "當草稿走向發佈或付費變更時：**AI 負責準備，決定權在您的團隊。**"
             }
           ]
         },
@@ -1489,7 +1489,7 @@
                   "a": "不會。**Meta 維持僅分析／不回寫。**"
                 },
                 {
-                  "q": "內容會否自動發布？",
+                  "q": "內容會否自動發佈？",
                   "a": "不會。AI Content Calendar 與 AI Content Studio 在發佈前保留人工批核。**AI 負責準備，決定權在您的團隊。**"
                 },
                 {
@@ -1579,7 +1579,7 @@
       "cta": {
         "heading": "Define the work before choosing the solution.",
         "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
-        "label": "Book a 20-minute call"
+        "label": "Book a 20-minute consultation"
       },
       "back": {
         "href": "/en/services",
@@ -1741,7 +1741,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Agree the programme brief, the shortlist criteria your brand owns, and the review gates (brief approval, draft review, compliance check). Product: [AI Creator Studio](/en/products/ai-creator-studio). Solution: [Content & Creative Production](/en/solutions/content-production). **AI is responsible for preparation; decision rights stay with your team.**"
+              "text": "Agree the programme brief, the shortlist criteria your brand owns, and the review gates (brief approval, draft review, compliance check). Product: [AI Creator Studio](/en/products/ai-creator-studio). Solution: [Content & Creative Production](/en/solutions/content-production). **AI prepares the work, your people decide.**"
             }
           ]
         },
@@ -1779,7 +1779,7 @@
                 },
                 {
                   "q": "Do you publish creator posts automatically?",
-                  "a": "No. Human gates stay in place. **AI is responsible for preparation; decision rights stay with your team.**"
+                  "a": "No. Human gates stay in place. **AI prepares the work, your people decide.**"
                 },
                 {
                   "q": "Is this a creator marketplace?",
@@ -1968,7 +1968,7 @@
       "title": "Marketing automation services: design the conditions, not just the messages",
       "intro": [
         "Automation fails when only the message is designed. Name the conditions, owners, and stop rules first. There is no Marketing Automation product at FIMMICK — the work maps to **AI CRM** and, for content journeys, **AI Content Calendar**.",
-        "The job is to design the **conditions** — triggers, exclusions, review gates, and who may send or publish — not only the copy. Follow-up and conversation rules map to **AI CRM**. Where the journey is scheduled content, map to **AI Content Calendar**. **AI is responsible for preparation; decision rights stay with your team.**"
+        "The job is to design the **conditions** — triggers, exclusions, review gates, and who may send or publish — not only the copy. Follow-up and conversation rules map to **AI CRM**. Where the journey is scheduled content, map to **AI Content Calendar**. **AI prepares the work, your people decide.**"
       ],
       "lead": [
         {
@@ -2002,7 +2002,7 @@
                 },
                 {
                   "q": "Will journeys send automatically?",
-                  "a": "No. Humans send and approve publish. **AI is responsible for preparation; decision rights stay with your team.**"
+                  "a": "No. Humans send and approve publish. **AI prepares the work, your people decide.**"
                 },
                 {
                   "q": "Where does responsibility-before-automation sit?",
@@ -2115,7 +2115,7 @@
             },
             {
               "type": "p",
-              "text": "When readiness findings lead to content or site changes: **AI is responsible for preparation; decision rights stay with your team.**"
+              "text": "When readiness findings lead to content or site changes: **AI prepares the work, your people decide.**"
             }
           ]
         },
@@ -2252,7 +2252,7 @@
       "title": "Social listening via AI Social Listening / Insight Discovery: keep the evidence with the interpretation",
       "intro": [
         "Insight means evidence you can show beside the reading — not auto-reply, not exact SOV%, and not private-message access. The official product is **AI Social Listening / Insight Discovery**.",
-        "The job is to **keep the evidence with the interpretation**: a managed insight pack your team can review. The official product is **AI Social Listening / Insight Discovery**. When AI prepares packs: **AI is responsible for preparation; decision rights stay with your team.**",
+        "The job is to **keep the evidence with the interpretation**: a managed insight pack your team can review. The official product is **AI Social Listening / Insight Discovery**. When AI prepares packs: **AI prepares the work, your people decide.**",
         "Product: [AI Social Listening / Insight Discovery](/en/products/social-listening). Related solution context for market evidence: [Market Intelligence & AI Search Readiness](/en/solutions/market-intelligence)."
       ],
       "sections": [
@@ -2290,7 +2290,7 @@
                 },
                 {
                   "q": "Does listening auto-reply to customers?",
-                  "a": "No. Insight preparation is not automated reputation reply. **AI is responsible for preparation; decision rights stay with your team.**"
+                  "a": "No. Insight preparation is not automated reputation reply. **AI prepares the work, your people decide.**"
                 },
                 {
                   "q": "How does this sit beside business intelligence or SEO / AEO services?",
@@ -2510,7 +2510,7 @@
       "cta": {
         "heading": "Define the work before choosing the solution.",
         "body": "Bring one current challenge, the material you already have and the decision you need to make. Discuss a practical starting scope with FIMMICK.",
-        "label": "Book a 20-minute call"
+        "label": "Book a 20-minute consultation"
       },
       "back": {
         "href": "/en/services",
@@ -2664,7 +2664,7 @@
       "title": "Workflow automation via AI Ops: map the exceptions as well as the steps",
       "intro": [
         "Happy-path diagrams are not enough. Name the exceptions, the authorised sign-off, and what AI may prepare. The official product is **AI Ops**.",
-        "Real operations need the **exceptions** mapped with the steps: who escalates, who may approve, and what stops the run. At FIMMICK that product is **AI Ops**. AI prepares; authorised people sign off. **AI is responsible for preparation; decision rights stay with your team.**",
+        "Real operations need the **exceptions** mapped with the steps: who escalates, who may approve, and what stops the run. At FIMMICK that product is **AI Ops**. AI prepares; authorised people sign off. **AI prepares the work, your people decide.**",
         "[AI Ops](/en/products/ai-ops)"
       ],
       "sections": [
@@ -2702,7 +2702,7 @@
                 },
                 {
                   "q": "Will exceptions auto-approve?",
-                  "a": "No. Authorised people sign off. **AI is responsible for preparation; decision rights stay with your team.**"
+                  "a": "No. Authorised people sign off. **AI prepares the work, your people decide.**"
                 }
               ]
             }

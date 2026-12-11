@@ -124,7 +124,7 @@ export const integrationNotes: { title: L; copy: L }[] = [
 ];
 
 export const integrationTypes: { name: L; examples: L; mode: L }[] = [
-  { name: { en: "Content management", zh: "內容管理" }, examples: { en: "Website CMS, product or listing records", zh: "網站 CMS、產品或物業資料紀錄" }, mode: { en: "Export by default; publishing when configured", zh: "預設匯出；設定後可發布" } },
+  { name: { en: "Content management", zh: "內容管理" }, examples: { en: "Website CMS, product or listing records", zh: "網站 CMS、產品或物業資料紀錄" }, mode: { en: "Export by default; publishing when configured", zh: "預設匯出；設定後可發佈" } },
   { name: { en: "Customer records", zh: "客戶紀錄" }, examples: { en: "CRM, enquiry inboxes, form submissions", zh: "CRM、查詢收件箱、表格提交" }, mode: { en: "Read and prepare; write-back scoped separately", zh: "讀取及準備；寫回需另行界定" } },
   { name: { en: "Messaging", zh: "訊息渠道" }, examples: { en: "WhatsApp Business via an approved provider, email", zh: "透過認可供應商的 WhatsApp Business、電郵" }, mode: { en: "Draft by default; sending only with approval rules", zh: "預設草擬；只在有批核規則時發送" } },
   { name: { en: "Analytics and listening data", zh: "分析及聆聽資料" }, examples: { en: "Licensed listening tools, analytics exports, supplied spreadsheets", zh: "授權聆聽工具、分析匯出、客戶提供的試算表" }, mode: { en: "Read only", zh: "只讀" } },
@@ -132,7 +132,7 @@ export const integrationTypes: { name: L; examples: L; mode: L }[] = [
 
 export const governancePrinciples: { title: L; copy: L }[] = [
   { title: { en: "Purpose before access", zh: "先有目的，後有權限" }, copy: { en: "A workflow gets the data and tools its defined purpose needs — nothing broader by default.", zh: "流程只獲取其既定目的所需的資料及工具，預設不會開放更多。" } },
-  { title: { en: "People decide material outcomes", zh: "重要結果由人決定" }, copy: { en: "Publishing, sending, spending, sensitive data and exceptions sit with named people.", zh: "發布、發送、支出、敏感資料及例外情況，均由指定人員負責。" } },
+  { title: { en: "People decide material outcomes", zh: "重要結果由人決定" }, copy: { en: "Publishing, sending, spending, sensitive data and exceptions sit with named people.", zh: "發佈、發送、支出、敏感資料及例外情況，均由指定人員負責。" } },
   { title: { en: "Every change is visible", zh: "每項變更都清晰可見" }, copy: { en: "Drafts, edits, approvals, rejections and exports are recorded so the team can see what happened.", zh: "草稿、修改、批准、拒絕及匯出都有記錄，團隊可清楚知道發生了甚麼。" } },
   { title: { en: "Exceptions improve the system", zh: "從例外中改善" }, copy: { en: "Corrections and rejected items feed the next round of rules, facts and prompts.", zh: "修改及被拒絕的內容，會成為下一輪規則、資料及指示的改善依據。" } },
 ];

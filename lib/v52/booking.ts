@@ -1,5 +1,5 @@
 /**
- * "Book a 20-minute call" (audit fix 2, decided 21 Nov 2026: an on-site booking request form,
+ * "Book a 20-minute consultation" (audit fix 2, decided 21 Nov 2026: an on-site booking request form,
  * replacing the mailto: pattern, F02).
  *
  * - rewriteBookingLinks: every link whose text is the booking label and whose href is
@@ -18,7 +18,7 @@ import type { Locale } from "@/lib/i18n";
 import { PREFERRED_TIMES } from "@/lib/lead";
 
 export const BOOKING_LABEL: Record<Locale, string> = {
-  en: "Book a 20-minute call",
+  en: "Book a 20-minute consultation",
   "zh-hant": "預約 20 分鐘諮詢",
   "zh-hans": "预约 20 分钟咨询",
 };

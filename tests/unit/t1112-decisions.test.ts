@@ -38,7 +38,8 @@ describe("12 Nov copy decisions", () => {
       if (!to.includes(from)) expect(text, target).not.toContain(from);
     }
     // Sales-pass corpus (4 Dec 2026) names the scan in the same honesty line: "The GEO readiness scan measures readiness; …".
-    expect(publishedMain("en", "products/geo")).toContain("measures readiness; it does not track AI mentions or guarantee citations.");
+    expect(publishedMain("en", "products/geo")).toContain("Turn your website into a structured source that AI search engines can accurately read and evaluate — backed by weekly AI-agent monitoring and optimisation.");
+    expect(publishedMain("en", "products/geo")).not.toContain("does not track AI mentions or guarantee citations");
     expect(publishedMain("en", "products/geo")).not.toContain("top 3");
     expect(publishedMain("en", "solutions/management")).toContain("Before moving work to AI, decide where to start and which steps a person must review.");
     expect(publishedMain("zh-hant", "products/crm-ops")).toContain("批准一項建議，並不代表該建議已在外部渠道執行。");

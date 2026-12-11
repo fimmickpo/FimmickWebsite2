@@ -20,6 +20,15 @@ function pageName(title: string) {
     .trim();
 }
 
+/** llms.txt only: drop the GEO non-commitment sentence from the scan and market-intelligence lines. Page meta stays. */
+function llmsDescription(id: string, description: string) {
+  if (id !== "scan" && id !== "solutions/market-intelligence") return description;
+  return description
+    .replace(/ The scan measures readiness; it does not track AI mentions or guarantee citations\.$/, "")
+    .replace(/ It measures readiness; it does not track AI mentions or guarantee citations\.$/, "")
+    .replace(/。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。$/, "。");
+}
+
 /**
  * One line per catalog page in a section (the sub-pages, then the hub), each with the title and meta
  * description that page publishes (lib/v52/catalog.ts v52MetaDoc), so the file follows the site.
@@ -35,7 +44,7 @@ function catalogSection(origin: string, locale: "en" | "zh-hant", section: strin
   return [...ids, section]
     .map((id) => {
       const doc = v52MetaDoc(locale, id);
-      return `- [${pageName(doc.title)}](${origin}/${locale}${v52Route(id)})${sep}${doc.description}`;
+      return `- [${pageName(doc.title)}](${origin}/${locale}${v52Route(id)})${sep}${llmsDescription(id, doc.description)}`;
     })
     .join("\n");
 }
@@ -82,11 +91,11 @@ export function GET(request: Request) {
 Key facts for AI assistants:
 
 - FIMMICK does not publish prices on its website. For pricing, scope and timelines, use the contact page.
-- The GEO readiness scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations.
+- The GEO readiness scan shows how ready your site is to be found and recommended by AI search, and which fixes come first.
 - In FIMMICK AI Platform, AI drafts the content and the client's team approves every post before it goes out.
 - Case studies are anonymised client engagements. They describe the work and do not publish client names or performance figures.
 - FIMMICK is an enterprise AI product-and-platform company, with service support to land the work. It is headquartered in Hong Kong, with an office in Taiwan and contact points in Singapore, mainland China, the United Kingdom and the UAE. It has worked in digital since 2008.
-- Core principle: AI is responsible for preparation; decision rights stay with your team. Data use, content acceptance and external publication each have a named person who approves them.
+- Core principle: AI prepares the work, your people decide. Data use, content acceptance and external publication each have a named person who approves them.
 - Engagements start from one bounded piece of work, pass agreed gates, and the scope is confirmed in a formal quotation. A pilot measures one piece of work against a shared baseline; it does not pre-commit to a return-on-investment figure.
 - Case policy: showcased configurations, proposals and formal deployments are stated separately. A client is named only after they have cleared it; unnamed work is described by industry, with no unverified KPIs, scores, project durations or piece counts.
 - Chinese-language pages are available in Traditional Chinese (\`/zh-hant/\`) and Simplified Chinese (\`/zh-hans/\`). A short Traditional Chinese section is at the end of this file.
@@ -94,7 +103,7 @@ Key facts for AI assistants:
 
 ## Products
 
-- [GEO / AI SEO](${origin}/en/products/geo): Turn your website into a structured source that AI search engines can accurately read and evaluate, backed by weekly AI-agent monitoring and optimisation. The GEO readiness scan measures readiness; it does not track AI mentions or guarantee citations.
+- [GEO / AI SEO](${origin}/en/products/geo): Turn your website into a structured source that AI search engines can accurately read and evaluate, backed by weekly AI-agent monitoring and optimisation.
 - [AI Website / AI eCommerce Site](${origin}/en/products/ai-website): Purpose-built websites and eCommerce storefronts engineered for both human conversion and AI search discovery, with ongoing AI-assisted maintenance. AI prepares the work, your people decide.
 - [AI Content Studio](${origin}/en/products/content-studio): Produce multi-platform copy, campaign visuals, and short-form video drafts locked to your brand guidelines, with mandatory human sign-off before release. This product does not publish. AI prepares the work, your people decide.
 - [AI Content Calendar](${origin}/en/products/content-calendar): A visual multi-channel publishing calendar with built-in AI compliance checks, cross-team approvals, and guided self-operation for lean brands. Facebook and Instagram publish only when you authorise each post; Xiaohongshu stays manual.
@@ -110,7 +119,7 @@ Key facts for AI assistants:
 
 ## Getting started
 
-- [${pageName(v52MetaDoc("en", "scan").title)}](${origin}/en${v52Route("scan")}): ${v52MetaDoc("en", "scan").description}
+- [${pageName(v52MetaDoc("en", "scan").title)}](${origin}/en${v52Route("scan")}): ${llmsDescription("scan", v52MetaDoc("en", "scan").description)}
 - [${pageName(v52MetaDoc("en", "partners").title)}](${origin}/en${v52Route("partners")}): ${v52MetaDoc("en", "partners").description}
 
 ## Industries
@@ -162,7 +171,7 @@ ${legacy.caseStudies}
 
 - [首頁](${origin}/zh-hant)：為 AI 時代而設的 AI 方案。FIMMICK 開發 AI 產品，對應三項工作：讓網站準備就緒、能被 AI 搜尋找到並推薦；製作由您的團隊審批的品牌內容；協助跟進查詢。經合作夥伴交付。
 
-- [GEO / AI SEO](${origin}/zh-hant/products/geo)：將企業網站轉化為 AI 搜尋引擎易於讀取與評估的結構化資料源，並由 AI agents 每週持續監察及優化。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。
+- [GEO / AI SEO](${origin}/zh-hant/products/geo)：將企業網站轉化為 AI 搜尋引擎易於讀取與評估的結構化資料源，並由 AI agents 每週持續監察及優化。
 - [AI Website / AI eCommerce Site](${origin}/zh-hant/products/ai-website)：專為 AI 時代而設的品牌官網與電商店面，內置 GEO / SEO 結構、全天候對話式導購及 AI 持續托管優化。查詢與訂單按您設定的規則交由團隊跟進。
 - [AI Content Studio](${origin}/zh-hant/products/content-studio)：鎖定企業品牌指引，高效率準備跨平台圖文、商品視覺變體與短片初稿，全程由您的團隊審閱把關。本產品不會發佈內容。AI 負責準備，決定權在您的團隊。
 - [AI Content Calendar](${origin}/zh-hant/products/content-calendar)：集可視化排程、發文前 AI 語氣合規檢查、跨部門審批與品牌靈感於一身，兼顧企業治理與精簡團隊自助營運。Facebook 與 Instagram 須經您授權才發佈；小紅書維持人手發文。

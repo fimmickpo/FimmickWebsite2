@@ -42,7 +42,7 @@ test.describe("contact booking form", () => {
     for (const route of ["/en", "/zh-hant/products/geo", "/zh-hans/services"]) {
       await page.goto(route);
       const mailtoBooking = await page.locator("a[href^='mailto:']").evaluateAll((links) =>
-        links.filter((a) => /Book a 20-minute call|預約 20 分鐘諮詢|预约 20 分钟咨询/.test(a.textContent ?? "")).length,
+        links.filter((a) => /Book a 20-minute consultation|Book a 20-minute call|預約 20 分鐘諮詢|预约 20 分钟咨询/.test(a.textContent ?? "")).length,
       );
       expect(mailtoBooking, route).toBe(0);
       expect(await page.locator("a[href$='/contact#book']").count(), route).toBeGreaterThan(0);

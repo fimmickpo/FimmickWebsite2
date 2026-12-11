@@ -113,11 +113,11 @@ export const capabilities: Capability[] = [
     titleAccent: { en: "Keep the brand human.", zh: "保留品牌的人味" },
     intro: {
       en: "Turn insight and brand rules into multilingual briefs, concepts, copy and variants — with human taste and approval at every publishable step.",
-      zh: "把洞察及品牌規範轉化為多語言簡報、概念、文案及版本——每個可發布的步驟都由人把關及批准。",
+      zh: "把洞察及品牌規範轉化為多語言簡報、概念、文案及版本——每個可發佈的步驟都由人把關及批准。",
     },
     principle: {
       en: "The system generates options from approved context; people direct the idea, set the standard and own what goes live.",
-      zh: "系統根據已確認的資料產生選項；由人主導創意、訂立標準，並對發布內容負責。",
+      zh: "系統根據已確認的資料產生選項；由人主導創意、訂立標準，並對發佈內容負責。",
     },
     steps: [
       tc("Ground", "定調", "Combine the objective, audience insight, brand system and channel formats.", "結合目標、受眾洞察、品牌系統及渠道格式。"),
@@ -131,7 +131,7 @@ export const capabilities: Capability[] = [
     },
     boundaries: {
       en: ["Nothing is published without approval", "Only facts from the approved list are used", "Talent, music and image rights are cleared by people"],
-      zh: ["未經批准不會發布任何內容", "只使用已確認清單內的資料", "肖像、音樂及圖像版權由人負責處理"],
+      zh: ["未經批准不會發佈任何內容", "只使用已確認清單內的資料", "肖像、音樂及圖像版權由人負責處理"],
     },
     solution: "content-production",
     services: ["content-creative", "digitalmarketing", "koc-community"],
@@ -231,7 +231,7 @@ export type TaskPattern = { name: L; does: L; example: L; never: L };
 export const taskPatterns: TaskPattern[] = [
   { name: { en: "Monitor", zh: "監察" }, does: { en: "Watches approved sources on a schedule.", zh: "按時間表監察已確認的來源。" }, example: { en: "Competitor price pages, listening feeds", zh: "競爭對手價格頁、聆聽資料" }, never: { en: "Scrape sources you are not permitted to use", zh: "擷取未獲准使用的來源" } },
   { name: { en: "Classify", zh: "分類" }, does: { en: "Sorts items by topic, urgency or owner.", zh: "按話題、緊急程度或負責人分類。" }, example: { en: "Enquiries, mentions, requests", zh: "查詢、提及、要求" }, never: { en: "Decide a complaint or sensitive case", zh: "決定投訴或敏感個案" } },
-  { name: { en: "Draft", zh: "草擬" }, does: { en: "Prepares text or visual directions from approved facts.", zh: "根據已確認資料準備文字或視覺方向。" }, example: { en: "Captions, replies, briefs, listings", zh: "文案、回覆、簡報、資料頁" }, never: { en: "Publish or send without approval", zh: "未經批准發布或發送" } },
+  { name: { en: "Draft", zh: "草擬" }, does: { en: "Prepares text or visual directions from approved facts.", zh: "根據已確認資料準備文字或視覺方向。" }, example: { en: "Captions, replies, briefs, listings", zh: "文案、回覆、簡報、資料頁" }, never: { en: "Publish or send without approval", zh: "未經批准發佈或發送" } },
   { name: { en: "Compare", zh: "比較" }, does: { en: "Checks one version against another or against a rule.", zh: "把一個版本與另一版本或規則比較。" }, example: { en: "Draft vs brand rules; this month vs last", zh: "草稿與品牌規範；本月與上月" }, never: { en: "Overrule the reviewer’s judgement", zh: "推翻審閱人的判斷" } },
   { name: { en: "Validate", zh: "驗證" }, does: { en: "Confirms required fields, formats and facts are present.", zh: "確認必填欄位、格式及資料齊全。" }, example: { en: "Listing records, product data, forms", zh: "物業資料、產品資料、表格" }, never: { en: "Invent missing data", zh: "自行編造缺漏資料" } },
   { name: { en: "Summarise", zh: "摘要" }, does: { en: "Condenses long material with references.", zh: "附參考來源濃縮長篇資料。" }, example: { en: "Reports, meeting notes, feedback", zh: "報告、會議紀錄、意見" }, never: { en: "Drop the source reference", zh: "省略來源參考" } },

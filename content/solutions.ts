@@ -37,7 +37,7 @@ export const solutions: Solution[] = [
     ],
     humanDecision: {
       en: "An analyst decides which signals are significant and which improvements are worth doing. AI never publishes a conclusion on its own.",
-      zh: "由分析師判斷哪些訊號重要、哪些改善值得執行。AI 不會自行發布任何結論。",
+      zh: "由分析師判斷哪些訊號重要、哪些改善值得執行。AI 不會自行發佈任何結論。",
     },
     evidence: {
       en: "Listening evidence (what people said, where and when) and AI-search evidence (how named assistants answered the defined questions on a given date) are reported separately, with their own limitations.",
@@ -91,7 +91,7 @@ export const solutions: Solution[] = [
     ],
     humanDecision: {
       en: "A named brand reviewer approves, edits or rejects each item before export. Nothing is published by the workflow.",
-      zh: "由指定的品牌審閱人在匯出前批准、修改或退回每項內容。流程本身不會發布任何內容。",
+      zh: "由指定的品牌審閱人在匯出前批准、修改或退回每項內容。流程本身不會發佈任何內容。",
     },
     evidence: {
       en: "Drafts start from the brief and your approved facts, so reviewers can check each claim against its source.",
@@ -194,7 +194,7 @@ export const solutions: Solution[] = [
       { title: { en: "Update the record", zh: "更新紀錄" }, copy: { en: "A change starts in the structured record, not in page copy.", zh: "每項變更都由結構化紀錄開始，而不是直接改動頁面文字。" } },
       { title: { en: "Validate fields", zh: "驗證欄位" }, copy: { en: "Required fields and rules are checked; gaps are flagged instead of guessed.", zh: "檢查必填欄位及規則；缺漏會被標示，而不是自行猜測填補。" } },
       { title: { en: "Review the change", zh: "審閱變更" }, copy: { en: "The owner sees the before/after fields and the page preview, then approves or returns it.", zh: "負責人查看更新前後的欄位及頁面預覽，再決定批准或退回。" } },
-      { title: { en: "Export and log", zh: "匯出與記錄" }, copy: { en: "The approved update is exported or published through your configured CMS, with history kept.", zh: "已批准的更新透過已設定的 CMS 匯出或發布，並保留紀錄。" } },
+      { title: { en: "Export and log", zh: "匯出與記錄" }, copy: { en: "The approved update is exported or published through your configured CMS, with history kept.", zh: "已批准的更新透過已設定的 CMS 匯出或發佈，並保留紀錄。" } },
     ],
     humanDecision: {
       en: "A content owner approves each change before it reaches a page. Listing preparation does not include inventory, payment, refund or order management.",
@@ -210,7 +210,7 @@ export const solutions: Solution[] = [
     },
     faqs: [
       { q: { en: "Do you manage stock, payments or orders?", zh: "你們會管理庫存、付款或訂單嗎？" }, a: { en: "No. This solution prepares and reviews content. Commerce transactions stay in your commerce platform.", zh: "不會。此方案負責準備及審閱內容；交易仍在您的電商平台處理。" } },
-      { q: { en: "Which CMS do you work with?", zh: "支援哪些 CMS？" }, a: { en: "We confirm compatibility during scoping. Where publishing is not connected, the output is an export your team uploads.", zh: "我們會在界定範圍時確認兼容性；如未連接發布功能，輸出會是由團隊自行上載的匯出檔。" } },
+      { q: { en: "Which CMS do you work with?", zh: "支援哪些 CMS？" }, a: { en: "We confirm compatibility during scoping. Where publishing is not connected, the output is an export your team uploads.", zh: "我們會在界定範圍時確認兼容性；如未連接發佈功能，輸出會是由團隊自行上載的匯出檔。" } },
       { q: { en: "Can updates go live without approval?", zh: "更新可以不經負責人批准便上線嗎？" }, a: { en: "No. Every change needs its owner’s approval before it reaches a page, and the change history shows who approved it.", zh: "不可以。每項變更在上載頁面前都需要負責人批准，變更紀錄亦會顯示由誰批准。" } },
     ],
     services: ["ecommerce-growth", "workflow-automation", "data-hub"],

@@ -102,7 +102,7 @@ export const cinema = {
   record: {
     field: { en: "Care", zh: "保養" } as L,
     valid: { en: "Required fields complete", zh: "必填欄位齊全" } as L,
-    publish: { en: "Publishes after editor approval", zh: "編輯批准後才發布" } as L,
+    publish: { en: "Publishes after editor approval", zh: "編輯批准後才發佈" } as L,
   },
   evidence: {
     eyebrow: { en: "Case-study evidence", zh: "案例證據" } as L,

@@ -19,7 +19,7 @@ import { contextKeys, parseContextWith, type ContextKey, type EnquiryContext, ty
 export { contextKeys, intents, type ContextKey, type EnquiryContext, type Intent } from "./intent-parse";
 
 export const intentLabels: Record<Intent, L> = {
-  demo: { en: "Book a 20-minute call", zh: "預約 20 分鐘諮詢" },
+  demo: { en: "Book a 20-minute consultation", zh: "預約 20 分鐘諮詢" },
   configuration: { en: "Discuss product configuration", zh: "討論產品配置" },
   deployment: { en: "Discuss deployment support", zh: "討論部署支援" },
   managed: { en: "Discuss managed operations", zh: "討論託管營運" },
