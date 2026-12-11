@@ -75,7 +75,9 @@
    the pair does not fit, drops under the button, above the disclaimer that qualifies it. */
 @media (min-width:901px){
 .c2-hero[data-orb="v2"] .c2-ctas{flex-wrap:wrap;row-gap:4px}
-.c2-hero[data-orb="v2"] .c2-scan{white-space:nowrap}
+/* The approved labels are wider than the 26vw column at 901px. They wrap inside the column so the text stays clear of the solid disk. */
+.c2-hero[data-orb="v2"] .c2-call{max-width:100%;height:auto;min-height:60px;white-space:normal;text-align:center}
+.c2-hero[data-orb="v2"] .c2-scan{max-width:100%;height:auto;min-height:44px;white-space:normal}
 }
 /* Chinese hero headline (content fixes, 2 Dec): two phrase boxes, so it breaks 為 AI 時代而設的 / AI 方案
    instead of leaving 方案 alone; a box still wraps inside itself on a narrow phone. And from 901 px the scan
