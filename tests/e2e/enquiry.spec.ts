@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Contact (audit fix 2, decided 21 Nov 2026): "Book a 20-minute consultation" is an on-site request form
+ * Contact (audit fix 2, decided 21 Nov 2026): "Book a 20-minute call" is an on-site request form
  * (#book, POST /api/contact) in every locale, and the email address stays as the secondary option.
  * Nothing says a meeting is confirmed: the page copy and the sent message both say it is not.
  */
@@ -42,7 +42,7 @@ test.describe("contact booking form", () => {
     for (const route of ["/en", "/zh-hant/products/geo", "/zh-hans/services"]) {
       await page.goto(route);
       const mailtoBooking = await page.locator("a[href^='mailto:']").evaluateAll((links) =>
-        links.filter((a) => /Book a 20-minute consultation|預約 20 分鐘諮詢|预约 20 分钟咨询/.test(a.textContent ?? "")).length,
+        links.filter((a) => /Book a 20-minute consultation|Book a 20-minute call|預約 20 分鐘諮詢|预约 20 分钟咨询/.test(a.textContent ?? "")).length,
       );
       expect(mailtoBooking, route).toBe(0);
       expect(await page.locator("a[href$='/contact#book']").count(), route).toBeGreaterThan(0);

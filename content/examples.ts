@@ -310,7 +310,7 @@ export const recordChanges: {
     fields: [
       { name: { en: "Name", zh: "名稱" }, before: { en: "750 ml Bottle — Harbour Blue", zh: "750 毫升水樽——海港藍" }, after: { en: "750 ml Bottle — Harbour Blue", zh: "750 毫升水樽——海港藍" }, changed: false, valid: true },
       { name: { en: "Care", zh: "保養" }, before: { en: "—", zh: "—" }, after: { en: "Hand wash recommended. Lid: top-rack dishwasher safe.", zh: "建議以手清洗。杯蓋：可放洗碗碟機上層。" }, changed: true, valid: true },
-      { name: { en: "Status", zh: "狀態" }, before: { en: "Published", zh: "已發布" }, after: { en: "Published", zh: "已發布" }, changed: false, valid: true },
+      { name: { en: "Status", zh: "狀態" }, before: { en: "Published", zh: "已發佈" }, after: { en: "Published", zh: "已發佈" }, changed: false, valid: true },
     ],
     preview: { title: { en: "750 ml Bottle — Harbour Blue", zh: "750 毫升水樽——海港藍" }, lines: [{ en: "Double-wall stainless steel · Locking lid", zh: "雙層不銹鋼·鎖扣杯蓋" }, { en: "Care: Hand wash recommended. Lid: top-rack dishwasher safe.", zh: "保養：建議以手清洗。杯蓋：可放洗碗碟機上層。" }] },
   },
@@ -321,7 +321,7 @@ export const recordChanges: {
     fields: [
       { name: { en: "Name", zh: "名稱" }, before: { en: "750 ml Bottle — Grey", zh: "750 毫升水樽——灰色" }, after: { en: "750 ml Bottle — Stone", zh: "750 毫升水樽——岩石灰" }, changed: true, valid: true, note: { en: "Matches approved colour list", zh: "符合已確認的顏色清單" } },
       { name: { en: "Image alt text", zh: "圖片替代文字" }, before: { en: "Grey bottle", zh: "灰色水樽" }, after: { en: "Stone-coloured 750 ml bottle", zh: "岩石灰色 750 毫升水樽" }, changed: true, valid: true },
-      { name: { en: "Status", zh: "狀態" }, before: { en: "Published", zh: "已發布" }, after: { en: "Published", zh: "已發布" }, changed: false, valid: true },
+      { name: { en: "Status", zh: "狀態" }, before: { en: "Published", zh: "已發佈" }, after: { en: "Published", zh: "已發佈" }, changed: false, valid: true },
     ],
     preview: { title: { en: "750 ml Bottle — Stone", zh: "750 毫升水樽——岩石灰" }, lines: [{ en: "Double-wall stainless steel · Locking lid", zh: "雙層不銹鋼·鎖扣杯蓋" }, { en: "Colour: Stone", zh: "顏色：岩石灰" }] },
   },

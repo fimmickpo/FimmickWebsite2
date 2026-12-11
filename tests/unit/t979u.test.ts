@@ -248,7 +248,7 @@ describe("t979u Content File metadata (9 Nov 2026)", () => {
 
   // v5.2 catalog; R2.5 SEM-01 n=344–346 (Willy t1081u item 6).
   it("keeps the published solutions descriptions and seminar titles", () => {
-    expect(v52Doc("en", "solutions").description).toBe("First recognise your situation, then choose the one job to start with. Solution pages point to the related official products. AI is responsible for preparation; decision rights stay with your team.");
+    expect(v52Doc("en", "solutions").description).toBe("First recognise your situation, then choose the one job to start with. Solution pages point to the related official products. AI prepares the work, your people decide.");
     expect(v52Doc("zh-hant", "solutions").description).toBe("先認清您所處的情況，再決定由哪一項工作開始。方案頁指向相關的官方產品。AI 負責準備，決定權在您的團隊。");
     expect(v52Doc("en", "seminars").title).toBe("Seminars | FIMMICK");
     expect(v52Doc("zh-hant", "seminars").title).toBe("講座｜FIMMICK");

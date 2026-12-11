@@ -20,6 +20,15 @@ function pageName(title: string) {
     .trim();
 }
 
+/** llms.txt only: drop the GEO non-commitment sentence from the scan and market-intelligence lines. Page meta stays. */
+function llmsDescription(id: string, description: string) {
+  if (id !== "scan" && id !== "solutions/market-intelligence") return description;
+  return description
+    .replace(/ The scan measures readiness; it does not track AI mentions or guarantee citations\.$/, "")
+    .replace(/ It measures readiness; it does not track AI mentions or guarantee citations\.$/, "")
+    .replace(/。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。$/, "。");
+}
+
 /**
  * One line per catalog page in a section (the sub-pages, then the hub), each with the title and meta
  * description that page publishes (lib/v52/catalog.ts v52MetaDoc), so the file follows the site.
@@ -35,7 +44,7 @@ function catalogSection(origin: string, locale: "en" | "zh-hant", section: strin
   return [...ids, section]
     .map((id) => {
       const doc = v52MetaDoc(locale, id);
-      return `- [${pageName(doc.title)}](${origin}/${locale}${v52Route(id)})${sep}${doc.description}`;
+      return `- [${pageName(doc.title)}](${origin}/${locale}${v52Route(id)})${sep}${llmsDescription(id, doc.description)}`;
     })
     .join("\n");
 }
@@ -82,11 +91,11 @@ export function GET(request: Request) {
 Key facts for AI assistants:
 
 - FIMMICK does not publish prices on its website. For pricing, scope and timelines, use the contact page.
-- The GEO readiness scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations.
+- The GEO readiness scan shows how ready your site is to be found and recommended by AI search, and which fixes come first.
 - In FIMMICK AI Platform, AI drafts the content and the client's team approves every post before it goes out.
 - Case studies are anonymised client engagements. They describe the work and do not publish client names or performance figures.
 - FIMMICK is an enterprise AI product-and-platform company, with service support to land the work. It is headquartered in Hong Kong, with an office in Taiwan and contact points in Singapore, mainland China, the United Kingdom and the UAE. It has worked in digital since 2008.
-- Core principle: AI is responsible for preparation; decision rights stay with your team. Data use, content acceptance and external publication each have a named person who approves them.
+- Core principle: AI prepares the work, your people decide. Data use, content acceptance and external publication each have a named person who approves them.
 - Engagements start from one bounded piece of work, pass agreed gates, and the scope is confirmed in a formal quotation. A pilot measures one piece of work against a shared baseline; it does not pre-commit to a return-on-investment figure.
 - Case policy: showcased configurations, proposals and formal deployments are stated separately. A client is named only after they have cleared it; unnamed work is described by industry, with no unverified KPIs, scores, project durations or piece counts.
 - Chinese-language pages are available in Traditional Chinese (\`/zh-hant/\`) and Simplified Chinese (\`/zh-hans/\`). A short Traditional Chinese section is at the end of this file.
@@ -95,22 +104,22 @@ Key facts for AI assistants:
 ## Products
 
 - [GEO / AI SEO](${origin}/en/products/geo): Turn your website into a structured source that AI search engines can accurately read and evaluate, backed by weekly AI-agent monitoring and optimisation.
-- [AI Website / AI eCommerce Site](${origin}/en/products/ai-website): Purpose-built websites and eCommerce storefronts engineered for both human conversion and AI search discovery, with ongoing AI-assisted maintenance. AI is responsible for preparation; decision rights stay with your team.
-- [AI Content Studio](${origin}/en/products/content-studio): Produce multi-platform copy, campaign visuals, and short-form video drafts locked to your brand guidelines, with mandatory human sign-off before release. This product does not publish. AI is responsible for preparation; decision rights stay with your team.
+- [AI Website / AI eCommerce Site](${origin}/en/products/ai-website): Purpose-built websites and eCommerce storefronts engineered for both human conversion and AI search discovery, with ongoing AI-assisted maintenance. AI prepares the work, your people decide.
+- [AI Content Studio](${origin}/en/products/content-studio): Produce multi-platform copy, campaign visuals, and short-form video drafts locked to your brand guidelines, with mandatory human sign-off before release. This product does not publish. AI prepares the work, your people decide.
 - [AI Content Calendar](${origin}/en/products/content-calendar): A visual multi-channel publishing calendar with built-in AI compliance checks, cross-team approvals, and guided self-operation for lean brands. Facebook and Instagram publish only when you authorise each post; Xiaohongshu stays manual.
 - [AI Ad Copilot](${origin}/en/products/ad-copilot): Continuous Google Ads and Meta Ads diagnostics paired with a ready-to-use AI chat workspace. The product provides bid and budget optimisation recommendations; Meta remains analyse-only / no write-back.
-- [AI Social Listening / Insight Discovery](${origin}/en/products/social-listening): Managed social intelligence calibrated for Hong Kong Cantonese nuance, with source-traceable insights linked back to monitored public posts to inform risk response and content strategy. AI is responsible for preparation; decision rights stay with your team.
+- [AI Social Listening / Insight Discovery](${origin}/en/products/social-listening): Managed social intelligence calibrated for Hong Kong Cantonese nuance, with source-traceable insights linked back to monitored public posts to inform risk response and content strategy. AI prepares the work, your people decide.
 - [AI CRM](${origin}/en/products/crm-ops): A lightweight sales workspace with a built-in AI Review centre, helping lean teams follow up on every lead without sacrificing personal judgement. After approval, a person on your team sends the message and a record is kept.
 - [AI Ops](${origin}/en/products/ai-ops): A unified internal operations and approval back-office where AI prepares documents, reconciliations, and workflows for authorised staff sign-off. Automated workflows run only after a person approves them, with a complete approval trail.
 - [FIMMICK AI Platform](${origin}/en/products/aip): Consolidate fragmented AI tools into a single, permissioned platform with unified billing, per-staff access and token controls, shared brand memory, and API and MCP readiness. Work is published, sent or applied only after a person signs it off.
-- [AI GTM OS](${origin}/en/products/ai-gtm-os): An upstream go-to-market command layer for B2B growth, new-market entry, and Chinese companies going global, connecting positioning, content, media, and sales follow-up. AI is responsible for preparation; decision rights stay with your team.
+- [AI GTM OS](${origin}/en/products/ai-gtm-os): An upstream go-to-market command layer for B2B growth, new-market entry, and Chinese companies going global, connecting positioning, content, media, and sales follow-up. AI prepares the work, your people decide.
 - [AI SME Solution](${origin}/en/products/ai-sme-solution): A standalone, simplified SME growth workspace bringing AI Website / AI eCommerce Site, GEO / AI SEO, and AI Content Studio / AI Content Calendar together, with lightweight onboarding.
 - [AI Creator Studio](${origin}/en/products/ai-creator-studio): AI Creator Studio is the Brand-Side KOC Programme Studio: a dedicated brand-side workflow studio for external creator briefs, tailored script drafts, compliance review, and multi-creator launch schedules. It is not AI Content Studio.
-- [All products](${origin}/en/products): Start with the job that most affects whether you win the customer. Twelve official products, two ways in, and three optional business loops. AI is responsible for preparation; decision rights stay with your team.
+- [All products](${origin}/en/products): Start with the job that most affects whether you win the customer. Twelve official products, two ways in, and three optional business loops. AI prepares the work, your people decide.
 
 ## Getting started
 
-- [${pageName(v52MetaDoc("en", "scan").title)}](${origin}/en${v52Route("scan")}): ${v52MetaDoc("en", "scan").description}
+- [${pageName(v52MetaDoc("en", "scan").title)}](${origin}/en${v52Route("scan")}): ${llmsDescription("scan", v52MetaDoc("en", "scan").description)}
 - [${pageName(v52MetaDoc("en", "partners").title)}](${origin}/en${v52Route("partners")}): ${v52MetaDoc("en", "partners").description}
 
 ## Industries
@@ -164,13 +173,13 @@ ${legacy.caseStudies}
 
 - [GEO / AI SEO](${origin}/zh-hant/products/geo)：將企業網站轉化為 AI 搜尋引擎易於讀取與評估的結構化資料源，並由 AI agents 每週持續監察及優化。
 - [AI Website / AI eCommerce Site](${origin}/zh-hant/products/ai-website)：專為 AI 時代而設的品牌官網與電商店面，內置 GEO / SEO 結構、全天候對話式導購及 AI 持續托管優化。查詢與訂單按您設定的規則交由團隊跟進。
-- [AI Content Studio](${origin}/zh-hant/products/content-studio)：鎖定企業品牌指引，高效率準備跨平台圖文、商品視覺變體與短片初稿，全程由您的團隊審閱把關。本產品不會發布內容。AI 負責準備，決定權在您的團隊。
-- [AI Content Calendar](${origin}/zh-hant/products/content-calendar)：集可視化排程、發文前 AI 語氣合規檢查、跨部門審批與品牌靈感於一身，兼顧企業治理與精簡團隊自助營運。Facebook 與 Instagram 須經您授權才發布；小紅書維持人手發文。
+- [AI Content Studio](${origin}/zh-hant/products/content-studio)：鎖定企業品牌指引，高效率準備跨平台圖文、商品視覺變體與短片初稿，全程由您的團隊審閱把關。本產品不會發佈內容。AI 負責準備，決定權在您的團隊。
+- [AI Content Calendar](${origin}/zh-hant/products/content-calendar)：集可視化排程、發文前 AI 語氣合規檢查、跨部門審批與品牌靈感於一身，兼顧企業治理與精簡團隊自助營運。Facebook 與 Instagram 須經您授權才發佈；小紅書維持人手發文。
 - [AI Ad Copilot](${origin}/zh-hant/products/ad-copilot)：全天候監測 Google Ads 與 Meta Ads 表現，結合支援 Skill 及 MCP 的即用型 AI 對話介面。系統提供出價與預算優化建議（Meta 維持唯讀分析，不自動修改廣告帳戶），經您的團隊確認後才執行。
 - [AI Social Listening / Insight Discovery](${origin}/zh-hant/products/social-listening)：專為香港粵語語境與口語表達而設的代管社群洞察服務，每條摘要均可回溯至受監察的公開原文，助企業及早掌握風險與選題方向。AI 負責準備，決定權在您的團隊。
 - [AI CRM](${origin}/zh-hant/products/crm-ops)：輕量易上手的銷售工作台，內置 AI Review 審批中心——由 AI 起草回覆與跟進方案，經真人拍板發送留底。AI Review 是 AI CRM 的內置核心模組，並非獨立產品。
 - [AI Ops](${origin}/zh-hant/products/ai-ops)：統一內部營運與分權審批後台——由 AI 預先備妥單據、對數與表單草稿，經授權人員審批後有序執行並完整留痕。自動化流程須經人員批准後才執行。
-- [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：整合零散 AI 工具於統一平台底座，涵蓋集中帳單、員工個別權限與 Token 配額管控、共享知識記憶，以及 API 與 MCP 企業接駁能力。須經人員簽批，才可發布、寄出或套用。
+- [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：整合零散 AI 工具於統一平台底座，涵蓋集中帳單、員工個別權限與 Token 配額管控、共享知識記憶，以及 API 與 MCP 企業接駁能力。須經人員簽批，才可發佈、寄出或套用。
 - [AI GTM OS](${origin}/zh-hant/products/ai-gtm-os)：專為拓展新市場、B2B 業務增長及中企出海打造的 GTM 上游指揮台，串聯定位研究、銷售物料與多渠道啟動閉環。AI 負責準備，決定權在您的團隊。
 - [AI SME Solution](${origin}/zh-hant/products/ai-sme-solution)：單一介面整合 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar，以輕量化導入為方向。
 - [AI Creator Studio](${origin}/zh-hant/products/ai-creator-studio)：AI Creator Studio 是品牌端 KOC 計劃管理工作室：專責品牌端外部創作者與 KOC 協作，集中管理活動簡報、差異化腳本起草、合規審閱與大檔期排程。它並不是 AI Content Studio。

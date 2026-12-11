@@ -1147,7 +1147,7 @@
                             "el": "li",
                             "cls": "hitl-step",
                             "c": [
-                              "03 團隊決定並執行"
+                              "03 團隊決定下一步"
                             ]
                           },
                           {
@@ -1710,7 +1710,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "整合零散 AI 工具於統一平台底座，涵蓋集中帳單、員工個別權限與 Token 配額管控、共享知識記憶，以及 API 與 MCP 企業接駁能力。須經人員簽批，才可發布、寄出或套用。"
+                              "整合零散 AI 工具於統一平台底座，涵蓋集中帳單、員工個別權限與 Token 配額管控、共享知識記憶，以及 API 與 MCP 企業接駁能力。須經人員簽批，才可發佈、寄出或套用。"
                             ]
                           }
                         ]
@@ -4338,7 +4338,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "把整場活動作為整體來規劃"
+                          "整合規劃及執行各渠道推廣活動"
                         ]
                       }
                     ]
@@ -4356,7 +4356,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "先講清楚哪些搜尋工作最重要"
+                          "找出最值得優先處理的 SEO 與 GEO 工作"
                         ]
                       }
                     ]
@@ -4374,7 +4374,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "自動化之前先定責任"
+                          "讓每個商機都有專人負責跟進"
                         ]
                       }
                     ]
@@ -4392,7 +4392,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "先設計條件，不只寫訊息"
+                          "按清晰條件，在合適時機向顧客發出合適訊息"
                         ]
                       }
                     ]
@@ -4428,7 +4428,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "Seminars 與清晰的下一步對話"
+                          "講座培訓，並規劃清晰的下一步"
                         ]
                       }
                     ]
@@ -4446,7 +4446,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "先弄清來源與允許用途"
+                          "整合分散的業務數據，並釐清資料用途"
                         ]
                       }
                     ]
@@ -4464,7 +4464,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "定義答案與下一步"
+                          "讓客戶更快得到清晰答覆及下一步指引"
                         ]
                       }
                     ]
@@ -4482,7 +4482,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "開儀表板之前先定義指標"
+                          "統一指標定義，讓報告支援業務決策"
                         ]
                       }
                     ]
@@ -4500,7 +4500,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "清晰簡報，慎重候選名單"
+                          "以清晰簡報挑選合適的 KOL 及 KOC"
                         ]
                       }
                     ]
@@ -4518,7 +4518,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "給頁面一個清晰用途"
+                          "讓每個網頁都有清晰目的，引導訪客採取下一步"
                         ]
                       }
                     ]
@@ -4536,7 +4536,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "步驟之外，也要畫出例外"
+                          "連同例外情況一併設計的自動化工作流程"
                         ]
                       }
                     ]
@@ -4554,7 +4554,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "把證據與解讀一齊保留"
+                          "以有實據支持的社交聆聽洞察，支援決策"
                         ]
                       }
                     ]
@@ -4565,7 +4565,7 @@
                 "el": "p",
                 "cls": "svc-dir-next",
                 "c": [
-                  "請由",
+                  "您可從",
                   {
                     "el": "a",
                     "href": "/zh-hant/products",
@@ -4573,7 +4573,7 @@
                       "官方產品"
                     ]
                   },
-                  "與",
+                  "或",
                   {
                     "el": "a",
                     "href": "/zh-hant/solutions",
@@ -4581,7 +4581,7 @@
                       "官方方案"
                     ]
                   },
-                  "進入。先選符合工作的服務頁，再進入該頁點名的官方產品。"
+                  "開始，亦可先選擇最貼近您業務需要的服務，再了解相關的官方產品。"
                 ]
               }
             ]
@@ -4606,7 +4606,7 @@
                 "faq": [
                   {
                     "q": "應由服務還是產品開始？",
-                    "a": "已知產品就由產品開始。"
+                    "a": "如果您已知道需要哪一項產品，可直接從該產品開始。"
                   }
                 ]
               }
@@ -5761,7 +5761,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "Talk through your own workflow in a 20-minute consultation."
+                  "Talk through your own workflow on a 20-minute call."
                 ]
               },
               {
@@ -6945,7 +6945,7 @@
               {
                 "el": "p",
                 "c": [
-                  "The urgent job is not the same in every industry or team. FIMMICK first helps you see the decision and the risk in your situation. AI is responsible for preparation; decision rights stay with your team. Before work starts, we confirm the job, the material required, and the review steps."
+                  "The urgent job is not the same in every industry or team. FIMMICK first helps you see the decision and the risk in your situation. AI prepares the work, your people decide. Before work starts, we confirm the job, the material required, and the review steps."
                 ]
               }
             ]
@@ -9943,7 +9943,7 @@
                     "el": "p",
                     "cls": "brandline-hero",
                     "c": [
-                      "AI is responsible for preparation; decision rights stay with your team."
+                      "AI prepares the work, your people decide."
                     ]
                   }
                 ]
@@ -9967,7 +9967,7 @@
                   {
                     "el": "h2",
                     "c": [
-                      "AI is responsible for preparation; decision rights stay with your team."
+                      "AI prepares the work, your people decide."
                     ]
                   },
                   {
@@ -10088,7 +10088,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "For product enquiries, book a 20-minute consultation, or start with a GEO readiness scan. For anything else, email us at business@fimmick.com."
+                      "For product enquiries, book a 20-minute call, or start with a GEO readiness scan. For anything else, email us at business@fimmick.com."
                     ]
                   },
                   {

@@ -36,7 +36,8 @@ export function v52Doc(locale: Locale, id: string): V52Doc {
 }
 
 /** Shortest description accepted (Latin matches tests/e2e/seo.spec.ts, 70–160): CJK text carries more per character. */
-const MIN_DESCRIPTION = { latin: 70, cjk: 25 };
+// 22: the approved zh-hant data-hub description is 22 characters.
+const MIN_DESCRIPTION = { latin: 70, cjk: 22 };
 
 /**
  * Why a description cannot be a search snippet, or null when it can. A description that repeats

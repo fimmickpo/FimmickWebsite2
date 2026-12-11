@@ -134,7 +134,7 @@ export const workstreams: Workstream[] = [
     lenses: [
       { title: { en: "Task boundaries", zh: "任務界限" }, copy: { en: "Each AI task has a purpose, approved sources, permitted actions and a defined output.", zh: "每項 AI 任務都有目的、已確認來源、獲准行動及明確輸出。" } },
       { title: { en: "Minimum context", zh: "最少必要資料" }, copy: { en: "The least data each step needs — access is not widened by default.", zh: "每個步驟所需的最少資料，預設不會擴大存取權限。" } },
-      { title: { en: "Human decisions", zh: "人手決策" }, copy: { en: "People at publication, sending, spend, sensitive data and exceptions.", zh: "發布、發送、支出、敏感資料及例外情況均由專人決定。" } },
+      { title: { en: "Human decisions", zh: "人手決策" }, copy: { en: "People at publication, sending, spend, sensitive data and exceptions.", zh: "發佈、發送、支出、敏感資料及例外情況均由專人決定。" } },
       { title: { en: "Quality criteria", zh: "質素準則" }, copy: { en: "How a good output is recognised, and what happens when one is not good enough.", zh: "如何判斷輸出合格，以及不合格時如何處理。" } },
     ],
     stages: [

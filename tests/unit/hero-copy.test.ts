@@ -8,7 +8,7 @@ describe("homepage hero copy", () => {
   it("is the tagline and the brand line in every locale", () => {
     expect(heroTitle("zh-hans")).toBe(heroHans.title);
     expect(heroBrandText("zh-hans")).toBe(heroHans.brand);
-    expect(heroBrandText("en")).toBe("AI is responsible for preparation; decision rights stay with your team.");
+    expect(heroBrandText("en")).toBe("AI prepares the work, your people decide.");
     expect(heroBrandText("zh-hant")).toBe("AI 負責準備，決定權在您的團隊。");
     expect(homeDocumentTitle("zh-hans")).toBe(`FIMMICK｜${heroHans.title}`);
     expect(homeDocumentTitle("en")).toBe("FIMMICK | AI Solutions for the AI Age");
@@ -16,7 +16,7 @@ describe("homepage hero copy", () => {
   });
 
   it("uses the two hero lines as the search description", () => {
-    expect(homeMetaDescription("en")).toBe("AI Solutions for the AI Age. AI is responsible for preparation; decision rights stay with your team.");
+    expect(homeMetaDescription("en")).toBe("AI Solutions for the AI Age. AI prepares the work, your people decide.");
     expect(homeMetaDescription("zh-hant")).toBe("為 AI 時代而設的 AI 方案。AI 負責準備，決定權在您的團隊。");
     expect(homeMetaDescription("zh-hans")).toBe(`${heroHans.title}。${heroHans.brand}`);
     const description = fitDescription(homeMetaDescription("en"));

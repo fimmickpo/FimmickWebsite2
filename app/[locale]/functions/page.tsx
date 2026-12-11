@@ -71,7 +71,7 @@ export default async function FunctionsHub({ params }: LocaleParams) {
           </div>
           <ul className="check-list">
             <li>{en ? "Every workflow names its approved inputs." : zh("每個流程都列明已確認的輸入。", locale)}</li>
-            <li>{en ? "Every output is prepared for review, not published automatically." : zh("每項輸出都供審閱，不會自動發布。", locale)}</li>
+            <li>{en ? "Every output is prepared for review, not published automatically." : zh("每項輸出都供審閱，不會自動發佈。", locale)}</li>
             <li>{en ? "Every function lists what stays with people." : zh("每個職能都列出仍由人負責的事項。", locale)}</li>
             <li>{en ? "Sample rows are illustrative, not client data." : zh("示例資料僅供說明，並非客戶資料。", locale)}</li>
           </ul>

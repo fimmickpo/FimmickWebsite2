@@ -49,7 +49,8 @@ describe("t839s3994 public fields", () => {
     expect(publishedMain("en", "products/crm-ops")).toContain("AI Review");
     expect(publishedMain("zh-hant", "products/crm-ops")).toContain("批准一項建議，並不代表該建議已在外部渠道執行。");
     expect(publishedMain("en", "products/crm-ops")).not.toContain("What is live today");
-    expect(publishedMain("en", "products/geo")).not.toContain("The GEO readiness scan measures readiness; it does not track AI mentions or guarantee citations.");
+    expect(publishedMain("en", "products/geo")).toContain("Turn your website into a structured source that AI search engines can accurately read and evaluate — backed by weekly AI-agent monitoring and optimisation.");
+    expect(publishedMain("en", "products/geo")).not.toContain("does not track AI mentions or guarantee citations");
     expect(publishedMain("zh-hans", "scan")).toContain("体检量度的是就绪程度");
     // Approved rewrite (23 Nov 2026): the intro points to the booking form first, email second. The form's
     // status line still says a request does not confirm a meeting (lib/v52/booking.ts).

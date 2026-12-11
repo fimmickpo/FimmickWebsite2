@@ -32,7 +32,7 @@ export const timeline: { year: string; title: L; copy: L }[] = [
 
 export const principles: { title: L; copy: L }[] = [
   { title: { en: "Business before technology", zh: "業務先於技術" }, copy: { en: "The workflow and the outcome decide the architecture — not the other way round.", zh: "由工作流程及成果決定架構，而不是反過來。" } },
-  { title: { en: "People decide what matters", zh: "重要決定由人作出" }, copy: { en: "Publishing, sending, spending and exceptions stay with named people.", zh: "發布、發送、支出及例外情況由指定人員負責。" } },
+  { title: { en: "People decide what matters", zh: "重要決定由人作出" }, copy: { en: "Publishing, sending, spending and exceptions stay with named people.", zh: "發佈、發送、支出及例外情況由指定人員負責。" } },
   { title: { en: "Show the work", zh: "工作過程清晰可見" }, copy: { en: "Sources, drafts, decisions and records are visible, so work can be checked and reused.", zh: "來源、草稿、決定及記錄都清晰可見，工作便可被檢查及重用。" } },
   { title: { en: "Start small, prove, then extend", zh: "由小開始，驗證後擴展" }, copy: { en: "One defined workflow first; add products, connections and support as evidence builds.", zh: "先由一個清晰的流程開始，再按實證逐步加入產品、串接及支援。" } },
 ];

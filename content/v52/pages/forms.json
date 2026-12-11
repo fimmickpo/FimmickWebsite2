@@ -190,7 +190,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "Leave your details to book a 20-minute consultation. We go through your results and fix list with you, give you three quick fixes and discuss what follow-up support could look like. "
+                      "Leave your details to book a 20-minute call. We go through your results and fix list with you, give you three quick fixes and discuss what follow-up support could look like. "
                     ]
                   },
                   {
@@ -212,7 +212,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "The 20-minute consultation walks you through the results and the fixes to start with."
+                      "The 20-minute call walks you through the results and the fixes to start with."
                     ]
                   },
                   {
@@ -277,7 +277,7 @@
                       },
                       {
                         "q": "What do I get by leaving my details?",
-                        "a": "A 20-minute consultation, where we go through your results and fix list with you."
+                        "a": "A 20-minute call, where we go through your results and fix list with you."
                       },
                       {
                         "q": "Can partners use the scan?",
@@ -293,7 +293,7 @@
                       },
                       {
                         "q": "Who applies the fixes?",
-                        "a": "Your web team reviews and applies them. If you would like help, book a 20-minute consultation."
+                        "a": "Your web team reviews and applies them. If you would like help, book a 20-minute call."
                       }
                     ]
                   }

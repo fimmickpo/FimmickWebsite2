@@ -31,7 +31,7 @@ describe("v5.2 public catalog", () => {
     expect(home).toContain("AI Social Listening / Insight Discovery");
     expect(home).toContain("AI Website");
     expect(home).not.toContain("AIMax");
-    expect(home).toContain("AI is responsible for preparation; decision rights stay with your team.");
+    expect(home).toContain("AI prepares the work, your people decide.");
     expect(home).toContain("It measures readiness; it does not track AI mentions or guarantee citations.");
     expect(home).toContain("Create campaign visuals, retouch product images and add animation on a free-layout canvas, then export images or MP4 for your team to review.");
     expect(home).not.toContain("/cases");

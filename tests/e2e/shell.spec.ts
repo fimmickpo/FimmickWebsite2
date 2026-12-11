@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openNavPanel } from "./helpers/menu";
 import { tabKey } from "./helpers/keys";
 
 /** Award pass 2, Phase 4: footer, mega menu, contact disclosure, share images and the wide hero. */
@@ -65,8 +66,7 @@ test.describe("4.2 mega menu", () => {
   test("opens on click and Escape closes it", async ({ page }) => {
     await page.goto("/en");
     const trigger = page.locator(".nav-desktop .nav-link").first();
-    await trigger.click();
-    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await openNavPanel(page, trigger);
     await page.keyboard.press("Escape");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
     await expect(trigger).toBeFocused();
@@ -74,7 +74,7 @@ test.describe("4.2 mega menu", () => {
 
   test("an open panel shows the product names", async ({ page }) => {
     await page.goto("/en");
-    await page.locator(".nav-desktop .nav-link").first().click();
+    await openNavPanel(page, page.locator(".nav-desktop .nav-link").first());
     await expect(page.getByRole("link", { name: "GEO / AI SEO" }).first()).toBeVisible();
     await expect(page.locator(".mega-scrim")).toHaveCount(0);
   });
@@ -82,8 +82,7 @@ test.describe("4.2 mega menu", () => {
   test("Tab out of the nav closes the panel", async ({ page, browserName }) => {
     await page.goto("/en");
     const last = page.locator(".nav-desktop button.nav-link").first();
-    await last.click();
-    await expect(last).toHaveAttribute("aria-expanded", "true");
+    await openNavPanel(page, last);
     await page.locator(".nav-item.is-open a").last().focus();
     await page.keyboard.press(tabKey(browserName));
     await expect(last).toHaveAttribute("aria-expanded", "false");
@@ -92,7 +91,7 @@ test.describe("4.2 mega menu", () => {
   test("a link to the current page closes the panel", async ({ page }) => {
     await page.goto("/en/products");
     const trigger = page.locator(".nav-desktop .nav-link").first();
-    await trigger.click();
+    await openNavPanel(page, trigger);
     await page.locator(".nav-item.is-open a[href='/en/products']").first().click();
     await page.waitForTimeout(300);
     await expect(trigger).toHaveAttribute("aria-expanded", "false");

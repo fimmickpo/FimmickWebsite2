@@ -21,7 +21,7 @@ describe("booking links (fix 2)", () => {
     const cat = v52Catalog();
     const sources = [publishedChrome(locale).header, publishedChrome(locale).footer, ...Object.keys(cat.pages).map((id) => publishedMain(locale, id))];
     const left = sources.flatMap((html) => [...presentPublicHtml(html, locale).matchAll(/<a\b[^>]*href="mailto:[^"]*"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim()));
-    expect(left.filter((text) => /Book a 20-minute consultation|預約 20 分鐘諮詢|预约 20 分钟咨询/.test(text))).toEqual([]);
+    expect(left.filter((text) => /Book a 20-minute consultation|Book a 20-minute call|預約 20 分鐘諮詢|预约 20 分钟咨询/.test(text))).toEqual([]);
   });
 });
 

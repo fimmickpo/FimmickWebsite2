@@ -32,7 +32,7 @@
   :is(.v52-page, .v52-chrome) .hero-ctas{flex-direction:row}
   :is(.v52-page, .v52-chrome) .hero-visual{aspect-ratio:1/1}
 }
-@media (max-width:1023px){:is(.v52-page, .v52-chrome) .hero-ctas .btn{width:100%}}
+@media (max-width:1023px){:is(.v52-page, .v52-chrome) .hero-ctas .btn{width:100%;white-space:normal;text-align:center}}
 
 /* Jobs */
 :is(.v52-page, .v52-chrome) .jobs{background:var(--c-surface)}

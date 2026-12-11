@@ -35,7 +35,7 @@ describe("product pages: AI Content Calendar and AI Ad Copilot", () => {
 
   it("keeps the Xiaohongshu note: no publishing API, marking only changes the calendar", () => {
     const xhs = COPY.pages["content-calendar"].features.find((f) => f.formLine === "L593")!;
-    expect(xhs.text.zh).toContain("小紅書沒有發布 API");
+    expect(xhs.text.zh).toContain("小紅書沒有發佈 API");
     expect(xhs.text.zh).toContain("只會更改日曆狀態");
     expect(xhs.text.en).toMatch(/no publishing API.*only changes the calendar status/);
   });

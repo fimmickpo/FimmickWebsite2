@@ -40,11 +40,11 @@ const SAMPLE = `# FIMMICK — Content File (sample)
 # home — \`/en\`
 
 ## Final CTA
-- H2: Book a 20-minute consultation, or join a seminar.／預約 20 分鐘諮詢，或報名講座。
+- H2: Book a 20-minute call, or join a seminar.／預約 20 分鐘諮詢，或報名講座。
 - Body: A sentence that is not on the site.
 Create a free GEO account to save your result and get a Fix Pack: llms.txt, a robots.txt patch and FAQ JSON-LD.
 Banned: something the writer must not say
-1. **ai is responsible for preparation; decision rights stay with your team.** 〔待確認〕 → /scan
+1. **ai prepares the work, your people decide.** 〔待確認〕 → /scan
 
 # banned-claims — 禁寫清單
 
@@ -96,11 +96,11 @@ describe("content-file parser", () => {
     ]);
     const home = sections.find((s) => s.slug === "home")!;
     expect(home.strings.map((s) => [s.locale, s.text])).toEqual([
-      ["en", "Book a 20-minute consultation, or join a seminar."],
+      ["en", "Book a 20-minute call, or join a seminar."],
       ["zh-hant", "預約 20 分鐘諮詢，或報名講座。"],
       ["en", "A sentence that is not on the site."],
       ["en", "Create a free GEO account to save your result and get a Fix Pack: llms.txt, a robots.txt patch and FAQ JSON-LD."],
-      ["en", "ai is responsible for preparation; decision rights stay with your team."],
+      ["en", "ai prepares the work, your people decide."],
     ]);
     const banned = sections.find((s) => s.slug === "banned-claims")!;
     expect(banned.banned.map((b) => b.text)).toEqual(["Calendly", "calendly.com", "Partner 真名"]);

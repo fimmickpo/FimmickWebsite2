@@ -30,16 +30,8 @@ describe("13 Nov product features and R1 copy", () => {
       // 30 Nov 2026 (Willy): feature lists keep only the form rows whose screens were captured (ALLOW-LIST.md,
       // AI product pack). This supersedes the t1113 Pro-plan, client-report and CRM CSV/AI Ops items.
       expect(geo).not.toMatch(/Pro plans|Pro 方案|client reports|客戶報告|客户报告|magic link|Sign in with Google/);
-      if (locale === "zh-hans") {
-        expect(geo).toContain("体检量度的是就绪程度，并非 AI 实际提及次数，亦不保证被引用。");
-        expect(geo).toContain("体检量度的是就绪程度，并非提及次数，亦不保证被引用、排名或任何业务成果。");
-      } else if (locale === "zh-hant") {
-        expect(geo).not.toContain("體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。");
-        expect(geo).not.toContain("體檢量度的是就緒程度，並非提及次數，亦不保證被引用、排名或任何業務成果。");
-      } else {
-        expect(geo).not.toContain("The GEO readiness scan measures readiness; it does not track AI mentions or guarantee citations.");
-        expect(geo).not.toContain("It measures readiness, not mentions, and does not guarantee citations, rankings or business results.");
-      }
+      // Approved polish (t1999u): the GEO product page no longer carries the non-commitment sentence.
+      expect(geo).not.toMatch(/does not track AI mentions or guarantee citations|does not guarantee citation or ranking|這是提升就緒程度，並不保證被引用或排名|这是提升就绪程度，并不保证被引用或排名|體檢並非對提及次數、排名或商機的承諾|体检并非对提及次数、排名或商机的承诺/);
       expect(geo).not.toMatch(/Share-of-Voice|history over time|一段時間內的歷史|一段时间内的历史/);
       expect(geo).not.toMatch(/\$|HK\$|USD|trial/);
       expect(crm).not.toMatch(/CSV|Revenue Desk/);
@@ -69,7 +61,7 @@ describe("13 Nov product features and R1 copy", () => {
   it("keeps the locked hero and removes the superseded GEO scoring detail", () => {
     // R2.4 GEO-03 n=9 removes the scoring allocation from the GEO page.
     expect(publishedMain("en", "products/geo")).not.toContain("Core 45 points");
-    expect(publishedMain("en", "home")).toContain("AI is responsible for preparation; decision rights stay with your team.");
+    expect(publishedMain("en", "home")).toContain("AI prepares the work, your people decide.");
   });
 
   // HELD: new-client availability, PDPO and location notes require decisions (Willy decision pending)

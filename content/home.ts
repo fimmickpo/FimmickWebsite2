@@ -53,7 +53,7 @@ export const sections = {
 export const cinema = {
   /** Subtitle under the tagline: the full brand line. */
   heroBrand: {
-    en: "AI is responsible for preparation; decision rights stay with your team.",
+    en: "AI prepares the work, your people decide.",
     zh: "AI 負責準備，決定權在您的團隊。",
   } as L,
   heroCard: {
@@ -102,7 +102,7 @@ export const cinema = {
   record: {
     field: { en: "Care", zh: "保養" } as L,
     valid: { en: "Required fields complete", zh: "必填欄位齊全" } as L,
-    publish: { en: "Publishes after editor approval", zh: "編輯批准後才發布" } as L,
+    publish: { en: "Publishes after editor approval", zh: "編輯批准後才發佈" } as L,
   },
   evidence: {
     eyebrow: { en: "Case-study evidence", zh: "案例證據" } as L,
