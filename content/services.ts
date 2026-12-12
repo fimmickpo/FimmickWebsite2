@@ -226,7 +226,7 @@ export const services: Service[] = [
     name: { en: "E-commerce Growth", zh: "電商增長" },
     eyebrow: { en: "Catalogue to checkout", zh: "由產品目錄到結帳" },
     summary: { en: "Catalogue content, customer journeys, conversion and measurement within agreed systems.", zh: "在議定系統內處理產品內容、顧客旅程、轉化及衡量。" },
-    problem: { en: "Product pages are incomplete, journeys leak and nobody can say which fix matters most.", zh: "產品頁資料不全，顧客旅程流失，卻無人說得出哪項改善最重要。" },
+    problem: { en: "Product pages lack details. Shoppers leave before checkout, and it’s unclear which fix matters most.", zh: "產品頁資料不全，顧客在結帳前離開，團隊卻難以判斷哪項改善最重要。" },
     deliverables: { en: ["Catalogue content audit", "Product page improvements", "Journey and conversion fixes", "Commercial reporting"], zh: ["產品內容審核", "產品頁改善", "旅程及轉化修正", "商業報告"] },
     inputs: { en: ["Store platform access", "Product data", "Analytics", "Campaign calendar"], zh: ["網店平台存取權", "產品資料", "分析數據", "宣傳日程"] },
     process: [
@@ -236,7 +236,7 @@ export const services: Service[] = [
       { ...p("Measure", "衡量"), copy: { en: "Commercial reporting.", zh: "商業報告。" } },
     ],
     aiRole: { en: "Checks product records and drafts page copy from fields (AI Website / AI eCommerce Site).", zh: "檢查產品紀錄，並根據欄位草擬頁面文字（AI Website / AI eCommerce Site）。" },
-    specialistRole: { en: "E-commerce specialists prioritise and implement changes.", zh: "電商專家排列優先次序並執行改動。" },
+    specialistRole: { en: "E-commerce specialists decide which changes to make first and carry them out.", zh: "電商專家會決定先做哪些改善，並落實相關改動。" },
     reviewResponsibility: { en: "Merchandising owners approve product content.", zh: "由商品負責人批准產品內容。" },
     included: { en: ["Agreed catalogue scope", "Reporting"], zh: ["議定的產品範圍", "報告"] },
     excluded: { en: ["Inventory, payment, refund and order operations", "Platform fees"], zh: ["庫存、付款、退款及訂單運作", "平台費用"] },
