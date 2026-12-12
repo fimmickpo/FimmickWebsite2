@@ -113,11 +113,11 @@ export const businessFunctions: BusinessFunction[] = [
   {
     id: "finance",
     name: { en: "Finance & reporting", zh: "財務與報告" },
-    headline: { en: "Report commentary drafted from cross-checked data, with every figure checkable back to its source.", zh: "報告評述按已核對的數據草擬，每個數字都可核對來源。" },
-    headlineAccent: { en: "every figure checkable back to its source.", zh: "每個數字都可核對來源" },
+    headline: { en: "Report commentary drafted from cross-checked data, with every figure checkable.", zh: "報告評述按已核對的數據草擬，每個數字都可核對來源。" },
+    headlineAccent: { en: "every figure checkable.", zh: "每個數字都可核對來源" },
     owner: { en: "For finance, commercial and planning teams", zh: "適合財務、商務及規劃團隊" },
     summary: {
-      en: "KPI monitoring, variance commentary and management reports from cross-checked data, every figure checkable back to its source.",
+      en: "KPI monitoring, variance notes and management reports from cross-checked data, every figure checkable.",
       zh: "以已核對的資料準備 KPI 監察、差異分析及管理報告——每個數字都可核對來源。",
     },
     problem: {

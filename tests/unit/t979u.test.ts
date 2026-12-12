@@ -123,7 +123,7 @@ describe("t979u product names, order and groups", () => {
   it("keeps the AI Ad Copilot claim boundary", () => {
     const card = publishedMain("en", "products");
     // Sales-pass corpus (4 Dec 2026): Google Ads changes need your team's approval; Meta stays read-only.
-    expect(card).toContain("every change is approved by your team. Meta remains analyse-only / no write-back.");
+    expect(card).toContain("every change is approved by your team. Meta remains analysis only — no account changes.");
     const page = publishedMain("en", "products/ad-copilot");
     // 2 Dec 2026 approved rewrite: the same boundary, in the page's "What stays with your team" list.
     // Sales-pass corpus wording of the same boundary (4 Dec 2026).
