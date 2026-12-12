@@ -29,7 +29,7 @@ export const PROOF: Proof = {
 export const NEW_PROOF_COPY_FOR_APPROVAL = {
   eyebrow: { en: "Results", "zh-hant": "成果" },
   title: { en: "What clients have seen.", "zh-hant": "客戶見到的成果。" },
-  outcomesNote: { en: "Anonymised unless the client approved naming it. Each figure shows when and how it was measured.", "zh-hant": "除非客戶同意具名，否則均以匿名呈現。每項數字均註明量度時間及方法。" },
+  outcomesNote: { en: "We name clients only with permission. Each figure includes its measurement date and method.", "zh-hant": "我們只會在客戶同意後公開其名稱。每項數據都附有量度日期和方法。" },
   measured: { en: "Measured", "zh-hant": "量度時間" },
   source: { en: "Source", "zh-hant": "來源" },
   logosLabel: { en: "Clients", "zh-hant": "客戶" },
