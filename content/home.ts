@@ -80,7 +80,7 @@ export const cinema = {
     names: {
       "market-intelligence": { en: "Insight brief", zh: "洞察簡報" },
       "content-production": { en: "Approved launch content", zh: "已批准的推出內容" },
-      "customer-engagement": { en: "Routed enquiry", zh: "已分派的查詢" },
+      "customer-engagement": { en: "Assigned enquiry", zh: "已分派的查詢" },
       "website-operations": { en: "Checked page update", zh: "已檢查的頁面更新" },
     } as Record<string, L>,
   },
@@ -96,7 +96,7 @@ export const cinema = {
   },
   enquiry: {
     received: { en: "Website form · 10:12", zh: "網站表格·10:12" } as L,
-    routed: { en: "Routed to", zh: "分派給" } as L,
+    routed: { en: "Assigned to", zh: "分派給" } as L,
     waiting: { en: "Waiting for owner approval — nothing sent", zh: "等待負責人批准——未有發送" } as L,
   },
   record: {

@@ -177,7 +177,7 @@ export const industries: Industry[] = [
     },
     sources: { en: ["Approved patient information", "Service and clinic records", "Enquiry categories marked human-only"], zh: ["已批准的病人資訊", "服務及診所紀錄", "標示為只限專人處理的查詢類別"] },
     journey: [
-      { step: { en: "Enquiry classified", zh: "分類查詢" }, product: "customer-ops", copy: { en: "Clinical topics routed straight to people.", zh: "臨床話題直接轉交專人。" } },
+      { step: { en: "Enquiry classified", zh: "分類查詢" }, product: "customer-ops", copy: { en: "Clinical topics go straight to people.", zh: "臨床話題直接轉交專人。" } },
       { step: { en: "Administrative reply drafted", zh: "草擬行政回覆" }, product: "customer-ops", copy: { en: "Hours, location, preparation info only.", zh: "只限營業時間、地點及準備事項。" } },
       { step: { en: "Qualified staff review", zh: "合資格員工審閱" }, human: true, copy: { en: "Clinical judgement stays human.", zh: "臨床判斷由人負責。" } },
       { step: { en: "Education content refreshed", zh: "更新衞生教育內容" }, product: "creativemax", copy: { en: "From approved sources, clinically reviewed.", zh: "取材自已批准來源，並經臨床審閱。" } },

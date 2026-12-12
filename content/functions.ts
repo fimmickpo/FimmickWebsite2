@@ -212,7 +212,7 @@ export const businessFunctions: BusinessFunction[] = [
     sample: {
       label: { en: "Sample assigned conversation", zh: "對話分流示例" },
       rows: {
-        en: [["Channel", "WhatsApp (sample)"], ["Topic", "Delivery date change"], ["Prepared reply", "Drafted from answer 12 (sample)"], ["Route", "Staff review — the message mentions a complaint"]],
+        en: [["Channel", "WhatsApp (sample)"], ["Topic", "Delivery date change"], ["Prepared reply", "Drafted from answer 12 (sample)"], ["Assign", "Staff review — the message mentions a complaint"]],
         zh: [["渠道", "WhatsApp（示例）"], ["話題", "更改送貨日期"], ["已準備回覆", "按第 12 號答案草擬（示例）"], ["分流", "交職員審閱——訊息提及投訴"]],
       },
     },
