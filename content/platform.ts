@@ -55,7 +55,7 @@ export const platformLayers: PlatformLayer[] = [
     id: "tasks",
     number: "02",
     name: { en: "Agentic Tasks & Tools", zh: "AI 任務與工具" },
-    question: { en: "What work is prepared or executed?", zh: "哪些工作會被準備或執行？" },
+    question: { en: "What work can AI prepare or carry out?", zh: "AI 可以準備或執行哪些工作？" },
     explanation: {
       en: "At each step, AI uses approved tools to draft, sort, compare or check the work. You can see what each step should produce and which actions it can and cannot take.",
       zh: "AI 按步驟使用指定工具草擬、分類、比較或核對資料。您可看到每一步要交付甚麼，以及哪些行動可以執行、哪些禁止執行。",
@@ -99,8 +99,8 @@ export const platformLayers: PlatformLayer[] = [
     name: { en: "Records & Improvement", zh: "紀錄與改善" },
     question: { en: "What happened, and what can we improve?", zh: "發生了甚麼？有甚麼可以改善？" },
     explanation: {
-      en: "The selected output is exported with its sources, review notes and exceptions. That record makes the work reusable and shows where the next iteration should improve.",
-      zh: "選定的輸出連同來源、審閱意見及例外情況一併匯出。這份記錄令工作可以重用，亦顯示下一輪應改善的地方。",
+      en: "Each export includes the selected output, its sources, review notes and any exceptions. Your team can use this record to reuse the work and see what to improve next time.",
+      zh: "每次匯出都會附上所選成果的資料來源、審閱意見，以及任何例外情況。您的團隊可參照這份紀錄重用成果，找出下次要改善的地方。",
     },
     shows: {
       en: ["Output reference", "Review history", "Exception record"],
@@ -131,7 +131,7 @@ export const integrationTypes: { name: L; examples: L; mode: L }[] = [
 ];
 
 export const governancePrinciples: { title: L; copy: L }[] = [
-  { title: { en: "Purpose before access", zh: "先有目的，後有權限" }, copy: { en: "A workflow gets the data and tools its defined purpose needs — nothing broader by default.", zh: "流程只獲取其既定目的所需的資料及工具，預設不會開放更多。" } },
+  { title: { en: "Purpose before access", zh: "先有目的，後有權限" }, copy: { en: "By default, each workflow can access only the data and tools it needs for its agreed purpose.", zh: "每個流程預設只可使用議定用途所需的資料及工具。" } },
   { title: { en: "People decide material outcomes", zh: "重要結果由人決定" }, copy: { en: "Publishing, sending, spending, sensitive data and exceptions sit with named people.", zh: "發佈、發送、支出、敏感資料及例外情況，均由指定人員負責。" } },
   { title: { en: "Every change is visible", zh: "每項變更都清晰可見" }, copy: { en: "Drafts, edits, approvals, rejections and exports are recorded so the team can see what happened.", zh: "草稿、修改、批准、拒絕及匯出都有記錄，團隊可清楚知道發生了甚麼。" } },
   { title: { en: "Exceptions improve the system", zh: "從例外中改善" }, copy: { en: "Your team’s corrections and rejected items help refine the rules, facts and instructions AI uses next time.", zh: "修改及被拒絕的內容，會成為下一輪規則、資料及指示的改善依據。" } },
