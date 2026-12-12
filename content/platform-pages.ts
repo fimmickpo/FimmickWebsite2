@@ -222,7 +222,7 @@ export const agentAnatomy: TitledCopy[] = [
   tc("Approved inputs", "已批准的資料", "The sources it may read — nothing broader by default.", "它可以讀取的來源——預設不會開放更多。"),
   tc("Tools the agent can use", "可使用的工具", "The actions it may take, and the ones it may never take.", "它可以採取的行動，以及永遠不可採取的行動。"),
   tc("What the agent must deliver", "交付要求", "The format, checks and quality criteria the output must meet.", "輸出必須符合的格式、檢查及質素準則。"),
-  tc("Escalation rules", "轉交規則", "When it must stop and hand the work to a person.", "甚麼情況下必須停下並把工作交給專人。"),
+  tc("When to hand over", "轉交規則", "When it must stop and hand the work to a person.", "甚麼情況下必須停下並把工作交給專人。"),
   tc("Human owner", "人手負責人", "A named person who reviews, approves and improves it.", "一位負責審閱、批准及改善的指定人員。"),
 ];
 
@@ -241,7 +241,7 @@ export const taskPatterns: TaskPattern[] = [
 
 export const autonomyLevels: { level: string; name: L; copy: L; examples: L }[] = [
   { level: "1", name: { en: "Suggest", zh: "建議" }, copy: { en: "Prepares drafts and analysis. A person does everything else.", zh: "只準備草稿及分析，其餘由人處理。" }, examples: { en: "Most new workflows start here.", zh: "大部分新流程由此開始。" } },
-  { level: "2", name: { en: "Prepare and route", zh: "準備及轉交" }, copy: { en: "Prepares the work and places it on a named reviewer’s list with checks attached.", zh: "準備工作並附上檢查結果，放入指定審閱人的清單。" }, examples: { en: "Reply drafts, listing updates, reports.", zh: "回覆草稿、資料頁更新、報告。" } },
+  { level: "2", name: { en: "Prepare and hand over", zh: "準備及轉交" }, copy: { en: "Prepares the work and places it on a named reviewer’s list with checks attached.", zh: "準備工作並附上檢查結果，放入指定審閱人的清單。" }, examples: { en: "Reply drafts, listing updates, reports.", zh: "回覆草稿、資料頁更新、報告。" } },
   { level: "3", name: { en: "Act within rules", zh: "在規則內執行" }, copy: { en: "Performs pre-approved, low-risk actions (for example tagging or filing) and escalates everything else.", zh: "執行已預先批准的低風險行動（例如標籤或歸檔），其他一律轉交。" }, examples: { en: "Agreed in writing, per workflow, after a review period.", zh: "須在檢討期後，按流程以書面議定。" } },
 ];
 
@@ -284,7 +284,7 @@ export const buildingBlocks: { name: L; role: L; control: L }[] = [
   { name: { en: "AI tasks", zh: "AI 任務" }, role: { en: "Prepares work step by step using only approved models and tools.", zh: "只使用已批准的模型及工具，逐步準備工作。" }, control: { en: "Only listed actions can run", zh: "只可執行清單列明的操作" } },
   { name: { en: "Checks", zh: "檢查" }, role: { en: "Automated rules for facts, formats and prohibited content.", zh: "針對資料、格式及禁用內容的自動規則。" }, control: { en: "See which items failed a check", zh: "不合格項目成為可見的例外" } },
   { name: { en: "Review list", zh: "審閱清單" }, role: { en: "Where people approve, edit or return prepared work.", zh: "由人批准、修改或退回已準備工作的地方。" }, control: { en: "Your team knows who reviews the work next", zh: "團隊知道下一步由誰審閱" } },
-  { name: { en: "Outputs & connections", zh: "輸出及串接" }, role: { en: "You receive a labelled export by default. Updates to connected systems require prior agreement.", zh: "預設提供附有標示的匯出檔。如需直接更新已連接的系統，須先議定安排。" }, control: { en: "We agree what each connection can do and test it", zh: "每項串接均先議定用途，再作測試" } },
+  { name: { en: "Outputs & connections", zh: "輸出及串接" }, role: { en: "You receive a labelled export file by default. Updates to connected systems require prior agreement.", zh: "預設提供附有標示的匯出檔。如需直接更新已連接的系統，須先議定安排。" }, control: { en: "We agree what each connection can do and test it", zh: "每項串接均先議定用途，再作測試" } },
   { name: { en: "Records", zh: "紀錄" }, role: { en: "Sources, decisions, exceptions and export files for every run.", zh: "每次運作的來源、決定、例外及匯出檔。" }, control: { en: "Retention agreed per engagement", zh: "保存期按每項合作議定" } },
 ];
 
