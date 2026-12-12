@@ -195,7 +195,7 @@ export const workstreams: Workstream[] = [
       { title: { en: "Enable", zh: "培訓" }, copy: { en: "Train each role through realistic scenarios.", zh: "以真實情境培訓每個角色。" }, details: { en: ["Role-based sessions", "Aligning reviewers on standards", "Practice cases"], zh: ["按角色培訓", "統一審閱人的評分標準", "練習個案"] } },
       { title: { en: "Measure adoption", zh: "衡量推行" }, copy: { en: "Track use, corrections and exceptions to improve rules and training.", zh: "追蹤使用情況、修改及例外，以改善規則及培訓。" }, details: { en: ["Adoption plan", "Review cadence", "Policy updates"], zh: ["推行計劃", "檢討周期", "政策更新"] } },
     ],
-    artifactLabel: { en: "Control and adoption pack (sample)", zh: "管控與推行文件（示例）" },
+    artifactLabel: { en: "Control and adoption documents (sample)", zh: "管控與推行文件（示例）" },
     deliverables: [
       { title: { en: "Responsibility chart", zh: "責任分工表" }, copy: { en: "Who prepares, reviews, approves and is informed for each workflow step.", zh: "每個流程步驟由誰準備、審閱、批准及知會。" } },
       { title: { en: "Review checklist", zh: "審閱清單" }, copy: { en: "What reviewers check before approving an output.", zh: "審閱人批准輸出前需要檢查的項目。" } },

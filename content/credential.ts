@@ -118,7 +118,7 @@ export const architecture = {
   lead: { en: "How the system is composed, rather than another tool catalogue.", zh: "說明系統如何組成，而不是再列工具目錄。" } as L,
   layers: [
     { name: "Data Foundation", body: { en: "Integrates the brand’s own data, search and social signals, internal knowledge and market insights.", zh: "整合品牌自身的資料、搜尋與社群訊號、內部知識與市場洞察。" } },
-    { name: "Agent Orchestration", body: { en: "Dedicated agents collaborate by role: detect, analyse, create, execute and report.", zh: "專屬 Agents 依角色協作：偵測、分析、創作、執行與回報。" } },
+    { name: "Agent Orchestration", body: { en: "Specialist agents work by role: detect, analyse, create, execute and report.", zh: "專屬 Agents 按角色分工：偵測、分析、創作、執行與回報。" } },
     { name: "Workflow & Governance", body: { en: "Connects to existing systems and sets up approval, permissions, records and human takeover.", zh: "連接現有系統，設定審批、權限、記錄與人工接管。" } },
     { name: "Continuous Learning", body: { en: "Uses actual results to refine AI instructions, rules and content and to adjust how resources are used. Customer production data is not used to train shared models.", zh: "以真實結果持續調整提示、規則、內容與資源配置。不用客戶生產資料訓練共用模型。" } },
   ] as { name: string; body: L }[],

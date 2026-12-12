@@ -185,14 +185,14 @@ export const solutions: Solution[] = [
       zh: ["按欄位整理的產品、物業或服務紀錄", "欄位規則及必填資料", "頁面範本", "各類內容的批核負責人"],
     },
     outputs: {
-      en: ["Validated record with flagged gaps", "Before/after field comparison", "Page preview or export", "Change history"],
-      zh: ["已驗證並標示缺漏的紀錄", "更新前後的欄位對照", "頁面預覽或匯出檔", "變更紀錄"],
+      en: ["Checked record with flagged gaps", "Before/after field comparison", "Page preview or export", "Change history"],
+      zh: ["已檢查並標示缺漏的紀錄", "更新前後的欄位對照", "頁面預覽或匯出檔", "變更紀錄"],
     },
     products: ["website-cms"],
     example: "website-ops",
     workflow: [
       { title: { en: "Update the record", zh: "更新紀錄" }, copy: { en: "A change starts in the record organised by field, not in page copy.", zh: "每項變更都由按欄位整理的資料紀錄開始，而不是直接改動頁面文字。" } },
-      { title: { en: "Validate fields", zh: "驗證欄位" }, copy: { en: "Required fields and rules are checked; gaps are flagged instead of guessed.", zh: "檢查必填欄位及規則；缺漏會被標示，而不是自行猜測填補。" } },
+      { title: { en: "Check fields", zh: "檢查欄位" }, copy: { en: "Required fields and rules are checked; gaps are flagged instead of guessed.", zh: "檢查必填欄位及規則；缺漏會被標示，而不是自行猜測填補。" } },
       { title: { en: "Review the change", zh: "審閱變更" }, copy: { en: "The owner sees the before/after fields and the page preview, then approves or returns it.", zh: "負責人查看更新前後的欄位及頁面預覽，再決定批准或退回。" } },
       { title: { en: "Export and log", zh: "匯出與記錄" }, copy: { en: "Once your content management system is set up, approved updates can be exported or published through it. A record of each change is kept.", zh: "內容管理系統設定完成後，便可透過系統匯出或發佈已獲批准的更新。每項變更均有紀錄。" } },
     ],

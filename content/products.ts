@@ -205,7 +205,7 @@ export const products: Product[] = [
       zh: ["未經批准及設定渠道即發送訊息", "未經設定串接即更改 CRM 紀錄", "處理您標示為只限專人處理的類別"],
     },
     dependencies: {
-      en: ["Access to enquiry sources", "Routing rules and owners", "Approved answer library"],
+      en: ["Access to enquiry sources", "Assignment rules and owners", "Approved answer library"],
       zh: ["可存取查詢來源", "分派規則及負責人", "已確認的答案庫"],
     },
     output: { en: "Enquiry record: owner, proposed response, next task and history.", zh: "查詢紀錄：負責人、建議回覆、下一步工作及歷史記錄。" },

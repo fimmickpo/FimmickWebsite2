@@ -126,7 +126,7 @@ export const industries: Industry[] = [
     },
     sources: { en: ["Outlet records (hours, menus)", "Promotion calendar", "Review and message history"], zh: ["分店資料（營業時間、餐牌）", "優惠日程", "評論及訊息記錄"] },
     journey: [
-      { step: { en: "Outlet record updated", zh: "更新分店資料" }, product: "website-cms", copy: { en: "Hours and menu validated.", zh: "驗證營業時間及餐牌。" } },
+      { step: { en: "Outlet record updated", zh: "更新分店資料" }, product: "website-cms", copy: { en: "Hours and menu checked.", zh: "檢查營業時間及餐牌。" } },
       { step: { en: "Local content drafted", zh: "草擬地區內容" }, product: "creativemax", copy: { en: "Per outlet, same brand rules.", zh: "按分店製作，品牌規範一致。" } },
       { step: { en: "Area manager review", zh: "區域經理審閱" }, human: true, copy: { en: "Approve or return.", zh: "批准或退回。" } },
       { step: { en: "Enquiries routed", zh: "分流查詢" }, product: "customer-ops", copy: { en: "Bookings and complaints to owners.", zh: "訂座及投訴轉交負責人。" } },
@@ -150,9 +150,9 @@ export const industries: Industry[] = [
       en: "Listing details live in spreadsheets, enquiries arrive from portals, forms and messages, and no one can see which buyer has been followed up — or whether the listing they asked about is still accurate.",
       zh: "物業資料存放在試算表中，查詢來自物業網站、表格及訊息；沒有人能看到哪位買家已被跟進，亦不確定對方查詢的物業資料是否仍然準確。",
     },
-    sources: { en: ["Property records organised by field", "Approved development facts", "Enquiries from forms and portals", "Sales team routing"], zh: ["按欄位整理的物業資料紀錄", "已確認的樓盤資料", "來自表格及物業網站的查詢", "銷售團隊分派規則"] },
+    sources: { en: ["Property records organised by field", "Approved development facts", "Enquiries from forms and portals", "Sales team assignment"], zh: ["按欄位整理的物業資料紀錄", "已確認的樓盤資料", "來自表格及物業網站的查詢", "銷售團隊分派規則"] },
     journey: [
-      { step: { en: "Property record validated", zh: "驗證物業紀錄" }, product: "website-cms", copy: { en: "Floor area, facing and availability checked; gaps flagged.", zh: "檢查實用面積、座向及供應情況，並標示缺漏。" } },
+      { step: { en: "Property record checked", zh: "檢查物業紀錄" }, product: "website-cms", copy: { en: "Floor area, facing and availability checked; gaps flagged.", zh: "檢查實用面積、座向及供應情況，並標示缺漏。" } },
       { step: { en: "Listing content drafted and reviewed", zh: "草擬及審閱物業內容" }, product: "website-cms", copy: { en: "Page updated from the same record.", zh: "以同一份紀錄更新頁面。" } },
       { step: { en: "Enquiry linked to the listing", zh: "查詢連繫到相關物業" }, product: "customer-ops", copy: { en: "One record with owner and draft reply.", zh: "一份附負責人及回覆草稿的紀錄。" } },
       { step: { en: "Sales owner follows up", zh: "銷售負責人跟進" }, human: true, copy: { en: "Owner edits, sends and sets the next task.", zh: "負責人修改、發送並訂立下一步工作。" } },
