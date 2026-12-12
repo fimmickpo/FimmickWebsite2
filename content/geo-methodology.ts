@@ -24,9 +24,9 @@ export const NEW_GEO_METHOD_COPY_FOR_APPROVAL = {
     {
       title: { en: "What the scan reads", zh: "體檢讀取的內容" },
       items: [
-        { en: "The page at the address you enter.", zh: "您輸入的網址所在的網頁。" },
+        { en: "The page at the address you enter.", zh: "您輸入的網址所指的網頁。" },
         { en: "Site-wide files such as robots.txt, llms.txt and your sitemap.", zh: "全站檔案，例如 robots.txt、llms.txt 及網站地圖。" },
-        { en: "Publicly available information only. It does not check every page of your site, and it needs no access to your systems.", zh: "只讀取公開資料。體檢不會檢查網站的每一頁，亦無需存取您的系統。" },
+        { en: "Public information only. It does not check every page of your site, and it needs no access to your systems.", zh: "只讀取公開資料。體檢不會檢查網站的每一頁，亦無需存取您的系統。" },
       ],
     },
     {
