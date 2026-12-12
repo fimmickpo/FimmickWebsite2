@@ -96,7 +96,7 @@ export const workstreams: Workstream[] = [
       { title: { en: "The case for value", zh: "流程改變如何帶來價值" }, copy: { en: "A concise link between priorities, workflow change and how progress will be measured.", zh: "簡明說明業務重點、流程轉變及進度衡量方式之間的關係。" } },
       { title: { en: "Target way of working", zh: "目標工作方式" }, copy: { en: "Roles, decision rights and the relationship between people, AI tasks and systems.", zh: "角色、決策權，以及人員、AI 任務與系統之間的關係。" } },
       { title: { en: "Prioritised roadmap", zh: "優先路線圖" }, copy: { en: "Sequenced workflows with owners, dependencies and decision points.", zh: "按次序排列的流程，附負責人、依賴條件及決策點。" } },
-      { title: { en: "The capabilities your team can share", zh: "團隊可共用的能力" }, copy: { en: "The shared data, connections and review layers behind the portfolio.", zh: "支撐整個組合的共用資料、串接及審閱層面。" } },
+      { title: { en: "The capabilities your team can share", zh: "團隊可共用的能力" }, copy: { en: "The reusable data, connections and review layers behind the portfolio.", zh: "支撐整個組合的可重用資料、串接及審閱層面。" } },
     ],
     scope: {
       en: "Usually follows a readiness assessment. Output is a plan and way of working; delivery is scoped separately.",

@@ -210,7 +210,7 @@ export const industries: Industry[] = [
     ],
     reviewPoints: { en: ["Partner approves client communication", "Expert approves published opinions"], zh: ["合夥人批准客戶通訊", "專家批准發佈的觀點"] },
     output: { en: "Owned enquiries with timely first responses, and a steady cadence of reviewed insight content.", zh: "有人負責、及時回覆的查詢，以及穩定發佈、經審閱的觀點內容。" },
-    transformationNeed: { en: "Capture knowledge you can reuse, with clear permission to reuse it.", zh: "在清晰的重用許可下，整理可再次使用的專業知識。" },
+    transformationNeed: { en: "Capture reusable knowledge with clear permission for reuse.", zh: "在清晰的重用許可下，整理可再次使用的專業知識。" },
     startingScope: { en: "One practice area’s enquiries and a monthly insight article.", zh: "一個業務範疇的查詢及每月一篇觀點文章。" },
     products: ["customer-ops", "creativemax", "aiso"],
     services: ["crm-sales", "seo-aeo", "ai-training"],
