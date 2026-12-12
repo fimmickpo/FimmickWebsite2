@@ -464,7 +464,7 @@ export const services: Service[] = [
     eyebrow: { en: "Teams ready to run AI work", zh: "讓團隊能駕馭 AI 工作" },
     summary: { en: "Audience, learning objectives, format, practical outputs and adoption support.", zh: "按對象設計學習目標、形式、實用成果及推行支援。" },
     problem: { en: "People were given AI tools but not the judgement, rules or practice to use them well.", zh: "員工拿到 AI 工具，卻未有足夠的判斷力、規則或練習去善用它們。" },
-    deliverables: { en: ["Training plan by role", "Hands-on workshops", "Practice workflows", "Guidelines and adoption plan"], zh: ["按角色的培訓計劃", "實務工作坊", "練習流程", "指引及推行計劃"] },
+    deliverables: { en: ["Training plan by role", "Hands-on workshops", "Practice workflows", "Guidelines and rollout plan"], zh: ["按角色的培訓計劃", "實務工作坊", "練習流程", "指引及推行計劃"] },
     inputs: { en: ["Roles and teams", "Priority workflows", "Current policies"], zh: ["角色及團隊", "重點流程", "現行政策"] },
     process: [
       { ...p("Assess", "評估"), copy: { en: "Roles and skill gaps.", zh: "角色及技能缺口。" } },

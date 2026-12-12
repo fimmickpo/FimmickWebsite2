@@ -244,7 +244,7 @@ export const concerns = {
     { concern: { en: "Data must not be misused", zh: "資料不能亂用" }, arrangement: { en: "First define the data sources and uses", zh: "先限定資料來源與用途" }, detail: { en: "Confirm access, models, retention, systems and contractual arrangements.", zh: "確認存取、模型、保存、系統與合約安排。" } },
     { concern: { en: "The team does not have the capacity", zh: "團隊沒有空間" }, arrangement: { en: "Choose a suitable way of working", zh: "選合適的工作方式" }, detail: { en: "Use it yourselves, be assisted with implementation, or agree ongoing operations.", zh: "自己用、協助導入，或約定持續營運。" } },
     { concern: { en: "Quality is not stable enough", zh: "品質不夠穩定" }, arrangement: { en: "Use real samples and review rules", zh: "用真實樣本和審閱規則" }, detail: { en: "Keep fact-checking, brand adjustment and an exception loop.", zh: "保留事實核對、品牌調整及例外回路。" } },
-    { concern: { en: "Unsure whether it is worthwhile", zh: "不確定值不值得" }, arrangement: { en: "Validate with a shared baseline and scope", zh: "用共同基線與範圍驗證" }, detail: { en: "First look at one piece of work; do not pre-commit to a company-wide rollout.", zh: "先看一條工作，不預先綁定全公司擴展。" } },
+    { concern: { en: "Unsure whether it is worthwhile", zh: "不確定值不值得" }, arrangement: { en: "Check with a shared baseline and scope", zh: "用共同基線與範圍檢查" }, detail: { en: "First look at one piece of work; do not pre-commit to a company-wide rollout.", zh: "先看一條工作，不預先綁定全公司擴展。" } },
   ] as { concern: L; arrangement: L; detail: L }[],
   notes: [
     { en: "With FIMMICK AI Platform, you can set access permissions and AI usage limits for each employee.", zh: "您可透過 FIMMICK AI Platform 為每位員工設定使用權限及 AI 用量上限。" },

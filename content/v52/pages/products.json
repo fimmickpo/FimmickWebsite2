@@ -9052,7 +9052,7 @@
                           "Keep it all in one workspace."
                         ]
                       },
-                      " An overview of quotes, jobs, items needing attention and weekly workload; a searchable lead inbox; a renewal board; a task queue (Open, In progress, Done)."
+                      " An overview of quotes, jobs, items needing attention and weekly workload; a searchable lead inbox; a renewal board; a task list (Open, In progress, Done)."
                     ]
                   },
                   {
@@ -9364,7 +9364,7 @@
                     "cls": "still",
                     "attrs": {
                       "src": "/media/product-screens/crm-ai-review.png",
-                      "alt": "AI CRM review queue. Request changes, Reject and Approve are not pressed.",
+                      "alt": "AI CRM review list. Request changes, Reject and Approve are not pressed.",
                       "width": "1905",
                       "height": "1410",
                       "loading": "lazy"
@@ -9373,7 +9373,7 @@
                   {
                     "el": "figcaption",
                     "c": [
-                      "AI CRM review queue. Request changes, Reject and Approve are not pressed."
+                      "AI CRM review list. Request changes, Reject and Approve are not pressed."
                     ]
                   }
                 ]
@@ -12095,7 +12095,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "It lands in a review queue."
+                          "It lands in a review list."
                         ]
                       },
                       " Each item waits for the person you name. Each person’s role determines what they can access, and each project’s data stays separate."
