@@ -12006,7 +12006,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Leadership, IT and operations teams that need a workspace with clear approvals for AI agents to prepare research, drafts and reports, with named people who review that work — especially groups that will combine several FIMMICK products over time."
+                  "If you lead a business, IT or operations team, you can use the workspace to set up approvals and name the people who will review the research, drafts and reports your AI agents prepare. This is especially useful if your group plans to combine several FIMMICK products over time."
                 ]
               }
             ]
@@ -12047,7 +12047,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Access, usage and billing are hard to see when each tool has its own login and limits."
+                      "When each tool has its own login and limits, it’s hard to see who has access, how much each person uses and what you’re being billed for."
                     ]
                   }
                 ]
@@ -12441,7 +12441,7 @@
               {
                 "el": "p",
                 "c": [
-                  "需要一個有審批把關的工作入口，讓 AI agents 準備研究、草稿及報告，並由指定人員審閱的領導、資訊科技與營運團隊，尤其是日後會組合使用多項 FIMMICK 產品的機構。"
+                  "如果您負責企業管理、資訊科技或營運，可在同一個工作區安排審批，指定由誰審閱 AI 助手準備的研究、草稿及報告。如果您的機構計劃日後配合使用多項 FIMMICK 產品，這種安排尤其合適。"
                 ]
               }
             ]
@@ -12482,7 +12482,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "每項工具各有登入與用量限制時，權限、用量與帳單便難以一併掌握。"
+                      "每項工具都有各自的登入帳戶和用量限制，您很難一併看清誰有權使用、每人用了多少，以及帳單收取哪些費用。"
                     ]
                   }
                 ]
