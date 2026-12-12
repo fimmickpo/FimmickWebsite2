@@ -32,7 +32,7 @@ export const NEW_GEO_METHOD_COPY_FOR_APPROVAL = {
     {
       title: { en: "What it checks", zh: "檢查的範圍" },
       items: [
-        { en: "Whether AI crawlers may read your pages (robots.txt rules).", zh: "AI 爬蟲能否讀取您的網頁（robots.txt 規則）。" },
+        { en: "Whether your robots.txt rules allow AI crawlers to read your pages.", zh: "您的 robots.txt 規則是否允許 AI 爬蟲讀取網頁。" },
         { en: "Whether the site gives AI tools a short, plain summary of itself and its key pages (llms.txt).", zh: "網站有否為 AI 工具提供簡短清晰的網站及主要頁面摘要（llms.txt）。" },
         { en: "Structured data that AI tools can read, such as FAQ JSON-LD.", zh: "AI 工具可讀取的結構化資料，例如 FAQ JSON-LD。" },
         { en: "Whether each page states clearly what it offers: titles, headings and descriptions.", zh: "每頁是否清楚說明其內容：標題、小標題及描述。" },
@@ -43,7 +43,7 @@ export const NEW_GEO_METHOD_COPY_FOR_APPROVAL = {
       title: { en: "How the result is reported", zh: "結果如何呈現" },
       items: [
         { en: "A readiness result: one view of how ready the site is for AI search.", zh: "就緒程度結果：一目了然地顯示網站為 AI 搜尋準備得如何。" },
-        { en: "Each check, with what the scan found, and the three fixes to take first.", zh: "每項檢查及體檢的發現，以及應先處理的三項修正。" },
+        { en: "The report shows what the scan found for each check and which three fixes to tackle first.", zh: "報告會列出各項檢查的結果，並指出應優先處理的三項修正。" },
         { en: "The report notes evidence coverage.", zh: "報告會註明證據覆蓋範圍。" },
         { en: "No sign-up is needed for the scan. With a GEO account you can save the result and share it with a link; your browser can print it to PDF.", zh: "體檢無需註冊。開設 GEO 帳戶即可保存結果並以連結分享；亦可透過瀏覽器列印為 PDF。" },
       ],
