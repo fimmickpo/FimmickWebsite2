@@ -401,8 +401,8 @@ export const services: Service[] = [
     objective: "automate",
     name: { en: "Workflow Automation", zh: "工作流程自動化" },
     eyebrow: { en: "Repeated work, redesigned", zh: "重新設計重複工作" },
-    summary: { en: "Process mapping, human decisions, system actions, exceptions and who owns day-to-day running.", zh: "流程描繪、人手決策、系統行動、例外處理及營運責任。" },
-    problem: { en: "Work moves by email and copy-paste; exceptions disappear; no one can see what is waiting.", zh: "工作靠電郵和複製貼上推進；例外情況無聲無息地消失；無人看得見有甚麼工作在等待。" },
+    summary: { en: "Map the workflow so you can see who makes decisions, what the system does, how exceptions are handled and who runs it day to day.", zh: "梳理流程，讓您看清誰負責決策、哪些步驟由系統執行、例外情況如何處理，以及誰負責日常運作。" },
+    problem: { en: "When work depends on email and copying and pasting, exceptions get lost and no one can see which tasks are waiting.", zh: "工作靠電郵往來和人手複製貼上，例外情況容易被忽略，也沒有人看得清哪些工作有待處理。" },
     deliverables: { en: ["Process map", "Automated steps with approvals", "Exception waiting list", "Operating handbook"], zh: ["流程地圖", "附批核的自動化步驟", "待處理例外清單", "營運手冊"] },
     inputs: { en: ["Process owner", "Real examples", "System access", "Approval limits"], zh: ["流程負責人", "真實例子", "系統存取權", "批核上限"] },
     process: [
