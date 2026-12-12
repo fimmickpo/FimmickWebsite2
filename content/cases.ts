@@ -194,7 +194,7 @@ export const cases: CaseStudy[] = [
     industries: ["hospitality-travel"], services: ["customer-experience", "social-listening"], products: ["social-listening", "customer-ops"],
     problem: { en: "Guest feedback was spread across review sites, surveys, emails and front-desk logs.", zh: "住客意見分散於評論網站、問卷、電郵及前台記錄。" },
     scope: { en: ["Feedback classification", "Urgent issue flags", "Recovery response drafts"], zh: ["意見分類", "緊急問題標示", "補救回覆草稿"] },
-    workflowBefore: { en: ["Feedback read source by source", "Recovery handled case by case"], zh: ["逐個來源閱讀意見", "逐宗處理補救"] },
+    workflowBefore: { en: ["Read guest feedback one source at a time", "Handled each recovery case individually"], zh: ["逐一查看各來源的住客意見", "逐宗跟進需要補救的個案"] },
     workflowAfter: { en: ["Feedback classified and flagged", "Sentiment summaries", "Manager-approved recovery replies"], zh: ["意見已分類及標示", "情緒摘要", "經經理批准的補救回覆"] },
     humanDecisions: { en: "Hotel managers reviewed flagged issues and approved recovery responses before sending.", zh: "酒店經理審閱被標示的問題，並在發送前批准補救回覆。" },
     dataFoundation: { en: "Review sites, surveys, email feedback, front-desk logs, social mentions.", zh: "評論網站、問卷、電郵意見、前台記錄、社交提及。" },
