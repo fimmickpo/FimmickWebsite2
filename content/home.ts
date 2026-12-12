@@ -218,7 +218,7 @@ export const startOptions: { id: "product" | "deployment" | "managed"; title: L;
   {
     id: "deployment",
     title: { en: "Deployment support", zh: "部署支援" },
-    forWho: { en: "FIMMICK designs the workflow and connections with you, then hands over.", zh: "FIMMICK 與您一同設計流程及串接，然後移交。" },
+    forWho: { en: "FIMMICK works with you to design the workflow and its system connections, then hands it over to your team.", zh: "FIMMICK 與您一起設計工作流程及系統串接方式，再把流程交給您的團隊接手。" },
     includes: { en: ["Workflow and approval design", "Connections or export procedures", "Testing with real examples and handover"], zh: ["流程及批核設計", "系統串接或匯出程序", "以真實例子測試及移交"] },
     youProvide: { en: "System access, data owners and time for testing.", zh: "系統存取權、資料負責人及測試時間。" },
     cta: { en: "Discuss a deployment", zh: "討論部署" },
@@ -229,7 +229,7 @@ export const startOptions: { id: "product" | "deployment" | "managed"; title: L;
     title: { en: "Managed operations", zh: "託管營運" },
     forWho: { en: "FIMMICK runs the workflow day to day; your team approves.", zh: "FIMMICK 負責日常運作流程；由您的團隊批核。" },
     includes: { en: ["FIMMICK specialists operate the workflow", "Agreed review cadence and reporting", "Ongoing improvement"], zh: ["由 FIMMICK 專家運作流程", "議定的審閱周期及報告", "持續改善"] },
-    youProvide: { en: "Approvers and a clear definition of a good output.", zh: "批核人及清晰的合格輸出定義。" },
+    youProvide: { en: "Approvers and clear criteria for accepting the work.", zh: "批核人及清晰的驗收標準。" },
     cta: { en: "Discuss managed operations", zh: "討論託管營運" },
     intent: "managed",
   },
