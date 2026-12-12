@@ -66,7 +66,7 @@ export const ui = {
   clearFilters: { en: "Clear filters", zh: "清除篩選" },
   all: { en: "All", zh: "全部" },
   results: { en: "results", zh: "項結果" },
-  noResults: { en: "Nothing matches these filters yet.", zh: "暫時沒有符合篩選條件的內容。" },
+  noResults: { en: "No resources match your search or filters.", zh: "找不到符合搜尋字詞或篩選條件的資源。" },
   previous: { en: "Previous", zh: "上一頁" },
   next: { en: "Next", zh: "下一頁" },
   page: { en: "Page", zh: "頁" },
