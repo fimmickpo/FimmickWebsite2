@@ -254,7 +254,7 @@ export const services: Service[] = [
     objective: "convert",
     name: { en: "Digital Experience", zh: "數碼體驗" },
     eyebrow: { en: "Websites and journeys that convert", zh: "有助轉化的網站及顧客旅程" },
-    summary: { en: "Build accessible websites, landing pages and customer journeys with consistently organised content.", zh: "我們為您設計及建立網站、登陸頁和顧客旅程，以一致的方式編排內容，並提供無障礙介面。" },
+    summary: { en: "Build accessible websites, landing pages and customer journeys and organise content consistently across them.", zh: "我們為您設計及建立網站、登陸頁和顧客旅程，以一致的方式整理內容，並提供無障礙介面。" },
     problem: { en: "The website says one thing, campaigns say another, and every page change waits for a developer. Visitors leave before they find the answer or the next step.", zh: "網站與宣傳內容各說各話，每次修改頁面都要等待開發人員；訪客未找到答案或下一步便已離開。" },
     deliverables: { en: ["Journey map and page structure", "Page and landing page designs", "Build on the agreed platform", "A structure your team can use for future content updates", "Measurement plan and launch checks"], zh: ["顧客旅程圖及頁面結構", "頁面及登陸頁設計", "於議定平台上建立", "方便團隊日後更新內容的結構", "成效衡量計劃及推出前檢查"] },
     inputs: { en: ["Business objective and audiences", "Brand guidelines and existing content", "Platform and hosting access", "Analytics access"], zh: ["業務目標及受眾", "品牌指引及現有內容", "平台及託管存取權", "分析工具存取權"] },
