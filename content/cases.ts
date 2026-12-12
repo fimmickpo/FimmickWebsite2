@@ -135,7 +135,7 @@ export const cases: CaseStudy[] = [
     humanDecisions: { en: "Marketing and management teams used the dashboards for strategic decisions.", zh: "市場及管理團隊以儀表板作策略決定。" },
     dataFoundation: { en: "The brand’s own customer data, boutique sales, online sales, data from connected media platforms and campaign tools.", zh: "品牌自身的顧客資料、專門店 POS、網店、來自已連接媒體平台的數據、宣傳工具。" },
     outcome: { en: "Touchpoints sit in one connected view that supports analysis of channel contributions and customer insights, and leadership reads the results from dashboards.", zh: "各個接觸點集中於同一處，可據此分析各渠道對成效的貢獻及顧客洞察，管理層透過儀表板查看結果。" },
-    reusable: { en: "Customer insight and a model of how channels contribute to results.", zh: "顧客洞察及分析各渠道成效貢獻的模型。" },
+    reusable: { en: "Customer insight and a clear view of how channels contribute to results.", zh: "顧客洞察及各渠道成效貢獻的清晰分析。" },
   }),
   client({
     slug: "healthcare-digital-outreach", legacyId: 6,
@@ -352,14 +352,14 @@ export const cases: CaseStudy[] = [
     headlineAccent: { en: "the strategy team can make the call.", zh: "讓策略團隊作決定" },
     sector: { en: "E-commerce", zh: "電商" }, market: { en: "Cross-border", zh: "跨境" },
     industries: ["retail-ecommerce"], services: ["social-listening", "seo-aeo", "business-intelligence"], products: ["social-listening", "aiso"],
-    problem: { en: "Expansion needed ongoing intelligence on local competitors, platforms, search demand and localisation risk.", zh: "拓展市場需要持續掌握當地競爭對手、平台、搜尋需求及本地化風險。" },
+    problem: { en: "Expansion needed ongoing insights on local competitors, platforms, search demand and localisation risk.", zh: "拓展市場需要持續掌握當地競爭對手、平台、搜尋需求及本地化風險。" },
     scope: { en: ["Market monitoring", "Competitor summaries", "Content gap analysis", "Localised recommendations"], zh: ["市場監察", "競爭對手摘要", "內容缺口分析", "本地化建議"] },
     workflowBefore: { en: ["Ad hoc desk research per market"], zh: ["逐個市場臨時進行案頭研究"] },
     workflowAfter: { en: ["Regular market briefs", "Gap analysis", "Strategy team decides"], zh: ["定期市場簡報", "缺口分析", "由策略團隊決定"] },
     humanDecisions: { en: "The market strategy team reviewed reports and made expansion decisions.", zh: "市場策略團隊審閱報告並作出拓展決定。" },
     dataFoundation: { en: "Competitor data, search trends, listening data, platform behaviour.", zh: "競爭對手資料、搜尋趨勢、聆聽資料、平台行為。" },
     outcome: { en: "Market briefs and gap analysis arrive on a regular cycle, and the strategy team makes the call.", zh: "定期提供市場簡報及缺口分析，由策略團隊作出決定。" },
-    reusable: { en: "Market intelligence brief workflow.", zh: "市場洞察簡報流程。" },
+    reusable: { en: "Market insights brief workflow.", zh: "市場洞察簡報流程。" },
   }),
   client({
     slug: "public-sector-community-feedback", legacyId: 20,
@@ -375,7 +375,7 @@ export const cases: CaseStudy[] = [
     humanDecisions: { en: "The public affairs team reviewed all summaries before any public-facing use.", zh: "所有摘要在對外使用前均由公共事務團隊審閱。" },
     dataFoundation: { en: "Survey data, event feedback, emails, social comments.", zh: "問卷資料、活動意見、電郵、社交留言。" },
     outcome: { en: "Comments are classified and summarised in draft, and public affairs reviews every summary before it is used.", zh: "意見已分類並草擬摘要，每份摘要使用前都由公共事務團隊審閱。" },
-    reusable: { en: "Feedback intelligence workflow.", zh: "分析意見的流程。" },
+    reusable: { en: "Feedback insights workflow.", zh: "分析意見的流程。" },
   }),
 ];
 

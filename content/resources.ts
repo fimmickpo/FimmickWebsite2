@@ -95,7 +95,7 @@ export const explainerVideo = {
     en: "In 42 seconds, follow the same sample brand facts used in the interactive examples through drafting, a reviewer’s decision and export. See the record kept with the work.",
     zh: "一段 42 秒的產品示範，使用與互動示例相同的示例資料：品牌資料、準備好的草稿、審閱人的決定、匯出及其記錄。",
   } as L,
-  mode: { en: "This workflow uses sample data. The video shows the example interface. It does not run AI live, send messages or update systems.", zh: "流程示範·示例資料。由網站示例介面製作，片中並無實際 AI 運行、訊息發送或系統更新。" } as L,
+  mode: { en: "This workflow uses sample data. The video shows the example screen. It does not run AI live, send messages or update systems.", zh: "流程示範·示例資料。由網站示例畫面製作，片中並無實際 AI 運行、訊息發送或系統更新。" } as L,
   published: "2026-09-28",
   durationSeconds: 42,
   topic: "ai-transformation" as ResourceTopic,

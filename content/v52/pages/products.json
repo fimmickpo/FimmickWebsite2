@@ -1887,7 +1887,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Keep an enquiry and order channel available around the clock, with key actions gated by your team"
+                      "Keep an enquiry and order channel available around the clock, with key actions approved by your team"
                     ]
                   },
                   {
@@ -10909,7 +10909,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Give mid-sized and larger organisations, including property, healthcare and financial operations teams, a human approval trail they can review against their own governance process"
+                      "Give mid-sized and larger organisations, including property, healthcare and financial operations teams, a human approval trail they can review against their own approval process"
                     ]
                   }
                 ]

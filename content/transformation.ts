@@ -161,7 +161,7 @@ export const workstreams: Workstream[] = [
   {
     id: "governance-adoption",
     code: "T/04",
-    name: { en: "Governance & Adoption", zh: "管治與推行" },
+    name: { en: "Governance & Adoption", zh: "把關與推行" },
     leadershipQuestion: {
       en: "How do we give AI useful work while keeping judgement, risk and accountability visible?",
       zh: "如何讓 AI 承擔有用的工作，同時令判斷、風險及問責保持清晰可見？",

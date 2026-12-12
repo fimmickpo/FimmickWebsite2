@@ -171,7 +171,7 @@ export const cinema = {
     /** Short relationship tags; wording follows production (see design-decisions.md). */
     tags: {
       aip: { en: "Built and operated by FIMMICK", zh: "由 FIMMICK 建立及營運" },
-      kocmax: { en: "Workflow layer for Adfocate", zh: "Adfocate 的流程層" },
+      kocmax: { en: "Workflow foundation for Adfocate", zh: "Adfocate 的流程基礎" },
       adfocate: { en: "FIMMICK business unit", zh: "FIMMICK 業務單位" },
       kinnso: { en: "Described by FIMMICK as its platform", zh: "FIMMICK 形容為旗下平台" },
       "50-add-oil": { en: "Described by FIMMICK as its platform", zh: "FIMMICK 形容為旗下平台" },

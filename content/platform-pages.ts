@@ -39,7 +39,7 @@ export type Capability = {
 export const capabilities: Capability[] = [
   {
     id: "intelligence",
-    name: { en: "Market intelligence", zh: "市場情報" },
+    name: { en: "Market insights", zh: "市場洞察" },
     eyebrow: { en: "Signals into priorities", zh: "由訊號到優先事項" },
     title: { en: "See the shift before it becomes the story.", zh: "在變化成為話題之前看見它。" },
     titleAccent: { en: "before it becomes the story.", zh: "在變化成為話題之前" },
