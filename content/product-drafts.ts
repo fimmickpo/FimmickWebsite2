@@ -60,7 +60,7 @@ export const PRODUCT_PAGE_COPY = {
       pains: {
         heading: { en: "Why content calendars fall apart", zh: "為何內容日曆總是失控" },
         items: [
-          { title: { en: "The plan lives in five places", zh: "計劃分散在多處" }, text: { en: "Ideas in chat, dates in a spreadsheet, drafts in documents. Nobody sees the whole month at once.", zh: "靈感在聊天記錄，日期在試算表，草稿在文件。沒有人能一眼看清整個月。" } },
+          { title: { en: "The monthly plan is scattered", zh: "每月的帖文計劃散落各處" }, text: { en: "Ideas in chat, dates in a spreadsheet, drafts in documents. Nobody sees the whole month at once.", zh: "靈感在聊天記錄，日期在試算表，草稿在文件。沒有人能一眼看清整個月。" } },
           { title: { en: "Posts go out unchecked", zh: "帖文未經檢查便發出" }, text: { en: "Under deadline pressure, a post is published before anyone looks at it again.", zh: "趕期限時，帖文往往未經再次檢查便已發出。" } },
           { title: { en: "The feed looks uneven", zh: "版面看來雜亂" }, text: { en: "Without seeing posts side by side, the Instagram grid ends up inconsistent.", zh: "不把帖文並排檢視，IG 格狀版面便容易參差。" } },
         ],
@@ -70,7 +70,7 @@ export const PRODUCT_PAGE_COPY = {
         items: [
           { title: { en: "Plan the month", zh: "規劃整個月" }, text: { en: "Lay out posts in month or week view, with a status label on each, such as draft or idea.", zh: "以月或週檢視編排帖文，每篇附狀態標籤，例如草稿或靈感。" } },
           { title: { en: "Make the post", zh: "製作貼文" }, text: { en: "Choose a platform and a template, then enter your idea. Xiaohongshu, Instagram and Facebook are platform options.", zh: "您先選擇平台及範本，再輸入構思。平台選項包括小紅書、Instagram 及 Facebook。" } },
-          { title: { en: "Check before posting", zh: "發文前先檢查" }, text: { en: "Edit the draft and run the pre-post check before it goes anywhere.", zh: "編輯草稿，並在發出前完成發文前檢查。" } },
+          { title: { en: "Check before posting", zh: "發文前先檢查" }, text: { en: "Edit the draft, then run the pre-post check.", zh: "先編輯草稿，再執行發文前檢查。" } },
           { title: { en: "Preview the grid", zh: "預覽格狀版面" }, text: { en: "See how posts sit together in an Instagram grid preview.", zh: "以 IG 格狀預覽，查看帖文並排的效果。" } },
         ],
       },
