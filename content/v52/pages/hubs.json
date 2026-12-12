@@ -3201,7 +3201,7 @@
                             "cls": "svc-desc",
                             "lang": "en",
                             "c": [
-                              "Record structure, ownership, routing and follow-up rules; integrations arranged per project."
+                              "Record structure, ownership, assignment and follow-up rules; integrations arranged per project."
                             ]
                           },
                           {
@@ -3218,7 +3218,7 @@
                               {
                                 "el": "li",
                                 "c": [
-                                  "Routing and ownership rules"
+                                  "Assignment and ownership rules"
                                 ]
                               }
                             ]
