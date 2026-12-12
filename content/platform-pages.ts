@@ -44,12 +44,12 @@ export const capabilities: Capability[] = [
     title: { en: "See the shift before it becomes the story.", zh: "在變化成為話題之前看見它。" },
     titleAccent: { en: "before it becomes the story.", zh: "在變化成為話題之前" },
     intro: {
-      en: "Turn scattered market, competitor, search and conversation signals into a regular brief your team can act on — with sources attached and people deciding what matters.",
-      zh: "把分散的市場、競爭對手、搜尋及對話訊號，整理成團隊可以據此行動的定期簡報——附上來源，並由人決定甚麼才重要。",
+      en: "Your team gets a regular brief that brings together scattered market, competitor, search and conversation signals. Each brief includes its sources so your team can decide what matters and how to act.",
+      zh: "您的團隊會定期收到簡報，了解來自市場、競爭對手、搜尋及對話的零散訊號。每份簡報都列明來源，方便團隊判斷哪些變化值得關注，以及如何跟進。",
     },
     principle: {
-      en: "The workflow monitors approved sources, explains what changed and routes only material signals to the people who can act on them.",
-      zh: "流程監察已確認的來源、說明有何改變，並只把重要訊號轉交有權行動的人。",
+      en: "The workflow monitors approved sources and explains what changed. It passes only significant updates to the people who can act on them.",
+      zh: "流程會監察已確認的來源，說明有甚麼變化，並只將重要動向通知有權跟進的人。",
     },
     steps: [
       tc("Observe", "觀察", "Track approved market, brand, competitor, search and conversation sources.", "追蹤已確認的市場、品牌、競爭對手、搜尋及對話來源。"),
