@@ -138,10 +138,10 @@ export const workstreams: Workstream[] = [
       { title: { en: "Quality criteria", zh: "質素準則" }, copy: { en: "How a good output is recognised, and what happens when one is not good enough.", zh: "如何判斷輸出合格，以及不合格時如何處理。" } },
     ],
     stages: [
-      { title: { en: "Map", zh: "描繪" }, copy: { en: "Trace how work moves between people, including informal steps and places where things can go wrong.", zh: "梳理工作如何在同事之間傳遞，包括私下協調的步驟及容易出錯的地方。" }, details: { en: ["Trigger map", "Decision inventory", "Exception analysis"], zh: ["觸發點地圖", "決策清單", "例外分析"] } },
-      { title: { en: "Design", zh: "設計" }, copy: { en: "Split the work into human, AI and system responsibilities.", zh: "把工作拆分為人員、AI 及系統的責任。" }, details: { en: ["Task contracts", "What each task needs and delivers", "Approval design"], zh: ["各項任務的要求", "各項任務需要的資料及應交付的成果", "批核設計"] } },
-      { title: { en: "Test", zh: "測試" }, copy: { en: "Run realistic examples, including unusual cases, against the quality criteria.", zh: "以真實例子（包括特殊情況）按質素準則測試。" }, details: { en: ["Scenario tests", "Quality rubric", "Exception routes"], zh: ["情境測試", "質素評分準則", "例外處理路線"] } },
-      { title: { en: "Hand over", zh: "移交" }, copy: { en: "Document the operating handbook and train the owners.", zh: "整理營運手冊並培訓負責人。" }, details: { en: ["Operating handbook", "Owner training", "Improvement loop"], zh: ["營運手冊", "負責人培訓", "持續改善機制"] } },
+      { title: { en: "Map", zh: "描繪" }, copy: { en: "Trace how work moves between people, including informal steps and places where things can go wrong.", zh: "梳理工作如何在同事之間傳遞，包括私下協調的步驟及容易出錯的地方。" }, details: { en: ["What starts the work", "Decision list", "Exception analysis"], zh: ["觸發點地圖", "決策清單", "例外分析"] } },
+      { title: { en: "Design", zh: "設計" }, copy: { en: "Split the work into human, AI and system responsibilities.", zh: "把工作拆分為人員、AI 及系統的責任。" }, details: { en: ["What each task requires", "What each task needs and delivers", "Approval design"], zh: ["各項任務的要求", "各項任務需要的資料及應交付的成果", "批核設計"] } },
+      { title: { en: "Test", zh: "測試" }, copy: { en: "Run realistic examples, including unusual cases, against the quality criteria.", zh: "以真實例子（包括特殊情況）按質素準則測試。" }, details: { en: ["Scenario tests", "Quality scoring guide", "Exception routes"], zh: ["情境測試", "質素評分準則", "例外處理路線"] } },
+      { title: { en: "Hand over", zh: "移交" }, copy: { en: "Document the operating handbook and train the owners.", zh: "整理營運手冊並培訓負責人。" }, details: { en: ["Operating handbook", "Owner training", "Continuous improvement"], zh: ["營運手冊", "負責人培訓", "持續改善機制"] } },
     ],
     artifactLabel: { en: "Workflow blueprint (sample)", zh: "流程藍圖（示例）" },
     deliverables: [
@@ -190,7 +190,7 @@ export const workstreams: Workstream[] = [
       { title: { en: "Enablement", zh: "能力建立" }, copy: { en: "Practical training for leaders, operators and reviewers on their real work.", zh: "以實際工作為本，為管理層、操作人員及審閱人提供培訓。" } },
     ],
     stages: [
-      { title: { en: "Define", zh: "界定" }, copy: { en: "Set boundaries, risk tiers, review thresholds and owners.", zh: "訂立界限、風險級別、審閱門檻及負責人。" }, details: { en: ["How your policies fit together", "Risk tiers", "Responsibility chart"], zh: ["各項政策如何配合", "風險級別", "責任分工表"] } },
+      { title: { en: "Define", zh: "界定" }, copy: { en: "Set boundaries, risk levels, when a review is required, and owners.", zh: "訂立界限、風險級別、何時需要審閱，以及負責人。" }, details: { en: ["How your policies fit together", "Risk tiers", "Responsibility chart"], zh: ["各項政策如何配合", "風險級別", "責任分工表"] } },
       { title: { en: "Embed", zh: "嵌入" }, copy: { en: "Put approvals, records and exception routes into the workflow.", zh: "把批核、記錄及例外路線嵌入流程。" }, details: { en: ["Approval controls", "Review checklist", "Incident route"], zh: ["批核控制", "審閱清單", "事故處理路線"] } },
       { title: { en: "Enable", zh: "培訓" }, copy: { en: "Train each role through realistic scenarios.", zh: "以真實情境培訓每個角色。" }, details: { en: ["Role-based sessions", "Reviewer calibration", "Practice cases"], zh: ["按角色培訓", "審閱人標準校準", "練習個案"] } },
       { title: { en: "Measure adoption", zh: "衡量推行" }, copy: { en: "Track use, corrections and exceptions to improve rules and training.", zh: "追蹤使用情況、修改及例外，以改善規則及培訓。" }, details: { en: ["Adoption plan", "Review cadence", "Policy updates"], zh: ["推行計劃", "檢討周期", "政策更新"] } },

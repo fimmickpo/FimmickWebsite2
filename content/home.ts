@@ -219,7 +219,7 @@ export const startOptions: { id: "product" | "deployment" | "managed"; title: L;
     id: "deployment",
     title: { en: "Deployment support", zh: "部署支援" },
     forWho: { en: "FIMMICK designs the workflow and connections with you, then hands over.", zh: "FIMMICK 與您一同設計流程及串接，然後移交。" },
-    includes: { en: ["Workflow and approval design", "Connections or export routines", "Testing with real examples and handover"], zh: ["流程及批核設計", "系統串接或匯出程序", "以真實例子測試及移交"] },
+    includes: { en: ["Workflow and approval design", "Connections or export procedures", "Testing with real examples and handover"], zh: ["流程及批核設計", "系統串接或匯出程序", "以真實例子測試及移交"] },
     youProvide: { en: "System access, data owners and time for testing.", zh: "系統存取權、資料負責人及測試時間。" },
     cta: { en: "Discuss a deployment", zh: "討論部署" },
     intent: "deployment",
