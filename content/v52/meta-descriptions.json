@@ -15,13 +15,13 @@
     "zh-hans": "拓展新市场需要持续掌握当地竞争对手、平台、搜索需求及本地化风险的情报，而过往的研究均按个别市场临时进行。我们设定市场情报、竞争对手摘要、内容缺口分析及本地化建议，并以定期市场简报形式提供。"
   },
   "cases/education": {
-    "en": "Answering recurring questions about courses, schedules and admissions took up staff time, and replies were inconsistent.",
-    "zh-hant": "職員花了不少時間反覆解答有關課程、時間表及入學的問題，回覆內容亦不一致。我們以已確認的課程資料建立知識庫，並設定流程，為查詢分類，再按這些資料及範本草擬回覆。敏感或複雜的個案會直接交由行政職員處理。",
+    "en": "Repeated questions about courses, schedules and admissions created heavy manual work, and replies were inconsistent.",
+    "zh-hant": "有關課程、時間表及入學的重複查詢帶來沉重的人手工作，回覆內容亦不一致。我們以已確認的課程資料建立知識庫，並設定流程，為查詢分類，再按這些資料及範本草擬回覆。敏感或複雜的個案會直接交由行政職員處理。",
     "zh-hans": "有关课程、时间表及入学的重复查询带来沉重的人手工作，回复内容亦不一致。我们设定了一套查询处理流程：以已确认的资料建立课程知识库，并设定查询分类、回复草稿及转介机制。"
   },
   "cases/food-and-beverage": {
-    "en": "Each branch published its own social posts and replied to reviews irregularly.",
-    "zh-hant": "各分店自行在社交平台發文，亦未有定期回覆評論。我們設定分店層面的內容及附分店版本的共用菜單推廣日程，並以 AI 協助為各分店起草評論回覆。",
+    "en": "Each branch handled its social and review content in its own way. Branches posted independently, and reviews were answered irregularly.",
+    "zh-hant": "各分店以各自的方式處理社交及評論內容；分店獨立發文，評論亦未有定期回覆。我們設定分店層面的內容及附分店版本的共用菜單推廣日程，並以 AI 協助為各分店起草評論回覆。",
     "zh-hans": "各分店以各自的方式处理社交及评论内容；分店独立发文，评论亦未有定期回复。我们设定分店层面的内容及附分店版本的共用菜单推广日程，并以 AI 协助为各分店起草评论回复。"
   },
   "cases/hospitality": {
