@@ -84,7 +84,7 @@ export const products: Product[] = [
     workflow: [
       { title: { en: "Question set", zh: "問題組合" }, copy: { en: "Define the questions buyers actually ask.", zh: "界定買家真正會問的問題。" } },
       { title: { en: "Answer capture", zh: "記錄答案" }, copy: { en: "Record answers from named assistants on a date.", zh: "按日期記錄指定 AI 助手的答案。" } },
-      { title: { en: "Gap analysis", zh: "差距分析" }, copy: { en: "AI compares answers with your approved facts and pages.", zh: "AI 比較答案與您的已確認資料及頁面。" } },
+      { title: { en: "Gap analysis", zh: "差距分析" }, copy: { en: "AI checks the answers against the facts and pages you’ve approved.", zh: "AI 根據您已確認的資料及頁面核對答案。" } },
       { title: { en: "Prioritise", zh: "排序" }, copy: { en: "A specialist decides which improvements to make first.", zh: "由專家決定先處理哪些改善。" } },
     ],
     distinction: {
@@ -125,7 +125,7 @@ export const products: Product[] = [
     output: { en: "Reviewed copy and visual variants in a labelled export file.", zh: "已審閱的文案及視覺版本，以已標示的匯出檔提供。" },
     workflow: [
       { title: { en: "Brief", zh: "簡報" }, copy: { en: "Campaign goal, audience and formats.", zh: "宣傳目標、受眾及格式。" } },
-      { title: { en: "Draft", zh: "草稿" }, copy: { en: "Variants prepared from approved facts.", zh: "根據已確認資料準備不同版本。" } },
+      { title: { en: "Draft", zh: "草稿" }, copy: { en: "AI Content Studio drafts different versions using the approved facts.", zh: "AI Content Studio 根據已確認的資料草擬不同版本。" } },
       { title: { en: "Review", zh: "審閱" }, copy: { en: "Edit, approve or return; edits reset approval.", zh: "修改、批准或退回；修改後須重新批准。" } },
       { title: { en: "Export", zh: "匯出" }, copy: { en: "Selected items exported with history.", zh: "選定內容連同記錄一併匯出。" } },
     ],
@@ -171,7 +171,7 @@ export const products: Product[] = [
       { title: { en: "Submit", zh: "提交" }, copy: { en: "Participants send photos and details.", zh: "參與者傳送相片及資料。" } },
       { title: { en: "Check", zh: "檢查" }, copy: { en: "If details are missing, participants are asked to supply them. Missing details are not invented.", zh: "如資料不齊，參與者會收到補交資料的要求，不會自行虛構。" } },
       { title: { en: "Draft", zh: "草擬" }, copy: { en: "Content is prepared from the materials.", zh: "根據素材準備內容。" } },
-      { title: { en: "Review", zh: "審閱" }, copy: { en: "The brand team approves or returns.", zh: "品牌團隊批准或退回。" } },
+      { title: { en: "Review", zh: "審閱" }, copy: { en: "The brand team approves the draft or sends it back for edits.", zh: "品牌團隊審閱草稿後，可批准或退回修改。" } },
     ],
     distinction: {
       en: "WhatsApp AIGC is a content workflow for incoming materials. It is not a customer-service chatbot — enquiry and notification journeys belong to the WhatsApp Automation service.",
