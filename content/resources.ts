@@ -62,8 +62,8 @@ export const guides: Guide[] = [
     format: { en: "PDF checklist, 2 pages", zh: "PDF 清單，2 頁" },
     related: { workstream: "ai-readiness-maturity", service: "ai-transformation" },
     contents: {
-      en: ["Six readiness areas with guiding questions", "A simple 1–3 rating guide and what each rating means", "A worked sample row (labelled sample)", "What to bring to a first conversation"],
-      zh: ["六個準備度範疇及引導問題", "簡單的 1–3 評級指引及其意義", "一行已完成的示例（已標示為示例）", "首次會面前可準備的資料"],
+      en: ["Six readiness areas with guiding questions", "What each score on the 1–3 scale means", "A worked sample row (labelled sample)", "What to bring to a first conversation"],
+      zh: ["六個準備度範疇及引導問題", "1 至 3 分各代表甚麼", "一行已完成的示例（已標示為示例）", "首次會面前可準備的資料"],
     },
   },
   {
@@ -82,8 +82,8 @@ export const guides: Guide[] = [
     format: { en: "PDF worksheet, 2 pages", zh: "PDF 工作紙，2 頁" },
     related: { workstream: "workflow-agent-design", service: "workflow-automation" },
     contents: {
-      en: ["Blank worksheet for one workflow", "A completed sample (the reusable-bottle content workflow, labelled sample)", "Checklist of human decision points", "Common exceptions to plan for"],
-      zh: ["單一流程的空白工作紙", "已填寫的示例（可重用水樽內容流程，已標示為示例）", "人手決策點清單", "需預先規劃的常見例外"],
+      en: ["Blank worksheet for one workflow", "A completed sample (the reusable-bottle content workflow, labelled sample)", "Checklist of steps where someone needs to make a decision", "Common exceptions to plan for"],
+      zh: ["單一流程的空白工作紙", "已填寫的示例（可重用水樽內容流程，已標示為示例）", "需要由人作決定的步驟清單", "需預先規劃的常見例外"],
     },
   },
 ];
