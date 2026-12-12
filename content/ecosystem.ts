@@ -47,7 +47,7 @@ export const members: EcosystemMember[] = [
     why: { en: "It shows how FIMMICK turns a repeated operation into a workflow that can be tracked and improved.", zh: "展示 FIMMICK 如何把重複運作轉化為可追蹤、可改善的流程。" },
     services: ["koc-community", "content-creative"],
     industries: ["beauty-luxury", "food-beverage", "retail-ecommerce"],
-    partnershipPrompt: { en: "Discuss a KOC programme and how it would be managed.", zh: "討論一個 KOC 計劃及其管理方式。" },
+    partnershipPrompt: { en: "Which part of your KOC programme would you like help with first?", zh: "管理 KOC 計劃時，您最想先在哪個環節得到協助？" },
   },
   {
     id: "adfocate",
