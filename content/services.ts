@@ -80,7 +80,7 @@ export const services: Service[] = [
     name: { en: "Marketing Automation", zh: "營銷自動化" },
     eyebrow: { en: "Lifecycle journeys that keep running", zh: "持續運作的顧客旅程" },
     summary: { en: "Plan customer messages across approved channels, then test each journey before your team takes over.", zh: "我們會與您規劃何時聯絡客戶、確認可使用的渠道，並為每個階段準備內容，測試後交由團隊接手。" },
-    problem: { en: "Welcome, reminder and win-back messages are sent manually, late or not at all.", zh: "歡迎、提醒及挽回訊息靠人手發送，不是太遲就是沒有發送。" },
+    problem: { en: "Your team sends welcome, reminder and win-back messages by hand. Some go out late, and some never go out.", zh: "歡迎、提醒及挽回顧客的訊息都靠人手發送，有些發得太遲，有些則漏發。" },
     deliverables: { en: ["Journey map with triggers", "Message content per step", "Automated steps set up in your platform", "Test results and handover guide"], zh: ["附觸發條件的旅程地圖", "每一步的訊息內容", "在您平台上設定的自動化流程", "測試結果及移交指南"] },
     inputs: { en: ["Customer lifecycle data", "Consent records", "Brand content rules", "Access to your automation platform"], zh: ["顧客生命周期資料", "同意紀錄", "品牌內容規範", "自動化平台存取權"] },
     process: [
@@ -371,7 +371,7 @@ export const services: Service[] = [
     objective: "retain",
     name: { en: "Customer Experience", zh: "顧客體驗" },
     eyebrow: { en: "Service journeys that reach the right team", zh: "分派得宜的服務旅程" },
-    summary: { en: "Journey design, knowledge, service assignment, when to involve a person, and experience measurement.", zh: "旅程設計、知識庫、服務分派、何時轉交專人，以及體驗衡量。" },
+    summary: { en: "We map how your team handles enquiries, organise approved answers and define who handles each case, when to involve a person and how to measure the customer experience.", zh: "我們與您梳理團隊處理查詢的流程，整理已確認的答案，並訂明個案由誰處理、何時轉交專人，以及如何衡量顧客體驗。" },
     problem: { en: "Routine questions swamp the team, while complex cases wait too long for the right person.", zh: "例行問題淹沒團隊，複雜個案卻要等很久才轉到合適的人手上。" },
     deliverables: { en: ["Service journey map", "Approved answer library", "Assignment rules and when to involve a person", "Experience measures"], zh: ["服務旅程地圖", "已確認答案庫", "分派規則及何時轉交專人", "體驗指標"] },
     inputs: { en: ["Enquiry history", "Service policies", "Team structure"], zh: ["查詢記錄", "服務政策", "團隊架構"] },
