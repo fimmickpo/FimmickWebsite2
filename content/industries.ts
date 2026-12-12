@@ -71,8 +71,8 @@ export const industries: Industry[] = [
     name: { en: "Hospitality & Travel", zh: "酒店及旅遊" },
     group: "experience",
     problem: {
-      en: "Guests ask the same questions in several languages, reviews pile up across sites, and destination content goes stale between seasons.",
-      zh: "住客以多種語言提出相同問題，各平台評論不斷累積，目的地內容在季節之間又容易過時。",
+      en: "Your front desk answers the same questions in several languages. As reviews pile up across sites, recurring issues are hard to spot, and destination pages can still show last season’s information.",
+      zh: "您的前堂團隊要用多種語言反覆解答住客的相同問題。評論散落在不同平台，愈積愈多，團隊難以看出哪些問題一再出現。換季後，目的地頁面也可能仍顯示上一季的資料。",
     },
     sources: { en: ["Property and room facts", "Guest FAQs", "Review exports", "Seasonal offers"], zh: ["酒店及房間資料", "住客常見問題", "評論匯出", "季節優惠"] },
     journey: [
@@ -121,8 +121,8 @@ export const industries: Industry[] = [
     name: { en: "Food & Beverage", zh: "餐飲" },
     group: "consumer",
     problem: {
-      en: "Each outlet posts its own promotions and answers its own messages, so menus, hours and offers drift out of sync online.",
-      zh: "各分店各自發佈優惠、回覆訊息，令網上的餐牌、營業時間及優惠資料不一致。",
+      en: "Each outlet posts its own promotions and replies to its own messages. When those details differ online, diners can’t tell which menu, opening hours or offer applies at the outlet they plan to visit.",
+      zh: "您的分店各自發佈優惠、回覆訊息。網上資料一有出入，食客便難以確定打算光顧的分店採用哪份餐牌、何時營業，以及適用哪些優惠。",
     },
     sources: { en: ["Outlet records (hours, menus)", "Promotion calendar", "Review and message history"], zh: ["分店資料（營業時間、餐牌）", "優惠日程", "評論及訊息記錄"] },
     journey: [
