@@ -253,7 +253,7 @@ export const products: Product[] = [
     output: { en: "Checked record, reviewed page update, preview/export and change history.", zh: "已檢查紀錄、經審閱的頁面更新、預覽／匯出檔及變更紀錄。" },
     workflow: [
       { title: { en: "Record", zh: "紀錄" }, copy: { en: "Change the source record.", zh: "更新來源紀錄。" } },
-      { title: { en: "Validate", zh: "驗證" }, copy: { en: "Rules checked, gaps flagged.", zh: "檢查規則，標示缺漏。" } },
+      { title: { en: "Check", zh: "檢查" }, copy: { en: "Rules checked, gaps flagged.", zh: "檢查規則，標示缺漏。" } },
       { title: { en: "Review", zh: "審閱" }, copy: { en: "Before/after and preview approved.", zh: "批核更新前後對照及預覽。" } },
       { title: { en: "Export", zh: "匯出" }, copy: { en: "Export or publish with history.", zh: "匯出或發佈並保留紀錄。" } },
     ],

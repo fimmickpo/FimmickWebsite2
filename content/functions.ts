@@ -61,7 +61,7 @@ export const businessFunctions: BusinessFunction[] = [
       zh: ["發佈內容", "向顧客發送訊息", "更改媒體預算", "提出新的產品或價格宣稱"],
     },
     sample: {
-      label: { en: "Sample weekly growth queue", zh: "每週增長工作清單示例" },
+      label: { en: "Sample weekly growth task list", zh: "每週增長工作清單示例" },
       rows: {
         en: [["Brief", "Autumn launch — awaiting approval"], ["Content drafts", "12 prepared · 3 returned for tone"], ["Visibility", "4 priority questions without a clear answer page"], ["Follow-up", "9 replies drafted · 2 escalated (pricing questions)"]],
         zh: [["簡報", "秋季新品推出——等待批准"], ["內容草稿", "已準備 12 項·3 項因語調退回"], ["能見度", "4 條優先問題未有清晰答案頁"], ["跟進", "已草擬 9 則回覆·2 則轉交專人（價格查詢）"]],

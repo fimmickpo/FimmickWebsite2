@@ -190,11 +190,11 @@ export const capabilities: Capability[] = [
     steps: [
       tc("Map", "梳理", "Record what starts the work, what information is needed, who takes over at each step, what decisions arise, how exceptions are handled and which service standards apply.", "記下工作如何開始、需要哪些資料、每一步由誰接手、要作哪些決定、如何處理例外，以及須符合哪些服務標準。"),
       tc("Design", "設計", "Agree what the team needs to deliver, then assign the AI tasks and name the people responsible.", "先訂明要交付的成果，再分配 AI 任務及指定負責人。"),
-      tc("Connect", "連接", "Connect approved systems, starting with read-only access and exports.", "連接已批准的系統，由只讀存取及匯出開始。"),
+      tc("Connect", "連接", "Connect approved systems, starting with read-only access and export files.", "連接已批准的系統，由只讀存取及匯出檔開始。"),
       tc("Improve", "改善", "Measure time, returns and exceptions, then refine the rules.", "衡量時間、退回及例外情況，再優化規則。"),
     ],
     changes: {
-      en: ["Shorter cycle time for recurring work", "More consistent execution", "Visible exception and approval queues", "A measured path from pilot to wider use"],
+      en: ["Shorter cycle time for recurring work", "More consistent execution", "Visible exception and approval lists", "A measured path from pilot to wider use"],
       zh: ["縮短重複工作的處理時間", "執行更一致", "例外及批核清單清晰可見", "由試行到擴大應用有可衡量的路徑"],
     },
     boundaries: {
@@ -241,7 +241,7 @@ export const taskPatterns: TaskPattern[] = [
 
 export const autonomyLevels: { level: string; name: L; copy: L; examples: L }[] = [
   { level: "1", name: { en: "Suggest", zh: "建議" }, copy: { en: "Prepares drafts and analysis. A person does everything else.", zh: "只準備草稿及分析，其餘由人處理。" }, examples: { en: "Most new workflows start here.", zh: "大部分新流程由此開始。" } },
-  { level: "2", name: { en: "Prepare and route", zh: "準備及轉交" }, copy: { en: "Prepares the work and places it in a named reviewer’s queue with checks attached.", zh: "準備工作並附上檢查結果，放入指定審閱人的隊列。" }, examples: { en: "Reply drafts, listing updates, report packs.", zh: "回覆草稿、資料頁更新、報告。" } },
+  { level: "2", name: { en: "Prepare and route", zh: "準備及轉交" }, copy: { en: "Prepares the work and places it on a named reviewer’s list with checks attached.", zh: "準備工作並附上檢查結果，放入指定審閱人的清單。" }, examples: { en: "Reply drafts, listing updates, report packs.", zh: "回覆草稿、資料頁更新、報告。" } },
   { level: "3", name: { en: "Act within rules", zh: "在規則內執行" }, copy: { en: "Performs pre-approved, low-risk actions (for example tagging or filing) and escalates everything else.", zh: "執行已預先批准的低風險行動（例如標籤或歸檔），其他一律轉交。" }, examples: { en: "Agreed in writing, per workflow, after a review period.", zh: "須在檢討期後，按流程以書面議定。" } },
 ];
 
@@ -278,8 +278,8 @@ export const runSteps: TitledCopy[] = [
 ];
 
 export const buildingBlocks: { name: L; role: L; control: L }[] = [
-  { name: { en: "Workspace", zh: "工作區" }, role: { en: "Where your team sees workflows, queues and records (FIMMICK AI Platform).", zh: "團隊查看流程、隊列及紀錄的地方（FIMMICK AI Platform）。" }, control: { en: "Access by named user and role", zh: "按指定用戶及角色存取" } },
-  { name: { en: "Sources", zh: "來源" }, role: { en: "Approved facts, documents, answer libraries and data exports.", zh: "已確認的資料、文件、答案庫及資料匯出。" }, control: { en: "Listed per workflow; owned by you", zh: "按流程列明，由您擁有" } },
+  { name: { en: "Workspace", zh: "工作區" }, role: { en: "Where your team sees workflows, work lists and records (FIMMICK AI Platform).", zh: "團隊查看流程、工作清單及紀錄的地方（FIMMICK AI Platform）。" }, control: { en: "Access by named user and role", zh: "按指定用戶及角色存取" } },
+  { name: { en: "Sources", zh: "來源" }, role: { en: "Approved facts, documents, answer libraries and data export files.", zh: "已確認的資料、文件、答案庫及資料匯出檔。" }, control: { en: "Listed per workflow; owned by you", zh: "按流程列明，由您擁有" } },
   { name: { en: "How the work is done", zh: "流程說明" }, role: { en: "Purpose, steps, rules, reviewers and outputs, written down.", zh: "以文字寫明目的、步驟、規則、審閱人及輸出。" }, control: { en: "Changes are reviewed and earlier versions are kept", zh: "修改須經審閱並保留版本" } },
   { name: { en: "AI tasks", zh: "AI 任務" }, role: { en: "Prepares work step by step using only approved models and tools.", zh: "只使用已批准的模型及工具，逐步準備工作。" }, control: { en: "Only listed actions can run", zh: "只可執行清單列明的操作" } },
   { name: { en: "Checks", zh: "檢查" }, role: { en: "Automated rules for facts, formats and prohibited content.", zh: "針對資料、格式及禁用內容的自動規則。" }, control: { en: "See which items failed a check", zh: "不合格項目成為可見的例外" } },

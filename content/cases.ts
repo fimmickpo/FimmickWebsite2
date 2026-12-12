@@ -331,7 +331,7 @@ export const cases: CaseStudy[] = [
   }),
   client({
     slug: "property-management-resident-support", legacyId: 18,
-    title: { en: "Resident request routing", zh: "住戶要求分流" },
+    title: { en: "Resident request assignment", zh: "住戶要求分流" },
     headline: { en: "Resident requests reach the right team, and managers handle the escalations.", zh: "住戶要求分派到合適的團隊，升級個案由經理處理。" },
     headlineAccent: { en: "managers handle the escalations.", zh: "升級個案由經理處理" },
     sector: { en: "Property management", zh: "物業管理" }, market: { en: "Hong Kong", zh: "香港" },

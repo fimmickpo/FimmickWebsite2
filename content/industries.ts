@@ -49,7 +49,7 @@ export const industries: Industry[] = [
       en: "Every piece of customer communication needs compliance review, so content is slow; meanwhile enquiries wait while advisers search for the approved wording.",
       zh: "每則顧客通訊都要經合規審閱，內容製作因而緩慢；同時查詢要等顧問翻查已批准的措辭才能回覆。",
     },
-    sources: { en: ["Approved product wording", "Compliance rules", "Enquiry records", "Adviser routing"], zh: ["已批准的產品措辭", "合規規則", "查詢紀錄", "顧問分派規則"] },
+    sources: { en: ["Approved product wording", "Compliance rules", "Enquiry records", "Adviser assignment rules"], zh: ["已批准的產品措辭", "合規規則", "查詢紀錄", "顧問分派規則"] },
     journey: [
       { step: { en: "Enquiry captured", zh: "記錄查詢" }, product: "customer-ops", copy: { en: "Intent and product identified.", zh: "識別查詢意圖及相關產品。" } },
       { step: { en: "Response drafted from approved wording", zh: "根據已批准措辭草擬回覆" }, product: "customer-ops", copy: { en: "No new claims introduced.", zh: "不會加入新的宣稱。" } },
