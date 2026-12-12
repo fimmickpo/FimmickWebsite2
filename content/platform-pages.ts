@@ -97,8 +97,8 @@ export const capabilities: Capability[] = [
       zh: ["更快完成每週及每月報告", "各團隊採用一致的 KPI 定義", "解釋異常，而不只是繪圖", "分析員有更多時間作判斷"],
     },
     boundaries: {
-      en: ["Reads data; does not change source systems", "Figures are traceable to a named export", "Financial and forecast decisions stay with owners"],
-      zh: ["只讀取資料，不會更改來源系統", "數字可追溯至指定匯出檔", "財務及預測決定由負責人作出"],
+      en: ["Reads data; does not change source systems", "Figures can be checked back to a named export file", "Financial and forecast decisions stay with owners"],
+      zh: ["只讀取資料，不會更改來源系統", "數字可核對至指定匯出檔", "財務及預測決定由負責人作出"],
     },
     services: ["business-intelligence", "data-hub"],
     products: [],

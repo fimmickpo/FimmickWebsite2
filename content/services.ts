@@ -401,10 +401,10 @@ export const services: Service[] = [
     objective: "automate",
     name: { en: "Workflow Automation", zh: "工作流程自動化" },
     eyebrow: { en: "Repeated work, redesigned", zh: "重新設計重複工作" },
-    summary: { en: "Process mapping, human decisions, system actions, exceptions and operating ownership.", zh: "流程描繪、人手決策、系統行動、例外處理及營運責任。" },
+    summary: { en: "Process mapping, human decisions, system actions, exceptions and who owns day-to-day running.", zh: "流程描繪、人手決策、系統行動、例外處理及營運責任。" },
     problem: { en: "Work moves by email and copy-paste; exceptions disappear; no one can see the queue.", zh: "工作靠電郵和複製貼上推進；例外情況無聲無息地消失；無人看得見工作隊列。" },
     deliverables: { en: ["Process map", "Automated steps with approvals", "Exception waiting list", "Operating handbook"], zh: ["流程地圖", "附批核的自動化步驟", "待處理例外清單", "營運手冊"] },
-    inputs: { en: ["Process owner", "Real examples", "System access", "Approval thresholds"], zh: ["流程負責人", "真實例子", "系統存取權", "批核門檻"] },
+    inputs: { en: ["Process owner", "Real examples", "System access", "Approval limits"], zh: ["流程負責人", "真實例子", "系統存取權", "批核上限"] },
     process: [
       { ...p("Map", "描繪"), copy: { en: "Trace each step and identify who takes over next.", zh: "逐步梳理現行流程，釐清每一步由誰接手。" } },
       { ...p("Design", "設計"), copy: { en: "Human, AI and system roles.", zh: "人員、AI 及系統角色。" } },

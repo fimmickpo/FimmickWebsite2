@@ -140,7 +140,7 @@ export const workstreams: Workstream[] = [
     stages: [
       { title: { en: "Map", zh: "描繪" }, copy: { en: "Trace how work moves between people, including informal steps and places where things can go wrong.", zh: "梳理工作如何在同事之間傳遞，包括私下協調的步驟及容易出錯的地方。" }, details: { en: ["Trigger map", "Decision inventory", "Exception analysis"], zh: ["觸發點地圖", "決策清單", "例外分析"] } },
       { title: { en: "Design", zh: "設計" }, copy: { en: "Split the work into human, AI and system responsibilities.", zh: "把工作拆分為人員、AI 及系統的責任。" }, details: { en: ["Task contracts", "What each task needs and delivers", "Approval design"], zh: ["各項任務的要求", "各項任務需要的資料及應交付的成果", "批核設計"] } },
-      { title: { en: "Test", zh: "測試" }, copy: { en: "Run realistic examples, including edge cases, against the quality criteria.", zh: "以真實例子（包括特殊情況）按質素準則測試。" }, details: { en: ["Scenario tests", "Quality rubric", "Exception routes"], zh: ["情境測試", "質素評分準則", "例外處理路線"] } },
+      { title: { en: "Test", zh: "測試" }, copy: { en: "Run realistic examples, including unusual cases, against the quality criteria.", zh: "以真實例子（包括特殊情況）按質素準則測試。" }, details: { en: ["Scenario tests", "Quality rubric", "Exception routes"], zh: ["情境測試", "質素評分準則", "例外處理路線"] } },
       { title: { en: "Hand over", zh: "移交" }, copy: { en: "Document the operating handbook and train the owners.", zh: "整理營運手冊並培訓負責人。" }, details: { en: ["Operating handbook", "Owner training", "Improvement loop"], zh: ["營運手冊", "負責人培訓", "持續改善機制"] } },
     ],
     artifactLabel: { en: "Workflow blueprint (sample)", zh: "流程藍圖（示例）" },
