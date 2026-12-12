@@ -280,7 +280,7 @@ export const runSteps: TitledCopy[] = [
 export const buildingBlocks: { name: L; role: L; control: L }[] = [
   { name: { en: "Workspace", zh: "工作區" }, role: { en: "Where your team sees workflows, queues and records (FIMMICK AI Platform).", zh: "團隊查看流程、隊列及紀錄的地方（FIMMICK AI Platform）。" }, control: { en: "Access by named user and role", zh: "按指定用戶及角色存取" } },
   { name: { en: "Sources", zh: "來源" }, role: { en: "Approved facts, documents, answer libraries and data exports.", zh: "已確認的資料、文件、答案庫及資料匯出。" }, control: { en: "Listed per workflow; owned by you", zh: "按流程列明，由您擁有" } },
-  { name: { en: "How the work is done", zh: "流程定義" }, role: { en: "Purpose, steps, rules, reviewers and outputs, written down.", zh: "以文字寫明目的、步驟、規則、審閱人及輸出。" }, control: { en: "Changes are reviewed and versioned", zh: "修改須經審閱並保留版本" } },
+  { name: { en: "How the work is done", zh: "流程說明" }, role: { en: "Purpose, steps, rules, reviewers and outputs, written down.", zh: "以文字寫明目的、步驟、規則、審閱人及輸出。" }, control: { en: "Changes are reviewed and earlier versions are kept", zh: "修改須經審閱並保留版本" } },
   { name: { en: "AI tasks", zh: "AI 任務" }, role: { en: "Prepares work step by step using only approved models and tools.", zh: "只使用已批准的模型及工具，逐步準備工作。" }, control: { en: "Only listed actions can run", zh: "只可執行清單列明的操作" } },
   { name: { en: "Checks", zh: "檢查" }, role: { en: "Automated rules for facts, formats and prohibited content.", zh: "針對資料、格式及禁用內容的自動規則。" }, control: { en: "See which items failed a check", zh: "不合格項目成為可見的例外" } },
   { name: { en: "Review queue", zh: "審閱隊列" }, role: { en: "Where people approve, edit or return prepared work.", zh: "由人批准、修改或退回已準備工作的地方。" }, control: { en: "Your team knows who reviews the work next", zh: "團隊知道下一步由誰審閱" } },

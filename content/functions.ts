@@ -237,7 +237,7 @@ export const businessFunctions: BusinessFunction[] = [
       zh: "進入新市場往往要花數星期做案頭研究，翻譯資料又未能掌握當地語調，團隊亦缺乏對競爭對手動向的共同認知。",
     },
     workflows: [
-      w({ en: "Market scan", zh: "市場掃描" }, { en: "Target market, category, approved sources", zh: "目標市場、品類、已確認來源" }, { en: "Structured market brief with sources", zh: "列明來源的結構化市場簡報" }, { en: "Strategy lead validates the conclusions", zh: "由策略主管核實結論" }),
+      w({ en: "Market scan", zh: "市場掃描" }, { en: "Target market, category, approved sources", zh: "目標市場、品類、已確認來源" }, { en: "Organised market brief with sources", zh: "條理清晰並列明來源的市場簡報" }, { en: "Strategy lead validates the conclusions", zh: "由策略主管核實結論" }),
       w({ en: "Competitor tracking", zh: "競爭對手追蹤" }, { en: "Competitor list, listening data", zh: "競爭對手名單、聆聽資料" }, { en: "Change log of competitor moves", zh: "競爭對手動向變更紀錄" }, { en: "Market owner flags what matters", zh: "由市場負責人標示重要事項" }),
       w({ en: "Localisation drafts", zh: "本地化草稿" }, { en: "Master content, glossary, market notes", zh: "主版本內容、詞彙表、市場備註" }, { en: "Localised drafts in the target language", zh: "目標語言的本地化草稿" }, { en: "A native-language reviewer approves each version", zh: "由母語審閱人批准每個版本" }),
       w({ en: "Launch readiness checklist", zh: "推出準備清單" }, { en: "Launch plan, local requirements from your advisers", zh: "推出計劃、由您的顧問提供的當地要求" }, { en: "Checklist with open items and owners", zh: "列明未完成事項及負責人的清單" }, { en: "Launch owner confirms go or no-go", zh: "由推出負責人決定是否推出" }),

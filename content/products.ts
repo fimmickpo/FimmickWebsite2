@@ -247,8 +247,8 @@ export const products: Product[] = [
       zh: ["庫存、付款、退款或訂單管理", "未設批核規則即發佈", "虛構缺漏的欄位資料"],
     },
     dependencies: {
-      en: ["A structured data source", "Page templates", "Access to your content management system if publishing is included"],
-      zh: ["結構化資料來源", "頁面範本", "如服務範圍包括發佈，便須有內容管理系統的存取權限"],
+      en: ["A data source organised by field", "Page templates", "Access to your content management system if publishing is included"],
+      zh: ["按欄位整理的資料來源", "頁面範本", "如服務範圍包括發佈，便須有內容管理系統的存取權限"],
     },
     output: { en: "Validated record, reviewed page update, preview/export and change history.", zh: "已驗證紀錄、經審閱的頁面更新、預覽／匯出檔及變更紀錄。" },
     workflow: [
