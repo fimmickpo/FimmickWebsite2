@@ -168,7 +168,7 @@ export const industries: Industry[] = [
   },
   {
     id: "healthcare-wellness",
-    headlineAccent: { en: "clearly assigned clinical enquiries", zh: "分流清晰的臨床查詢" },
+    headlineAccent: { en: "clearly assigned clinical enquiries", zh: "分派清晰的臨床查詢" },
     name: { en: "Healthcare & Wellness", zh: "醫療及健康" },
     group: "regulated",
     problem: {
@@ -183,7 +183,7 @@ export const industries: Industry[] = [
       { step: { en: "Education content refreshed", zh: "更新衞生教育內容" }, product: "creativemax", copy: { en: "From approved sources, clinically reviewed.", zh: "取材自已批准來源，並經臨床審閱。" } },
     ],
     reviewPoints: { en: ["Clinical content reviewed by qualified staff", "Sensitive categories never auto-drafted"], zh: ["臨床內容由合資格員工審閱", "敏感類別一律不自動草擬"] },
-    output: { en: "Faster administrative responses and clearly assigned clinical enquiries.", zh: "更快的行政回覆，以及分流清晰的臨床查詢。" },
+    output: { en: "Faster administrative responses and clearly assigned clinical enquiries.", zh: "更快的行政回覆，以及分派清晰的臨床查詢。" },
     transformationNeed: { en: "Privacy rules, and when work must go to a person, agreed before any workflow runs.", zh: "在任何流程運作前，先議定私隱及上報規則。" },
     startingScope: { en: "Administrative enquiries for one clinic or service line.", zh: "一間診所或一條服務線的行政查詢。" },
     products: ["customer-ops", "creativemax"],
