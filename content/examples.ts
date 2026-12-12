@@ -73,7 +73,7 @@ export const intelInterpretation: Record<IntelTopic, { summary: L; priorities: L
     ],
   },
   cleaning: {
-    summary: { en: "People are unsure how to clean the bottle; dishwasher guidance is missing from the packaging.", zh: "顧客不清楚如何清洗水樽，包裝亦未有洗碗碟機指引。" },
+    summary: { en: "Customers ask how to clean the bottle. The box gives no guidance on dishwasher use.", zh: "顧客想知道水樽應怎樣清洗。包裝盒沒有說明水樽是否適用於洗碗碟機。" },
     priorities: [
       { en: "Request care instructions from the product team", zh: "向產品團隊索取保養說明" },
       { en: "Add an FAQ on cleaning to the product page", zh: "在產品頁加入清洗常見問題" },
@@ -81,7 +81,7 @@ export const intelInterpretation: Record<IntelTopic, { summary: L; priorities: L
     ],
   },
   colours: {
-    summary: { en: "Lime drives enthusiasm; Stone photos may not match the product, creating expectation gaps.", zh: "青檸色最受歡迎；岩石灰色相片可能與實物不符，造成期望落差。" },
+    summary: { en: "One post praises Lime. A reviewer says Stone looks greyer in person than in photos.", zh: "一則貼文稱讚青檸色鮮艷，一位顧客則在評論中指出岩石灰色實物比相片看起來更灰。" },
     priorities: [
       { en: "Reshoot Stone product photos in natural light", zh: "以自然光重拍岩石灰色產品相" },
       { en: "Feature Lime in social launch visuals", zh: "在社交新品視覺中突出青檸色" },
