@@ -59,10 +59,10 @@ export const workstreams: Workstream[] = [
     code: "T/02",
     name: { en: "AI Strategy & Roadmap", zh: "AI 策略與路線圖" },
     leadershipQuestion: {
-      en: "How should we sequence AI investment so each deployment builds reusable capability?",
-      zh: "AI 投資應如何排序，令每次投入使用都能累積可重用的能力？",
+      en: "How should we sequence AI investment so each rollout builds capability you can reuse?",
+      zh: "AI 投資應如何排序，令每次投入使用都能累積可再次使用的能力？",
     },
-    questionAccent: { en: "builds reusable capability?", zh: "累積可重用的能力" },
+    questionAccent: { en: "builds capability you can reuse?", zh: "累積可再次使用的能力" },
     answer: {
       en: "FIMMICK turns a portfolio of ideas into a sequenced plan: which outcomes matter, which workflows change first, which data and platform capabilities can be reused, who owns each step and when leadership reviews progress.",
       zh: "FIMMICK 把一堆構思整理成有次序的計劃：哪些成果重要、哪些流程先變、哪些資料及平台能力可以重用、每一步由誰負責，以及管理層何時檢視進度。",
@@ -73,7 +73,7 @@ export const workstreams: Workstream[] = [
     },
     problem: {
       en: "Each department buys its own tools. Nothing is reused, costs are hard to explain, and nobody can say what the next twelve months should achieve.",
-      zh: "各部門各自購買工具，沒有可重用的成果，成本難以解釋，亦沒有人說得出未來十二個月應達成甚麼。",
+      zh: "各部門各自購買工具，沒有可再次使用的成果，成本難以解釋，亦沒有人說得出未來十二個月應達成甚麼。",
     },
     inputs: {
       en: ["Business priorities and targets", "Readiness findings (or an equivalent fact base)", "Current technology and vendor landscape", "Budget and risk appetite"],
@@ -87,7 +87,7 @@ export const workstreams: Workstream[] = [
     ],
     stages: [
       { title: { en: "Frame", zh: "定框架" }, copy: { en: "Translate ambition into a small set of measurable outcomes.", zh: "把抱負轉化為少量可衡量的成果。" }, details: { en: ["Outcome hierarchy", "Principles", "Scope boundaries"], zh: ["成果層級", "原則", "範圍界限"] } },
-      { title: { en: "Architect", zh: "規劃共用資源" }, copy: { en: "Connect priority workflows to shared data, platform and team capabilities.", zh: "把重點流程連繫到共用的資料、平台及團隊能力。" }, details: { en: ["The capabilities your team can share", "Workflow portfolio", "Reusable foundations"], zh: ["團隊可共用的能力", "流程組合", "可重用基礎"] } },
+      { title: { en: "Architect", zh: "規劃共用資源" }, copy: { en: "Connect priority workflows to shared data, platform and team capabilities.", zh: "把重點流程連繫到共用的資料、平台及團隊能力。" }, details: { en: ["The capabilities your team can share", "Workflow portfolio", "Foundations you can reuse"], zh: ["團隊可共用的能力", "流程組合", "可再次使用的基礎"] } },
       { title: { en: "Sequence", zh: "排次序" }, copy: { en: "Balance early evidence with the groundwork needed for scale.", zh: "在早期成果與規模化所需的基礎工作之間取得平衡。" }, details: { en: ["Illustrative roadmap", "Dependencies", "Decision points"], zh: ["示例路線圖", "依賴條件", "決策點"] } },
       { title: { en: "Set oversight", zh: "訂立把關安排" }, copy: { en: "Set investment ownership, value tracking and a review cadence.", zh: "訂立投資責任、價值追蹤及檢討周期。" }, details: { en: ["Steering model", "Value tracking", "Review cadence"], zh: ["督導模式", "價值追蹤", "檢討周期"] } },
     ],
@@ -96,7 +96,7 @@ export const workstreams: Workstream[] = [
       { title: { en: "The case for value", zh: "流程改變如何帶來價值" }, copy: { en: "A concise link between priorities, workflow change and how progress will be measured.", zh: "簡明說明業務重點、流程轉變及進度衡量方式之間的關係。" } },
       { title: { en: "Target way of working", zh: "目標工作方式" }, copy: { en: "Roles, decision rights and the relationship between people, AI tasks and systems.", zh: "角色、決策權，以及人員、AI 任務與系統之間的關係。" } },
       { title: { en: "Prioritised roadmap", zh: "優先路線圖" }, copy: { en: "Sequenced workflows with owners, dependencies and decision points.", zh: "按次序排列的流程，附負責人、依賴條件及決策點。" } },
-      { title: { en: "The capabilities your team can share", zh: "團隊可共用的能力" }, copy: { en: "The reusable data, integration and review layers behind the portfolio.", zh: "支撐整個組合的可重用資料、串接及審閱層面。" } },
+      { title: { en: "The capabilities your team can share", zh: "團隊可共用的能力" }, copy: { en: "The shared data, connections and review layers behind the portfolio.", zh: "支撐整個組合的共用資料、串接及審閱層面。" } },
     ],
     scope: {
       en: "Usually follows a readiness assessment. Output is a plan and way of working; delivery is scoped separately.",
@@ -203,7 +203,7 @@ export const workstreams: Workstream[] = [
       { title: { en: "Adoption plan", zh: "推行計劃" }, copy: { en: "Training, support and the measures used to see whether the change is working.", zh: "培訓、支援，以及用來判斷轉變是否奏效的指標。" } },
     ],
     scope: {
-      en: "Can run alongside a first workflow deployment or across a function. Training formats are agreed per audience.",
+      en: "Can run alongside a first workflow rollout or across a function. Training formats are agreed per audience.",
       zh: "可與首個流程投入使用同步進行，或覆蓋整個部門；培訓形式按對象議定。",
     },
     services: ["ai-training", "ai-transformation", "workflow-automation"],
