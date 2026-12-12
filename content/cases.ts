@@ -272,7 +272,7 @@ export const cases: CaseStudy[] = [
     headlineAccent: { en: "finance adding the context.", zh: "由財務補充背景" },
     sector: { en: "Financial services", zh: "金融服務" }, market: { en: "Regional", zh: "區域" },
     industries: ["financial-services"], services: ["business-intelligence", "workflow-automation"], products: [],
-    problem: { en: "The monthly report required manual consolidation of spreadsheets, dashboards, budgets and variance commentary.", zh: "每月報告需要人手整合試算表、儀表板、預算及差異評述。" },
+    problem: { en: "To prepare the monthly report, the finance team had to pull together figures from spreadsheets, dashboards and budgets by hand, along with notes explaining the variances.", zh: "財務團隊每月編製報告時，都要人手匯整試算表、儀表板及預算中的數字，以及解釋差異的備註。" },
     scope: { en: ["Connected reporting files", "Change summaries", "Draft variance commentary"], zh: ["連接報告檔案", "變化摘要", "草擬差異評述"] },
     workflowBefore: { en: ["Numbers consolidated by hand", "Commentary written at the last minute"], zh: ["人手整合數字", "臨急撰寫評述"] },
     workflowAfter: { en: ["Unusual movements flagged", "Draft commentary for review", "Finance adds context"], zh: ["標示不尋常變動", "草擬評述供審閱", "由財務團隊補充背景"] },
