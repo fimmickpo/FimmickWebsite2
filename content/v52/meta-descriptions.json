@@ -16,7 +16,7 @@
   },
   "cases/education": {
     "en": "Repeated questions about courses, schedules and admissions created heavy manual work, and replies were inconsistent.",
-    "zh-hant": "有關課程、時間表及入學的重複查詢帶來沉重的人手工作，回覆內容亦不一致。我們設定了一套查詢處理流程：以已確認的資料建立課程知識庫，並設定查詢分類、回覆草稿及轉介機制。",
+    "zh-hant": "有關課程、時間表及入學的重複查詢帶來沉重的人手工作，回覆內容亦不一致。我們以已確認的課程資料建立知識庫，並設定流程，為查詢分類，再按這些資料及範本草擬回覆。敏感或複雜的個案會直接交由行政職員處理。",
     "zh-hans": "有关课程、时间表及入学的重复查询带来沉重的人手工作，回复内容亦不一致。我们设定了一套查询处理流程：以已确认的资料建立课程知识库，并设定查询分类、回复草稿及转介机制。"
   },
   "cases/food-and-beverage": {
