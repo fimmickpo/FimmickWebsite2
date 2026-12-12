@@ -43,7 +43,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Help AI search engines read and assess your website accurately — backed by weekly AI-agent monitoring and optimisation."
+                  "Weekly monitoring and optimisation by AI agents help AI search engines read your website and accurately assess what you offer."
                 ]
               },
               {
@@ -763,7 +763,7 @@
                           "由團隊決定修正。"
                         ]
                       },
-                      "如帳戶已獲授權，您可為網站團隊草擬 GEO / AI SEO 工作包，當中可包括 llms.txt、robots.txt 修補檔，以及用於常見問題的 FAQ JSON-LD。草稿由人員審閱，再按您的網站流程套用。"
+                      "如帳戶已獲授權，您可為網站團隊草擬一套 GEO / AI SEO 實施文件，當中可包括 llms.txt、robots.txt 修補檔，以及用於常見問題的 FAQ JSON-LD。草稿由人員審閱，再按您的網站流程套用。"
                     ]
                   },
                   {
@@ -923,7 +923,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "GEO / AI SEO 工作包是草稿，可能有錯誤，請由團隊核對後自行套用。批准草稿只會留下決定紀錄，不會發佈任何內容。"
+                      "這套 GEO / AI SEO 實施文件是草稿，可能有錯誤，請由團隊核對後自行套用。批准草稿只會留下決定紀錄，不會發佈任何內容。"
                     ]
                   },
                   {
