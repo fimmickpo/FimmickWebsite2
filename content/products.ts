@@ -155,8 +155,8 @@ export const products: Product[] = [
     },
     whoFor: { en: "Brands that collect content materials from many people in the field.", zh: "需要從前線多人收集內容素材的品牌。" },
     supportedActions: {
-      en: ["Collect participant submissions through the WhatsApp number set up for your programme", "Check submissions against required fields", "Prepare content drafts from the materials", "Put drafts on the brand review list"],
-      zh: ["透過已設定的號碼接收提交素材", "按必填項目檢查提交內容", "根據素材準備內容草稿", "把草稿排入品牌審閱清單"],
+      en: ["Collect participant submissions through the WhatsApp number set up for your programme", "Check that each submission includes the required details", "Prepare content drafts from the materials", "Put drafts on the brand review list"],
+      zh: ["透過已設定的號碼接收提交素材", "檢查每份提交的素材是否包含所需資料", "根據素材準備內容草稿", "把草稿排入品牌審閱清單"],
     },
     exclusions: {
       en: ["Customer-service chat or enquiry replies", "Broadcast marketing messages", "Publishing without review"],
@@ -169,7 +169,7 @@ export const products: Product[] = [
     output: { en: "Review-ready content drafts linked to the submitted materials.", zh: "連結提交素材、可供審閱的內容草稿。" },
     workflow: [
       { title: { en: "Submit", zh: "提交" }, copy: { en: "Participants send photos and details.", zh: "參與者傳送相片及資料。" } },
-      { title: { en: "Check", zh: "檢查" }, copy: { en: "Missing fields are requested, not invented.", zh: "缺漏項目會要求補交，不會自行虛構。" } },
+      { title: { en: "Check", zh: "檢查" }, copy: { en: "Participants are asked to supply any missing details.", zh: "如資料不齊，參與者會收到補交資料的要求。" } },
       { title: { en: "Draft", zh: "草擬" }, copy: { en: "Content is prepared from the materials.", zh: "根據素材準備內容。" } },
       { title: { en: "Review", zh: "審閱" }, copy: { en: "The brand team approves or returns.", zh: "品牌團隊批准或退回。" } },
     ],
@@ -253,7 +253,7 @@ export const products: Product[] = [
     output: { en: "Checked record, reviewed page update, preview/export and change history.", zh: "已檢查紀錄、經審閱的頁面更新、預覽／匯出檔及變更紀錄。" },
     workflow: [
       { title: { en: "Record", zh: "紀錄" }, copy: { en: "Change the source record.", zh: "更新來源紀錄。" } },
-      { title: { en: "Check", zh: "檢查" }, copy: { en: "Rules checked, gaps flagged.", zh: "檢查規則，標示缺漏。" } },
+      { title: { en: "Check", zh: "檢查" }, copy: { en: "The system checks the record against its rules and flags missing information.", zh: "系統按規則核對紀錄，並標示缺漏的資料。" } },
       { title: { en: "Review", zh: "審閱" }, copy: { en: "Before/after and preview approved.", zh: "批核更新前後對照及預覽。" } },
       { title: { en: "Export", zh: "匯出" }, copy: { en: "Export or publish with history.", zh: "匯出或發佈並保留紀錄。" } },
     ],
