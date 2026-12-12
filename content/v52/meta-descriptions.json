@@ -5,8 +5,8 @@
     "zh-hans": "当商业活动转移至线上，我们为数字时代提供数字方案，至今已有 17 年以上。今天，客户寻找及选择企业的方式再次改变：当客人需要推荐，他们可以直接向 AI 查询。"
   },
   "cases/b2b-exporter": {
-    "en": "When a buyer asks an AI assistant to suggest a supplier in this exporter's category, the answer depends on what the AI can read and understand on the web.",
-    "zh-hant": "當買家向 AI 助理查詢這家出口商所屬類別的供應商時，答案取決於 AI 能在網上讀取和理解的資料。",
+    "en": "Issues found in the baseline scan were fixed and re-checked. The site is now better prepared to be found and recommended by AI search.",
+    "zh-hant": "基線掃描發現的問題已逐一修正並再次核實，網站現已更有準備，能被 AI 搜尋找到並推薦。",
     "zh-hans": "当买家向 AI 助理查询这家出口商所属类别的供应商时，答案取决于 AI 能在网络上读取和理解的资料。"
   },
   "cases/cross-border-ecommerce": {
@@ -25,8 +25,8 @@
     "zh-hans": "各分店以各自的方式处理社交及评论内容；分店独立发文，评论亦未有定期回复。我们设定分店层面的内容及附分店版本的共用菜单推广日程，并以 AI 协助为各分店起草评论回复。"
   },
   "cases/hospitality": {
-    "en": "Guest feedback was spread across review sites, surveys, emails and front-desk logs. It was read source by source, and recovery was handled case by case.",
-    "zh-hant": "賓客意見分散於評論網站、問卷、電郵及前台紀錄，過往須逐一來源閱讀，補救工作亦逐宗個別處理。我們把賓客意見集中處理、分類並標示緊急事項，並為管理團隊整理客人意見中的重複重點。",
+    "en": "Managers now see guest feedback in one place, urgent issues surface earlier, and every recovery reply is sent only after a manager has reviewed it.",
+    "zh-hant": "經理現可在同一處查看賓客意見，緊急事項更早浮現，每則補救回覆亦經經理審閱後發出。",
     "zh-hans": "宾客意见分散于评论网站、问卷、电子邮件及前台记录，过往须逐一来源阅读，补救工作亦逐宗个别处理。我们把宾客意见集中处理、分类并标示紧急事项，并为管理团队整理客人意见中的重复重点。"
   },
   "cases/property": {
