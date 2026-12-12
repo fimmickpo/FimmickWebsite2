@@ -63,7 +63,7 @@ export const businessFunctions: BusinessFunction[] = [
     sample: {
       label: { en: "Sample weekly growth task list", zh: "每週增長工作清單示例" },
       rows: {
-        en: [["Brief", "Autumn launch — awaiting approval"], ["Content drafts", "12 prepared · 3 returned for tone"], ["Visibility", "4 priority questions without a clear answer page"], ["Follow-up", "9 replies drafted · 2 escalated (pricing questions)"]],
+        en: [["Brief", "Autumn launch — awaiting approval"], ["Content drafts", "12 prepared · 3 returned for tone"], ["Visibility", "4 priority questions without a clear answer page"], ["Follow-up", "9 replies drafted · 2 pricing questions passed to staff"]],
         zh: [["簡報", "秋季新品推出——等待批准"], ["內容草稿", "已準備 12 項·3 項因語調退回"], ["能見度", "4 條優先問題未有清晰答案頁"], ["跟進", "已草擬 9 則回覆·2 則轉交專人（價格查詢）"]],
       },
     },
@@ -200,7 +200,7 @@ export const businessFunctions: BusinessFunction[] = [
       zh: "顧客在等待職員尋找正確答案；相同問題從多個渠道湧入，而意見亦甚少傳達到能解決根本問題的團隊。",
     },
     workflows: [
-      w({ en: "Enquiry reply drafts", zh: "查詢回覆草稿" }, { en: "Incoming enquiry, answer library, customer record", zh: "查詢、答案庫、顧客紀錄" }, { en: "Draft reply citing approved answers", zh: "引用已批准答案的回覆草稿" }, { en: "Staff member sends, edits or escalates", zh: "由職員發送、修改或轉交" }),
+      w({ en: "Enquiry reply drafts", zh: "查詢回覆草稿" }, { en: "Incoming enquiry, answer library, customer record", zh: "查詢、答案庫、顧客紀錄" }, { en: "Draft reply citing approved answers", zh: "引用已批准答案的回覆草稿" }, { en: "Staff member sends or edits the reply, or passes the enquiry to a colleague", zh: "由職員發送、修改或轉交" }),
       w({ en: "Conversation assignment", zh: "對話分流" }, { en: "Message, service rules, business hours", zh: "訊息、服務規則、辦公時間" }, { en: "Classified conversation with a suggested team", zh: "已分類並附建議團隊的對話" }, { en: "Supervisor handles complaints and sensitive topics", zh: "投訴及敏感話題由主管處理" }),
       w({ en: "Answer library upkeep", zh: "答案庫維護" }, { en: "Unanswered questions, product changes", zh: "未能解答的問題、產品變動" }, { en: "Proposed new or updated answers", zh: "建議新增或更新的答案" }, { en: "Content owner approves library changes", zh: "由內容負責人批准答案庫變更" }),
       w({ en: "Feedback themes", zh: "意見主題分析" }, { en: "Survey comments, reviews, conversation tags", zh: "問卷意見、評價、對話標籤" }, { en: "Theme summary with examples", zh: "附例子的主題摘要" }, { en: "CX lead decides which issues to act on", zh: "由顧客體驗主管決定跟進哪些問題" }),

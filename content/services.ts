@@ -124,7 +124,7 @@ export const services: Service[] = [
     included: { en: ["Setup in a supported CRM", "Team training"], zh: ["在支援的 CRM 中設定", "團隊培訓"] },
     excluded: { en: ["CRM licences", "Unconsented outreach"], zh: ["CRM 授權費", "未經同意的外展"] },
     thirdParty: { en: "Integration depth depends on your CRM’s APIs and plan.", zh: "串接深度視乎您的 CRM 連接方式及方案。" },
-    sample: { label: { en: "Sample assignment rule", zh: "分派規則示例" }, rows: { en: [["Source", "Website enquiry — property viewing"], ["Owner", "District sales team"], ["Response target", "Same business day"], ["Escalation", "Team lead if untouched by 5pm"]], zh: [["來源", "網站查詢——睇樓預約"], ["負責人", "所屬地區銷售團隊"], ["回應目標", "同一個工作天"], ["上報", "下午五時前未處理則轉交組長"]] } },
+    sample: { label: { en: "Sample assignment rule", zh: "分派規則示例" }, rows: { en: [["Source", "Website enquiry — property viewing"], ["Owner", "District sales team"], ["Response target", "Same business day"], ["Hand to", "Team lead if untouched by 5pm"]], zh: [["來源", "網站查詢——睇樓預約"], ["負責人", "所屬地區銷售團隊"], ["回應目標", "同一個工作天"], ["上報", "下午五時前未處理則轉交組長"]] } },
     startingScope: { en: "One lead source, one team, one set of sales stages.", zh: "一個商機來源、一個團隊、一組銷售階段。" },
     products: ["customer-ops"],
     industries: ["property-real-estate", "financial-services", "b2b-professional-services"],
