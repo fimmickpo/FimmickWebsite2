@@ -3,7 +3,7 @@ import type { IndustryId, ResourceFormat, ResourceTopic, ServiceId, SolutionId, 
 
 export const resourceFormats: { id: ResourceFormat; name: L; plural: L }[] = [
   { id: "article", name: { en: "Article", zh: "文章" }, plural: { en: "Insights & Articles", zh: "洞察與文章" } },
-  { id: "guide", name: { en: "Guide", zh: "指南" }, plural: { en: "Guides & Playbooks", zh: "指南與實務手冊" } },
+  { id: "guide", name: { en: "Guide", zh: "指南" }, plural: { en: "Guides & handbooks", zh: "指南與實務手冊" } },
   { id: "video", name: { en: "Video", zh: "影片" }, plural: { en: "Videos & Demos", zh: "影片與示範" } },
   { id: "event", name: { en: "Event", zh: "活動" }, plural: { en: "Events", zh: "活動" } },
   { id: "workshop", name: { en: "Workshop", zh: "工作坊" }, plural: { en: "Workshops & Training", zh: "工作坊與培訓" } },

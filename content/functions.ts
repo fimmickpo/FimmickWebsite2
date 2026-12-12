@@ -80,7 +80,7 @@ export const businessFunctions: BusinessFunction[] = [
     headlineAccent: { en: "each with a clear owner.", zh: "每項都有明確的負責人" },
     owner: { en: "For operations, digital and e-commerce leads", zh: "適合營運、數碼及電商主管" },
     summary: {
-      en: "Website updates, request routing, data checks and status reports as workflows with visible owners.",
+      en: "Website updates, request assignment, data checks and status reports as workflows with visible owners.",
       zh: "把網站更新、要求分流、資料檢查及進度報告，設計為負責人清晰可見的流程。",
     },
     problem: {
@@ -88,8 +88,8 @@ export const businessFunctions: BusinessFunction[] = [
       zh: "營運工作靠電郵及試算表傳遞，沒有人看得清哪些工作在等待、由誰負責，以及同一錯誤為何一再出現。",
     },
     workflows: [
-      w({ en: "Website and listing updates", zh: "網站及資料頁更新" }, { en: "Change request, product or listing record, content rules", zh: "修改要求、產品或物業資料紀錄、內容規則" }, { en: "Prepared update with a validation report", zh: "附驗證報告的已準備更新" }, { en: "Web owner approves publication", zh: "由網站負責人批准發佈" }),
-      w({ en: "Receiving and assigning requests", zh: "要求接收及分流" }, { en: "Forms, shared inboxes, request categories", zh: "表格、共用收件箱、要求類別" }, { en: "Classified requests with a suggested owner", zh: "已分類並附建議負責人的要求" }, { en: "Team lead confirms routing when unclear", zh: "如有疑問由組長確認分流" }),
+      w({ en: "Website and listing updates", zh: "網站及資料頁更新" }, { en: "Change request, product or listing record, content rules", zh: "修改要求、產品或物業資料紀錄、內容規則" }, { en: "Prepared update with a check report", zh: "附檢查報告的已準備更新" }, { en: "Web owner approves publication", zh: "由網站負責人批准發佈" }),
+      w({ en: "Receiving and assigning requests", zh: "要求接收及分流" }, { en: "Forms, shared inboxes, request categories", zh: "表格、共用收件箱、要求類別" }, { en: "Organised requests with a suggested owner", zh: "已分類並附建議負責人的要求" }, { en: "Team lead confirms routing when unclear", zh: "如有疑問由組長確認分流" }),
       w({ en: "Data quality checks", zh: "資料質素檢查" }, { en: "Records, required fields, format rules", zh: "紀錄、必填欄位、格式規則" }, { en: "Exception list with suggested corrections", zh: "附建議修正的例外清單" }, { en: "Record owner accepts or rejects each correction", zh: "由紀錄負責人逐項接受或拒絕修正" }),
       w({ en: "Recurring status reports", zh: "定期進度報告" }, { en: "Tracker files, milestones", zh: "追蹤表檔案、里程碑" }, { en: "Draft status summary with open issues", zh: "列出未解決事項的進度摘要草稿" }, { en: "Operations lead signs off before circulation", zh: "由營運主管簽核後才發出" }),
     ],
