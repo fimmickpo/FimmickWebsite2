@@ -252,7 +252,7 @@ export function HowWeWork({ locale }: { locale: Locale }) {
         </p>
       </CoSection>
 
-      <CoSection id="governance" index={3} eyebrow={en ? "Governance" : zh("治理", locale)} title={T(governance.title, locale)} tone="dark">
+      <CoSection id="governance" index={3} eyebrow={en ? "Oversight" : zh("把關", locale)} title={T(governance.title, locale)} tone="dark">
         <div className="co-split co-split--wide">
           <div>
             <p className="co-statement">{T(governance.principle, locale)}</p>

@@ -76,7 +76,7 @@ function Artifact({ id, locale }: { id: WorkstreamId; locale: Locale }) {
   if (id === "strategy-roadmap") {
     return (
       <div className="stack" style={{ ["--stack" as string]: "24px" }}>
-        <Table locale={locale} caption={x("Illustrative sequence. Timing is agreed per engagement; no durations are implied.", "示例次序。時間按項目議定，此處不代表任何時長。")} head={[x("Stage", "階段"), x("Workflows", "流程"), x("Reusable capability", "可重用能力"), x("Owner", "負責人"), x("Decision gate", "決策關卡")]} rows={[
+        <Table locale={locale} caption={x("Illustrative sequence. Timing is agreed per engagement; no durations are implied.", "示例次序。時間按項目議定，此處不代表任何時長。")} head={[x("Stage", "階段"), x("Workflows", "流程"), x("Reusable capability", "可重用能力"), x("Owner", "負責人"), x("Decision point", "決策點")]} rows={[
           [x("Prove", "驗證"), x("Content production", "內容製作"), x("Approved facts library; review step", "已確認資料庫；審閱步驟"), x("CMO", "市場總監"), x("Quality of reviewed outputs", "已審閱輸出的質素")],
           [x("Extend", "擴展"), x("Enquiry follow-up", "查詢跟進"), x("Answer library; routing rules", "答案庫；分派規則"), x("Head of Sales", "銷售主管"), x("Response ownership visible", "回應責任清晰可見")],
           [x("Connect", "連接"), x("Listing updates", "資料更新"), x("Records organised by field; content management system connection", "按欄位整理的資料紀錄；內容管理系統串接"), x("Digital lead", "數碼主管"), x("Change history complete", "變更紀錄完整")],
