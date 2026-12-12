@@ -53,7 +53,7 @@ export const businessFunctions: BusinessFunction[] = [
     workflows: [
       w({ en: "Campaign brief preparation", zh: "宣傳簡報準備" }, { en: "Objective, audience notes, approved brand facts", zh: "目標、受眾資料、已確認品牌資料" }, { en: "Draft brief with channel roles and measures", zh: "附渠道角色及指標的簡報草稿" }, { en: "Marketing lead approves the brief", zh: "由市場主管批准簡報" }),
       w({ en: "Multichannel content drafts", zh: "多渠道內容草稿" }, { en: "Approved brief, brand rules, channel formats", zh: "已批准簡報、品牌規範、渠道格式" }, { en: "Draft copy and visual directions in English and Traditional Chinese", zh: "英文及繁體中文文案草稿與視覺方向" }, { en: "Brand reviewer edits, approves or returns each item", zh: "由品牌審閱人逐項修改、批准或退回" }),
-      w({ en: "Search and answer-engine visibility check", zh: "搜尋及答案引擎能見度檢查" }, { en: "Priority questions, site pages, entity facts", zh: "優先問題、網站頁面、品牌實體資料" }, { en: "Gap list with suggested page updates", zh: "附建議頁面更新的缺口清單" }, { en: "Content owner chooses which fixes to make", zh: "由內容負責人決定處理哪些項目" }),
+      w({ en: "Search and answer-engine visibility check", zh: "搜尋及答案引擎能見度檢查" }, { en: "Priority questions, site pages, brand facts", zh: "優先問題、網站頁面、品牌基本資料" }, { en: "Gap list with suggested page updates", zh: "附建議頁面更新的缺口清單" }, { en: "Content owner chooses which fixes to make", zh: "由內容負責人決定處理哪些項目" }),
       w({ en: "Lead follow-up drafts", zh: "銷售線索跟進草稿" }, { en: "Enquiry, CRM record, answer library", zh: "查詢、CRM 紀錄、答案庫" }, { en: "Prioritised queue with draft replies", zh: "附草擬回覆的優先處理清單" }, { en: "Sales owner sends, edits or reassigns", zh: "由銷售負責人發送、修改或轉交" }),
     ],
     boundaries: {
@@ -154,8 +154,8 @@ export const businessFunctions: BusinessFunction[] = [
     headlineAccent: { en: "within clear privacy limits.", zh: "在清楚的私隱界線之內" },
     owner: { en: "For HR, learning and internal communications teams", zh: "適合人力資源、培訓及內部溝通團隊" },
     summary: {
-      en: "Policy answers, onboarding, training and request triage as governed workflows with privacy boundaries.",
-      zh: "以受管治的流程處理政策解答、入職、培訓及要求分流，並設私隱界線。",
+      en: "Workflows for answering policy questions, onboarding, training and sorting requests follow set rules and privacy limits.",
+      zh: "解答政策問題、辦理入職、安排培訓及為要求分流，都有既定流程和規則，並設有私隱界線。",
     },
     problem: {
       en: "HR teams answer the same questions again and again, onboarding packs drift out of date, and training rarely keeps pace with new tools.",

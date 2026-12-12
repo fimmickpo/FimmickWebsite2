@@ -81,7 +81,7 @@ export const workstreams: Workstream[] = [
     },
     lenses: [
       { title: { en: "Value thesis", zh: "價值論證" }, copy: { en: "How AI changes cost, quality, speed, capacity or customer experience in specific work.", zh: "AI 如何在特定工作中改變成本、質素、速度、產能或顧客體驗。" } },
-      { title: { en: "Portfolio logic", zh: "組合邏輯" }, copy: { en: "Grouping workflows so data, integrations and review practices compound.", zh: "把流程歸組，令資料、串接及審閱做法得以累積。" } },
+      { title: { en: "How workflows are grouped", zh: "如何將流程分組" }, copy: { en: "Grouping workflows so data, integrations and review practices compound.", zh: "把流程歸組，令資料、串接及審閱做法得以累積。" } },
       { title: { en: "Operating model", zh: "營運模式" }, copy: { en: "What leaders direct, what teams own, what AI prepares and what systems record.", zh: "管理層指導甚麼、團隊負責甚麼、AI 準備甚麼、系統記錄甚麼。" } },
       { title: { en: "Decision gates", zh: "決策關卡" }, copy: { en: "Points where leadership reviews evidence before committing the next stage.", zh: "管理層在投入下一階段前檢視證據的關卡。" } },
     ],
