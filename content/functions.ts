@@ -80,7 +80,7 @@ export const businessFunctions: BusinessFunction[] = [
     headlineAccent: { en: "each with a clear owner.", zh: "每項都有明確的負責人" },
     owner: { en: "For operations, digital and e-commerce leads", zh: "適合營運、數碼及電商主管" },
     summary: {
-      en: "Website updates, request routing, data checks and status packs as workflows with visible owners.",
+      en: "Website updates, request routing, data checks and status reports as workflows with visible owners.",
       zh: "把網站更新、要求分流、資料檢查及進度報告，設計為負責人清晰可見的流程。",
     },
     problem: {
@@ -91,7 +91,7 @@ export const businessFunctions: BusinessFunction[] = [
       w({ en: "Website and listing updates", zh: "網站及資料頁更新" }, { en: "Change request, product or listing record, content rules", zh: "修改要求、產品或物業資料紀錄、內容規則" }, { en: "Prepared update with a validation report", zh: "附驗證報告的已準備更新" }, { en: "Web owner approves publication", zh: "由網站負責人批准發佈" }),
       w({ en: "Request intake and routing", zh: "要求接收及分流" }, { en: "Forms, shared inboxes, request categories", zh: "表格、共用收件箱、要求類別" }, { en: "Classified requests with a suggested owner", zh: "已分類並附建議負責人的要求" }, { en: "Team lead confirms routing when unclear", zh: "如有疑問由組長確認分流" }),
       w({ en: "Data quality checks", zh: "資料質素檢查" }, { en: "Records, required fields, format rules", zh: "紀錄、必填欄位、格式規則" }, { en: "Exception list with suggested corrections", zh: "附建議修正的例外清單" }, { en: "Record owner accepts or rejects each correction", zh: "由紀錄負責人逐項接受或拒絕修正" }),
-      w({ en: "Recurring status packs", zh: "定期進度報告" }, { en: "Tracker exports, milestones", zh: "追蹤表匯出、里程碑" }, { en: "Draft status summary with open issues", zh: "列出未解決事項的進度摘要草稿" }, { en: "Operations lead signs off before circulation", zh: "由營運主管簽核後才發出" }),
+      w({ en: "Recurring status reports", zh: "定期進度報告" }, { en: "Tracker exports, milestones", zh: "追蹤表匯出、里程碑" }, { en: "Draft status summary with open issues", zh: "列出未解決事項的進度摘要草稿" }, { en: "Operations lead signs off before circulation", zh: "由營運主管簽核後才發出" }),
     ],
     boundaries: {
       en: ["Publishing to live systems", "Deleting records", "Changing prices or stock", "Anything involving payments"],
@@ -125,7 +125,7 @@ export const businessFunctions: BusinessFunction[] = [
       zh: "月結報告佔用了本應負責分析的人手；各團隊定義不一，會議往往在爭論數字，而非討論決策。",
     },
     workflows: [
-      w({ en: "KPI monitoring", zh: "KPI 監察" }, { en: "Agreed KPI definitions, source exports", zh: "議定的 KPI 定義、來源匯出檔" }, { en: "Movement notes with the likely driver", zh: "附可能成因的變動提示" }, { en: "Finance owner decides whether a movement is material", zh: "由財務負責人判斷提示是否重要" }),
+      w({ en: "KPI monitoring", zh: "KPI 監察" }, { en: "Agreed KPI definitions, exported source files", zh: "議定的 KPI 定義、來源匯出檔" }, { en: "Movement notes with the likely driver", zh: "附可能成因的變動提示" }, { en: "Finance owner decides whether a movement is material", zh: "由財務負責人判斷提示是否重要" }),
       w({ en: "Variance commentary drafts", zh: "差異分析草稿" }, { en: "Budget, actuals, prior commentary", zh: "預算、實際數字、過往評述" }, { en: "Draft variance notes with source references", zh: "附來源參考的差異說明草稿" }, { en: "Controller edits and approves the commentary", zh: "由財務總監修改及批准評述" }),
       w({ en: "Management pack assembly", zh: "管理報告整合" }, { en: "Approved figures, pack template", zh: "已批准數字、報告範本" }, { en: "Draft pack with charts and open questions", zh: "附圖表及待釐清問題的報告草稿" }, { en: "Finance lead signs off", zh: "由財務主管簽核" }),
       w({ en: "Commercial analysis requests", zh: "商務分析要求" }, { en: "Your question and the data approved for analysis", zh: "您想了解的問題，以及可用作分析的資料" }, { en: "Short analysis with method and caveats", zh: "列明方法及限制的簡短分析" }, { en: "Analyst checks before the answer is shared", zh: "由分析員檢查後才分享" }),
@@ -274,7 +274,7 @@ export const businessFunctions: BusinessFunction[] = [
       zh: "管理層收到大量報告，卻甚少得到清晰的決策重點；同一數字以不同格式出現，未完成的決定亦在會議之間遺失。",
     },
     workflows: [
-      w({ en: "Weekly leadership brief", zh: "每週管理層簡報" }, { en: "Team reports, KPI dashboard exports", zh: "團隊報告、KPI 儀表板匯出" }, { en: "Short brief: what changed, why, decisions needed", zh: "簡短簡報：有何改變、原因、需作的決定" }, { en: "Chief of staff checks before circulation", zh: "由幕僚長檢查後才發出" }),
+      w({ en: "Weekly leadership brief", zh: "每週管理層簡報" }, { en: "Team reports, KPI dashboard files", zh: "團隊報告、KPI 儀表板檔案" }, { en: "Short brief: what changed, why, decisions needed", zh: "簡短簡報：有何改變、原因、需作的決定" }, { en: "Chief of staff checks before circulation", zh: "由幕僚長檢查後才發出" }),
       w({ en: "Management pack drafts", zh: "管理報告草稿" }, { en: "Approved figures, prior packs, agenda", zh: "已批准數字、過往報告、議程" }, { en: "Draft sections with open questions", zh: "附待釐清問題的章節草稿" }, { en: "Executive owner approves each section", zh: "由負責的管理層逐節批准" }),
       w({ en: "Decision and action log", zh: "決策及行動紀錄" }, { en: "Meeting notes, owners", zh: "會議紀錄、負責人" }, { en: "Decision log with due dates and status", zh: "附限期及狀態的決策紀錄" }, { en: "Meeting chair confirms the record", zh: "由會議主席確認紀錄" }),
       w({ en: "AI adoption overview", zh: "AI 應用概覽" }, { en: "Workflow records, review outcomes", zh: "流程紀錄、審閱結果" }, { en: "Summary of work handled, returns and exceptions", zh: "處理量、退回及例外情況摘要" }, { en: "Leadership decides where to extend or stop", zh: "由管理層決定擴展或停止哪些流程" }),

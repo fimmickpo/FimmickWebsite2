@@ -55,7 +55,7 @@ export const problem = {
     {
       title: { en: "Fragmented tools", zh: "工具碎片" },
       body: { en: "Single-point AI cannot take over processes across systems.", zh: "單點 AI 無法跨系統接手流程。" },
-      detail: { en: "Each tool still requires manual handoffs; responsibility and versions are hard to manage.", zh: "每個工具仍要人手搬運，責任與版本難以管理。" },
+      detail: { en: "Each tool still requires work to be passed by hand; responsibility and versions are hard to manage.", zh: "每個工具仍要人手搬運，責任與版本難以管理。" },
     },
   ] as { title: L; body: L; detail: L }[],
   approachLabel: { en: "FIMMICK’s approach", zh: "FIMMICK 的方法" } as L,
@@ -359,7 +359,7 @@ export const patterns = {
   ] as { title: L; where: L; note?: L }[],
   deep: [
     {
-      title: { en: "Sales follow-up and enquiry handoff", zh: "銷售跟進與查詢交接" },
+      title: { en: "Sales follow-up and enquiry handover", zh: "銷售跟進與查詢交接" },
       lead: { en: "Multi-channel enquiries need someone to follow them up, and quality must be consistent.", zh: "多渠道查詢要有人跟，品質要一致。" },
       steps: [
         { label: { en: "Enquiry", zh: "查詢" }, body: { en: "Enquiries come from different channels.", zh: "查詢來自不同渠道。" } },

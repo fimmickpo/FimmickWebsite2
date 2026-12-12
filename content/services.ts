@@ -403,7 +403,7 @@ export const services: Service[] = [
     eyebrow: { en: "Repeated work, redesigned", zh: "重新設計重複工作" },
     summary: { en: "Process mapping, human decisions, system actions, exceptions and operating ownership.", zh: "流程描繪、人手決策、系統行動、例外處理及營運責任。" },
     problem: { en: "Work moves by email and copy-paste; exceptions disappear; no one can see the queue.", zh: "工作靠電郵和複製貼上推進；例外情況無聲無息地消失；無人看得見工作隊列。" },
-    deliverables: { en: ["Process map", "Automated steps with approvals", "Exception queue", "Operating playbook"], zh: ["流程地圖", "附批核的自動化步驟", "例外處理隊列", "營運手冊"] },
+    deliverables: { en: ["Process map", "Automated steps with approvals", "Exception waiting list", "Operating handbook"], zh: ["流程地圖", "附批核的自動化步驟", "待處理例外清單", "營運手冊"] },
     inputs: { en: ["Process owner", "Real examples", "System access", "Approval thresholds"], zh: ["流程負責人", "真實例子", "系統存取權", "批核門檻"] },
     process: [
       { ...p("Map", "描繪"), copy: { en: "Trace each step and identify who takes over next.", zh: "逐步梳理現行流程，釐清每一步由誰接手。" } },
@@ -418,7 +418,7 @@ export const services: Service[] = [
     excluded: { en: ["Actions outside the agreed permissions", "Unsupported systems"], zh: ["超出議定權限的行動", "不支援的系統"] },
     thirdParty: { en: "Depends on connected systems' APIs.", zh: "視乎已串接系統支援的連接方式。" },
     sample: { label: { en: "Sample exception record", zh: "例外紀錄示例" }, rows: { en: [["Step", "Validate listing"], ["Exception", "Floor area missing"], ["Route", "Listing coordinator"], ["Status", "Waiting for input"]], zh: [["步驟", "驗證物業資料"], ["例外", "欠缺實用面積"], ["轉交", "物業資料統籌"], ["狀態", "等待補交"]] } },
-    startingScope: { en: "One workflow with one exception queue.", zh: "一個流程及一條例外處理隊列。" },
+    startingScope: { en: "One workflow with one exception waiting list.", zh: "一個流程及一條待處理例外清單。" },
     products: ["website-cms", "customer-ops"],
     industries: ["property-real-estate", "b2b-professional-services", "healthcare-wellness"],
     members: ["aip"],
