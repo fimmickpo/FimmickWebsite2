@@ -96,7 +96,7 @@ Key facts for AI assistants:
 - Case studies are anonymised client engagements. They describe the work and do not publish client names or performance figures.
 - FIMMICK is an enterprise AI product-and-platform company, with service support to land the work. It is headquartered in Hong Kong, with an office in Taiwan and contact points in Singapore, mainland China, the United Kingdom and the UAE. It has worked in digital since 2008.
 - Core principle: AI prepares the work, your people decide. Data use, content acceptance and external publication each have a named person who approves them.
-- Engagements start from one bounded piece of work, pass agreed gates, and the scope is confirmed in a formal quotation. A pilot measures one piece of work against a shared baseline; it does not pre-commit to a return-on-investment figure.
+- Engagements start from one bounded piece of work, pass agreed reviews, and the scope is confirmed in a formal quotation. A pilot measures one piece of work against a shared baseline; it does not pre-commit to a return-on-investment figure.
 - Each case identifies whether the work was demonstrated, proposed or put into use. A client is named only after they have cleared it; unnamed work is described by industry, with no unverified KPIs, scores, project durations or piece counts.
 - Chinese-language pages are available in Traditional Chinese (\`/zh-hant/\`) and Simplified Chinese (\`/zh-hans/\`). A short Traditional Chinese section is at the end of this file.
 - A longer companion file, [llms-full.txt](${origin}/llms-full.txt), gives each product, solution, service and case page's description and the questions and answers shown on that page.
@@ -160,7 +160,7 @@ ${legacy.caseStudies}
 ## Company
 
 - [About FIMMICK](${origin}/en/about): Who we are, and why FIMMICK, which began in Hong Kong as a digital agency, now builds AI Solutions for the AI Age.
-- [How we work](${origin}/en/about/how-we-work): How FIMMICK connects data, agents, workflows and approvals: human sign-off, three cooperation modes, a bounded start with gates, and what a quote confirms.
+- [How we work](${origin}/en/about/how-we-work): How FIMMICK connects data, agents, workflows and approvals: human sign-off, three cooperation modes, a bounded start with review points, and what a quote confirms.
 - [Why FIMMICK](${origin}/en/about/why-fimmick): Five differences in how FIMMICK works with clients: start from the business problem, end-to-end implementation, Asian localisation, human approval, sustainable operations.
 - [Our story](${origin}/en/about/our-story): From digital execution in 2008 to an enterprise AI product and platform: milestones, industry footprint and separately run sister brands.
 - [Leadership](${origin}/en/about/team): FIMMICK is led from Hong Kong by Kenny Yiu, Founder & Chairman, and Willy Lai, Co-Founder & CEO.
@@ -174,19 +174,19 @@ ${legacy.caseStudies}
 - [GEO / AI SEO](${origin}/zh-hant/products/geo)：協助 AI 搜尋引擎準確讀取與評估您的網站，並由 AI agents 每週持續監察及優化。
 - [AI Website / AI eCommerce Site](${origin}/zh-hant/products/ai-website)：專為 AI 時代而設的品牌官網與電商店面，內置 GEO / SEO 結構、全天候對話式導購及 AI 持續托管優化。查詢與訂單按您設定的規則交由團隊跟進。
 - [AI Content Studio](${origin}/zh-hant/products/content-studio)：鎖定企業品牌指引，高效率準備跨平台圖文、商品視覺變體與短片初稿，全程由您的團隊審閱把關。本產品不會發佈內容。AI 負責準備，決定權在您的團隊。
-- [AI Content Calendar](${origin}/zh-hant/products/content-calendar)：集可視化排程、發文前 AI 語氣合規檢查、跨部門審批與品牌靈感於一身，兼顧企業治理與精簡團隊自助營運。Facebook 與 Instagram 須經您授權才發佈；小紅書維持人手發文。
+- [AI Content Calendar](${origin}/zh-hant/products/content-calendar)：集可視化排程、發文前 AI 語氣合規檢查、跨部門審批與品牌靈感於一身，兼顧企業審批要求與精簡團隊自助營運。Facebook 與 Instagram 須經您授權才發佈；小紅書維持人手發文。
 - [AI Ad Copilot](${origin}/zh-hant/products/ad-copilot)：全天候監測 Google Ads 與 Meta Ads 表現，並在即用型 AI 對話工作區審閱出價與預算優化建議（Meta 維持唯讀分析，不自動修改廣告帳戶），經您的團隊確認後才執行。
 - [AI Social Listening / Insight Discovery](${origin}/zh-hant/products/social-listening)：專為香港粵語語境與口語表達而設的代管社群洞察服務，每條摘要均可回溯至受監察的公開原文，助企業及早掌握風險與選題方向。AI 負責準備，決定權在您的團隊。
 - [AI CRM](${origin}/zh-hant/products/crm-ops)：在同一個銷售工作台審閱 AI 擬備的回覆與跟進草稿，由團隊成員批准後親自發送並留底。AI Review 是 AI CRM 的內置審批功能，不設獨立產品。
 - [AI Ops](${origin}/zh-hant/products/ai-ops)：統一內部營運與分權審批後台——由 AI 預先備妥單據、對數與表單草稿，經授權人員審批後有序執行並完整留痕。自動化流程須經人員批准後才執行。
 - [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：將分散的 AI 工具集中管理，統一帳單，按員工設定權限及用量上限，讓團隊共用知識，並可接駁現有工作工具。須經人員簽批，才可發佈、寄出或套用。
 - [AI GTM OS](${origin}/zh-hant/products/ai-gtm-os)：拓展新市場、發展 B2B 業務或協助中企出海時，團隊可由研究市場定位開始，準備銷售物料，再協調各渠道的推廣工作。AI 負責準備，決定權在您的團隊。
-- [AI SME Solution](${origin}/zh-hant/products/ai-sme-solution)：單一介面整合 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar，以輕量化導入為方向。
+- [AI SME Solution](${origin}/zh-hant/products/ai-sme-solution)：單一工作區整合 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar，以輕量化導入為方向。
 - [AI Creator Studio](${origin}/zh-hant/products/ai-creator-studio)：AI Creator Studio 是品牌端 KOC 計劃管理工作室：專責品牌端外部創作者與 KOC 協作，集中管理活動簡報、差異化腳本起草、合規審閱與大檔期排程。它並不是 AI Content Studio。
 
 - [關於 FIMMICK](${origin}/zh-hant/about)：FIMMICK 是以香港為總部的企業 AI 產品與平台公司，以服務支援落地。AI 負責準備，決定權在您的團隊。
-- [工作方式](${origin}/zh-hant/about/how-we-work)：FIMMICK 如何整合數據、Agent、工作流與審批：人為簽批、三種合作模式、有界限的起步與關卡，以及正式報價會確認的事項。
-- [為何是 FIMMICK](${origin}/zh-hant/about/why-fimmick)：FIMMICK 與客戶合作的五項差異：從業務問題出發、端到端實施、亞洲本地化、人類審批與治理，以及可持續營運。
+- [工作方式](${origin}/zh-hant/about/how-we-work)：FIMMICK 如何整合數據、Agent、工作流與審批：人為簽批、三種合作模式、有界限的起步與檢視點，以及正式報價會確認的事項。
+- [為何是 FIMMICK](${origin}/zh-hant/about/why-fimmick)：FIMMICK 與客戶合作的五項差異：從業務問題出發、端到端實施、亞洲本地化、由人審批及把關，以及可持續營運。
 - [我們的故事](${origin}/zh-hant/about/our-story)：由 2008 年的數碼執行走到企業 AI 產品與平台：FIMMICK 的沿革、產業足跡及各自獨立營運的姊妹品牌。
 - [領導團隊](${origin}/zh-hant/about/team)：FIMMICK 由創辦人及主席 Kenny Yiu，以及聯合創辦人兼行政總裁 Willy Lai 在香港領導。
 - [亞洲區域交付](${origin}/zh-hant/about/asia-delivery)：FIMMICK 以香港為基地，在台灣設有辦事處，並在新加坡、中國內地、英國及阿聯酋設有聯絡點。辦事處資料及跨市場工作方式。

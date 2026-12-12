@@ -6,7 +6,7 @@ export const solutions: Solution[] = [
     headlineAccent: { en: "then decide what to do next.", zh: "再決定下一步行動" },
     number: "01",
     name: { en: "Market Intelligence & AI Visibility", zh: "市場洞察與 AI 搜尋曝光" },
-    short: { en: "Market intelligence", zh: "市場洞察" },
+    short: { en: "Market insights", zh: "市場洞察" },
     job: {
       en: "Understand what customers and AI answers are saying about your category, then decide what to do next.",
       zh: "了解顧客及 AI 答案如何談論您的品類，再決定下一步行動。",

@@ -1779,7 +1779,7 @@
                 },
                 {
                   "q": "Do you publish creator posts automatically?",
-                  "a": "No. Human gates stay in place. **AI prepares the work, your people decide.**"
+                  "a": "No. Human review stays in place. **AI prepares the work, your people decide.**"
                 },
                 {
                   "q": "Is this a creator marketplace?",
@@ -1787,7 +1787,7 @@
                 },
                 {
                   "q": "Where do in-house social assets go?",
-                  "a": "**AI Content Studio** (and **AI Content Calendar** for schedule governance), not Creator Studio."
+                  "a": "**AI Content Studio** (and **AI Content Calendar** for schedule and approvals), not Creator Studio."
                 },
                 {
                   "q": "Where does whole-campaign planning sit?",
@@ -1968,7 +1968,7 @@
       "title": "Marketing automation services: design the conditions, not just the messages",
       "intro": [
         "Before writing a message, agree what triggers it, who owns the follow-up and when it should stop. FIMMICK offers marketing automation as a service. Use **AI CRM** for follow-up and **AI Content Calendar** for scheduled content.",
-        "The job is to design the **conditions** — triggers, exclusions, review gates, and who may send or publish — not only the copy. Follow-up and conversation rules map to **AI CRM**. Where the journey is scheduled content, map to **AI Content Calendar**. **AI prepares the work, your people decide.**"
+        "The job is to design the **conditions** — triggers, exclusions, review points, and who may send or publish — not only the copy. Follow-up and conversation rules map to **AI CRM**. Where the journey is scheduled content, map to **AI Content Calendar**. **AI prepares the work, your people decide.**"
       ],
       "lead": [
         {
