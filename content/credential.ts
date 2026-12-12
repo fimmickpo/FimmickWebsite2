@@ -73,7 +73,7 @@ export const principles: { title: L; sub: L; body: L }[] = [
   {
     title: { en: "System integration", zh: "系統整合" },
     sub: { en: "Data + Agent + Workflow", zh: "數據 + Agent + Workflow" },
-    body: { en: "We connect data, agents and workflows to the systems your team already uses.", zh: "我們將數據、Agent 和工作流接入您的團隊現有的系統。" },
+    body: { en: "We connect data, agents and workflows to the systems your team already uses, so the work can run from start to finish.", zh: "我們將數據、Agent 和工作流接入您的團隊現有的系統，讓工作可以由頭做到尾。" },
   },
   {
     title: { en: "Human authority", zh: "人類掌權" },
@@ -288,7 +288,7 @@ export const why = {
   lead: { en: "The core differences in how we work with clients.", zh: "我們與客戶合作的核心差異。" } as L,
   items: [
     { title: { en: "Start from the business problem", zh: "從業務問題出發" }, body: { en: "First define the process, the users and the responsibilities, then choose the data and the tools.", zh: "先定義流程、使用者與責任，再選數據與工具。" } },
-    { title: { en: "Implementation support", zh: "導入支援" }, body: { en: "We can help your team identify the problem, build and trial a solution, and bring it into use.", zh: "我們可協助您的團隊釐清問題、建置方案、安排試行及上線。" } },
+    { title: { en: "End-to-end implementation", zh: "端到端實施" }, body: { en: "We can help your team identify the problem, build and trial a solution, and bring it into use.", zh: "我們可協助您的團隊釐清問題、建置方案、安排試行及上線。" } },
     { title: { en: "Localisation in Asia", zh: "亞洲本地化" }, body: { en: "Familiarity with Hong Kong and Asian markets, languages, platforms and cross-border customer behaviour.", zh: "熟悉香港及亞洲市場、語言、平台與跨境顧客行為。" } },
     { title: { en: "Human approval and oversight", zh: "由人審批及把關" }, body: { en: "Source, review, record and human takeover; the team retains the key decisions.", zh: "來源、審閱、記錄與人工接管，由團隊掌握關鍵決定。" } },
     { title: { en: "Sustainable operations", zh: "可持續營運" }, body: { en: "FIMMICK assists with ongoing delivery; you retain the key approvals.", zh: "由 FIMMICK 協助持續交付，您保留關鍵批准。" } },

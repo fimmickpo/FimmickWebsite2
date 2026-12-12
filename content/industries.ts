@@ -71,8 +71,8 @@ export const industries: Industry[] = [
     name: { en: "Hospitality & Travel", zh: "酒店及旅遊" },
     group: "experience",
     problem: {
-      en: "Your front desk answers the same questions in several languages. As reviews pile up across sites, recurring issues are hard to spot, and destination pages can still show last season’s information.",
-      zh: "您的前堂團隊要用多種語言反覆解答住客的相同問題。評論散落在不同平台，愈積愈多，團隊難以看出哪些問題一再出現。換季後，目的地頁面也可能仍顯示上一季的資料。",
+      en: "Guests ask the same questions in several languages, reviews pile up across sites, and destination content can go out of date between seasons.",
+      zh: "住客以多種語言提出相同問題，各平台評論不斷累積，目的地內容在季節之間又容易過時。",
     },
     sources: { en: ["Property and room facts", "Guest FAQs", "Review exports", "Seasonal offers"], zh: ["酒店及房間資料", "住客常見問題", "評論匯出", "季節優惠"] },
     journey: [
