@@ -147,8 +147,8 @@ export const industries: Industry[] = [
     group: "b2b",
     featured: true,
     problem: {
-      en: "Listing details live in spreadsheets, enquiries arrive from portals, forms and messages, and no one can see which buyer has been followed up — or whether the listing they asked about is still accurate.",
-      zh: "物業資料存放在試算表中，查詢來自物業網站、表格及訊息；沒有人能看到哪位買家已被跟進，亦不確定對方查詢的物業資料是否仍然準確。",
+      en: "Your team keeps listing details in spreadsheets, while buyers get in touch through portals, forms and messages. When a buyer asks about a property, it can be hard to tell whether the details are current or a colleague has already replied.",
+      zh: "您的團隊用試算表記錄物業資料，買家則透過物業網站、表格及訊息查詢。收到查詢時，團隊往往難以確認資料是否仍然準確，也難以知道是否已有同事回覆買家。",
     },
     sources: { en: ["Property records organised by field", "Approved development facts", "Enquiries from forms and portals", "Sales team assignment"], zh: ["按欄位整理的物業資料紀錄", "已確認的樓盤資料", "來自表格及物業網站的查詢", "銷售團隊分派規則"] },
     journey: [
@@ -158,7 +158,7 @@ export const industries: Industry[] = [
       { step: { en: "Sales owner follows up", zh: "銷售負責人跟進" }, human: true, copy: { en: "Owner edits, sends and sets the next task.", zh: "負責人修改、發送並訂立下一步工作。" } },
     ],
     reviewPoints: { en: ["Listing coordinator approves record changes", "Sales owner approves every response"], zh: ["物業資料統籌批准紀錄變更", "銷售負責人批准每則回覆"] },
-    output: { en: "One journey from accurate listing to owned enquiry: the same property record feeds the page and the follow-up.", zh: "由準確物業資料到有人負責的查詢，一條完整旅程：同一份物業紀錄同時支援頁面及跟進。" },
+    output: { en: "One checked property record feeds the page and the follow-up. When a buyer gets in touch, the sales owner can refer to the details your team used for the listing.", zh: "同一份已核對的物業紀錄同時支援頁面及跟進。買家查詢時，銷售負責人可參照您的團隊更新樓盤頁面時所用的資料。" },
     transformationNeed: { en: "Define record ownership and enquiry service levels across sales teams before automating.", zh: "在自動化之前，先界定各銷售團隊的紀錄責任及查詢服務時限。" },
     startingScope: { en: "One development or district: listing records, page updates and enquiry follow-up.", zh: "一個樓盤或地區：物業紀錄、頁面更新及查詢跟進。" },
     products: ["website-cms", "customer-ops"],
