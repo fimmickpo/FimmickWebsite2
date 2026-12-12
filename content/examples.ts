@@ -30,7 +30,7 @@ export const exampleMeta: Record<ExampleId, { solution: SolutionId; products: Pr
     solution: "website-operations",
     products: ["website-cms"],
     title: { en: "Record to page update", zh: "由紀錄到頁面更新" },
-    lead: { en: "Select a record change, check validation, review it and see the sample page preview.", zh: "選擇一項紀錄變更，檢查驗證結果並審閱，再查看示例頁面預覽。" },
+    lead: { en: "Select a record change and check the required fields. Review the change and preview the sample page.", zh: "選擇一項紀錄變更，檢查必填欄位是否齊全。審閱變更後，再預覽示例頁面。" },
   },
 };
 
