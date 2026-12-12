@@ -190,9 +190,9 @@ export const workstreams: Workstream[] = [
       { title: { en: "Enablement", zh: "能力建立" }, copy: { en: "Practical training for leaders, operators and reviewers on their real work.", zh: "以實際工作為本，為管理層、操作人員及審閱人提供培訓。" } },
     ],
     stages: [
-      { title: { en: "Define", zh: "界定" }, copy: { en: "Set boundaries, risk levels, when a review is required, and owners.", zh: "訂立界限、風險級別、何時需要審閱，以及負責人。" }, details: { en: ["How your policies fit together", "Risk tiers", "Responsibility chart"], zh: ["各項政策如何配合", "風險級別", "責任分工表"] } },
+      { title: { en: "Define", zh: "界定" }, copy: { en: "Set boundaries and risk levels. Specify when a review is required and who is responsible.", zh: "訂明界限及風險級別，列明何時必須審閱，以及由誰負責。" }, details: { en: ["How your policies fit together", "Risk tiers", "Responsibility chart"], zh: ["各項政策如何配合", "風險級別", "責任分工表"] } },
       { title: { en: "Embed", zh: "嵌入" }, copy: { en: "Put approvals, records and paths for exceptions into the workflow.", zh: "把批核、記錄及例外處理路徑嵌入流程。" }, details: { en: ["Approval checks", "Review checklist", "Incident path"], zh: ["批核檢查", "審閱清單", "事故處理路徑"] } },
-      { title: { en: "Enable", zh: "培訓" }, copy: { en: "Train each role through realistic scenarios.", zh: "以真實情境培訓每個角色。" }, details: { en: ["Role-based sessions", "Aligning reviewers on standards", "Practice cases"], zh: ["按角色培訓", "統一審閱人的評分標準", "練習個案"] } },
+      { title: { en: "Enable", zh: "培訓" }, copy: { en: "Use realistic scenarios to train people for their roles.", zh: "按各人的職責，以貼近實際工作的情境進行培訓。" }, details: { en: ["Role-based sessions", "Aligning reviewers on standards", "Practice cases"], zh: ["按角色培訓", "統一審閱人的評分標準", "練習個案"] } },
       { title: { en: "Measure adoption", zh: "衡量推行" }, copy: { en: "Track use, corrections and exceptions to improve rules and training.", zh: "追蹤使用情況、修改及例外，以改善規則及培訓。" }, details: { en: ["Adoption plan", "Review cadence", "Policy updates"], zh: ["推行計劃", "檢討周期", "政策更新"] } },
     ],
     artifactLabel: { en: "Control and adoption documents (sample)", zh: "管控與推行文件（示例）" },
