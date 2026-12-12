@@ -86,10 +86,10 @@ export const workstreams: Workstream[] = [
       { title: { en: "Decision points", zh: "決策點" }, copy: { en: "Points where leadership reviews evidence before committing the next stage.", zh: "管理層先檢視證據，再決定是否投入下一階段。" } },
     ],
     stages: [
-      { title: { en: "Frame", zh: "定框架" }, copy: { en: "Translate ambition into a small set of measurable outcomes.", zh: "把抱負轉化為少量可衡量的成果。" }, details: { en: ["Outcome hierarchy", "Principles", "Scope boundaries"], zh: ["成果層級", "原則", "範圍界限"] } },
-      { title: { en: "Architect", zh: "規劃共用資源" }, copy: { en: "Connect priority workflows to shared data, platform and team capabilities.", zh: "把重點流程連繫到共用的資料、平台及團隊能力。" }, details: { en: ["The capabilities your team can share", "Workflow portfolio", "Foundations you can reuse"], zh: ["團隊可共用的能力", "流程組合", "可再次使用的基礎"] } },
+      { title: { en: "Frame", zh: "定框架" }, copy: { en: "Translate ambition into a small set of measurable outcomes.", zh: "把抱負轉化為少量可衡量的成果。" }, details: { en: ["Outcome priorities", "Principles", "Scope boundaries"], zh: ["成果優先次序", "原則", "範圍界限"] } },
+      { title: { en: "Architect", zh: "規劃共用資源" }, copy: { en: "Connect priority workflows to shared data, platform and team capabilities.", zh: "把重點流程連繫到共用的資料、平台及團隊能力。" }, details: { en: ["The capabilities your team can share", "Workflow set", "Foundations you can reuse"], zh: ["團隊可共用的能力", "流程組合", "可再次使用的基礎"] } },
       { title: { en: "Sequence", zh: "排次序" }, copy: { en: "Balance early evidence with the groundwork needed for scale.", zh: "在早期成果與規模化所需的基礎工作之間取得平衡。" }, details: { en: ["Illustrative roadmap", "Dependencies", "Decision points"], zh: ["示例路線圖", "依賴條件", "決策點"] } },
-      { title: { en: "Set oversight", zh: "訂立把關安排" }, copy: { en: "Set investment ownership, value tracking and a review cadence.", zh: "訂立投資責任、價值追蹤及檢討周期。" }, details: { en: ["Steering model", "Value tracking", "Review cadence"], zh: ["督導模式", "價值追蹤", "檢討周期"] } },
+      { title: { en: "Set oversight", zh: "訂立把關安排" }, copy: { en: "Set investment ownership, value tracking and a review cadence.", zh: "訂立投資責任、價值追蹤及檢討周期。" }, details: { en: ["Oversight model", "Value tracking", "Review cadence"], zh: ["把關模式", "價值追蹤", "檢討周期"] } },
     ],
     artifactLabel: { en: "Transformation blueprint (sample)", zh: "轉型藍圖（示例）" },
     deliverables: [
