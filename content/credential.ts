@@ -173,8 +173,8 @@ export const realWork = {
 };
 
 export const modes = {
-  title: { en: "Three cooperation modes", zh: "三種合作模式" } as L,
-  lead: { en: "Options in parallel, not a package that must be upgraded step by step.", zh: "並列選擇，不是必須逐級升級的套餐。" } as L,
+  title: { en: "Three ways to work with us", zh: "三種合作模式" } as L,
+  lead: { en: "You can choose any of the three options from the start.", zh: "您一開始就可以選擇最合適的合作模式。" } as L,
   items: [
     {
       title: { en: "Product use", zh: "產品使用" },
@@ -186,7 +186,7 @@ export const modes = {
       title: { en: "Assisted implementation", zh: "協助導入" },
       sub: { en: "Build a usable process together", zh: "一起建立可用流程" },
       body: { en: "We prepare your data, set up the products and connect the systems we agreed on. Complete testing and team training.", zh: "我們會整理您的資料、設定產品，並連接雙方議定的系統。完成測試與團隊培訓。" },
-      fit: { en: "You need support to land the work.", zh: "需要落地支援。" },
+      fit: { en: "You need help putting the process into practice.", zh: "您需要協助推行流程。" },
     },
     {
       title: { en: "Ongoing operations", zh: "持續營運" },
@@ -201,9 +201,9 @@ export const modes = {
 
 export const gates = {
   title: { en: "Bounded start and review points", zh: "有界限的起步與檢視點" } as L,
-  lead: { en: "Start from one verifiable scope, rather than an immediate full transformation.", zh: "由一個可驗證的範圍開始，而不是即時全面轉型。" } as L,
+  lead: { en: "Start with one clearly defined area of work that your team can review.", zh: "先從一個清晰、可核對的工作範圍開始。" } as L,
   items: [
-    { title: { en: "Diagnosis", zh: "診斷" }, body: { en: "Confirm one verifiable scope: one work item, one source, one review path. Five to ten samples as the starting point for discussion.", zh: "確認一項可驗證的範圍：1 項工作、1 個來源、1 條審閱路徑。5–10 件樣本為討論起點。" } },
+    { title: { en: "Diagnosis", zh: "診斷" }, body: { en: "We agree on one work item, one source and one review path. We use five to ten samples to start the discussion.", zh: "我們會與您確認一項工作、一個資料來源和一套審閱流程，再以 5 至 10 個樣本展開討論。" } },
     { title: { en: "Build", zh: "建置" }, body: { en: "Before the trial, we prepare your data, set up the products and templates, agree how your team will take over and complete testing.", zh: "試行前，我們會整理資料、設定產品和範本，議定團隊如何接手，並完成測試。" } },
     { title: { en: "Trial", zh: "試行" }, body: { en: "Complete real tasks in the specified scope, and record revisions and adoption.", zh: "在指定範圍完成真實任務，並記錄修改與採用。" } },
     { title: { en: "Go-live", zh: "上線" }, body: { en: "Move to the next step only after passing the review; you may decide to expand, adjust or stop.", zh: "通過檢視後才進入下一步；可決定擴大、調整或停止。" } },
