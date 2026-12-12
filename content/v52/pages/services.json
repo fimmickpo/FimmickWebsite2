@@ -2473,7 +2473,7 @@
               "type": "ul",
               "items": [
                 "Review how conversations happen today, the questions that recur, the confirmed answers you can share, and the consent records that apply.",
-                "Propose conversation and notification flows, confirmed message templates, and rules for routing to a person, for your team to review.",
+                "Propose conversation and notification flows, confirmed message templates, and rules for handing conversations over to staff, for your team to review.",
                 "Agree how conversations will be reviewed and reported. Integrations are arranged per project. Execution is limited to the operating scope agreed with you. Journeys run only where consent and your team’s rules allow; a designed flow does not mean every message is sent without a person."
               ]
             }
@@ -2484,7 +2484,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Conversation and notification flows to discuss; confirmed message templates; routing to people; and conversation reporting. The flows and channels in scope are agreed for the engagement, not assumed to be included in every project."
+              "text": "Conversation and notification flows to discuss; confirmed message templates; handover to staff; and conversation reporting. The flows and channels in scope are agreed for the engagement, not assumed to be included in every project."
             }
           ]
         },
@@ -2493,7 +2493,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "A description of how conversations happen today, consent records you can share, a library of confirmed answers, and the people who will own human-only cases. Identify who can decide the templates and the routing rules."
+              "text": "A description of how conversations happen today, consent records you can share, a library of confirmed answers, and the people who will own human-only cases. Identify who can decide the templates and the rules for assigning conversations."
             }
           ]
         },
@@ -2562,7 +2562,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "現時對話的進行方式、您可分享的同意紀錄、已確認答案庫，以及只限專人處理個案的負責人；同時確認誰可決定範本及分流規則。"
+              "text": "現時對話的進行方式、您可分享的同意紀錄、已確認答案庫，以及只限專人處理個案的負責人；同時確認誰可決定範本及對話分派規則。"
             }
           ]
         },
