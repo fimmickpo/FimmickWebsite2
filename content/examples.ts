@@ -18,13 +18,13 @@ export const exampleMeta: Record<ExampleId, { solution: SolutionId; products: Pr
     solution: "content-production",
     products: ["creativemax", "whatsapp-aigc"],
     title: { en: "Content draft and review", zh: "內容草稿與審閱" },
-    lead: { en: "Pick a scenario and format, edit the draft, mark it reviewed and export a labelled sample file.", zh: "選擇情境及格式，修改草稿，標記為已審閱，再匯出已標示的示例檔案。" },
+    lead: { en: "Choose a scenario and format for the bottle campaign. Edit the draft, mark it as reviewed and export a labelled sample file.", zh: "為水樽推廣選擇情境及格式。您可以修改草稿，標記為已審閱，再匯出附有示例標示的檔案。" },
   },
   "follow-up": {
     solution: "customer-engagement",
     products: ["customer-ops"],
     title: { en: "Enquiry follow-up", zh: "查詢跟進" },
-    lead: { en: "Select an enquiry, confirm the owner and next action. The record and draft update together.", zh: "選擇一個查詢，確認負責人及下一步行動，紀錄及草稿會同步更新。" },
+    lead: { en: "Choose an enquiry and confirm who will follow up and what they will do next. The enquiry record updates along with the draft, when one is available.", zh: "選擇一宗查詢，確認由誰跟進及下一步要做甚麼。查詢紀錄會隨之更新，如有草稿，亦會同步更新。" },
   },
   "website-ops": {
     solution: "website-operations",
