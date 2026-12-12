@@ -79,8 +79,8 @@ export const capabilities: Capability[] = [
     title: { en: "Every metric should lead to a decision.", zh: "每個指標都應指向一個決定。" },
     titleAccent: { en: "lead to a decision.", zh: "指向一個決定" },
     intro: {
-      en: "Connect campaign, CRM, commerce and operational exports so teams receive explanations, anomalies and next questions — not another reporting queue.",
-      zh: "連繫宣傳、CRM、電商及營運資料，讓團隊得到解釋、異常提示及下一步要問的問題，而不是另一條報告輪候隊伍。",
+      en: "Connect campaign, CRM, commerce and operational exports so teams receive explanations, anomalies and next questions — not another reporting backlog.",
+      zh: "連繫宣傳、CRM、電商及營運資料，讓團隊得到解釋、異常提示及下一步要問的問題，而不是又一批積壓的報告工作。",
     },
     principle: {
       en: "Analysis follows agreed definitions, shows its method and sources, and leaves material interpretation to your analysts and owners.",
@@ -241,7 +241,7 @@ export const taskPatterns: TaskPattern[] = [
 
 export const autonomyLevels: { level: string; name: L; copy: L; examples: L }[] = [
   { level: "1", name: { en: "Suggest", zh: "建議" }, copy: { en: "Prepares drafts and analysis. A person does everything else.", zh: "只準備草稿及分析，其餘由人處理。" }, examples: { en: "Most new workflows start here.", zh: "大部分新流程由此開始。" } },
-  { level: "2", name: { en: "Prepare and route", zh: "準備及轉交" }, copy: { en: "Prepares the work and places it on a named reviewer’s list with checks attached.", zh: "準備工作並附上檢查結果，放入指定審閱人的清單。" }, examples: { en: "Reply drafts, listing updates, report packs.", zh: "回覆草稿、資料頁更新、報告。" } },
+  { level: "2", name: { en: "Prepare and route", zh: "準備及轉交" }, copy: { en: "Prepares the work and places it on a named reviewer’s list with checks attached.", zh: "準備工作並附上檢查結果，放入指定審閱人的清單。" }, examples: { en: "Reply drafts, listing updates, reports.", zh: "回覆草稿、資料頁更新、報告。" } },
   { level: "3", name: { en: "Act within rules", zh: "在規則內執行" }, copy: { en: "Performs pre-approved, low-risk actions (for example tagging or filing) and escalates everything else.", zh: "執行已預先批准的低風險行動（例如標籤或歸檔），其他一律轉交。" }, examples: { en: "Agreed in writing, per workflow, after a review period.", zh: "須在檢討期後，按流程以書面議定。" } },
 ];
 

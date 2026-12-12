@@ -332,8 +332,8 @@ export const cases: CaseStudy[] = [
   client({
     slug: "property-management-resident-support", legacyId: 18,
     title: { en: "Resident request assignment", zh: "住戶要求分流" },
-    headline: { en: "Resident requests reach the right team, and managers handle the escalations.", zh: "住戶要求分派到合適的團隊，升級個案由經理處理。" },
-    headlineAccent: { en: "managers handle the escalations.", zh: "升級個案由經理處理" },
+    headline: { en: "Resident requests reach the right team, and managers handle escalated cases.", zh: "住戶要求分派到合適的團隊，升級個案由經理處理。" },
+    headlineAccent: { en: "managers handle escalated cases.", zh: "升級個案由經理處理" },
     sector: { en: "Property management", zh: "物業管理" }, market: { en: "Hong Kong", zh: "香港" },
     industries: ["property-real-estate"], services: ["customer-experience", "workflow-automation"], products: ["customer-ops"],
     problem: { en: "Requests came through forms, calls, chat and email, making prioritisation slow.", zh: "要求經表格、電話、聊天及電郵傳來，難以迅速排序。" },
@@ -342,8 +342,8 @@ export const cases: CaseStudy[] = [
     workflowAfter: { en: ["Classified and prioritised tasks", "Routed to the right team", "Managers handle escalations"], zh: ["已分類及排序的工作", "轉交合適團隊", "經理處理上報個案"] },
     humanDecisions: { en: "Operations managers reviewed summaries and handled escalated cases.", zh: "營運經理審閱摘要並處理上報個案。" },
     dataFoundation: { en: "Request forms, call logs, chat, email, maintenance database.", zh: "要求表格、通話記錄、聊天、電郵、維修資料庫。" },
-    outcome: { en: "Resident tasks are classified, prioritised and routed to the right team, and managers handle the escalations.", zh: "住戶工作已分類、排序並轉交合適團隊，上報個案由經理處理。" },
-    reusable: { en: "Request routing workflow.", zh: "要求分流流程。" },
+    outcome: { en: "Resident tasks are classified, prioritised and assigned to the right team, and managers handle escalated cases.", zh: "住戶工作已分類、排序並轉交合適團隊，上報個案由經理處理。" },
+    reusable: { en: "Request assignment workflow.", zh: "要求分流流程。" },
   }),
   client({
     slug: "cross-border-market-expansion-desk", legacyId: 19,
