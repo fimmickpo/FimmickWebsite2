@@ -113,12 +113,12 @@ export const businessFunctions: BusinessFunction[] = [
   {
     id: "finance",
     name: { en: "Finance & reporting", zh: "財務與報告" },
-    headline: { en: "Report commentary drafted from reconciled data, with every figure traceable.", zh: "報告評述按已核對的數據草擬，每個數字都可追溯。" },
-    headlineAccent: { en: "every figure traceable.", zh: "每個數字都可追溯" },
+    headline: { en: "Report commentary drafted from cross-checked data, with every figure checkable back to its source.", zh: "報告評述按已核對的數據草擬，每個數字都可核對來源。" },
+    headlineAccent: { en: "every figure checkable back to its source.", zh: "每個數字都可核對來源" },
     owner: { en: "For finance, commercial and planning teams", zh: "適合財務、商務及規劃團隊" },
     summary: {
-      en: "KPI monitoring, variance commentary and management reports from reconciled data, every figure traceable.",
-      zh: "以已核對的資料準備 KPI 監察、差異分析及管理報告——每個數字都可追溯來源。",
+      en: "KPI monitoring, variance commentary and management reports from cross-checked data, every figure checkable back to its source.",
+      zh: "以已核對的資料準備 KPI 監察、差異分析及管理報告——每個數字都可核對來源。",
     },
     problem: {
       en: "Month-end reporting consumes the people who should be interpreting it. Definitions differ between teams, so meetings debate the numbers instead of the decisions.",
@@ -201,7 +201,7 @@ export const businessFunctions: BusinessFunction[] = [
     },
     workflows: [
       w({ en: "Enquiry reply drafts", zh: "查詢回覆草稿" }, { en: "Incoming enquiry, answer library, customer record", zh: "查詢、答案庫、顧客紀錄" }, { en: "Draft reply citing approved answers", zh: "引用已批准答案的回覆草稿" }, { en: "Staff member sends, edits or escalates", zh: "由職員發送、修改或轉交" }),
-      w({ en: "Conversation assignment", zh: "對話分流" }, { en: "Message, service rules, business hours", zh: "訊息、服務規則、辦公時間" }, { en: "Classified conversation with a suggested team", zh: "已分類並附建議團隊的對話" }, { en: "Supervisor handles complaints and sensitive topics", zh: "投訴及敏感話題由主管處理" }),
+      w({ en: "Conversation assignment", zh: "對話分流" }, { en: "Message, service rules, business hours", zh: "訊息、服務規則、辦公時間" }, { en: "Organised conversation with a suggested team", zh: "已分類並附建議團隊的對話" }, { en: "Supervisor handles complaints and sensitive topics", zh: "投訴及敏感話題由主管處理" }),
       w({ en: "Answer library upkeep", zh: "答案庫維護" }, { en: "Unanswered questions, product changes", zh: "未能解答的問題、產品變動" }, { en: "Proposed new or updated answers", zh: "建議新增或更新的答案" }, { en: "Content owner approves library changes", zh: "由內容負責人批准答案庫變更" }),
       w({ en: "Feedback themes", zh: "意見主題分析" }, { en: "Survey comments, reviews, conversation tags", zh: "問卷意見、評價、對話標籤" }, { en: "Theme summary with examples", zh: "附例子的主題摘要" }, { en: "CX lead decides which issues to act on", zh: "由顧客體驗主管決定跟進哪些問題" }),
     ],

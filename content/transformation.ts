@@ -43,7 +43,7 @@ export const workstreams: Workstream[] = [
     deliverables: [
       { title: { en: "Readiness overview", zh: "準備度概覽" }, copy: { en: "Workflow, data, systems, people and oversight, rated with the evidence behind each rating.", zh: "就流程、資料、系統、人員及把關安排作出評級，並列出每項評級的依據。" } },
       { title: { en: "Opportunity portfolio", zh: "機會組合" }, copy: { en: "Candidate workflows compared on value, readiness, risk and dependencies.", zh: "按價值、準備度、風險及依賴條件比較候選流程。" } },
-      { title: { en: "Constraint register", zh: "限制清單" }, copy: { en: "The data, integration, policy and capability gaps that must be resolved, each with an owner.", zh: "必須解決的資料、串接、政策及能力缺口，每項均有負責人。" } },
+      { title: { en: "List of constraints", zh: "限制清單" }, copy: { en: "The data, integration, policy and capability gaps that must be resolved, each with an owner.", zh: "必須解決的資料、串接、政策及能力缺口，每項均有負責人。" } },
       { title: { en: "Leadership brief", zh: "管理層簡報" }, copy: { en: "A recommendation for the first workflow and what it depends on.", zh: "首個流程的建議及其依賴條件。" } },
     ],
     scope: {

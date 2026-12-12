@@ -110,7 +110,7 @@ export const services: Service[] = [
     eyebrow: { en: "Every lead has an owner", zh: "每個商機都有負責人" },
     summary: { en: "Record structure, ownership, routing, follow-up and supported integrations.", zh: "設計紀錄結構、負責人、分派、跟進及支援的系統串接。" },
     problem: { en: "Leads are split across inboxes and spreadsheets; follow-up depends on who remembers.", zh: "商機分散在不同收件箱及試算表中，跟進與否取決於有沒有人記得。" },
-    deliverables: { en: ["CRM record structure and stages", "Routing and ownership rules", "Follow-up templates and tasks", "Sales progress reporting"], zh: ["CRM 紀錄結構及階段", "分派及負責規則", "跟進範本及工作", "銷售進度報告"] },
+    deliverables: { en: ["CRM record structure and stages", "Assignment and ownership rules", "Follow-up templates and tasks", "Sales progress reporting"], zh: ["CRM 紀錄結構及階段", "分派及負責規則", "跟進範本及工作", "銷售進度報告"] },
     inputs: { en: ["Lead sources", "Sales process and stages", "Team and territories", "CRM access"], zh: ["商機來源", "銷售流程及階段", "團隊及負責區域", "CRM 存取權"] },
     process: [
       { ...p("Map the sales stages", "描繪銷售階段"), copy: { en: "Sources, stages, owners.", zh: "來源、階段、負責人。" } },
@@ -371,7 +371,7 @@ export const services: Service[] = [
     objective: "retain",
     name: { en: "Customer Experience", zh: "顧客體驗" },
     eyebrow: { en: "Service journeys that route well", zh: "分流得宜的服務旅程" },
-    summary: { en: "Journey design, knowledge, service routing, escalation and experience measurement.", zh: "旅程設計、知識庫、服務分流、上報及體驗衡量。" },
+    summary: { en: "Journey design, knowledge, service assignment, escalation and experience measurement.", zh: "旅程設計、知識庫、服務分流、上報及體驗衡量。" },
     problem: { en: "Routine questions swamp the team, while complex cases wait too long for the right person.", zh: "例行問題淹沒團隊，複雜個案卻要等很久才轉到合適的人手上。" },
     deliverables: { en: ["Service journey map", "Approved answer library", "Routing and escalation rules", "Experience measures"], zh: ["服務旅程地圖", "已確認答案庫", "分流及上報規則", "體驗指標"] },
     inputs: { en: ["Enquiry history", "Service policies", "Team structure"], zh: ["查詢記錄", "服務政策", "團隊架構"] },

@@ -57,7 +57,7 @@ export const industries: Industry[] = [
       { step: { en: "Next task recorded", zh: "記錄下一步工作" }, product: "customer-ops", copy: { en: "Owner and follow-up date tracked.", zh: "追蹤負責人及跟進日期。" } },
     ],
     reviewPoints: { en: ["Licensed adviser owns any advice", "Compliance approves templates and new wording"], zh: ["任何建議由持牌顧問負責", "合規部批准範本及新措辭"] },
-    output: { en: "Traceable enquiry records with responses drawn only from approved wording.", zh: "可追溯的查詢紀錄，回覆只採用已批准措辭。" },
+    output: { en: "Enquiry records that can be checked back to source, with responses drawn only from approved wording.", zh: "可核對來源的查詢紀錄，回覆只採用已批准措辭。" },
     transformationNeed: { en: "Set the rules first: define human-only categories, review duties and records before any drafting starts.", zh: "先訂好規則：在草擬前界定只限專人處理的類別、審閱責任及記錄方式。" },
     startingScope: { en: "One product line’s enquiries with a compliance-approved answer library.", zh: "一條產品線的查詢，配合經合規批准的答案庫。" },
     products: ["customer-ops", "creativemax"],
