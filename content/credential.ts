@@ -185,7 +185,7 @@ export const modes = {
     {
       title: { en: "Assisted implementation", zh: "協助導入" },
       sub: { en: "Build a usable process together", zh: "一起建立可用流程" },
-      body: { en: "We prepare your data, set up the products and connect the systems we agreed on. Complete testing and team enablement.", zh: "我們會整理您的資料、設定產品，並連接雙方議定的系統。完成測試與團隊啟用。" },
+      body: { en: "We prepare your data, set up the products and connect the systems we agreed on. Complete testing and team training.", zh: "我們會整理您的資料、設定產品，並連接雙方議定的系統。完成測試與團隊培訓。" },
       fit: { en: "You need support to land the work.", zh: "需要落地支援。" },
     },
     {

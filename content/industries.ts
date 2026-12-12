@@ -16,7 +16,7 @@ const suggested: L = {
 export const industries: Industry[] = [
   {
     id: "retail-ecommerce",
-    headlineAccent: { en: "a reviewed launch content pack", zh: "經審閱的新品內容套件" },
+    headlineAccent: { en: "a reviewed launch content set", zh: "經審閱的新品內容組合" },
     name: { en: "Retail & E-commerce", zh: "零售及電商" },
     group: "consumer",
     featured: true,
@@ -29,10 +29,10 @@ export const industries: Industry[] = [
       { step: { en: "Product record updated", zh: "更新產品紀錄" }, product: "website-cms", copy: { en: "Fields validated; gaps flagged.", zh: "驗證欄位並標示缺漏。" } },
       { step: { en: "Launch content drafted", zh: "草擬新品內容" }, product: "creativemax", copy: { en: "Copy and visuals from the same facts.", zh: "文案及視覺均根據同一套資料。" } },
       { step: { en: "Brand and merchandising review", zh: "品牌及商品團隊審閱" }, human: true, copy: { en: "Approve, edit or return.", zh: "批准、修改或退回。" } },
-      { step: { en: "Pages and campaign pack exported", zh: "匯出頁面及宣傳套件" }, product: "website-cms", copy: { en: "Change history kept.", zh: "保留變更紀錄。" } },
+      { step: { en: "Pages and campaign set exported", zh: "匯出頁面及宣傳組合" }, product: "website-cms", copy: { en: "Change history kept.", zh: "保留變更紀錄。" } },
     ],
     reviewPoints: { en: ["Merchandiser approves product facts", "Brand manager approves campaign copy"], zh: ["商品主管批准產品資料", "品牌經理批准宣傳文案"] },
-    output: { en: "Consistent product pages and a reviewed launch content pack from one set of facts.", zh: "以同一套資料製作的一致產品頁，以及經審閱的新品內容套件。" },
+    output: { en: "Consistent product pages and a reviewed launch content set from one set of facts.", zh: "以同一套資料製作的一致產品頁，以及經審閱的新品內容組合。" },
     transformationNeed: { en: "Agree who owns product facts and how changes flow from record to page to campaign.", zh: "確認由誰負責產品資料，以及變更如何由紀錄流向頁面再到宣傳。" },
     startingScope: { en: "One category’s product pages and its launch content.", zh: "一個類別的產品頁及其新品內容。" },
     products: ["website-cms", "creativemax", "social-listening"],

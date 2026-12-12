@@ -177,7 +177,7 @@ export const capabilities: Capability[] = [
     id: "workflow-automation",
     name: { en: "Workflow automation", zh: "流程自動化" },
     eyebrow: { en: "Multi-step workflows", zh: "多步驟流程" },
-    title: { en: "Remove the queue. Keep the judgement.", zh: "減少輪候，保留判斷。" },
+    title: { en: "Cut the waiting. Keep the judgement.", zh: "減少輪候，保留判斷。" },
     titleAccent: { en: "Keep the judgement.", zh: "保留判斷" },
     intro: {
       en: "Redesign recurring work as visible workflows with approved inputs, clear owners, escalation rules and people deciding where it matters.",
@@ -235,7 +235,7 @@ export const taskPatterns: TaskPattern[] = [
   { name: { en: "Compare", zh: "比較" }, does: { en: "Checks one version against another or against a rule.", zh: "把一個版本與另一版本或規則比較。" }, example: { en: "Draft vs brand rules; this month vs last", zh: "草稿與品牌規範；本月與上月" }, never: { en: "Overrule the reviewer’s judgement", zh: "推翻審閱人的判斷" } },
   { name: { en: "Validate", zh: "驗證" }, does: { en: "Confirms required fields, formats and facts are present.", zh: "確認必填欄位、格式及資料齊全。" }, example: { en: "Listing records, product data, forms", zh: "物業資料、產品資料、表格" }, never: { en: "Invent missing data", zh: "自行編造缺漏資料" } },
   { name: { en: "Summarise", zh: "摘要" }, does: { en: "Condenses long material with references.", zh: "附參考來源濃縮長篇資料。" }, example: { en: "Reports, meeting notes, feedback", zh: "報告、會議紀錄、意見" }, never: { en: "Drop the source reference", zh: "省略來源參考" } },
-  { name: { en: "Route", zh: "轉交" }, does: { en: "Hands work to the right list or person.", zh: "把工作交給合適的清單或人員。" }, example: { en: "Sales, service, legal review queues", zh: "銷售、服務、法律審閱隊列" }, never: { en: "Close a case on its own", zh: "自行結束個案" } },
+  { name: { en: "Route", zh: "轉交" }, does: { en: "Hands work to the right list or person.", zh: "把工作交給合適的清單或人員。" }, example: { en: "Sales, service, legal review lists", zh: "銷售、服務、法律審閱清單" }, never: { en: "Close a case on its own", zh: "自行結束個案" } },
   { name: { en: "Record", zh: "記錄" }, does: { en: "Writes what happened, with sources and decisions.", zh: "記錄發生了甚麼，連同來源及決定。" }, example: { en: "Export records, review history", zh: "匯出紀錄、審閱歷史" }, never: { en: "Edit a record after approval", zh: "在批准後修改紀錄" } },
 ];
 

@@ -127,7 +127,7 @@ export const solutions: Solution[] = [
       zh: "一份包含負責人、建議回覆、下一步工作及歷史記錄的查詢紀錄。",
     },
     inputs: {
-      en: ["Enquiry text and channel", "Routing rules and team owners", "Approved answers and product facts", "Service-level expectations"],
+      en: ["Enquiry text and channel", "Assignment rules and team owners", "Approved answers and product facts", "Service-level expectations"],
       zh: ["查詢內容及來源渠道", "分派規則及團隊負責人", "已確認的標準答案及產品資料", "服務時限要求"],
     },
     outputs: {

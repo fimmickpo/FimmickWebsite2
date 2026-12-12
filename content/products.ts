@@ -250,7 +250,7 @@ export const products: Product[] = [
       en: ["A data source organised by field", "Page templates", "Access to your content management system if publishing is included"],
       zh: ["按欄位整理的資料來源", "頁面範本", "如服務範圍包括發佈，便須有內容管理系統的存取權限"],
     },
-    output: { en: "Validated record, reviewed page update, preview/export and change history.", zh: "已驗證紀錄、經審閱的頁面更新、預覽／匯出檔及變更紀錄。" },
+    output: { en: "Checked record, reviewed page update, preview/export and change history.", zh: "已檢查紀錄、經審閱的頁面更新、預覽／匯出檔及變更紀錄。" },
     workflow: [
       { title: { en: "Record", zh: "紀錄" }, copy: { en: "Change the source record.", zh: "更新來源紀錄。" } },
       { title: { en: "Validate", zh: "驗證" }, copy: { en: "Rules checked, gaps flagged.", zh: "檢查規則，標示缺漏。" } },
