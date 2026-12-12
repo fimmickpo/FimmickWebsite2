@@ -104,6 +104,6 @@ export const explainerVideo = {
 export const workshopResource = {
   slug: "workshop",
   title: { en: "AI Transformation Workshop for leadership teams", zh: "管理團隊 AI 轉型工作坊" } as L,
-  summary: { en: "We guide your team through choosing a first workflow, agreeing where to review the work and deciding what to do next. Requests are confirmed by the FIMMICK team; submitting a request is not a booking.", zh: "導師會帶領你的團隊選出首個工作流程，商定在哪些環節審閱工作，並定下下一步行動。提交申請後由 FIMMICK 團隊確認，提交申請並不等於已預約。" } as L,
+  summary: { en: "We guide your team through choosing a first workflow, agreeing where to review the work and deciding what to do next. Requests are confirmed by the FIMMICK team; submitting a request is not a booking.", zh: "導師會帶領您的團隊選出首個工作流程，商定在哪些環節審閱工作，並定下下一步行動。提交申請後由 FIMMICK 團隊確認，提交申請並不等於已預約。" } as L,
   topic: "ai-transformation" as ResourceTopic,
 };
