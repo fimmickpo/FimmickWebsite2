@@ -4,7 +4,7 @@ import { t, type L, type Locale } from "@/lib/i18n";
  *  /llms-full.txt all read these, so they always say the same thing. */
 export const howToStartCopy = {
   title: { en: "How to start", zh: "如何開始" } as L,
-  lead: { en: "Choose one workflow, decide how much FIMMICK should do, and agree a starting scope. Products, transformation and services can be combined — or used on their own.", zh: "選擇一個流程，決定由 FIMMICK 承擔多少工作，再議定起步範圍。產品、轉型及服務可以組合使用，亦可單獨使用。" } as L,
+  lead: { en: "Choose one workflow. Decide how much of the work you want FIMMICK to handle, then agree on what to cover first. You can combine products, transformation and services or choose any one on its own.", zh: "先選定一個流程，決定您希望 FIMMICK 承擔多少工作，再一起商定先做哪些工作。您可以配搭產品、轉型及服務，亦可單選其中一項。" } as L,
 };
 
 export const howToStartFaqs: { q: L; a: L }[] = [
