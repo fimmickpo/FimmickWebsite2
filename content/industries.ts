@@ -21,8 +21,8 @@ export const industries: Industry[] = [
     group: "consumer",
     featured: true,
     problem: {
-      en: "Hundreds of products change every season. Product pages, campaign content and store communications fall out of step, and the team spends launch week fixing copy instead of selling.",
-      zh: "每季有數以百計的產品更新。產品頁、宣傳內容及門市通訊步伐不一，團隊在新品推出週忙於修正文字，而不是專注銷售。",
+      en: "Hundreds of products change every season. Product pages, campaign content and store communications fall out of sync. During launch week, fixing copy eats into the time your team has to sell.",
+      zh: "每季有數以百計的產品更新。產品頁、宣傳內容及門市通訊的資料更新不同步。新品推出那一週，您的團隊忙於修改文案，能專注銷售的時間也少了。",
     },
     sources: { en: ["Product master data", "Campaign calendar", "Brand facts and claims", "Store event details"], zh: ["產品主資料", "宣傳日程", "品牌資料及宣稱", "門市活動資料"] },
     journey: [
@@ -32,7 +32,7 @@ export const industries: Industry[] = [
       { step: { en: "Pages and campaign set exported", zh: "匯出頁面及宣傳組合" }, product: "website-cms", copy: { en: "Change history kept.", zh: "保留變更紀錄。" } },
     ],
     reviewPoints: { en: ["Merchandiser approves product facts", "Brand manager approves campaign copy"], zh: ["商品主管批准產品資料", "品牌經理批准宣傳文案"] },
-    output: { en: "Consistent product pages and a reviewed launch content set from one set of facts.", zh: "以同一套資料製作的一致產品頁，以及經審閱的新品內容組合。" },
+    output: { en: "You get consistent product pages and a set of reviewed launch materials, all based on the same product facts.", zh: "您取得的產品頁內容一致，配套的新品宣傳內容亦經過審閱。兩者均採用同一套產品資料。" },
     transformationNeed: { en: "Agree who owns product facts and how changes flow from record to page to campaign.", zh: "確認由誰負責產品資料，以及變更如何由紀錄流向頁面再到宣傳。" },
     startingScope: { en: "One category’s product pages and its launch content.", zh: "一個類別的產品頁及其新品內容。" },
     products: ["website-cms", "creativemax", "social-listening"],
