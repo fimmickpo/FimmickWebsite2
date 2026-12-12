@@ -64,7 +64,7 @@ export const cinema = {
     approve: { en: "Approve", zh: "批准" } as L,
     record: { en: "Record", zh: "紀錄" } as L,
     /** The one sample-data notice on the homepage; artefacts below carry a one-word "Sample" tag. */
-    notice: { en: "Everything on this page runs on sample data — a made-up bottle brand, so you can see the workflow, not our clients.", zh: "本頁所有示例都用示例資料——一個虛構的水樽品牌，讓您看清流程，而不是我們客戶的資料。" } as L,
+    notice: { en: "Everything here runs on sample data — a made-up bottle brand, so you can see the workflow, not our clients.", zh: "這裏所有示例都用示例資料——一個虛構的水樽品牌，讓您看清流程，而不是我們客戶的資料。" } as L,
     ledger: [
       { role: "source", label: { en: "Facts", zh: "資料" } },
       { role: "work", label: { en: "Drafted", zh: "草擬" } },
@@ -123,7 +123,7 @@ export const cinema = {
     pause: { en: "Pause sequence", zh: "暫停流程" } as L,
     showAll: { en: "Show all four", zh: "同時顯示四步" } as L,
     showOne: { en: "Step through", zh: "逐步查看" } as L,
-    platformLink: { en: "How the platform coordinates this", zh: "平台如何協調這些工作" } as L,
+    platformLink: { en: "See how the platform runs this", zh: "看看平台如何處理這些工作" } as L,
     filmLink: { en: "Watch the 42-second film", zh: "觀看 42 秒短片" } as L,
     steps: [
       { id: "source", label: { en: "Input", zh: "輸入" }, title: { en: "Approved facts go in", zh: "放入已確認資料" }, note: { en: "The brand team lists what may be said, and what may not. Nothing else reaches the draft.", zh: "品牌團隊列出可以說和不可以說的內容，草稿不會用上其他資料。" } },
@@ -150,7 +150,7 @@ export const cinema = {
     transformation: {
       label: { en: "AI Transformation", zh: "AI 轉型" } as L,
       title: { en: "For leaders planning the change", zh: "為規劃轉變的管理層而設" } as L,
-      deliverable: { en: "Example deliverable: readiness heatmap", zh: "成果示例：準備度熱圖" } as L,
+      deliverable: { en: "Example outcome: readiness heatmap", zh: "成果示例：準備度熱圖" } as L,
       cta: { en: "Discuss a transformation scope", zh: "討論轉型範圍" } as L,
     },
     services: {
@@ -158,7 +158,7 @@ export const cinema = {
       title: { en: "For teams that need specialists", zh: "為需要專家的團隊而設" } as L,
       body: { en: "Sixteen services with defined deliverables. No FIMMICK AI Platform subscription required.", zh: "十六項服務，各有明確交付成果；無須訂閱 FIMMICK AI Platform。" } as L,
       count: { en: "services", zh: "項服務" } as L,
-      deliverable: { en: "Example deliverable: SEO fix list (sample)", zh: "成果示例：SEO 修正清單（示例）" } as L,
+      deliverable: { en: "Example outcome: SEO fix list (sample)", zh: "成果示例：SEO 修正清單（示例）" } as L,
       cta: { en: "Discuss a service", zh: "討論服務" } as L,
     },
   },
