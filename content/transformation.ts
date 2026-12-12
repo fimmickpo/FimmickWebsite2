@@ -76,8 +76,8 @@ export const workstreams: Workstream[] = [
       zh: "各部門各自購買工具，沒有可再次使用的成果，成本難以解釋，亦沒有人說得出未來十二個月應達成甚麼。",
     },
     inputs: {
-      en: ["Business priorities and targets", "Readiness findings (or an equivalent fact base)", "Current technology and vendor landscape", "Budget and risk appetite"],
-      zh: ["業務重點及目標", "準備度評估結果（或同等的事實基礎）", "現有技術及供應商狀況", "預算及風險承受程度"],
+      en: ["Business priorities and targets", "Readiness assessment results or other evidence that shows how ready you are", "Technology and suppliers you currently use", "Budget and risk appetite"],
+      zh: ["業務重點及目標", "準備度評估結果，或其他同樣能說明準備程度的資料", "您現時使用的技術及合作的供應商", "預算及風險承受程度"],
     },
     lenses: [
       { title: { en: "The case for value", zh: "流程改變如何帶來價值" }, copy: { en: "How AI changes cost, quality, speed, capacity or customer experience in specific work.", zh: "AI 如何在特定工作中改變成本、質素、速度、產能或顧客體驗。" } },
