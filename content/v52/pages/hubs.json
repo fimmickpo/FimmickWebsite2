@@ -3367,7 +3367,7 @@
                             "cls": "svc-desc",
                             "lang": "en",
                             "c": [
-                              "Readiness, roadmap, workflow design and governance — delivered as a leadership programme."
+                              "Readiness, roadmap, workflow design and oversight — delivered as a leadership programme."
                             ]
                           },
                           {
@@ -4259,7 +4259,7 @@
                             "cls": "svc-desc",
                             "lang": "zh-Hant",
                             "c": [
-                              "以管理層計劃形式，探討準備度、路線圖、流程設計及管治。"
+                              "以管理層計劃形式，探討準備度、路線圖、流程設計及把關安排。"
                             ]
                           },
                           {
@@ -11536,7 +11536,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Leadership and management teams assessing where AI may fit, which workflows deserve attention and what governance is needed before adoption."
+                  "Leadership and management teams assessing where AI may fit, which workflows deserve attention and what oversight is needed before adoption."
                 ]
               },
               {
@@ -11563,7 +11563,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Explore workflow design, human review and governance responsibilities for the selected priorities. Agree which decisions, evidence and owners are needed before proceeding."
+                      "Explore workflow design, human review and oversight responsibilities for the selected priorities. Agree which decisions, evidence and owners are needed before proceeding."
                     ]
                   }
                 ]
@@ -11577,7 +11577,7 @@
               {
                 "el": "p",
                 "c": [
-                  "A readiness overview, prioritised roadmap and proposed workflow and governance directions. Programme participants, review points and boundaries are scoped with you; a roadmap is not a commitment that every initiative can be implemented."
+                  "A readiness overview, prioritised roadmap and proposed workflow and oversight directions. Programme participants, review points and boundaries are scoped with you; a roadmap is not a commitment that every initiative can be implemented."
                 ]
               },
               {
@@ -11693,7 +11693,7 @@
               {
                 "el": "p",
                 "c": [
-                  "正在評估 AI 適用之處、哪些流程值得優先處理，以及採用前需要甚麼管治安排的領導及管理團隊。"
+                  "正在評估 AI 適用之處、哪些流程值得優先處理，以及採用前需要甚麼把關安排的領導及管理團隊。"
                 ]
               },
               {
@@ -11720,7 +11720,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "就選定事項探討流程設計、人工批准與管治責任，確認開展前所需決定、證據及負責人。"
+                      "就選定事項探討流程設計、人工批准與把關責任，確認開展前所需決定、證據及負責人。"
                     ]
                   }
                 ]
@@ -11734,7 +11734,7 @@
               {
                 "el": "p",
                 "c": [
-                  "準備度概覽、優先路線圖，以及流程與管治方向建議。參與人員、檢視節點及界線須與您商定；路線圖不代表承諾每項建議均可落實。"
+                  "準備度概覽、優先路線圖，以及流程與把關方向建議。參與人員、檢視節點及界線須與您商定；路線圖不代表承諾每項建議均可落實。"
                 ]
               },
               {

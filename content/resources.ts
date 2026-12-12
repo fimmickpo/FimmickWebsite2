@@ -50,8 +50,8 @@ export const guides: Guide[] = [
     slug: "ai-readiness-checklist",
     title: { en: "AI readiness checklist", zh: "AI 準備度清單" },
     summary: {
-      en: "A practical checklist for leadership teams: value, workflow, data, systems, people and governance questions to answer before committing to an AI workflow. Indicative self-assessment — not a diagnosis.",
-      zh: "供管理團隊使用的實用清單：在投入 AI 流程前，需要回答的價值、流程、資料、系統、人員及管治問題。屬參考性自我評估，並非診斷。",
+      en: "A practical checklist for leadership teams: value, workflow, data, systems, people and oversight questions to answer before committing to an AI workflow. Indicative self-assessment — not a diagnosis.",
+      zh: "供管理團隊使用的實用清單：在投入 AI 流程前，需要回答的價值、流程、資料、系統、人員及把關問題。屬參考性自我評估，並非診斷。",
     },
     topic: "ai-transformation",
     published: "2026-09-28",

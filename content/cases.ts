@@ -67,10 +67,10 @@ export const cases: CaseStudy[] = [
     problem: { en: "A multi-store retailer’s data was split across POS, e-commerce, CRM, media and social. Teams could see activity but not which campaigns, channels or products were working.", zh: "一家多店零售商的資料分散於 POS、網店、CRM、媒體及社交平台。團隊看得到活動，卻看不清哪些宣傳、渠道或產品真正奏效。" },
     scope: { en: ["Mapping the data sources", "Reporting across connected sources", "One view for management decisions"], zh: ["梳理各資料來源", "整合各來源的報告", "供管理層決策的總覽"] },
     workflowBefore: { en: ["Scattered reports checked by hand", "No shared definitions"], zh: ["人手翻查分散的報告", "沒有共同定義"] },
-    workflowAfter: { en: ["Key signals unified in one view", "AI-prepared performance summaries", "Management review of budget and content shifts"], zh: ["主要訊號整合於同一視圖", "由 AI 準備成效摘要", "管理層審閱預算及內容調整"] },
+    workflowAfter: { en: ["Key signals unified in one view", "AI-prepared performance summaries", "Management review of budget and content shifts"], zh: ["主要訊號整合於同一處", "由 AI 準備成效摘要", "管理層審閱預算及內容調整"] },
     humanDecisions: { en: "The management team reviewed the reports and made final budget and campaign decisions.", zh: "管理團隊審閱報告，並作出最終預算及宣傳決定。" },
     dataFoundation: { en: "In-store sales, the online shop, CRM records, data from connected media platforms and social media metrics.", zh: "POS、網店平台、CRM 紀錄、來自已連接媒體平台的數據、社交數據。" },
-    outcome: { en: "Key signals now sit in one view; AI prepares the performance summaries, and management reviews budget and content shifts from them.", zh: "主要訊號整合於同一視圖；成效摘要由 AI 準備，管理層據此審閱預算及內容調整。" },
+    outcome: { en: "Key signals now sit in one view; AI prepares the performance summaries, and management reviews budget and content shifts from them.", zh: "主要訊號整合於同一處；成效摘要由 AI 準備，管理層據此審閱預算及內容調整。" },
     reusable: { en: "A retail performance reporting workflow.", zh: "零售成效報告流程。" },
   }),
   client({
@@ -134,7 +134,7 @@ export const cases: CaseStudy[] = [
     workflowAfter: { en: ["Touchpoints in one view", "Analysis of channel contributions and customer insights", "Dashboards for leadership"], zh: ["各個接觸點集中於同一處", "分析各渠道對成效的貢獻及顧客洞察", "供管理層使用的儀表板"] },
     humanDecisions: { en: "Marketing and management teams used the dashboards for strategic decisions.", zh: "市場及管理團隊以儀表板作策略決定。" },
     dataFoundation: { en: "The brand’s own customer data, boutique sales, online sales, data from connected media platforms and campaign tools.", zh: "品牌自身的顧客資料、專門店 POS、網店、來自已連接媒體平台的數據、宣傳工具。" },
-    outcome: { en: "Touchpoints sit in one connected view that supports analysis of channel contributions and customer insights, and leadership reads the results from dashboards.", zh: "各接觸點連接於同一視圖，可據此分析各渠道對成效的貢獻及顧客洞察，管理層透過儀表板查看結果。" },
+    outcome: { en: "Touchpoints sit in one connected view that supports analysis of channel contributions and customer insights, and leadership reads the results from dashboards.", zh: "各個接觸點集中於同一處，可據此分析各渠道對成效的貢獻及顧客洞察，管理層透過儀表板查看結果。" },
     reusable: { en: "Customer insight and a model of how channels contribute to results.", zh: "顧客洞察及分析各渠道成效貢獻的模型。" },
   }),
   client({

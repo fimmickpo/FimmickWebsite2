@@ -41,7 +41,7 @@ export const workstreams: Workstream[] = [
     ],
     artifactLabel: { en: "Decision package (sample)", zh: "決策文件（示例）" },
     deliverables: [
-      { title: { en: "Readiness overview", zh: "準備度概覽" }, copy: { en: "Workflow, data, systems, people and governance, rated with the evidence behind each rating.", zh: "就流程、資料、系統、人員及管治作出評級，並列出每項評級的依據。" } },
+      { title: { en: "Readiness overview", zh: "準備度概覽" }, copy: { en: "Workflow, data, systems, people and oversight, rated with the evidence behind each rating.", zh: "就流程、資料、系統、人員及把關安排作出評級，並列出每項評級的依據。" } },
       { title: { en: "Opportunity portfolio", zh: "機會組合" }, copy: { en: "Candidate workflows compared on value, readiness, risk and dependencies.", zh: "按價值、準備度、風險及依賴條件比較候選流程。" } },
       { title: { en: "Constraint register", zh: "限制清單" }, copy: { en: "The data, integration, policy and capability gaps that must be resolved, each with an owner.", zh: "必須解決的資料、串接、政策及能力缺口，每項均有負責人。" } },
       { title: { en: "Leadership brief", zh: "管理層簡報" }, copy: { en: "A recommendation for the first workflow and what it depends on.", zh: "首個流程的建議及其依賴條件。" } },
@@ -89,7 +89,7 @@ export const workstreams: Workstream[] = [
       { title: { en: "Frame", zh: "定框架" }, copy: { en: "Translate ambition into a small set of measurable outcomes.", zh: "把抱負轉化為少量可衡量的成果。" }, details: { en: ["Outcome hierarchy", "Principles", "Scope boundaries"], zh: ["成果層級", "原則", "範圍界限"] } },
       { title: { en: "Architect", zh: "規劃共用資源" }, copy: { en: "Connect priority workflows to shared data, platform and team capabilities.", zh: "把重點流程連繫到共用的資料、平台及團隊能力。" }, details: { en: ["The capabilities your team can share", "Workflow portfolio", "Reusable foundations"], zh: ["團隊可共用的能力", "流程組合", "可重用基礎"] } },
       { title: { en: "Sequence", zh: "排次序" }, copy: { en: "Balance early evidence with the groundwork needed for scale.", zh: "在早期成果與規模化所需的基礎工作之間取得平衡。" }, details: { en: ["Illustrative roadmap", "Dependencies", "Decision points"], zh: ["示例路線圖", "依賴條件", "決策點"] } },
-      { title: { en: "Govern", zh: "定管治" }, copy: { en: "Set investment ownership, value tracking and a review cadence.", zh: "訂立投資責任、價值追蹤及檢討周期。" }, details: { en: ["Steering model", "Value tracking", "Review cadence"], zh: ["督導模式", "價值追蹤", "檢討周期"] } },
+      { title: { en: "Set oversight", zh: "訂立把關安排" }, copy: { en: "Set investment ownership, value tracking and a review cadence.", zh: "訂立投資責任、價值追蹤及檢討周期。" }, details: { en: ["Steering model", "Value tracking", "Review cadence"], zh: ["督導模式", "價值追蹤", "檢討周期"] } },
     ],
     artifactLabel: { en: "Transformation blueprint (sample)", zh: "轉型藍圖（示例）" },
     deliverables: [
@@ -168,8 +168,8 @@ export const workstreams: Workstream[] = [
     },
     questionAccent: { en: "judgement, risk and accountability visible?", zh: "判斷、風險及問責保持清晰可見" },
     answer: {
-      en: "FIMMICK builds governance into the workflow rather than into a document beside it. Teams can see what each AI task may access, prepare and escalate, and leaders can see the evidence they need to adjust policy.",
-      zh: "FIMMICK 把管治融入流程本身，而不是另寫一份文件擺在一旁。團隊可以看到每項 AI 任務可存取、準備及上報的內容；管理層亦可掌握調整政策所需的證據。",
+      en: "FIMMICK builds oversight into the workflow rather than into a document beside it. Teams can see what each AI task may access, prepare and escalate, and leaders can see the evidence they need to adjust policy.",
+      zh: "FIMMICK 把審批把關融入流程本身，而不是另寫一份文件擺在一旁。團隊可以看到每項 AI 任務可存取、準備及上報的內容；管理層亦可掌握調整政策所需的證據。",
     },
     buyerFit: {
       en: "Leaders responsible for risk, people or operations who need AI adoption that is practical, proportionate and reviewable.",
@@ -222,7 +222,7 @@ export const programme: ProgrammeStep[] = [
   { id: "design", number: "03", name: { en: "Workflow & agent design", zh: "流程與智能體設計" }, decision: { en: "What does AI prepare, and where do people decide?", zh: "AI 準備甚麼？人在哪裏決定？" }, inputs: { en: "Real examples, rules, systems touched", zh: "真實例子、規則、涉及的系統" }, deliverable: { en: "Workflow blueprint and input/output contract", zh: "流程藍圖及各項任務需要的資料及應交付的成果" }, humanRole: { en: "Workflow owner approves the design", zh: "流程負責人批准設計" }, workstream: "workflow-agent-design" },
   { id: "integrate", number: "04", name: { en: "Systems integration", zh: "系統串接" }, decision: { en: "Which connections are needed, and what may they do?", zh: "需要哪些串接？這些串接可以做甚麼？" }, inputs: { en: "Access to systems in scope, data rules", zh: "範圍內系統的存取權限、資料規則" }, deliverable: { en: "Tested connections or export routines", zh: "已測試的串接或匯出程序" }, humanRole: { en: "IT and data owners approve access", zh: "IT 及資料負責人批准存取" }, service: "data-hub" },
   { id: "enable", number: "05", name: { en: "Team enablement", zh: "團隊培訓" }, decision: { en: "Can the team run and review this confidently?", zh: "團隊能否有信心地運作及審閱？" }, inputs: { en: "Roles, the designed workflow, practice cases", zh: "角色、已設計的流程、練習個案" }, deliverable: { en: "Role-based training and operating playbook", zh: "按角色培訓及營運手冊" }, humanRole: { en: "Managers confirm readiness to go live", zh: "經理確認可以正式運作" }, service: "ai-training" },
-  { id: "govern", number: "06", name: { en: "Governance & optimisation", zh: "管治與優化" }, decision: { en: "Is it working, and what should change?", zh: "成效如何？有甚麼需要改變？" }, inputs: { en: "Review records, corrections, exceptions", zh: "審閱紀錄、修改、例外" }, deliverable: { en: "Review cadence, adoption measures, rule updates", zh: "檢討周期、推行指標、規則更新" }, humanRole: { en: "Owners review evidence and decide changes", zh: "負責人檢視證據並決定改動" }, workstream: "governance-adoption" },
+  { id: "govern", number: "06", name: { en: "Oversight & optimisation", zh: "把關與優化" }, decision: { en: "Is it working, and what should change?", zh: "成效如何？有甚麼需要改變？" }, inputs: { en: "Review records, corrections, exceptions", zh: "審閱紀錄、修改、例外" }, deliverable: { en: "Review cadence, adoption measures, rule updates", zh: "檢討周期、推行指標、規則更新" }, humanRole: { en: "Owners review evidence and decide changes", zh: "負責人檢視證據並決定改動" }, workstream: "governance-adoption" },
 ];
 
 export const programmeNote: L = {
@@ -234,7 +234,7 @@ export const programmeNote: L = {
 export const readinessTopics: { id: string; label: L; prompt: L; suggests: WorkstreamId }[] = [
   { id: "no-plan", label: { en: "We are being asked for an AI plan", zh: "我們被要求提出 AI 計劃" }, prompt: { en: "Start with a fact base before a roadmap.", zh: "先建立事實基礎，再制定路線圖。" }, suggests: "ai-readiness-maturity" },
   { id: "scattered", label: { en: "Teams use AI tools without shared rules", zh: "各團隊在沒有共同規則下使用 AI 工具" }, prompt: { en: "Agree boundaries, review duties and training.", zh: "訂立界限、審閱責任及培訓。" }, suggests: "governance-adoption" },
-  { id: "pilots", label: { en: "Pilots worked but did not scale", zh: "試點成功但未能擴展" }, prompt: { en: "Sequence reusable capability and decision gates.", zh: "按次序建立可重用能力及決策關卡。" }, suggests: "strategy-roadmap" },
+  { id: "pilots", label: { en: "Pilots worked but did not scale", zh: "試點成功但未能擴展" }, prompt: { en: "Sequence reusable capability and decision points.", zh: "按次序建立可重用能力及決策點。" }, suggests: "strategy-roadmap" },
   { id: "workflow", label: { en: "We know which workflow to fix", zh: "我們知道要改善哪個流程" }, prompt: { en: "Design tasks, approvals and exceptions for it.", zh: "為該流程設計任務、批核及例外處理。" }, suggests: "workflow-agent-design" },
 ];
 
@@ -250,7 +250,7 @@ export const heatmapColumns: L[] = [
   { en: "Workflow", zh: "流程" },
   { en: "Data", zh: "資料" },
   { en: "People", zh: "人員" },
-  { en: "Governance", zh: "管治" },
+  { en: "Oversight", zh: "把關安排" },
 ];
 
 export const workstreamById = (id: WorkstreamId) => workstreams.find((w) => w.id === id)!;

@@ -21,7 +21,7 @@ export const ui = {
   seeSector: { en: "Explore the sector", zh: "查看行業應用" },
   seeWorkstream: { en: "See the workstream", zh: "查看工作範疇" },
   seeConnections: { en: "See the connections", zh: "查看串接方式" },
-  seeControls: { en: "See the controls", zh: "查看管治措施" },
+  seeControls: { en: "See the controls", zh: "查看把關措施" },
   seeWorkflows: { en: "See the workflows", zh: "查看流程" },
   /** Followed by the capability name: "Explore Market intelligence". */
   explore: { en: "Explore", zh: "探索" },

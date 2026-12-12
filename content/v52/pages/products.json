@@ -9189,7 +9189,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "AI Review keeps outgoing replies and quotes under a human gate"
+                      "AI Review requires a person to approve replies and quotes before they go out"
                     ]
                   }
                 ]
@@ -10860,7 +10860,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Role-based approval gates; approved work can then run, with a complete record"
+                      "Role-based approvals; approved work can then run, with a complete record"
                     ]
                   },
                   {
@@ -11344,7 +11344,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "為中大型機構，包括物管、醫療與金融營運團隊，提供可對照其內部治理流程的人手審批紀錄"
+                      "為中大型機構，包括物管、醫療與金融營運團隊，提供可對照其內部審批流程的人手審批紀錄"
                     ]
                   }
                 ]
@@ -12006,7 +12006,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Leadership, IT and operations teams that need a governed place for AI agents to prepare research, drafts and reports, with named people who review that work — especially groups that will combine several FIMMICK products over time."
+                  "Leadership, IT and operations teams that need a workspace with clear approvals for AI agents to prepare research, drafts and reports, with named people who review that work — especially groups that will combine several FIMMICK products over time."
                 ]
               }
             ]
@@ -12210,7 +12210,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Replace a scatter of separate AI logins with one governed workspace for permissions, brand rules and review"
+                      "Replace a scatter of separate AI logins with one managed workspace for permissions, brand rules and review"
                     ]
                   },
                   {
@@ -13461,7 +13461,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "ICP research, competitor intelligence and market-entry positioning, prepared for your team's judgement"
+                      "ICP research, competitor insights and market-entry positioning, prepared for your team's judgement"
                     ]
                   },
                   {
@@ -13901,7 +13901,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "目標客群研究、競品情報與市場切入定位，交由您的團隊判斷"
+                      "目標客群研究、競品洞察與市場切入定位，交由您的團隊判斷"
                     ]
                   },
                   {
@@ -14043,7 +14043,7 @@
               {
                 "el": "p",
                 "c": [
-                  "如需討論團隊要把哪一個新市場、方案或上市計劃放在同一視圖中檢視，歡迎預約諮詢。"
+                  "如需討論團隊要把哪一個新市場、方案或上市計劃放在同一處檢視，歡迎預約諮詢。"
                 ]
               },
               {
@@ -14850,7 +14850,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Governance stays with you; people decide every next step."
+                      "You keep the final say. People decide every next step."
                     ]
                   },
                   {
@@ -14961,7 +14961,7 @@
               {
                 "el": "p",
                 "c": [
-                  "單一介面整合建站、AI 搜尋就緒與品牌內容核心能力（涵蓋 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar），簡化導入流程，協助精簡團隊輕量化起步。"
+                  "單一工作區整合建站、AI 搜尋就緒與品牌內容核心能力（涵蓋 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar），簡化導入流程，協助精簡團隊輕量化起步。"
                 ]
               },
               {
@@ -15247,7 +15247,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "治理權始終在您；每一步都由人員決定。"
+                      "決定權始終在您；每一步都由人員決定。"
                     ]
                   },
                   {

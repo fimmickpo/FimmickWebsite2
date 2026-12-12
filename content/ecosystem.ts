@@ -8,7 +8,7 @@ import type { EcosystemMember, MemberId } from "./types";
  * linked from the production site; KOCmax has no verified external URL.
  */
 export const memberGroups: { id: EcosystemMember["group"]; name: L; copy: L }[] = [
-  { id: "platform", name: { en: "Technology platform", zh: "技術平台" }, copy: { en: "The workflow layer behind FIMMICK’s products.", zh: "FIMMICK 產品背後的流程層。" } },
+  { id: "platform", name: { en: "Technology platform", zh: "技術平台" }, copy: { en: "The workflow foundation behind FIMMICK’s products.", zh: "FIMMICK 產品背後的流程基礎。" } },
   { id: "creators", name: { en: "Creators & advocacy", zh: "創作者與口碑" }, copy: { en: "Creator, KOC and customer-advocacy programmes.", zh: "創作者、KOC 及顧客口碑計劃。" } },
   { id: "communities", name: { en: "Communities & discovery", zh: "社群與探索" }, copy: { en: "Audience communities and discovery platforms.", zh: "受眾社群及探索平台。" } },
   { id: "culture", name: { en: "Culture & social impact", zh: "文化與社會影響" }, copy: { en: "Heritage, storytelling and purpose-led partnerships.", zh: "文化傳承、故事及以使命為本的合作。" } },
@@ -37,8 +37,8 @@ export const members: EcosystemMember[] = [
     id: "kocmax",
     name: "KOCmax",
     group: "creators",
-    role: { en: "Workflow layer for KOC and micro-creator programmes", zh: "KOC 及小型創作者計劃的流程層" },
-    relationship: { en: "Operated with Adfocate, FIMMICK’s creator-marketing business unit, as its workflow layer.", zh: "作為 Adfocate（FIMMICK 的創作者營銷業務單位）的流程層一同運作。" },
+    role: { en: "Workflow foundation for KOC and micro-creator programmes", zh: "KOC 及小型創作者計劃的流程基礎" },
+    relationship: { en: "Operated with Adfocate, FIMMICK’s creator-marketing business unit, as its workflow foundation.", zh: "作為 Adfocate（FIMMICK 的創作者營銷業務單位）的流程基礎一同運作。" },
     audience: { en: "Brands running programmes with many everyday consumers and micro-creators.", zh: "與大量普通消費者及小型創作者合作推行計劃的品牌。" },
     need: { en: "Running dozens of KOCs by hand breaks down: recruitment, briefs, submissions, reminders and reporting get lost.", zh: "人手管理數十位 KOC 很快便會失控：招募、簡報、提交、提醒及報告都容易遺漏。" },
     offers: { en: ["Structured recruitment and briefing", "Submission tracking and reminders", "Content validation against mandatories", "Programme reporting"], zh: ["有系統的招募及簡報", "提交追蹤及提醒", "按必要事項檢查內容", "計劃報告"] },
