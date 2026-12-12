@@ -41,7 +41,7 @@ export const members: EcosystemMember[] = [
     relationship: { en: "Operated with Adfocate, FIMMICK’s creator-marketing business unit, as its workflow foundation.", zh: "作為 Adfocate（FIMMICK 的創作者營銷業務單位）的流程基礎一同運作。" },
     audience: { en: "Brands running programmes with many everyday consumers and micro-creators.", zh: "與大量普通消費者及小型創作者合作推行計劃的品牌。" },
     need: { en: "Running dozens of KOCs by hand breaks down: recruitment, briefs, submissions, reminders and reporting get lost.", zh: "人手管理數十位 KOC 很快便會失控：招募、簡報、提交、提醒及報告都容易遺漏。" },
-    offers: { en: ["Structured recruitment and briefing", "Submission tracking and reminders", "Content validation against mandatories", "Programme reporting"], zh: ["有系統的招募及簡報", "提交追蹤及提醒", "按必要事項檢查內容", "計劃報告"] },
+    offers: { en: ["Organised recruitment and briefing", "Submission tracking and reminders", "Content validation against mandatories", "Programme reporting"], zh: ["有系統的招募及簡報", "提交追蹤及提醒", "按必要事項檢查內容", "計劃報告"] },
     scope: { en: "Available as part of Adfocate and FIMMICK creator programmes.", zh: "作為 Adfocate 及 FIMMICK 創作者計劃的一部分提供。" },
     activity: { en: ["Supports KOC programme operations described on the Adfocate page", "Connects to the Influencer, KOL & KOC service"], zh: ["支援 Adfocate 頁面所述的 KOC 計劃運作", "連繫「網紅、KOL 與 KOC」服務"] },
     why: { en: "It shows how FIMMICK turns a repeated operation into a workflow that can be tracked and improved.", zh: "展示 FIMMICK 如何把重複運作轉化為可追蹤、可改善的流程。" },

@@ -277,7 +277,7 @@ export const businessFunctions: BusinessFunction[] = [
       w({ en: "Weekly leadership brief", zh: "每週管理層簡報" }, { en: "Team reports, KPI dashboard exports", zh: "團隊報告、KPI 儀表板匯出" }, { en: "Short brief: what changed, why, decisions needed", zh: "簡短簡報：有何改變、原因、需作的決定" }, { en: "Chief of staff checks before circulation", zh: "由幕僚長檢查後才發出" }),
       w({ en: "Management pack drafts", zh: "管理報告草稿" }, { en: "Approved figures, prior packs, agenda", zh: "已批准數字、過往報告、議程" }, { en: "Draft sections with open questions", zh: "附待釐清問題的章節草稿" }, { en: "Executive owner approves each section", zh: "由負責的管理層逐節批准" }),
       w({ en: "Decision and action log", zh: "決策及行動紀錄" }, { en: "Meeting notes, owners", zh: "會議紀錄、負責人" }, { en: "Decision log with due dates and status", zh: "附限期及狀態的決策紀錄" }, { en: "Meeting chair confirms the record", zh: "由會議主席確認紀錄" }),
-      w({ en: "AI adoption overview", zh: "AI 應用概覽" }, { en: "Workflow records, review outcomes", zh: "流程紀錄、審閱結果" }, { en: "Summary of throughput, returns and exceptions", zh: "處理量、退回及例外情況摘要" }, { en: "Leadership decides where to extend or stop", zh: "由管理層決定擴展或停止哪些流程" }),
+      w({ en: "AI adoption overview", zh: "AI 應用概覽" }, { en: "Workflow records, review outcomes", zh: "流程紀錄、審閱結果" }, { en: "Summary of work handled, returns and exceptions", zh: "處理量、退回及例外情況摘要" }, { en: "Leadership decides where to extend or stop", zh: "由管理層決定擴展或停止哪些流程" }),
     ],
     boundaries: {
       en: ["Strategic and people decisions", "Disclosures to investors or regulators", "Anything that commits the company"],

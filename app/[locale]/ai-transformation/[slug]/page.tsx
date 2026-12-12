@@ -111,7 +111,7 @@ function Artifact({ id, locale }: { id: WorkstreamId; locale: Locale }) {
   }
   return (
     <div className="stack" style={{ ["--stack" as string]: "24px" }}>
-      <h3>{en ? "Responsibility matrix (sample)" : zh("責任矩陣（示例）", locale)}</h3>
+      <h3>{en ? "Responsibility chart (sample)" : zh("責任分工表（示例）", locale)}</h3>
       <Table locale={locale} caption={x("Illustrative sample. P = prepares, R = reviews, A = approves, I = informed.", "示例。P＝準備，R＝審閱，A＝批准，I＝知會。")} head={[x("Step", "步驟"), x("AI task", "AI 任務"), x("Content lead", "內容主管"), x("Brand manager", "品牌經理"), x("Risk owner", "風險負責人")]} rows={[
         [x("Draft content", "草擬內容"), x("P", "P"), x("R", "R"), x("I", "I"), x("—", "—")],
         [x("Approve for use", "批准使用"), x("—", "—"), x("R", "R"), x("A", "A"), x("I", "I")],

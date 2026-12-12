@@ -190,14 +190,14 @@ export const workstreams: Workstream[] = [
       { title: { en: "Enablement", zh: "能力建立" }, copy: { en: "Practical training for leaders, operators and reviewers on their real work.", zh: "以實際工作為本，為管理層、操作人員及審閱人提供培訓。" } },
     ],
     stages: [
-      { title: { en: "Define", zh: "界定" }, copy: { en: "Set boundaries, risk tiers, review thresholds and owners.", zh: "訂立界限、風險級別、審閱門檻及負責人。" }, details: { en: ["How your policies fit together", "Risk tiers", "Responsibility matrix"], zh: ["各項政策如何配合", "風險級別", "責任矩陣"] } },
+      { title: { en: "Define", zh: "界定" }, copy: { en: "Set boundaries, risk tiers, review thresholds and owners.", zh: "訂立界限、風險級別、審閱門檻及負責人。" }, details: { en: ["How your policies fit together", "Risk tiers", "Responsibility chart"], zh: ["各項政策如何配合", "風險級別", "責任分工表"] } },
       { title: { en: "Embed", zh: "嵌入" }, copy: { en: "Put approvals, records and exception routes into the workflow.", zh: "把批核、記錄及例外路線嵌入流程。" }, details: { en: ["Approval controls", "Review checklist", "Incident route"], zh: ["批核控制", "審閱清單", "事故處理路線"] } },
       { title: { en: "Enable", zh: "培訓" }, copy: { en: "Train each role through realistic scenarios.", zh: "以真實情境培訓每個角色。" }, details: { en: ["Role-based sessions", "Reviewer calibration", "Practice cases"], zh: ["按角色培訓", "審閱人標準校準", "練習個案"] } },
       { title: { en: "Measure adoption", zh: "衡量推行" }, copy: { en: "Track use, corrections and exceptions to improve rules and training.", zh: "追蹤使用情況、修改及例外，以改善規則及培訓。" }, details: { en: ["Adoption plan", "Review cadence", "Policy updates"], zh: ["推行計劃", "檢討周期", "政策更新"] } },
     ],
     artifactLabel: { en: "Control and adoption pack (sample)", zh: "管控與推行文件（示例）" },
     deliverables: [
-      { title: { en: "Responsibility matrix", zh: "責任矩陣" }, copy: { en: "Who prepares, reviews, approves and is informed for each workflow step.", zh: "每個流程步驟由誰準備、審閱、批准及知會。" } },
+      { title: { en: "Responsibility chart", zh: "責任分工表" }, copy: { en: "Who prepares, reviews, approves and is informed for each workflow step.", zh: "每個流程步驟由誰準備、審閱、批准及知會。" } },
       { title: { en: "Review checklist", zh: "審閱清單" }, copy: { en: "What reviewers check before approving an output.", zh: "審閱人批准輸出前需要檢查的項目。" } },
       { title: { en: "Escalation route", zh: "上報路線" }, copy: { en: "How exceptions and incidents move to the right person.", zh: "例外及事故如何轉交合適人員。" } },
       { title: { en: "Adoption plan", zh: "推行計劃" }, copy: { en: "Training, support and the measures used to see whether the change is working.", zh: "培訓、支援，以及用來判斷轉變是否奏效的指標。" } },
