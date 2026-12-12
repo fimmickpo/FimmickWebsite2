@@ -20,7 +20,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "When a buyer asks an AI assistant to suggest a supplier in this exporter's category, the answer depends on what the AI can read and understand on the web. The exporter's website had technical gaps, and its product information was hard for AI search to interpret. The concern was that competitors, rather than its own products, would be put forward."
+              "text": "When a buyer asks an AI assistant to suggest a supplier in this exporter's category, the answer depends on what the AI can read and understand on the web. The exporter's website had technical gaps, and its product information was hard for AI search to interpret. The exporter was concerned that AI search might recommend competitors instead of its own products."
             }
           ]
         },
@@ -38,7 +38,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Issues found in the baseline scan were fixed and re-checked. The site is now better prepared to be found and recommended by AI search. The scan checks readiness, meaning how well AI search can read and understand the site. It does not count AI mentions, rankings or leads, and it does not guarantee citation."
+              "text": "Issues found in the baseline scan were fixed and re-checked. The site is now better prepared to be found and recommended by AI search. The readiness scan checks how well AI search can read and understand the site. It does not count AI mentions, rankings or leads, and it does not guarantee citation."
             }
           ]
         },
@@ -84,7 +84,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "當買家向 AI 助理查詢這家出口商所屬類別的供應商時，答案取決於 AI 能在網上讀取和理解的資料。該出口商的網站存在技術缺口，產品資料亦難以被 AI 搜尋解讀，令人擔心被推薦的會是競爭對手，而非其本身的產品。"
+              "text": "當買家向 AI 助理查詢這家出口商所屬類別的供應商時，答案取決於 AI 能在網上讀取和理解的資料。該出口商的網站存在技術缺口，AI 搜尋亦難以解讀其產品資料。出口商擔心 AI 搜尋會推薦競爭對手，而非自家產品。"
             }
           ]
         },
@@ -102,7 +102,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "基線掃描發現的問題已逐一修正並再次核實，網站現已更有準備，能被 AI 搜尋找到並推薦。掃描檢視的是就緒程度，即 AI 搜尋讀取和理解網站的能力；它並不計算 AI 提及次數、排名或潛在客戶，亦不保證被引用。"
+              "text": "基線掃描發現的問題已逐一修正並再次核實，網站現已更有準備，能被 AI 搜尋找到並推薦。就緒程度掃描會檢視 AI 搜尋能在多大程度上讀取和理解網站內容。掃描並不計算 AI 提及次數、排名或潛在客戶，亦不保證被引用。"
             }
           ]
         },
