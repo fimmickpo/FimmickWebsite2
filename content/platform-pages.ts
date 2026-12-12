@@ -79,7 +79,7 @@ export const capabilities: Capability[] = [
     title: { en: "Every metric should lead to a decision.", zh: "每個指標都應指向一個決定。" },
     titleAccent: { en: "lead to a decision.", zh: "指向一個決定" },
     intro: {
-      en: "Connect campaign, CRM, commerce and operational exports so teams receive explanations, anomalies and next questions — not another reporting backlog.",
+      en: "Connect campaign, CRM, commerce and operational exports so teams receive explanations, unusual results and next questions — not another pile of reports waiting.",
       zh: "連繫宣傳、CRM、電商及營運資料，讓團隊得到解釋、異常提示及下一步要問的問題，而不是又一批積壓的報告工作。",
     },
     principle: {
@@ -89,11 +89,11 @@ export const capabilities: Capability[] = [
     steps: [
       tc("Connect", "連接", "Bring approved performance and commercial exports into one analysis workspace.", "把已批准的成效及商業資料匯入同一個分析工作區。"),
       tc("Reconcile", "核對", "Apply the agreed definitions, time windows and market context.", "套用議定的定義、時段及市場背景。"),
-      tc("Explain", "解釋", "Flag anomalies and describe the likely drivers, with the evidence.", "標示異常並說明可能成因，附上證據。"),
+      tc("Explain", "解釋", "Flag unusual results and describe the likely drivers, with the evidence.", "標示異常並說明可能成因，附上證據。"),
       tc("Recommend", "建議", "Prepare next questions and actions for an owner to accept or reject.", "準備下一步問題及行動，由負責人接受或拒絕。"),
     ],
     changes: {
-      en: ["Faster weekly and monthly reporting", "Consistent KPI definitions across teams", "Anomalies explained, not just charted", "More analyst time for judgement"],
+      en: ["Faster weekly and monthly reporting", "Consistent KPI definitions across teams", "Unusual results explained, not just charted", "More analyst time for judgement"],
       zh: ["更快完成每週及每月報告", "各團隊採用一致的 KPI 定義", "解釋異常，而不只是繪圖", "分析員有更多時間作判斷"],
     },
     boundaries: {
@@ -256,8 +256,8 @@ export const workflowTemplates: WorkflowTemplate[] = [
   { id: "audience-segments", name: { en: "Audience & CRM segments", zh: "受眾及 CRM 分組" }, purpose: { en: "Turn customer records into useful, consented segments.", zh: "把顧客紀錄轉化為有用、已獲同意的分組。" }, inputs: { en: "CRM file export, consent markers, customer stage", zh: "CRM 匯出檔、同意標記、顧客階段" }, output: { en: "Segment list with rules shown", zh: "列明規則的分組清單" }, review: { en: "CRM owner", zh: "CRM 負責人" }, service: "crm-sales" },
   { id: "content-pack", name: { en: "Content set", zh: "內容組合" }, purpose: { en: "Prepare on-brand drafts from an approved brief.", zh: "根據已批准簡報準備符合品牌的草稿。" }, inputs: { en: "Brief, brand rules, facts list, channel formats", zh: "簡報、品牌規範、資料清單、渠道格式" }, output: { en: "Review-ready drafts in each language", zh: "各語言可供審閱的草稿" }, review: { en: "Brand reviewer", zh: "品牌審閱人" }, solution: "content-production", product: "creativemax" },
   { id: "community-queue", name: { en: "Social & community reply list", zh: "社交及社群回覆清單" }, purpose: { en: "Keep community replies timely and consistent.", zh: "讓社群回覆及時而一致。" }, inputs: { en: "Comments and messages, reply policy, answer library", zh: "留言及訊息、回覆政策、答案庫" }, output: { en: "Classified list with draft replies", zh: "附草擬回覆的分類清單" }, review: { en: "Community manager", zh: "社群經理" }, service: "koc-community" },
-  { id: "media-check", name: { en: "Paid media check", zh: "付費媒體檢查" }, purpose: { en: "Spot anomalies and propose controlled changes.", zh: "發現異常並提出受控的修改建議。" }, inputs: { en: "Campaign export files, budget limits", zh: "宣傳匯出檔、預算限制" }, output: { en: "Change proposals with evidence", zh: "附證據的修改建議" }, review: { en: "Media lead", zh: "媒體主管" }, service: "digitalmarketing" },
-  { id: "reporting-brief", name: { en: "Reporting brief", zh: "報告簡報" }, purpose: { en: "Turn scattered channel data into decisions.", zh: "把分散的渠道資料轉化為決策重點。" }, inputs: { en: "Analytics, media, CRM and KPI export files", zh: "分析、媒體、CRM 及 KPI 匯出檔" }, output: { en: "Decision brief with anomalies explained", zh: "解釋異常的決策簡報" }, review: { en: "Analyst", zh: "分析員" }, service: "business-intelligence" },
+  { id: "media-check", name: { en: "Paid media check", zh: "付費媒體檢查" }, purpose: { en: "Spot unusual results and propose controlled changes.", zh: "發現異常並提出受控的修改建議。" }, inputs: { en: "Campaign export files, budget limits", zh: "宣傳匯出檔、預算限制" }, output: { en: "Change proposals with evidence", zh: "附證據的修改建議" }, review: { en: "Media lead", zh: "媒體主管" }, service: "digitalmarketing" },
+  { id: "reporting-brief", name: { en: "Reporting brief", zh: "報告簡報" }, purpose: { en: "Turn scattered channel data into decisions.", zh: "把分散的渠道資料轉化為決策重點。" }, inputs: { en: "Analytics, media, CRM and KPI export files", zh: "分析、媒體、CRM 及 KPI 匯出檔" }, output: { en: "Decision brief with unusual results explained", zh: "解釋異常的決策簡報" }, review: { en: "Analyst", zh: "分析員" }, service: "business-intelligence" },
   { id: "sales-follow-up", name: { en: "Sales follow-up", zh: "銷售跟進" }, purpose: { en: "Move qualified enquiries into timely conversations.", zh: "把合資格查詢及時轉化為對話。" }, inputs: { en: "Enquiry, CRM record, answer library", zh: "查詢、CRM 紀錄、答案庫" }, output: { en: "Prioritised list with draft replies", zh: "附草擬回覆的優先清單" }, review: { en: "Sales owner", zh: "銷售負責人" }, solution: "customer-engagement", product: "whatsapp-aigc" },
   { id: "service-reply", name: { en: "Customer service reply", zh: "客戶服務回覆" }, purpose: { en: "Resolve routine needs and hand the rest to a person.", zh: "處理常見需要，其餘轉交專人。" }, inputs: { en: "Conversation, service rules, knowledge base", zh: "對話、服務規則、知識庫" }, output: { en: "Draft reply or case handed to a person", zh: "回覆草稿或已轉交個案" }, review: { en: "Service agent", zh: "客戶服務職員" }, solution: "customer-engagement", product: "customer-ops" },
   { id: "listing-update", name: { en: "Website & listing update", zh: "網站及資料頁更新" }, purpose: { en: "Prepare checked page and listing changes.", zh: "準備已檢查的頁面及資料頁修改。" }, inputs: { en: "Change request, product or listing record, content rules", zh: "修改要求、產品或物業資料、內容規則" }, output: { en: "Prepared update with a check report", zh: "附檢查報告的已準備更新" }, review: { en: "Web owner", zh: "網站負責人" }, solution: "website-operations", product: "website-cms" },

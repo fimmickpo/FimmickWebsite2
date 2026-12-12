@@ -168,7 +168,7 @@ export const workstreams: Workstream[] = [
     },
     questionAccent: { en: "judgement, risk and accountability visible?", zh: "判斷、風險及問責保持清晰可見" },
     answer: {
-      en: "FIMMICK builds oversight into the workflow rather than into a document beside it. Teams can see what each AI task may access, prepare and escalate, and leaders can see the evidence they need to adjust policy.",
+      en: "FIMMICK builds oversight into the workflow rather than into a document beside it. Teams can see what each AI task may access, prepare and hand to a person, and leaders can see the evidence they need to adjust policy.",
       zh: "FIMMICK 把審批把關融入流程本身，而不是另寫一份文件擺在一旁。團隊可以看到每項 AI 任務可存取、準備及上報的內容；管理層亦可掌握調整政策所需的證據。",
     },
     buyerFit: {
