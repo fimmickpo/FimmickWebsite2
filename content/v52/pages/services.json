@@ -2664,7 +2664,7 @@
       "title": "Workflow automation via AI Ops: map the exceptions as well as the steps",
       "intro": [
         "Before you set up a workflow in **AI Ops**, agree how to handle exceptions, who can sign off and what AI may prepare for review.",
-        "Real operations need the **exceptions** mapped with the steps: who raises an exception, who may approve, and what stops the run. At FIMMICK that product is **AI Ops**. AI prepares; authorised people sign off. **AI prepares the work, your people decide.**",
+        "Real operations need the **exceptions** mapped with the steps: who passes an exception to the right person, who may approve, and what stops the run. At FIMMICK that product is **AI Ops**. AI prepares; authorised people sign off. **AI prepares the work, your people decide.**",
         "[AI Ops](/en/products/ai-ops)"
       ],
       "sections": [

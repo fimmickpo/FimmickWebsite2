@@ -79,7 +79,7 @@ export const capabilities: Capability[] = [
     title: { en: "Every metric should lead to a decision.", zh: "每個指標都應指向一個決定。" },
     titleAccent: { en: "lead to a decision.", zh: "指向一個決定" },
     intro: {
-      en: "Connect campaign, CRM, commerce and operational exports so teams receive explanations, unusual results and next questions — not another pile of reports waiting.",
+      en: "Connect campaign, CRM, commerce and operational exports so teams receive explanations, unusual results and next questions — not another backlog of reports.",
       zh: "連繫宣傳、CRM、電商及營運資料，讓團隊得到解釋、異常提示及下一步要問的問題，而不是又一批積壓的報告工作。",
     },
     principle: {

@@ -186,7 +186,7 @@ export const workstreams: Workstream[] = [
     lenses: [
       { title: { en: "Purpose & boundaries", zh: "目的與界限" }, copy: { en: "Every rule tied to a purpose, a risk level and an accountable owner.", zh: "每條規則都對應一個目的、風險級別及問責負責人。" } },
       { title: { en: "Review responsibilities", zh: "審閱責任" }, copy: { en: "Who reviews which outputs, against which checklist, and how often.", zh: "誰按哪份清單、以甚麼頻率審閱哪些輸出。" } },
-      { title: { en: "Exceptions & incidents", zh: "上報機制" }, copy: { en: "What happens with exceptions, complaints and incidents.", zh: "例外、投訴及事故如何處理。" } },
+      { title: { en: "Passing issues to the right person", zh: "上報機制" }, copy: { en: "What happens with exceptions, complaints and incidents.", zh: "例外、投訴及事故如何處理。" } },
       { title: { en: "Enablement", zh: "能力建立" }, copy: { en: "Practical training for leaders, operators and reviewers on their real work.", zh: "以實際工作為本，為管理層、操作人員及審閱人提供培訓。" } },
     ],
     stages: [
