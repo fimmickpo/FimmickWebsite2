@@ -39,7 +39,7 @@ export const PRODUCT_PAGE_COPY = {
   problem: { en: "The problem", zh: "問題所在" },
   how: { en: "How it works", zh: "運作方式" },
   faq: { en: "Questions", zh: "常見問題" },
-  proof: { en: "In client work", zh: "客戶實例" },
+  proof: { en: "Client examples", zh: "客戶實例" },
   finalTitle: { en: "Talk it through on a 20-minute call.", zh: "與我們詳細商討。" },
   cta: { en: "Book a 20-minute consultation", zh: "預約 20 分鐘諮詢" },
   back: { en: "All products", zh: "所有產品" },
@@ -54,11 +54,11 @@ export const PRODUCT_PAGE_COPY = {
         zh: "內容計劃散落在試算表和聊天記錄中，草稿容易遺失，帖文往往上線後才有人檢查。",
       },
       lead: {
-        en: "A content workspace for planning and reviewing your posts: calendar views, draft editing with a pre-post check, an Instagram grid preview and a guided flow for making a complete post.",
-        zh: "用於規劃及檢視帖文的內容工作空間：日曆檢視、附發文前檢查的草稿編輯、IG 格狀預覽，以及製作完整貼文的引導流程。",
+        en: "A content workspace for planning and reviewing your posts: calendar views, draft editing with a check before you publish, an Instagram grid preview and a guided flow for making a complete post.",
+        zh: "用於規劃及檢視帖文的內容工作空間：日曆檢視、可先檢查再發文的草稿編輯、IG 格狀預覽，以及製作完整貼文的引導流程。",
       },
       pains: {
-        heading: { en: "Why content calendars fall apart", zh: "為何內容日曆總是失控" },
+        heading: { en: "Why content calendars fall apart", zh: "為何內容日曆總是難以維持" },
         items: [
           { title: { en: "The monthly plan is scattered", zh: "每月的帖文計劃散落各處" }, text: { en: "Ideas in chat, dates in a spreadsheet, drafts in documents. Nobody sees the whole month at once.", zh: "靈感在聊天記錄，日期在試算表，草稿在文件。沒有人能一眼看清整個月。" } },
           { title: { en: "Posts go out unchecked", zh: "帖文未經檢查便發出" }, text: { en: "Under deadline pressure, a post is published before anyone looks at it again.", zh: "趕期限時，帖文往往未經再次檢查便已發出。" } },

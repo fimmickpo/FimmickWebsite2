@@ -1231,7 +1231,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "讓 AI 搜尋引擎更容易讀懂及評估您的網站，並由 AI agents 每週持續監察及優化。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                              "讓 AI 搜尋引擎更容易讀懂及評估您的網站，並由 AI 助理每週持續監察及優化。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
                             ]
                           }
                         ]
@@ -1275,7 +1275,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "專為 AI 時代而設的品牌官網與電商店面，內置 GEO / SEO 結構、全天候對話式導購及 AI 持續托管優化。"
+                              "專為 AI 時代而設的品牌官網與電商店面，內置 GEO / SEO 結構、全天候對話式導購及由 AI 持續管理及優化。"
                             ]
                           }
                         ]
@@ -1853,7 +1853,7 @@
                 "faq": [
                   {
                     "q": "要由哪一項開始？是否必須用整個 Platform？",
-                    "a": "先處理現在最影響您贏得客戶的那一項工作。諮詢先收窄範圍；您不必一次採用所有產品。中小企團隊可以 AI SME Solution 開始。中大型機構可由單項產品開始。您可單獨選用 FIMMICK AI Platform，亦可獨立使用其他產品。若您正在進入新市場或出海，亦可平行加購 AI GTM OS。"
+                    "a": "先處理現在最影響您贏得客戶的那一項工作。諮詢先收窄範圍；您不必一次採用所有產品。中小企團隊可先由 AI SME Solution 開始。中大型機構可由單項產品開始。您可單獨選用 FIMMICK AI Platform，亦可獨立使用其他產品。若您正在進入新市場或出海，亦可同時加購 AI GTM OS。"
                   },
                   {
                     "q": "AI Content Studio 與 AI Creator Studio 有何分別？",
@@ -2959,7 +2959,7 @@
                     "el": "p",
                     "cls": "lede",
                     "c": [
-                      "We combine AI transformation, digital marketing, marketing automation, CRM and sales, and search to help your team work with fewer manual steps. Every engagement starts with one problem, sets where people review, and is agreed in scope before we begin."
+                      "We combine AI transformation, digital marketing, marketing automation, CRM and sales, and search to help your team work with fewer manual steps. Every engagement starts with one problem, defines where your team reviews the work, and agrees the scope before we begin."
                     ]
                   },
                   {
@@ -3118,7 +3118,7 @@
                             "cls": "svc-desc",
                             "lang": "en",
                             "c": [
-                              "Search and content improvements plus defined AI-answer visibility checks."
+                              "Search and content improvements, plus clear checks on how visible you are in AI answers."
                             ]
                           },
                           {
@@ -4554,7 +4554,7 @@
                       {
                         "el": "span",
                         "c": [
-                          "以有實據支持的社交聆聽洞察，支援決策"
+                          "以有實據的社交聆聽洞察支援決策"
                         ]
                       }
                     ]
@@ -4581,7 +4581,7 @@
                       "方案"
                     ]
                   },
-                  "開始，亦可先選擇切合業務需要的服務，再了解配合該項工作的產品。"
+                  "開始時，亦可先選擇切合業務需要的服務，再了解配合該項工作的產品。"
                 ]
               }
             ]
@@ -5460,7 +5460,7 @@
                                   "How property teams use FIMMICK."
                                 ]
                               },
-                              " At a Hong Kong property agency in early rollout, agents check every poster and social image before use. A Hong Kong property-management team sorts resident requests sooner in one enquiry workflow."
+                              " At a Hong Kong property agency during the early stages of use, agents check every poster and social image before use. A Hong Kong property-management team sorts resident requests sooner in one enquiry workflow."
                             ]
                           },
                           {
@@ -5617,7 +5617,7 @@
                                   "A hotel operator in Japan."
                                 ]
                               },
-                              " Guest feedback is classified, and recovery replies reach guests sooner, going out only after a manager reviews them."
+                              " Guest feedback is classified, and replies that make amends reach guests sooner, going out only after a manager reviews them."
                             ]
                           },
                           {
@@ -6023,7 +6023,7 @@
                                   "地產團隊如何運用 FIMMICK。"
                                 ]
                               },
-                              " 一家處於推行初期的香港地產代理，代理在使用前檢查每張海報及社交媒體圖片。一個香港物業管理團隊以單一查詢處理流程，更早完成住戶要求的分類處理。"
+                              " 一家處於推行初期的香港地產代理，要求代理在使用前逐一檢查每張海報及社交媒體圖片；另一個香港物業管理團隊則把住戶查詢集中處理，更早完成分流。"
                             ]
                           },
                           {
@@ -6180,7 +6180,7 @@
                                   "一家日本酒店營運商。"
                                 ]
                               },
-                              " 賓客意見經分類處理，補救回覆能更早送達賓客，並須經經理批准方會發出。"
+                              " 賓客意見會先分類，讓補救回覆能更早送達賓客；每則回覆發出前均須經經理批准。"
                             ]
                           },
                           {
@@ -6280,7 +6280,7 @@
                                   "一家香港教育機構。"
                                 ]
                               },
-                              " 查詢處理流程以已確認的資料起草回覆，敏感個案交由職員處理，職員撰寫回覆所需的時間因而減少。"
+                              " 回覆會根據已確認的資料起草；敏感個案交由職員處理，減少他們撰寫回覆的時間。"
                             ]
                           },
                           {
@@ -6992,7 +6992,7 @@
                           {
                             "el": "li",
                             "c": [
-                              "You are not sure what is a finished product and what would be set up for you."
+                              "You are not sure what counts as a finished product, or what will be set up for you."
                             ]
                           }
                         ]
@@ -7339,7 +7339,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "How public information explains participation should be confirmed by staff before more process is built."
+                          "Staff should confirm how public information explains participation before more process is added."
                         ]
                       },
                       {
@@ -7771,7 +7771,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "Planning, drafts and review should sit on the same job."
+                          "Planning, drafts and review should happen within the same piece of work."
                         ]
                       },
                       {
@@ -7942,7 +7942,7 @@
               {
                 "el": "p",
                 "c": [
-                  "不同行業與團隊面對的急切工作並不相同。FIMMICK 先幫您看清處境中的決定與風險，再指出可能相關的起點；AI 負責準備，決定權在您的團隊。開展前，我們會與您確認工作、所需資料及審閱步驟。"
+                  "不同行業與團隊面對的迫切工作並不相同。FIMMICK 先幫您看清當中的決定與風險，再指出可能相關的起點；AI 負責準備，決定權在您的團隊。開展前，我們會與您確認工作、所需資料及審閱步驟。"
                 ]
               }
             ]
@@ -7977,7 +7977,7 @@
                           {
                             "el": "li",
                             "c": [
-                              "未弄清最急要處理的工作，便已開始比較產品。"
+                              "未弄清最急需處理的工作，便已開始比較產品。"
                             ]
                           },
                           {
@@ -8303,7 +8303,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "中小企宜先決定要開始的那一項工作。"
+                          "中小企宜先決定從哪一項工作開始。"
                         ]
                       },
                       {
@@ -8768,7 +8768,7 @@
                       {
                         "el": "p",
                         "c": [
-                          "規劃、草稿與審閱應連在同一條工作上。"
+                          "規劃、草稿與審閱應串連在同一項工作之中。"
                         ]
                       },
                       {
@@ -10291,7 +10291,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "FIMMICK CRM 是獨立營運的姊妹品牌，與 AI CRM 屬兩個不同的選擇。"
+                      "FIMMICK CRM 是獨立營運的姊妹品牌；AI CRM 則是另一項獨立產品。"
                     ]
                   }
                 ]
@@ -10796,7 +10796,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "與我們合作，將 FIMMICK 產品帶給您的客戶，合作方式可以詳談。"
+                      "與我們合作，將 FIMMICK 產品帶給您的客戶；我們會向您講解合作如何運作。"
                     ]
                   }
                 ]
@@ -11577,7 +11577,7 @@
               {
                 "el": "p",
                 "c": [
-                  "A readiness overview, prioritised roadmap and proposed workflow and oversight directions. Programme participants, review points and boundaries are scoped with you; a roadmap is not a commitment that every initiative can be implemented."
+                  "A readiness overview, prioritised roadmap and proposed workflow and oversight directions. Programme participants, review points and boundaries are agreed with you; a roadmap is not a commitment that every initiative can be implemented."
                 ]
               },
               {
@@ -11734,7 +11734,7 @@
               {
                 "el": "p",
                 "c": [
-                  "準備度概覽、優先路線圖，以及流程與把關方向建議。參與人員、檢視節點及界線須與您商定；路線圖不代表承諾每項建議均可落實。"
+                  "準備度概覽、優先路線圖，以及流程與把關方向建議。參與人員、檢視點及界線須與您商定；路線圖不代表承諾每項建議均可落實。"
                 ]
               },
               {

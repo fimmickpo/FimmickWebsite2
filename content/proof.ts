@@ -30,7 +30,7 @@ export const NEW_PROOF_COPY_FOR_APPROVAL = {
   eyebrow: { en: "Results", "zh-hant": "成果" },
   title: { en: "What clients have seen.", "zh-hant": "客戶見到的成果。" },
   outcomesNote: { en: "We name clients only with permission. Each figure includes its measurement date and method.", "zh-hant": "我們只會在客戶同意後公開其名稱。每項數據都附有量度日期和方法。" },
-  measured: { en: "Measured", "zh-hant": "量度時間" },
+  measured: { en: "Measured on", "zh-hant": "量度時間" },
   source: { en: "Source", "zh-hant": "來源" },
   logosLabel: { en: "Clients", "zh-hant": "客戶" },
 } satisfies Record<string, ProofText>;

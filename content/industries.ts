@@ -24,7 +24,7 @@ export const industries: Industry[] = [
       en: "Hundreds of products change every season. Product pages, campaign content and store communications fall out of sync. During launch week, fixing copy eats into the time your team has to sell.",
       zh: "每季有數以百計的產品更新。產品頁、宣傳內容及門市通訊的資料更新不同步。新品推出那一週，您的團隊忙於修改文案，能專注銷售的時間也少了。",
     },
-    sources: { en: ["Product master data", "Campaign calendar", "Brand facts and claims", "Store event details"], zh: ["產品主資料", "宣傳日程", "品牌資料及宣稱", "門市活動資料"] },
+    sources: { en: ["Product records", "Campaign calendar", "Brand facts and claims", "Store event details"], zh: ["產品紀錄", "宣傳日程", "品牌資料及宣稱", "門市活動資料"] },
     journey: [
       { step: { en: "Product record updated", zh: "更新產品紀錄" }, product: "website-cms", copy: { en: "Fields checked; gaps flagged.", zh: "檢查欄位並標示缺漏。" } },
       { step: { en: "Launch content drafted", zh: "草擬新品內容" }, product: "creativemax", copy: { en: "Copy and visuals from the same facts.", zh: "文案及視覺均根據同一套資料。" } },
@@ -184,7 +184,7 @@ export const industries: Industry[] = [
     ],
     reviewPoints: { en: ["Clinical content reviewed by qualified staff", "Sensitive categories never auto-drafted"], zh: ["臨床內容由合資格員工審閱", "敏感類別一律不自動草擬"] },
     output: { en: "Faster administrative responses and clearly assigned clinical enquiries.", zh: "更快的行政回覆，以及分派清晰的臨床查詢。" },
-    transformationNeed: { en: "Privacy rules, and when work must go to a person, agreed before any workflow runs.", zh: "在任何流程運作前，先議定私隱及上報規則。" },
+    transformationNeed: { en: "Privacy rules, and when work must go to a person, agreed before any workflow runs.", zh: "在任何流程運作前，先議定私隱規則，以及哪些工作必須交由專人處理。" },
     startingScope: { en: "Administrative enquiries for one clinic or service line.", zh: "一間診所或一條服務線的行政查詢。" },
     products: ["customer-ops", "creativemax"],
     services: ["customer-experience", "seo-aeo", "data-hub"],

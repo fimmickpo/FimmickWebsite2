@@ -10,14 +10,14 @@ export const ABOUT_META: Record<string, { title: L; description: L }> = {
     },
   },
   "/about/how-we-work": {
-    title: { en: "How we work: approvals, a bounded start and review points", zh: "工作方式：審批、有界限的起步與檢視安排" },
+    title: { en: "How we work: approvals, a bounded start and review points", zh: "工作方式：審批、有界限的起步與檢視點" },
     description: {
       en: "How FIMMICK connects data, agents, workflows and approvals: human sign-off, three cooperation modes, one defined scope to start with and reviews before proceeding, and what a quote confirms.",
-      zh: "FIMMICK 如何整合數據、Agent、工作流與審批：人為簽批、三種合作模式、先從一個明確範圍起步，再經檢視才繼續，以及正式報價會確認的事項。",
+      zh: "FIMMICK 如何整合數據、Agent、工作流程與審批：由人簽批、三種合作模式、先從一個明確範圍起步，再經檢視才繼續，以及正式報價會確認的事項。",
     },
   },
   "/about/why-fimmick": {
-    title: { en: "Why FIMMICK", zh: "為何是 FIMMICK" },
+    title: { en: "Why FIMMICK", zh: "為何選擇 FIMMICK" },
     description: {
       en: "Five differences in how FIMMICK works with clients: start from the business problem, support from setup through day-to-day operations, Asian localisation, human approval, sustainable operations.",
       zh: "FIMMICK 與客戶合作的五項差異：從業務問題出發、從設定到日常運作的支援、亞洲本地化、由人審批及把關，以及可持續營運。",

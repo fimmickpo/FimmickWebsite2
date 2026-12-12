@@ -89,7 +89,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Rather than stopping at a one-off report, dedicated AI agents monitor your brand presence and prepare clear optimisation recommendations every week. Every change is surfaced for your team's review before implementation, giving leadership clear readiness indicators to guide the transition from legacy SEO to AI-era discovery."
+                  "Rather than stopping at a one-off report, dedicated AI agents monitor your brand presence and prepare clear optimisation recommendations every week. Every change is brought to your team for review before anything is implemented, giving leadership clear readiness indicators to guide the transition from legacy SEO to AI-era discovery."
                 ]
               }
             ]
@@ -114,7 +114,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Teams that want to know how ready their site is for AI search, which fixes to make first, and how to keep that readiness under review: lean teams, agencies working for clients, and organisations that bring site evidence into their own review."
+                  "Teams that want to know how ready their site is for AI search, which fixes to make first, and how to keep that readiness under review: lean teams, agencies working for clients, and organisations that review website findings as part of their own process."
                 ]
               }
             ]
@@ -238,7 +238,7 @@
                           "Your team decides on fixes."
                         ]
                       },
-                      " With an authorised account, you can draft a GEO / AI SEO implementation set for your web team. It can include llms.txt, suggested changes to robots.txt and FAQ JSON-LD for your FAQ content. A person reviews the draft and applies it through your own site process."
+                      " With an authorised account, you can draft a GEO / AI SEO implementation set for your web team. It can include an AI-readable summary file (llms.txt), suggested changes to robots.txt (the file that tells search engines which pages they may crawl), and structured FAQ data (FAQ JSON-LD) for your FAQ content. A person reviews the draft and applies it through your own site process."
                     ]
                   },
                   {
@@ -639,7 +639,7 @@
               {
                 "el": "p",
                 "c": [
-                  "希望了解網站對 AI 搜尋的就緒程度、應優先處理哪些修正，並持續檢視就緒情況的團隊：精簡團隊、為客戶服務的代理商，以及會把網站證據納入內部審閱的機構。"
+                  "希望了解網站對 AI 搜尋的就緒程度、應優先處理哪些修正，並持續檢視就緒情況的團隊：精簡團隊、為客戶服務的代理商，以及會把網站檢查結果納入內部審閱的機構。"
                 ]
               }
             ]
@@ -763,7 +763,7 @@
                           "由團隊決定修正。"
                         ]
                       },
-                      "如帳戶已獲授權，您可為網站團隊草擬一套 GEO / AI SEO 實施文件，當中可包括 llms.txt、robots.txt 修補檔，以及用於常見問題的 FAQ JSON-LD。草稿由人員審閱，再按您的網站流程套用。"
+                      "如帳戶已獲授權，您可為網站團隊草擬一套 GEO / AI SEO 實施文件，當中可包括供 AI 讀取的網站摘要檔（llms.txt）、對 robots.txt（告知搜尋引擎可爬取哪些頁面的檔案）的修補建議，以及用於常見問題的結構化資料（FAQ JSON-LD）。草稿由人員審閱，再按您的網站流程套用。"
                     ]
                   },
                   {
@@ -819,7 +819,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "為網站團隊擬備內容組織方式、網頁標記及其他技術修改建議，協助 AI 搜尋讀懂您的網站"
+                      "為網站團隊擬備可審閱的修改草稿，協助 AI 搜尋讀懂您的內容，涵蓋答案的組織方式與背後的標籤。"
                     ]
                   },
                   {
@@ -2087,13 +2087,13 @@
               {
                 "el": "p",
                 "c": [
-                  "當代企業網站必須同時滿足兩類對象：正在評估合作價值的真實客戶，以及負責查找與整理資訊的 AI 搜尋系統。AI Website / AI eCommerce Site 為您度身建構內置 GEO 與 SEO 結構的品牌網站或電商店面，縮短建站與改版週期，同時降低長期技術維護負擔。"
+                  "準客戶想知道為何可以信任您，AI 助手則需要明白您提供甚麼。AI Website / AI eCommerce Site 圍繞這兩項需要，為您建構品牌網站或網上商店，並由一開始已內置 GEO 與 SEO 結構，縮短建站與改版週期，同時降低長期技術維護負擔。"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "上線後，網站結合對話式 AI 導購與查詢承接、商品頁生成與即時線上付款功能，並由 AI Agent 協助準備日常內容更新及轉化優化建議，交由您的團隊拍板發佈，讓官網成為承接搜尋流量與業務增長的核心載體。"
+                  "上線後，對話式 AI 導購支援全天候查詢、商品探索及即時線上付款，並由 AI 協助準備持續的內容更新及轉化優化建議，交由您的團隊審批。它為 GEO 及市場推廣工作提供自然的商業承接點。"
                 ]
               }
             ]
@@ -2118,7 +2118,7 @@
               {
                 "el": "p",
                 "c": [
-                  "需要按自身業務建立公開網站或店面的企業，包括在 GEO / AI SEO 或 AI GTM OS 工作之後，需要落地頁面的團隊。"
+                  "需要按自身業務建立公開網站或店面的企業，以及會到訪這些網站的人；包括在 GEO / AI SEO 或 AI GTM OS 工作之後，需要一個網站作為承接點的團隊。"
                 ]
               }
             ]
@@ -2264,7 +2264,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "按需要建立電商店面，包括產品頁草稿、個人化推薦，以及按您業務設計的付款路徑"
+                      "按需要建立電商店面，包括產品頁草稿、個人化推薦，以及按您業務設計的付款流程"
                     ]
                   },
                   {
@@ -2307,7 +2307,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "同一公開網站既服務人類訪客，亦提升 AI 搜尋就緒程度"
+                      "同一公開網站既服務人類訪客，亦更適合 AI 搜尋"
                     ]
                   },
                   {
@@ -2941,7 +2941,7 @@
               {
                 "el": "p",
                 "c": [
-                  "High-frequency marketing across channels often traps creative teams in repetitive resizing, retouching, and routine copy adaptation. AI Content Studio encodes your brand guidelines into a unified creative workspace that generates campaign copy, canvas-based image retouching, scene variations, and short-form visual drafts adapted for Instagram, Facebook, Threads, Xiaohongshu, and LinkedIn."
+                  "High-frequency marketing across channels often traps creative teams in repetitive resizing, retouching, and routine copy adaptation. AI Content Studio builds your brand guidelines into a unified creative workspace that generates campaign copy, canvas-based image retouching, scene variations, and short-form visual drafts adapted for Instagram, Facebook, Threads, Xiaohongshu, and LinkedIn."
                 ]
               },
               {
@@ -4461,7 +4461,7 @@
               {
                 "el": "p",
                 "c": [
-                  "A visual multi-channel publishing calendar with built-in AI compliance checks, cross-team approvals, and guided self-operation for lean brands. Facebook and Instagram publish only when you authorise each post; Xiaohongshu stays manual."
+                  "A visual multi-channel publishing calendar with built-in AI compliance checks, cross-team approvals, and guided self-service for lean brands. Facebook and Instagram publish only when you authorise each post; Xiaohongshu stays manual."
                 ]
               },
               {
@@ -4891,7 +4891,7 @@
               {
                 "el": "p",
                 "c": [
-                  "規劃全月的發佈時間，由您把關，讓每則貼文都符合規定"
+                  "管理每則貼文，從切合品牌的構思到發佈前審批"
                 ]
               },
               {
@@ -6024,7 +6024,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Paid-media results can depend too much on manual spreadsheet work and the habits of one media buyer. AI Ad Copilot monitors Google Ads and Meta Ads continuously to detect spend anomalies, audience overlap, keyword waste, and creative fatigue, translating complex account data into clear executive summaries and optimisation proposal cards."
+                  "Paid-media results can depend too much on manual spreadsheet work and the habits of one media buyer. AI Ad Copilot monitors Google Ads and Meta Ads continuously to detect unusual spending patterns, audience overlap, keyword waste, and creative fatigue, translating complex account data into clear executive summaries and optimisation proposals."
                 ]
               },
               {
@@ -6326,7 +6326,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Google Ads proposals are applied only after a person confirms them, and only for authorised Google Ads write access."
+                      "Google Ads proposals are applied only after a person confirms them, and only in the Google Ads accounts you have authorised us to change."
                     ]
                   },
                   {
@@ -6814,7 +6814,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Google Ads 提案只在人員確認後，並且只在已獲授權的 Google Ads 寫入範圍內才套用。"
+                      "Google Ads 提案只在人員確認後，並且只在您已授權我們修改的 Google Ads 帳戶內才套用。"
                     ]
                   },
                   {
@@ -6826,7 +6826,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "內容規劃請參閱 AI Content Calendar；線索與續約請參閱 AI CRM。"
+                      "內容規劃請參閱 AI Content Calendar；潛在客戶與續約請參閱 AI CRM。"
                     ]
                   }
                 ]
@@ -8036,7 +8036,7 @@
               {
                 "el": "p",
                 "c": [
-                  "專為香港粵語語境與口語表達而設的代管社群洞察服務，每條摘要均可回溯至受監察的公開原文，助企業及早掌握風險與選題方向。"
+                  "專為香港粵語語境與口語表達而設的代管社群洞察服務，每條摘要均可追溯至我們所監察的公開原文，助企業及早掌握風險與選題方向。"
                 ]
               },
               {
@@ -8142,7 +8142,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "若工具只跟隨書面用語，本地語言與語氣中的公開討論便容易被忽略。"
+                      "若工具只依據書面用語，本地語言與語氣中的公開討論便容易被忽略。"
                     ]
                   },
                   {
@@ -8183,7 +8183,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "由 FIMMICK 代為運作平台。"
+                          "由 FIMMICK 代為營運平台。"
                         ]
                       }
                     ]
@@ -8208,7 +8208,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "每項洞察均可回溯至公開原文，供人員在使用前核對。"
+                          "每項洞察均可追溯至公開原文，供您的團隊在使用前核對。"
                         ]
                       }
                     ]
@@ -8253,7 +8253,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "追蹤及分析公開社群討論，包括香港在 Threads、Instagram 及 Facebook 等平台的討論，以及粵語語境與語氣"
+                      "追蹤及分析公開社群討論，包括香港社群在 Threads、Instagram 及 Facebook 等平台的討論，以及粵語語境與語氣"
                     ]
                   },
                   {
@@ -8271,7 +8271,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "在您的團隊選擇時，可銜接至 AI Content Studio 與 AI Content Calendar 的內容簡報"
+                      "當您的團隊決定後，可接入 AI Content Studio 與 AI Content Calendar 的內容簡報"
                     ]
                   }
                 ]
@@ -8314,7 +8314,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "以真實公開主題協助內容與產品討論，減少只憑不完整截圖作決定"
+                      "以真實的公開話題作為內容與產品討論的依據，減少只憑不完整截圖作決定"
                     ]
                   }
                 ]
@@ -8948,7 +8948,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Its built-in AI Review module drafts tailored client replies, quotation outlines, and follow-up reminders from approved context; your sales team reviews, edits, and sends every message with a complete record. Designed for fast adoption without lengthy enterprise rollouts, it enables a lean 1–2 person sales team to operate with the consistency of a full commercial desk."
+                  "Its built-in AI Review module drafts tailored client replies, quotation outlines, and follow-up reminders from approved business information; your sales team reviews, edits, and sends every message with a complete record. Designed for fast adoption without lengthy enterprise rollouts, it enables a lean 1–2 person sales team to operate with the consistency of a full commercial desk."
                 ]
               }
             ]
@@ -9065,7 +9065,7 @@
                           "AI Review suggests next steps."
                         ]
                       },
-                      " Send a message, send a quote, or review a risk, each with a summary and its source context."
+                      " Send a message, send a quote, or review a risk, each with a summary and the information it was based on."
                     ]
                   },
                   {
@@ -9091,7 +9091,7 @@
                           "A person sends it."
                         ]
                       },
-                      " An approved message becomes a handover in Approvals. Someone on your team sends it and records a reference."
+                      " An approved message moves to Approvals. A team member sends it and records a reference."
                     ]
                   }
                 ]
@@ -9512,13 +9512,13 @@
               {
                 "el": "p",
                 "c": [
-                  "當客戶查詢散落於不同手機、電郵與試算表之中，企業往往在不知不覺間流失高意向商機。AI CRM 將 Work Overview、Lead Inbox、Renewal Board 與 Task Queue 整合於單一銷售工作台，自動協助線索分類、續約提醒及跟進節奏管理，讓管理層掌握商機的最新進度。"
+                  "當客戶查詢散落於不同手機、電郵與試算表之中，企業往往在不知不覺間流失高意向商機。AI CRM 將 工作總覽、線索收件匣、續約看板與任務佇列 整合於單一銷售工作台，自動協助線索分類、續約提醒及跟進節奏管理，讓管理層掌握商機的最新進度。"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "AI CRM 內置的 AI Review 會按已核准的業務資料，起草客戶回覆、報價大綱與跟進內容。銷售人員核對並批准後，再由人員發送及留底。精簡團隊也能一致地跟進每宗查詢，省卻引入大型系統的漫長過程。"
+                  "AI CRM 內置的 AI Review 會按已核准的業務資料，起草客戶回覆、報價大綱與跟進內容。銷售人員核對並批准後，再由人員發送及留底。此設計讓精簡的 1–2 人銷售團隊能快速採用，並如完整商業團隊般一致地跟進每宗查詢，毋須經歷漫長的企業系統導入過程。"
                 ]
               }
             ]
@@ -9622,7 +9622,7 @@
                           "集中於同一工作區。"
                         ]
                       },
-                      " 總覽列出報價、待處理工作、需關注事項及每週工作量；另有可搜尋的線索收件匣、續約看板及待辦佇列（未開始、進行中、已完成）。"
+                      " 總覽列出報價、待處理工作、需關注事項及每週工作量；另有可搜尋的線索收件匣、續約看板及待辦清單（未開始、進行中、已完成）。"
                     ]
                   },
                   {
@@ -10668,13 +10668,13 @@
               {
                 "el": "p",
                 "c": [
-                  "As organisations grow, back-office teams frequently absorb the friction of cross-system data copying, form reconciliation, document assembly, and repetitive scheduling. AI Ops provides staff with a unified operational console where cross-department tasks, batch jobs, and scheduled routines are managed in one place."
+                  "As organisations grow, back-office teams frequently absorb the friction of cross-system data copying, form reconciliation, document assembly, and repetitive scheduling. AI Ops provides staff with a unified operations hub where cross-department tasks, batch work and scheduled routines are managed in one place."
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "AI prepares draft forms, document packs, reconciliations and templates for routine replies. Work proceeds only after the manager authorised for that task approves it. Teams in property management, healthcare and financial operations can trace those decisions across departments."
+                  "AI prepares draft forms, document sets, reconciliations and templates for routine replies. Work proceeds only after the manager authorised for that task approves it. Teams in property management, healthcare and financial operations can trace those decisions across departments."
                 ]
               }
             ]
@@ -10699,7 +10699,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Operations staff who handle to-dos, batch jobs, customer messages and approvals, and want them in one back office — including mid-sized and larger organisations, and teams in property, healthcare or financial operations that need a clear approval trail."
+                  "Operations staff who handle to-dos, batch tasks, customer messages and approvals, and want them in one back office — including mid-sized and larger organisations, and teams in property, healthcare or financial operations that need a clear approval trail."
                 ]
               }
             ]
@@ -10728,7 +10728,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "To-dos, background jobs, customer messages and approvals sit in different systems."
+                      "To-dos, behind-the-scenes tasks, customer messages and approvals sit in different systems."
                     ]
                   },
                   {
@@ -10791,7 +10791,7 @@
                           "Work through the day."
                         ]
                       },
-                      " Handle to-dos and the task overview, check batch and background jobs, and answer customer messages. AI can prepare document, reconciliation, form and reply drafts for a person to use."
+                      " Handle to-dos and the task overview, check batch and behind-the-scenes tasks, and answer customer messages. AI can prepare document, reconciliation, form and reply drafts for a person to use."
                     ]
                   },
                   {
@@ -10848,7 +10848,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "One staff back office for cross-team to-dos, batch jobs and scheduled work"
+                      "One staff back office for cross-team to-dos, batch tasks and scheduled work"
                     ]
                   },
                   {
@@ -11103,13 +11103,13 @@
               {
                 "el": "p",
                 "c": [
-                  "企業擴張之際，後勤部門往往受困於跨系統人手抄寫、表單核對、批次行政及繁複排程。AI Ops 為內部員工提供統一營運後台，集中處理跨部門待辦、批次及排程作業，顯著減少重複性行政耗時與人手出錯風險。"
+                  "企業擴張之際，後勤部門往往受困於跨系統人手抄寫、表單核對、文件彙編及繁複排程。AI Ops 為內部員工提供統一營運後台，集中處理跨部門待辦、批次及排程作業。"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "AI 預先整理單據、對數資料、表單及日常查詢的回覆草稿。每項工作都須由具相應權限的主管批准後才執行，審批過程有紀錄可查，方便中大型機構，以及物業管理、醫療和金融後台團隊跟進合規要求。"
+                  "AI 預先整理單據、對數資料、表單及日常查詢的回覆草稿。每項工作都須由具相應權限的主管批准後才執行，審批過程有紀錄可查，方便中大型機構，以及物業管理、醫療和金融後台團隊跨部門追溯相關決定。"
                 ]
               }
             ]
@@ -11163,7 +11163,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "待辦、背景作業、客戶訊息及審批分散在不同系統。"
+                      "待辦、背後處理的工作、客戶訊息及審批分散在不同系統。"
                     ]
                   },
                   {
@@ -11213,7 +11213,7 @@
                           "登入同一個員工後台。"
                         ]
                       },
-                      "每個人只看到其職分允許的內容。"
+                      "每個人只看到其角色權限允許的內容。"
                     ]
                   },
                   {
@@ -11226,7 +11226,7 @@
                           "處理當日工作。"
                         ]
                       },
-                      "管理待辦與任務總覽、檢查批次及背景作業，並回覆客戶訊息。AI 可預先準備單據、對數、表單及回覆草稿，交由人員使用。"
+                      "管理待辦與任務總覽、檢查批次及背後處理的工作，並回覆客戶訊息。AI 可預先準備單據、對數、表單及回覆草稿，交由人員使用。"
                     ]
                   },
                   {
@@ -11301,7 +11301,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "跨系統的日常行政工作流程，減少人手在不同表格之間抄寫"
+                      "跨系統的日常行政工作流程，減少人手在不同工具之間抄寫"
                     ]
                   }
                 ]
@@ -11935,7 +11935,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Bring your AI tools together with one bill, shared brand memory and access and usage limits for each employee. The platform can connect to tools you already use. Nothing is published, sent or applied until a person on your team signs it off."
+                  "Bring your AI tools together with one bill, shared brand knowledge and access and usage limits for each employee. The platform can connect to tools you already use. Nothing is published, sent or applied until a person on your team signs it off."
                 ]
               },
               {
@@ -12085,7 +12085,7 @@
                           "Agents prepare the work."
                         ]
                       },
-                      " Research, drafts and reports, set up for your team, with shared brand and knowledge memory where you enable it."
+                      " Research, drafts and reports, set up for your team, with shared brand and company knowledge when you turn it on."
                     ]
                   },
                   {
@@ -12124,7 +12124,7 @@
                           "Administrators manage billing and Team Access, set access and usage limits for each employee, and review each person’s history."
                         ]
                       },
-                      " You can enable connections to your existing tools and check the record of what was linked."
+                      " You can connect your existing tools and check the record of what was linked."
                     ]
                   }
                 ]
@@ -12155,7 +12155,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "One enterprise entry point for multiple AI agents, with shared brand and knowledge memory"
+                      "One enterprise workspace for multiple AI agents, with shared brand and company knowledge"
                     ]
                   },
                   {
@@ -12410,7 +12410,7 @@
               {
                 "el": "p",
                 "c": [
-                  "各部門分別採用不同的 AI 工具，容易出現未經批准的帳戶、品牌口徑不一，以及資料外洩與合規難題。集團與中大型企業可透過 FIMMICK AI Platform，讓多個 AI 助手按同一套規則協作，共用品牌資料與企業知識。各項目的資料分開存放，員工按職責取得權限，工作統一由人員簽批。"
+                  "各部門分別採用不同的 AI 工具，容易出現未經批准的帳戶，以及團隊向客戶傳遞的訊息前後不一。集團與中大型企業可透過 FIMMICK AI Platform，讓團隊與其 AI 助手共用品牌資料與企業知識。各項目的資料分開存放，員工按職責取得權限，工作統一由人員簽批。"
                 ]
               },
               {
@@ -12517,7 +12517,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "由 agents 準備工作。"
+                          "由 AI 助手準備工作。"
                         ]
                       },
                       "為您的團隊準備研究、草稿及報告，並在您啟用的範圍內共用品牌與知識記憶。"
@@ -12530,7 +12530,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "進入審閱佇列。"
+                          "進入待審閱清單。"
                         ]
                       },
                       "每項工作都由您指定的人員處理。員工按職責取得權限，各項目的資料亦分開存放。"
@@ -12645,7 +12645,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "以一個集中管理的工作區，取代多個散落的 AI 登入，統一權限、品牌規範與審閱"
+                      "以一個集中管理的工作區，取代多個分散的 AI 工具帳戶，統一權限、品牌規範與審閱"
                     ]
                   },
                   {
@@ -13288,7 +13288,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Purpose-built for B2B teams, new-market expansion, and Chinese enterprises going global, it coordinates downstream execution across GEO / AI SEO, AI Content Studio, AI Ad Copilot, and AI CRM. A lean 1–2 person leadership or BD team can significantly compress launch preparation timelines without carrying the fixed overhead of building an entire growth department from scratch."
+                  "Purpose-built for B2B teams, new-market expansion, and Chinese enterprises going global, it coordinates subsequent launch work across GEO / AI SEO, AI Content Studio, AI Ad Copilot, and AI CRM. A lean 1–2 person leadership or BD team can significantly compress launch preparation timelines without carrying the fixed overhead of building an entire growth department from scratch."
                 ]
               }
             ]
@@ -13313,7 +13313,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Growth, marketing and business-development teams that need to enter a new market, launch a new offer, or take a B2B or China-origin business global, without standing up a full growth department first."
+                  "Growth, marketing and business-development teams that need to enter a new market, launch a new offer, or take a B2B or China-origin business global, without first building a full growth department."
                 ]
               }
             ]
@@ -13461,7 +13461,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "ICP research, competitor insights and market-entry positioning, prepared for your team's judgement"
+                      "Ideal customer profile research, competitor insights and market-entry positioning, prepared for your team's judgement"
                     ]
                   },
                   {
@@ -13528,7 +13528,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Keep discovery, content, advertising and sales follow-up on one launch picture"
+                      "Keep discovery, content, advertising and sales follow-up in one launch view"
                     ]
                   },
                   {
@@ -13682,7 +13682,7 @@
               {
                 "el": "p",
                 "c": [
-                  "無論是拓展 B2B 業務、進軍新市場，還是協助中國企業開拓海外業務，您都可從定位研究、銷售物料到各渠道的推廣安排，一併規劃。AI 準備目標客群研究、推廣訊息、聯絡草稿及上市進度摘要，每一步都由您的團隊審閱並決定。"
+                  "無論是拓展 B2B 業務、進軍新市場，還是協助中國企業開拓海外業務，您都可一併統籌定位、內容、媒體及銷售跟進。AI 準備目標客群研究、推廣訊息、聯絡草稿及上市進度更新，每一步都由您的團隊審閱並決定。"
                 ]
               },
               {
@@ -13728,7 +13728,7 @@
               {
                 "el": "p",
                 "c": [
-                  "方案重點面向 B2B 增長、新市場開拓及計劃出海的中資企業，無縫串聯 GEO / AI SEO、AI Content Studio、AI Ad Copilot 及 AI CRM 協同啟動，讓 1 至 2 人的精簡團隊大幅壓縮上市籌備週期，省卻由零組建龐大增長與業務拓展部門的固定成本與磨合期。"
+                  "方案重點服務 B2B 增長、新市場開拓及計劃出海的中資企業，把 GEO / AI SEO、AI Content Studio、AI Ad Copilot 與 AI CRM 串連起來一同啟動，讓一至兩人的精簡團隊大幅縮短上市籌備時間，省卻從零建立龐大增長與業務拓展部門的固定成本與磨合期。"
                 ]
               }
             ]
@@ -13753,7 +13753,7 @@
               {
                 "el": "p",
                 "c": [
-                  "需要進入新市場、推出新方案，或推動 B2B 及源自中國的企業出海，而又未必要先建立完整增長部門的增長、市場推廣與業務拓展團隊。"
+                  "需要進入新市場、推出新方案，或推動 B2B 業務及中資企業出海，但未必想先建立完整增長部門的增長、市場推廣與業務拓展團隊。"
                 ]
               }
             ]
@@ -13788,13 +13788,13 @@
                   {
                     "el": "li",
                     "c": [
-                      "精簡團隊難以同時兼顧研究、話術、外展與渠道工作。"
+                      "精簡團隊難以同時兼顧研究、對外訊息、客戶開發與渠道工作。"
                     ]
                   },
                   {
                     "el": "li",
                     "c": [
-                      "準備工作容易被誤以為活動或外展序列已經發出。"
+                      "準備工作容易令人誤以為活動或外展訊息已經發出。"
                     ]
                   }
                 ]
@@ -13841,7 +13841,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "由 AI 起草 GTM 話術、商業提案、銷售物料與外展序列，交由您的團隊審閱。"
+                          "由 AI 起草 GTM 話術、商業提案、銷售物料與外展訊息，交由您的團隊審閱。"
                         ]
                       },
                       "未經批准，不會寄出或發佈。"
@@ -13907,7 +13907,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "起草 GTM 話術、提案、銷售物料與外展序列，須經人員批准後才寄出"
+                      "起草 GTM 話術、提案、銷售物料與外展訊息，須經人員批准後才寄出"
                     ]
                   },
                   {
@@ -13956,19 +13956,19 @@
                   {
                     "el": "li",
                     "c": [
-                      "協助一至兩人的團隊統籌研究、話術與啟動工作，這些工作通常會分散在多個職能"
+                      "協助一至兩人的團隊統籌研究、對外訊息與啟動工作，這些工作通常會分散在多個職能"
                     ]
                   },
                   {
                     "el": "li",
                     "c": [
-                      "大幅壓縮上市籌備週期，省卻由零組建龐大增長部門的固定成本（實際時間視範圍而定，並不承諾固定週數）"
+                      "大幅縮短上市籌備時間，省卻從零建立龐大增長部門的固定成本（實際時間視範圍而定，並不承諾固定週數）"
                     ]
                   },
                   {
                     "el": "li",
                     "c": [
-                      "讓發現、內容、廣告與銷售跟進同屬一張啟動總覽"
+                      "讓市場發現、內容、廣告與銷售跟進都納入同一份啟動總覽"
                     ]
                   },
                   {
@@ -14610,7 +14610,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Standardised onboarding templates and fixed-scope delivery reduce customisation friction and support lightweight setup. Owners gain reliable, human-approved AI marketing capability, with a clear upgrade path to specialised standalone products or FIMMICK AI Platform as the business scales."
+                  "Standardised onboarding templates and a fixed scope reduce the need for customisation and keep setup light. Owners gain reliable, human-approved AI marketing capability, with a clear upgrade path to specialised standalone products or FIMMICK AI Platform as the business scales."
                 ]
               }
             ]
@@ -14714,7 +14714,7 @@
                           "Start in one simplified workspace."
                         ]
                       },
-                      " Standard onboarding templates help a team with little IT background begin with a defined acquisition set."
+                      " Standard onboarding templates help a team with little IT background start with a clear, defined set of acquisition tools."
                     ]
                   },
                   {
@@ -14727,7 +14727,7 @@
                           "Your team reviews and decides."
                         ]
                       },
-                      " You review the work prepared and choose what to adopt next. If the business later needs a deeper single product or FIMMICK AI Platform, that is a separate decision, not an automatic upgrade."
+                      " You review the work prepared and choose what to adopt next. If the business later needs a more advanced individual product or FIMMICK AI Platform, that is a separate decision, not an automatic upgrade."
                     ]
                   }
                 ]
@@ -14807,7 +14807,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Lower the friction of a first step, with a clear starting scope"
+                      "Make the first step easier, with a clear starting scope"
                     ]
                   },
                   {
@@ -15001,13 +15001,13 @@
               {
                 "el": "p",
                 "c": [
-                  "中小企最需要的是清晰、易上手且直接帶動獲客的實用工具，而非複雜龐大、動輒導入數月的企業系統。AI SME Solution 將核心獲客增長能力（涵蓋 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar）濃縮於獨立的單一精簡工作區，讓 1 至 2 人團隊即使沒有 IT 或專業營銷背景，亦可透過標準化指引快速上手。"
+                  "中小企最需要的是清晰、易上手且直接帶動獲客的實用工具，而非複雜龐大、往往需時數月才能導入的企業系統。AI SME Solution 將核心獲客增長能力（涵蓋 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar）濃縮於獨立的單一精簡工作區，讓 1 至 2 人團隊即使沒有 IT 或專業營銷背景，亦可透過標準化指引快速上手。"
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "服務範圍一開始便已訂明，讓您省卻反覆商討訂製細節的時間，更快開始使用。隨着業務壯大，您可按需要另行升級至進階單品或 FIMMICK AI Platform。"
+                  "標準導入範本與事前訂明的服務範圍，可減少訂製上的反覆商討，讓設定更輕省。您可獲得可靠、經人員審批的 AI 營銷能力，並隨業務壯大，按需要升級至進階單品或 FIMMICK AI Platform。"
                 ]
               }
             ]
@@ -15061,7 +15061,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "希望按一步一步開始使用 AI，而不想承擔大型企業項目的負荷。"
+                      "希望一步一步開始使用 AI，而不想承擔大型企業項目的負荷。"
                     ]
                   },
                   {
@@ -15210,7 +15210,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "作為增長入口。若日後需要完整單品或企業平台，再另行加購即可"
+                      "作為業務增長的起點。若日後需要完整單品或企業平台，再另行加購即可"
                     ]
                   }
                 ]
@@ -15218,7 +15218,7 @@
               {
                 "el": "p",
                 "c": [
-                  "最適合聚焦獲客的獨立單一精簡中小企工作區。這是中小企快軌，不是進入 FIMMICK 的唯一入口，亦不是企業營運套件。"
+                  "最適合聚焦獲客、獨立而精簡的中小企工作區。這是為中小企而設的快速起步方案，不是進入 FIMMICK 的唯一入口，亦不是企業營運套件。"
                 ]
               }
             ]
@@ -16191,7 +16191,7 @@
               {
                 "el": "p",
                 "c": [
-                  "專責品牌端外部創作者與 KOC 協作的工作室，集中管理活動簡報、差異化腳本起草、合規審閱與大檔期排程。"
+                  "專為品牌端管理外部創作者與 KOC 協作而設的工作室，集中管理活動簡報、因應不同創作者起草腳本、合規審閱與大檔期排程。"
                 ]
               },
               {
@@ -16237,7 +16237,7 @@
               {
                 "el": "p",
                 "c": [
-                  "所有創作者稿件與影片交付均集中於同一處審閱、把關品牌合規要點並追蹤修改狀態，配合多創作者發佈排期總覽，讓快消、美妝、零售及電商團隊在維持核心賣點一致的同時，批量提升創作者內容落地效率。"
+                  "所有創作者稿件與影片交付均集中於同一處審閱、把關品牌合規要點並追蹤修改狀態，配合多創作者發佈排期總覽，讓快消、美妝、零售及電商團隊在維持核心賣點一致的同時，規模化提升創作者內容的落實效率。"
                 ]
               }
             ]
@@ -16291,13 +16291,13 @@
                   {
                     "el": "li",
                     "c": [
-                      "創作者簡報、審閱來回與交付物，要在不同地方人手協調。"
+                      "創作者簡報、來回審閱與交付物散落不同地方，需以人手協調。"
                     ]
                   },
                   {
                     "el": "li",
                     "c": [
-                      "計劃工作可能在未經團隊審閱的情況下已經出街。"
+                      "計劃內容可能在未經團隊審閱的情況下已經對外公開。"
                     ]
                   },
                   {
@@ -16341,7 +16341,7 @@
                           "把計劃集中到同一個工作室。"
                         ]
                       },
-                      "簡報、附篩選備註的創作者清單、審閱來回與交付物，都在同一工作區。"
+                      "簡報、附篩選備註的創作者清單、來回審閱與交付物，都在同一工作區。"
                     ]
                   },
                   {

@@ -12,7 +12,7 @@ export const exampleMeta: Record<ExampleId, { solution: SolutionId; products: Pr
     solution: "market-intelligence",
     products: ["social-listening", "aiso"],
     title: { en: "Insight brief", zh: "洞察簡報" },
-    lead: { en: "Choose a topic and a dataset. Evidence, interpretation and priorities change together.", zh: "選擇話題及資料組合，證據、解讀及優先次序會同步更新。" },
+    lead: { en: "Choose a topic and a set of data. Evidence, interpretation and priorities change together.", zh: "選擇話題及資料組合，證據、解讀及優先次序會同步更新。" },
   },
   content: {
     solution: "content-production",
@@ -286,7 +286,7 @@ export const enquiries: {
     intent: { en: "Complaint / claim", zh: "投訴／索償" },
     suggestedOwner: "service",
     suggestedAction: "route",
-    priority: { en: "Urgent — human-only category", zh: "緊急——只限專人處理" },
+    priority: { en: "Urgent — requires a person to handle", zh: "緊急——只限專人處理" },
     humanOnly: true,
     drafts: { reply: null, call: null, route: null },
   },

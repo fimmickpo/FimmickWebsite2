@@ -11,17 +11,17 @@
   },
   "cases/cross-border-ecommerce": {
     "en": "Expanding into new markets needed ongoing insights on local competitors, platforms, search demand and localisation risk.",
-    "zh-hant": "拓展新市場需要持續掌握當地競爭對手、平台、搜尋需求及本地化風險的資訊，而過往的研究均按個別市場臨時進行。我們設定市場洞察、競爭對手摘要、內容缺口分析及本地化建議，並以定期市場簡報形式提供。",
+    "zh-hant": "拓展新市場需要持續掌握當地競爭對手、平台、搜尋需求及本地化風險的資訊，而過往的研究均按個別市場臨時進行。我們整理市場洞察、競爭對手摘要、內容缺口分析及本地化建議，並以定期市場簡報形式提供。",
     "zh-hans": "拓展新市场需要持续掌握当地竞争对手、平台、搜索需求及本地化风险的情报，而过往的研究均按个别市场临时进行。我们设定市场情报、竞争对手摘要、内容缺口分析及本地化建议，并以定期市场简报形式提供。"
   },
   "cases/education": {
     "en": "Repeated questions about courses, schedules and admissions created heavy manual work, and replies were inconsistent.",
-    "zh-hant": "有關課程、時間表及入學的重複查詢帶來沉重的人手工作，回覆內容亦不一致。我們以已確認的課程資料建立知識庫，並設定流程，為查詢分類，再按這些資料及範本草擬回覆。敏感或複雜的個案會直接交由行政職員處理。",
+    "zh-hant": "有關課程、時間表及入學的重複查詢帶來繁重的人手工作，回覆內容亦不一致。",
     "zh-hans": "有关课程、时间表及入学的重复查询带来沉重的人手工作，回复内容亦不一致。我们设定了一套查询处理流程：以已确认的资料建立课程知识库，并设定查询分类、回复草稿及转介机制。"
   },
   "cases/food-and-beverage": {
     "en": "Each branch handled its social and review content in its own way. Branches posted independently, and reviews were answered irregularly.",
-    "zh-hant": "各分店以各自的方式處理社交及評論內容；分店獨立發文，評論亦未有定期回覆。我們設定分店層面的內容及附分店版本的共用菜單推廣日程，並以 AI 協助為各分店起草評論回覆。",
+    "zh-hant": "我們制定各分店的內容，以及附有分店版本的共用菜單推廣日程，並以 AI 協助為各分店起草評論回覆。",
     "zh-hans": "各分店以各自的方式处理社交及评论内容；分店独立发文，评论亦未有定期回复。我们设定分店层面的内容及附分店版本的共用菜单推广日程，并以 AI 协助为各分店起草评论回复。"
   },
   "cases/hospitality": {
@@ -56,7 +56,7 @@
   },
   "partners": {
     "en": "Partner with us to bring FIMMICK products to your customers. We will walk you through how it works.",
-    "zh-hant": "與我們合作，將 FIMMICK 產品帶給您的客戶，合作方式可以詳談。客戶可迅速上手的產品，並以 GEO 就緒度體檢作為起點。",
+    "zh-hant": "與我們合作，將 FIMMICK 產品帶給您的客戶；我們會向您講解合作如何運作。",
     "zh-hans": "与我们合作，将 FIMMICK 产品带给您的客户，合作方式可以详谈。客户可迅速上手的产品，并以 GEO 就绪度体检作为起点。"
   },
   "privacy": {
@@ -66,7 +66,7 @@
   },
   "services/ai-training": {
     "en": "Knowing how to produce a draft is different from knowing whether to use it.",
-    "zh-hant": "懂得產生草稿，與懂得判斷是否應使用草稿，是兩回事。實務學習應連接工作、所需資料，以及人員進行下一步前必須完成的檢查。"
+    "zh-hant": "實務學習應扣連工作、所需資料，以及人員進行下一步前必須完成的檢查。"
   },
   "ai-transformation": {
     "en": "An AI discussion can become a list of tools without a shared view of the work, constraints or responsibilities.",
@@ -93,7 +93,7 @@
   },
   "services/data-hub": {
     "en": "Integration work starts with where the data comes from and how you may use it — not a new Data Hub product.",
-    "zh-hant": "數據整合工作，由釐清數據來源與使用權限開始。",
+    "zh-hant": "數據整合工作，由釐清數據來源與使用權限開始，並非新的 Data Hub 產品。",
     "zh-hans": "当同一记录存放于多处，或用途及权限并不清楚，接驳后的工作便会承接下来的问题。起步时，先确认来源是什么、由谁负责，以及获准的用途。"
   },
   "services/digital-experience": {
@@ -107,7 +107,7 @@
   },
   "services/ecommerce-growth": {
     "en": "An online store is difficult to improve when product pages are incomplete and it is unclear which step a visitor finds hard to finish.",
-    "zh-hant": "當產品頁資料不全，又難以判斷訪客在哪一步難以完成，網店便難以改善。起步時，先確認產品目錄須說明的內容、旅程應如何運作，以及團隊將如何檢視結果。",
+    "zh-hant": "當產品頁資料不全，又難以判斷訪客卡在哪一步，網店便難以改善。",
     "zh-hans": "当产品页资料不全，又难以判断访客在哪一步难以完成，网店便难以改善。起步时，先确认产品目录须说明的内容、旅程应如何运作，以及团队将如何检视结果。"
   },
   "services/koc-community": {

@@ -53,7 +53,7 @@ export const businessFunctions: BusinessFunction[] = [
     workflows: [
       w({ en: "Campaign brief preparation", zh: "宣傳簡報準備" }, { en: "Objective, audience notes, approved brand facts", zh: "目標、受眾資料、已確認品牌資料" }, { en: "Draft brief with channel roles and measures", zh: "附渠道角色及指標的簡報草稿" }, { en: "Marketing lead approves the brief", zh: "由市場主管批准簡報" }),
       w({ en: "Multichannel content drafts", zh: "多渠道內容草稿" }, { en: "Approved brief, brand rules, channel formats", zh: "已批准簡報、品牌規範、渠道格式" }, { en: "Draft copy and visual directions in English and Traditional Chinese", zh: "英文及繁體中文文案草稿與視覺方向" }, { en: "Brand reviewer edits, approves or returns each item", zh: "由品牌審閱人逐項修改、批准或退回" }),
-      w({ en: "Search and answer-engine visibility check", zh: "搜尋及答案引擎能見度檢查" }, { en: "Priority questions, site pages, brand facts", zh: "優先問題、網站頁面、品牌基本資料" }, { en: "Gap list with suggested page updates", zh: "附建議頁面更新的缺口清單" }, { en: "Content owner chooses which fixes to make", zh: "由內容負責人決定處理哪些項目" }),
+      w({ en: "Search and AI answer visibility check", zh: "搜尋及答案引擎能見度檢查" }, { en: "Priority questions, site pages, brand facts", zh: "優先問題、網站頁面、品牌基本資料" }, { en: "Gap list with suggested page updates", zh: "附建議頁面更新的缺口清單" }, { en: "Content owner chooses which fixes to make", zh: "由內容負責人決定處理哪些項目" }),
       w({ en: "Lead follow-up drafts", zh: "銷售線索跟進草稿" }, { en: "Enquiry, CRM record, answer library", zh: "查詢、CRM 紀錄、答案庫" }, { en: "Prioritised list with draft replies", zh: "附草擬回覆的優先處理清單" }, { en: "Sales owner sends, edits or reassigns", zh: "由銷售負責人發送、修改或轉交" }),
     ],
     boundaries: {
@@ -101,7 +101,7 @@ export const businessFunctions: BusinessFunction[] = [
       label: { en: "Sample exception record", zh: "例外紀錄示例" },
       rows: {
         en: [["Record", "Listing 0142 (sample)"], ["Issue", "Floor area missing; photo count below the rule"], ["Suggested action", "Request data from the product team"], ["Owner", "Listings coordinator (sample)"]],
-        zh: [["紀錄", "物業資料 0142（示例）"], ["問題", "缺少面積；相片數目低於規定"], ["建議行動", "向產品團隊索取資料"], ["負責人", "資料統籌（示例）"]],
+        zh: [["紀錄", "物業資料 0142（示例）"], ["問題", "缺少面積；相片數目低於規定"], ["建議行動", "向產品團隊索取資料"], ["負責人", "物業資料統籌（示例）"]],
       },
     },
     startingScope: { en: "One recurring update or request type, on one system.", zh: "一個系統上的一類定期更新或要求。" },
@@ -158,7 +158,7 @@ export const businessFunctions: BusinessFunction[] = [
       zh: "解答政策問題、辦理入職、安排培訓及為要求分派，都有既定流程和規則，並設有私隱界線。",
     },
     problem: {
-      en: "HR teams answer the same questions again and again, onboarding packs drift out of date, and training rarely keeps pace with new tools.",
+      en: "HR teams answer the same questions again and again, onboarding materials drift out of date, and training rarely keeps pace with new tools.",
       zh: "人力資源團隊不斷回答相同問題，入職資料逐漸過時，培訓亦難以追上新工具的步伐。",
     },
     workflows: [
@@ -237,8 +237,8 @@ export const businessFunctions: BusinessFunction[] = [
       zh: "進入新市場往往要花數星期做案頭研究，翻譯資料又未能掌握當地語調，團隊亦缺乏對競爭對手動向的共同認知。",
     },
     workflows: [
-      w({ en: "Market scan", zh: "市場掃描" }, { en: "Target market, category, approved sources", zh: "目標市場、品類、已確認來源" }, { en: "Organised market brief with sources", zh: "條理清晰並列明來源的市場簡報" }, { en: "Strategy lead validates the conclusions", zh: "由策略主管核實結論" }),
-      w({ en: "Competitor tracking", zh: "競爭對手追蹤" }, { en: "Competitor list, listening data", zh: "競爭對手名單、聆聽資料" }, { en: "Change log of competitor moves", zh: "競爭對手動向變更紀錄" }, { en: "Market owner flags what matters", zh: "由市場負責人標示重要事項" }),
+      w({ en: "Market scan", zh: "市場掃描" }, { en: "Target market, category, approved sources", zh: "目標市場、品類、已確認來源" }, { en: "Organised market brief with sources", zh: "條理清晰並列明來源的市場簡報" }, { en: "Strategy lead confirms the conclusions", zh: "由策略主管核實結論" }),
+      w({ en: "Competitor tracking", zh: "競爭對手追蹤" }, { en: "Competitor list, social listening data", zh: "競爭對手名單、社交媒體聆聽數據" }, { en: "Record of competitor moves", zh: "競爭對手動向變更紀錄" }, { en: "Market owner flags what matters", zh: "由市場負責人標示重要事項" }),
       w({ en: "Localisation drafts", zh: "本地化草稿" }, { en: "Master content, glossary, market notes", zh: "主版本內容、詞彙表、市場備註" }, { en: "Localised drafts in the target language", zh: "目標語言的本地化草稿" }, { en: "A native-language reviewer approves each version", zh: "由母語審閱人批准每個版本" }),
       w({ en: "Launch readiness checklist", zh: "推出準備清單" }, { en: "Launch plan, local requirements from your advisers", zh: "推出計劃、由您的顧問提供的當地要求" }, { en: "Checklist with open items and owners", zh: "列明未完成事項及負責人的清單" }, { en: "Launch owner confirms go or no-go", zh: "由推出負責人決定是否推出" }),
     ],

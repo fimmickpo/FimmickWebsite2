@@ -50,7 +50,7 @@ export const solutions: Solution[] = [
     faqs: [
       { q: { en: "Is AI-search visibility the same as social listening?", zh: "AI 搜尋曝光與社交聆聽是同一回事嗎？" }, a: { en: "No. Listening looks at public conversation. Our GEO scan shows how ready your website is to be found and recommended by AI search; it measures readiness, it does not track AI mentions or guarantee citations. The two use different data and are reported separately.", zh: "不是。社交聆聽著眼於網上公開討論；GEO 體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。兩者資料來源不同，會分開報告。" } },
       { q: { en: "Which sources can you monitor?", zh: "可以監察哪些來源？" }, a: { en: "Only sources we have permission to use for your project — typically public platforms available through licensed tools, or exports you supply. We confirm coverage before starting.", zh: "我們只會使用這次合作可以使用的來源，一般是透過授權工具取得的公開平台資料，或由您提供的匯出檔。開始前會先確認覆蓋範圍。" } },
-      { q: { en: "Can you guarantee where my brand appears in AI answers?", zh: "您能保證我的品牌在 AI 答案中的排名嗎？" }, a: { en: "No one can guarantee how an AI assistant will answer. We define the questions, record the answers on a date and recommend improvements you can act on.", zh: "沒有人能保證 AI 助手會如何回答。我們會界定問題、按日期記錄答案，並提出您可以執行的改善建議。" } },
+      { q: { en: "Can you guarantee where my brand appears in AI answers?", zh: "您能保證我的品牌在 AI 答案中出現在哪裡嗎？" }, a: { en: "No one can guarantee how an AI assistant will answer. We define the questions, record the answers on a date and recommend improvements you can act on.", zh: "沒有人能保證 AI 助手會如何回答。我們會界定問題、按日期記錄答案，並提出您可以執行的改善建議。" } },
     ],
     services: ["social-listening", "seo-aeo", "business-intelligence"],
     industries: ["beauty-luxury", "hospitality-travel", "b2b-professional-services", "food-beverage"],
@@ -138,7 +138,7 @@ export const solutions: Solution[] = [
     example: "follow-up",
     workflow: [
       { title: { en: "Capture", zh: "記錄" }, copy: { en: "Each enquiry becomes one record, whichever channel it came from.", zh: "無論來自哪個渠道，每個查詢都成為一份紀錄。" } },
-      { title: { en: "Classify and propose", zh: "分類與建議" }, copy: { en: "AI suggests intent, owner and priority, and drafts a response from approved answers.", zh: "AI 建議查詢意圖、負責人及優先次序，並根據已確認答案草擬回覆。" } },
+      { title: { en: "Classify and propose", zh: "分類與建議" }, copy: { en: "AI suggests what the enquiry is about, who should own it and its priority, and drafts a response from approved answers.", zh: "AI 建議查詢類別、負責人及優先次序，並根據已確認答案草擬回覆。" } },
       { title: { en: "Owner decides", zh: "負責人決定" }, copy: { en: "The owner accepts or changes the assignment and edits the response before anything is sent.", zh: "負責人確認或更改分派，並在發送前修改回覆。" } },
       { title: { en: "Track the next task", zh: "跟進下一步" }, copy: { en: "The next task and its date stay visible until it is closed.", zh: "下一步工作及日期會一直顯示，直至完成為止。" } },
     ],
@@ -191,7 +191,7 @@ export const solutions: Solution[] = [
     products: ["website-cms"],
     example: "website-ops",
     workflow: [
-      { title: { en: "Update the record", zh: "更新紀錄" }, copy: { en: "A change starts in the record organised by field, not in page copy.", zh: "每項變更都由按欄位整理的資料紀錄開始，而不是直接改動頁面文字。" } },
+      { title: { en: "Update the record", zh: "更新紀錄" }, copy: { en: "A change starts in the record organised by field, not in the page text.", zh: "每項變更都由按欄位整理的資料紀錄開始，而不是直接改動頁面文字。" } },
       { title: { en: "Check fields", zh: "檢查欄位" }, copy: { en: "Required fields and rules are checked; gaps are flagged instead of guessed.", zh: "檢查必填欄位及規則；缺漏會被標示，而不是自行猜測填補。" } },
       { title: { en: "Review the change", zh: "審閱變更" }, copy: { en: "The owner sees the before/after fields and the page preview, then approves or returns it.", zh: "負責人查看更新前後的欄位及頁面預覽，再決定批准或退回。" } },
       { title: { en: "Export and log", zh: "匯出與記錄" }, copy: { en: "Once your content management system is set up, approved updates can be exported or published through it. A record of each change is kept.", zh: "內容管理系統設定完成後，便可透過系統匯出或發佈已獲批准的更新。每項變更均有紀錄。" } },

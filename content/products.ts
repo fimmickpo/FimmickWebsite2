@@ -35,7 +35,7 @@ export const products: Product[] = [
     },
     dependencies: {
       en: ["Source coverage available through the licensed listening provider", "Agreed keyword and competitor set", "Analyst time for review"],
-      zh: ["授權社交聆聽供應商可提供的來源覆蓋", "已確認的關鍵字及競爭對手組合", "分析師審閱時間"],
+      zh: ["授權社交聆聽供應商可提供的來源", "已確認的關鍵字及競爭對手組合", "分析師審閱時間"],
     },
     output: { en: "Insight brief with themes, evidence links, priority list and open questions.", zh: "包含主題、證據連結、優先清單及待釐清問題的洞察簡報。" },
     workflow: [
@@ -45,7 +45,7 @@ export const products: Product[] = [
       { title: { en: "Analyst sign-off", zh: "分析師確認" }, copy: { en: "An analyst checks, edits and prioritises before sharing.", zh: "分析師檢查、修改及排序後才發出。" } },
     ],
     distinction: {
-      en: "Social Listening measures what people say in public conversation. It is a different dataset from AI-search answers, which GEO reviews.",
+      en: "Social Listening measures what people say in public conversation. It uses different data from AI-search answers, which GEO reviews.",
       zh: "社交聆聽量度公開討論的內容，與 GEO 所檢視的 AI 搜尋答案屬不同資料。",
     },
     example: "intelligence",
@@ -156,7 +156,7 @@ export const products: Product[] = [
     whoFor: { en: "Brands that collect content materials from many people in the field.", zh: "需要從前線多人收集內容素材的品牌。" },
     supportedActions: {
       en: ["Collect participant submissions through the WhatsApp number set up for your programme", "Check that each submission includes the required details", "Prepare content drafts from the materials", "Put drafts on the brand review list"],
-      zh: ["透過已設定的號碼接收提交素材", "檢查每份提交的素材是否包含所需資料", "根據素材準備內容草稿", "把草稿排入品牌審閱清單"],
+      zh: ["透過為您的計劃設定的 WhatsApp 號碼接收參與者提交的素材", "檢查每份提交的素材是否包含所需資料", "根據素材準備內容草稿", "把草稿排入品牌審閱清單"],
     },
     exclusions: {
       en: ["Customer-service chat or enquiry replies", "Broadcast marketing messages", "Publishing without review"],
@@ -164,9 +164,9 @@ export const products: Product[] = [
     },
     dependencies: {
       en: ["A WhatsApp Business number set up with your provider", "Participant consent and submission rules", "A brand reviewer"],
-      zh: ["您已透過供應商設定的 WhatsApp Business 號碼", "參與者同意及提交規則", "品牌審閱人"],
+      zh: ["透過供應商設定的 WhatsApp Business 號碼", "參與者同意及提交規則", "品牌審閱人"],
     },
-    output: { en: "Review-ready content drafts linked to the submitted materials.", zh: "連結提交素材、可供審閱的內容草稿。" },
+    output: { en: "Review-ready content drafts linked to the submitted materials.", zh: "與提交素材連結、可供審閱的內容草稿。" },
     workflow: [
       { title: { en: "Submit", zh: "提交" }, copy: { en: "Participants send photos and details.", zh: "參與者傳送相片及資料。" } },
       { title: { en: "Check", zh: "檢查" }, copy: { en: "If details are missing, participants are asked to supply them. Missing details are not invented.", zh: "如資料不齊，參與者會收到補交資料的要求，不會自行虛構。" } },
@@ -197,12 +197,12 @@ export const products: Product[] = [
     },
     whoFor: { en: "Sales, service and admin teams handling enquiries from several channels.", zh: "處理多渠道查詢的銷售、客戶服務及行政團隊。" },
     supportedActions: {
-      en: ["Create one record per enquiry", "Suggest intent, owner and priority", "Draft a response from approved answers", "Track the next task and follow-up date"],
-      zh: ["每個查詢建立一份紀錄", "建議查詢意圖、負責人及優先次序", "根據已確認答案草擬回覆", "追蹤下一步工作及跟進日期"],
+      en: ["Create one record per enquiry", "Suggest what the enquiry is about, its owner and priority", "Draft a response from approved answers", "Track the next task and follow-up date"],
+      zh: ["每個查詢建立一份紀錄", "建議查詢內容、負責人及優先次序", "根據已確認答案草擬回覆", "追蹤下一步工作及跟進日期"],
     },
     exclusions: {
       en: ["Sending messages before the channel is set up and approved", "Changing CRM records before a connection is set up", "Handling categories you mark as human-only"],
-      zh: ["未經批准及設定渠道即發送訊息", "未經設定串接即更改 CRM 紀錄", "處理您標示為只限專人處理的類別"],
+      zh: ["未經批准及設定渠道即發送訊息", "未經設定連接即更改 CRM 紀錄", "處理您標示為只限專人處理的類別"],
     },
     dependencies: {
       en: ["Access to enquiry sources", "Assignment rules and owners", "Approved answer library"],
@@ -221,7 +221,7 @@ export const products: Product[] = [
     },
     example: "follow-up",
     faqs: [
-      { q: { en: "Can it work with our CRM?", zh: "可以配合我們的 CRM 嗎？" }, a: { en: "It can run alongside one. Before it can update your CRM, we agree with you what the connection can do and test it together.", zh: "可以並行使用；寫入 CRM 前，我們會與您一同界定串接可做甚麼並一併測試。" } },
+      { q: { en: "Can it work with our CRM?", zh: "可以配合我們的 CRM 嗎？" }, a: { en: "It can run alongside one. Before it can update your CRM, we agree with you what it can do and test it together.", zh: "可以並行使用；更新 CRM 前，我們會與您一同界定連接可做甚麼並一併測試。" } },
     ],
     services: ["crm-sales", "customer-experience", "whatsapp-automation"],
   },
@@ -254,8 +254,8 @@ export const products: Product[] = [
     workflow: [
       { title: { en: "Record", zh: "紀錄" }, copy: { en: "Change the source record.", zh: "更新來源紀錄。" } },
       { title: { en: "Check", zh: "檢查" }, copy: { en: "The system checks the record against its rules and flags missing information.", zh: "系統按規則核對紀錄，並標示缺漏的資料。" } },
-      { title: { en: "Review", zh: "審閱" }, copy: { en: "Before/after and preview approved.", zh: "批核更新前後對照及預覽。" } },
-      { title: { en: "Export", zh: "匯出" }, copy: { en: "Export or publish with history.", zh: "匯出或發佈並保留紀錄。" } },
+      { title: { en: "Review", zh: "審閱" }, copy: { en: "Review and approve the before/after changes and preview.", zh: "審閱並批核更新前後對照及預覽。" } },
+      { title: { en: "Export", zh: "匯出" }, copy: { en: "Export or publish, and keep a record of changes.", zh: "匯出或發佈，並保留變更紀錄。" } },
     ],
     distinction: {
       en: "Website / content management system manages content accuracy. It does not run your shop’s transactions.",

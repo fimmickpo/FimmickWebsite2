@@ -118,9 +118,9 @@ export const cinema = {
   signature: {
     eyebrow: { en: "How every workflow runs", zh: "每個流程的運作方式" } as L,
     title: { en: "One workflow. Four moments. People decide.", zh: "一個流程，四個時刻，由人決定。" } as L,
-    lead: { en: "One sample product launch, from approved facts to a recorded export.", zh: "一次示例新品推出，由已確認資料到有紀錄的匯出。" } as L,
-    play: { en: "Play sequence", zh: "播放流程" } as L,
-    pause: { en: "Pause sequence", zh: "暫停流程" } as L,
+    lead: { en: "One sample product launch, from approved facts to a fully recorded output.", zh: "一次示例新品推出，由已確認資料到有完整紀錄的成果。" } as L,
+    play: { en: "Play walkthrough", zh: "播放示範" } as L,
+    pause: { en: "Pause walkthrough", zh: "暫停示範" } as L,
     showAll: { en: "Show all four", zh: "同時顯示四步" } as L,
     showOne: { en: "Step through", zh: "逐步查看" } as L,
     platformLink: { en: "See how the platform runs this", zh: "看看平台如何處理這些工作" } as L,
@@ -140,7 +140,7 @@ export const cinema = {
     files: [
       { en: "caption-en.txt", zh: "caption-en.txt" },
       { en: "caption-zh-hant.txt", zh: "caption-zh-hant.txt" },
-      { en: "review-record — sources, edits, decision", zh: "審閱紀錄——來源、修改、決定" },
+      { en: "Review record — sources, edits, decision", zh: "審閱紀錄——來源、修改、決定" },
     ] as L[],
     reuse: { en: "Kept for the next launch", zh: "留待下次推出重用" } as L,
   },
@@ -177,7 +177,7 @@ export const cinema = {
       "50-add-oil": { en: "Described by FIMMICK as its platform", zh: "FIMMICK 形容為旗下平台" },
       eldage: { en: "Social enterprise incubated by FIMMICK", zh: "由 FIMMICK 培育的社會企業" },
     } as Record<string, L>,
-    eyebrow: { en: "Built by FIMMICK", zh: "FIMMICK 建立的生態系統" } as L,
+    eyebrow: { en: "The FIMMICK ecosystem", zh: "FIMMICK 建立的生態系統" } as L,
     title: { en: "What we build, we also run.", zh: "我們建立的，我們也在營運。" } as L,
   },
   resources: {

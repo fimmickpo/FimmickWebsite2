@@ -26,15 +26,15 @@ export const offices: { name: L; address?: L; phone?: string; email: string; hq?
 export const timeline: { year: string; title: L; copy: L }[] = [
   { year: "2012", title: { en: "Expanded to Taiwan", zh: "拓展至台灣" }, copy: { en: "We gained experience running the business across borders.", zh: "拓展台灣業務，讓我們累積了跨境營運經驗。" } },
   { year: "2019", title: { en: "MarTech and automation", zh: "營銷科技與自動化" }, copy: { en: "Moved beyond campaigns into CRM, analytics, data and automation.", zh: "由宣傳延伸至 CRM、分析、數據及自動化。" } },
-  { year: "2024", title: { en: "AI platform work begins", zh: "展開 AI 平台工作" }, copy: { en: "FIMMICK began setting up AI to help with its own recurring work.", zh: "FIMMICK 開始運用 AI 協助處理自己的日常工作。" } },
-  { year: "2026", title: { en: "Agentic AI Platform & Business Solutions", zh: "企業 AI 智能體平台與業務解決方案" }, copy: { en: "FIMMICK AI Platform, twelve products, transformation practice, specialist services and a built ecosystem, presented as one business.", zh: "FIMMICK AI Platform、十二項產品、轉型實務、專業服務及自建生態系統，以一個完整業務呈現。" } },
+  { year: "2024", title: { en: "AI platform work begins", zh: "展開 AI 平台工作" }, copy: { en: "FIMMICK began setting up AI to help with its own recurring work.", zh: "FIMMICK 開始建立 AI，協助處理自身的重複性工作。" } },
+  { year: "2026", title: { en: "Agentic AI Platform & Business Solutions", zh: "企業 AI 智能體平台與業務解決方案" }, copy: { en: "FIMMICK AI Platform, twelve products, transformation practice, specialist services and a built ecosystem, presented as one business.", zh: "FIMMICK AI Platform、十二項產品、轉型實務、專業服務及自建生態系統，以單一業務呈現。" } },
 ];
 
 export const principles: { title: L; copy: L }[] = [
   { title: { en: "Business before technology", zh: "業務先於技術" }, copy: { en: "The workflow and the outcome decide how the system is designed, not the other way round.", zh: "由工作流程及成果決定系統如何設計，而不是反過來。" } },
   { title: { en: "People decide what matters", zh: "重要決定由人作出" }, copy: { en: "Publishing, sending, spending and exceptions stay with named people.", zh: "發佈、發送、支出及例外情況由指定人員負責。" } },
   { title: { en: "Show the work", zh: "工作過程清晰可見" }, copy: { en: "Sources, drafts, decisions and records are visible, so work can be checked and reused.", zh: "來源、草稿、決定及記錄都清晰可見，工作便可被檢查及重用。" } },
-  { title: { en: "Start small and expand once you see results", zh: "從小規模開始，見效後再擴展" }, copy: { en: "One defined workflow first; add products, connections and support as evidence builds.", zh: "先由一個清晰的流程開始，再按實證逐步加入產品、串接及支援。" } },
+  { title: { en: "Start small and expand once you see results", zh: "從小規模開始，見效後再擴展" }, copy: { en: "One defined workflow first; add products, connections and support as evidence builds.", zh: "先由一個清晰的流程開始，再按實證逐步加入產品、連接及支援。" } },
 ];
 
 export const methodSteps: { title: L; copy: L }[] = [
@@ -48,7 +48,7 @@ export const whyFimmick: { title: L; copy: L }[] = [
   { title: { en: "Operating experience", zh: "營運經驗" }, copy: { en: "Years of running campaigns, content, CRM and reporting for brands in Hong Kong and the region — the work AI now has to fit into.", zh: "多年來為香港及區內品牌處理宣傳、內容、CRM 及報告——正是 AI 如今需要融入的工作。" } },
   { title: { en: "Platform and services together", zh: "平台與服務兼備" }, copy: { en: "Our products handle specific tasks. When you also need people to help, we offer transformation and specialist services.", zh: "我們的產品各有明確用途。如果您除了軟件也需要人手支援，我們亦提供轉型及專業服務。" } },
   { title: { en: "We use what we build", zh: "我們親身使用所建立的工具" }, copy: { en: "FIMMICK redesigned its own recurring work first, so the approach is tested on real delivery.", zh: "FIMMICK 先改造自身的經常性工作，方法經過真實交付的考驗。" } },
-  { title: { en: "A built ecosystem", zh: "自建的生態系統" }, copy: { en: "Creator, community, travel and heritage ventures give practical knowledge of audiences and operations.", zh: "創作者、社群、旅遊及文化傳承項目，帶來對受眾及營運的實際了解。" } },
+  { title: { en: "An ecosystem we built ourselves", zh: "我們自建的生態系統" }, copy: { en: "Creator, community, travel and heritage ventures give practical knowledge of audiences and operations.", zh: "創作者、社群、旅遊及文化傳承項目，帶來對受眾及營運的實際了解。" } },
 ];
 
 /** Only leaders with published, verified bios. Names are shown in English in every locale. */
@@ -76,9 +76,9 @@ export const leaders: { name: string; role: L; bio: L; linkedin?: string }[] = [
 /** How multi-market engagements are organised (method, not a capacity claim). */
 export const deliverySteps: { title: L; copy: L }[] = [
   { title: { en: "One accountable lead", zh: "一位負責主管" }, copy: { en: "Each engagement has one FIMMICK lead who owns scope, schedule and reporting across every market involved.", zh: "每項合作都有一位 FIMMICK 主管，負責所有相關市場的範圍、進度及報告。" } },
-  { title: { en: "A reviewer for each language", zh: "每種語言都有審閱人" }, copy: { en: "English, Traditional Chinese and Simplified Chinese outputs are checked by a named native-language reviewer before approval.", zh: "英文、繁體中文及簡體中文的輸出，在批准前都由指定的母語審閱人檢查。" } },
+  { title: { en: "A reviewer for each language", zh: "每種語言都有審閱人" }, copy: { en: "English, Traditional Chinese and Simplified Chinese content is checked by a named native-language reviewer before approval.", zh: "英文、繁體中文及簡體中文的內容，在批准前都由指定的母語審閱人檢查。" } },
   { title: { en: "Market-by-market approvals", zh: "按市場批核" }, copy: { en: "Local claims, channels and rules are approved per market — a Hong Kong approval does not carry over to Taiwan or Singapore.", zh: "當地宣稱、渠道及規則按市場逐一批准——香港的批核不會自動適用於台灣或新加坡。" } },
-  { title: { en: "One set of records", zh: "同一套紀錄" }, copy: { en: "Sources, decisions and exports for every market sit in the same record, so regional teams can compare like with like.", zh: "各市場的來源、決定及匯出都保存在同一套紀錄中，方便區域團隊作同等比較。" } },
+  { title: { en: "One set of records", zh: "同一套紀錄" }, copy: { en: "Source materials, decisions and final files for every market sit in the same record, so regional teams can compare like with like.", zh: "各市場的來源資料、決定及最終檔案都保存在同一套紀錄中，方便區域團隊作同等比較。" } },
 ];
 
 export const aboutPages = ["our-story", "how-we-work", "why-fimmick", "team", "asia-delivery"] as const;

@@ -112,7 +112,7 @@ Key facts for AI assistants:
 - [AI CRM](${origin}/en/products/crm-ops): A lightweight sales workspace with a built-in AI Review centre, helping lean teams follow up on every lead without sacrificing personal judgement. After approval, a person on your team sends the message and a record is kept.
 - [AI Ops](${origin}/en/products/ai-ops): A unified internal operations and approval back-office where AI prepares documents, reconciliations, and workflows for authorised staff sign-off. Automated workflows run only after a person approves them, with a complete approval trail.
 - [FIMMICK AI Platform](${origin}/en/products/aip): Bring your AI tools together under one bill. Manage each person’s access and usage limits, share brand knowledge and prepare to connect your existing tools. Work is published, sent or applied only after a person signs it off.
-- [AI GTM OS](${origin}/en/products/ai-gtm-os): An upstream go-to-market command layer for B2B growth, new-market entry, and Chinese companies going global, connecting positioning, content, media, and sales follow-up. AI prepares the work, your people decide.
+- [AI GTM OS](${origin}/en/products/ai-gtm-os): A go-to-market planning system for B2B growth, new-market entry, and Chinese companies going global, connecting positioning, content, media, and sales follow-up. AI prepares the work, your people decide.
 - [AI SME Solution](${origin}/en/products/ai-sme-solution): Get started with a straightforward setup for your small or medium-sized business. One standalone workspace brings together AI Website / AI eCommerce Site, GEO / AI SEO, and AI Content Studio / AI Content Calendar.
 - [AI Creator Studio](${origin}/en/products/ai-creator-studio): AI Creator Studio is the Brand-Side KOC Programme Studio: a dedicated brand-side workflow studio for external creator briefs, tailored script drafts, compliance review, and multi-creator launch schedules. It is not AI Content Studio.
 - [All products](${origin}/en/products): Start with the job that most affects whether you win the customer. Explore twelve products, two ways to get started and three ways to combine products as your needs grow. AI prepares the work, your people decide.
@@ -180,9 +180,9 @@ ${legacy.caseStudies}
 - [AI CRM](${origin}/zh-hant/products/crm-ops)：在同一個銷售工作台審閱 AI 擬備的回覆與跟進草稿，由團隊成員批准後親自發送並留底。AI Review 是 AI CRM 的內置審批功能，不設獨立產品。
 - [AI Ops](${origin}/zh-hant/products/ai-ops)：統一內部營運與分權審批後台——由 AI 預先備妥單據、對數與表單草稿，經授權人員審批後有序執行並完整留痕。自動化流程須經人員批准後才執行。
 - [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：將分散的 AI 工具集中管理，統一帳單，按員工設定權限及用量上限，讓團隊共用知識，並可接駁現有工作工具。須經人員簽批，才可發佈、寄出或套用。
-- [AI GTM OS](${origin}/zh-hant/products/ai-gtm-os)：拓展新市場、發展 B2B 業務或協助中企出海時，團隊可由研究市場定位開始，準備銷售物料，再協調各渠道的推廣工作。AI 負責準備，決定權在您的團隊。
-- [AI SME Solution](${origin}/zh-hant/products/ai-sme-solution)：單一工作區整合 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar，以輕量化導入為方向。
-- [AI Creator Studio](${origin}/zh-hant/products/ai-creator-studio)：AI Creator Studio 是品牌端 KOC 計劃管理工作室：專責品牌端外部創作者與 KOC 協作，集中管理活動簡報、差異化腳本起草、合規審閱與大檔期排程。它並不是 AI Content Studio。
+- [AI GTM OS](${origin}/zh-hant/products/ai-gtm-os)：拓展新市場、發展 B2B 業務或協助中企出海時，團隊可先研究市場定位，準備內容與媒體，再協調銷售跟進。AI 負責準備，決定權在您的團隊。
+- [AI SME Solution](${origin}/zh-hant/products/ai-sme-solution)：中小企可輕鬆起步，設定簡單直接。單一工作區整合 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar。
+- [AI Creator Studio](${origin}/zh-hant/products/ai-creator-studio)：AI Creator Studio 是品牌端 KOC 計劃管理工作室：專責管理品牌端與外部創作者及 KOC 的協作，集中處理活動簡報、度身訂造的腳本起草、合規審閱與多位創作者的上線排程。它並不是 AI Content Studio。
 
 - [關於 FIMMICK](${origin}/zh-hant/about)：FIMMICK 是以香港為總部的企業 AI 產品與平台公司，以服務支援落地。AI 負責準備，決定權在您的團隊。
 - [工作方式](${origin}/zh-hant/about/how-we-work)：FIMMICK 如何整合數據、Agent、工作流與審批：人為簽批、三種合作模式、有界限的起步與檢視點，以及正式報價會確認的事項。
