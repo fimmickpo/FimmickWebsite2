@@ -155,8 +155,8 @@ export const products: Product[] = [
     },
     whoFor: { en: "Brands that collect content materials from many people in the field.", zh: "需要從前線多人收集內容素材的品牌。" },
     supportedActions: {
-      en: ["Collect participant submissions through the WhatsApp number set up for your programme", "Check submissions against required fields", "Prepare content drafts from the materials", "Queue drafts for brand review"],
-      zh: ["透過已設定的號碼接收提交素材", "按必填項目檢查提交內容", "根據素材準備內容草稿", "把草稿排入品牌審閱隊列"],
+      en: ["Collect participant submissions through the WhatsApp number set up for your programme", "Check submissions against required fields", "Prepare content drafts from the materials", "Put drafts on the brand review list"],
+      zh: ["透過已設定的號碼接收提交素材", "按必填項目檢查提交內容", "根據素材準備內容草稿", "把草稿排入品牌審閱清單"],
     },
     exclusions: {
       en: ["Customer-service chat or enquiry replies", "Broadcast marketing messages", "Publishing without review"],

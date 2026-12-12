@@ -26,7 +26,7 @@ export const industries: Industry[] = [
     },
     sources: { en: ["Product master data", "Campaign calendar", "Brand facts and claims", "Store event details"], zh: ["產品主資料", "宣傳日程", "品牌資料及宣稱", "門市活動資料"] },
     journey: [
-      { step: { en: "Product record updated", zh: "更新產品紀錄" }, product: "website-cms", copy: { en: "Fields validated; gaps flagged.", zh: "驗證欄位並標示缺漏。" } },
+      { step: { en: "Product record updated", zh: "更新產品紀錄" }, product: "website-cms", copy: { en: "Fields checked; gaps flagged.", zh: "檢查欄位並標示缺漏。" } },
       { step: { en: "Launch content drafted", zh: "草擬新品內容" }, product: "creativemax", copy: { en: "Copy and visuals from the same facts.", zh: "文案及視覺均根據同一套資料。" } },
       { step: { en: "Brand and merchandising review", zh: "品牌及商品團隊審閱" }, human: true, copy: { en: "Approve, edit or return.", zh: "批准、修改或退回。" } },
       { step: { en: "Pages and campaign set exported", zh: "匯出頁面及宣傳組合" }, product: "website-cms", copy: { en: "Change history kept.", zh: "保留變更紀錄。" } },

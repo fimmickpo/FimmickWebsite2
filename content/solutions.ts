@@ -78,8 +78,8 @@ export const solutions: Solution[] = [
       zh: ["宣傳或內容簡報", "已確認的產品資料及宣稱", "品牌語調及視覺規範", "所需的渠道格式"],
     },
     outputs: {
-      en: ["Copy variants per channel", "Visual directions or generated variants", "Review status and comments", "Selected export package"],
-      zh: ["按渠道劃分的文案版本", "視覺方向或生成的視覺版本", "審閱狀態及意見", "選定的匯出套件"],
+      en: ["Copy variants per channel", "Visual directions or generated variants", "Review status and comments", "Selected export set"],
+      zh: ["按渠道劃分的文案版本", "視覺方向或生成的視覺版本", "審閱狀態及意見", "選定的匯出組合"],
     },
     products: ["creativemax", "whatsapp-aigc"],
     example: "content",

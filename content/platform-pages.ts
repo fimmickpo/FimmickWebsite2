@@ -180,7 +180,7 @@ export const capabilities: Capability[] = [
     title: { en: "Cut the waiting. Keep the judgement.", zh: "減少輪候，保留判斷。" },
     titleAccent: { en: "Keep the judgement.", zh: "保留判斷" },
     intro: {
-      en: "Redesign recurring work as visible workflows with approved inputs, clear owners, escalation rules and people deciding where it matters.",
+      en: "Redesign recurring work as visible workflows with approved inputs, clear owners, rules for when work must go to a person, and people deciding where it matters.",
       zh: "把重複工作重新設計為清晰可見的流程：輸入已確認、負責人清楚、設有轉交規則，重要環節由人決定。",
     },
     principle: {
@@ -283,9 +283,9 @@ export const buildingBlocks: { name: L; role: L; control: L }[] = [
   { name: { en: "How the work is done", zh: "流程說明" }, role: { en: "Purpose, steps, rules, reviewers and outputs, written down.", zh: "以文字寫明目的、步驟、規則、審閱人及輸出。" }, control: { en: "Changes are reviewed and earlier versions are kept", zh: "修改須經審閱並保留版本" } },
   { name: { en: "AI tasks", zh: "AI 任務" }, role: { en: "Prepares work step by step using only approved models and tools.", zh: "只使用已批准的模型及工具，逐步準備工作。" }, control: { en: "Only listed actions can run", zh: "只可執行清單列明的操作" } },
   { name: { en: "Checks", zh: "檢查" }, role: { en: "Automated rules for facts, formats and prohibited content.", zh: "針對資料、格式及禁用內容的自動規則。" }, control: { en: "See which items failed a check", zh: "不合格項目成為可見的例外" } },
-  { name: { en: "Review queue", zh: "審閱隊列" }, role: { en: "Where people approve, edit or return prepared work.", zh: "由人批准、修改或退回已準備工作的地方。" }, control: { en: "Your team knows who reviews the work next", zh: "團隊知道下一步由誰審閱" } },
+  { name: { en: "Review list", zh: "審閱清單" }, role: { en: "Where people approve, edit or return prepared work.", zh: "由人批准、修改或退回已準備工作的地方。" }, control: { en: "Your team knows who reviews the work next", zh: "團隊知道下一步由誰審閱" } },
   { name: { en: "Outputs & connections", zh: "輸出及串接" }, role: { en: "You receive a labelled export by default. Updates to connected systems require prior agreement.", zh: "預設提供附有標示的匯出檔。如需直接更新已連接的系統，須先議定安排。" }, control: { en: "We agree what each connection can do and test it", zh: "每項串接均先議定用途，再作測試" } },
-  { name: { en: "Records", zh: "紀錄" }, role: { en: "Sources, decisions, exceptions and exports for every run.", zh: "每次運作的來源、決定、例外及匯出。" }, control: { en: "Retention agreed per engagement", zh: "保存期按每項合作議定" } },
+  { name: { en: "Records", zh: "紀錄" }, role: { en: "Sources, decisions, exceptions and export files for every run.", zh: "每次運作的來源、決定、例外及匯出檔。" }, control: { en: "Retention agreed per engagement", zh: "保存期按每項合作議定" } },
 ];
 
 /* ------------------------------------------------------------------ */

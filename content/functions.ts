@@ -163,7 +163,7 @@ export const businessFunctions: BusinessFunction[] = [
     },
     workflows: [
       w({ en: "Policy and handbook answers", zh: "政策及員工手冊解答" }, { en: "Approved policies, FAQ library", zh: "已批准政策、常見問題庫" }, { en: "Draft answers citing the policy section", zh: "引用政策條文的解答草稿" }, { en: "HR reviews new or sensitive questions before replying", zh: "新問題或敏感問題由人力資源審閱後才回覆" }),
-      w({ en: "Onboarding pack preparation", zh: "入職資料準備" }, { en: "Role profile, checklists, policies", zh: "職位資料、清單、政策" }, { en: "Draft onboarding plan and welcome materials", zh: "入職計劃及歡迎資料草稿" }, { en: "Hiring manager and HR approve", zh: "由招聘經理及人力資源批准" }),
+      w({ en: "Onboarding materials preparation", zh: "入職資料準備" }, { en: "Role profile, checklists, policies", zh: "職位資料、清單、政策" }, { en: "Draft onboarding plan and welcome materials", zh: "入職計劃及歡迎資料草稿" }, { en: "Hiring manager and HR approve", zh: "由招聘經理及人力資源批准" }),
       w({ en: "Training content from real workflows", zh: "以真實流程製作培訓內容" }, { en: "Workflow documentation, worked examples", zh: "流程文件、實例" }, { en: "Draft exercises and quick-reference guides", zh: "練習及速查指南草稿" }, { en: "Training owner approves before use", zh: "由培訓負責人批准後使用" }),
       w({ en: "Internal request sorting", zh: "內部要求分流" }, { en: "Requests, categories", zh: "要求、類別" }, { en: "Sorted list with a suggested owner", zh: "附建議負責人的分類清單" }, { en: "HR assigns anything about an individual’s case", zh: "涉及個別員工個案的事項由人力資源分派" }),
     ],
