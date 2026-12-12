@@ -1438,7 +1438,7 @@
               "type": "ul",
               "items": [
                 "**AI Content Studio** — 團隊內部素材畫布。[AI Content Studio](/zh-hant/products/content-studio)",
-                "**AI Content Calendar** — 發佈前的檔期與批核管治。[AI Content Calendar](/zh-hant/products/content-calendar)",
+                "**AI Content Calendar** — 發佈前安排檔期及審批。[AI Content Calendar](/zh-hant/products/content-calendar)",
                 "**AI Ad Copilot** — 為支援的付費媒體分析，準備受人工把關的優化提案。[AI Ad Copilot](/zh-hant/products/ad-copilot)"
               ]
             },
@@ -1975,7 +1975,7 @@
           "type": "ul",
           "items": [
             "[**AI CRM**](/en/products/crm-ops) — draft → AI Review → human send",
-            "[**AI Content Calendar**](/en/products/content-calendar) — schedule and approval governance before publish",
+            "[**AI Content Calendar**](/en/products/content-calendar) — scheduling and approvals before publishing",
             "Solution for engagement: [Customer Engagement & Follow-up](/en/solutions/customer-engagement)"
           ]
         }
@@ -2037,7 +2037,7 @@
           "type": "ul",
           "items": [
             "**AI CRM** — 草稿 → AI Review → 人工發送。[AI CRM](/zh-hant/products/crm-ops)",
-            "**AI Content Calendar** — 發佈前的檔期與批核管治。[AI Content Calendar](/zh-hant/products/content-calendar)",
+            "**AI Content Calendar** — 發佈前安排檔期及審批。[AI Content Calendar](/zh-hant/products/content-calendar)",
             "互動方案：[Customer Engagement & Follow-up](/zh-hant/solutions/customer-engagement)"
           ]
         }

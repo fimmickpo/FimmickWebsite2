@@ -10,10 +10,10 @@ export const ABOUT_META: Record<string, { title: L; description: L }> = {
     },
   },
   "/about/how-we-work": {
-    title: { en: "How we work: governance, bounded start and gates", zh: "工作方式：治理、有界限的起步與關卡" },
+    title: { en: "How we work: approvals, a bounded start and review points", zh: "工作方式：審批、有界限的起步與檢視安排" },
     description: {
-      en: "How FIMMICK connects data, agents, workflows and approvals: human sign-off, three cooperation modes, a bounded start with gates, and what a quote confirms.",
-      zh: "FIMMICK 如何整合數據、Agent、工作流與審批：人為簽批、三種合作模式、有界限的起步與關卡，以及正式報價會確認的事項。",
+      en: "How FIMMICK connects data, agents, workflows and approvals: human sign-off, three cooperation modes, one defined scope to start with and reviews before proceeding, and what a quote confirms.",
+      zh: "FIMMICK 如何整合數據、Agent、工作流與審批：人為簽批、三種合作模式、先從一個明確範圍起步，再經檢視才繼續，以及正式報價會確認的事項。",
     },
   },
   "/about/why-fimmick": {

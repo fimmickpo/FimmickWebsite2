@@ -117,7 +117,7 @@ export const architecture = {
   title: { en: "How the work system operates", zh: "團隊的工作系統如何運作" } as L,
   lead: { en: "How the system is composed, rather than another tool catalogue.", zh: "說明系統如何組成，而不是再列工具目錄。" } as L,
   layers: [
-    { name: "Data Foundation", body: { en: "Integrates first-party data, search and social signals, internal knowledge and market intelligence.", zh: "整合第一方資料、搜尋與社群訊號、內部知識與市場情報。" } },
+    { name: "Data Foundation", body: { en: "Integrates first-party data, search and social signals, internal knowledge and market intelligence.", zh: "整合第一方資料、搜尋與社群訊號、內部知識與市場洞察。" } },
     { name: "Agent Orchestration", body: { en: "Dedicated agents collaborate by role: detect, analyse, create, execute and report.", zh: "專屬 Agents 依角色協作：偵測、分析、創作、執行與回報。" } },
     { name: "Workflow & Governance", body: { en: "Connects to existing systems and sets up approval, permissions, records and human takeover.", zh: "連接現有系統，設定審批、權限、記錄與人工接管。" } },
     { name: "Continuous Learning", body: { en: "Uses actual results to refine AI instructions, rules and content and to adjust how resources are used. Customer production data is not used to train shared models.", zh: "以真實結果持續調整提示、規則、內容與資源配置。不用客戶生產資料訓練共用模型。" } },
@@ -128,7 +128,7 @@ export const capabilities = {
   title: { en: "Capability view: growth, operations, customers and decisions", zh: "能力視角：增長、營運、客戶與決策" } as L,
   lead: { en: "Explore the twelve products by the work your team needs to do.", zh: "按團隊需要處理的工作，認識可供選擇的 12 項產品。" } as L,
   items: [
-    { title: { en: "Intelligence and content", zh: "情報與內容" }, body: { en: "Market intelligence and competitor monitoring, as well as content and creative work; also includes work related to GEO / AI SEO visibility.", zh: "市場情報與競品監測，以及內容與創意工作；亦包括 GEO / AI SEO 可見度相關工作。" } },
+    { title: { en: "Intelligence and content", zh: "洞察與內容" }, body: { en: "Market intelligence and competitor monitoring, as well as content and creative work; also includes work related to GEO / AI SEO visibility.", zh: "市場洞察與競品監測，以及內容與創意工作；亦包括 GEO / AI SEO 可見度相關工作。" } },
     { title: { en: "Process and operations", zh: "流程與營運" }, body: { en: "Document and report preparation, cross-system task collaboration, and SOP, quality and exception handling.", zh: "文件與報告準備、跨系統任務協作，以及 SOP、品質與例外處理。" } },
     { title: { en: "Customer interaction", zh: "客戶互動" }, body: { en: "Organise enquiries and follow-up, and hand them over to a real person when needed; service insights can also be organised.", zh: "整理查詢與跟進，並在需要時交由真人接手；亦可整理服務洞察。" } },
     { title: { en: "Knowledge and decision support", zh: "知識與決策支援" }, body: { en: "Organise enterprise knowledge into queryable, analysable support, to help the team make judgements.", zh: "把企業知識組成可查詢、可分析的支援，協助團隊判斷。" } },
@@ -136,7 +136,7 @@ export const capabilities = {
 };
 
 export const governance = {
-  title: { en: "Human authority and governance", zh: "人類掌權與治理" } as L,
+  title: { en: "Human authority and governance", zh: "由人掌握決定權及把關" } as L,
   principle: { en: "AI prepares the work; the team holds the key decisions.", zh: "AI 準備工作；團隊掌握關鍵決定。" } as L,
   body: { en: "Responsibility for data use, content acceptance and external publication is placed in the process.", zh: "把資料使用、內容接受與對外發佈的責任，放在流程裡。" } as L,
   limit: { en: "Tools will not automatically publish, use the budget on their own, automatically reply or automatically execute.", zh: "工具不會自動發佈、自行動用預算、自動回覆或自動執行。" } as L,
@@ -151,7 +151,7 @@ export const governance = {
 
 export const records = {
   title: { en: "Data, approval and records", zh: "資料、審批與紀錄" } as L,
-  lead: { en: "Governance as arrangements that can be checked: who provides the source, who approves, and what records are kept.", zh: "把治理落到可檢查的安排：誰提供來源、誰批准、留下甚麼紀錄。" } as L,
+  lead: { en: "Governance as arrangements that can be checked: who provides the source, who approves, and what records are kept.", zh: "以下把關安排均可核查：誰提供來源、誰批准、留下甚麼紀錄。" } as L,
   items: [
     { label: { en: "Source", zh: "來源" }, q: { en: "Who provides the source", zh: "誰提供來源" }, body: { en: "The source owner confirms the data and the scope of use.", zh: "來源負責人確認資料與使用範圍。" } },
     { label: { en: "Approval", zh: "審批" }, q: { en: "Who approves", zh: "誰批准" }, body: { en: "The designated reviewer checks, approves or requests changes.", zh: "指定審閱者核對、批准或要求修改。" } },
@@ -161,7 +161,7 @@ export const records = {
 
 /** Governance in real work: operating limits already set out on the product pages. */
 export const realWork = {
-  title: { en: "How governance operates in real work", zh: "治理如何在真實工作中運作" } as L,
+  title: { en: "How governance operates in real work", zh: "實際工作中如何把關" } as L,
   lead: { en: "Examples taken from operating limits already set out on the product pages.", zh: "以下以產品頁已說明的運作邊界為例。" } as L,
   items: [
     { product: "GEO / AI SEO", slug: "geo", body: { en: "The GEO / AI SEO work package is checked by a person; the tool will not change the site on its own.", zh: "GEO / AI SEO 工作包會先交由專人核對，工具不會自行更改您的網站。" } },
@@ -290,7 +290,7 @@ export const why = {
     { title: { en: "Start from the business problem", zh: "從業務問題出發" }, body: { en: "First define the process, the users and the responsibilities, then choose the data and the tools.", zh: "先定義流程、使用者與責任，再選數據與工具。" } },
     { title: { en: "End-to-end implementation", zh: "端到端實施" }, body: { en: "From diagnosis, build and trial through to go-live.", zh: "由診斷、建置、試行到上線。" } },
     { title: { en: "Localisation in Asia", zh: "亞洲本地化" }, body: { en: "Familiarity with Hong Kong and Asian markets, languages, platforms and cross-border customer behaviour.", zh: "熟悉香港及亞洲市場、語言、平台與跨境顧客行為。" } },
-    { title: { en: "Human approval and governance", zh: "人類審批與治理" }, body: { en: "Source, review, record and human takeover; the team retains the key decisions.", zh: "來源、審閱、記錄與人工接管，由團隊掌握關鍵決定。" } },
+    { title: { en: "Human approval and governance", zh: "由人審批及把關" }, body: { en: "Source, review, record and human takeover; the team retains the key decisions.", zh: "來源、審閱、記錄與人工接管，由團隊掌握關鍵決定。" } },
     { title: { en: "Sustainable operations", zh: "可持續營運" }, body: { en: "FIMMICK assists with ongoing delivery; you retain the key approvals.", zh: "由 FIMMICK 協助持續交付，您保留關鍵批准。" } },
   ] as { title: L; body: L }[],
 };

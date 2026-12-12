@@ -315,7 +315,7 @@ export const services: Service[] = [
     eyebrow: { en: "Trusted data for every workflow", zh: "每個流程都可依賴的資料" },
     summary: { en: "Map sources, check quality and confirm permissions for identity and event data before handing over connections.", zh: "我們會梳理數據來源、檢查資料質素，並確認可如何處理身份及事件資料，再將接駁好的系統交由您的團隊接手。" },
     problem: { en: "The same customer exists five times in five systems, and automation inherits the mess.", zh: "同一位顧客在五個系統中有五份紀錄，自動化流程亦承接了這些混亂。" },
-    deliverables: { en: ["Source map", "Rules for organising data and checking its quality", "Integration flows", "Handover documentation"], zh: ["來源地圖", "資料編排及質素檢查準則", "串接流程", "移交文件"] },
+    deliverables: { en: ["Source map", "Rules for organising data and checking its quality", "Integration flows", "Handover documentation"], zh: ["來源地圖", "整理資料及檢查質素的準則", "串接流程", "移交文件"] },
     inputs: { en: ["System access", "Data owners", "Privacy and consent requirements"], zh: ["系統存取權", "資料負責人", "私隱及同意要求"] },
     process: [
       { ...p("Map sources", "對照來源"), copy: { en: "What exists and who owns it.", zh: "現有資料及負責人。" } },

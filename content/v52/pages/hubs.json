@@ -1382,7 +1382,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "集可視化排程、發文前 AI 語氣合規檢查、跨部門審批與品牌靈感於一身，兼顧企業治理與精簡團隊自助營運。"
+                              "集可視化排程、發文前 AI 語氣合規檢查、跨部門審批與品牌靈感於一身，兼顧企業審批要求與精簡團隊自助營運。"
                             ]
                           }
                         ]
@@ -3378,7 +3378,7 @@
                               {
                                 "el": "li",
                                 "c": [
-                                  "Readiness heatmap"
+                                  "Readiness overview"
                                 ]
                               },
                               {
@@ -11557,7 +11557,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Develop a readiness heatmap and prioritised roadmap for discussion. Compare potential starting points using agreed considerations, not promised savings or outcomes."
+                      "Develop a readiness overview and prioritised roadmap for discussion. Compare potential starting points using agreed considerations, not promised savings or outcomes."
                     ]
                   },
                   {
@@ -11577,7 +11577,7 @@
               {
                 "el": "p",
                 "c": [
-                  "A readiness heatmap, prioritised roadmap and proposed workflow and governance directions. Programme participants, review points and boundaries are scoped with you; a roadmap is not a commitment that every initiative can be implemented."
+                  "A readiness overview, prioritised roadmap and proposed workflow and governance directions. Programme participants, review points and boundaries are scoped with you; a roadmap is not a commitment that every initiative can be implemented."
                 ]
               },
               {

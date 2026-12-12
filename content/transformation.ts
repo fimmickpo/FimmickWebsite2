@@ -35,13 +35,13 @@ export const workstreams: Workstream[] = [
     ],
     stages: [
       { title: { en: "Discover", zh: "了解" }, copy: { en: "Interview leaders and inspect priority workflows, systems and constraints.", zh: "訪談管理層，檢視重點流程、系統及限制。" }, details: { en: ["Leadership interviews", "Workflow inventory", "Data and system map"], zh: ["管理層訪談", "流程清單", "資料及系統地圖"] } },
-      { title: { en: "Assess", zh: "評估" }, copy: { en: "Rate opportunities on value, feasibility, risk and adoption, with the evidence behind each rating.", zh: "按價值、可行性、風險及推行難度評估機會，並附上每項評分的依據。" }, details: { en: ["Readiness heatmap", "Opportunity assessment", "Constraint register"], zh: ["準備度熱圖", "機會評估", "限制清單"] } },
-      { title: { en: "Prioritise", zh: "排序" }, copy: { en: "Choose a first workflow that can show value without hiding its dependencies.", zh: "選出一個既能展示價值、又不會掩蓋依賴條件的首個流程。" }, details: { en: ["Opportunity portfolio", "First-workflow thesis", "Trade-offs for leadership"], zh: ["機會組合", "首個流程論證", "供管理層取捨的選項"] } },
+      { title: { en: "Assess", zh: "評估" }, copy: { en: "Rate opportunities on value, feasibility, risk and adoption, with the evidence behind each rating.", zh: "按價值、可行性、風險及推行難度評估機會，並附上每項評分的依據。" }, details: { en: ["Readiness overview", "Opportunity assessment", "Constraint register"], zh: ["準備度概覽", "機會評估", "限制清單"] } },
+      { title: { en: "Prioritise", zh: "排序" }, copy: { en: "Choose a first workflow that can show value without hiding its dependencies.", zh: "選出一個既能展示價值、又不會掩蓋依賴條件的首個流程。" }, details: { en: ["Opportunity portfolio", "Reasons for choosing the first workflow", "Trade-offs for leadership"], zh: ["機會組合", "選擇首個流程的理由", "供管理層取捨的選項"] } },
       { title: { en: "Mobilise", zh: "啟動" }, copy: { en: "Turn the decision into owners, measures and a defined starting scope.", zh: "把決定轉化為負責人、衡量指標及明確的起步範圍。" }, details: { en: ["Owners and decision rights", "Baseline measures", "Starting scope"], zh: ["負責人及決策權", "基線指標", "起步範圍"] } },
     ],
     artifactLabel: { en: "Decision package (sample)", zh: "決策文件（示例）" },
     deliverables: [
-      { title: { en: "Readiness heatmap", zh: "準備度熱圖" }, copy: { en: "Workflow, data, systems, people and governance, rated with the evidence behind each rating.", zh: "就流程、資料、系統、人員及管治作出評級，並列出每項評級的依據。" } },
+      { title: { en: "Readiness overview", zh: "準備度概覽" }, copy: { en: "Workflow, data, systems, people and governance, rated with the evidence behind each rating.", zh: "就流程、資料、系統、人員及管治作出評級，並列出每項評級的依據。" } },
       { title: { en: "Opportunity portfolio", zh: "機會組合" }, copy: { en: "Candidate workflows compared on value, readiness, risk and dependencies.", zh: "按價值、準備度、風險及依賴條件比較候選流程。" } },
       { title: { en: "Constraint register", zh: "限制清單" }, copy: { en: "The data, integration, policy and capability gaps that must be resolved, each with an owner.", zh: "必須解決的資料、串接、政策及能力缺口，每項均有負責人。" } },
       { title: { en: "Leadership brief", zh: "管理層簡報" }, copy: { en: "A recommendation for the first workflow and what it depends on.", zh: "首個流程的建議及其依賴條件。" } },
@@ -60,7 +60,7 @@ export const workstreams: Workstream[] = [
     name: { en: "AI Strategy & Roadmap", zh: "AI 策略與路線圖" },
     leadershipQuestion: {
       en: "How should we sequence AI investment so each deployment builds reusable capability?",
-      zh: "AI 投資應如何排序，令每次部署都能累積可重用的能力？",
+      zh: "AI 投資應如何排序，令每次投入使用都能累積可重用的能力？",
     },
     questionAccent: { en: "builds reusable capability?", zh: "累積可重用的能力" },
     answer: {
@@ -80,22 +80,22 @@ export const workstreams: Workstream[] = [
       zh: ["業務重點及目標", "準備度評估結果（或同等的事實基礎）", "現有技術及供應商狀況", "預算及風險承受程度"],
     },
     lenses: [
-      { title: { en: "Value thesis", zh: "價值論證" }, copy: { en: "How AI changes cost, quality, speed, capacity or customer experience in specific work.", zh: "AI 如何在特定工作中改變成本、質素、速度、產能或顧客體驗。" } },
+      { title: { en: "The case for value", zh: "流程改變如何帶來價值" }, copy: { en: "How AI changes cost, quality, speed, capacity or customer experience in specific work.", zh: "AI 如何在特定工作中改變成本、質素、速度、產能或顧客體驗。" } },
       { title: { en: "How workflows are grouped", zh: "如何將流程分組" }, copy: { en: "Grouping workflows so data, integrations and review practices compound.", zh: "把流程歸組，令資料、串接及審閱做法得以累積。" } },
       { title: { en: "Operating model", zh: "營運模式" }, copy: { en: "What leaders direct, what teams own, what AI prepares and what systems record.", zh: "管理層指導甚麼、團隊負責甚麼、AI 準備甚麼、系統記錄甚麼。" } },
-      { title: { en: "Decision gates", zh: "決策關卡" }, copy: { en: "Points where leadership reviews evidence before committing the next stage.", zh: "管理層在投入下一階段前檢視證據的關卡。" } },
+      { title: { en: "Decision points", zh: "決策點" }, copy: { en: "Points where leadership reviews evidence before committing the next stage.", zh: "管理層先檢視證據，再決定是否投入下一階段。" } },
     ],
     stages: [
       { title: { en: "Frame", zh: "定框架" }, copy: { en: "Translate ambition into a small set of measurable outcomes.", zh: "把抱負轉化為少量可衡量的成果。" }, details: { en: ["Outcome hierarchy", "Principles", "Scope boundaries"], zh: ["成果層級", "原則", "範圍界限"] } },
       { title: { en: "Architect", zh: "規劃共用資源" }, copy: { en: "Connect priority workflows to shared data, platform and team capabilities.", zh: "把重點流程連繫到共用的資料、平台及團隊能力。" }, details: { en: ["The capabilities your team can share", "Workflow portfolio", "Reusable foundations"], zh: ["團隊可共用的能力", "流程組合", "可重用基礎"] } },
-      { title: { en: "Sequence", zh: "排次序" }, copy: { en: "Balance early evidence with the groundwork needed for scale.", zh: "在早期成果與規模化所需的基礎工作之間取得平衡。" }, details: { en: ["Illustrative roadmap", "Dependencies", "Decision gates"], zh: ["示例路線圖", "依賴條件", "決策關卡"] } },
+      { title: { en: "Sequence", zh: "排次序" }, copy: { en: "Balance early evidence with the groundwork needed for scale.", zh: "在早期成果與規模化所需的基礎工作之間取得平衡。" }, details: { en: ["Illustrative roadmap", "Dependencies", "Decision points"], zh: ["示例路線圖", "依賴條件", "決策點"] } },
       { title: { en: "Govern", zh: "定管治" }, copy: { en: "Set investment ownership, value tracking and a review cadence.", zh: "訂立投資責任、價值追蹤及檢討周期。" }, details: { en: ["Steering model", "Value tracking", "Review cadence"], zh: ["督導模式", "價值追蹤", "檢討周期"] } },
     ],
     artifactLabel: { en: "Transformation blueprint (sample)", zh: "轉型藍圖（示例）" },
     deliverables: [
-      { title: { en: "Value thesis", zh: "價值論證" }, copy: { en: "A concise link between priorities, workflow change and how progress will be measured.", zh: "簡明說明業務重點、流程轉變及進度衡量方式之間的關係。" } },
+      { title: { en: "The case for value", zh: "流程改變如何帶來價值" }, copy: { en: "A concise link between priorities, workflow change and how progress will be measured.", zh: "簡明說明業務重點、流程轉變及進度衡量方式之間的關係。" } },
       { title: { en: "Target operating model", zh: "目標營運模式" }, copy: { en: "Roles, decision rights and the relationship between people, AI tasks and systems.", zh: "角色、決策權，以及人員、AI 任務與系統之間的關係。" } },
-      { title: { en: "Prioritised roadmap", zh: "優先路線圖" }, copy: { en: "Sequenced workflows with owners, dependencies and decision gates.", zh: "按次序排列的流程，附負責人、依賴條件及決策關卡。" } },
+      { title: { en: "Prioritised roadmap", zh: "優先路線圖" }, copy: { en: "Sequenced workflows with owners, dependencies and decision points.", zh: "按次序排列的流程，附負責人、依賴條件及決策點。" } },
       { title: { en: "The capabilities your team can share", zh: "團隊可共用的能力" }, copy: { en: "The reusable data, integration and review layers behind the portfolio.", zh: "支撐整個組合的可重用資料、串接及審閱層面。" } },
     ],
     scope: {
@@ -204,7 +204,7 @@ export const workstreams: Workstream[] = [
     ],
     scope: {
       en: "Can run alongside a first workflow deployment or across a function. Training formats are agreed per audience.",
-      zh: "可與首個流程部署同步進行，或覆蓋整個部門；培訓形式按對象議定。",
+      zh: "可與首個流程投入使用同步進行，或覆蓋整個部門；培訓形式按對象議定。",
     },
     services: ["ai-training", "ai-transformation", "workflow-automation"],
     products: [],
@@ -217,8 +217,8 @@ export const workstreams: Workstream[] = [
  * organisations can start at any step.
  */
 export const programme: ProgrammeStep[] = [
-  { id: "audit", number: "01", name: { en: "Audit & maturity assessment", zh: "審視與成熟度評估" }, decision: { en: "Where are we ready, and where not yet?", zh: "我們在哪些方面已準備好？哪些方面仍未？" }, inputs: { en: "Objectives, workflow inventory, systems map", zh: "目標、流程清單、系統地圖" }, deliverable: { en: "Readiness heatmap and constraint register", zh: "準備度熱圖及限制清單" }, humanRole: { en: "Leadership sets priorities and confirms findings", zh: "管理層訂立優先次序並確認評估結果" }, workstream: "ai-readiness-maturity" },
-  { id: "identify", number: "02", name: { en: "Workflow identification", zh: "流程識別" }, decision: { en: "Which workflow should change first?", zh: "應先改變哪個流程？" }, inputs: { en: "Candidate workflows with volume and pain points", zh: "候選流程的工作量及痛點" }, deliverable: { en: "Opportunity portfolio and first-workflow thesis", zh: "機會組合及首個流程論證" }, humanRole: { en: "Function heads choose and own the first workflow", zh: "部門主管選定並負責首個流程" }, workstream: "strategy-roadmap" },
+  { id: "audit", number: "01", name: { en: "Audit & maturity assessment", zh: "審視與成熟度評估" }, decision: { en: "Where are we ready, and where not yet?", zh: "我們在哪些方面已準備好？哪些方面仍未？" }, inputs: { en: "Objectives, workflow inventory, systems map", zh: "目標、流程清單、系統地圖" }, deliverable: { en: "Readiness overview and constraint register", zh: "準備度概覽及限制清單" }, humanRole: { en: "Leadership sets priorities and confirms findings", zh: "管理層訂立優先次序並確認評估結果" }, workstream: "ai-readiness-maturity" },
+  { id: "identify", number: "02", name: { en: "Workflow identification", zh: "流程識別" }, decision: { en: "Which workflow should change first?", zh: "應先改變哪個流程？" }, inputs: { en: "Candidate workflows with volume and pain points", zh: "候選流程的工作量及痛點" }, deliverable: { en: "Opportunity portfolio and reasons for choosing the first workflow", zh: "機會組合及選擇首個流程的理由" }, humanRole: { en: "Function heads choose and own the first workflow", zh: "部門主管選定並負責首個流程" }, workstream: "strategy-roadmap" },
   { id: "design", number: "03", name: { en: "Workflow & agent design", zh: "流程與智能體設計" }, decision: { en: "What does AI prepare, and where do people decide?", zh: "AI 準備甚麼？人在哪裏決定？" }, inputs: { en: "Real examples, rules, systems touched", zh: "真實例子、規則、涉及的系統" }, deliverable: { en: "Workflow blueprint and input/output contract", zh: "流程藍圖及各項任務需要的資料及應交付的成果" }, humanRole: { en: "Workflow owner approves the design", zh: "流程負責人批准設計" }, workstream: "workflow-agent-design" },
   { id: "integrate", number: "04", name: { en: "Systems integration", zh: "系統串接" }, decision: { en: "Which connections are needed, and what may they do?", zh: "需要哪些串接？這些串接可以做甚麼？" }, inputs: { en: "Access to systems in scope, data rules", zh: "範圍內系統的存取權限、資料規則" }, deliverable: { en: "Tested connections or export routines", zh: "已測試的串接或匯出程序" }, humanRole: { en: "IT and data owners approve access", zh: "IT 及資料負責人批准存取" }, service: "data-hub" },
   { id: "enable", number: "05", name: { en: "Team enablement", zh: "團隊培訓" }, decision: { en: "Can the team run and review this confidently?", zh: "團隊能否有信心地運作及審閱？" }, inputs: { en: "Roles, the designed workflow, practice cases", zh: "角色、已設計的流程、練習個案" }, deliverable: { en: "Role-based training and operating playbook", zh: "按角色培訓及營運手冊" }, humanRole: { en: "Managers confirm readiness to go live", zh: "經理確認可以正式運作" }, service: "ai-training" },
