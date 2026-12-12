@@ -129,7 +129,7 @@ export const industries: Industry[] = [
       { step: { en: "Outlet record updated", zh: "更新分店資料" }, product: "website-cms", copy: { en: "Hours and menu checked.", zh: "檢查營業時間及餐牌。" } },
       { step: { en: "Local content drafted", zh: "草擬地區內容" }, product: "creativemax", copy: { en: "Per outlet, same brand rules.", zh: "按分店製作，品牌規範一致。" } },
       { step: { en: "Area manager review", zh: "區域經理審閱" }, human: true, copy: { en: "Approve or return.", zh: "批准或退回。" } },
-      { step: { en: "Enquiries assigned", zh: "分流查詢" }, product: "customer-ops", copy: { en: "Bookings and complaints to owners.", zh: "訂座及投訴轉交負責人。" } },
+      { step: { en: "Enquiries assigned", zh: "分派查詢" }, product: "customer-ops", copy: { en: "Bookings and complaints to owners.", zh: "訂座及投訴轉交負責人。" } },
     ],
     reviewPoints: { en: ["Area manager approves outlet content", "Complaints always go to a person"], zh: ["區域經理批准分店內容", "投訴一律交由專人處理"] },
     output: { en: "Accurate outlet pages, reviewed local promotions and owned enquiries.", zh: "準確的分店頁面、經審閱的地區優惠，以及有人負責的查詢。" },
