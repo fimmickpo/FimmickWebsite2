@@ -100,7 +100,7 @@ export const platformLayers: PlatformLayer[] = [
     question: { en: "What happened, and what can we improve?", zh: "發生了甚麼？有甚麼可以改善？" },
     explanation: {
       en: "Each export includes the selected output, its sources, review notes and any exceptions. Your team can use this record to reuse the work and see what to improve next time.",
-      zh: "每次匯出都會附上所選成果的資料來源、審閱意見，以及任何例外情況。您的團隊可參照這份紀錄重用成果，找出下次要改善的地方。",
+      zh: "每份匯出檔都包含所選成果、相關資料來源、審閱意見及任何例外情況。您的團隊可參照這份紀錄重用成果，找出下次要改善的地方。",
     },
     shows: {
       en: ["Output reference", "Review history", "Exception record"],

@@ -150,7 +150,7 @@ export const industries: Industry[] = [
       en: "Your team keeps listing details in spreadsheets, while buyers get in touch through portals, forms and messages. When a buyer asks about a property, it can be hard to tell whether the details are current or a colleague has already replied.",
       zh: "您的團隊用試算表記錄物業資料，買家則透過物業網站、表格及訊息查詢。收到查詢時，團隊往往難以確認資料是否仍然準確，也難以知道是否已有同事回覆買家。",
     },
-    sources: { en: ["Property records organised by field", "Approved development facts", "Enquiries from forms and portals", "Sales team assignment"], zh: ["按欄位整理的物業資料紀錄", "已確認的樓盤資料", "來自表格及物業網站的查詢", "銷售團隊分派規則"] },
+    sources: { en: ["Property records organised by field", "Approved development facts", "Enquiries from forms and portals", "Sales team assignment rules"], zh: ["按欄位整理的物業資料紀錄", "已確認的樓盤資料", "來自表格及物業網站的查詢", "銷售團隊分派規則"] },
     journey: [
       { step: { en: "Property record checked", zh: "檢查物業紀錄" }, product: "website-cms", copy: { en: "Floor area, facing and availability checked; gaps flagged.", zh: "檢查實用面積、座向及供應情況，並標示缺漏。" } },
       { step: { en: "Listing content drafted and reviewed", zh: "草擬及審閱物業內容" }, product: "website-cms", copy: { en: "Page updated from the same record.", zh: "以同一份紀錄更新頁面。" } },
@@ -178,7 +178,7 @@ export const industries: Industry[] = [
     sources: { en: ["Approved patient information", "Service and clinic records", "Enquiry categories marked human-only"], zh: ["已批准的病人資訊", "服務及診所紀錄", "標示為只限專人處理的查詢類別"] },
     journey: [
       { step: { en: "Enquiry classified", zh: "分類查詢" }, product: "customer-ops", copy: { en: "Clinical topics go straight to people.", zh: "臨床話題直接轉交專人。" } },
-      { step: { en: "Administrative reply drafted", zh: "草擬行政回覆" }, product: "customer-ops", copy: { en: "Hours, location, preparation info only.", zh: "只限營業時間、地點及準備事項。" } },
+      { step: { en: "Administrative reply drafted", zh: "草擬行政回覆" }, product: "customer-ops", copy: { en: "Draft replies cover only opening hours, location and how to prepare.", zh: "只限營業時間、地點及準備事項。" } },
       { step: { en: "Qualified staff review", zh: "合資格員工審閱" }, human: true, copy: { en: "Clinical judgement stays human.", zh: "臨床判斷由人負責。" } },
       { step: { en: "Education content refreshed", zh: "更新衞生教育內容" }, product: "creativemax", copy: { en: "From approved sources, clinically reviewed.", zh: "取材自已批准來源，並經臨床審閱。" } },
     ],

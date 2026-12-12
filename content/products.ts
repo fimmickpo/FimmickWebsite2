@@ -164,7 +164,7 @@ export const products: Product[] = [
     },
     dependencies: {
       en: ["A WhatsApp Business number set up with your provider", "Participant consent and submission rules", "A brand reviewer"],
-      zh: ["已設定的 WhatsApp Business 號碼及供應商", "參與者同意及提交規則", "品牌審閱人"],
+      zh: ["您已透過供應商設定的 WhatsApp Business 號碼", "參與者同意及提交規則", "品牌審閱人"],
     },
     output: { en: "Review-ready content drafts linked to the submitted materials.", zh: "連結提交素材、可供審閱的內容草稿。" },
     workflow: [
