@@ -231,7 +231,7 @@ export const services: Service[] = [
     inputs: { en: ["Store platform access", "Product data", "Analytics", "Campaign calendar"], zh: ["網店平台存取權", "產品資料", "分析數據", "宣傳日程"] },
     process: [
       { ...p("Audit", "審核"), copy: { en: "Catalogue and journey gaps.", zh: "產品目錄及旅程缺口。" } },
-      { ...p("Fix content", "修正內容"), copy: { en: "Structured product records and pages.", zh: "結構化產品紀錄及頁面。" } },
+      { ...p("Fix content", "修正內容"), copy: { en: "Product records organised by field, and pages.", zh: "按欄位整理的產品紀錄及頁面。" } },
       { ...p("Improve journeys", "改善旅程"), copy: { en: "Test and refine.", zh: "測試及調整。" } },
       { ...p("Measure", "衡量"), copy: { en: "Commercial reporting.", zh: "商業報告。" } },
     ],
@@ -256,7 +256,7 @@ export const services: Service[] = [
     eyebrow: { en: "Websites and journeys that convert", zh: "有助轉化的網站及顧客旅程" },
     summary: { en: "Build accessible websites, landing pages and customer journeys with consistently organised content.", zh: "我們為您設計及建立網站、登陸頁和顧客旅程，以一致的方式編排內容，並提供無障礙介面。" },
     problem: { en: "The website says one thing, campaigns say another, and every page change waits for a developer. Visitors leave before they find the answer or the next step.", zh: "網站與宣傳內容各說各話，每次修改頁面都要等待開發人員；訪客未找到答案或下一步便已離開。" },
-    deliverables: { en: ["Journey map and page structure", "Page and landing page designs", "Build on the agreed platform", "A structure your team can use for future content updates", "Measurement plan and launch checks"], zh: ["顧客旅程圖及頁面結構", "頁面及登陸頁設計", "於議定平台上建立", "方便日後更新的內容編排規格", "成效衡量計劃及推出前檢查"] },
+    deliverables: { en: ["Journey map and page structure", "Page and landing page designs", "Build on the agreed platform", "A structure your team can use for future content updates", "Measurement plan and launch checks"], zh: ["顧客旅程圖及頁面結構", "頁面及登陸頁設計", "於議定平台上建立", "方便團隊日後更新內容的結構", "成效衡量計劃及推出前檢查"] },
     inputs: { en: ["Business objective and audiences", "Brand guidelines and existing content", "Platform and hosting access", "Analytics access"], zh: ["業務目標及受眾", "品牌指引及現有內容", "平台及託管存取權", "分析工具存取權"] },
     process: [
       { ...p("Discover", "探索"), copy: { en: "Audiences, tasks and current journey gaps.", zh: "受眾、目標任務及現有旅程缺口。" } },
