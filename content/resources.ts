@@ -50,8 +50,8 @@ export const guides: Guide[] = [
     slug: "ai-readiness-checklist",
     title: { en: "AI readiness checklist", zh: "AI 準備度清單" },
     summary: {
-      en: "A practical checklist for leadership teams: value, workflow, data, systems, people and oversight questions to answer before committing to an AI workflow. Indicative self-assessment — not a diagnosis.",
-      zh: "供管理團隊使用的實用清單：在投入 AI 流程前，需要回答的價值、流程、資料、系統、人員及把關問題。屬參考性自我評估，並非診斷。",
+      en: "Before committing to an AI workflow, your leadership team can use this checklist to rate readiness across six areas. It covers value, workflow, data, systems, people and oversight. Indicative self-assessment — not a diagnosis.",
+      zh: "在決定是否投入資源推行 AI 流程前，您的管理團隊可用這份清單，為價值、流程、資料、系統、人員及把關六個範疇的準備度評分。屬參考性自我評估，並非診斷。",
     },
     topic: "ai-transformation",
     published: "2026-09-28",
@@ -70,8 +70,8 @@ export const guides: Guide[] = [
     slug: "workflow-planning-worksheet",
     title: { en: "Workflow planning worksheet", zh: "流程規劃工作紙" },
     summary: {
-      en: "A one-workflow worksheet: trigger, inputs, AI-prepared tasks, human decisions, exceptions, outputs and records. Use it to describe a workflow before discussing automation.",
-      zh: "針對單一流程的工作紙：觸發點、輸入、AI 準備的任務、人手決策、例外、輸出及記錄。可在討論自動化之前，先用它描述流程。",
+      en: "Before discussing automation, map one workflow from trigger and inputs to outputs and records. Use the worksheet to show what AI prepares, where people make decisions and which exceptions to plan for.",
+      zh: "討論自動化前，您可用這份工作紙梳理一個流程，從觸發點和所需資料寫到產出和記錄。列明哪些工作由 AI 準備、哪些環節需要人手決策，以及要預先考慮哪些例外情況。",
     },
     topic: "ai-transformation",
     published: "2026-09-28",
