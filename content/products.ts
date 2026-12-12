@@ -229,13 +229,13 @@ export const products: Product[] = [
     id: "website-cms",
     headlineAccent: { en: "to reviewed page updates", zh: "經審閱的頁面更新" },
     name: "AI Website",
-    descriptor: { en: "Structured records to reviewed page updates", zh: "由結構化紀錄到經審閱的頁面更新" },
+    descriptor: { en: "Records organised by field to reviewed page updates", zh: "由按欄位整理的資料紀錄到經審閱的頁面更新" },
     solution: "website-operations",
     availability: "discuss",
     exampleMode: "illustrative-sample",
     summary: {
-      en: "Ties page content to structured records, previews each change and logs who approved it.",
-      zh: "令頁面內容與結構化紀錄保持一致，預覽每次更新，並記錄批核人。",
+      en: "Ties page content to records organised by field, previews each change and logs who approved it.",
+      zh: "令頁面內容與按欄位整理的資料紀錄保持一致，預覽每次更新，並記錄批核人。",
     },
     whoFor: { en: "Teams maintaining product, property, service or location pages.", zh: "負責維護產品、物業、服務或分店頁面的團隊。" },
     supportedActions: {
@@ -258,8 +258,8 @@ export const products: Product[] = [
       { title: { en: "Export", zh: "匯出" }, copy: { en: "Export or publish with history.", zh: "匯出或發佈並保留紀錄。" } },
     ],
     distinction: {
-      en: "Website / CMS manages content accuracy. It does not run your shop’s transactions.",
-      zh: "Website / CMS 負責內容準確性，不處理網店交易。",
+      en: "Website / content management system manages content accuracy. It does not run your shop’s transactions.",
+      zh: "網站／內容管理系統負責內容準確性，不處理網店交易。",
     },
     example: "website-ops",
     faqs: [

@@ -150,7 +150,7 @@ export const industries: Industry[] = [
       en: "Listing details live in spreadsheets, enquiries arrive from portals, forms and messages, and no one can see which buyer has been followed up — or whether the listing they asked about is still accurate.",
       zh: "物業資料存放在試算表中，查詢來自物業網站、表格及訊息；沒有人能看到哪位買家已被跟進，亦不確定對方查詢的物業資料是否仍然準確。",
     },
-    sources: { en: ["Structured property records", "Approved development facts", "Enquiries from forms and portals", "Sales team routing"], zh: ["結構化物業紀錄", "已確認的樓盤資料", "來自表格及物業網站的查詢", "銷售團隊分派規則"] },
+    sources: { en: ["Property records organised by field", "Approved development facts", "Enquiries from forms and portals", "Sales team routing"], zh: ["按欄位整理的物業資料紀錄", "已確認的樓盤資料", "來自表格及物業網站的查詢", "銷售團隊分派規則"] },
     journey: [
       { step: { en: "Property record validated", zh: "驗證物業紀錄" }, product: "website-cms", copy: { en: "Floor area, facing and availability checked; gaps flagged.", zh: "檢查實用面積、座向及供應情況，並標示缺漏。" } },
       { step: { en: "Listing content drafted and reviewed", zh: "草擬及審閱物業內容" }, product: "website-cms", copy: { en: "Page updated from the same record.", zh: "以同一份紀錄更新頁面。" } },

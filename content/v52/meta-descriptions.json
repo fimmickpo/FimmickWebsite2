@@ -92,7 +92,7 @@
     "en": "CX work here means a clear answer path and a named next step — not a CX platform product."
   },
   "services/data-hub": {
-    "en": "Integration work starts with provenance and permission — not a new Data Hub product.",
+    "en": "Integration work starts with where the data comes from and how you may use it — not a new Data Hub product.",
     "zh-hant": "數據整合工作，由釐清數據來源與使用權限開始。",
     "zh-hans": "当同一记录存放于多处，或用途及权限并不清楚，接驳后的工作便会承接下来的问题。起步时，先确认来源是什么、由谁负责，以及获准的用途。"
   },
@@ -157,7 +157,7 @@
     "zh-hans": "把已确认的品牌资料，准备成团队可以修改和审阅的文案及视觉版本。是否采用，由您的团队决定。每次宣传若由零开始，产品资料便容易在不同版本之间走样；审阅若只留在聊天记录，事后也无从追查。"
   },
   "solutions/website-operations": {
-    "zh-hant": "內部資料更新後，網站內容仍須經您的團隊審閱，才可對外。上線與否由您確認。產品、物業或服務資料往往先在後台紀錄中更新，網站卻可能落後，有時更出現未經審閱的錯誤。",
+    "zh-hant": "資料更新後，網站內容仍須經您的團隊審閱，才可對外。上線與否由您確認。產品、物業或服務資料往往先在後台紀錄中更新，網站卻可能落後，有時更出現未經審閱的錯誤。",
     "zh-hans": "内部资料更新后，网站内容仍须经您的团队审阅，才可对外。上线与否由您确认。产品、物业或服务资料往往先在内部记录中更新，网站却可能落后，有时更出现未经审阅的错误。"
   }
 }

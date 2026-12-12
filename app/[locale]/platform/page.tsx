@@ -33,7 +33,7 @@ const platformDetail: { path: string; title: L; copy: L; cue?: L }[] = [
   { path: "/platform/architecture", cue: ui.readArchitecture, title: { en: "How the platform works", zh: "平台如何運作" }, copy: { en: "Follow one job from the first input to the final record and see who is responsible along the way.", zh: "由最初提供資料到最後留下紀錄，看看一項工作如何完成，以及各環節由誰負責。" } },
   { path: "/platform/agents", cue: ui.meetAgents, title: { en: "AI agents & tasks", zh: "AI 智能體與任務" }, copy: { en: "See what each agent needs and how you decide which tasks it can take on.", zh: "了解智能體需要哪些資料及工具，以及您如何決定可交由它處理的任務。" } },
   { path: "/platform/marketplace", cue: ui.seeTemplates, title: { en: "Workflow templates", zh: "流程範本" }, copy: { en: "Choose a workflow template to adapt to your data and review team.", zh: "選擇適合的流程範本，再配合您的資料及審閱安排作調整。" } },
-  { path: "/platform/integrations", title: { en: "Integrations", zh: "系統串接" }, copy: { en: "See what each connection to your CMS, CRM, messaging or data can do and who approves it.", zh: "了解內容管理、客戶管理、訊息及資料系統各可如何串接，以及由誰批准。" } },
+  { path: "/platform/integrations", title: { en: "Integrations", zh: "系統串接" }, copy: { en: "See what each connection to your content management system, CRM, messaging or data can do and who approves it.", zh: "了解內容管理、客戶管理、訊息及資料系統各可如何串接，以及由誰批准。" } },
   { path: "/platform/governance", title: { en: "Governance", zh: "管治" }, copy: { en: "Purpose-limited access, human decisions and visible records.", zh: "按目的限制存取、由人決策，以及清晰可見的記錄。" } },
   { path: "/platform/pricing", title: { en: "Pricing & engagement", zh: "收費及合作模式" }, copy: { en: "What drives cost and how we quote after scoping.", zh: "影響費用的因素，以及界定範圍後如何報價。" } },
 ];

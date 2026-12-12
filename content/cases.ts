@@ -50,7 +50,7 @@ export const cases: CaseStudy[] = [
     },
     scope: { en: ["Recurring research and listening briefs", "Content preparation and review", "Reporting commentary", "Enquiry and follow-up records"], zh: ["經常性研究及聆聽簡報", "內容準備及審閱", "報告評述", "查詢及跟進紀錄"] },
     workflowBefore: { en: ["Each team rebuilt briefs and reports from scratch", "Approvals happened in chat threads", "Learning stayed with individuals"], zh: ["各團隊每次由零開始整理簡報及報告", "批核在聊天記錄中進行", "經驗只留在個別同事身上"] },
-    workflowAfter: { en: ["Defined workflows with approved inputs", "AI prepares drafts; named people review", "Records kept so the next round improves"], zh: ["以已確認輸入界定流程", "AI 準備草稿，由指定人員審閱", "保留紀錄，令下一輪有所改善"] },
+    workflowAfter: { en: ["Defined workflows with approved inputs", "AI prepares drafts; named people review", "Records kept so the next round improves"], zh: ["以已批准的資料界定流程", "AI 準備草稿，由指定人員審閱", "保留紀錄，令下一輪有所改善"] },
     humanDecisions: { en: "Account leads and specialists approve every client-facing output. Commercial and creative judgement stays with people.", zh: "所有面向客戶的輸出均由客戶主管及專家批准；商業及創意判斷仍由人負責。" },
     dataFoundation: { en: "Internal templates, approved client briefs and brand facts, reporting exports.", zh: "內部範本、已確認的客戶簡報及品牌資料、報告匯出檔。" },
     outcome: { en: "The practical experience behind FIMMICK AI Platform and the transformation method: what to automate, where people must decide, and what records make work reusable.", zh: "成為 FIMMICK AI Platform 及轉型方法背後的實戰經驗：哪些工作應自動化、哪些地方必須由人決定，以及哪些記錄能令工作得以重用。" },

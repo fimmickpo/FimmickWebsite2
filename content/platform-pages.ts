@@ -62,7 +62,7 @@ export const capabilities: Capability[] = [
       zh: ["更早察覺品類及競爭對手動向", "列明來源的簡報", "各市場共用的證據基礎", "減少整理監察報告的時間"],
     },
     boundaries: {
-      en: ["Uses licensed or permitted sources only", "Does not respond publicly on your behalf", "Confidence is stated; conclusions are validated by people"],
+      en: ["Uses only licensed sources, or sources you are allowed to use", "Does not respond publicly on your behalf", "Confidence is stated; conclusions are validated by people"],
       zh: ["只使用已有授權或已獲同意使用的資料來源", "不會代您公開回應", "列明可信程度，結論由人核實"],
     },
     solution: "market-intelligence",
@@ -219,7 +219,7 @@ export const capabilityById = (id: CapabilityId) => capabilities.find((c) => c.i
 /** What every configured agent in FIMMICK AI Platform must define before it runs. */
 export const agentAnatomy: TitledCopy[] = [
   tc("Purpose", "目的", "One business job, written down: what the agent prepares and for whom.", "以文字寫明一項業務工作：智能體準備甚麼、為誰準備。"),
-  tc("Approved inputs", "已確認輸入", "The sources it may read — nothing broader by default.", "它可以讀取的來源——預設不會開放更多。"),
+  tc("Approved inputs", "已批准的資料", "The sources it may read — nothing broader by default.", "它可以讀取的來源——預設不會開放更多。"),
   tc("Tools the agent can use", "可使用的工具", "The actions it may take, and the ones it may never take.", "它可以採取的行動，以及永遠不可採取的行動。"),
   tc("What the agent must deliver", "交付要求", "The format, checks and quality criteria the output must meet.", "輸出必須符合的格式、檢查及質素準則。"),
   tc("Escalation rules", "轉交規則", "When it must stop and hand the work to a person.", "甚麼情況下必須停下並把工作交給專人。"),
@@ -229,7 +229,7 @@ export const agentAnatomy: TitledCopy[] = [
 export type TaskPattern = { name: L; does: L; example: L; never: L };
 
 export const taskPatterns: TaskPattern[] = [
-  { name: { en: "Monitor", zh: "監察" }, does: { en: "Watches approved sources on a schedule.", zh: "按時間表監察已確認的來源。" }, example: { en: "Competitor price pages, listening feeds", zh: "競爭對手價格頁、聆聽資料" }, never: { en: "Scrape sources you are not permitted to use", zh: "擷取您無權使用的資料來源" } },
+  { name: { en: "Monitor", zh: "監察" }, does: { en: "Watches approved sources on a schedule.", zh: "按時間表監察已確認的來源。" }, example: { en: "Competitor price pages, listening feeds", zh: "競爭對手價格頁、聆聽資料" }, never: { en: "Scrape sources you are not allowed to use", zh: "擷取您無權使用的資料來源" } },
   { name: { en: "Classify", zh: "分類" }, does: { en: "Sorts items by topic, urgency or owner.", zh: "按話題、緊急程度或負責人分類。" }, example: { en: "Enquiries, mentions, requests", zh: "查詢、提及、要求" }, never: { en: "Decide a complaint or sensitive case", zh: "決定投訴或敏感個案" } },
   { name: { en: "Draft", zh: "草擬" }, does: { en: "Prepares text or visual directions from approved facts.", zh: "根據已確認資料準備文字或視覺方向。" }, example: { en: "Captions, replies, briefs, listings", zh: "文案、回覆、簡報、資料頁" }, never: { en: "Publish or send without approval", zh: "未經批准發佈或發送" } },
   { name: { en: "Compare", zh: "比較" }, does: { en: "Checks one version against another or against a rule.", zh: "把一個版本與另一版本或規則比較。" }, example: { en: "Draft vs brand rules; this month vs last", zh: "草稿與品牌規範；本月與上月" }, never: { en: "Overrule the reviewer’s judgement", zh: "推翻審閱人的判斷" } },

@@ -269,7 +269,7 @@ export const services: Service[] = [
     reviewResponsibility: { en: "You approve designs, content and the go-live decision.", zh: "由您批准設計、內容及正式推出的決定。" },
     included: { en: ["Agreed pages and templates", "Accessibility and performance checks before launch", "Handover and editor guidance"], zh: ["議定的頁面及範本", "推出前的無障礙及效能檢查", "移交及編輯指引"] },
     excluded: { en: ["Hosting, domain and licence fees", "Ongoing content production (scoped separately)", "Payment and order systems"], zh: ["託管、網域及授權費用", "持續內容製作（另行界定）", "付款及訂單系統"] },
-    thirdParty: { en: "Hosting, CMS and plug-in providers' terms and limits apply.", zh: "須遵守託管、CMS 及外掛供應商的條款及限制。" },
+    thirdParty: { en: "Hosting, content management system and plug-in providers' terms and limits apply.", zh: "須遵守託管、內容管理系統及外掛供應商的條款及限制。" },
     sample: { label: { en: "Sample page brief", zh: "頁面簡報示例" }, rows: { en: [["Page", "Service enquiry landing page (sample)"], ["Visitor task", "Understand the offer and send an enquiry"], ["Content needed", "Three approved facts, FAQ, contact form"], ["Measure", "Enquiry completion rate"]], zh: [["頁面", "服務查詢登陸頁（示例）"], ["訪客任務", "了解服務並提交查詢"], ["所需內容", "三項已確認資料、常見問題、聯絡表格"], ["衡量", "查詢完成率"]] } },
     startingScope: { en: "One landing page or one priority journey on your current platform.", zh: "在現有平台上建立一個登陸頁或一條重點顧客旅程。" },
     products: ["website-cms", "aiso"],

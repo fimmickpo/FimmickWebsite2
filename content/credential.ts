@@ -264,7 +264,7 @@ export const nextSteps = {
   lead: { en: "Start a bounded conversation.", zh: "開始一段有界限的對話。" } as L,
   items: [
     { title: { en: "Select the work and the person responsible", zh: "選定工作與負責人" }, body: { en: "One piece of work, the data that can be used, and the operating and review roles.", zh: "一項工作、可用資料、操作及審閱角色。" } },
-    { title: { en: "Look at the relevant inputs and outputs", zh: "看相關輸入與輸出" }, body: { en: "Use permitted samples and scenarios to confirm the functions and the limits.", zh: "用允許的樣本與場景，確認功能和限制。" } },
+    { title: { en: "Look at the relevant inputs and outputs", zh: "看相關輸入與輸出" }, body: { en: "Use samples and scenarios you are allowed to use to confirm the functions and the limits.", zh: "用允許的樣本與場景，確認功能和限制。" } },
     { title: { en: "Decide whether to start", zh: "決定是否啟動" }, body: { en: "The scope and the arrangements after approval are subject to a formal quotation.", zh: "範圍與批准後的安排，以正式報價為準。" } },
   ] as { title: L; body: L }[],
 };

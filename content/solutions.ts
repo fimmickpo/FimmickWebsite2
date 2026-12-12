@@ -103,7 +103,7 @@ export const solutions: Solution[] = [
     },
     faqs: [
       { q: { en: "Who owns the approved content?", zh: "已批准的內容由誰擁有？" }, a: { en: "Content ownership follows your agreement with FIMMICK. The workflow records who approved each item.", zh: "內容擁有權按您與 FIMMICK 的協議處理；流程會記錄每項內容由誰批准。" } },
-      { q: { en: "Can we use our own brand guidelines?", zh: "可以使用我們自己的品牌指引嗎？" }, a: { en: "Yes. Each workflow follows your approved guidance on tone, claims and visuals.", zh: "可以。每個流程都遵循您已批准的品牌指引，包括用語風格、宣傳聲稱及視覺要求。" } },
+      { q: { en: "Can we use our own brand guidelines?", zh: "可以使用我們自己的品牌指引嗎？" }, a: { en: "Yes. Each workflow follows your approved guidance on tone, claims and visuals.", zh: "可以。每個流程都會遵循您已批准的語調、宣稱及視覺規範。" } },
     ],
     services: ["content-creative", "digitalmarketing", "koc-community"],
     industries: ["retail-ecommerce", "beauty-luxury", "food-beverage", "hospitality-travel"],
@@ -169,16 +169,16 @@ export const solutions: Solution[] = [
     name: { en: "Website, Commerce & Operations", zh: "網站、電商與日常營運" },
     short: { en: "Website operations", zh: "網站營運" },
     job: {
-      en: "Keep website and listing content accurate by turning structured records into reviewed page updates.",
-      zh: "把結構化紀錄轉化為經審閱的頁面更新，令網站及產品／物業資料保持準確。",
+      en: "Keep website and listing content accurate by turning records organised by field into reviewed page updates.",
+      zh: "把按欄位整理的資料紀錄轉化為經審閱的頁面更新，令網站及產品／物業資料保持準確。",
     },
     problem: {
       en: "Product, property or service details change in spreadsheets, and the website catches up days later — sometimes with mistakes nobody reviewed.",
       zh: "產品、物業或服務資料在試算表中更新，網站卻要數日後才跟上，有時更出現無人審閱的錯誤。",
     },
     deliverable: {
-      en: "A structured record, a reviewed content update, a page preview or export, and the change history.",
-      zh: "結構化紀錄、經審閱的內容更新、頁面預覽或匯出檔，以及變更紀錄。",
+      en: "A record organised by field, a reviewed content update, a page preview or export, and the change history.",
+      zh: "按欄位整理的資料紀錄、經審閱的內容更新、頁面預覽或匯出檔，以及變更紀錄。",
     },
     inputs: {
       en: ["Product, listing or service records organised by field", "Field rules and required values", "Page templates", "Approval owner for each content type"],
@@ -191,7 +191,7 @@ export const solutions: Solution[] = [
     products: ["website-cms"],
     example: "website-ops",
     workflow: [
-      { title: { en: "Update the record", zh: "更新紀錄" }, copy: { en: "A change starts in the structured record, not in page copy.", zh: "每項變更都由結構化紀錄開始，而不是直接改動頁面文字。" } },
+      { title: { en: "Update the record", zh: "更新紀錄" }, copy: { en: "A change starts in the record organised by field, not in page copy.", zh: "每項變更都由按欄位整理的資料紀錄開始，而不是直接改動頁面文字。" } },
       { title: { en: "Validate fields", zh: "驗證欄位" }, copy: { en: "Required fields and rules are checked; gaps are flagged instead of guessed.", zh: "檢查必填欄位及規則；缺漏會被標示，而不是自行猜測填補。" } },
       { title: { en: "Review the change", zh: "審閱變更" }, copy: { en: "The owner sees the before/after fields and the page preview, then approves or returns it.", zh: "負責人查看更新前後的欄位及頁面預覽，再決定批准或退回。" } },
       { title: { en: "Export and log", zh: "匯出與記錄" }, copy: { en: "Once your content management system is set up, approved updates can be exported or published through it. A record of each change is kept.", zh: "內容管理系統設定完成後，便可透過系統匯出或發佈已獲批准的更新。每項變更均有紀錄。" } },

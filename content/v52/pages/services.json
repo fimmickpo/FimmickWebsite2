@@ -911,7 +911,7 @@
       "scopeNote": "The work described here is a starting point for discussion, not a fixed package. We will agree the work, required inputs, review responsibilities and relevant system constraints before proceeding.",
       "title": "Data hub & integration: see where your data comes from and how you may use it",
       "intro": [
-        "Integration work starts with provenance and permission — not a new Data Hub product.",
+        "Integration work starts with where the data comes from and how you may use it — not a new Data Hub product.",
         "Data integration is a service. FIMMICK offers **no Data Hub product**. Start by identifying where the data comes from, how you may use it, who can approve access and which product will use it. You can choose **FIMMICK AI Platform** to manage team access and staff AI usage, or buy other products independently."
       ],
       "sections": [

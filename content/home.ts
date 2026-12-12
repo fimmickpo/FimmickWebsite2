@@ -210,7 +210,7 @@ export const startOptions: { id: "product" | "deployment" | "managed"; title: L;
     id: "product",
     title: { en: "Use a product", zh: "使用產品" },
     forWho: { en: "Your team runs the workflow. FIMMICK sets up the product for you.", zh: "您的團隊負責日常工作，FIMMICK 為您設定產品。" },
-    includes: { en: ["One product set up for the way your team handles one task", "Approved inputs and review step set up", "Onboarding for your reviewers"], zh: ["按一項工作的流程為您設定一項產品", "設定已確認輸入及審閱步驟", "為審閱人提供上手培訓"] },
+    includes: { en: ["One product set up for the way your team handles one task", "Approved inputs and review step set up", "Onboarding for your reviewers"], zh: ["按一項工作的流程為您設定一項產品", "設定已批准的資料及審閱步驟", "為審閱人提供上手培訓"] },
     youProvide: { en: "A workflow owner, approved facts and reviewers.", zh: "流程負責人、已確認資料及審閱人。" },
     cta: { en: "Discuss your setup", zh: "商討如何開始使用" },
     intent: "configuration",
