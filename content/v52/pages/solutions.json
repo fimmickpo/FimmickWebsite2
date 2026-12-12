@@ -113,7 +113,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Related official products are introduced by their public short descriptions. The public name for the back office is AI Ops, at `/products/ai-ops`."
+                      "Your team can review pending back-office work in AI Ops."
                     ]
                   }
                 ]
@@ -319,7 +319,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "相關官方產品以其公開簡介說明。後台產品的公開名稱是 AI Ops，路徑為 `/products/ai-ops`。"
+                      "您的團隊可以在 AI Ops 審閱後台待辦事項。"
                     ]
                   }
                 ]

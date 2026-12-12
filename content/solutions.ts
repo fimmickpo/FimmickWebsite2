@@ -50,7 +50,7 @@ export const solutions: Solution[] = [
     faqs: [
       { q: { en: "Is AI-search visibility the same as social listening?", zh: "AI 搜尋曝光與社交聆聽是同一回事嗎？" }, a: { en: "No. Listening looks at public conversation. Our GEO scan shows how ready your website is to be found and recommended by AI search; it measures readiness, it does not track AI mentions or guarantee citations. The two use different data and are reported separately.", zh: "不是。社交聆聽著眼於網上公開討論；GEO 體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。兩者資料來源不同，會分開報告。" } },
       { q: { en: "Which sources can you monitor?", zh: "可以監察哪些來源？" }, a: { en: "Only sources we have permission to use for your project — typically public platforms available through licensed tools, or exports you supply. We confirm coverage before starting.", zh: "我們只會使用這次合作可以使用的來源，一般是透過授權工具取得的公開平台資料，或由您提供的匯出檔。開始前會先確認覆蓋範圍。" } },
-      { q: { en: "Do you guarantee a ranking in AI answers?", zh: "你們會保證 AI 答案中的排名嗎？" }, a: { en: "No one can guarantee how an AI assistant will answer. We define the questions, record the answers on a date and recommend improvements you can act on.", zh: "沒有人能保證 AI 助手會如何回答。我們會界定問題、按日期記錄答案，並提出您可以執行的改善建議。" } },
+      { q: { en: "Can you guarantee where my brand appears in AI answers?", zh: "您能保證我的品牌在 AI 答案中的排名嗎？" }, a: { en: "No one can guarantee how an AI assistant will answer. We define the questions, record the answers on a date and recommend improvements you can act on.", zh: "沒有人能保證 AI 助手會如何回答。我們會界定問題、按日期記錄答案，並提出您可以執行的改善建議。" } },
     ],
     services: ["social-listening", "seo-aeo", "business-intelligence"],
     industries: ["beauty-luxury", "hospitality-travel", "b2b-professional-services", "food-beverage"],
@@ -209,7 +209,7 @@ export const solutions: Solution[] = [
       zh: "一個網站上的一類內容（例如產品或物業資料），設一位批核負責人。",
     },
     faqs: [
-      { q: { en: "Do you manage stock, payments or orders?", zh: "你們會管理庫存、付款或訂單嗎？" }, a: { en: "No. This solution prepares and reviews content. Commerce transactions stay in your commerce platform.", zh: "不會。此方案負責準備及審閱內容；交易仍在您的電商平台處理。" } },
+      { q: { en: "Does this solution manage stock, payments or orders?", zh: "這個方案會管理庫存、付款或訂單嗎？" }, a: { en: "No. This solution prepares and reviews content. Commerce transactions stay in your commerce platform.", zh: "不會。此方案負責準備及審閱內容；交易仍在您的電商平台處理。" } },
       { q: { en: "Which content management systems do you work with?", zh: "支援哪些內容管理系統？" }, a: { en: "We confirm compatibility during scoping. Where publishing is not connected, the output is an export your team uploads.", zh: "我們會在界定範圍時確認兼容性；如未連接發佈功能，輸出會是由團隊自行上載的匯出檔。" } },
       { q: { en: "Can updates go live without approval?", zh: "更新可以不經負責人批准便上線嗎？" }, a: { en: "No. Every change needs its owner’s approval before it reaches a page, and the change history shows who approved it.", zh: "不可以。每項變更在上載頁面前都需要負責人批准，變更紀錄亦會顯示由誰批准。" } },
     ],
