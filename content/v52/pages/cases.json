@@ -354,7 +354,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "We set up an enquiry workflow: a course knowledge base built from confirmed information, with enquiry classification, reply drafts and escalation. Replies are drafted from confirmed course information and templates, and sensitive or complex cases go straight to admin staff."
+              "text": "We built a knowledge base from confirmed course information and set up a workflow to classify enquiries and draft replies using that information and templates. Sensitive or complex cases go straight to admin staff."
             }
           ]
         },
@@ -407,7 +407,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "我們設定了一套查詢處理流程：以已確認的資料建立課程知識庫，並設定查詢分類、回覆草稿及轉介機制。回覆以已確認的課程資料及範本起草，敏感或複雜個案則直接交由行政職員處理。"
+              "text": "我們以已確認的課程資料建立知識庫，並設定流程，為查詢分類，再按這些資料及範本草擬回覆。敏感或複雜的個案會直接交由行政職員處理。"
             }
           ]
         },
