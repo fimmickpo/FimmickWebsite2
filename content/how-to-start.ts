@@ -8,8 +8,8 @@ export const howToStartCopy = {
 };
 
 export const howToStartFaqs: { q: L; a: L }[] = [
-  { q: { en: "Can we buy a service without the platform?", zh: "可以只購買服務而不使用平台嗎？" }, a: { en: "Yes. Services and transformation work can be commissioned on their own.", zh: "可以。服務及轉型工作均可單獨委託。" } },
-  { q: { en: "Where are prices?", zh: "價格在哪裏？" }, a: { en: "Scope drives price, so we quote after the scope conversation. Earlier price plans on the previous website no longer apply.", zh: "價格取決於範圍，因此我們會在範圍傾談後報價；舊網站的價格方案已不再適用。" } },
+  { q: { en: "Can we buy a service without the platform?", zh: "可以只購買服務而不使用平台嗎？" }, a: { en: "Yes. Services and transformation work can be arranged on their own.", zh: "可以。服務及轉型工作均可單獨安排。" } },
+  { q: { en: "Where are prices?", zh: "價格在哪裏？" }, a: { en: "We give you a quote after we discuss what the work will cover. The pricing plans on our previous website no longer apply.", zh: "我們會先與您商討工作範圍，再提供報價。舊網站的收費方案已不再適用。" } },
   { q: { en: "Is a demo request a confirmed meeting?", zh: "預約示範是否即確認會面？" }, a: { en: "No. It is a request. We confirm a time with you by email.", zh: "不是，這只是一個要求；我們會以電郵與您確認時間。" } },
 ];
 
