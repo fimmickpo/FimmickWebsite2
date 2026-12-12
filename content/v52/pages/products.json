@@ -238,7 +238,7 @@
                           "Your team decides on fixes."
                         ]
                       },
-                      " With an authorised account, you can draft a GEO / AI SEO implementation pack for your web team. It can include llms.txt, suggested changes to robots.txt and FAQ JSON-LD for your FAQ content. A person reviews the draft and applies it through your own site process."
+                      " With an authorised account, you can draft a GEO / AI SEO implementation set for your web team. It can include llms.txt, suggested changes to robots.txt and FAQ JSON-LD for your FAQ content. A person reviews the draft and applies it through your own site process."
                     ]
                   },
                   {
@@ -398,7 +398,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Check the GEO / AI SEO implementation pack for errors before your team applies any changes. Approving a draft records your decision only. It does not publish changes."
+                      "Check the GEO / AI SEO implementation set for errors before your team applies any changes. Approving a draft records your decision only. It does not publish changes."
                     ]
                   },
                   {
@@ -763,7 +763,7 @@
                           "由團隊決定修正。"
                         ]
                       },
-                      "如帳戶已獲授權，您可為網站團隊擬備 GEO / AI SEO 工作包，當中可包括 llms.txt、robots.txt 修補檔，以及用於常見問題的 FAQ JSON-LD。草稿由人員審閱，再按您的網站流程套用。"
+                      "如帳戶已獲授權，您可為網站團隊草擬 GEO / AI SEO 工作包，當中可包括 llms.txt、robots.txt 修補檔，以及用於常見問題的 FAQ JSON-LD。草稿由人員審閱，再按您的網站流程套用。"
                     ]
                   },
                   {
@@ -923,7 +923,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "GEO / AI SEO 工作包屬草稿，可能有錯誤，請由團隊核對後自行套用。批准草稿只會留下決定紀錄，不會發佈任何內容。"
+                      "GEO / AI SEO 工作包是草稿，可能有錯誤，請由團隊核對後自行套用。批准草稿只會留下決定紀錄，不會發佈任何內容。"
                     ]
                   },
                   {
