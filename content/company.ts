@@ -26,7 +26,7 @@ export const offices: { name: L; address?: L; phone?: string; email: string; hq?
 export const timeline: { year: string; title: L; copy: L }[] = [
   { year: "2012", title: { en: "Expanded to Taiwan", zh: "拓展至台灣" }, copy: { en: "We gained experience running the business across borders.", zh: "拓展台灣業務，讓我們累積了跨境營運經驗。" } },
   { year: "2019", title: { en: "MarTech and automation", zh: "營銷科技與自動化" }, copy: { en: "Moved beyond campaigns into CRM, analytics, data and automation.", zh: "由宣傳延伸至 CRM、分析、數據及自動化。" } },
-  { year: "2024", title: { en: "AI platform work begins", zh: "展開 AI 平台工作" }, copy: { en: "FIMMICK began setting up AI to help with its own recurring work.", zh: "FIMMICK 開始建立 AI，協助處理自身的重複性工作。" } },
+  { year: "2024", title: { en: "AI platform work begins", zh: "展開 AI 平台工作" }, copy: { en: "FIMMICK began setting up AI to help with its own recurring work.", zh: "FIMMICK 開始運用 AI 協助處理自己的日常工作。" } },
   { year: "2026", title: { en: "Agentic AI Platform & Business Solutions", zh: "企業 AI 智能體平台與業務解決方案" }, copy: { en: "FIMMICK AI Platform, twelve products, transformation practice, specialist services and a built ecosystem, presented as one business.", zh: "FIMMICK AI Platform、十二項產品、轉型實務、專業服務及自建生態系統，以單一業務呈現。" } },
 ];
 
