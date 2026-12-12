@@ -186,7 +186,7 @@ export const workstreams: Workstream[] = [
     lenses: [
       { title: { en: "Purpose & boundaries", zh: "目的與界限" }, copy: { en: "Every rule tied to a purpose, a risk level and an accountable owner.", zh: "每條規則都對應一個目的、風險級別及問責負責人。" } },
       { title: { en: "Review responsibilities", zh: "審閱責任" }, copy: { en: "Who reviews which outputs, against which checklist, and how often.", zh: "誰按哪份清單、以甚麼頻率審閱哪些輸出。" } },
-      { title: { en: "Escalation", zh: "上報機制" }, copy: { en: "What happens with exceptions, complaints and incidents.", zh: "例外、投訴及事故如何處理。" } },
+      { title: { en: "Exceptions & incidents", zh: "上報機制" }, copy: { en: "What happens with exceptions, complaints and incidents.", zh: "例外、投訴及事故如何處理。" } },
       { title: { en: "Enablement", zh: "能力建立" }, copy: { en: "Practical training for leaders, operators and reviewers on their real work.", zh: "以實際工作為本，為管理層、操作人員及審閱人提供培訓。" } },
     ],
     stages: [
@@ -199,7 +199,7 @@ export const workstreams: Workstream[] = [
     deliverables: [
       { title: { en: "Responsibility chart", zh: "責任分工表" }, copy: { en: "Who prepares, reviews, approves and is informed for each workflow step.", zh: "每個流程步驟由誰準備、審閱、批准及知會。" } },
       { title: { en: "Review checklist", zh: "審閱清單" }, copy: { en: "What reviewers check before approving an output.", zh: "審閱人批准輸出前需要檢查的項目。" } },
-      { title: { en: "Escalation route", zh: "上報路線" }, copy: { en: "How exceptions and incidents move to the right person.", zh: "例外及事故如何轉交合適人員。" } },
+      { title: { en: "Path to the right person", zh: "上報路線" }, copy: { en: "How exceptions and incidents move to the right person.", zh: "例外及事故如何轉交合適人員。" } },
       { title: { en: "Adoption plan", zh: "推行計劃" }, copy: { en: "Training, support and the measures used to see whether the change is working.", zh: "培訓、支援，以及用來判斷轉變是否奏效的指標。" } },
     ],
     scope: {

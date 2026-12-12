@@ -122,7 +122,7 @@ export const products: Product[] = [
       en: ["Approved product facts and brand rules", "A named reviewer", "Agreed channel formats"],
       zh: ["已確認的產品資料及品牌規範", "指定審閱人", "已確認的渠道格式"],
     },
-    output: { en: "Reviewed copy and visual variants in a labelled export.", zh: "已審閱的文案及視覺版本，以已標示的匯出檔提供。" },
+    output: { en: "Reviewed copy and visual variants in a labelled export file.", zh: "已審閱的文案及視覺版本，以已標示的匯出檔提供。" },
     workflow: [
       { title: { en: "Brief", zh: "簡報" }, copy: { en: "Campaign goal, audience and formats.", zh: "宣傳目標、受眾及格式。" } },
       { title: { en: "Draft", zh: "草稿" }, copy: { en: "Variants prepared from approved facts.", zh: "根據已確認資料準備不同版本。" } },

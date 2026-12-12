@@ -192,7 +192,7 @@ export const businessFunctions: BusinessFunction[] = [
     headlineAccent: { en: "sensitive cases handed to a person.", zh: "敏感個案交由同事處理" },
     owner: { en: "For customer service, CRM and loyalty leads", zh: "適合客戶服務、CRM 及會員主管" },
     summary: {
-      en: "Enquiry replies prepared from an approved answer library, with sensitive cases routed to people.",
+      en: "Enquiry replies prepared from an approved answer library, with sensitive cases handed to people.",
       zh: "以已批准的答案庫準備查詢回覆，敏感事項則交由專人處理。",
     },
     problem: {
@@ -210,7 +210,7 @@ export const businessFunctions: BusinessFunction[] = [
       zh: ["退款及賠償", "投訴處理結果", "答案庫以外的回覆"],
     },
     sample: {
-      label: { en: "Sample routed conversation", zh: "對話分流示例" },
+      label: { en: "Sample assigned conversation", zh: "對話分流示例" },
       rows: {
         en: [["Channel", "WhatsApp (sample)"], ["Topic", "Delivery date change"], ["Prepared reply", "Drafted from answer 12 (sample)"], ["Route", "Staff review — the message mentions a complaint"]],
         zh: [["渠道", "WhatsApp（示例）"], ["話題", "更改送貨日期"], ["已準備回覆", "按第 12 號答案草擬（示例）"], ["分流", "交職員審閱——訊息提及投訴"]],

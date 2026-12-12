@@ -70,7 +70,7 @@ export const solutions: Solution[] = [
       zh: "每次宣傳都由零開始，產品資料在不同版本之間走樣，批核散落在聊天記錄中，事後無從追查。",
     },
     deliverable: {
-      en: "Editable copy, visual variants and a labelled export, with the reviewer’s decision recorded.",
+      en: "Editable copy, visual variants and a labelled export file, with the reviewer’s decision recorded.",
       zh: "可編輯文案、視覺版本及已標示的匯出檔，並記錄審閱人的決定。",
     },
     inputs: {

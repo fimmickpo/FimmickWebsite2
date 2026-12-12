@@ -184,7 +184,7 @@ export const capabilities: Capability[] = [
       zh: "把重複工作重新設計為清晰可見的流程：輸入已確認、負責人清楚、設有轉交規則，重要環節由人決定。",
     },
     principle: {
-      en: "Automation that knows when to stop: every flow separates repeatable steps from exceptions, material decisions and moments that need care.",
+      en: "Automation that knows when to stop: every flow separates repeatable steps from exceptions, important decisions and moments that need care.",
       zh: "懂得停下來的自動化：每個流程都把可重複的步驟，與例外、重要決定及需要細心處理的時刻分開。",
     },
     steps: [
@@ -194,11 +194,11 @@ export const capabilities: Capability[] = [
       tc("Improve", "改善", "Measure time, returns and exceptions, then refine the rules.", "衡量時間、退回及例外情況，再優化規則。"),
     ],
     changes: {
-      en: ["Shorter cycle time for recurring work", "More consistent execution", "Visible exception and approval lists", "A measured path from pilot to wider use"],
+      en: ["Shorter turnaround for recurring work", "More consistent execution", "Visible exception and approval lists", "A measured path from pilot to wider use"],
       zh: ["縮短重複工作的處理時間", "執行更一致", "例外及批核清單清晰可見", "由試行到擴大應用有可衡量的路徑"],
     },
     boundaries: {
-      en: ["Write-back to systems is approved separately", "Exceptions stop the flow and go to a person", "Payments and deletions are out of scope"],
+      en: ["Updates written into systems are approved separately", "Exceptions stop the flow and go to a person", "Payments and deletions are out of scope"],
       zh: ["寫回系統須另行批准", "遇到例外即停止並轉交專人", "付款及刪除不在範圍內"],
     },
     solution: "website-operations",
@@ -259,7 +259,7 @@ export const workflowTemplates: WorkflowTemplate[] = [
   { id: "media-check", name: { en: "Paid media check", zh: "付費媒體檢查" }, purpose: { en: "Spot anomalies and propose controlled changes.", zh: "發現異常並提出受控的修改建議。" }, inputs: { en: "Campaign export files, budget limits", zh: "宣傳匯出檔、預算限制" }, output: { en: "Change proposals with evidence", zh: "附證據的修改建議" }, review: { en: "Media lead", zh: "媒體主管" }, service: "digitalmarketing" },
   { id: "reporting-brief", name: { en: "Reporting brief", zh: "報告簡報" }, purpose: { en: "Turn scattered channel data into decisions.", zh: "把分散的渠道資料轉化為決策重點。" }, inputs: { en: "Analytics, media, CRM and KPI export files", zh: "分析、媒體、CRM 及 KPI 匯出檔" }, output: { en: "Decision brief with anomalies explained", zh: "解釋異常的決策簡報" }, review: { en: "Analyst", zh: "分析員" }, service: "business-intelligence" },
   { id: "sales-follow-up", name: { en: "Sales follow-up", zh: "銷售跟進" }, purpose: { en: "Move qualified enquiries into timely conversations.", zh: "把合資格查詢及時轉化為對話。" }, inputs: { en: "Enquiry, CRM record, answer library", zh: "查詢、CRM 紀錄、答案庫" }, output: { en: "Prioritised list with draft replies", zh: "附草擬回覆的優先清單" }, review: { en: "Sales owner", zh: "銷售負責人" }, solution: "customer-engagement", product: "whatsapp-aigc" },
-  { id: "service-reply", name: { en: "Customer service reply", zh: "客戶服務回覆" }, purpose: { en: "Resolve routine needs and route the rest.", zh: "處理常見需要，其餘轉交專人。" }, inputs: { en: "Conversation, service rules, knowledge base", zh: "對話、服務規則、知識庫" }, output: { en: "Draft reply or routed case", zh: "回覆草稿或已轉交個案" }, review: { en: "Service agent", zh: "客戶服務職員" }, solution: "customer-engagement", product: "customer-ops" },
+  { id: "service-reply", name: { en: "Customer service reply", zh: "客戶服務回覆" }, purpose: { en: "Resolve routine needs and hand the rest to a person.", zh: "處理常見需要，其餘轉交專人。" }, inputs: { en: "Conversation, service rules, knowledge base", zh: "對話、服務規則、知識庫" }, output: { en: "Draft reply or routed case", zh: "回覆草稿或已轉交個案" }, review: { en: "Service agent", zh: "客戶服務職員" }, solution: "customer-engagement", product: "customer-ops" },
   { id: "listing-update", name: { en: "Website & listing update", zh: "網站及資料頁更新" }, purpose: { en: "Prepare checked page and listing changes.", zh: "準備已檢查的頁面及資料頁修改。" }, inputs: { en: "Change request, product or listing record, content rules", zh: "修改要求、產品或物業資料、內容規則" }, output: { en: "Prepared update with a check report", zh: "附檢查報告的已準備更新" }, review: { en: "Web owner", zh: "網站負責人" }, solution: "website-operations", product: "website-cms" },
 ];
 

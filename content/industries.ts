@@ -168,7 +168,7 @@ export const industries: Industry[] = [
   },
   {
     id: "healthcare-wellness",
-    headlineAccent: { en: "clearly routed clinical enquiries", zh: "分流清晰的臨床查詢" },
+    headlineAccent: { en: "clearly assigned clinical enquiries", zh: "分流清晰的臨床查詢" },
     name: { en: "Healthcare & Wellness", zh: "醫療及健康" },
     group: "regulated",
     problem: {
