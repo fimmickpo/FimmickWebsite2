@@ -81,7 +81,7 @@ export const businessFunctions: BusinessFunction[] = [
     owner: { en: "For operations, digital and e-commerce leads", zh: "適合營運、數碼及電商主管" },
     summary: {
       en: "Website updates, request assignment, data checks and status reports as workflows with visible owners.",
-      zh: "把網站更新、要求分流、資料檢查及進度報告，設計為負責人清晰可見的流程。",
+      zh: "把網站更新、要求分派、資料檢查及進度報告，設計為負責人清晰可見的流程。",
     },
     problem: {
       en: "Operational work moves by email and spreadsheet. Nobody can see what is waiting, who owns it, or why the same error keeps returning.",
@@ -155,7 +155,7 @@ export const businessFunctions: BusinessFunction[] = [
     owner: { en: "For HR, learning and internal communications teams", zh: "適合人力資源、培訓及內部溝通團隊" },
     summary: {
       en: "Workflows for answering policy questions, onboarding, training and sorting requests follow set rules and privacy limits.",
-      zh: "解答政策問題、辦理入職、安排培訓及為要求分流，都有既定流程和規則，並設有私隱界線。",
+      zh: "解答政策問題、辦理入職、安排培訓及為要求分派，都有既定流程和規則，並設有私隱界線。",
     },
     problem: {
       en: "HR teams answer the same questions again and again, onboarding packs drift out of date, and training rarely keeps pace with new tools.",
@@ -249,7 +249,7 @@ export const businessFunctions: BusinessFunction[] = [
     sample: {
       label: { en: "Sample market brief row", zh: "市場簡報示例" },
       rows: {
-        en: [["Market", "Taiwan (sample)"], ["Signal", "Two competitors launched loyalty apps (sample)"], ["Sources", "Listening data, public app listings"], ["Confidence", "Medium — needs local validation"]],
+        en: [["Market", "Taiwan (sample)"], ["Signal", "Two competitors launched loyalty apps (sample)"], ["Sources", "Listening data, public app listings"], ["Confidence", "Medium — needs local checking"]],
         zh: [["市場", "台灣（示例）"], ["訊號", "兩個競爭對手推出會員應用程式（示例）"], ["來源", "聆聽資料、公開應用程式資料"], ["可信度", "中——需當地核實"]],
       },
     },
