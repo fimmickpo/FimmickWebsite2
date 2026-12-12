@@ -69,14 +69,14 @@ export const PRODUCT_PAGE_COPY = {
         heading: { en: "From idea to a checked draft", zh: "由靈感到經檢查的草稿" },
         items: [
           { title: { en: "Plan the month", zh: "規劃整個月" }, text: { en: "Lay out posts in month or week view, with a status label on each, such as draft or idea.", zh: "以月或週檢視編排帖文，每篇附狀態標籤，例如草稿或靈感。" } },
-          { title: { en: "Make the post", zh: "製作貼文" }, text: { en: "A step-by-step flow takes you from platform and template to your idea. Xiaohongshu, Instagram and Facebook are platform options.", zh: "分步流程由選擇平台及範本，帶您到輸入靈感。平台選項包括小紅書、Instagram 及 Facebook。" } },
+          { title: { en: "Make the post", zh: "製作貼文" }, text: { en: "Choose a platform and a template, then enter your idea. Xiaohongshu, Instagram and Facebook are platform options.", zh: "您先選擇平台及範本，再輸入構思。平台選項包括小紅書、Instagram 及 Facebook。" } },
           { title: { en: "Check before posting", zh: "發文前先檢查" }, text: { en: "Edit the draft and run the pre-post check before it goes anywhere.", zh: "編輯草稿，並在發出前完成發文前檢查。" } },
           { title: { en: "Preview the grid", zh: "預覽格狀版面" }, text: { en: "See how posts sit together in an Instagram grid preview.", zh: "以 IG 格狀預覽，查看帖文並排的效果。" } },
         ],
       },
       faqs: [
         { q: { en: "Does it post to Xiaohongshu for us?", zh: "會代我們在小紅書發文嗎？" }, a: { en: "No. Xiaohongshu has no publishing API: post it yourself on Xiaohongshu, then mark it as published here. Marking only changes the calendar status.", zh: "不會。小紅書沒有發佈 API：請先到小紅書手動發文，再回來標記為已發佈。標記只會更改日曆狀態。" } },
-        { q: { en: "Which platforms can we plan for?", zh: "可以為哪些平台規劃內容？" }, a: { en: "Xiaohongshu, Instagram and Facebook are platform options in the post flow.", zh: "貼文流程的平台選項包括小紅書、Instagram 及 Facebook。" } },
+        { q: { en: "Which platforms can we plan for?", zh: "可以為哪些平台規劃內容？" }, a: { en: "You can choose Xiaohongshu, Instagram or Facebook when creating a post.", zh: "製作貼文時，您可選擇小紅書、Instagram 或 Facebook。" } },
         { q: { en: "Who checks a post before it goes out?", zh: "帖文發出前由誰檢查？" }, a: { en: "Your team. The pre-post check helps, and drafts need human checks; publishing arrangements are agreed separately.", zh: "由您的團隊檢查。發文前檢查可提供協助，草稿須經人工檢查；發佈安排另行議定。" } },
       ],
       proof: {
