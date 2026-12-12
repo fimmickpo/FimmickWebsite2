@@ -135,7 +135,7 @@ export const cases: CaseStudy[] = [
     humanDecisions: { en: "Marketing and management teams used the dashboards for strategic decisions.", zh: "市場及管理團隊以儀表板作策略決定。" },
     dataFoundation: { en: "The brand’s own customer data, boutique sales, online sales, data from connected media platforms and campaign tools.", zh: "品牌自身的顧客資料、專門店 POS、網店、來自已連接媒體平台的數據、宣傳工具。" },
     outcome: { en: "Touchpoints sit in one connected view that supports analysis of channel contributions and customer insights, and leadership reads the results from dashboards.", zh: "各個接觸點集中於同一處，可據此分析各渠道對成效的貢獻及顧客洞察，管理層透過儀表板查看結果。" },
-    reusable: { en: "Customer insight and a clear view of how channels contribute to results.", zh: "顧客洞察及各渠道成效貢獻的清晰分析。" },
+    reusable: { en: "Customer insight and a model of how channels contribute to results.", zh: "顧客洞察及分析各渠道成效貢獻的模型。" },
   }),
   client({
     slug: "healthcare-digital-outreach", legacyId: 6,

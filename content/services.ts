@@ -123,7 +123,7 @@ export const services: Service[] = [
     reviewResponsibility: { en: "Sales owners approve outreach and stage changes.", zh: "由銷售負責人批准外展及階段變更。" },
     included: { en: ["Setup in a supported CRM", "Team training"], zh: ["在支援的 CRM 中設定", "團隊培訓"] },
     excluded: { en: ["CRM licences", "Unconsented outreach"], zh: ["CRM 授權費", "未經同意的外展"] },
-    thirdParty: { en: "Integration depth depends on your CRM’s APIs and plan.", zh: "串接深度視乎您 CRM 的連接方式及方案。" },
+    thirdParty: { en: "Integration depth depends on your CRM’s APIs and plan.", zh: "串接深度視乎您的 CRM 連接方式及方案。" },
     sample: { label: { en: "Sample routing rule", zh: "分派規則示例" }, rows: { en: [["Source", "Website enquiry — property viewing"], ["Owner", "District sales team"], ["Response target", "Same business day"], ["Escalation", "Team lead if untouched by 5pm"]], zh: [["來源", "網站查詢——睇樓預約"], ["負責人", "所屬地區銷售團隊"], ["回應目標", "同一個工作天"], ["上報", "下午五時前未處理則轉交組長"]] } },
     startingScope: { en: "One lead source, one team, one pipeline.", zh: "一個商機來源、一個團隊、一條銷售管道。" },
     products: ["customer-ops"],
