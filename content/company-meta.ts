@@ -5,8 +5,8 @@ export const ABOUT_META: Record<string, { title: L; description: L }> = {
   "/about": {
     title: { en: "About FIMMICK — AI Solutions for the AI Age", zh: "關於 FIMMICK——為 AI 時代而設的 AI 方案" },
     description: {
-      en: "FIMMICK is an enterprise AI product-and-platform company in Hong Kong, with service support to land the work. AI prepares; your team decides.",
-      zh: "FIMMICK 是以香港為總部的企業 AI 產品與平台公司，以服務支援落地。AI 負責準備，決定權在您的團隊。",
+      en: "FIMMICK is an enterprise AI product-and-platform company in Hong Kong, with services to help your team put AI to work. AI prepares; your team decides.",
+      zh: "FIMMICK 是以香港為總部的企業 AI 產品與平台公司，提供服務協助您的團隊實際應用 AI。AI 負責準備，決定權在您的團隊。",
     },
   },
   "/about/how-we-work": {
@@ -33,8 +33,8 @@ export const ABOUT_META: Record<string, { title: L; description: L }> = {
   "/about/asia-delivery": {
     title: { en: "Regional delivery in Asia", zh: "亞洲區域交付" },
     description: {
-      en: "FIMMICK works from Hong Kong, with an office in Taiwan and contact points in Singapore, Mainland China, the UK and the UAE. Offices and how multi-market work runs.",
-      zh: "FIMMICK 以香港為基地，在台灣設有辦事處，並在新加坡、中國內地、英國及阿聯酋設有聯絡點。辦事處資料及跨市場工作方式。",
+      en: "FIMMICK works from Hong Kong, with an office in Taiwan and contact points in Singapore, Mainland China, the UK and the UAE. See where our offices are and how we work across markets.",
+      zh: "FIMMICK 以香港為基地，在台灣設有辦事處，並在新加坡、中國內地、英國及阿聯酋設有聯絡點。了解我們的辦事處位置，以及我們如何跨市場合作。",
     },
   },
   "/about/team": {
