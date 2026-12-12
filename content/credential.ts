@@ -164,7 +164,7 @@ export const realWork = {
   title: { en: "How oversight works in practice", zh: "實際工作中如何把關" } as L,
   lead: { en: "Examples taken from operating limits already set out on the product pages.", zh: "以下以產品頁已說明的運作邊界為例。" } as L,
   items: [
-    { product: "GEO / AI SEO", slug: "geo", body: { en: "The GEO / AI SEO work package is checked by a person; the tool will not change the site on its own.", zh: "GEO / AI SEO 工作包會先交由專人核對，工具不會自行更改您的網站。" } },
+    { product: "GEO / AI SEO", slug: "geo", body: { en: "The GEO / AI SEO work set is checked by a person; the tool will not change the site on its own.", zh: "GEO / AI SEO 工作組合會先交由專人核對，工具不會自行更改您的網站。" } },
     { product: "AI Content Calendar", slug: "content-calendar", body: { en: "A post must be approved by a person before publication.", zh: "發佈前須人批准。" } },
     { product: "AI Ad Copilot", slug: "ad-copilot", body: { en: "An optimisation proposal is executed only after a person has confirmed it.", zh: "優化提案須經人員確認才會執行。" } },
     { product: "AI CRM", slug: "crm-ops", body: { en: "Approving a recommendation does not mean that it has already been executed on an external channel.", zh: "批准一項建議，並不代表該建議已在外部渠道執行。" } },
