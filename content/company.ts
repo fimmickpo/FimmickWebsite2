@@ -24,7 +24,7 @@ export const offices: { name: L; address?: L; phone?: string; email: string; hq?
 ];
 
 export const timeline: { year: string; title: L; copy: L }[] = [
-  { year: "2012", title: { en: "Expanded to Taiwan", zh: "拓展至台灣" }, copy: { en: "Built cross-border operating experience.", zh: "累積跨境營運經驗。" } },
+  { year: "2012", title: { en: "Expanded to Taiwan", zh: "拓展至台灣" }, copy: { en: "We gained experience running the business across borders.", zh: "拓展台灣業務，讓我們累積了跨境營運經驗。" } },
   { year: "2019", title: { en: "MarTech and automation", zh: "營銷科技與自動化" }, copy: { en: "Moved beyond campaigns into CRM, analytics, data and automation.", zh: "由宣傳延伸至 CRM、分析、數據及自動化。" } },
   { year: "2024", title: { en: "AI platform work begins", zh: "展開 AI 平台工作" }, copy: { en: "FIMMICK began setting up AI to help with its own recurring work.", zh: "FIMMICK 開始運用 AI 協助處理自己的日常工作。" } },
   { year: "2026", title: { en: "Agentic AI Platform & Business Solutions", zh: "企業 AI 智能體平台與業務解決方案" }, copy: { en: "FIMMICK AI Platform, twelve products, transformation practice, specialist services and a built ecosystem, presented as one business.", zh: "FIMMICK AI Platform、十二項產品、轉型實務、專業服務及自建生態系統，以一個完整業務呈現。" } },
@@ -40,13 +40,13 @@ export const principles: { title: L; copy: L }[] = [
 export const methodSteps: { title: L; copy: L }[] = [
   { title: { en: "Frame the outcome", zh: "界定成果" }, copy: { en: "Start with a business result and an owner, not a model or tool.", zh: "由業務成果及負責人出發，而不是由模型或工具出發。" } },
   { title: { en: "Design the workflow", zh: "設計流程" }, copy: { en: "Lay out what each task needs, which approvals it requires, how to handle exceptions and what to record.", zh: "列明每項任務所需的資料和批核、遇到例外情況時的處理方法，以及要記錄的事項。" } },
-  { title: { en: "Run a focused first version", zh: "推行聚焦的首個版本" }, copy: { en: "Real inputs, human review and a clear definition of a good output.", zh: "使用真實輸入、人手審閱，並清楚界定何謂合格輸出。" } },
+  { title: { en: "Run a focused first version", zh: "推行聚焦的首個版本" }, copy: { en: "Use real inputs, set clear criteria for a good result and have people review the output.", zh: "用實際工作中的資料，訂明結果要達到甚麼標準，再由人手審閱。" } },
   { title: { en: "Improve and extend", zh: "改善及擴展" }, copy: { en: "Use corrections and exceptions to improve, then extend deliberately.", zh: "從修改及例外中改善，再有計劃地擴展。" } },
 ];
 
 export const whyFimmick: { title: L; copy: L }[] = [
   { title: { en: "Operating experience", zh: "營運經驗" }, copy: { en: "Years of running campaigns, content, CRM and reporting for brands in Hong Kong and the region — the work AI now has to fit into.", zh: "多年來為香港及區內品牌處理宣傳、內容、CRM 及報告——正是 AI 如今需要融入的工作。" } },
-  { title: { en: "Platform and services together", zh: "平台與服務兼備" }, copy: { en: "Products for defined jobs, plus transformation and specialist services when you need people as well as software.", zh: "既有針對明確工作的產品，亦在您需要人手支援時提供轉型及專業服務。" } },
+  { title: { en: "Platform and services together", zh: "平台與服務兼備" }, copy: { en: "Our products handle specific tasks. When you also need people to help, we offer transformation and specialist services.", zh: "我們的產品各有明確用途。如果您除了軟件也需要人手支援，我們亦提供轉型及專業服務。" } },
   { title: { en: "We use what we build", zh: "我們親身使用所建立的工具" }, copy: { en: "FIMMICK redesigned its own recurring work first, so the approach is tested on real delivery.", zh: "FIMMICK 先改造自身的經常性工作，方法經過真實交付的考驗。" } },
   { title: { en: "A built ecosystem", zh: "自建的生態系統" }, copy: { en: "Creator, community, travel and heritage ventures give practical knowledge of audiences and operations.", zh: "創作者、社群、旅遊及文化傳承項目，帶來對受眾及營運的實際了解。" } },
 ];
