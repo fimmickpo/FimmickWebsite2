@@ -174,7 +174,7 @@ export const realWork = {
 
 export const modes = {
   title: { en: "Three ways to work with us", zh: "三種合作模式" } as L,
-  lead: { en: "You can choose any of the three options from the start.", zh: "您一開始就可以選擇最合適的合作模式。" } as L,
+  lead: { en: "You can choose any of the three from the start. They are not a package you must upgrade step by step.", zh: "三種都可以一開始選擇，不是必須逐級升級的套餐。" } as L,
   items: [
     {
       title: { en: "Product use", zh: "產品使用" },
@@ -201,7 +201,7 @@ export const modes = {
 
 export const gates = {
   title: { en: "Bounded start and review points", zh: "有界限的起步與檢視點" } as L,
-  lead: { en: "Start with one clearly defined area of work that your team can review.", zh: "先從一個清晰、可核對的工作範圍開始。" } as L,
+  lead: { en: "Start with one clearly defined area of work that your team can review, rather than an immediate full transformation.", zh: "先從一個清晰、可核對的工作範圍開始，而不是即時全面轉型。" } as L,
   items: [
     { title: { en: "Diagnosis", zh: "診斷" }, body: { en: "We agree on one work item, one source and one review path. We use five to ten samples to start the discussion.", zh: "我們會與您確認一項工作、一個資料來源和一套審閱流程，再以 5 至 10 個樣本展開討論。" } },
     { title: { en: "Build", zh: "建置" }, body: { en: "Before the trial, we prepare your data, set up the products and templates, agree how your team will take over and complete testing.", zh: "試行前，我們會整理資料、設定產品和範本，議定團隊如何接手，並完成測試。" } },

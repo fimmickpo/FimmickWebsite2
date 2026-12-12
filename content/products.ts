@@ -169,7 +169,7 @@ export const products: Product[] = [
     output: { en: "Review-ready content drafts linked to the submitted materials.", zh: "連結提交素材、可供審閱的內容草稿。" },
     workflow: [
       { title: { en: "Submit", zh: "提交" }, copy: { en: "Participants send photos and details.", zh: "參與者傳送相片及資料。" } },
-      { title: { en: "Check", zh: "檢查" }, copy: { en: "Participants are asked to supply any missing details.", zh: "如資料不齊，參與者會收到補交資料的要求。" } },
+      { title: { en: "Check", zh: "檢查" }, copy: { en: "If details are missing, participants are asked to supply them. Missing details are not invented.", zh: "如資料不齊，參與者會收到補交資料的要求，不會自行虛構。" } },
       { title: { en: "Draft", zh: "草擬" }, copy: { en: "Content is prepared from the materials.", zh: "根據素材準備內容。" } },
       { title: { en: "Review", zh: "審閱" }, copy: { en: "The brand team approves or returns.", zh: "品牌團隊批准或退回。" } },
     ],
