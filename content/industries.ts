@@ -46,8 +46,8 @@ export const industries: Industry[] = [
     name: { en: "Financial Services", zh: "金融服務" },
     group: "regulated",
     problem: {
-      en: "Every piece of customer communication needs compliance review, so content is slow; meanwhile enquiries wait while advisers search for the approved wording.",
-      zh: "每則顧客通訊都要經合規審閱，內容製作因而緩慢；同時查詢要等顧問翻查已批准的措辭才能回覆。",
+      en: "Reviewing every customer message for compliance slows content production. Customers also wait for replies while your advisers look up the approved wording.",
+      zh: "每則顧客通訊都須經合規審閱，內容製作因此需時。顧客提出查詢後，也要等您的顧問查到已批准的措辭才收到回覆。",
     },
     sources: { en: ["Approved product wording", "Compliance rules", "Enquiry records", "Adviser assignment rules"], zh: ["已批准的產品措辭", "合規規則", "查詢紀錄", "顧問分派規則"] },
     journey: [
@@ -107,7 +107,7 @@ export const industries: Industry[] = [
       { step: { en: "Variants exported", zh: "匯出不同版本" }, product: "creativemax", copy: { en: "Per market and language.", zh: "按市場及語言。" } },
     ],
     reviewPoints: { en: ["Brand approves every claim", "Creator content checked against mandatories"], zh: ["每項宣稱由品牌批准", "按必要事項檢查創作者內容"] },
-    output: { en: "Claim-checked creator and brand content, with the evidence behind each launch decision.", zh: "經宣稱檢查的創作者及品牌內容，並附每個新品決定背後的證據。" },
+    output: { en: "You receive creator and brand content with every product claim checked, along with the evidence behind each launch decision.", zh: "您收到的創作者及品牌內容中，每項產品宣稱都經過核對。您也可查看每個新品推出決定背後的證據。" },
     transformationNeed: { en: "One approved-claims library shared by brand, creators and agencies.", zh: "建立一套由品牌、創作者及代理共用的已批准宣稱資料庫。" },
     startingScope: { en: "One launch with a creator programme of up to 20 creators.", zh: "一次新品推出，配合最多 20 位創作者的計劃。" },
     products: ["social-listening", "whatsapp-aigc", "creativemax"],
