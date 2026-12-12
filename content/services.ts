@@ -433,7 +433,7 @@ export const services: Service[] = [
     eyebrow: { en: "Messaging journeys with control", zh: "可控的訊息旅程" },
     summary: { en: "Messaging, enquiry and notification journeys on WhatsApp Business.", zh: "在 WhatsApp Business 上設計訊息、查詢及通知旅程。" },
     problem: { en: "Customers message on WhatsApp but replies depend on who has the phone.", zh: "顧客透過 WhatsApp 查詢，回覆卻取決於誰拿着電話。" },
-    deliverables: { en: ["Conversation and notification flows", "Approved templates", "Assignment to people", "Conversation reporting"], zh: ["對話及通知流程", "已批准的訊息範本", "轉交專人的分流", "對話報告"] },
+    deliverables: { en: ["Conversation and notification flows", "Approved templates", "Assignment to people", "Conversation reporting"], zh: ["對話及通知流程", "已批准的訊息範本", "轉交專人處理的安排", "對話報告"] },
     inputs: { en: ["WhatsApp Business account via an approved provider", "Consent records", "Answer library", "Team owners"], zh: ["透過認可供應商開設的 WhatsApp Business 帳戶", "同意紀錄", "答案庫", "團隊負責人"] },
     process: [
       { ...p("Design flows", "設計流程"), copy: { en: "Enquiry and notification paths.", zh: "查詢及通知路徑。" } },
