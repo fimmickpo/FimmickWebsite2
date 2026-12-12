@@ -70,8 +70,8 @@ export const solutions: Solution[] = [
       zh: "每次宣傳都由零開始，產品資料在不同版本之間走樣，批核散落在聊天記錄中，事後無從追查。",
     },
     deliverable: {
-      en: "Editable copy, visual variants and a labelled export file, with the reviewer’s decision recorded.",
-      zh: "可編輯文案、視覺版本及已標示的匯出檔，並記錄審閱人的決定。",
+      en: "You receive editable copy, visual variants and a labelled export file. The workflow records the reviewer’s decision.",
+      zh: "您會收到可編輯的文案、視覺版本及已標示的匯出檔。流程會記錄審閱人的決定。",
     },
     inputs: {
       en: ["Campaign or content brief", "Approved product facts and claims", "Brand tone and visual rules", "Channel formats required"],
@@ -102,7 +102,7 @@ export const solutions: Solution[] = [
       zh: "一個品牌、一類宣傳及最多三種渠道格式，設一個審閱步驟。",
     },
     faqs: [
-      { q: { en: "Who owns the approved content?", zh: "已批准的內容由誰擁有？" }, a: { en: "Content ownership follows your agreement with FIMMICK. The workflow records who approved each item.", zh: "內容擁有權按您與 FIMMICK 的協議處理；流程會記錄每項內容由誰批准。" } },
+      { q: { en: "Who owns the approved content?", zh: "已批准的內容由誰擁有？" }, a: { en: "Your agreement with FIMMICK determines who owns the approved content. The workflow records who approved each item.", zh: "已批准的內容歸誰所有，按您與 FIMMICK 的協議而定。流程會記錄每項內容由誰批准。" } },
       { q: { en: "Can we use our own brand guidelines?", zh: "可以使用我們自己的品牌指引嗎？" }, a: { en: "Yes. Each workflow follows your approved guidance on tone, claims and visuals.", zh: "可以。每個流程都會遵循您已批准的語調、宣稱及視覺規範。" } },
     ],
     services: ["content-creative", "digitalmarketing", "koc-community"],
