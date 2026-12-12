@@ -128,7 +128,7 @@ export const cases: CaseStudy[] = [
     headlineAccent: { en: "for leadership to act on.", zh: "讓管理層據此行動" },
     sector: { en: "Luxury", zh: "奢侈品" }, market: { en: "Taiwan", zh: "台灣" },
     industries: ["beauty-luxury"], services: ["data-hub", "business-intelligence"], products: [],
-    problem: { en: "Customer data was fragmented across boutiques, e-commerce, media and campaign tools.", zh: "顧客資料分散於專門店、網店、媒體及宣傳工具之間。" },
+    problem: { en: "Customer data was scattered across boutiques, e-commerce, media and campaign tools.", zh: "顧客資料分散於專門店、網店、媒體及宣傳工具。" },
     scope: { en: ["Connecting the brand’s own customer data", "Media and commerce signals", "Unified dashboards"], zh: ["連接品牌自身的顧客資料", "媒體及電商訊號", "統一儀表板"] },
     workflowBefore: { en: ["Channel reports viewed separately", "Unclear which channels contributed to results"], zh: ["分開查看各渠道報告", "不清楚哪些渠道帶來成效"] },
     workflowAfter: { en: ["Touchpoints in one view", "Analysis of channel contributions and customer insights", "Dashboards for leadership"], zh: ["各個接觸點集中於同一處", "分析各渠道對成效的貢獻及顧客洞察", "供管理層使用的儀表板"] },
