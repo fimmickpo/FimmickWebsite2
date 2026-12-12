@@ -123,8 +123,8 @@ export const solutions: Solution[] = [
       zh: "查詢來自表格、訊息及活動；有些被重複回覆，有些無人跟進，管理層亦無法掌握實況。",
     },
     deliverable: {
-      en: "An enquiry record with owner, proposed response, next task and history.",
-      zh: "一份包含負責人、建議回覆、下一步工作及歷史記錄的查詢紀錄。",
+      en: "Each enquiry record shows who owns it, the proposed reply, what happens next and the follow-up history.",
+      zh: "每份查詢紀錄都列明由誰負責、建議如何回覆、下一步要做甚麼，以及過往的跟進情況。",
     },
     inputs: {
       en: ["Enquiry text and channel", "Assignment rules and team owners", "Approved answers and product facts", "Service-level expectations"],
@@ -151,8 +151,8 @@ export const solutions: Solution[] = [
       zh: "每份紀錄均保留原始訊息、建議及最終負責人，以及草稿的修改內容。",
     },
     startingScope: {
-      en: "One enquiry channel, one team and a set of approved answers, with a weekly review of open records.",
-      zh: "一個查詢渠道、一個團隊及一套已確認答案，每週檢視未完成紀錄。",
+      en: "Start with one enquiry channel, one team and a set of approved answers. Review open enquiry records each week.",
+      zh: "先從一個查詢渠道、一個團隊及一套已確認的答案開始，每週檢視尚待完成的查詢紀錄。",
     },
     faqs: [
       { q: { en: "Will it send WhatsApp or email replies automatically?", zh: "會自動發送 WhatsApp 或電郵回覆嗎？" }, a: { en: "No. The workflow prepares a draft and suggests the next step. A person sends each reply and records it.", zh: "不會。流程只會準備草稿並建議下一步，每個回覆均由人發送並記錄。" } },
