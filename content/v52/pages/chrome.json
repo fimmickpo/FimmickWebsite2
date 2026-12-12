@@ -192,7 +192,7 @@
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "Campaign visuals without starting from scratch"
+                                          "Campaign visuals without starting from zero"
                                         ]
                                       }
                                     ]
@@ -1948,7 +1948,7 @@
                               {
                                 "el": "small",
                                 "c": [
-                                  "Campaign visuals without starting from scratch"
+                                  "Campaign visuals without starting from zero"
                                 ]
                               }
                             ]
@@ -4052,7 +4052,7 @@
                                         "el": "span",
                                         "cls": "dd-desc",
                                         "c": [
-                                          "按顧客作決定的方式度身建造網站"
+                                          "按顧客的決定方式，度身建造網站"
                                         ]
                                       }
                                     ]
@@ -5838,7 +5838,7 @@
                               {
                                 "el": "small",
                                 "c": [
-                                  "按顧客作決定的方式度身建造網站"
+                                  "按顧客的決定方式，度身建造網站"
                                 ]
                               }
                             ]
