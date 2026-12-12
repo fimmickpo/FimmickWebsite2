@@ -19,8 +19,8 @@ export const ABOUT_META: Record<string, { title: L; description: L }> = {
   "/about/why-fimmick": {
     title: { en: "Why FIMMICK", zh: "為何是 FIMMICK" },
     description: {
-      en: "Five differences in how FIMMICK works with clients: start from the business problem, end-to-end implementation, Asian localisation, human approval, sustainable operations.",
-      zh: "FIMMICK 與客戶合作的五項差異：從業務問題出發、端到端實施、亞洲本地化、由人審批及把關，以及可持續營運。",
+      en: "Five differences in how FIMMICK works with clients: start from the business problem, support from setup through day-to-day operations, Asian localisation, human approval, sustainable operations.",
+      zh: "FIMMICK 與客戶合作的五項差異：從業務問題出發、從設定到日常運作的支援、亞洲本地化、由人審批及把關，以及可持續營運。",
     },
   },
   "/about/our-story": {

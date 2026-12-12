@@ -34,12 +34,12 @@ export const principles: { title: L; copy: L }[] = [
   { title: { en: "Business before technology", zh: "業務先於技術" }, copy: { en: "The workflow and the outcome decide how the system is designed, not the other way round.", zh: "由工作流程及成果決定系統如何設計，而不是反過來。" } },
   { title: { en: "People decide what matters", zh: "重要決定由人作出" }, copy: { en: "Publishing, sending, spending and exceptions stay with named people.", zh: "發佈、發送、支出及例外情況由指定人員負責。" } },
   { title: { en: "Show the work", zh: "工作過程清晰可見" }, copy: { en: "Sources, drafts, decisions and records are visible, so work can be checked and reused.", zh: "來源、草稿、決定及記錄都清晰可見，工作便可被檢查及重用。" } },
-  { title: { en: "Start small, prove, then extend", zh: "由小開始，驗證後擴展" }, copy: { en: "One defined workflow first; add products, connections and support as evidence builds.", zh: "先由一個清晰的流程開始，再按實證逐步加入產品、串接及支援。" } },
+  { title: { en: "Start small and expand once you see results", zh: "從小規模開始，見效後再擴展" }, copy: { en: "One defined workflow first; add products, connections and support as evidence builds.", zh: "先由一個清晰的流程開始，再按實證逐步加入產品、串接及支援。" } },
 ];
 
 export const methodSteps: { title: L; copy: L }[] = [
   { title: { en: "Frame the outcome", zh: "界定成果" }, copy: { en: "Start with a business result and an owner, not a model or tool.", zh: "由業務成果及負責人出發，而不是由模型或工具出發。" } },
-  { title: { en: "Design the workflow", zh: "設計流程" }, copy: { en: "Map inputs, tasks, approvals, exceptions and records together.", zh: "一併描繪輸入、任務、批核、例外及記錄。" } },
+  { title: { en: "Design the workflow", zh: "設計流程" }, copy: { en: "Lay out what each task needs, which approvals it requires, how to handle exceptions and what to record.", zh: "列明每項任務所需的資料和批核、遇到例外情況時的處理方法，以及要記錄的事項。" } },
   { title: { en: "Run a focused first version", zh: "推行聚焦的首個版本" }, copy: { en: "Real inputs, human review and a clear definition of a good output.", zh: "使用真實輸入、人手審閱，並清楚界定何謂合格輸出。" } },
   { title: { en: "Improve and extend", zh: "改善及擴展" }, copy: { en: "Use corrections and exceptions to improve, then extend deliberately.", zh: "從修改及例外中改善，再有計劃地擴展。" } },
 ];
