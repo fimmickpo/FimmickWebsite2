@@ -205,12 +205,12 @@ export const solutions: Solution[] = [
       zh: "變更紀錄會顯示哪個欄位改動了、由誰批准，以及影響了哪個頁面。",
     },
     startingScope: {
-      en: "One content type (for example product or property listings) on one site, with one approval owner.",
-      zh: "一個網站上的一類內容（例如產品或物業資料），設一位批核負責人。",
+      en: "Start with one content type on one site, such as product or property listings. One person approves the updates.",
+      zh: "先從一個網站的一類內容入手，例如產品或物業資料，由一人負責批核更新。",
     },
     faqs: [
       { q: { en: "Does this solution manage stock, payments or orders?", zh: "這個方案會管理庫存、付款或訂單嗎？" }, a: { en: "No. This solution prepares and reviews content. Commerce transactions stay in your commerce platform.", zh: "不會。此方案負責準備及審閱內容；交易仍在您的電商平台處理。" } },
-      { q: { en: "Which content management systems do you work with?", zh: "支援哪些內容管理系統？" }, a: { en: "We confirm compatibility during scoping. Where publishing is not connected, the output is an export your team uploads.", zh: "我們會在界定範圍時確認兼容性；如未連接發佈功能，輸出會是由團隊自行上載的匯出檔。" } },
+      { q: { en: "Which content management systems do you work with?", zh: "支援哪些內容管理系統？" }, a: { en: "We confirm compatibility when we define the scope. If publishing is not connected, we provide an export file for your team to upload.", zh: "我們會在界定範圍時確認系統是否兼容。如未連接發佈功能，我們會提供匯出檔，由您的團隊上載。" } },
       { q: { en: "Can updates go live without approval?", zh: "更新可以不經負責人批准便上線嗎？" }, a: { en: "No. Every change needs its owner’s approval before it reaches a page, and the change history shows who approved it.", zh: "不可以。每項變更在上載頁面前都需要負責人批准，變更紀錄亦會顯示由誰批准。" } },
     ],
     services: ["ecommerce-growth", "workflow-automation", "data-hub"],
