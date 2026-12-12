@@ -16,8 +16,8 @@ export const solutions: Solution[] = [
       zh: "社交討論散落在截圖和匯出檔之中；當顧客向 AI 助手查詢推薦時，品牌如何出現，沒有人能清楚說明。",
     },
     deliverable: {
-      en: "A source-linked insight brief, plus a defined AI-search review with prioritised improvements.",
-      zh: "附來源連結的洞察簡報，以及具明確範圍的 AI 搜尋檢視和優先改善清單。",
+      en: "You get an insight brief with links to its sources. We review AI answers to the agreed questions and recommend which improvements to make first.",
+      zh: "您會收到一份附有來源連結的洞察簡報。我們會檢視 AI 搜尋如何回答已確認的問題，並建議優先改善哪些地方。",
     },
     inputs: {
       en: ["Approved topics, brands and competitors", "Public sources we may use, or data you supply as an export", "A defined set of AI-search questions", "Your website pages and approved facts"],
@@ -33,7 +33,7 @@ export const solutions: Solution[] = [
       { title: { en: "Define the question", zh: "界定問題" }, copy: { en: "Agree the topics, competitors, markets and AI-search questions that matter to a decision.", zh: "先確認與決策相關的話題、競爭對手、市場及 AI 搜尋問題。" } },
       { title: { en: "Gather evidence from sources we may use", zh: "從可以使用的來源收集證據" }, copy: { en: "We use separate, authorised sources for social listening and AI-search checks. The two datasets are never mixed.", zh: "社交聆聽與 AI 搜尋檢查各自使用我們可以使用的來源，兩組資料不會混合計算。" } },
       { title: { en: "Prepare the brief", zh: "整理簡報" }, copy: { en: "AI groups themes, drafts the interpretation and links every point to its source.", zh: "AI 歸納主題、草擬解讀，並把每一點連結到來源。" } },
-      { title: { en: "Analyst review", zh: "分析師審閱" }, copy: { en: "A person checks significance, removes weak evidence and sets the priority list.", zh: "由專人判斷重要性、剔除證據不足的內容，並訂定優先次序。" } },
+      { title: { en: "Analyst review", zh: "分析師審閱" }, copy: { en: "An analyst weighs the findings, removes weak evidence and decides which improvements come first.", zh: "分析師會衡量各項發現的重要性，剔除證據不足的內容，再決定優先改善哪些地方。" } },
     ],
     humanDecision: {
       en: "An analyst decides which signals are significant and which improvements are worth doing. AI never publishes a conclusion on its own.",
