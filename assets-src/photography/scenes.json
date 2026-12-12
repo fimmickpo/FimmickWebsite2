@@ -34,7 +34,7 @@
       "use": "Industry: property & real estate; real-estate case study",
       "focus": [0.5, 0.55],
       "prompt": "A bright residential show flat in Hong Kong with a floor-to-ceiling window and a harbour view in soft focus. On a low oak coffee table: a printed floor-plan brochure, a set of keys with a paper tag, a tablet lying face-down and a pen. In the background, a couple seen from behind looks out of the window, out of focus. Neutral linen sofa, calm late-morning light.",
-      "alt": { "en": "A show flat with a floor-plan brochure and keys on the coffee table and a couple looking out of the window.", "zh": "示範單位的茶几上放著平面圖冊子及鎖匙，一對夫婦望向窗外。" }
+      "alt": { "en": "A floor plan and keys lie on the coffee table in a show flat. Two people stand by the window overlooking the harbour.", "zh": "示範單位的茶几上放著平面圖和鎖匙，兩人站在窗前望向海港。" }
     },
     {
       "id": "retail-counter",
