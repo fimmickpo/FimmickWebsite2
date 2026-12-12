@@ -367,10 +367,10 @@ export const services: Service[] = [
   {
     id: "customer-experience",
     seoTitle: { en: "Customer Experience Services in Hong Kong", zh: "顧客體驗服務｜香港" },
-    headlineAccent: { en: "assign well", zh: "分派得宜" },
+    headlineAccent: { en: "reach the right team", zh: "分派得宜" },
     objective: "retain",
     name: { en: "Customer Experience", zh: "顧客體驗" },
-    eyebrow: { en: "Service journeys that assign well", zh: "分派得宜的服務旅程" },
+    eyebrow: { en: "Service journeys that reach the right team", zh: "分派得宜的服務旅程" },
     summary: { en: "Journey design, knowledge, service assignment, escalation and experience measurement.", zh: "旅程設計、知識庫、服務分流、上報及體驗衡量。" },
     problem: { en: "Routine questions swamp the team, while complex cases wait too long for the right person.", zh: "例行問題淹沒團隊，複雜個案卻要等很久才轉到合適的人手上。" },
     deliverables: { en: ["Service journey map", "Approved answer library", "Assignment and escalation rules", "Experience measures"], zh: ["服務旅程地圖", "已確認答案庫", "分流及上報規則", "體驗指標"] },

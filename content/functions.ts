@@ -89,7 +89,7 @@ export const businessFunctions: BusinessFunction[] = [
     },
     workflows: [
       w({ en: "Website and listing updates", zh: "網站及資料頁更新" }, { en: "Change request, product or listing record, content rules", zh: "修改要求、產品或物業資料紀錄、內容規則" }, { en: "Prepared update with a check report", zh: "附檢查報告的已準備更新" }, { en: "Web owner approves publication", zh: "由網站負責人批准發佈" }),
-      w({ en: "Receiving and assigning requests", zh: "要求接收及分流" }, { en: "Forms, shared inboxes, request categories", zh: "表格、共用收件箱、要求類別" }, { en: "Organised requests with a suggested owner", zh: "已分類並附建議負責人的要求" }, { en: "Team lead confirms the assignment when unclear", zh: "如有疑問由組長確認分流" }),
+      w({ en: "Receiving and assigning requests", zh: "要求接收及分流" }, { en: "Forms, shared inboxes, request categories", zh: "表格、共用收件箱、要求類別" }, { en: "Classified requests with a suggested owner", zh: "已分類並附建議負責人的要求" }, { en: "Team lead confirms the assignment when unclear", zh: "如有疑問由組長確認分流" }),
       w({ en: "Data quality checks", zh: "資料質素檢查" }, { en: "Records, required fields, format rules", zh: "紀錄、必填欄位、格式規則" }, { en: "Exception list with suggested corrections", zh: "附建議修正的例外清單" }, { en: "Record owner accepts or rejects each correction", zh: "由紀錄負責人逐項接受或拒絕修正" }),
       w({ en: "Recurring status reports", zh: "定期進度報告" }, { en: "Tracker files, milestones", zh: "追蹤表檔案、里程碑" }, { en: "Draft status summary with open issues", zh: "列出未解決事項的進度摘要草稿" }, { en: "Operations lead signs off before circulation", zh: "由營運主管簽核後才發出" }),
     ],
@@ -113,11 +113,11 @@ export const businessFunctions: BusinessFunction[] = [
   {
     id: "finance",
     name: { en: "Finance & reporting", zh: "財務與報告" },
-    headline: { en: "Report commentary drafted from cross-checked data, with every figure checkable.", zh: "報告評述按已核對的數據草擬，每個數字都可核對來源。" },
-    headlineAccent: { en: "every figure checkable.", zh: "每個數字都可核對來源" },
+    headline: { en: "Report commentary drafted from cross-checked data, with every figure checkable to source.", zh: "報告評述按已核對的數據草擬，每個數字都可核對來源。" },
+    headlineAccent: { en: "every figure checkable to source.", zh: "每個數字都可核對來源" },
     owner: { en: "For finance, commercial and planning teams", zh: "適合財務、商務及規劃團隊" },
     summary: {
-      en: "KPI monitoring, variance notes and management reports from cross-checked data, every figure checkable.",
+      en: "KPI monitoring, variance notes and management reports from cross-checked data, every figure checkable to source.",
       zh: "以已核對的資料準備 KPI 監察、差異分析及管理報告——每個數字都可核對來源。",
     },
     problem: {
@@ -165,7 +165,7 @@ export const businessFunctions: BusinessFunction[] = [
       w({ en: "Policy and handbook answers", zh: "政策及員工手冊解答" }, { en: "Approved policies, FAQ library", zh: "已批准政策、常見問題庫" }, { en: "Draft answers citing the policy section", zh: "引用政策條文的解答草稿" }, { en: "HR reviews new or sensitive questions before replying", zh: "新問題或敏感問題由人力資源審閱後才回覆" }),
       w({ en: "Onboarding materials preparation", zh: "入職資料準備" }, { en: "Role profile, checklists, policies", zh: "職位資料、清單、政策" }, { en: "Draft onboarding plan and welcome materials", zh: "入職計劃及歡迎資料草稿" }, { en: "Hiring manager and HR approve", zh: "由招聘經理及人力資源批准" }),
       w({ en: "Training content from real workflows", zh: "以真實流程製作培訓內容" }, { en: "Workflow documentation, worked examples", zh: "流程文件、實例" }, { en: "Draft exercises and quick-reference guides", zh: "練習及速查指南草稿" }, { en: "Training owner approves before use", zh: "由培訓負責人批准後使用" }),
-      w({ en: "Internal request sorting", zh: "內部要求分流" }, { en: "Requests, categories", zh: "要求、類別" }, { en: "Sorted list with a suggested owner", zh: "附建議負責人的分類清單" }, { en: "HR assigns anything about an individual’s case", zh: "涉及個別員工個案的事項由人力資源分派" }),
+      w({ en: "Internal request sorting", zh: "內部要求分流" }, { en: "Requests, categories", zh: "要求、類別" }, { en: "Classified list with a suggested owner", zh: "附建議負責人的分類清單" }, { en: "HR assigns anything about an individual’s case", zh: "涉及個別員工個案的事項由人力資源分派" }),
     ],
     boundaries: {
       en: ["Hiring decisions", "Performance assessment", "Disciplinary matters and pay", "Personal data beyond the defined purpose"],
@@ -201,7 +201,7 @@ export const businessFunctions: BusinessFunction[] = [
     },
     workflows: [
       w({ en: "Enquiry reply drafts", zh: "查詢回覆草稿" }, { en: "Incoming enquiry, answer library, customer record", zh: "查詢、答案庫、顧客紀錄" }, { en: "Draft reply citing approved answers", zh: "引用已批准答案的回覆草稿" }, { en: "Staff member sends, edits or escalates", zh: "由職員發送、修改或轉交" }),
-      w({ en: "Conversation assignment", zh: "對話分流" }, { en: "Message, service rules, business hours", zh: "訊息、服務規則、辦公時間" }, { en: "Organised conversation with a suggested team", zh: "已分類並附建議團隊的對話" }, { en: "Supervisor handles complaints and sensitive topics", zh: "投訴及敏感話題由主管處理" }),
+      w({ en: "Conversation assignment", zh: "對話分流" }, { en: "Message, service rules, business hours", zh: "訊息、服務規則、辦公時間" }, { en: "Classified conversation with a suggested team", zh: "已分類並附建議團隊的對話" }, { en: "Supervisor handles complaints and sensitive topics", zh: "投訴及敏感話題由主管處理" }),
       w({ en: "Answer library upkeep", zh: "答案庫維護" }, { en: "Unanswered questions, product changes", zh: "未能解答的問題、產品變動" }, { en: "Proposed new or updated answers", zh: "建議新增或更新的答案" }, { en: "Content owner approves library changes", zh: "由內容負責人批准答案庫變更" }),
       w({ en: "Feedback themes", zh: "意見主題分析" }, { en: "Survey comments, reviews, conversation tags", zh: "問卷意見、評價、對話標籤" }, { en: "Theme summary with examples", zh: "附例子的主題摘要" }, { en: "CX lead decides which issues to act on", zh: "由顧客體驗主管決定跟進哪些問題" }),
     ],
