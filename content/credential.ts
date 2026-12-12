@@ -129,7 +129,7 @@ export const capabilities = {
   lead: { en: "Explore the twelve products by the work your team needs to do.", zh: "按團隊需要處理的工作，認識可供選擇的 12 項產品。" } as L,
   items: [
     { title: { en: "Insights and content", zh: "洞察與內容" }, body: { en: "Market insights and competitor monitoring, as well as content and creative work; also includes work related to GEO / AI SEO visibility.", zh: "市場洞察與競品監測，以及內容與創意工作；亦包括 GEO / AI SEO 可見度相關工作。" } },
-    { title: { en: "Process and operations", zh: "流程與營運" }, body: { en: "Document and report preparation, cross-system task collaboration, and SOP, quality and exception handling.", zh: "文件與報告準備、跨系統任務協作，以及 SOP、品質與例外處理。" } },
+    { title: { en: "Process and operations", zh: "流程與營運" }, body: { en: "Document and report preparation, cross-system task collaboration, and standard operating procedures, quality and exception handling.", zh: "文件與報告準備、跨系統任務協作，以及標準作業程序、品質與例外處理。" } },
     { title: { en: "Customer interaction", zh: "客戶互動" }, body: { en: "Organise enquiries and follow-up, and hand them over to a real person when needed; service insights can also be organised.", zh: "整理查詢與跟進，並在需要時交由真人接手；亦可整理服務洞察。" } },
     { title: { en: "Knowledge and decision support", zh: "知識與決策支援" }, body: { en: "Organise enterprise knowledge into queryable, analysable support, to help the team make judgements.", zh: "把企業知識組成可查詢、可分析的支援，協助團隊判斷。" } },
   ] as { title: L; body: L }[],

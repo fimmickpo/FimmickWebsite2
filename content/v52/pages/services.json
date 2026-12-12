@@ -1354,7 +1354,7 @@
             },
             {
               "type": "p",
-              "text": "When Ad Copilot is in scope: **Meta remains analyse-only / no write-back.**"
+              "text": "When Ad Copilot is in scope: **Meta remains analysis only — no account changes.**"
             },
             {
               "type": "p",
@@ -1392,7 +1392,7 @@
                 },
                 {
                   "q": "Does AI Ad Copilot write changes into Meta Ads?",
-                  "a": "No. **Meta remains analyse-only / no write-back.**"
+                  "a": "No. **Meta remains analysis only — no account changes.**"
                 },
                 {
                   "q": "Does content publish automatically?",
@@ -1448,7 +1448,7 @@
             },
             {
               "type": "p",
-              "text": "當涉及 Ad Copilot 時：**Meta 維持僅分析／不回寫。**"
+              "text": "當涉及 Ad Copilot 時：**Meta 維持只作分析——不會改動帳戶。**"
             },
             {
               "type": "p",
@@ -1486,7 +1486,7 @@
                 },
                 {
                   "q": "AI Ad Copilot 會否把變更寫入 Meta Ads？",
-                  "a": "不會。**Meta 維持僅分析／不回寫。**"
+                  "a": "不會。**Meta 維持只作分析——不會改動帳戶。**"
                 },
                 {
                   "q": "內容會否自動發佈？",

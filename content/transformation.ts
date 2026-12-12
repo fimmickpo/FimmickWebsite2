@@ -124,7 +124,7 @@ export const workstreams: Workstream[] = [
       zh: "已選定流程，需要一份團隊及 IT 部門都能落實運作的設計的營運及部門主管。",
     },
     problem: {
-      en: "Automation projects fail on edge cases nobody mapped: a missing field, a sensitive request, an approval that lives in someone’s head.",
+      en: "Automation projects fail on unusual cases nobody mapped: a missing field, a sensitive request, an approval that lives in someone’s head.",
       zh: "自動化項目往往失敗於無人預計的特殊情況：缺漏的欄位、敏感的要求，或只存在於某人腦海中的批核步驟。",
     },
     inputs: {
@@ -191,8 +191,8 @@ export const workstreams: Workstream[] = [
     ],
     stages: [
       { title: { en: "Define", zh: "界定" }, copy: { en: "Set boundaries, risk levels, when a review is required, and owners.", zh: "訂立界限、風險級別、何時需要審閱，以及負責人。" }, details: { en: ["How your policies fit together", "Risk tiers", "Responsibility chart"], zh: ["各項政策如何配合", "風險級別", "責任分工表"] } },
-      { title: { en: "Embed", zh: "嵌入" }, copy: { en: "Put approvals, records and exception routes into the workflow.", zh: "把批核、記錄及例外路線嵌入流程。" }, details: { en: ["Approval controls", "Review checklist", "Incident route"], zh: ["批核控制", "審閱清單", "事故處理路線"] } },
-      { title: { en: "Enable", zh: "培訓" }, copy: { en: "Train each role through realistic scenarios.", zh: "以真實情境培訓每個角色。" }, details: { en: ["Role-based sessions", "Reviewer calibration", "Practice cases"], zh: ["按角色培訓", "審閱人標準校準", "練習個案"] } },
+      { title: { en: "Embed", zh: "嵌入" }, copy: { en: "Put approvals, records and exception routes into the workflow.", zh: "把批核、記錄及例外路線嵌入流程。" }, details: { en: ["Approval checks", "Review checklist", "Incident path"], zh: ["批核檢查", "審閱清單", "事故處理路徑"] } },
+      { title: { en: "Enable", zh: "培訓" }, copy: { en: "Train each role through realistic scenarios.", zh: "以真實情境培訓每個角色。" }, details: { en: ["Role-based sessions", "Aligning reviewers on standards", "Practice cases"], zh: ["按角色培訓", "統一審閱人的評分標準", "練習個案"] } },
       { title: { en: "Measure adoption", zh: "衡量推行" }, copy: { en: "Track use, corrections and exceptions to improve rules and training.", zh: "追蹤使用情況、修改及例外，以改善規則及培訓。" }, details: { en: ["Adoption plan", "Review cadence", "Policy updates"], zh: ["推行計劃", "檢討周期", "政策更新"] } },
     ],
     artifactLabel: { en: "Control and adoption pack (sample)", zh: "管控與推行文件（示例）" },
