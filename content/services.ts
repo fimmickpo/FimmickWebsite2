@@ -463,7 +463,7 @@ export const services: Service[] = [
     name: { en: "AI Training & Enablement", zh: "AI 培訓與能力建立" },
     eyebrow: { en: "Teams ready to run AI work", zh: "讓團隊能駕馭 AI 工作" },
     summary: { en: "Audience, learning objectives, format, practical outputs and adoption support.", zh: "按對象設計學習目標、形式、實用成果及推行支援。" },
-    problem: { en: "People were given AI tools but not the judgement, rules or practice to use them well.", zh: "員工拿到 AI 工具，卻未有足夠的判斷力、規則或練習去善用它們。" },
+    problem: { en: "Your team has AI tools but needs clear rules and practice to build the judgement to use them well.", zh: "您的團隊已有 AI 工具，卻需要明確的使用規則，也需要透過練習培養判斷力，才能善用這些工具。" },
     deliverables: { en: ["Training plan by role", "Hands-on workshops", "Practice workflows", "Guidelines and rollout plan"], zh: ["按角色的培訓計劃", "實務工作坊", "練習流程", "指引及推行計劃"] },
     inputs: { en: ["Roles and teams", "Priority workflows", "Current policies"], zh: ["角色及團隊", "重點流程", "現行政策"] },
     process: [
@@ -472,7 +472,7 @@ export const services: Service[] = [
       { ...p("Deliver", "推行"), copy: { en: "Workshops on real work.", zh: "以實際工作為本的工作坊。" } },
       { ...p("Support", "支援"), copy: { en: "Follow-up and adoption.", zh: "跟進及推行。" } },
     ],
-    aiRole: { en: "Used live in exercises; participants learn to review its output.", zh: "在練習中即場使用，學員學習如何審閱其輸出。" },
+    aiRole: { en: "Participants use AI tools during the exercises and learn how to review the results.", zh: "學員在練習中即場使用 AI 工具，學習如何審閱 AI 生成的內容。" },
     specialistRole: { en: "FIMMICK trainers design and run the workshops.", zh: "FIMMICK 導師負責設計及主持工作坊。" },
     reviewResponsibility: { en: "Managers confirm readiness and ongoing practice.", zh: "經理確認團隊是否準備就緒並持續實踐。" },
     included: { en: ["Agreed sessions", "Materials"], zh: ["議定的課節", "教材"] },
