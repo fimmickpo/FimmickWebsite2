@@ -15,12 +15,12 @@
     "zh-hans": "拓展新市场需要持续掌握当地竞争对手、平台、搜索需求及本地化风险的情报，而过往的研究均按个别市场临时进行。我们设定市场情报、竞争对手摘要、内容缺口分析及本地化建议，并以定期市场简报形式提供。"
   },
   "cases/education": {
-    "en": "Repeated questions about courses, schedules and admissions created a heavy manual workload, and replies were inconsistent.",
+    "en": "Repeated questions about courses, schedules and admissions created heavy manual work, and replies were inconsistent.",
     "zh-hant": "有關課程、時間表及入學的重複查詢帶來沉重的人手工作，回覆內容亦不一致。我們設定了一套查詢處理流程：以已確認的資料建立課程知識庫，並設定查詢分類、回覆草稿及轉介機制。",
     "zh-hans": "有关课程、时间表及入学的重复查询带来沉重的人手工作，回复内容亦不一致。我们设定了一套查询处理流程：以已确认的资料建立课程知识库，并设定查询分类、回复草稿及转介机制。"
   },
   "cases/food-and-beverage": {
-    "en": "Each branch handled its social and review content in its own way. Branches posted independently and replied to reviews irregularly.",
+    "en": "Each branch handled its social and review content in its own way. Branches posted independently, and reviews were answered irregularly.",
     "zh-hant": "各分店以各自的方式處理社交及評論內容；分店獨立發文，評論亦未有定期回覆。我們設定分店層面的內容及附分店版本的共用菜單推廣日程，並以 AI 協助為各分店起草評論回覆。",
     "zh-hans": "各分店以各自的方式处理社交及评论内容；分店独立发文，评论亦未有定期回复。我们设定分店层面的内容及附分店版本的共用菜单推广日程，并以 AI 协助为各分店起草评论回复。"
   },
@@ -46,12 +46,12 @@
   },
   "cookies": {
     "en": "Cookies are small text files placed on your device when you visit a website.",
-    "zh-hant": "Cookie 是您瀏覽網站時存放在您的裝置上的小型文字檔案，有助網站記住您的偏好、了解您如何使用網站，並改善您的瀏覽體驗。",
+    "zh-hant": "Cookie 是你瀏覽網站時存放在你裝置上的小型文字檔案，有助網站記住你的偏好、了解你如何使用網站，並改善你的瀏覽體驗。",
     "zh-hans": "Cookie 是你浏览网站时存放在你装置上的小型文字文件，有助网站记住你的偏好、了解你如何使用网站，并改善你的浏览体验。"
   },
   "data-deletion": {
     "en": "This page explains how to ask Fimmick Limited (FIMMICK) to delete Meta Platform Data that FIMMICK receives when you connect Facebook or Instagram to FIMMICK Content Calendar.",
-    "zh-hant": "您無需登入，亦無需建立帳戶，即可閱讀本說明。Meta 平台資料指隱私政策所述的 Facebook 專頁資訊、Instagram 帳戶資訊、帖文內容、洞察資料及留言。",
+    "zh-hant": "你無需登入，亦無需建立帳戶，即可閱讀本說明。Meta 平台資料指隱私政策所述的 Facebook 專頁資訊、Instagram 帳戶資訊、帖文內容、洞察資料及留言。",
     "zh-hans": "你无需登录，亦无需建立账户，即可阅读本说明。Meta 平台资料指隐私政策所述的 Facebook 专页信息、Instagram 账户信息、帖文内容、洞察资料及留言。"
   },
   "partners": {
@@ -145,7 +145,7 @@
   },
   "terms": {
     "en": "These Terms & Conditions are issued by Fimmick Limited (FIMMICK). You do not need an account, and you do not need to log in, to read them.",
-    "zh-hant": "本條款及細則由 Fimmick Limited（FIMMICK）發出。您無需建立帳戶，亦無需登入，即可閱讀。",
+    "zh-hant": "本條款及細則由 Fimmick Limited（FIMMICK）發出。你無需建立帳戶，亦無需登入，即可閱讀。",
     "zh-hans": "本条款及细则由 Fimmick Limited（FIMMICK）发出。你无需建立账户，亦无需登录，即可阅读。"
   },
   "seminars": {
