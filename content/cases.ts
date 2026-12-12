@@ -116,7 +116,7 @@ export const cases: CaseStudy[] = [
     scope: { en: ["Segmentation", "Lifecycle triggers", "Messaging workflows", "Reporting"], zh: ["顧客分組", "生命周期觸發", "訊息流程", "報告"] },
     workflowBefore: { en: ["Generic campaigns to the whole base", "Limited personalisation"], zh: ["向所有會員發送一式一樣的宣傳", "個人化有限"] },
     workflowAfter: { en: ["AI-assisted segment and trigger suggestions", "Team-approved messaging", "Performance reporting"], zh: ["AI 輔助建議分組及觸發條件", "經團隊批准的訊息", "成效報告"] },
-    humanDecisions: { en: "The marketing team reviewed segments and approved messaging before deployment.", zh: "市場團隊在推出前審閱分組並批准訊息。" },
+    humanDecisions: { en: "The marketing team reviewed segments and approved messaging before launch.", zh: "市場團隊在推出前審閱分組並批准訊息。" },
     dataFoundation: { en: "CRM records, purchase history, loyalty data, messaging engagement.", zh: "CRM 紀錄、購買記錄、會員資料、訊息互動。" },
     outcome: { en: "Segment and trigger suggestions arrive AI-assisted, every message is team-approved before it goes out, and performance is reported back.", zh: "分組及觸發條件由 AI 輔助建議，每則訊息發出前經團隊批准，成效有報告回饋。" },
     reusable: { en: "Lifecycle and retention journey templates.", zh: "生命周期及留客旅程範本。" },

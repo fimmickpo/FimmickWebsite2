@@ -82,7 +82,7 @@ export const workstreams: Workstream[] = [
     lenses: [
       { title: { en: "The case for value", zh: "流程改變如何帶來價值" }, copy: { en: "How AI changes cost, quality, speed, capacity or customer experience in specific work.", zh: "AI 如何在特定工作中改變成本、質素、速度、產能或顧客體驗。" } },
       { title: { en: "How workflows are grouped", zh: "如何將流程分組" }, copy: { en: "Grouping workflows so data, integrations and review practices compound.", zh: "把流程歸組，令資料、串接及審閱做法得以累積。" } },
-      { title: { en: "Operating model", zh: "營運模式" }, copy: { en: "What leaders direct, what teams own, what AI prepares and what systems record.", zh: "管理層指導甚麼、團隊負責甚麼、AI 準備甚麼、系統記錄甚麼。" } },
+      { title: { en: "Way of working", zh: "工作方式" }, copy: { en: "What leaders direct, what teams own, what AI prepares and what systems record.", zh: "管理層指導甚麼、團隊負責甚麼、AI 準備甚麼、系統記錄甚麼。" } },
       { title: { en: "Decision points", zh: "決策點" }, copy: { en: "Points where leadership reviews evidence before committing the next stage.", zh: "管理層先檢視證據，再決定是否投入下一階段。" } },
     ],
     stages: [
@@ -94,13 +94,13 @@ export const workstreams: Workstream[] = [
     artifactLabel: { en: "Transformation blueprint (sample)", zh: "轉型藍圖（示例）" },
     deliverables: [
       { title: { en: "The case for value", zh: "流程改變如何帶來價值" }, copy: { en: "A concise link between priorities, workflow change and how progress will be measured.", zh: "簡明說明業務重點、流程轉變及進度衡量方式之間的關係。" } },
-      { title: { en: "Target operating model", zh: "目標營運模式" }, copy: { en: "Roles, decision rights and the relationship between people, AI tasks and systems.", zh: "角色、決策權，以及人員、AI 任務與系統之間的關係。" } },
+      { title: { en: "Target way of working", zh: "目標工作方式" }, copy: { en: "Roles, decision rights and the relationship between people, AI tasks and systems.", zh: "角色、決策權，以及人員、AI 任務與系統之間的關係。" } },
       { title: { en: "Prioritised roadmap", zh: "優先路線圖" }, copy: { en: "Sequenced workflows with owners, dependencies and decision points.", zh: "按次序排列的流程，附負責人、依賴條件及決策點。" } },
       { title: { en: "The capabilities your team can share", zh: "團隊可共用的能力" }, copy: { en: "The reusable data, integration and review layers behind the portfolio.", zh: "支撐整個組合的可重用資料、串接及審閱層面。" } },
     ],
     scope: {
-      en: "Usually follows a readiness assessment. Output is a plan and operating model; delivery is scoped separately.",
-      zh: "一般在準備度評估之後進行；成果為計劃及營運模式，執行工作另行界定範圍。",
+      en: "Usually follows a readiness assessment. Output is a plan and way of working; delivery is scoped separately.",
+      zh: "一般在準備度評估之後進行；成果為計劃及工作方式，執行工作另行界定範圍。",
     },
     services: ["ai-transformation", "data-hub", "business-intelligence"],
     products: [],
@@ -234,7 +234,7 @@ export const programmeNote: L = {
 export const readinessTopics: { id: string; label: L; prompt: L; suggests: WorkstreamId }[] = [
   { id: "no-plan", label: { en: "We are being asked for an AI plan", zh: "我們被要求提出 AI 計劃" }, prompt: { en: "Start with a fact base before a roadmap.", zh: "先建立事實基礎，再制定路線圖。" }, suggests: "ai-readiness-maturity" },
   { id: "scattered", label: { en: "Teams use AI tools without shared rules", zh: "各團隊在沒有共同規則下使用 AI 工具" }, prompt: { en: "Agree boundaries, review duties and training.", zh: "訂立界限、審閱責任及培訓。" }, suggests: "governance-adoption" },
-  { id: "pilots", label: { en: "Pilots worked but did not scale", zh: "試點成功但未能擴展" }, prompt: { en: "Sequence reusable capability and decision points.", zh: "按次序建立可重用能力及決策點。" }, suggests: "strategy-roadmap" },
+  { id: "pilots", label: { en: "Pilots worked but did not scale", zh: "試點成功但未能擴展" }, prompt: { en: "Sequence what you can reuse and the decision points.", zh: "按次序建立可再次使用的能力及決策點。" }, suggests: "strategy-roadmap" },
   { id: "workflow", label: { en: "We know which workflow to fix", zh: "我們知道要改善哪個流程" }, prompt: { en: "Design tasks, approvals and exceptions for it.", zh: "為該流程設計任務、批核及例外處理。" }, suggests: "workflow-agent-design" },
 ];
 
