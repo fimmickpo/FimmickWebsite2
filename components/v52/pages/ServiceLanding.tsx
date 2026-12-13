@@ -1,3 +1,4 @@
+import { ServiceTable } from "./ServiceTable";
 import type { ReactNode } from "react";
 import { href, t, zh, type Locale } from "@/lib/i18n";
 import type { ServiceBlock, ServiceDetailContent } from "@/lib/v52/pages/services";
@@ -29,6 +30,7 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
   const booking = "/contact#book";
 
   const bounded = content.sections.find((s) => BOUNDED.test(s.heading));
+  const hasDraftWorkflow = content.sections.some((section) => section.eyebrow === "建議流程");
   const faq = content.sections.find((s) => s.blocks.some((b) => b.type === "faq"));
   const body = content.sections.filter((s) => s !== bounded && s !== faq);
   const [dek, ...intro] = content.intro;
@@ -48,23 +50,23 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
       <PageHero
         locale={locale}
         crumbs={[{ label: tr("Services", "服務"), path: "/services" }, { label: content.eyebrow }]}
-        eyebrow={`${objective ? t(objective.name, locale) : tr("Service", "服務")} · ${content.eyebrow}`}
+        eyebrow={hasDraftWorkflow ? content.eyebrow : `${objective ? t(objective.name, locale) : tr("Service", "服務")} · ${content.eyebrow}`}
         title={content.title}
         accent={accent}
         lead={<Inline text={dek} />}
         actions={<LinkButton to={href(locale, booking)} variant="accent">{content.cta.label}</LinkButton>}
-        aside={
+        aside={(bounded || content.scopeNote || locale !== "zh-hant") ? (
           <div className="io-card io-card--out">
             <h2 style={{ fontSize: "1rem", marginBottom: 8 }}>{t(ui.startingScope, locale)}</h2>
             {bounded ? <Blocks blocks={bounded.blocks} small /> : record ? <p className="small">{t(record.startingScope, locale)}</p> : null}
-            <p className="small muted" style={{ marginTop: 12 }}>{content.scopeNote}</p>
+            {content.scopeNote && <p className="small muted" style={{ marginTop: 12 }}>{content.scopeNote}</p>}
           </div>
-        }
+        ) : undefined}
       />
 
       <section className="section service-landing-work">
         <div className="container">
-          <SectionHead eyebrow={tr("The work", "工作範圍")} title={record ? t(record.problem, locale) : content.eyebrow} />
+          {!hasDraftWorkflow && <SectionHead eyebrow={tr("The work", "工作範圍")} title={record ? t(record.problem, locale) : content.eyebrow} />}
           {intro.length || content.lead ? (
             <div className="service-landing-intro">
               {intro.map((text, i) => (
@@ -85,6 +87,7 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
                   </div>
                 ) : (
                   <div key={section.heading} className="io-card">
+                    {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
                     <h3>{section.heading}</h3>
                     <Blocks blocks={section.blocks} />
                   </div>
@@ -95,7 +98,7 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
         </div>
       </section>
 
-      {record ? (
+      {record && !hasDraftWorkflow ? (
         <section className="section section--surface">
           <div className="container">
             <SectionHead eyebrow={tr("Suggested workflow", "建議流程")} title={tr("From source information to a reviewed result", "由來源資料到經審閱的成果")} lead={t(record.aiRole, locale)} />
@@ -248,6 +251,8 @@ function Blocks({ blocks, small }: { blocks: ServiceBlock[]; small?: boolean }) 
   return (
     <>
       {blocks.map((block, i) => {
+        if (block.type === "subheading") return <h4 key={i}>{block.text}</h4>;
+        if (block.type === "table") return <ServiceTable key={i} {...block} />;
         if (block.type === "p") return <p key={i} className={small ? "small" : undefined}><Inline text={block.text} /></p>;
         if (block.type === "faq") return null;
         const List = block.type === "ol" ? "ol" : "ul";

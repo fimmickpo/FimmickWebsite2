@@ -9,7 +9,7 @@ import data from "@/content/v52/pages/services.json";
 const SLUGS = ["digitalmarketing", "seo-aeo", "crm-sales", "marketing-automation", "data-hub", "customer-experience", "business-intelligence", "koc-community", "digital-experience", "workflow-automation", "social-listening"];
 const LOCK = {
   en: { pack: "AI prepares the work, your people decide.", cta: "Book a 20-minute consultation", geo: "It measures readiness; it does not track AI mentions or guarantee citations.", meta: "Meta remains analysis only — no account changes" },
-  "zh-hant": { pack: "AI 負責準備，決定權在您的團隊。", cta: "預約 20 分鐘諮詢", geo: "體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。", meta: "Meta 維持只作分析——不會改動帳戶" },
+  "zh-hant": { pack: "AI 負責準備，決定權在您的團隊。", cta: "預約 20 分鐘諮詢", geo: "體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。", meta: "它不會把變更寫入 Meta Ads。" },
 } as const;
 const pages = data as unknown as Record<string, Record<string, { cta: { label: string } }>>;
 /** Every visible string of a page, with the inline marks removed and link targets dropped. */
@@ -19,15 +19,21 @@ const visible = (page: unknown) =>
     .replace(/\*\*/g, "")
     .replace(/[[\]]/g, "");
 
-describe("service pages: fixed sentences from the 7 Dec 2026 copy", () => {
+describe("service pages: approved fixed sentences", () => {
   for (const slug of SLUGS) {
     for (const locale of ["en", "zh-hant"] as const) {
       const page = pages[slug][locale];
       const text = visible(page);
       it(`${slug} ${locale}`, () => {
-        expect(text).toContain(LOCK[locale].pack);
+        if (locale === "en") {
+          expect(text).toContain(LOCK.en.pack);
+        } else {
+          expect(text).not.toContain(LOCK["zh-hant"].pack);
+          expect(text).not.toContain(LOCK["zh-hant"].geo);
+          expect(text).toContain("告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。");
+        }
         expect(page.cta.label).toBe(LOCK[locale].cta);
-        if (slug === "seo-aeo" || slug === "business-intelligence") expect(text).toContain(LOCK[locale].geo);
+        if (locale === "en" && (slug === "seo-aeo" || slug === "business-intelligence")) expect(text).toContain(LOCK[locale].geo);
         // The Meta non-write-back sentence stays on the digital marketing page. Naming AI Ad Copilot
         // on another service (the approved KOC answer) does not add that sentence.
         if (slug === "digitalmarketing") expect(text).toContain(LOCK[locale].meta);

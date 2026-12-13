@@ -4,7 +4,7 @@
  * directly, inside a closed per-family vocabulary (lib/v52/pages/vocabulary.mjs); rendered by
  * components/v52/pages/ContentTree.tsx. FAQ blocks, booking links and slots are typed data.
  */
-export type TreeElement = "section" | "div" | "article" | "h1" | "h2" | "h3" | "p" | "span" | "ul" | "ol" | "li" | "a" | "b" | "strong" | "em" | "button" | "label" | "input" | "i" | "br" | "canvas" | "video" | "svg" | "path" | "header" | "footer" | "nav" | "img" | "small" | "figure" | "figcaption";
+export type TreeElement = "section" | "div" | "article" | "h1" | "h2" | "h3" | "p" | "span" | "ul" | "ol" | "li" | "a" | "b" | "strong" | "em" | "button" | "label" | "input" | "i" | "br" | "canvas" | "video" | "svg" | "path" | "header" | "footer" | "nav" | "img" | "small" | "figure" | "figcaption" | "table" | "thead" | "tbody" | "tr" | "th" | "td";
 
 export type TreeFaq = { faq: { q: string; a: string }[] };
 

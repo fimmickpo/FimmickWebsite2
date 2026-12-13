@@ -1,3 +1,4 @@
+import { ServiceTable } from "./ServiceTable";
 import type { ReactNode } from "react";
 import { zh, type Locale } from "@/lib/i18n";
 import type { ServiceBlock, ServiceDetailContent } from "@/lib/v52/pages/services";
@@ -28,14 +29,14 @@ export function ServiceDetail({ id, content, locale }: { id?: string; content: S
         {content.eyebrow}
       </p>
       <article id="service-body">
-        <p className="service-scope-note">{content.scopeNote}</p>
+        {content.scopeNote && <p className="service-scope-note">{content.scopeNote}</p>}
         <h1>{content.title}</h1>
         {content.intro.map((text, i) => (
           <p key={i}>{inline(text)}</p>
         ))}
         {content.lead ? <Blocks blocks={content.lead} /> : null}
         {content.sections.map((section, i) => (
-          <Section key={i} id={anchors[i]} heading={section.heading} blocks={section.blocks} />
+          <Section key={i} id={anchors[i]} eyebrow={section.eyebrow} heading={section.heading} blocks={section.blocks} />
         ))}
         {/* Heading and links are direct children, like each section, so the article grid places them the same way. */}
         <RelatedLinks groups={related} heading={relatedHeading} locale={locale} id="related" />
@@ -70,9 +71,10 @@ export function ServiceDetail({ id, content, locale }: { id?: string; content: S
   );
 }
 
-function Section({ id, heading, blocks }: { id: string; heading: string; blocks: ServiceBlock[] }) {
+function Section({ id, eyebrow, heading, blocks }: { id: string; eyebrow?: string; heading: string; blocks: ServiceBlock[] }) {
   return (
     <>
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h2 id={id}>{heading}</h2>
       <Blocks blocks={blocks} />
     </>
@@ -83,6 +85,8 @@ function Blocks({ blocks }: { blocks: ServiceBlock[] }) {
   return (
     <>
       {blocks.map((block, i) => {
+        if (block.type === "subheading") return <h3 key={i}>{block.text}</h3>;
+        if (block.type === "table") return <ServiceTable key={i} {...block} />;
         if (block.type === "p") return <p key={i}>{inline(block.text)}</p>;
         if (block.type === "faq") {
           return (
