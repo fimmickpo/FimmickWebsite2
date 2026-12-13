@@ -9,7 +9,7 @@ export function ServiceTable({ headers, rows }: Extract<ServiceBlock, { type: "t
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>
+            <tr key={i}>{row.map((cell, j) => <td key={j} data-label={headers[j]}>{cell}</td>)}</tr>
           ))}
         </tbody>
       </table>

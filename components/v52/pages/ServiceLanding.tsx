@@ -44,6 +44,9 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
   const evidence = record ? casesFor({ service: record.id }, 3) : [];
   const objective = record ? objectives.find((o) => o.id === record.objective) : undefined;
   const accent = headlineAccent(content.title);
+  const heroScreen = locale === "zh-hant" ? HERO_SCREENS[slug] : undefined;
+  const showScope = Boolean(bounded || content.scopeNote || locale !== "zh-hant");
+  const levelHeadings = locale === "zh-hant" && hasDraftWorkflow;
 
   return (
     <>
@@ -55,12 +58,17 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
         accent={accent}
         lead={<Inline text={dek} />}
         actions={<LinkButton to={href(locale, booking)} variant="accent">{content.cta.label}</LinkButton>}
-        aside={(bounded || content.scopeNote || locale !== "zh-hant") ? (
+        singleColumn={locale === "zh-hant" && !showScope && !heroScreen}
+        aside={showScope ? (
           <div className="io-card io-card--out">
             <h2 style={{ fontSize: "1rem", marginBottom: 8 }}>{t(ui.startingScope, locale)}</h2>
             {bounded ? <Blocks blocks={bounded.blocks} small /> : record ? <p className="small">{t(record.startingScope, locale)}</p> : null}
             {content.scopeNote && <p className="small muted" style={{ marginTop: 12 }}>{content.scopeNote}</p>}
           </div>
+        ) : heroScreen ? (
+          <figure className={heroScreen.src.includes("geo-sample-report-card") ? "service-hero-screen service-hero-screen--portrait" : "service-hero-screen"}>
+            <img src={heroScreen.src} alt={heroScreen.alt} />
+          </figure>
         ) : undefined}
       />
 
@@ -82,14 +90,14 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
               {body.map((section) =>
                 DECIDES.test(section.heading) ? (
                   <div key={section.heading} className="decision-callout">
-                    <h3>{section.heading}</h3>
-                    <Blocks blocks={section.blocks} />
+                    {levelHeadings ? <h2>{section.heading}</h2> : <h3>{section.heading}</h3>}
+                    <Blocks blocks={section.blocks} subheadingAs={levelHeadings ? "h3" : "h4"} />
                   </div>
                 ) : (
                   <div key={section.heading} className={section.blocks.some((b) => b.type === "table") ? "io-card service-landing-table-card" : "io-card"}>
                     {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
-                    <h3>{section.heading}</h3>
-                    <Blocks blocks={section.blocks} />
+                    {levelHeadings ? <h2>{section.heading}</h2> : <h3>{section.heading}</h3>}
+                    <Blocks blocks={section.blocks} subheadingAs={levelHeadings ? "h3" : "h4"} />
                   </div>
                 ),
               )}
@@ -242,16 +250,26 @@ function serviceFor(path: string, self: ServiceId): ServiceId[] {
 }
 
 /** The phrase after the headline's colon, set as the editorial accent (as on the industry pages). */
+const HERO_SCREENS: Partial<Record<ServiceId, { src: string; alt: string }>> = {
+  digitalmarketing: { src: "/media/product-screens/studio-home.png", alt: "AI Content Studio" },
+  "content-creative": { src: "/media/product-screens/studio-home.png", alt: "AI Content Studio" },
+  "seo-aeo": { src: "/media/product-screens/geo-sample-report-card.png", alt: "GEO / AI SEO" },
+  "crm-sales": { src: "/media/product-screens/crm-tasks.png", alt: "AI CRM" },
+};
+
 function headlineAccent(title: string): string | undefined {
   const m = title.match(/(?:：|: )([^：:]+)$/);
   return m && m[1].length <= 48 ? m[1].trim() : undefined;
 }
 
-function Blocks({ blocks, small }: { blocks: ServiceBlock[]; small?: boolean }) {
+function Blocks({ blocks, small, subheadingAs = "h4" }: { blocks: ServiceBlock[]; small?: boolean; subheadingAs?: "h3" | "h4" }) {
   return (
     <>
       {blocks.map((block, i) => {
-        if (block.type === "subheading") return <h4 key={i}>{block.text}</h4>;
+        if (block.type === "subheading") {
+          const Subheading = subheadingAs;
+          return <Subheading key={i}>{block.text}</Subheading>;
+        }
         if (block.type === "table") return <ServiceTable key={i} {...block} />;
         if (block.type === "p") return <p key={i} className={small ? "small" : undefined}><Inline text={block.text} /></p>;
         if (block.type === "faq") return null;

@@ -176,6 +176,50 @@ form[data-lead-form] .chk input { width: 20px; height: 20px; margin-top: 2px; fl
 /* Keep comparison columns readable on a phone: scroll sideways instead of stacking one character per line. */
 .service-landing-table-card table.data,
 .service-compare table.data { min-width: 720px; }
+.page-hero-grid.page-hero-grid--single { grid-template-columns: minmax(0, 1fr); }
+/* unified.css caps hero titles at 18ch, which kept the heading in the left half after the empty column was removed. */
+.u-v52 .page-hero .page-hero-grid--single h1,
+.u-v52 .page-hero .page-hero-grid:has(.service-hero-screen) h1 { max-width: none; }
+@media (min-width: 1000px) {
+  /* Landscape product screens sit under the full-width title so the long approved heading is not squeezed into five or six lines. */
+  .page-hero-grid:has(.service-hero-screen) { grid-template-columns: minmax(0, 1fr); }
+  .page-hero-grid:has(.service-hero-screen--portrait) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+}
+.service-hero-screen { margin: 0; }
+.service-hero-screen img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.service-landing-cards .io-card > h2 { font-size: 1.05rem; margin-bottom: 14px; }
+@media (min-width: 721px) {
+  .service-landing-table-card table.data th:first-child,
+  .service-landing-table-card table.data td:first-child,
+  .service-compare table.data th:first-child,
+  .service-compare table.data td:first-child { min-width: 9.5em; white-space: nowrap; }
+}
+@media (max-width: 720px) {
+  .service-landing-table-card table.data,
+  .service-compare table.data { min-width: 0; }
+  .service-landing-table-card table.data thead,
+  .service-compare table.data thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .service-landing-table-card table.data,
+  .service-landing-table-card table.data tbody,
+  .service-landing-table-card table.data tr,
+  .service-landing-table-card table.data td,
+  .service-compare table.data,
+  .service-compare table.data tbody,
+  .service-compare table.data tr,
+  .service-compare table.data td { display: block; width: 100%; }
+  .service-landing-table-card table.data tr,
+  .service-compare table.data tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .service-landing-table-card table.data tr:last-child,
+  .service-compare table.data tr:last-child { border-bottom: 0; }
+  .service-landing-table-card table.data td,
+  .service-compare table.data td { padding: 8px 0; border-bottom: 0; }
+  .service-landing-table-card table.data td:first-child,
+  .service-compare table.data td:first-child { font-weight: 750; padding-top: 0; }
+  .service-landing-table-card table.data td:not(:first-child)::before,
+  .service-compare table.data td:not(:first-child)::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--muted); font-size: var(--fs-micro); font-weight: 750; }
+  .service-landing-table-card table.data td:last-child,
+  .service-compare table.data td:last-child { font-weight: 750; }
+}
 .service-landing-cards .io-card p + p, .service-landing-cards .io-card p + ul, .service-landing-cards .io-card ul + p { margin-top: 10px; }
 .service-landing-cards .decision-callout h3 { color: var(--lime-ink); font-size: 1.05rem; }
 .service-landing-ol { display: grid; gap: 8px; padding-left: 1.2em; list-style: decimal; }

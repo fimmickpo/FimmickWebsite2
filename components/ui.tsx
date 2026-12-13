@@ -44,6 +44,7 @@ export function PageHero({
   aside,
   notice,
   photo,
+  singleColumn,
 }: {
   locale: Locale;
   crumbs: { label: string; path?: string }[];
@@ -57,12 +58,14 @@ export function PageHero({
   notice?: string;
   /** Optional illustrative photograph shown as a wide cinematic band under the hero. */
   photo?: PhotoId;
+  /** Use the full row when there is no aside, instead of leaving the second hero column empty. */
+  singleColumn?: boolean;
 }) {
   return (
     <section className={photo ? "page-hero page-hero--photo" : "page-hero"}>
       <div className="container">
         <Crumbs locale={locale} items={crumbs} />
-        <div className="page-hero-grid">
+        <div className={singleColumn ? "page-hero-grid page-hero-grid--single" : "page-hero-grid"}>
           <div>
             {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
             {typeof title === "string" ? <Headline as="h1" text={title} accent={accent} /> : <h1>{title}</h1>}
