@@ -236,3 +236,28 @@ form[data-lead-form] .chk input { width: 20px; height: 20px; margin-top: 2px; fl
 .solution-landing-why .io-card p + p { margin-top: 10px; }
 .solution-landing-steps { margin-bottom: 32px; }
 .cta-band .note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.service-related-products > .related-grid { display: contents; }
+.service-landing-cards:lang(zh-Hant-HK) { align-items: stretch; }
+
+@media (min-width: 721px) {
+  :lang(zh-Hant-HK) :is(.service-landing-table-card, .service-compare) table.data {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .u-v52 .page-hero:lang(zh-Hant-HK):has(+ .service-landing-work) h1 {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 1000px) {
+  .u-v52 .page-hero:lang(zh-Hant-HK):has(+ .service-landing-work):has(.service-hero-screen--portrait) h1 {
+    word-break: normal;
+  }
+}
+
+/* The services overview places three short introductions between its stripe and comparison. */
+.stripe:lang(zh-Hant-HK):has(+ .sec + .sec + .sec + .sec .service-compare) {
+  & + .sec, & + .sec + .sec, & + .sec + .sec + .sec { padding-bottom: 0; }
+  & + .sec + .sec, & + .sec + .sec + .sec, & + .sec + .sec + .sec + .sec { padding-top: 24px; }
+}

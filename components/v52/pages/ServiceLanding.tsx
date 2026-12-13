@@ -48,6 +48,25 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
   const showScope = Boolean(bounded || content.scopeNote || locale !== "zh-hant");
   const levelHeadings = locale === "zh-hant" && hasDraftWorkflow;
 
+  const productCards = (
+    <>
+      <ProductCards locale={locale} ids={relatedProducts} />
+      {catalogProducts.length ? (
+        <div className="related-grid">
+          {catalogProducts.map((p) => (
+            <Link key={p.path} className="card card--link" href={href(locale, p.path)}>
+              <h3>{p.name}</h3>
+              {p.line ? <p className="small muted">{p.line}</p> : null}
+              <span className="card-foot">
+                {t(ui.howItWorks, locale)} <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      ) : null}
+    </>
+  );
+
   return (
     <>
       <PageHero
@@ -163,20 +182,7 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
 
       {relatedProducts.length || catalogProducts.length ? (
         <RelatedSection title={t(ui.relatedProducts, locale)} tint>
-          <ProductCards locale={locale} ids={relatedProducts} />
-          {catalogProducts.length ? (
-            <div className="related-grid">
-              {catalogProducts.map((p) => (
-                <Link key={p.path} className="card card--link" href={href(locale, p.path)}>
-                  <h3>{p.name}</h3>
-                  {p.line ? <p className="small muted">{p.line}</p> : null}
-                  <span className="card-foot">
-                    {t(ui.howItWorks, locale)} <span aria-hidden="true">→</span>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          ) : null}
+          {locale === "zh-hant" ? <div className="related-grid service-related-products">{productCards}</div> : productCards}
         </RelatedSection>
       ) : null}
       {serviceIds.length ? (
