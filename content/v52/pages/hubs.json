@@ -3953,7 +3953,7 @@
               },
               {
                 "el": "div",
-                "cls": "table-wrap",
+                "cls": "table-wrap service-compare",
                 "c": [
                   {
                     "el": "table",

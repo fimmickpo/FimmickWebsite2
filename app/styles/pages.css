@@ -171,6 +171,11 @@ form[data-lead-form] .chk input { width: 20px; height: 20px; margin-top: 2px; fl
 .service-landing-intro { display: grid; gap: 14px; max-width: 72ch; margin-bottom: 32px; color: var(--muted); }
 .service-landing-intro a, .service-landing-cards a, .service-landing-faq a, .page-hero .lead a { color: var(--magenta-ink); text-decoration: underline; text-underline-offset: 3px; }
 .service-landing-cards { align-items: start; }
+/* A comparison table needs the full row. Inside one card of the auto-fit grid it collapses to about 300px and wraps each character. */
+.service-landing-cards .service-landing-table-card { grid-column: 1 / -1; }
+/* Keep comparison columns readable on a phone: scroll sideways instead of stacking one character per line. */
+.service-landing-table-card table.data,
+.service-compare table.data { min-width: 720px; }
 .service-landing-cards .io-card p + p, .service-landing-cards .io-card p + ul, .service-landing-cards .io-card ul + p { margin-top: 10px; }
 .service-landing-cards .decision-callout h3 { color: var(--lime-ink); font-size: 1.05rem; }
 .service-landing-ol { display: grid; gap: 8px; padding-left: 1.2em; list-style: decimal; }

@@ -86,7 +86,7 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
                     <Blocks blocks={section.blocks} />
                   </div>
                 ) : (
-                  <div key={section.heading} className="io-card">
+                  <div key={section.heading} className={section.blocks.some((b) => b.type === "table") ? "io-card service-landing-table-card" : "io-card"}>
                     {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
                     <h3>{section.heading}</h3>
                     <Blocks blocks={section.blocks} />
