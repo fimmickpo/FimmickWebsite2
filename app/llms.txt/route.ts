@@ -173,12 +173,12 @@ ${legacy.caseStudies}
 
 - [GEO / AI SEO](${origin}/zh-hant/products/geo)：協助 AI 搜尋引擎準確讀取與評估您的網站，並由 AI agents 每週持續監察及優化。
 - [AI Website / AI eCommerce Site](${origin}/zh-hant/products/ai-website)：專為 AI 時代而設的品牌官網與電商店面，內置 GEO / SEO 結構、全天候對話式導購及 AI 持續托管優化。查詢與訂單按您設定的規則交由團隊跟進。
-- [AI Content Studio](${origin}/zh-hant/products/content-studio)：鎖定企業品牌指引，高效率準備跨平台圖文、商品視覺變體與短片初稿，全程由您的團隊審閱把關。本產品不會發佈內容。AI 負責準備，決定權在您的團隊。
-- [AI Content Calendar](${origin}/zh-hant/products/content-calendar)：集可視化排程、發文前 AI 語氣合規檢查、跨部門審批與品牌靈感於一身，兼顧企業審批要求與精簡團隊自助營運。Facebook 與 Instagram 須經您授權才發佈；小紅書維持人手發文。
+- [AI Content Studio](${origin}/zh-hant/products/content-studio)：鎖定企業品牌指引，高效率準備跨平台圖文、商品視覺變體與短片初稿。AI 負責準備，決定權在您的團隊。
+- [AI Content Calendar](${origin}/zh-hant/products/content-calendar)：結合一目了然的排程、發文前 AI 語氣合規檢查、跨部門審批與品牌靈感，兼顧企業審批要求與精簡團隊自助營運。Facebook 與 Instagram 須經你授權才發佈；小紅書維持人手發文。
 - [AI Ad Copilot](${origin}/zh-hant/products/ad-copilot)：全天候監測 Google Ads 與 Meta Ads 表現，並在即用型 AI 對話工作區審閱出價與預算優化建議（Meta 維持唯讀分析，不自動修改廣告帳戶），經您的團隊確認後才執行。
 - [AI Social Listening / Insight Discovery](${origin}/zh-hant/products/social-listening)：專為香港粵語語境與口語表達而設的代管社群洞察服務，每條摘要均可回溯至受監察的公開原文，助企業及早掌握風險與選題方向。AI 負責準備，決定權在您的團隊。
 - [AI CRM](${origin}/zh-hant/products/crm-ops)：在同一個銷售工作台審閱 AI 擬備的回覆與跟進草稿，由團隊成員批准後親自發送並留底。AI Review 是 AI CRM 的內置審批功能，不設獨立產品。
-- [AI Ops](${origin}/zh-hant/products/ai-ops)：統一內部營運與分權審批後台——由 AI 預先備妥單據、對數與表單草稿，經授權人員審批後有序執行並完整留痕。自動化流程須經人員批准後才執行。
+- [AI Ops](${origin}/zh-hant/products/ai-ops)：統一內部營運與分權審批後台——由 AI 預先準備好單據、對數與表單草稿，經授權人員審批後才執行，並完整留痕。AI 負責準備，決定權在您的團隊。
 - [FIMMICK AI Platform](${origin}/zh-hant/products/aip)：將分散的 AI 工具集中管理，統一帳單，按員工設定權限及用量上限，讓團隊共用知識，並可接駁現有工作工具。須經人員簽批，才可發佈、寄出或套用。
 - [AI GTM OS](${origin}/zh-hant/products/ai-gtm-os)：拓展新市場、發展 B2B 業務或協助中企出海時，團隊可先研究市場定位，準備內容與媒體，再協調銷售跟進。AI 負責準備，決定權在您的團隊。
 - [AI SME Solution](${origin}/zh-hant/products/ai-sme-solution)：中小企可輕鬆起步，設定簡單直接。單一工作區整合 AI Website / AI eCommerce Site、GEO / AI SEO 及 AI Content Studio / AI Content Calendar。

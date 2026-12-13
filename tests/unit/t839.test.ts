@@ -47,7 +47,9 @@ describe("t839s3994 public fields", () => {
     expect(publishedMain("en", "products/aip")).not.toContain("studio-home.png");
     expect(publishedMain("zh-hans", "products/aip")).not.toContain("#creativemax");
     expect(publishedMain("en", "products/crm-ops")).toContain("AI Review");
-    expect(publishedMain("zh-hant", "products/crm-ops")).toContain("批准一項建議，並不代表該建議已在外部渠道執行。");
+    const crm = publishedMain("zh-hant", "products/crm-ops");
+    expect(crm).toContain("AI Review 建議下一步。");
+    expect(crm).toContain("由人員發送。");
     expect(publishedMain("en", "products/crm-ops")).not.toContain("What is live today");
     expect(publishedMain("en", "products/geo")).toContain("Help AI search engines read and assess your website accurately — backed by weekly AI-agent monitoring and optimisation.");
     expect(publishedMain("en", "products/geo")).not.toContain("does not track AI mentions or guarantee citations");
