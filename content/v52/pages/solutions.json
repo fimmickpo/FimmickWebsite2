@@ -43,7 +43,7 @@
               {
                 "el": "p",
                 "c": [
-                  "A property business faces urgent work at once: whether the site is ready; whether the team can see open items after an enquiry arrives. FIMMICK uses official products to prepare a scan result, suggestions awaiting review, and back-office to-dos. Your team decides what to apply and what is done externally."
+                  "Is your property website ready, and can your team see what still needs attention after an enquiry? FIMMICK prepares the scan results, suggested changes and a list of back-office tasks for review. Your team decides which suggestions to apply and which actions to take externally."
                 ]
               }
             ]
@@ -113,7 +113,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Related official products are introduced by their public short descriptions. The public name for the back office is AI Ops, at `/products/ai-ops`."
+                      "Related products are described in their public summaries. The back-office product is AI Ops, at `/products/ai-ops`."
                     ]
                   }
                 ]
@@ -151,7 +151,7 @@
                 "faq": [
                   {
                     "q": "Is this a fixed property package?",
-                    "a": "No. This page describes this situation and points to three official products. Before work starts, we confirm which job to handle first."
+                    "a": "No. Three separate products can help with different parts of this work. Before we start, we agree with you which task comes first."
                   }
                 ]
               }
@@ -249,7 +249,7 @@
               {
                 "el": "p",
                 "c": [
-                  "地產業務同時面對急切工作：網站是否準備就緒；查詢進來之後，團隊能否看清尚未處理的項目。FIMMICK 按官方產品為您準備體檢結果、待審建議與後台待辦；是否套用、是否對外執行，由您的團隊決定。。"
+                  "您的地產網站準備好了嗎？收到查詢後，團隊能否一眼看清還有哪些工作要跟進？FIMMICK 會整理體檢結果、待審建議及後台待辦事項，讓您的團隊決定採用哪些建議，以及是否對外執行。"
                 ]
               }
             ]
@@ -319,7 +319,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "相關官方產品以其公開簡介說明。後台產品的公開名稱是 AI Ops，路徑為 `/products/ai-ops`。"
+                      "相關產品載於其公開簡介。後台產品為 AI Ops，路徑為 `/products/ai-ops`。"
                     ]
                   }
                 ]
@@ -357,7 +357,7 @@
                 "faq": [
                   {
                     "q": "這是否一套固定的地產套餐？",
-                    "a": "不是。本頁說明這項處境，並指向三項官方產品。開展前會與您確認要先處理的工作。"
+                    "a": "不是。三項產品各自處理不同工作。開始前，我們會先與您確認哪項工作最優先。"
                   }
                 ]
               }
@@ -743,7 +743,7 @@
                 "faq": [
                   {
                     "q": "Do we have to take every product, or AI SME Solution, at once?",
-                    "a": "No. This page first helps management decide where to start and which steps a person must review."
+                    "a": "No. We first help your management team choose a starting point and identify the steps that need human review."
                   }
                 ]
               }
@@ -932,7 +932,7 @@
                 "faq": [
                   {
                     "q": "是否必須一次採用所有產品，或一併採用 AI SME Solution？",
-                    "a": "不是。本頁先幫管理層決定從哪裡開始、哪些環節必須由人審閱。開展前會與您確認起步範圍。"
+                    "a": "不是。我們會先協助管理層選擇從哪項工作開始，釐清哪些步驟必須由人員審閱，再與您確認起步範圍。"
                   }
                 ]
               }
@@ -1221,7 +1221,7 @@
               {
                 "el": "p",
                 "c": [
-                  "If every campaign starts from a blank page, product facts drift between versions; if review lives only in chat, later no one can trace the decision. FIMMICK uses official products to prepare campaign visuals and product images on a canvas, and to manage drafts by day, week or month. Your team reviews the work before it is used or published."
+                  "When teams start each campaign from scratch, product details can drift between drafts. Decisions can also get lost in chat. FIMMICK prepares campaign visuals and product images on a canvas, and can organise drafts by day, week or month. Your team reviews the work before use or publication."
                 ]
               }
             ]
@@ -1285,7 +1285,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "The official products below correspond to this work."
+                      "Choose a product to see how your team can prepare visuals or plan content for review."
                     ]
                   }
                 ]
@@ -1316,7 +1316,7 @@
                   },
                   {
                     "q": "Is this the same product as AI Creator Studio?",
-                    "a": "No. This situation points to AI Content Studio (campaign visuals and product images, for the team to review), and may also refer to AI Content Calendar. AI Creator Studio is a separate official product for creator and KOC programme work."
+                    "a": "No. Use AI Content Studio to prepare campaign visuals and product images for your team to review, and AI Content Calendar if you need to plan drafts. AI Creator Studio is a separate product for creator and KOC programmes."
                   }
                 ]
               }
@@ -1414,7 +1414,7 @@
               {
                 "el": "p",
                 "c": [
-                  "每次宣傳若由零開始，產品資料便容易在不同版本之間走樣；審閱若只留在聊天記錄，事後也無從追查。FIMMICK 以官方產品，在畫布上準備活動圖文與產品圖片，並可按日、週或月管理草稿；輸出或發佈前，由您的團隊審閱。"
+                  "每次活動都從頭製作素材，產品資料便容易出現不同版本。審閱決定若只留在聊天記錄，日後也難以查找。FIMMICK 會在畫布上準備活動圖文和產品圖片，並可按日、週或月整理草稿；輸出或發佈前，由您的團隊審閱。"
                 ]
               }
             ]
@@ -1478,7 +1478,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "下列官方產品對應這項工作。"
+                      "了解如何選用合適的產品準備活動素材或安排草稿檔期。"
                     ]
                   }
                 ]
@@ -1509,7 +1509,7 @@
                   },
                   {
                     "q": "這與 AI Creator Studio 是否同一樣產品？",
-                    "a": "不是。本處境指向的是 AI Content Studio（活動圖文與產品圖片，交團隊審閱），必要時可參閱 AI Content Calendar。AI Creator Studio 是處理創作者及 KOC 計劃工作的另一項官方產品。"
+                    "a": "不是。您的團隊可用 AI Content Studio 準備及審閱活動圖文和產品圖片，如需安排草稿檔期，可用 AI Content Calendar。AI Creator Studio 則是另一項產品，供品牌管理創作者及 KOC 計劃。"
                   }
                 ]
               }
@@ -1866,7 +1866,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "The official products below correspond to this work."
+                      "Explore the products that can help your team follow up with customers."
                     ]
                   }
                 ]
@@ -2059,7 +2059,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "下列官方產品對應這項工作。"
+                      "了解哪些產品可協助您的團隊跟進客戶。"
                     ]
                   }
                 ]
@@ -2383,7 +2383,7 @@
               {
                 "el": "p",
                 "c": [
-                  "If conversation sits only in screenshots and exports, the team cannot judge whether to act. FIMMICK uses official products to prepare performance, trends and a readiness result for your team to review. You decide whether to act."
+                  "Screenshots and exports alone can make it hard to decide whether a conversation needs a response. FIMMICK brings together performance figures, trends and the readiness assessment for your team to review. You decide whether to act."
                 ]
               }
             ]
@@ -2441,7 +2441,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "The official products below correspond to this work."
+                      "Explore the products that can help you review market evidence and assess search readiness."
                     ]
                   }
                 ]
@@ -2570,7 +2570,7 @@
               {
                 "el": "p",
                 "c": [
-                  "社交討論若只散落在截圖和匯出檔之中，團隊便難以判斷該不該行動。FIMMICK 以官方產品，為您的團隊準備可審閱的表現、趨勢與就緒結果；是否行動，由您決定。"
+                  "社交討論散落在截圖和匯出檔案之中，團隊難以判斷是否需要回應。FIMMICK 會整理表現數據、趨勢和就緒評估結果，供您的團隊審閱，再由您決定是否行動。"
                 ]
               }
             ]
@@ -2628,7 +2628,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "下列官方產品對應這項工作。"
+                      "了解哪些產品可協助您審視市場資訊及評估搜尋就緒程度。"
                     ]
                   }
                 ]
@@ -2929,7 +2929,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "When internal records have changed but the website has not been reviewed and updated, visitors may see outdated or incorrect content."
+                  "When your back-office records have changed but the website has not been reviewed and updated, visitors may see outdated or incorrect content."
                 ]
               },
               {
@@ -2946,7 +2946,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Product, property or service facts often change first in internal records, while the website lags — sometimes with mistakes nobody reviewed. FIMMICK builds the site in the agreed scope and adds AI modules only where they fit. Public content goes live only after your team reviews and confirms it."
+                  "Product, property or service facts often change first in your back-office records, while the website lags — sometimes with mistakes nobody reviewed. FIMMICK builds the site in the agreed scope and adds AI features only where they fit. Public content goes live only after your team reviews and confirms it."
                 ]
               }
             ]
@@ -2974,7 +2974,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Internal records may already have changed, while visitors still see outdated content."
+                      "Your back-office records may already have changed, while visitors still see outdated content."
                     ]
                   },
                   {
@@ -2994,7 +2994,7 @@
               {
                 "el": "p",
                 "c": [
-                  "The site is built in the agreed scope, with AI modules where they fit. AI may help prepare content for review."
+                  "The site is built in the agreed scope, with AI features where they fit. AI may help prepare content for review."
                 ]
               },
               {
@@ -3010,7 +3010,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "The official products below correspond to this work."
+                      "Explore the products that can help your team manage your website and day-to-day operations."
                     ]
                   }
                 ]
@@ -3118,7 +3118,7 @@
               {
                 "el": "h2",
                 "c": [
-                  "資料已在內部更新，網站卻未同步、又未經審閱時，訪客看到的便可能是過時或錯誤的內容。"
+                  "資料已在後台更新，網站卻未同步、又未經審閱時，訪客看到的便可能是過時或錯誤的內容。"
                 ]
               },
               {
@@ -3135,7 +3135,7 @@
               {
                 "el": "p",
                 "c": [
-                  "產品、物業或服務資料往往先在內部紀錄中更新，網站卻可能落後，有時更出現未經審閱的錯誤。FIMMICK 按與您議定的範圍建置網站，並只在適當之處加入 AI 模組；公開內容須經您的團隊審閱並確認後，才視為可上線。"
+                  "產品、物業或服務資料往往先在後台紀錄中更新，網站卻可能落後，有時更出現未經審閱的錯誤。FIMMICK 按與您議定的範圍建置網站，並只在適當之處加入 AI 功能；公開內容須經您的團隊審閱並確認後，才視為可上線。"
                 ]
               }
             ]
@@ -3163,7 +3163,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "內部紀錄已更新，訪客卻仍可能看到過時內容。"
+                      "後台紀錄已更新，訪客卻仍可能看到過時內容。"
                     ]
                   },
                   {
@@ -3183,7 +3183,7 @@
               {
                 "el": "p",
                 "c": [
-                  "按議定範圍建置網站，並在適當之處加入 AI 模組。AI 可協助準備待審內容。"
+                  "按議定範圍建置網站，並在適當之處加入 AI 功能。AI 可協助準備待審內容。"
                 ]
               },
               {
@@ -3199,7 +3199,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "下列官方產品對應這項工作。"
+                      "了解哪些產品可協助您的團隊管理網站及日常營運。"
                     ]
                   }
                 ]

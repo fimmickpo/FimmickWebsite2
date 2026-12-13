@@ -76,12 +76,12 @@ function Artifact({ id, locale }: { id: WorkstreamId; locale: Locale }) {
   if (id === "strategy-roadmap") {
     return (
       <div className="stack" style={{ ["--stack" as string]: "24px" }}>
-        <Table locale={locale} caption={x("Illustrative sequence. Timing is agreed per engagement; no durations are implied.", "示例次序。時間按項目議定，此處不代表任何時長。")} head={[x("Stage", "階段"), x("Workflows", "流程"), x("Reusable capability", "可重用能力"), x("Owner", "負責人"), x("Decision gate", "決策關卡")]} rows={[
+        <Table locale={locale} caption={x("Illustrative sequence. Timing is agreed per engagement; no durations are implied.", "示例次序。時間按項目議定，此處不代表任何時長。")} head={[x("Stage", "階段"), x("Workflows", "流程"), x("What you can reuse", "可再次使用的能力"), x("Owner", "負責人"), x("Decision point", "決策點")]} rows={[
           [x("Prove", "驗證"), x("Content production", "內容製作"), x("Approved facts library; review step", "已確認資料庫；審閱步驟"), x("CMO", "市場總監"), x("Quality of reviewed outputs", "已審閱輸出的質素")],
           [x("Extend", "擴展"), x("Enquiry follow-up", "查詢跟進"), x("Answer library; routing rules", "答案庫；分派規則"), x("Head of Sales", "銷售主管"), x("Response ownership visible", "回應責任清晰可見")],
-          [x("Connect", "連接"), x("Listing updates", "資料更新"), x("Structured records; CMS connection", "結構化紀錄；CMS 串接"), x("Digital lead", "數碼主管"), x("Change history complete", "變更紀錄完整")],
+          [x("Connect", "連接"), x("Listing updates", "資料更新"), x("Records organised by field; content management system connection", "按欄位整理的資料紀錄；內容管理系統串接"), x("Digital lead", "數碼主管"), x("Change history complete", "變更紀錄完整")],
         ]} />
-        <h3>{en ? "Target operating model (sample)" : zh("目標營運模式（示例）", locale)}</h3>
+        <h3>{en ? "Target way of working (sample)" : zh("目標工作方式（示例）", locale)}</h3>
         <Table locale={locale} caption={sampleCaption} head={[x("Layer", "層面"), x("Leaders", "管理層"), x("Teams", "團隊"), x("AI tasks", "AI 任務"), x("Systems", "系統")]} rows={[
           [x("Purpose", "目的"), x("Set outcomes", "訂立成果"), x("Own workflows", "負責流程"), x("—", "—"), x("—", "—")],
           [x("Work", "工作"), x("Review evidence", "檢視證據"), x("Approve outputs", "批准輸出"), x("Prepare drafts", "準備草稿"), x("Store records", "儲存記錄")],
@@ -96,12 +96,12 @@ function Artifact({ id, locale }: { id: WorkstreamId; locale: Locale }) {
         <h3>{en ? "Workflow blueprint (sample: product launch content)" : zh("流程藍圖（示例：新品推出內容）", locale)}</h3>
         <FlowStrip locale={locale} steps={[
           { title: x("Trigger: launch brief approved", "觸發：新品簡報獲批"), copy: x("Inputs: brief, approved facts, formats.", "輸入：簡報、已確認資料、格式。") },
-          { title: x("Task: prepare variants", "任務：準備不同版本"), copy: x("Allowed: draft copy from facts. Not allowed: add claims, publish.", "獲准：根據資料草擬；不准：加入宣稱、發佈。") },
+          { title: x("Task: prepare variants", "任務：準備不同版本"), copy: x("Allowed: draft copy from facts. Not allowed: add claims, publish.", "只可按既有資料草擬文案，不可加入新宣稱或發佈內容。") },
           { title: x("Decision: brand review", "決定：品牌審閱"), copy: x("Approve, edit or return. Edits reset approval.", "批准、修改或退回；修改後須重新批准。") },
           { title: x("Output: export + record", "輸出：匯出＋記錄"), copy: x("Exception route: missing facts go back to the product team.", "例外路線：缺漏資料交回產品團隊。") },
         ]} />
-        <h3>{en ? "Input/output contract (sample)" : zh("輸入／輸出規格（示例）", locale)}</h3>
-        <Table locale={locale} caption={sampleCaption} head={[x("Step", "步驟"), x("Required input", "必需輸入"), x("Permitted actions", "獲准行動"), x("Output", "輸出"), x("Quality criteria", "質素準則")]} rows={[
+        <h3>{en ? "What the task needs and delivers (example)" : zh("任務需要的資料及應交付的成果（示例）", locale)}</h3>
+        <Table locale={locale} caption={sampleCaption} head={[x("Step", "步驟"), x("Required input", "必需輸入"), x("What this step may do", "這一步可執行的操作"), x("Output", "輸出"), x("Quality criteria", "質素準則")]} rows={[
           [x("Prepare variants", "準備版本"), x("Approved facts; format list", "已確認資料；格式清單"), x("Draft text", "草擬文字"), x("2 variants per format", "每格式 2 個版本"), x("Only listed facts; no price", "只用所列資料；不提價錢")],
           [x("Brand review", "品牌審閱"), x("Drafts with facts shown", "附資料的草稿"), x("Approve / edit / return", "批准／修改／退回"), x("Decision + notes", "決定＋意見"), x("Named reviewer recorded", "記錄指定審閱人")],
           [x("Export", "匯出"), x("Approved items", "已批准內容"), x("Create file", "建立檔案"), x("Labelled export", "已標示的匯出檔"), x("Record ID attached", "附紀錄編號")],
@@ -111,7 +111,7 @@ function Artifact({ id, locale }: { id: WorkstreamId; locale: Locale }) {
   }
   return (
     <div className="stack" style={{ ["--stack" as string]: "24px" }}>
-      <h3>{en ? "Responsibility matrix (sample)" : zh("責任矩陣（示例）", locale)}</h3>
+      <h3>{en ? "Responsibility chart (sample)" : zh("責任分工表（示例）", locale)}</h3>
       <Table locale={locale} caption={x("Illustrative sample. P = prepares, R = reviews, A = approves, I = informed.", "示例。P＝準備，R＝審閱，A＝批准，I＝知會。")} head={[x("Step", "步驟"), x("AI task", "AI 任務"), x("Content lead", "內容主管"), x("Brand manager", "品牌經理"), x("Risk owner", "風險負責人")]} rows={[
         [x("Draft content", "草擬內容"), x("P", "P"), x("R", "R"), x("I", "I"), x("—", "—")],
         [x("Approve for use", "批准使用"), x("—", "—"), x("R", "R"), x("A", "A"), x("I", "I")],

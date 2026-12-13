@@ -64,7 +64,7 @@ export const cinema = {
     approve: { en: "Approve", zh: "批准" } as L,
     record: { en: "Record", zh: "紀錄" } as L,
     /** The one sample-data notice on the homepage; artefacts below carry a one-word "Sample" tag. */
-    notice: { en: "Everything on this page runs on sample data — a made-up bottle brand, so you can see the workflow, not our clients.", zh: "本頁所有示例都用示例資料——一個虛構的水樽品牌，讓您看清流程，而不是我們客戶的資料。" } as L,
+    notice: { en: "Everything here runs on sample data — a made-up bottle brand, so you can see the workflow, not our clients.", zh: "這裏所有示例都用示例資料——一個虛構的水樽品牌，讓您看清流程，而不是我們客戶的資料。" } as L,
     ledger: [
       { role: "source", label: { en: "Facts", zh: "資料" } },
       { role: "work", label: { en: "Drafted", zh: "草擬" } },
@@ -80,7 +80,7 @@ export const cinema = {
     names: {
       "market-intelligence": { en: "Insight brief", zh: "洞察簡報" },
       "content-production": { en: "Approved launch content", zh: "已批准的推出內容" },
-      "customer-engagement": { en: "Routed enquiry", zh: "已分派的查詢" },
+      "customer-engagement": { en: "Assigned enquiry", zh: "已分派的查詢" },
       "website-operations": { en: "Checked page update", zh: "已檢查的頁面更新" },
     } as Record<string, L>,
   },
@@ -96,7 +96,7 @@ export const cinema = {
   },
   enquiry: {
     received: { en: "Website form · 10:12", zh: "網站表格·10:12" } as L,
-    routed: { en: "Routed to", zh: "分派給" } as L,
+    routed: { en: "Assigned to", zh: "分派給" } as L,
     waiting: { en: "Waiting for owner approval — nothing sent", zh: "等待負責人批准——未有發送" } as L,
   },
   record: {
@@ -119,11 +119,11 @@ export const cinema = {
     eyebrow: { en: "How every workflow runs", zh: "每個流程的運作方式" } as L,
     title: { en: "One workflow. Four moments. People decide.", zh: "一個流程，四個時刻，由人決定。" } as L,
     lead: { en: "One sample product launch, from approved facts to a recorded export.", zh: "一次示例新品推出，由已確認資料到有紀錄的匯出。" } as L,
-    play: { en: "Play sequence", zh: "播放流程" } as L,
-    pause: { en: "Pause sequence", zh: "暫停流程" } as L,
+    play: { en: "Play walkthrough", zh: "播放示範" } as L,
+    pause: { en: "Pause walkthrough", zh: "暫停示範" } as L,
     showAll: { en: "Show all four", zh: "同時顯示四步" } as L,
     showOne: { en: "Step through", zh: "逐步查看" } as L,
-    platformLink: { en: "How the platform coordinates this", zh: "平台如何協調這些工作" } as L,
+    platformLink: { en: "See how the platform runs this", zh: "看看平台如何處理這些工作" } as L,
     filmLink: { en: "Watch the 42-second film", zh: "觀看 42 秒短片" } as L,
     steps: [
       { id: "source", label: { en: "Input", zh: "輸入" }, title: { en: "Approved facts go in", zh: "放入已確認資料" }, note: { en: "The brand team lists what may be said, and what may not. Nothing else reaches the draft.", zh: "品牌團隊列出可以說和不可以說的內容，草稿不會用上其他資料。" } },
@@ -140,7 +140,7 @@ export const cinema = {
     files: [
       { en: "caption-en.txt", zh: "caption-en.txt" },
       { en: "caption-zh-hant.txt", zh: "caption-zh-hant.txt" },
-      { en: "review-record — sources, edits, decision", zh: "審閱紀錄——來源、修改、決定" },
+      { en: "Review record — sources, edits, decision", zh: "審閱紀錄——來源、修改、決定" },
     ] as L[],
     reuse: { en: "Kept for the next launch", zh: "留待下次推出重用" } as L,
   },
@@ -150,7 +150,7 @@ export const cinema = {
     transformation: {
       label: { en: "AI Transformation", zh: "AI 轉型" } as L,
       title: { en: "For leaders planning the change", zh: "為規劃轉變的管理層而設" } as L,
-      deliverable: { en: "Example deliverable: readiness heatmap", zh: "成果示例：準備度熱圖" } as L,
+      deliverable: { en: "Example outcome: readiness heatmap", zh: "成果示例：準備度熱圖" } as L,
       cta: { en: "Discuss a transformation scope", zh: "討論轉型範圍" } as L,
     },
     services: {
@@ -158,7 +158,7 @@ export const cinema = {
       title: { en: "For teams that need specialists", zh: "為需要專家的團隊而設" } as L,
       body: { en: "Sixteen services with defined deliverables. No FIMMICK AI Platform subscription required.", zh: "十六項服務，各有明確交付成果；無須訂閱 FIMMICK AI Platform。" } as L,
       count: { en: "services", zh: "項服務" } as L,
-      deliverable: { en: "Example deliverable: SEO fix list (sample)", zh: "成果示例：SEO 修正清單（示例）" } as L,
+      deliverable: { en: "Example outcome: SEO fix list (sample)", zh: "成果示例：SEO 修正清單（示例）" } as L,
       cta: { en: "Discuss a service", zh: "討論服務" } as L,
     },
   },
@@ -171,13 +171,13 @@ export const cinema = {
     /** Short relationship tags; wording follows production (see design-decisions.md). */
     tags: {
       aip: { en: "Built and operated by FIMMICK", zh: "由 FIMMICK 建立及營運" },
-      kocmax: { en: "Workflow layer for Adfocate", zh: "Adfocate 的流程層" },
+      kocmax: { en: "Workflow foundation for Adfocate", zh: "Adfocate 的流程基礎" },
       adfocate: { en: "FIMMICK business unit", zh: "FIMMICK 業務單位" },
       kinnso: { en: "Described by FIMMICK as its platform", zh: "FIMMICK 形容為旗下平台" },
       "50-add-oil": { en: "Described by FIMMICK as its platform", zh: "FIMMICK 形容為旗下平台" },
       eldage: { en: "Social enterprise incubated by FIMMICK", zh: "由 FIMMICK 培育的社會企業" },
     } as Record<string, L>,
-    eyebrow: { en: "Built by FIMMICK", zh: "FIMMICK 建立的生態系統" } as L,
+    eyebrow: { en: "The FIMMICK ecosystem", zh: "FIMMICK 建立的生態系統" } as L,
     title: { en: "What we build, we also run.", zh: "我們建立的，我們也在營運。" } as L,
   },
   resources: {
@@ -209,17 +209,17 @@ export const startOptions: { id: "product" | "deployment" | "managed"; title: L;
   {
     id: "product",
     title: { en: "Use a product", zh: "使用產品" },
-    forWho: { en: "Your team runs the workflow; FIMMICK configures the product.", zh: "由您的團隊運作流程；FIMMICK 負責配置產品。" },
-    includes: { en: ["One product configured for one workflow", "Approved inputs and review step set up", "Onboarding for your reviewers"], zh: ["為一個流程配置一個產品", "設定已確認輸入及審閱步驟", "為審閱人提供上手培訓"] },
+    forWho: { en: "Your team runs the workflow. FIMMICK sets up the product for you.", zh: "您的團隊負責日常工作，FIMMICK 為您設定產品。" },
+    includes: { en: ["One product set up for the way your team handles one task", "Approved inputs and review step set up", "Onboarding for your reviewers"], zh: ["按一項工作的流程為您設定一項產品", "設定已批准的資料及審閱步驟", "為審閱人提供上手培訓"] },
     youProvide: { en: "A workflow owner, approved facts and reviewers.", zh: "流程負責人、已確認資料及審閱人。" },
-    cta: { en: "Discuss configuration", zh: "討論配置方案" },
+    cta: { en: "Discuss your setup", zh: "商討如何開始使用" },
     intent: "configuration",
   },
   {
     id: "deployment",
     title: { en: "Deployment support", zh: "部署支援" },
-    forWho: { en: "FIMMICK designs the workflow and connections with you, then hands over.", zh: "FIMMICK 與您一同設計流程及串接，然後移交。" },
-    includes: { en: ["Workflow and approval design", "Connections or export routines", "Testing with real examples and handover"], zh: ["流程及批核設計", "系統串接或匯出程序", "以真實例子測試及移交"] },
+    forWho: { en: "FIMMICK works with you to design the workflow and its system connections, then hands it over to your team.", zh: "FIMMICK 與您一起設計工作流程及系統串接方式，再把流程交給您的團隊接手。" },
+    includes: { en: ["Workflow and approval design", "Connections or export procedures", "Testing with real examples and handover"], zh: ["流程及批核設計", "系統串接或匯出程序", "以真實例子測試及移交"] },
     youProvide: { en: "System access, data owners and time for testing.", zh: "系統存取權、資料負責人及測試時間。" },
     cta: { en: "Discuss a deployment", zh: "討論部署" },
     intent: "deployment",
@@ -229,7 +229,7 @@ export const startOptions: { id: "product" | "deployment" | "managed"; title: L;
     title: { en: "Managed operations", zh: "託管營運" },
     forWho: { en: "FIMMICK runs the workflow day to day; your team approves.", zh: "FIMMICK 負責日常運作流程；由您的團隊批核。" },
     includes: { en: ["FIMMICK specialists operate the workflow", "Agreed review cadence and reporting", "Ongoing improvement"], zh: ["由 FIMMICK 專家運作流程", "議定的審閱周期及報告", "持續改善"] },
-    youProvide: { en: "Approvers and a clear definition of a good output.", zh: "批核人及清晰的合格輸出定義。" },
+    youProvide: { en: "Approvers and clear criteria for accepting the work.", zh: "批核人及清晰的驗收標準。" },
     cta: { en: "Discuss managed operations", zh: "討論託管營運" },
     intent: "managed",
   },

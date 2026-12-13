@@ -116,7 +116,7 @@ export default async function WhatsappAigcPage({ params }: LocaleParams) {
       ) : null}
       <EnquirySection
         locale={locale}
-        title={en ? `Discuss a ${p.name} configuration` : zh(`討論 ${p.name} 配置方案`, locale)}
+        title={en ? `Discuss how to set up ${p.name} for your team` : zh(`了解如何為您的團隊設定 ${p.name}`, locale)}
         body={en ? "We confirm availability, dependencies and a starting scope for your workflow." : zh("我們會按您的流程確認供應安排、依賴條件及起步範圍。", locale)}
         primary={{ label: t(ui.discussConfiguration, locale), to: contact }}
         secondary={{ label: t(ui.requestDemo, locale), to: paths.contact({ intent: "demo", product: p.id }) }}

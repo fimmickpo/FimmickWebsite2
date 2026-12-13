@@ -10,10 +10,10 @@ import { EnquirySection, ServiceCards } from "@/components/blocks";
 
 const copy = {
   // The H1 (award pass 3); `title` stays the page's name in the crumbs and <title>.
-  headline: { en: "Each connection is scoped to a workflow and approved by the system owner.", zh: "每項串接按流程界定，並由系統負責人批准。" },
-  accent: { en: "approved by the system owner.", zh: "由系統負責人批准" },
+  headline: { en: "Your system owner approves each connection for a specific workflow.", zh: "每項系統串接都有指定用途，須由系統負責人按流程批准。" },
+  accent: { en: "Your system owner approves", zh: "須由系統負責人按流程批准" },
   title: { en: "Integrations", zh: "系統串接" },
-  lead: { en: "Connections are configured per workflow, tested with you and approved by the system owner. Where a connection is not in place, the output is a labelled export.", zh: "系統串接按流程設定，與您一同測試，並由系統負責人批准。未有串接時，輸出會以已標示的匯出檔提供。" },
+  lead: { en: "We set up each connection for the job at hand and test it with you. Your system owner approves it. Where there is no connection, you receive a labelled export.", zh: "我們按工作需要設定每項串接，與您一同測試，再由系統負責人批准。未有串接時，您會收到附有標示的匯出檔。" },
 };
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {

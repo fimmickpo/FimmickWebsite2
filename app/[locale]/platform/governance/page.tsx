@@ -14,7 +14,7 @@ import { PlatformLayersBlock } from "@/components/blocks-diagrams";
 
 const copy = {
   title: { en: "Governance", zh: "管治" },
-  lead: { en: "Governance is built into each workflow: what it may access, what it prepares, where people decide and what is recorded.", zh: "管治融入每個流程：可存取甚麼、準備甚麼、由人在哪裏決定，以及記錄甚麼。" },
+  lead: { en: "Oversight is built into each workflow: what it may access, what it prepares, where people decide and what is recorded.", zh: "把關融入每個流程：可存取甚麼、準備甚麼、由人在哪裏決定，以及記錄甚麼。" },
 };
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
@@ -46,14 +46,14 @@ export default async function GovernancePage({ params }: LocaleParams) {
       </section>
       <section className="section section--surface">
         <div className="container">
-          <SectionHead eyebrow={en ? "Where governance sits" : zh("管治所在", locale)} title={en ? "The approvals and records layers in practice" : zh("批核及記錄層的實際運作", locale)} />
+          <SectionHead eyebrow={en ? "Where oversight sits" : zh("把關所在", locale)} title={en ? "The approvals and records layers in practice" : zh("批核及記錄層的實際運作", locale)} />
           <PlatformLayersBlock locale={locale} variant="light" />
           <p style={{ marginTop: 24 }}>
-            <TextLink to={href(locale, "/ai-transformation/governance-adoption")}>{en ? "Governance & Adoption for leadership teams" : zh("為管理團隊而設的管治與推行", locale)}</TextLink>
+            <TextLink to={href(locale, "/ai-transformation/governance-adoption")}>{en ? "Governance & Adoption for leadership teams" : zh("為管理團隊而設的把關與推行", locale)}</TextLink>
           </p>
         </div>
       </section>
-      <EnquirySection locale={locale} title={en ? "Discuss review points for your workflow" : zh("討論您流程中的審閱環節", locale)} primary={{ label: en ? "Discuss governance" : zh("討論管治", locale), to: paths.contact({ intent: "transformation", workstream: "governance-adoption" }) }} />
+      <EnquirySection locale={locale} title={en ? "Discuss review points for your workflow" : zh("討論您流程中的審閱環節", locale)} primary={{ label: en ? "Discuss oversight" : zh("討論把關", locale), to: paths.contact({ intent: "transformation", workstream: "governance-adoption" }) }} />
     </>
   );
 }

@@ -6,7 +6,7 @@ export const solutions: Solution[] = [
     headlineAccent: { en: "then decide what to do next.", zh: "再決定下一步行動" },
     number: "01",
     name: { en: "Market Intelligence & AI Visibility", zh: "市場洞察與 AI 搜尋曝光" },
-    short: { en: "Market intelligence", zh: "市場洞察" },
+    short: { en: "Market insights", zh: "市場洞察" },
     job: {
       en: "Understand what customers and AI answers are saying about your category, then decide what to do next.",
       zh: "了解顧客及 AI 答案如何談論您的品類，再決定下一步行動。",
@@ -16,12 +16,12 @@ export const solutions: Solution[] = [
       zh: "社交討論散落在截圖和匯出檔之中；當顧客向 AI 助手查詢推薦時，品牌如何出現，沒有人能清楚說明。",
     },
     deliverable: {
-      en: "A source-linked insight brief, plus a defined AI-search review with prioritised improvements.",
-      zh: "附來源連結的洞察簡報，以及具明確範圍的 AI 搜尋檢視和優先改善清單。",
+      en: "You get an insight brief with links to its sources. We review AI answers to the agreed questions and recommend which improvements to make first.",
+      zh: "您會收到一份附有來源連結的洞察簡報。我們會檢視 AI 搜尋如何回答已確認的問題，並建議優先改善哪些地方。",
     },
     inputs: {
-      en: ["Approved topics, brands and competitors", "Permitted public sources or supplied exports", "A defined set of AI-search questions", "Your website pages and approved facts"],
-      zh: ["已確認的話題、品牌及競爭對手", "獲准使用的公開來源或客戶提供的匯出資料", "一組已界定的 AI 搜尋問題", "您的網站頁面及已確認資料"],
+      en: ["Approved topics, brands and competitors", "Public sources we may use, or data you supply as an export", "A defined set of AI-search questions", "Your website pages and approved facts"],
+      zh: ["已確認的話題、品牌及競爭對手", "我們可以使用的公開來源，或您提供的匯出資料", "一組已界定的 AI 搜尋問題", "您的網站頁面及已確認資料"],
     },
     outputs: {
       en: ["Insight brief with linked evidence", "Themes, sentiment notes and open questions", "AI-search answer review for the defined questions", "Prioritised content and page improvements"],
@@ -31,9 +31,9 @@ export const solutions: Solution[] = [
     example: "intelligence",
     workflow: [
       { title: { en: "Define the question", zh: "界定問題" }, copy: { en: "Agree the topics, competitors, markets and AI-search questions that matter to a decision.", zh: "先確認與決策相關的話題、競爭對手、市場及 AI 搜尋問題。" } },
-      { title: { en: "Collect permitted evidence", zh: "收集獲准使用的證據" }, copy: { en: "Listening and AI-search checks run on separate, permitted sources. The two datasets are never mixed.", zh: "社交聆聽與 AI 搜尋檢查各自使用獲准來源，兩組資料不會混合計算。" } },
+      { title: { en: "Gather evidence from sources we may use", zh: "從可以使用的來源收集證據" }, copy: { en: "We use separate, authorised sources for social listening and AI-search checks. The two datasets are never mixed.", zh: "社交聆聽與 AI 搜尋檢查各自使用我們可以使用的來源，兩組資料不會混合計算。" } },
       { title: { en: "Prepare the brief", zh: "整理簡報" }, copy: { en: "AI groups themes, drafts the interpretation and links every point to its source.", zh: "AI 歸納主題、草擬解讀，並把每一點連結到來源。" } },
-      { title: { en: "Analyst review", zh: "分析師審閱" }, copy: { en: "A person checks significance, removes weak evidence and sets the priority list.", zh: "由專人判斷重要性、剔除證據不足的內容，並訂定優先次序。" } },
+      { title: { en: "Analyst review", zh: "分析師審閱" }, copy: { en: "An analyst weighs the findings, removes weak evidence and decides which improvements come first.", zh: "分析師會衡量各項發現的重要性，剔除證據不足的內容，再決定優先改善哪些地方。" } },
     ],
     humanDecision: {
       en: "An analyst decides which signals are significant and which improvements are worth doing. AI never publishes a conclusion on its own.",
@@ -49,8 +49,8 @@ export const solutions: Solution[] = [
     },
     faqs: [
       { q: { en: "Is AI-search visibility the same as social listening?", zh: "AI 搜尋曝光與社交聆聽是同一回事嗎？" }, a: { en: "No. Listening looks at public conversation. Our GEO scan shows how ready your website is to be found and recommended by AI search; it measures readiness, it does not track AI mentions or guarantee citations. The two use different data and are reported separately.", zh: "不是。社交聆聽著眼於網上公開討論；GEO 體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。兩者資料來源不同，會分開報告。" } },
-      { q: { en: "Which sources can you monitor?", zh: "可以監察哪些來源？" }, a: { en: "Only sources that are permitted for the engagement — typically public platforms available through licensed tools, or exports you supply. We confirm coverage before starting.", zh: "只限合作範圍內獲准使用的來源，一般是透過授權工具取得的公開平台資料，或由您提供的匯出檔。開始前會先確認覆蓋範圍。" } },
-      { q: { en: "Do you guarantee a ranking in AI answers?", zh: "你們會保證 AI 答案中的排名嗎？" }, a: { en: "No one can guarantee how an AI assistant will answer. We define the questions, record the answers on a date and recommend improvements you can act on.", zh: "沒有人能保證 AI 助手會如何回答。我們會界定問題、按日期記錄答案，並提出您可以執行的改善建議。" } },
+      { q: { en: "Which sources can you monitor?", zh: "可以監察哪些來源？" }, a: { en: "Only sources we have permission to use for your project — typically public platforms available through licensed tools, or exports you supply. We confirm coverage before starting.", zh: "我們只會使用這次合作可以使用的來源，一般是透過授權工具取得的公開平台資料，或由您提供的匯出檔。開始前會先確認覆蓋範圍。" } },
+      { q: { en: "Can you guarantee where my brand appears in AI answers?", zh: "您能保證我的品牌在 AI 答案中出現在哪裡嗎？" }, a: { en: "No one can guarantee how an AI assistant will answer. We define the questions, record the answers on a date and recommend improvements you can act on.", zh: "沒有人能保證 AI 助手會如何回答。我們會界定問題、按日期記錄答案，並提出您可以執行的改善建議。" } },
     ],
     services: ["social-listening", "seo-aeo", "business-intelligence"],
     industries: ["beauty-luxury", "hospitality-travel", "b2b-professional-services", "food-beverage"],
@@ -70,16 +70,16 @@ export const solutions: Solution[] = [
       zh: "每次宣傳都由零開始，產品資料在不同版本之間走樣，批核散落在聊天記錄中，事後無從追查。",
     },
     deliverable: {
-      en: "Editable copy, visual variants and a labelled export, with the reviewer’s decision recorded.",
-      zh: "可編輯文案、視覺版本及已標示的匯出檔，並記錄審閱人的決定。",
+      en: "You receive editable copy, visual variants and a labelled export file. The workflow records the reviewer’s decision.",
+      zh: "您會收到可編輯的文案、視覺版本及已標示的匯出檔。流程會記錄審閱人的決定。",
     },
     inputs: {
       en: ["Campaign or content brief", "Approved product facts and claims", "Brand tone and visual rules", "Channel formats required"],
       zh: ["宣傳或內容簡報", "已確認的產品資料及宣稱", "品牌語調及視覺規範", "所需的渠道格式"],
     },
     outputs: {
-      en: ["Copy variants per channel", "Visual directions or generated variants", "Review status and comments", "Selected export package"],
-      zh: ["按渠道劃分的文案版本", "視覺方向或生成的視覺版本", "審閱狀態及意見", "選定的匯出套件"],
+      en: ["Copy variants per channel", "Visual directions or generated variants", "Review status and comments", "Selected export set"],
+      zh: ["按渠道劃分的文案版本", "視覺方向或生成的視覺版本", "審閱狀態及意見", "選定的匯出組合"],
     },
     products: ["creativemax", "whatsapp-aigc"],
     example: "content",
@@ -102,8 +102,8 @@ export const solutions: Solution[] = [
       zh: "一個品牌、一類宣傳及最多三種渠道格式，設一個審閱步驟。",
     },
     faqs: [
-      { q: { en: "Who owns the approved content?", zh: "已批准的內容由誰擁有？" }, a: { en: "Content ownership follows your agreement with FIMMICK. The workflow records who approved each item.", zh: "內容擁有權按您與 FIMMICK 的協議處理；流程會記錄每項內容由誰批准。" } },
-      { q: { en: "Can we use our own brand guidelines?", zh: "可以使用我們自己的品牌指引嗎？" }, a: { en: "Yes. Your tone, claims and visual rules are configured as the approved inputs for each workflow.", zh: "可以。您的語調、宣稱及視覺規範會設定為每個流程的已確認輸入。" } },
+      { q: { en: "Who owns the approved content?", zh: "已批准的內容由誰擁有？" }, a: { en: "Your agreement with FIMMICK determines who owns the approved content. The workflow records who approved each item.", zh: "已批准的內容歸誰所有，按您與 FIMMICK 的協議而定。流程會記錄每項內容由誰批准。" } },
+      { q: { en: "Can we use our own brand guidelines?", zh: "可以使用我們自己的品牌指引嗎？" }, a: { en: "Yes. Each workflow follows your approved guidance on tone, claims and visuals.", zh: "可以。每個流程都會遵循您已批准的語調、宣稱及視覺規範。" } },
     ],
     services: ["content-creative", "digitalmarketing", "koc-community"],
     industries: ["retail-ecommerce", "beauty-luxury", "food-beverage", "hospitality-travel"],
@@ -123,11 +123,11 @@ export const solutions: Solution[] = [
       zh: "查詢來自表格、訊息及活動；有些被重複回覆，有些無人跟進，管理層亦無法掌握實況。",
     },
     deliverable: {
-      en: "An enquiry record with owner, proposed response, next task and history.",
-      zh: "一份包含負責人、建議回覆、下一步工作及歷史記錄的查詢紀錄。",
+      en: "Each enquiry record shows who owns it, the proposed reply, what happens next and the follow-up history.",
+      zh: "每份查詢紀錄都列明由誰負責、建議如何回覆、下一步要做甚麼，以及過往的跟進情況。",
     },
     inputs: {
-      en: ["Enquiry text and channel", "Routing rules and team owners", "Approved answers and product facts", "Service-level expectations"],
+      en: ["Enquiry text and channel", "Assignment rules and team owners", "Approved answers and product facts", "Service-level expectations"],
       zh: ["查詢內容及來源渠道", "分派規則及團隊負責人", "已確認的標準答案及產品資料", "服務時限要求"],
     },
     outputs: {
@@ -137,13 +137,13 @@ export const solutions: Solution[] = [
     products: ["customer-ops"],
     example: "follow-up",
     workflow: [
-      { title: { en: "Capture", zh: "記錄" }, copy: { en: "Each enquiry becomes one structured record, whichever channel it came from.", zh: "無論來自哪個渠道，每個查詢都成為一份結構化紀錄。" } },
-      { title: { en: "Classify and propose", zh: "分類與建議" }, copy: { en: "AI suggests intent, owner and priority, and drafts a response from approved answers.", zh: "AI 建議查詢意圖、負責人及優先次序，並根據已確認答案草擬回覆。" } },
+      { title: { en: "Capture", zh: "記錄" }, copy: { en: "Each enquiry becomes one record, whichever channel it came from.", zh: "無論來自哪個渠道，每個查詢都成為一份紀錄。" } },
+      { title: { en: "Classify and propose", zh: "分類與建議" }, copy: { en: "AI suggests what the enquiry is about, who should own it and its priority, and drafts a response from approved answers.", zh: "AI 建議查詢類別、負責人及優先次序，並根據已確認答案草擬回覆。" } },
       { title: { en: "Owner decides", zh: "負責人決定" }, copy: { en: "The owner accepts or changes the assignment and edits the response before anything is sent.", zh: "負責人確認或更改分派，並在發送前修改回覆。" } },
       { title: { en: "Track the next task", zh: "跟進下一步" }, copy: { en: "The next task and its date stay visible until it is closed.", zh: "下一步工作及日期會一直顯示，直至完成為止。" } },
     ],
     humanDecision: {
-      en: "The assigned owner decides what is sent and when. Preparing a response is not the same as sending it, and no CRM record changes without a configured, approved connection.",
+      en: "The assigned owner decides what is sent and when. Preparing a response is not the same as sending it, and no CRM record changes until the connection is set up and approved.",
       zh: "由獲分派的負責人決定發送內容及時間。準備回覆不等於發送回覆；未經設定及批准的系統串接，不會更改任何 CRM 紀錄。",
     },
     evidence: {
@@ -151,8 +151,8 @@ export const solutions: Solution[] = [
       zh: "每份紀錄均保留原始訊息、建議及最終負責人，以及草稿的修改內容。",
     },
     startingScope: {
-      en: "One enquiry channel, one team and a set of approved answers, with a weekly review of open records.",
-      zh: "一個查詢渠道、一個團隊及一套已確認答案，每週檢視未完成紀錄。",
+      en: "Start with one enquiry channel, one team and a set of approved answers. Review open enquiry records each week.",
+      zh: "先從一個查詢渠道、一個團隊及一套已確認的答案開始，每週檢視尚待完成的查詢紀錄。",
     },
     faqs: [
       { q: { en: "Will it send WhatsApp or email replies automatically?", zh: "會自動發送 WhatsApp 或電郵回覆嗎？" }, a: { en: "No. The workflow prepares a draft and suggests the next step. A person sends each reply and records it.", zh: "不會。流程只會準備草稿並建議下一步，每個回覆均由人發送並記錄。" } },
@@ -169,32 +169,32 @@ export const solutions: Solution[] = [
     name: { en: "Website, Commerce & Operations", zh: "網站、電商與日常營運" },
     short: { en: "Website operations", zh: "網站營運" },
     job: {
-      en: "Keep website and listing content accurate by turning structured records into reviewed page updates.",
-      zh: "把結構化紀錄轉化為經審閱的頁面更新，令網站及產品／物業資料保持準確。",
+      en: "Keep website and listing content accurate by turning records organised by field into reviewed page updates.",
+      zh: "把按欄位整理的資料紀錄轉化為經審閱的頁面更新，令網站及產品／物業資料保持準確。",
     },
     problem: {
       en: "Product, property or service details change in spreadsheets, and the website catches up days later — sometimes with mistakes nobody reviewed.",
       zh: "產品、物業或服務資料在試算表中更新，網站卻要數日後才跟上，有時更出現無人審閱的錯誤。",
     },
     deliverable: {
-      en: "A structured record, a reviewed content update, a page preview or export, and the change history.",
-      zh: "結構化紀錄、經審閱的內容更新、頁面預覽或匯出檔，以及變更紀錄。",
+      en: "A record organised by field, a reviewed content update, a page preview or export, and the change history.",
+      zh: "按欄位整理的資料紀錄、經審閱的內容更新、頁面預覽或匯出檔，以及變更紀錄。",
     },
     inputs: {
-      en: ["Structured records (products, listings, services)", "Field rules and required values", "Page templates", "Approval owner for each content type"],
-      zh: ["結構化紀錄（產品、物業、服務）", "欄位規則及必填資料", "頁面範本", "各類內容的批核負責人"],
+      en: ["Product, listing or service records organised by field", "Field rules and required values", "Page templates", "Approval owner for each content type"],
+      zh: ["按欄位整理的產品、物業或服務紀錄", "欄位規則及必填資料", "頁面範本", "各類內容的批核負責人"],
     },
     outputs: {
-      en: ["Validated record with flagged gaps", "Before/after field comparison", "Page preview or export", "Change history"],
-      zh: ["已驗證並標示缺漏的紀錄", "更新前後的欄位對照", "頁面預覽或匯出檔", "變更紀錄"],
+      en: ["Checked record with flagged gaps", "Before/after field comparison", "Page preview or export", "Change history"],
+      zh: ["已檢查並標示缺漏的紀錄", "更新前後的欄位對照", "頁面預覽或匯出檔", "變更紀錄"],
     },
     products: ["website-cms"],
     example: "website-ops",
     workflow: [
-      { title: { en: "Update the record", zh: "更新紀錄" }, copy: { en: "A change starts in the structured record, not in page copy.", zh: "每項變更都由結構化紀錄開始，而不是直接改動頁面文字。" } },
-      { title: { en: "Validate fields", zh: "驗證欄位" }, copy: { en: "Required fields and rules are checked; gaps are flagged instead of guessed.", zh: "檢查必填欄位及規則；缺漏會被標示，而不是自行猜測填補。" } },
+      { title: { en: "Update the record", zh: "更新紀錄" }, copy: { en: "A change starts in the record organised by field, not in the page text.", zh: "每項變更都由按欄位整理的資料紀錄開始，而不是直接改動頁面文字。" } },
+      { title: { en: "Check fields", zh: "檢查欄位" }, copy: { en: "Required fields and rules are checked; gaps are flagged instead of guessed.", zh: "檢查必填欄位及規則；缺漏會被標示，而不是自行猜測填補。" } },
       { title: { en: "Review the change", zh: "審閱變更" }, copy: { en: "The owner sees the before/after fields and the page preview, then approves or returns it.", zh: "負責人查看更新前後的欄位及頁面預覽，再決定批准或退回。" } },
-      { title: { en: "Export and log", zh: "匯出與記錄" }, copy: { en: "The approved update is exported or published through your configured CMS, with history kept.", zh: "已批准的更新透過已設定的 CMS 匯出或發佈，並保留紀錄。" } },
+      { title: { en: "Export and log", zh: "匯出與記錄" }, copy: { en: "Once your content management system is set up, approved updates can be exported or published through it. A record of each change is kept.", zh: "內容管理系統設定完成後，便可透過系統匯出或發佈已獲批准的更新。每項變更均有紀錄。" } },
     ],
     humanDecision: {
       en: "A content owner approves each change before it reaches a page. Listing preparation does not include inventory, payment, refund or order management.",
@@ -205,12 +205,12 @@ export const solutions: Solution[] = [
       zh: "變更紀錄會顯示哪個欄位改動了、由誰批准，以及影響了哪個頁面。",
     },
     startingScope: {
-      en: "One content type (for example product or property listings) on one site, with one approval owner.",
-      zh: "一個網站上的一類內容（例如產品或物業資料），設一位批核負責人。",
+      en: "Start with one content type on one site, such as product or property listings. One person approves the updates.",
+      zh: "先從一個網站的一類內容入手，例如產品或物業資料，由一人負責批核更新。",
     },
     faqs: [
-      { q: { en: "Do you manage stock, payments or orders?", zh: "你們會管理庫存、付款或訂單嗎？" }, a: { en: "No. This solution prepares and reviews content. Commerce transactions stay in your commerce platform.", zh: "不會。此方案負責準備及審閱內容；交易仍在您的電商平台處理。" } },
-      { q: { en: "Which CMS do you work with?", zh: "支援哪些 CMS？" }, a: { en: "We confirm compatibility during scoping. Where publishing is not connected, the output is an export your team uploads.", zh: "我們會在界定範圍時確認兼容性；如未連接發佈功能，輸出會是由團隊自行上載的匯出檔。" } },
+      { q: { en: "Does this solution manage stock, payments or orders?", zh: "這個方案會管理庫存、付款或訂單嗎？" }, a: { en: "No. This solution prepares and reviews content. Commerce transactions stay in your commerce platform.", zh: "不會。此方案負責準備及審閱內容；交易仍在您的電商平台處理。" } },
+      { q: { en: "Which content management systems do you work with?", zh: "支援哪些內容管理系統？" }, a: { en: "We confirm compatibility when we define the scope. If publishing is not connected, we provide an export file for your team to upload.", zh: "我們會在界定範圍時確認系統是否兼容。如未連接發佈功能，我們會提供匯出檔，由您的團隊上載。" } },
       { q: { en: "Can updates go live without approval?", zh: "更新可以不經負責人批准便上線嗎？" }, a: { en: "No. Every change needs its owner’s approval before it reaches a page, and the change history shows who approved it.", zh: "不可以。每項變更在上載頁面前都需要負責人批准，變更紀錄亦會顯示由誰批准。" } },
     ],
     services: ["ecommerce-growth", "workflow-automation", "data-hub"],

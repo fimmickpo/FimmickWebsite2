@@ -20,7 +20,7 @@
       "use": "AI Transformation pathway; AI Transformation hub hero; workshop resource",
       "focus": [0.5, 0.45],
       "prompt": "A leadership workshop in a bright Hong Kong meeting room. A large wall covered with a workflow map made of white index cards and pale sticky notes arranged in four clear columns, connected by hand-drawn marker arrows; one hand in a navy sleeve is placing a single lime-green sticky note. Two colleagues in business clothes stand to the side, seen from behind and softly out of focus. Foreground: a table with a printed roadmap sheet, a marker and a laptop (lid closed). Daylight from the left.",
-      "alt": { "en": "A workshop wall mapping a workflow in four columns of cards, with a hand adding a green note.", "zh": "工作坊牆上以四欄卡片規劃流程，一隻手正貼上綠色便條。" }
+      "alt": { "en": "Four columns of cards outline a workflow on a workshop wall. A hand adds a green note.", "zh": "工作坊的牆上貼了四欄卡片，列出工作流程。一隻手正貼上綠色便條。" }
     },
     {
       "id": "specialist-studio",
@@ -34,7 +34,7 @@
       "use": "Industry: property & real estate; real-estate case study",
       "focus": [0.5, 0.55],
       "prompt": "A bright residential show flat in Hong Kong with a floor-to-ceiling window and a harbour view in soft focus. On a low oak coffee table: a printed floor-plan brochure, a set of keys with a paper tag, a tablet lying face-down and a pen. In the background, a couple seen from behind looks out of the window, out of focus. Neutral linen sofa, calm late-morning light.",
-      "alt": { "en": "A show flat with a floor-plan brochure and keys on the coffee table and a couple looking out of the window.", "zh": "示範單位的茶几上放著平面圖冊子及鎖匙，一對夫婦望向窗外。" }
+      "alt": { "en": "A floor plan and keys lie on the coffee table in a show flat. Two people stand by the window overlooking the harbour.", "zh": "示範單位的茶几上放著平面圖和鎖匙，兩人站在窗前望向海港。" }
     },
     {
       "id": "retail-counter",
@@ -69,7 +69,7 @@
       "use": "Services pathway; Services hub hero",
       "focus": [0.5, 0.58],
       "prompt": "A specialist's workspace in a Hong Kong marketing and technology consultancy. Hands (no face, rolled navy shirt sleeves) annotate a large printed customer-journey map with a pencil; small coloured index tabs mark three stages, one lime tab and one magenta tab. Beside it: a printed audit sheet with a few highlighted rows, a notebook, over-ear headphones and a coffee. A monitor at the back edge of the desk is dark and out of focus. Daylight, focused working mood.",
-      "alt": { "en": "A specialist's hands annotating a printed customer-journey map on a desk, beside an audit sheet and headphones.", "zh": "專家在桌上的顧客旅程圖上作註記，旁邊放著審核表及耳機。" }
+      "alt": { "en": "A specialist marks up a printed customer journey map. An audit sheet and headphones lie beside it on the desk.", "zh": "專家在印好的顧客旅程圖上加註，旁邊的桌面上放著審核表和耳機。" }
     },
     {
       "id": "night-table",

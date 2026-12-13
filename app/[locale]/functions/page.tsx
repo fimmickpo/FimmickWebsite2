@@ -65,8 +65,8 @@ export default async function FunctionsHub({ params }: LocaleParams) {
             <h2>{en ? "Workflows, not headcount" : zh("談的是流程，不是人手", locale)}</h2>
             <p className="muted">
               {en
-                ? "Earlier versions of this website described AI as a workforce. We now describe exactly what a workflow prepares and who decides, because that is what you are buying and what your team will run."
-                : zh("本網站較早的版本把 AI 形容為「員工」。現在我們會清楚說明每個流程準備甚麼、由誰決定，因為這才是您實際購買、團隊實際運作的內容。", locale)}
+                ? "When you choose a workflow, look at what it prepares and who on your team makes the decision. That tells you how it will fit into the work you already do."
+                : zh("選擇流程時，先了解它會準備甚麼，以及團隊中由誰作決定，便可判斷它是否適合日常工作。", locale)}
             </p>
           </div>
           <ul className="check-list">

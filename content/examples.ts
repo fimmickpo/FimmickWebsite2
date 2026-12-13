@@ -12,25 +12,25 @@ export const exampleMeta: Record<ExampleId, { solution: SolutionId; products: Pr
     solution: "market-intelligence",
     products: ["social-listening", "aiso"],
     title: { en: "Insight brief", zh: "洞察簡報" },
-    lead: { en: "Choose a topic and a dataset. Evidence, interpretation and priorities change together.", zh: "選擇話題及資料組合，證據、解讀及優先次序會同步更新。" },
+    lead: { en: "Choose a topic and a set of data. Evidence, interpretation and priorities change together.", zh: "選擇話題及資料組合，證據、解讀及優先次序會同步更新。" },
   },
   content: {
     solution: "content-production",
     products: ["creativemax", "whatsapp-aigc"],
     title: { en: "Content draft and review", zh: "內容草稿與審閱" },
-    lead: { en: "Pick a scenario and format, edit the draft, mark it reviewed and export a labelled sample file.", zh: "選擇情境及格式，修改草稿，標記為已審閱，再匯出已標示的示例檔案。" },
+    lead: { en: "Choose a scenario and format for the bottle campaign. Edit the draft, mark it as reviewed and export a labelled sample file.", zh: "為水樽推廣選擇情境及格式。您可以修改草稿，標記為已審閱，再匯出附有示例標示的檔案。" },
   },
   "follow-up": {
     solution: "customer-engagement",
     products: ["customer-ops"],
     title: { en: "Enquiry follow-up", zh: "查詢跟進" },
-    lead: { en: "Select an enquiry, confirm the owner and next action. The record and draft update together.", zh: "選擇一個查詢，確認負責人及下一步行動，紀錄及草稿會同步更新。" },
+    lead: { en: "Choose an enquiry and confirm who will follow up and what they will do next. The enquiry record updates along with the draft, when one is available.", zh: "選擇一宗查詢，確認由誰跟進及下一步要做甚麼。查詢紀錄會隨之更新，如有草稿，亦會同步更新。" },
   },
   "website-ops": {
     solution: "website-operations",
     products: ["website-cms"],
     title: { en: "Record to page update", zh: "由紀錄到頁面更新" },
-    lead: { en: "Select a record change, check validation, review it and see the sample page preview.", zh: "選擇一項紀錄變更，檢查驗證結果並審閱，再查看示例頁面預覽。" },
+    lead: { en: "Select a record change and check the required fields. Review the change and preview the sample page.", zh: "選擇一項紀錄變更，檢查必填欄位是否齊全。審閱變更後，再預覽示例頁面。" },
   },
 };
 
@@ -73,7 +73,7 @@ export const intelInterpretation: Record<IntelTopic, { summary: L; priorities: L
     ],
   },
   cleaning: {
-    summary: { en: "People are unsure how to clean the bottle; dishwasher guidance is missing from the packaging.", zh: "顧客不清楚如何清洗水樽，包裝亦未有洗碗碟機指引。" },
+    summary: { en: "Customers ask how to clean the bottle. The box gives no guidance on dishwasher use.", zh: "顧客想知道水樽應怎樣清洗。包裝盒沒有說明水樽是否適用於洗碗碟機。" },
     priorities: [
       { en: "Request care instructions from the product team", zh: "向產品團隊索取保養說明" },
       { en: "Add an FAQ on cleaning to the product page", zh: "在產品頁加入清洗常見問題" },
@@ -81,7 +81,7 @@ export const intelInterpretation: Record<IntelTopic, { summary: L; priorities: L
     ],
   },
   colours: {
-    summary: { en: "Lime drives enthusiasm; Stone photos may not match the product, creating expectation gaps.", zh: "青檸色最受歡迎；岩石灰色相片可能與實物不符，造成期望落差。" },
+    summary: { en: "One post praises Lime. A reviewer says Stone looks greyer in person than in photos.", zh: "一則貼文稱讚青檸色鮮艷，一位顧客則在評論中指出岩石灰色實物比相片看起來更灰。" },
     priorities: [
       { en: "Reshoot Stone product photos in natural light", zh: "以自然光重拍岩石灰色產品相" },
       { en: "Feature Lime in social launch visuals", zh: "在社交新品視覺中突出青檸色" },
@@ -286,7 +286,7 @@ export const enquiries: {
     intent: { en: "Complaint / claim", zh: "投訴／索償" },
     suggestedOwner: "service",
     suggestedAction: "route",
-    priority: { en: "Urgent — human-only category", zh: "緊急——只限專人處理" },
+    priority: { en: "Urgent — requires a person to handle", zh: "緊急——只限專人處理" },
     humanOnly: true,
     drafts: { reply: null, call: null, route: null },
   },

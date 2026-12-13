@@ -10,9 +10,9 @@ import { publishedChrome, publishedMain } from "../helpers/published";
 // Sales pass (4 Dec 2026): the Home Ad Copilot card takes the corpus sentence; Social Listening is unchanged.
 const locked = {
   enSl: "FIMMICK runs the platform for you; your team reviews brand performance, trend comparisons and consumer topics, and decides what to do next.",
-  enAds: "In a ready-to-use AI chat workspace with Skill and MCP, analyse Google Ads and Meta Ads; Google Ads proposals go ahead only after a person confirms them. Meta remains analyse-only / no write-back.",
+  enAds: "Analyse Google Ads and Meta Ads in a chat workspace that can connect to your existing tools. A person must confirm each Google Ads proposal before it goes ahead. Meta remains analysis only — no account changes.",
   hantSl: "由 FIMMICK 代為運作平台；您的團隊查看品牌表現、趨勢比較及消費者話題，再決定下一步。",
-  hantAds: "在即開即用、可接駁 Skill 與 MCP 的 AI 對話工作區，分析 Google Ads 與 Meta Ads；Google Ads 優化提案須經人員確認才套用。Meta 維持僅分析／不回寫。",
+  hantAds: "您可在 AI 對話工作區分析 Google Ads 與 Meta Ads，亦可連接現有系統。Google Ads 優化提案須經人員確認才套用。Meta 維持只作分析——不會改動帳戶。",
 };
 
 // Both zh-Hans cards keep their approved Simplified wording.
@@ -40,7 +40,7 @@ describe("t839s3994 public fields", () => {
 
   it("places the selected bodies and preserves review boundaries", () => {
     // Products hub cards (sales-pass corpus, 4 Dec 2026): Google Ads changes need your team's approval; Meta stays read-only.
-    expect(publishedMain("en", "products")).toContain("every change is approved by your team. Meta remains analyse-only / no write-back.");
+    expect(publishedMain("en", "products")).toContain("every change is approved by your team. Meta remains analysis only — no account changes.");
     expect(publishedMain("en", "products")).toContain("A visual multi-channel publishing calendar with built-in AI compliance checks, cross-team approvals, and guided self-operation for lean brands.");
     expect(publishedMain("zh-hans", "products")).toContain("每项变更经您的团队确认后才执行。Meta 维持唯读分析，不自动修改广告账户。");
     expect(publishedMain("en", "products")).not.toContain("account overview alerts");
@@ -49,7 +49,7 @@ describe("t839s3994 public fields", () => {
     expect(publishedMain("en", "products/crm-ops")).toContain("AI Review");
     expect(publishedMain("zh-hant", "products/crm-ops")).toContain("批准一項建議，並不代表該建議已在外部渠道執行。");
     expect(publishedMain("en", "products/crm-ops")).not.toContain("What is live today");
-    expect(publishedMain("en", "products/geo")).toContain("Turn your website into a structured source that AI search engines can accurately read and evaluate — backed by weekly AI-agent monitoring and optimisation.");
+    expect(publishedMain("en", "products/geo")).toContain("Help AI search engines read and assess your website accurately — backed by weekly AI-agent monitoring and optimisation.");
     expect(publishedMain("en", "products/geo")).not.toContain("does not track AI mentions or guarantee citations");
     expect(publishedMain("zh-hans", "scan")).toContain("体检量度的是就绪程度");
     // Approved rewrite (23 Nov 2026): the intro points to the booking form first, email second. The form's

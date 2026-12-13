@@ -17,8 +17,8 @@ import { PlatformLayersBlock } from "@/components/blocks-diagrams";
 const copy = {
   title: { en: "AI agents & tasks", zh: "AI 智能體與任務" },
   lead: {
-    en: "In FIMMICK AI Platform, an agent is a configured sequence of AI tasks with one purpose, approved inputs, permitted tools and a named human owner. Here is what that means in practice.",
-    zh: "在 FIMMICK AI Platform 中，智能體是一組已配置的 AI 任務：目的單一、輸入已確認、工具獲准使用，並有指定的人手負責人。以下說明實際運作方式。",
+    en: "Each agent in FIMMICK AI Platform follows a set of steps to do one job. It uses only approved information and tools, and a named person is responsible for its work.",
+    zh: "FIMMICK AI Platform 的每個智能體都按既定步驟處理一項工作，只可使用已批准的資料和工具，並由指定人員負責。",
   },
 };
 
@@ -100,7 +100,7 @@ export default async function AgentsPage({ params }: LocaleParams) {
       </section>
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow={en ? "Autonomy" : zh("自主程度", locale)} title={en ? "Three levels of autonomy — agreed per workflow" : zh("三個自主程度——按流程議定", locale)} />
+          <SectionHead eyebrow={en ? "Team oversight" : zh("團隊把關", locale)} title={en ? "How much can AI do? Three options to agree for each workflow" : zh("每個流程可交由 AI 處理多少工作？三種安排供您議定", locale)} />
           <ol className="steps steps--row" style={{ ["--cols" as string]: "3" }}>
             {autonomyLevels.map((l) => (
               <li key={l.level}>
@@ -123,11 +123,11 @@ export default async function AgentsPage({ params }: LocaleParams) {
         <div className="container grid grid-3">
           <Link className="hub-card" href={href(locale, "/platform/marketplace")}>
             <h3>{en ? "Workflow templates" : zh("流程範本", locale)}</h3>
-            <p className="muted small">{en ? "Nine starting patterns, each configured for your data and reviewers." : zh("九個起步範本，按您的資料及審閱人配置。", locale)}</p>
+            <p className="muted small">{en ? "Explore nine workflow templates you can adapt to your data and review team." : zh("了解九個流程範本，看看如何配合您的資料及審閱安排。", locale)}</p>
             <span className="card-foot">{t(ui.seeTemplates, locale)} →</span>
           </Link>
           <Link className="hub-card" href={href(locale, "/platform/architecture")}>
-            <h3>{en ? "Architecture" : zh("平台架構", locale)}</h3>
+            <h3>{en ? "How the platform works" : zh("平台如何運作", locale)}</h3>
             <p className="muted small">{en ? "How a workflow run moves from trigger to record." : zh("流程如何由觸發到記錄。", locale)}</p>
             <span className="card-foot">{t(ui.readArchitecture, locale)} →</span>
           </Link>

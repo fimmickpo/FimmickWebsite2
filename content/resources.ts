@@ -3,7 +3,7 @@ import type { IndustryId, ResourceFormat, ResourceTopic, ServiceId, SolutionId, 
 
 export const resourceFormats: { id: ResourceFormat; name: L; plural: L }[] = [
   { id: "article", name: { en: "Article", zh: "文章" }, plural: { en: "Insights & Articles", zh: "洞察與文章" } },
-  { id: "guide", name: { en: "Guide", zh: "指南" }, plural: { en: "Guides & Playbooks", zh: "指南與實務手冊" } },
+  { id: "guide", name: { en: "Guide", zh: "指南" }, plural: { en: "Guides & handbooks", zh: "指南與實務手冊" } },
   { id: "video", name: { en: "Video", zh: "影片" }, plural: { en: "Videos & Demos", zh: "影片與示範" } },
   { id: "event", name: { en: "Event", zh: "活動" }, plural: { en: "Events", zh: "活動" } },
   { id: "workshop", name: { en: "Workshop", zh: "工作坊" }, plural: { en: "Workshops & Training", zh: "工作坊與培訓" } },
@@ -50,8 +50,8 @@ export const guides: Guide[] = [
     slug: "ai-readiness-checklist",
     title: { en: "AI readiness checklist", zh: "AI 準備度清單" },
     summary: {
-      en: "A practical checklist for leadership teams: value, workflow, data, systems, people and governance questions to answer before committing to an AI workflow. Indicative self-assessment — not a diagnosis.",
-      zh: "供管理團隊使用的實用清單：在投入 AI 流程前，需要回答的價值、流程、資料、系統、人員及管治問題。屬參考性自我評估，並非診斷。",
+      en: "Before committing to an AI workflow, your leadership team can use this checklist to rate readiness across six areas. It covers value, workflow, data, systems, people and oversight. Indicative self-assessment — not a diagnosis.",
+      zh: "在決定是否投入資源推行 AI 流程前，您的管理團隊可用這份清單，為價值、流程、資料、系統、人員及把關六個範疇的準備度評分。屬參考性自我評估，並非診斷。",
     },
     topic: "ai-transformation",
     published: "2026-09-28",
@@ -62,16 +62,16 @@ export const guides: Guide[] = [
     format: { en: "PDF checklist, 2 pages", zh: "PDF 清單，2 頁" },
     related: { workstream: "ai-readiness-maturity", service: "ai-transformation" },
     contents: {
-      en: ["Six readiness areas with guiding questions", "A simple 1–3 rating guide and what each rating means", "A worked sample row (labelled sample)", "What to bring to a first conversation"],
-      zh: ["六個準備度範疇及引導問題", "簡單的 1–3 評級指引及其意義", "一行已完成的示例（已標示為示例）", "首次會面前可準備的資料"],
+      en: ["Six readiness areas with guiding questions", "What each score on the 1–3 scale means", "A worked sample row (labelled sample)", "What to bring to a first conversation"],
+      zh: ["六個準備度範疇及引導問題", "1 至 3 分各代表甚麼", "一行已完成的示例（已標示為示例）", "首次會面前可準備的資料"],
     },
   },
   {
     slug: "workflow-planning-worksheet",
     title: { en: "Workflow planning worksheet", zh: "流程規劃工作紙" },
     summary: {
-      en: "A one-workflow worksheet: trigger, inputs, AI-prepared tasks, human decisions, exceptions, outputs and records. Use it to describe a workflow before discussing automation.",
-      zh: "針對單一流程的工作紙：觸發點、輸入、AI 準備的任務、人手決策、例外、輸出及記錄。可在討論自動化之前，先用它描述流程。",
+      en: "Before discussing automation, map one workflow from trigger and inputs to outputs and records. Use the worksheet to show what AI prepares, where people make decisions and which exceptions to plan for.",
+      zh: "討論自動化前，您可用這份工作紙梳理一個流程，從觸發點和所需資料寫到產出和記錄。列明哪些工作由 AI 準備、哪些環節需要人手決策，以及要預先考慮哪些例外情況。",
     },
     topic: "ai-transformation",
     published: "2026-09-28",
@@ -82,8 +82,8 @@ export const guides: Guide[] = [
     format: { en: "PDF worksheet, 2 pages", zh: "PDF 工作紙，2 頁" },
     related: { workstream: "workflow-agent-design", service: "workflow-automation" },
     contents: {
-      en: ["Blank worksheet for one workflow", "A completed sample (the reusable-bottle content workflow, labelled sample)", "Checklist of human decision points", "Common exceptions to plan for"],
-      zh: ["單一流程的空白工作紙", "已填寫的示例（可重用水樽內容流程，已標示為示例）", "人手決策點清單", "需預先規劃的常見例外"],
+      en: ["Blank worksheet for one workflow", "A completed sample (the reusable-bottle content workflow, labelled sample)", "Checklist of steps where someone needs to make a decision", "Common exceptions to plan for"],
+      zh: ["單一流程的空白工作紙", "已填寫的示例（可重用水樽內容流程，已標示為示例）", "需要由人作決定的步驟清單", "需預先規劃的常見例外"],
     },
   },
 ];
@@ -92,10 +92,10 @@ export const explainerVideo = {
   slug: "fimmick-aip-explainer",
   title: { en: "From brief to reviewed output: a FIMMICK AI Platform workflow", zh: "由簡報到經審閱的成果：FIMMICK AI Platform 流程示範" } as L,
   summary: {
-    en: "A 42-second product demonstration using the same sample data as the interactive examples: brand facts, a prepared draft, a reviewer’s decision, an export and its record.",
+    en: "In 42 seconds, follow the same sample brand facts used in the interactive examples through drafting, a reviewer’s decision and export. See the record kept with the work.",
     zh: "一段 42 秒的產品示範，使用與互動示例相同的示例資料：品牌資料、準備好的草稿、審閱人的決定、匯出及其記錄。",
   } as L,
-  mode: { en: "Illustrative workflow — sample data. Rendered from the website’s sample interface; no live AI run, message or system update is shown.", zh: "流程示範·示例資料。由網站示例介面製作，片中並無實際 AI 運行、訊息發送或系統更新。" } as L,
+  mode: { en: "This workflow uses sample data. The video shows the example screen. It does not run AI live, send messages or update systems.", zh: "流程示範·示例資料。由網站示例畫面製作，片中並無實際 AI 運行、訊息發送或系統更新。" } as L,
   published: "2026-09-28",
   durationSeconds: 42,
   topic: "ai-transformation" as ResourceTopic,
@@ -104,6 +104,6 @@ export const explainerVideo = {
 export const workshopResource = {
   slug: "workshop",
   title: { en: "AI Transformation Workshop for leadership teams", zh: "管理團隊 AI 轉型工作坊" } as L,
-  summary: { en: "A facilitated working session to choose a first workflow, agree review points and leave with a practical next step. Requests are confirmed by the FIMMICK team; submitting a request is not a booking.", zh: "由導師主持的工作坊，協助選出首個流程、議定審閱環節，並帶走實際可行的下一步。提交申請後由 FIMMICK 團隊確認，提交申請並不等於已預約。" } as L,
+  summary: { en: "We guide your team through choosing a first workflow, agreeing where to review the work and deciding what to do next. Requests are confirmed by the FIMMICK team; submitting a request is not a booking.", zh: "導師會帶領您的團隊選出首個工作流程，商定在哪些環節審閱工作，並定下下一步行動。提交申請後由 FIMMICK 團隊確認，提交申請並不等於已預約。" } as L,
   topic: "ai-transformation" as ResourceTopic,
 };

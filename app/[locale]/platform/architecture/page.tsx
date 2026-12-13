@@ -15,10 +15,10 @@ import { EnquirySection } from "@/components/blocks";
 import { PlatformLayersBlock } from "@/components/blocks-diagrams";
 
 const copy = {
-  title: { en: "Platform architecture", zh: "平台架構" },
+  title: { en: "How the platform works", zh: "平台如何運作" },
   lead: {
-    en: "How FIMMICK AI Platform is put together: four layers, eight building blocks and one path every workflow run follows — from trigger to record.",
-    zh: "FIMMICK AI Platform 的組成：四個層面、八個構成部分，以及每次流程運作都會依循的路徑——由觸發到記錄。",
+    en: "Follow a job through FIMMICK AI Platform from the event that starts it to the record your team can check. See how the four layers work together and who controls each of the eight parts.",
+    zh: "由啟動工作到留下可供團隊核對的紀錄，看看 FIMMICK AI Platform 的四個層面如何配合，以及八項功能各由誰負責。",
   },
 };
 
@@ -71,13 +71,13 @@ export default async function ArchitecturePage({ params }: LocaleParams) {
       </section>
       <section className="section section--surface">
         <div className="container">
-          <SectionHead eyebrow={en ? "Building blocks" : zh("構成部分", locale)} title={en ? "What each part does, and who controls it" : zh("每個部分的作用及控制者", locale)} />
-          <TableWrap label={en ? "Platform building blocks" : zh("平台構成部分", locale)}>
+          <SectionHead eyebrow={en ? "Platform features" : zh("平台功能", locale)} title={en ? "What each part does and who controls it" : zh("各項功能有何作用，由誰把關", locale)} />
+          <TableWrap label={en ? "Platform features" : zh("平台功能", locale)}>
             <table className="data">
-              <caption className="sr-only">{en ? "Platform building blocks" : zh("平台構成部分", locale)}</caption>
+              <caption className="sr-only">{en ? "Platform features" : zh("平台功能", locale)}</caption>
               <thead>
                 <tr>
-                  <th scope="col">{en ? "Building block" : zh("構成部分", locale)}</th>
+                  <th scope="col">{en ? "Feature" : zh("功能", locale)}</th>
                   <th scope="col">{en ? "Role" : zh("作用", locale)}</th>
                   <th scope="col">{en ? "Control" : zh("控制", locale)}</th>
                 </tr>
@@ -110,7 +110,7 @@ export default async function ArchitecturePage({ params }: LocaleParams) {
           <div className="grid grid-3" style={{ marginTop: 32 }}>
             <Link className="hub-card" href={href(locale, "/platform/integrations")}>
               <h3>{en ? "Integrations" : zh("系統串接", locale)}</h3>
-              <p className="muted small">{en ? "Connection types and how each is scoped." : zh("串接類型及界定方式。", locale)}</p>
+              <p className="muted small">{en ? "See which systems you can connect and how we agree what each connection can do." : zh("了解可串接哪些系統，以及如何議定每項串接的用途。", locale)}</p>
               <span className="card-foot">{t(ui.seeConnections, locale)} →</span>
             </Link>
             <Link className="hub-card" href={href(locale, "/platform/governance")}>

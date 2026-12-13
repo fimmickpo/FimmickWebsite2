@@ -51,7 +51,7 @@ export default async function HowToStartPage({ params }: LocaleParams) {
           <div className="grid grid-2" style={{ marginTop: 24 }}>
             <Link className="hub-card" href={href(locale, "/ai-transformation")}>
               <h3>{en ? "Planning a wider change?" : zh("規劃更大範圍的轉變？", locale)}</h3>
-              <p className="muted small">{en ? "Start with AI Transformation: readiness, roadmap, workflow design and governance." : zh("由 AI 轉型開始：準備度、路線圖、流程設計及管治。", locale)}</p>
+              <p className="muted small">{en ? "Start with AI Transformation: readiness, roadmap, workflow design and oversight." : zh("由 AI 轉型開始：準備度、路線圖、流程設計及把關。", locale)}</p>
               <span className="card-foot">{en ? "AI Transformation" : zh("AI 轉型", locale)} →</span>
             </Link>
             <Link className="hub-card" href={href(locale, "/services")}>

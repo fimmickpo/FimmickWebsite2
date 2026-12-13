@@ -39,7 +39,7 @@ export const PRODUCT_PAGE_COPY = {
   problem: { en: "The problem", zh: "問題所在" },
   how: { en: "How it works", zh: "運作方式" },
   faq: { en: "Questions", zh: "常見問題" },
-  proof: { en: "In client work", zh: "客戶實例" },
+  proof: { en: "Client examples", zh: "客戶實例" },
   finalTitle: { en: "Talk it through on a 20-minute call.", zh: "與我們詳細商討。" },
   cta: { en: "Book a 20-minute consultation", zh: "預約 20 分鐘諮詢" },
   back: { en: "All products", zh: "所有產品" },
@@ -54,13 +54,13 @@ export const PRODUCT_PAGE_COPY = {
         zh: "內容計劃散落在試算表和聊天記錄中，草稿容易遺失，帖文往往上線後才有人檢查。",
       },
       lead: {
-        en: "A content workspace for planning and reviewing your posts: calendar views, draft editing with a pre-post check, an Instagram grid preview and a guided flow for making a complete post.",
-        zh: "用於規劃及檢視帖文的內容工作空間：日曆檢視、附發文前檢查的草稿編輯、IG 格狀預覽，以及製作完整貼文的引導流程。",
+        en: "A content workspace for planning and reviewing your posts: calendar views, draft editing with a check before you publish, an Instagram grid preview and a guided flow for making a complete post.",
+        zh: "用於規劃及檢視帖文的內容工作空間：日曆檢視、可先檢查再發文的草稿編輯、IG 格狀預覽，以及製作完整貼文的引導流程。",
       },
       pains: {
-        heading: { en: "Why content calendars fall apart", zh: "為何內容日曆總是失控" },
+        heading: { en: "Why content calendars fall apart", zh: "為何內容日曆總是難以維持" },
         items: [
-          { title: { en: "The plan lives in five places", zh: "計劃分散在多處" }, text: { en: "Ideas in chat, dates in a spreadsheet, drafts in documents. Nobody sees the whole month at once.", zh: "靈感在聊天記錄，日期在試算表，草稿在文件。沒有人能一眼看清整個月。" } },
+          { title: { en: "The monthly plan is scattered", zh: "每月的帖文計劃散落各處" }, text: { en: "Ideas in chat, dates in a spreadsheet, drafts in documents. Nobody sees the whole month at once.", zh: "靈感在聊天記錄，日期在試算表，草稿在文件。沒有人能一眼看清整個月。" } },
           { title: { en: "Posts go out unchecked", zh: "帖文未經檢查便發出" }, text: { en: "Under deadline pressure, a post is published before anyone looks at it again.", zh: "趕期限時，帖文往往未經再次檢查便已發出。" } },
           { title: { en: "The feed looks uneven", zh: "版面看來雜亂" }, text: { en: "Without seeing posts side by side, the Instagram grid ends up inconsistent.", zh: "不把帖文並排檢視，IG 格狀版面便容易參差。" } },
         ],
@@ -69,14 +69,14 @@ export const PRODUCT_PAGE_COPY = {
         heading: { en: "From idea to a checked draft", zh: "由靈感到經檢查的草稿" },
         items: [
           { title: { en: "Plan the month", zh: "規劃整個月" }, text: { en: "Lay out posts in month or week view, with a status label on each, such as draft or idea.", zh: "以月或週檢視編排帖文，每篇附狀態標籤，例如草稿或靈感。" } },
-          { title: { en: "Make the post", zh: "製作貼文" }, text: { en: "A step-by-step flow takes you from platform and template to your idea. Xiaohongshu, Instagram and Facebook are platform options.", zh: "分步流程由選擇平台及範本，帶您到輸入靈感。平台選項包括小紅書、Instagram 及 Facebook。" } },
-          { title: { en: "Check before posting", zh: "發文前先檢查" }, text: { en: "Edit the draft and run the pre-post check before it goes anywhere.", zh: "編輯草稿，並在發出前完成發文前檢查。" } },
+          { title: { en: "Make the post", zh: "製作貼文" }, text: { en: "Choose a platform and a template, then enter your idea. Xiaohongshu, Instagram and Facebook are platform options.", zh: "您先選擇平台及範本，再輸入構思。平台選項包括小紅書、Instagram 及 Facebook。" } },
+          { title: { en: "Check before posting", zh: "發文前先檢查" }, text: { en: "Edit the draft, then run the pre-post check.", zh: "先編輯草稿，再執行發文前檢查。" } },
           { title: { en: "Preview the grid", zh: "預覽格狀版面" }, text: { en: "See how posts sit together in an Instagram grid preview.", zh: "以 IG 格狀預覽，查看帖文並排的效果。" } },
         ],
       },
       faqs: [
         { q: { en: "Does it post to Xiaohongshu for us?", zh: "會代我們在小紅書發文嗎？" }, a: { en: "No. Xiaohongshu has no publishing API: post it yourself on Xiaohongshu, then mark it as published here. Marking only changes the calendar status.", zh: "不會。小紅書沒有發佈 API：請先到小紅書手動發文，再回來標記為已發佈。標記只會更改日曆狀態。" } },
-        { q: { en: "Which platforms can we plan for?", zh: "可以為哪些平台規劃內容？" }, a: { en: "Xiaohongshu, Instagram and Facebook are platform options in the post flow.", zh: "貼文流程的平台選項包括小紅書、Instagram 及 Facebook。" } },
+        { q: { en: "Which platforms can we plan for?", zh: "可以為哪些平台規劃內容？" }, a: { en: "You can choose Xiaohongshu, Instagram or Facebook when creating a post.", zh: "製作貼文時，您可選擇小紅書、Instagram 或 Facebook。" } },
         { q: { en: "Who checks a post before it goes out?", zh: "帖文發出前由誰檢查？" }, a: { en: "Your team. The pre-post check helps, and drafts need human checks; publishing arrangements are agreed separately.", zh: "由您的團隊檢查。發文前檢查可提供協助，草稿須經人工檢查；發佈安排另行議定。" } },
       ],
       proof: {

@@ -30,10 +30,10 @@ const copy = {
 
 /** `cue` names what the row opens; rows without one show the arrow alone. */
 const platformDetail: { path: string; title: L; copy: L; cue?: L }[] = [
-  { path: "/platform/architecture", cue: ui.readArchitecture, title: { en: "Architecture", zh: "平台架構" }, copy: { en: "Four layers, eight building blocks and the path of one run.", zh: "四個層面、八個構成部分及一次運作的路徑。" } },
-  { path: "/platform/agents", cue: ui.meetAgents, title: { en: "AI agents & tasks", zh: "AI 智能體與任務" }, copy: { en: "What an agent must define, and three levels of autonomy.", zh: "智能體必須界定的內容，以及三個自主程度。" } },
-  { path: "/platform/marketplace", cue: ui.seeTemplates, title: { en: "Workflow templates", zh: "流程範本" }, copy: { en: "Starting patterns configured for your data and reviewers.", zh: "按您的資料及審閱人配置的起步範本。" } },
-  { path: "/platform/integrations", title: { en: "Integrations", zh: "系統串接" }, copy: { en: "How connections to your CMS, CRM, messaging and data are scoped and approved.", zh: "如何界定及批准與 CMS、CRM、訊息渠道及資料的串接。" } },
+  { path: "/platform/architecture", cue: ui.readArchitecture, title: { en: "How the platform works", zh: "平台如何運作" }, copy: { en: "Follow one job from the first input to the final record and see who is responsible along the way.", zh: "由最初提供資料到最後留下紀錄，看看一項工作如何完成，以及各環節由誰負責。" } },
+  { path: "/platform/agents", cue: ui.meetAgents, title: { en: "AI agents & tasks", zh: "AI 智能體與任務" }, copy: { en: "See what each agent needs and how you decide which tasks it can take on.", zh: "了解智能體需要哪些資料及工具，以及您如何決定可交由它處理的任務。" } },
+  { path: "/platform/marketplace", cue: ui.seeTemplates, title: { en: "Workflow templates", zh: "流程範本" }, copy: { en: "Choose a workflow template to adapt to your data and review team.", zh: "選擇適合的流程範本，再配合您的資料及審閱安排作調整。" } },
+  { path: "/platform/integrations", title: { en: "Integrations", zh: "系統串接" }, copy: { en: "See what each connection to your content management system, CRM, messaging or data can do and who approves it.", zh: "了解內容管理、客戶管理、訊息及資料系統各可如何串接，以及由誰批准。" } },
   { path: "/platform/governance", title: { en: "Governance", zh: "管治" }, copy: { en: "Purpose-limited access, human decisions and visible records.", zh: "按目的限制存取、由人決策，以及清晰可見的記錄。" } },
   { path: "/platform/pricing", title: { en: "Pricing & engagement", zh: "收費及合作模式" }, copy: { en: "What drives cost and how we quote after scoping.", zh: "影響費用的因素，以及界定範圍後如何報價。" } },
 ];
@@ -128,7 +128,7 @@ export default async function PlatformPage({ params }: LocaleParams) {
             ]}
           />
           <div className="editorial-next">
-            <SectionHead eyebrow={en ? "How it is built" : zh("平台如何建立", locale)} title={en ? "Architecture, agents and controls" : zh("架構、智能體及控制", locale)} />
+            <SectionHead eyebrow={en ? "Your workflow" : zh("您的工作流程", locale)} title={en ? "How AI prepares work and where your team takes control" : zh("AI 如何準備工作，哪些環節由團隊把關", locale)} />
           </div>
           <EditorialList
             rows={platformDetail.map((d) => ({

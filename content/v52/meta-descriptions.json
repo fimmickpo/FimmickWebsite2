@@ -5,28 +5,28 @@
     "zh-hans": "当商业活动转移至线上，我们为数字时代提供数字方案，至今已有 17 年以上。今天，客户寻找及选择企业的方式再次改变：当客人需要推荐，他们可以直接向 AI 查询。"
   },
   "cases/b2b-exporter": {
-    "en": "When a buyer asks an AI assistant to suggest a supplier in this exporter's category, the answer depends on what the AI can read and understand on the web.",
-    "zh-hant": "當買家向 AI 助理查詢這家出口商所屬類別的供應商時，答案取決於 AI 能在網上讀取和理解的資料。",
+    "en": "Issues found in the baseline scan were fixed and re-checked. The site is now better prepared to be found and recommended by AI search.",
+    "zh-hant": "基線掃描發現的問題已逐一修正並再次核實，網站現已更有準備，能被 AI 搜尋找到並推薦。",
     "zh-hans": "当买家向 AI 助理查询这家出口商所属类别的供应商时，答案取决于 AI 能在网络上读取和理解的资料。"
   },
   "cases/cross-border-ecommerce": {
-    "en": "Expanding into new markets needed ongoing intelligence on local competitors, platforms, search demand and localisation risk.",
-    "zh-hant": "拓展新市場需要持續掌握當地競爭對手、平台、搜尋需求及本地化風險的情報，而過往的研究均按個別市場臨時進行。我們設定市場情報、競爭對手摘要、內容缺口分析及本地化建議，並以定期市場簡報形式提供。",
+    "en": "Expanding into new markets needed ongoing insights on local competitors, platforms, search demand and localisation risk.",
+    "zh-hant": "拓展新市場需要持續掌握當地競爭對手、平台、搜尋需求及本地化風險的資訊，而過往的研究均按個別市場臨時進行。我們整理市場洞察、競爭對手摘要、內容缺口分析及本地化建議，並以定期市場簡報形式提供。",
     "zh-hans": "拓展新市场需要持续掌握当地竞争对手、平台、搜索需求及本地化风险的情报，而过往的研究均按个别市场临时进行。我们设定市场情报、竞争对手摘要、内容缺口分析及本地化建议，并以定期市场简报形式提供。"
   },
   "cases/education": {
     "en": "Repeated questions about courses, schedules and admissions created heavy manual work, and replies were inconsistent.",
-    "zh-hant": "有關課程、時間表及入學的重複查詢帶來沉重的人手工作，回覆內容亦不一致。我們設定了一套查詢處理流程：以已確認的資料建立課程知識庫，並設定查詢分類、回覆草稿及轉介機制。",
+    "zh-hant": "有關課程、時間表及入學的重複查詢帶來繁重的人手工作，回覆內容亦不一致。我們以已確認的課程資料建立知識庫，並設定流程，為查詢分類，再按這些資料及範本草擬回覆。敏感或複雜的個案會直接交由行政職員處理。",
     "zh-hans": "有关课程、时间表及入学的重复查询带来沉重的人手工作，回复内容亦不一致。我们设定了一套查询处理流程：以已确认的资料建立课程知识库，并设定查询分类、回复草稿及转介机制。"
   },
   "cases/food-and-beverage": {
     "en": "Each branch handled its social and review content in its own way. Branches posted independently, and reviews were answered irregularly.",
-    "zh-hant": "各分店以各自的方式處理社交及評論內容；分店獨立發文，評論亦未有定期回覆。我們設定分店層面的內容及附分店版本的共用菜單推廣日程，並以 AI 協助為各分店起草評論回覆。",
+    "zh-hant": "各分店以各自的方式處理社交及評論內容；分店獨立發文，評論亦未有定期回覆。我們制定各分店的內容，以及附有分店版本的共用菜單推廣日程，並以 AI 協助為各分店起草評論回覆。",
     "zh-hans": "各分店以各自的方式处理社交及评论内容；分店独立发文，评论亦未有定期回复。我们设定分店层面的内容及附分店版本的共用菜单推广日程，并以 AI 协助为各分店起草评论回复。"
   },
   "cases/hospitality": {
-    "en": "Guest feedback was spread across review sites, surveys, emails and front-desk logs. It was read source by source, and recovery was handled case by case.",
-    "zh-hant": "賓客意見分散於評論網站、問卷、電郵及前台紀錄，過往須逐一來源閱讀，補救工作亦逐宗個別處理。我們把賓客意見集中處理、分類並標示緊急事項，並為管理團隊整理客人意見中的重複重點。",
+    "en": "Managers now see guest feedback in one place, urgent issues surface earlier, and every recovery reply is sent only after a manager has reviewed it.",
+    "zh-hant": "經理現可在同一處查看賓客意見，緊急事項更早浮現，每則補救回覆亦經經理審閱後發出。",
     "zh-hans": "宾客意见分散于评论网站、问卷、电子邮件及前台记录，过往须逐一来源阅读，补救工作亦逐宗个别处理。我们把宾客意见集中处理、分类并标示紧急事项，并为管理团队整理客人意见中的重复重点。"
   },
   "cases/property": {
@@ -56,7 +56,7 @@
   },
   "partners": {
     "en": "Partner with us to bring FIMMICK products to your customers. We will walk you through how it works.",
-    "zh-hant": "與我們合作，將 FIMMICK 產品帶給您的客戶，合作方式可以詳談。客戶可迅速上手的產品，並以 GEO 就緒度體檢作為起點。",
+    "zh-hant": "與我們合作，將 FIMMICK 產品帶給您的客戶；我們會向您講解合作如何運作。客戶可迅速上手的產品，並以 GEO 就緒度體檢作為起點。",
     "zh-hans": "与我们合作，将 FIMMICK 产品带给您的客户，合作方式可以详谈。客户可迅速上手的产品，并以 GEO 就绪度体检作为起点。"
   },
   "privacy": {
@@ -66,14 +66,14 @@
   },
   "services/ai-training": {
     "en": "Knowing how to produce a draft is different from knowing whether to use it.",
-    "zh-hant": "懂得產生草稿，與懂得判斷是否應使用草稿，是兩回事。實務學習應連接工作、所需資料，以及人員進行下一步前必須完成的檢查。"
+    "zh-hant": "懂得產生草稿，與懂得判斷是否應使用草稿，是兩回事。實務學習應扣連工作、所需資料，以及人員進行下一步前必須完成的檢查。"
   },
   "ai-transformation": {
     "en": "An AI discussion can become a list of tools without a shared view of the work, constraints or responsibilities.",
     "zh-hant": "若未有共同理解工作、限制及責任，AI 討論容易變成工具清單。管理層計劃可先從機構需要作出的決定開始。"
   },
   "services/business-intelligence": {
-    "en": "Agree what you are measuring and who owns the reading before anyone asks for another dashboard.",
+    "en": "Before you commission another dashboard, agree what you want to measure and who will interpret the results.",
     "zh-hant": "在建立另一個儀表板之前，建議先與我們協定您需要量度甚麼，以及由誰負責解讀。",
     "zh-hans": "当各团队以不同方式计算同一项工作，报告便难以使用。起步时，先确认报告应解答的问题、各项指标的定义，以及由谁对结论负责。"
   },
@@ -92,8 +92,8 @@
     "en": "CX work here means a clear answer path and a named next step — not a CX platform product."
   },
   "services/data-hub": {
-    "en": "Integration work starts with provenance and permission — not a new Data Hub product.",
-    "zh-hant": "數據整合工作，由釐清數據來源與使用權限開始。",
+    "en": "Integration work starts with where the data comes from and how you may use it — not a new Data Hub product.",
+    "zh-hant": "數據整合工作，由釐清數據來源與使用權限開始，並非新的 Data Hub 產品。",
     "zh-hans": "当同一记录存放于多处，或用途及权限并不清楚，接驳后的工作便会承接下来的问题。起步时，先确认来源是什么、由谁负责，以及获准的用途。"
   },
   "services/digital-experience": {
@@ -102,30 +102,30 @@
     "en": "Every public page needs a job before it needs decoration. Go-live stays with your team."
   },
   "services/digitalmarketing": {
-    "en": "Campaign work spans creative drafts, schedule governance, and paid-media proposals. At FIMMICK those sit on three official products — not one merged product.",
-    "zh-hant": "活動工作橫跨素材草稿、檔期管治，以及付費媒體提案。FIMMICK 由 AI Content Studio、AI Content Calendar 與 AI Ad Copilot 三項官方產品分別支援這些工作。"
+    "en": "Your team needs to prepare creative drafts, agree when to publish and review paid-media proposals. Three separate FIMMICK products help with those decisions.",
+    "zh-hant": "規劃推廣活動時，您的團隊可分別用 AI Content Studio 準備素材草稿、用 AI Content Calendar 安排檔期，並用 AI Ad Copilot 準備付費媒體提案，交由人員審批。"
   },
   "services/ecommerce-growth": {
     "en": "An online store is difficult to improve when product pages are incomplete and it is unclear which step a visitor finds hard to finish.",
-    "zh-hant": "當產品頁資料不全，又難以判斷訪客在哪一步難以完成，網店便難以改善。起步時，先確認產品目錄須說明的內容、旅程應如何運作，以及團隊將如何檢視結果。",
+    "zh-hant": "當產品頁資料不全，又難以判斷訪客卡在哪一步，網店便難以改善。起步時，先確認產品目錄須說明的內容、旅程應如何運作，以及團隊將如何檢視結果。",
     "zh-hans": "当产品页资料不全，又难以判断访客在哪一步难以完成，网店便难以改善。起步时，先确认产品目录须说明的内容、旅程应如何运作，以及团队将如何检视结果。"
   },
   "services/koc-community": {
-    "en": "Agree the programme brief, the shortlist criteria your brand owns, and the review gates (brief approval, draft review, compliance check).",
-    "zh-hant": "我們會與您協定計劃簡報、由品牌訂立的候選名單準則，以及審核把關（簡報批准、草稿審核、合規檢查）。",
+    "en": "Your team approves the brief, reviews drafts and checks compliance before anything goes out.",
+    "zh-hant": "起步時，建議先選定一個創作者計劃或一輪活動，確定負責審核活動簡報與草稿的品牌人員，以及第一輪必須遵守的候選名單規則。",
     "zh-hans": "当简报不清楚、名单又难以比较，创作者计划便难以推行。起步时，先确认工作目的、简报必须包含的内容，以及团队将如何审阅名单及内容。"
   },
   "services/marketing-automation": {
-    "en": "Automation fails when only the message is designed. Name the conditions, owners, and stop rules first.",
-    "zh-hant": "只設計訊息的自動化，往往難以達到預期效果。建議先確定觸發條件、負責人與停止規則。"
+    "en": "Before writing a message, agree what triggers it, who owns the follow-up and when it should stop.",
+    "zh-hant": "設計訊息前，先釐清何時需要聯絡、誰負責跟進，以及何時應停止。"
   },
   "services/seo-aeo": {
-    "en": "Teams who search for SEO or AEO agencies in Hong Kong often need to agree which search work matters now: classic SEO reporting, or readiness for AI-search evaluation.",
-    "zh-hant": "如果您正在香港尋找 SEO 或 AEO 服務夥伴，建議先釐清目前的優先事項：是傳統 SEO 報告，還是為 AI 搜尋評估作好準備。"
+    "en": "If you are looking for an SEO or AEO agency in Hong Kong, first decide whether you need traditional SEO reporting or an assessment of your site’s readiness for AI search.",
+    "zh-hant": "如果您正在香港尋找 SEO 或 AEO 服務夥伴，建議先釐清目前需要傳統 SEO 報告，還是想知道網站是否已為 AI 搜尋評估作好準備。"
   },
   "services/social-listening": {
-    "en": "Insight means evidence you can show beside the reading — not auto-reply, not exact SOV%, and not private-message access.",
-    "zh-hant": "洞察指您可與解讀並排展示的證據——不是自動回覆、不是精確 SOV%，亦不是私人訊息存取。",
+    "en": "The service does not send automatic replies, provide an exact share-of-voice percentage or access private messages.",
+    "zh-hant": "您可用 AI Social Listening / Insight Discovery 查閱每項解讀背後的證據。服務不會自動回覆、提供精確的聲量佔比或讀取私人訊息。",
     "zh-hans": "当摘要没有附上依据，公开讨论便难以使用。起步时，先确认要观察的题目及来源、适用的权限，以及团队将如何阅读解读。"
   },
   "services/whatsapp-automation": {
@@ -134,8 +134,8 @@
     "zh-hans": "若尚未厘清对话内容，消息工作便难以设计。起步时，先确认客户可以提出什么、哪些问题可按已确认资料作答，以及何时必须交由专人接手。"
   },
   "services/workflow-automation": {
-    "en": "Happy-path diagrams are not enough. Name the exceptions, the authorised sign-off, and what AI may prepare.",
-    "zh-hant": "只規劃順利進行的流程並不足夠，還需要預先訂明例外情況、獲授權的簽署人，以及 AI 可以準備的內容。AI 負責準備；由獲授權人員簽署。",
+    "en": "Document one internal approval workflow, its top three exceptions, the authorised signer for each, and what AI prepares before that sign-off.",
+    "zh-hant": "使用 AI Ops 設計流程前，先與團隊確認遇上例外情況時如何處理、誰有權簽批，以及哪些工作可交由 AI 準備。AI 負責準備；由獲授權人員簽署。",
     "zh-hans": "若只说明惯常步骤、却未说明例外，流程便难以改善。起步时，先确认现行步骤、何处必须由人决定，以及例外将如何被看见及处理。"
   },
   "services": {
@@ -153,11 +153,11 @@
     "zh-hans": "AI 转型工作坊是为管理层设计的实操课程，而不是趋势讲座。根据形式不同，时长从半天到数周不等，您的团队将找出最先搭建的 AI 工作流程、由人审阅的环节及需要接入的数据，并带着清晰的起步计划离开。"
   },
   "solutions/content-production": {
-    "zh-hant": "把已確認的品牌資料，準備成團隊可以修改和審閱的文案及視覺版本。是否採用，由您的團隊決定。每次宣傳若由零開始，產品資料便容易在不同版本之間走樣；審閱若只留在聊天記錄，事後也無從追查。",
+    "zh-hant": "把已確認的品牌資料，準備成團隊可以修改和審閱的文案及視覺版本。是否採用，由您的團隊決定。每次活動都從頭製作素材，產品資料便容易出現不同版本。審閱決定若只留在聊天記錄，日後也難以查找。",
     "zh-hans": "把已确认的品牌资料，准备成团队可以修改和审阅的文案及视觉版本。是否采用，由您的团队决定。每次宣传若由零开始，产品资料便容易在不同版本之间走样；审阅若只留在聊天记录，事后也无从追查。"
   },
   "solutions/website-operations": {
-    "zh-hant": "內部資料更新後，網站內容仍須經您的團隊審閱，才可對外。上線與否由您確認。產品、物業或服務資料往往先在內部紀錄中更新，網站卻可能落後，有時更出現未經審閱的錯誤。",
+    "zh-hant": "資料更新後，網站內容仍須經您的團隊審閱，才可對外。上線與否由您確認。產品、物業或服務資料往往先在後台紀錄中更新，網站卻可能落後，有時更出現未經審閱的錯誤。",
     "zh-hans": "内部资料更新后，网站内容仍须经您的团队审阅，才可对外。上线与否由您确认。产品、物业或服务资料往往先在内部记录中更新，网站却可能落后，有时更出现未经审阅的错误。"
   }
 }

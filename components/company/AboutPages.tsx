@@ -102,8 +102,8 @@ function Group({ locale }: { locale: Locale }) {
       </div>
       <p className="co-callout">
         {en
-          ? "FIMMICK CRM is a separately run sister brand. It is not the official product AI CRM described in this website's product pages."
-          : zh("FIMMICK CRM 是獨立營運的姊妹品牌，並不是本網站產品頁所述的官方產品 AI CRM。", locale)}
+          ? "FIMMICK CRM is a separately run sister brand. AI CRM is a separate product."
+          : zh("FIMMICK CRM 是獨立營運的姊妹品牌，與 AI CRM 屬不同服務。", locale)}
       </p>
     </div>
   );
@@ -247,12 +247,12 @@ export function HowWeWork({ locale }: { locale: Locale }) {
         <NumberedCards cols={4} items={capabilities.items.map((c) => ({ title: T(c.title, locale), body: T(c.body, locale) }))} />
         <p className="co-more">
           <Link className="co-link" href={href(locale, "/products")}>
-            {en ? "The twelve official products" : zh("12 項官方產品", locale)} <span aria-hidden="true">→</span>
+            {en ? "Explore the twelve products" : zh("認識 12 項產品", locale)} <span aria-hidden="true">→</span>
           </Link>
         </p>
       </CoSection>
 
-      <CoSection id="governance" index={3} eyebrow={en ? "Governance" : zh("治理", locale)} title={T(governance.title, locale)} tone="dark">
+      <CoSection id="governance" index={3} eyebrow={en ? "Oversight" : zh("把關", locale)} title={T(governance.title, locale)} tone="dark">
         <div className="co-split co-split--wide">
           <div>
             <p className="co-statement">{T(governance.principle, locale)}</p>
@@ -536,7 +536,7 @@ export function RegionalDelivery({ locale }: { locale: Locale }) {
         crumbs={[{ label: about(locale), path: "/about" }, { label: en ? "Regional delivery" : zh("區域交付", locale) }]}
         eyebrow={en ? "Regional delivery" : zh("區域交付", locale)}
         title={T(asia.title, locale)}
-        accent={T({ en: "In-Asia delivery", zh: "亞洲在地交付" }, locale)}
+        accent={T({ en: "Delivery across Asia", zh: "亞洲在地交付" }, locale)}
         lead={en ? "FIMMICK works from Hong Kong with an office in Taiwan and contact points in Singapore, Mainland China, the United Kingdom and the UAE." : zh("FIMMICK 以香港為基地，在台灣設有辦事處，並在新加坡、中國內地、英國及阿聯酋設有聯絡點。", locale)}
         current={current}
       />
@@ -578,8 +578,8 @@ export function RegionalDelivery({ locale }: { locale: Locale }) {
         <NumberedCards cols={4} items={deliverySteps.map((s) => ({ title: T(s.title, locale), body: T(s.copy, locale) }))} />
         <p className="co-note">
           {en
-            ? "We do not publish market counts, client counts or regional figures on this page without documented evidence. Ask us about relevant experience in your market."
-            : zh("在未有書面證據前，我們不會在此頁公布市場數目、客戶數目或區域數字；歡迎查詢我們在您所在市場的相關經驗。", locale)}
+            ? "We share market, client and regional figures only when we have records to support them. Ask us about relevant experience in your market."
+            : zh("歡迎查詢我們在您所在市場的相關經驗。我們只會提供有書面紀錄支持的市場數目、客戶數目及地區數字。", locale)}
         </p>
       </CoSection>
 

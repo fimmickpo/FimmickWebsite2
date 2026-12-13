@@ -24,18 +24,18 @@ export const NEW_GEO_METHOD_COPY_FOR_APPROVAL = {
     {
       title: { en: "What the scan reads", zh: "體檢讀取的內容" },
       items: [
-        { en: "The page at the address you enter.", zh: "您輸入的網址所在的網頁。" },
-        { en: "Site-wide files such as robots.txt, llms.txt and your sitemap.", zh: "全站檔案，例如 robots.txt、llms.txt 及網站地圖。" },
-        { en: "Publicly available information only. It does not check every page of your site, and it needs no access to your systems.", zh: "只讀取公開資料。體檢不會檢查網站的每一頁，亦無需存取您的系統。" },
+        { en: "The page at the address you enter.", zh: "您輸入的網址所指的網頁。" },
+        { en: "Site-wide files that guide search engines and AI tools, such as robots.txt, llms.txt and your sitemap.", zh: "引導搜尋引擎及 AI 工具的全站檔案，例如 robots.txt、llms.txt 及網站地圖。" },
+        { en: "Public information only. It does not check every page of your site, and it needs no access to your systems.", zh: "只讀取公開資料。體檢不會檢查網站的每一頁，亦無需存取您的系統。" },
       ],
     },
     {
       title: { en: "What it checks", zh: "檢查的範圍" },
       items: [
-        { en: "Whether AI crawlers may read your pages (robots.txt rules).", zh: "AI 爬蟲能否讀取您的網頁（robots.txt 規則）。" },
-        { en: "Whether the site gives AI tools a short, plain summary of itself and its key pages (llms.txt).", zh: "網站有否為 AI 工具提供簡短清晰的網站及主要頁面摘要（llms.txt）。" },
+        { en: "Whether your robots.txt file allows AI tools to read your pages.", zh: "您的 robots.txt 檔案是否允許 AI 工具讀取網頁。" },
+        { en: "Whether your llms.txt file gives AI tools a short, plain-language summary of your site and its key pages.", zh: "您的 llms.txt 檔案有否以簡短淺白的文字，向 AI 工具介紹網站及主要頁面。" },
         { en: "Structured data that AI tools can read, such as FAQ JSON-LD.", zh: "AI 工具可讀取的結構化資料，例如 FAQ JSON-LD。" },
-        { en: "Whether each page states clearly what it offers: titles, headings and descriptions.", zh: "每頁是否清楚說明其內容：標題、小標題及描述。" },
+        { en: "Whether each page’s title, headings and description clearly explain what the page offers.", zh: "每頁的標題、小標題及描述有否清楚說明該頁提供甚麼。" },
         { en: "Checks are grouped as Core, Extended and GEO. Scans can be personalised by industry and region.", zh: "檢查分為 Core、Extended 及 GEO 三組。體檢可按行業及地區調整。" },
       ],
     },
@@ -43,8 +43,8 @@ export const NEW_GEO_METHOD_COPY_FOR_APPROVAL = {
       title: { en: "How the result is reported", zh: "結果如何呈現" },
       items: [
         { en: "A readiness result: one view of how ready the site is for AI search.", zh: "就緒程度結果：一目了然地顯示網站為 AI 搜尋準備得如何。" },
-        { en: "Each check, with what the scan found, and the three fixes to take first.", zh: "每項檢查及體檢的發現，以及應先處理的三項修正。" },
-        { en: "The report notes evidence coverage.", zh: "報告會註明證據覆蓋範圍。" },
+        { en: "The report shows what the scan found for each check and which three fixes to tackle first.", zh: "報告會列出各項檢查的結果，並指出應優先處理的三項修正。" },
+        { en: "The report shows how much of the site the scan could verify.", zh: "報告會顯示掃描可核實的範圍。" },
         { en: "No sign-up is needed for the scan. With a GEO account you can save the result and share it with a link; your browser can print it to PDF.", zh: "體檢無需註冊。開設 GEO 帳戶即可保存結果並以連結分享；亦可透過瀏覽器列印為 PDF。" },
       ],
     },
