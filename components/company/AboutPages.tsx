@@ -536,7 +536,7 @@ export function RegionalDelivery({ locale }: { locale: Locale }) {
         crumbs={[{ label: about(locale), path: "/about" }, { label: en ? "Regional delivery" : zh("區域交付", locale) }]}
         eyebrow={en ? "Regional delivery" : zh("區域交付", locale)}
         title={T(asia.title, locale)}
-        accent={T({ en: "In-Asia delivery", zh: "亞洲在地交付" }, locale)}
+        accent={T({ en: "Delivery across Asia", zh: "亞洲在地交付" }, locale)}
         lead={en ? "FIMMICK works from Hong Kong with an office in Taiwan and contact points in Singapore, Mainland China, the United Kingdom and the UAE." : zh("FIMMICK 以香港為基地，在台灣設有辦事處，並在新加坡、中國內地、英國及阿聯酋設有聯絡點。", locale)}
         current={current}
       />
