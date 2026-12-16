@@ -58,7 +58,7 @@ const SERVICE_TYPE: Record<string, string> = {
   services: "Specialist service",
   solutions: "Solution",
   "ai-transformation": "AI transformation advisory",
-  scan: "GEO readiness consultation",
+  scan: "Free GEO readiness scan and consultation",
 };
 
 export function serviceJsonLd(locale: Locale, id: string, path: string, title: string, description: string) {

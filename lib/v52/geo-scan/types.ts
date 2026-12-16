@@ -1,3 +1,5 @@
+import type { Bucket, BucketPoints, FixItem } from "./view-model";
+
 export const CHECK_KEYS = [
   "c1_robots",
   "c2_llms_txt",
@@ -200,3 +202,28 @@ export interface ScanResultsV3 {
 }
 
 export type GeoContext = Pick<CheckContext, "industry" | "region">;
+
+export interface GeoScanCheckSummary {
+  status: CheckResult["status"];
+  message: string;
+  details?: string;
+  diagnostic?: CheckResult["diagnostic"];
+  collectorAccess?: CheckResult["collectorAccess"];
+  geoDetails?: unknown;
+}
+
+export interface GeoScanResult {
+  requestedUrl: string;
+  url: string;
+  domain: string;
+  industry: IndustryCode;
+  region: RegionCode;
+  score: number | null;
+  grade: string | null;
+  accessDenied: boolean;
+  assessed: number;
+  total: number;
+  buckets: Record<Bucket, BucketPoints>;
+  checks: Record<CheckKey, GeoScanCheckSummary>;
+  fixes: FixItem[];
+}

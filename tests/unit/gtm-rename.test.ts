@@ -72,6 +72,10 @@ describe("AI GTM OS rename", () => {
     ].filter(Boolean).join("\n");
     expect(meta("products/ai-gtm-os")).not.toMatch(/AI Buyer OS|buying and merchandising|採購及商品|采购及商品/i);
     for (const id of Object.keys(cat.pages)) {
+      if (id === "scan") {
+        expect(meta(id), id).toMatch(/free GEO readiness scan|免費 GEO 就緒度掃描|免费 GEO 就绪度扫描/i);
+        continue;
+      }
       expect(meta(id), id).not.toMatch(/免費|免费|for free|free GEO|free scan/i);
     }
   });

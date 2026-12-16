@@ -24,13 +24,13 @@
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "GEO readiness consultation: know what to fix first."
+                      "Free GEO readiness scan: see what to fix first."
                     ]
                   },
                   {
                     "el": "p",
                     "c": [
-                      "Talk to FIMMICK about how ready your website is for AI search and which changes to consider first. This is a 20-minute consultation, not an instant scan or automatic report."
+                      "Enter a public website address to run up to 20 checks and see a point-in-time score, grade and prioritised fixes. The scan covers the site's homepage and public files, requires no signup, and does not execute page JavaScript or access private pages. You can also request an optional 20-minute consultation."
                     ]
                   },
                   {
@@ -41,10 +41,39 @@
                         "el": "a",
                         "cls": "btn btn-primary btn-lg",
                         "id": "hero-cta",
+                        "href": "#geo-scan",
+                        "c": [
+                          "Run the free GEO scan"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary",
                         "href": "#results-call",
                         "c": [
                           "Request a GEO consultation"
                         ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "Run the free scan"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "id": "geo-scan",
+                    "c": [
+                      {
+                        "slot": "geo-scan"
                       }
                     ]
                   }
@@ -64,7 +93,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "Leave your details to request a 20-minute consultation. We will discuss your website's GEO readiness and the fixes to start with; a meeting is arranged only when we confirm a time by email."
+                      "Leave your details to request an optional 20-minute consultation. We will discuss your website's GEO readiness and the fixes to start with; a meeting is arranged only when we confirm a time by email."
                     ]
                   },
                   {
@@ -86,7 +115,7 @@
                   {
                     "el": "h2",
                     "c": [
-                      "What the consultation covers"
+                      "What the free scan checks"
                     ]
                   },
                   {
@@ -99,10 +128,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "Your website address and public signals."
+                              "Public homepage and files."
                             ]
                           },
-                          " We start with the site you share and publicly available files such as robots.txt, llms.txt and your sitemap."
+                          " We read the website homepage HTML and public files such as robots.txt, llms.txt and sitemap.xml where they exist."
                         ]
                       },
                       {
@@ -111,10 +140,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "Practical fixes to consider."
+                              "Up to 20 checks."
                             ]
                           },
-                          " The conversation can cover AI-readable summaries (llms.txt), crawler access in robots.txt and FAQ structured data, and which changes your team should consider first."
+                          " Checks cover crawl policy, bot access, metadata, structured data, FAQ, canonical, internal links, freshness, extractability and chunkability, plus citation, factual and topical signals when the optional providers are available."
                         ]
                       },
                       {
@@ -123,10 +152,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "Scope."
+                              "Scope and limits."
                             ]
                           },
-                          " A 20-minute call is an initial discussion and does not examine every page or replace a full technical audit."
+                          " The scan is free and requires no signup. It does not log in, execute page JavaScript, measure actual AI citations or rankings, or guarantee business results. A 20-minute consultation is optional."
                         ]
                       }
                     ]
@@ -146,7 +175,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "We use the website address and contact details you submit only to prepare for and respond to this consultation, unless you separately opt in to updates. The two consents are separate."
+                      "The scan is stateless: this site does not create an account or save the result to a database. The submitted address is fetched from the public internet; validated sitemap URLs and page excerpts may be sent to OpenRouter for provider-backed checks, and domain names to Wikipedia and Tranco for authority lookups. The separate consultation form below sends your contact details only when you submit it, and the two consents are separate."
                     ]
                   }
                 ]
@@ -164,7 +193,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "GEO readiness describes how well a website is set up to be found and understood by AI search. This consultation is an initial discussion of that readiness; it does not measure how often AI tools mention your business, and it does not guarantee citations, rankings or business results."
+                      "GEO readiness describes how well a website is set up to be found and understood by AI search. This scan is a point-in-time diagnostic of public signals; it does not measure how often AI tools mention your business, and it does not guarantee citations, rankings or business results."
                     ]
                   }
                 ]
@@ -182,32 +211,32 @@
                   {
                     "faq": [
                       {
-                        "q": "Is this an instant scan?",
-                        "a": "No. This is a 20-minute consultation with our team. There is no instant scan, dashboard or automatic PDF report on this page."
+                        "q": "Is the scan free?",
+                        "a": "Yes. The scan is free and requires no signup or account. You can also request an optional 20-minute consultation below."
                       },
                       {
-                        "q": "What do I get by leaving my details?",
-                        "a": "A 20-minute consultation, where we discuss your website's GEO readiness and the fixes to start with."
+                        "q": "What does the scan check?",
+                        "a": "It reads the website homepage HTML and public files such as robots.txt, llms.txt and sitemap.xml, then runs up to 20 checks covering technical accessibility, structured content and GEO content signals. Provider-backed checks are marked unassessed if the provider is unavailable."
                       },
                       {
-                        "q": "Do I need an account or sign-up?",
-                        "a": "No. You do not need an account to request a consultation."
+                        "q": "Does the scan log in or run page JavaScript?",
+                        "a": "No. It only fetches public pages and files from the internet. It does not log in, submit forms, execute page JavaScript or access private pages, so content that only appears after JavaScript runs may not be seen."
                       },
                       {
-                        "q": "Can partners request a consultation for their clients?",
-                        "a": "Yes. Partners can request a GEO readiness consultation for their clients."
+                        "q": "Does the scan guarantee AI citations or rankings?",
+                        "a": "No. The scan is a point-in-time diagnostic of public signals. It does not measure actual AI mentions, rankings or consumer exposure, and it does not guarantee citations or business results."
                       },
                       {
-                        "q": "Does the consultation cover my whole website?",
-                        "a": "No. A 20-minute call is an initial discussion of publicly available signals such as robots.txt, llms.txt and your sitemap; it does not review every page."
+                        "q": "Where is my result saved?",
+                        "a": "The result is shown on this page for the current visit and is not saved to an account or database. Use Print / Save as PDF or copy the page before leaving; there is no saved history or share link."
                       },
                       {
-                        "q": "Does this guarantee AI citations or rankings?",
-                        "a": "No. It can help your team understand readiness, but it does not guarantee citations, rankings or business results."
+                        "q": "Why are some checks marked not assessed?",
+                        "a": "A check is marked not assessed when its input or optional provider is unavailable, such as an unreachable sitemap or an unavailable AI assessment. Unassessed checks are excluded from failure counts. If the site refuses access to the page, no score or grade is shown."
                       },
                       {
-                        "q": "Who applies the fixes?",
-                        "a": "Your web team reviews and applies them. If you would like help, book a 20-minute consultation."
+                        "q": "Do I need a consultation?",
+                        "a": "No. The scan is self-serve. If you want to discuss the findings, you can submit the separate consultation form to request a 20-minute call; a meeting is arranged only when we confirm a time by email."
                       }
                     ]
                   }
@@ -242,13 +271,13 @@
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "GEO 就緒度諮詢：先了解應優先處理的修正。"
+                      "免費 GEO 就緒度掃描：先了解應優先處理的修正。"
                     ]
                   },
                   {
                     "el": "p",
                     "c": [
-                      "與 FIMMICK 討論您的網站對 AI 搜尋的就緒情況，以及應優先考慮的修改。這是一節 20 分鐘諮詢，並非即時掃描或自動報告。"
+                      "輸入公開網站網址，即可執行最多 20 項檢查，查看特定時間點的分數、評級及優先修正。掃描涵蓋網站首頁及公開檔案，無需註冊，不會執行頁面 JavaScript 或存取私密頁面。您亦可預約選填的 20 分鐘諮詢。"
                     ]
                   },
                   {
@@ -259,10 +288,39 @@
                         "el": "a",
                         "cls": "btn btn-primary btn-lg",
                         "id": "hero-cta",
+                        "href": "#geo-scan",
+                        "c": [
+                          "免費執行 GEO 掃描"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary",
                         "href": "#results-call",
                         "c": [
                           "預約 GEO 就緒度諮詢"
                         ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "免費執行掃描"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "id": "geo-scan",
+                    "c": [
+                      {
+                        "slot": "geo-scan"
                       }
                     ]
                   }
@@ -282,7 +340,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "留下聯絡資料，即可申請 20 分鐘諮詢。我們會與您討論網站的 GEO 就緒情況及應先處理的修正；雙方以電郵確認時間後，才算是已安排會面。"
+                      "留下聯絡資料，即可申請選填的 20 分鐘諮詢。我們會與您討論網站的 GEO 就緒情況及應先處理的修正；雙方以電郵確認時間後，才算是已安排會面。"
                     ]
                   },
                   {
@@ -304,7 +362,7 @@
                   {
                     "el": "h2",
                     "c": [
-                      "諮詢涵蓋的內容"
+                      "免費掃描會檢查甚麼"
                     ]
                   },
                   {
@@ -317,10 +375,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "您的網站及公開訊號。"
+                              "公開首頁及檔案。"
                             ]
                           },
-                          " 我們由您提供的網站開始，查看 robots.txt、llms.txt 及網站地圖等公開檔案。"
+                          " 我們會讀取網站首頁 HTML，以及 robots.txt、llms.txt 和 sitemap.xml 等公開檔案（如存在）。"
                         ]
                       },
                       {
@@ -329,10 +387,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "可考慮的實際修正。"
+                              "最多 20 項檢查。"
                             ]
                           },
-                          " 討論可涵蓋供 AI 讀取的摘要（llms.txt）、robots.txt 的爬蟲存取設定及 FAQ 結構化資料，以及您的團隊應先考慮哪些修改。"
+                          " 檢查涵蓋爬蟲政策、Bot 存取、元資料、結構化資料、FAQ、標準網址、內部連結、新鮮度、可提取性及可分塊性；選配供應商可用時，亦包括引用、事實及主題訊號。"
                         ]
                       },
                       {
@@ -341,10 +399,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "範圍。"
+                              "範圍及限制。"
                             ]
                           },
-                          " 20 分鐘諮詢屬初步討論，不會逐頁檢查網站，亦不代替完整的技術審核。"
+                          " 掃描免費且無需註冊。它不會登入、執行頁面 JavaScript、量度實際 AI 引用或排名，亦不保證業務成果。20 分鐘諮詢屬選填。"
                         ]
                       }
                     ]
@@ -364,7 +422,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "我們只會使用您提交的網站地址及聯絡資料，以準備及回覆是次諮詢；除非您另行同意，否則不會向您發送推廣資訊。兩項同意分開處理。"
+                      "本掃描不設狀態：本網站不會建立帳戶，亦不會將結果儲存至資料庫。您提交的網址會從公開互聯網讀取；經核實的網站地圖網址及頁面摘錄或會傳送至 OpenRouter 以執行供應商支援的檢查，網域名稱則或會傳送至 Wikipedia 及 Tranco 作權威性查閱。下方獨立的諮詢表格只會在您提交時傳送聯絡資料，兩項同意分開處理。"
                     ]
                   }
                 ]
@@ -382,7 +440,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "GEO 就緒程度反映網站是否準備好被 AI 搜尋找到及理解。本諮詢屬就緒程度的初步討論，並不量度 AI 工具實際提及您業務的次數，亦不保證被引用、排名或任何業務成果。"
+                      "GEO 就緒程度反映網站是否準備好被 AI 搜尋找到及理解。本掃描是公開訊號在特定時間點的診斷；並不量度 AI 工具實際提及您業務的次數，亦不保證被引用、排名或任何業務成果。"
                     ]
                   }
                 ]
@@ -400,32 +458,32 @@
                   {
                     "faq": [
                       {
-                        "q": "這是否即時掃描？",
-                        "a": "不是。這是一節與我們團隊進行的 20 分鐘諮詢；本頁不提供即時掃描、儀表板或自動 PDF 報告。"
+                        "q": "掃描是否免費？",
+                        "a": "是。本掃描免費，無需註冊或帳戶。您亦可選擇在下方申請 20 分鐘諮詢。"
                       },
                       {
-                        "q": "留下聯絡資料有何得益？",
-                        "a": "我們會與您進行 20 分鐘諮詢，討論網站的 GEO 就緒情況及應先處理的修正。"
+                        "q": "掃描會檢查甚麼？",
+                        "a": "本掃描會讀取網站首頁 HTML，以及 robots.txt、llms.txt 和 sitemap.xml 等公開檔案，然後執行最多 20 項檢查，涵蓋技術可存取性、結構化內容及 GEO 內容訊號。如供應商未能使用，供應商支援的檢查會標示為未評估。"
                       },
                       {
-                        "q": "進行諮詢是否需要帳戶或註冊？",
-                        "a": "不需要。申請諮詢毋須帳戶。"
+                        "q": "掃描會登入或執行頁面 JavaScript 嗎？",
+                        "a": "不會。它只會從互聯網讀取公開頁面及檔案，不會登入、提交表格、執行頁面 JavaScript 或存取私密頁面；因此只在 JavaScript 執行後才出現的內容可能無法被讀取。"
                       },
                       {
-                        "q": "合作夥伴可否為客戶申請諮詢？",
-                        "a": "可以。合作夥伴可為其客戶申請 GEO 就緒度諮詢。"
+                        "q": "掃描是否保證 AI 引用或排名？",
+                        "a": "不會。本掃描是公開訊號在特定時間點的診斷，並不量度實際 AI 提及、排名或消費者曝光，亦不保證被引用或任何業務成果。"
                       },
                       {
-                        "q": "諮詢是否涵蓋整個網站？",
-                        "a": "不會。20 分鐘諮詢只會初步討論 robots.txt、llms.txt 及網站地圖等公開訊號，不會逐頁審閱整個網站。"
+                        "q": "我的結果會儲存在哪裡？",
+                        "a": "結果只會於本次瀏覽顯示於本頁，不會儲存至帳戶或資料庫。離開前請使用「列印／儲存為 PDF」或複製頁面內容；本服務不設已儲存記錄或分享連結。"
                       },
                       {
-                        "q": "這是否保證 AI 引用或排名？",
-                        "a": "不是。諮詢有助您的團隊了解就緒程度，但不保證被引用、排名或任何業務成果。"
+                        "q": "為何部分檢查標示為未評估？",
+                        "a": "當檢查所需的輸入或選配供應商無法使用（例如網站地圖無法讀取或 AI 評估暫時不可用），該項會標示為未評估。未評估的檢查不會計入未通過數目。如網站拒絕頁面存取，則不會顯示分數或評級。"
                       },
                       {
-                        "q": "由誰套用修正？",
-                        "a": "由您的網站團隊審閱及套用。如需協助，歡迎預約 20 分鐘諮詢。"
+                        "q": "我需要預約諮詢嗎？",
+                        "a": "不需要。掃描可自助使用。如希望討論結果，您可提交下方獨立的諮詢表格申請 20 分鐘通話；雙方以電郵確認時間後，才算是已安排會面。"
                       }
                     ]
                   }
@@ -460,13 +518,13 @@
                     "el": "h1",
                     "cls": "scan-h1",
                     "c": [
-                      "GEO 就绪度咨询：先了解应优先处理的修正。"
+                      "免费 GEO 就绪度扫描：先了解应优先处理的修正。"
                     ]
                   },
                   {
                     "el": "p",
                     "c": [
-                      "与 FIMMICK 讨论您的网站对 AI 搜索的就绪情况，以及应优先考虑的修改。这是一次 20 分钟咨询，并非即时扫描或自动报告。"
+                      "输入公开网站网址，即可执行最多 20 项检查，查看特定时间点的分数、评级及优先修正。扫描涵盖网站首页及公开文件，无需注册，不会执行页面 JavaScript 或访问私密页面。您亦可预约选填的 20 分钟咨询。"
                     ]
                   },
                   {
@@ -477,10 +535,39 @@
                         "el": "a",
                         "cls": "btn btn-primary btn-lg",
                         "id": "hero-cta",
+                        "href": "#geo-scan",
+                        "c": [
+                          "免费执行 GEO 扫描"
+                        ]
+                      },
+                      {
+                        "el": "a",
+                        "cls": "btn btn-secondary",
                         "href": "#results-call",
                         "c": [
                           "预约 GEO 就绪度咨询"
                         ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "section",
+                "cls": "prod-sec",
+                "c": [
+                  {
+                    "el": "h2",
+                    "c": [
+                      "免费执行扫描"
+                    ]
+                  },
+                  {
+                    "el": "div",
+                    "id": "geo-scan",
+                    "c": [
+                      {
+                        "slot": "geo-scan"
                       }
                     ]
                   }
@@ -500,14 +587,14 @@
                   {
                     "el": "p",
                     "c": [
-                      "留下联系资料，即可申请 20 分钟咨询。我们会与您讨论网站的 GEO 就绪情况及应先处理的修正；双方通过邮件确认时间后，才算已安排会面。"
+                      "留下联络资料，即可申请选填的 20 分钟咨询。我们会与您讨论网站的 GEO 就绪情况及应先处理的修正；双方以邮件确认时间后，才算是已安排会面。"
                     ]
                   },
                   {
                     "el": "p",
                     "cls": "hint",
                     "c": [
-                      "如您经合作伙伴介绍，请勾选「经合作伙伴转介」。"
+                      "如您经合作伙伴介绍，请剔选「经合作伙伴转介」。"
                     ]
                   },
                   {
@@ -522,7 +609,7 @@
                   {
                     "el": "h2",
                     "c": [
-                      "咨询涵盖的内容"
+                      "免费扫描会检查什么"
                     ]
                   },
                   {
@@ -535,10 +622,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "您的网站及公开信号。"
+                              "公开首页及文件。"
                             ]
                           },
-                          " 我们从您提供的网站开始，查看 robots.txt、llms.txt 及网站地图等公开文件。"
+                          " 我们会读取网站首页 HTML，以及 robots.txt、llms.txt 和 sitemap.xml 等公开文件（如存在）。"
                         ]
                       },
                       {
@@ -547,10 +634,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "可考虑的实际修正。"
+                              "最多 20 项检查。"
                             ]
                           },
-                          " 讨论可涵盖供 AI 读取的摘要（llms.txt）、robots.txt 的爬虫访问设置及 FAQ 结构化数据，以及您的团队应优先考虑哪些修改。"
+                          " 检查涵盖爬虫政策、Bot 访问、元资料、结构化资料、FAQ、标准网址、内部连结、新鲜度、可提取性及可分块性；选配供应商可用时，亦包括引用、事实及主题讯号。"
                         ]
                       },
                       {
@@ -559,10 +646,10 @@
                           {
                             "el": "b",
                             "c": [
-                              "范围。"
+                              "范围及限制。"
                             ]
                           },
-                          " 20 分钟咨询属于初步讨论，不会逐页检查网站，也不能代替完整的技术审核。"
+                          " 扫描免费且无需注册。它不会登录、执行页面 JavaScript、量度实际 AI 引用或排名，亦不保证业务成果。20 分钟咨询属选填。"
                         ]
                       }
                     ]
@@ -582,7 +669,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "我们只会使用您提交的网站地址及联系资料，以准备及回复本次咨询；除非您另行同意，否则不会向您发送推广信息。两项同意分开处理。"
+                      "本扫描不设状态：本网站不会建立账户，亦不会将结果储存至资料库。您提交的网址会从公开互联网读取；经核实的网站地图网址及页面摘录或会传送至 OpenRouter 以执行供应商支援的检查，网域名称则或会传送至 Wikipedia 及 Tranco 作权威性查阅。下方独立的咨询表格只会在您提交时传送联络资料，两项同意分开处理。"
                     ]
                   }
                 ]
@@ -600,7 +687,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "GEO 就绪程度反映网站是否准备好被 AI 搜索找到及理解。本咨询属于就绪程度的初步讨论，并不衡量 AI 工具实际提及您业务的次数，也不保证被引用、排名或任何业务成果。"
+                      "GEO 就绪程度反映网站是否准备好被 AI 搜索找到及理解。本扫描是公开讯号在特定时间点的诊断；并不量度 AI 工具实际提及您业务的次数，亦不保证被引用、排名或任何业务成果。"
                     ]
                   }
                 ]
@@ -618,32 +705,32 @@
                   {
                     "faq": [
                       {
-                        "q": "这是即时扫描吗？",
-                        "a": "不是。这是一次与我们的团队进行的 20 分钟咨询；本页不提供即时扫描、仪表板或自动 PDF 报告。"
+                        "q": "扫描是否免费？",
+                        "a": "是。本扫描免费，无需注册或账户。您亦可选择在下方申请 20 分钟咨询。"
                       },
                       {
-                        "q": "留下联系资料有什么好处？",
-                        "a": "我们会与您进行 20 分钟咨询，讨论网站的 GEO 就绪情况及应先处理的修正。"
+                        "q": "扫描会检查什么？",
+                        "a": "本扫描会读取网站首页 HTML，以及 robots.txt、llms.txt 和 sitemap.xml 等公开文件，然后执行最多 20 项检查，涵盖技术可访问性、结构化内容及 GEO 内容讯号。如供应商未能使用，供应商支援的检查会标示为未评估。"
                       },
                       {
-                        "q": "进行咨询是否需要账户或注册？",
-                        "a": "不需要。申请咨询无需账户。"
+                        "q": "扫描会登录或执行页面 JavaScript 吗？",
+                        "a": "不会。它只会从互联网读取公开页面及文件，不会登录、提交表格、执行页面 JavaScript 或访问私密页面；因此只在 JavaScript 执行后才出现的内容可能无法被读取。"
                       },
                       {
-                        "q": "合作伙伴可否为客户申请咨询？",
-                        "a": "可以。合作伙伴可为其客户申请 GEO 就绪度咨询。"
+                        "q": "扫描是否保证 AI 引用或排名？",
+                        "a": "不会。本扫描是公开讯号在特定时间点的诊断，并不量度实际 AI 提及、排名或消费者曝光，亦不保证被引用或任何业务成果。"
                       },
                       {
-                        "q": "咨询是否涵盖整个网站？",
-                        "a": "不会。20 分钟咨询只会初步讨论 robots.txt、llms.txt 及网站地图等公开信号，不会逐页审阅整个网站。"
+                        "q": "我的结果会储存在哪里？",
+                        "a": "结果只会于本次浏览显示于本页，不会储存至账户或资料库。离开前请使用「列印／储存为 PDF」或复制页面内容；本服务不设已储存记录或分享连结。"
                       },
                       {
-                        "q": "这是否保证 AI 引用或排名？",
-                        "a": "不是。咨询有助您的团队了解就绪程度，但不保证被引用、排名或任何业务成果。"
+                        "q": "为何部分检查标示为未评估？",
+                        "a": "当检查所需的输入或选配供应商无法使用（例如网站地图无法读取或 AI 评估暂时不可用），该项会标示为未评估。未评估的检查不会计入未通过数目。如网站拒绝页面访问，则不会显示分数或评级。"
                       },
                       {
-                        "q": "由谁应用修正？",
-                        "a": "由您的网站团队审阅及应用。如需协助，欢迎预约 20 分钟咨询。"
+                        "q": "我需要预约咨询吗？",
+                        "a": "不需要。扫描可自助使用。如希望讨论结果，您可提交下方独立的咨询表格申请 20 分钟通话；双方以邮件确认时间后，才算是已安排会面。"
                       }
                     ]
                   }

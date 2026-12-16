@@ -31,6 +31,8 @@ import {
   type ChunkabilityResult,
   type CitationDensityResult,
   type GeoContext,
+  type GeoScanCheckSummary,
+  type GeoScanResult,
   type IndustryCode,
   type RegionCode,
   type ScanResultMap,
@@ -39,10 +41,7 @@ import { GEO_SCAN_USER_AGENT } from "./user-agent";
 import {
   bucketPoints,
   rankFixes,
-  type Bucket,
-  type BucketPoints,
   type CheckAssessment,
-  type FixItem,
 } from "./view-model";
 
 const PAGE_TIMEOUT_MS = 15_000;
@@ -91,31 +90,6 @@ export interface NormalizedGeoScanInput {
 export interface GeoScanDeps {
   fetcher?: PublicUrlFetch;
   fetchSitemapUrls?: typeof fetchSitemapPageUrls;
-}
-
-export interface GeoScanCheckSummary {
-  status: CheckResult["status"];
-  message: string;
-  details?: string;
-  diagnostic?: CheckResult["diagnostic"];
-  collectorAccess?: CheckResult["collectorAccess"];
-  geoDetails?: unknown;
-}
-
-export interface GeoScanResult {
-  requestedUrl: string;
-  url: string;
-  domain: string;
-  industry: IndustryCode;
-  region: RegionCode;
-  score: number | null;
-  grade: string | null;
-  accessDenied: boolean;
-  assessed: number;
-  total: number;
-  buckets: Record<Bucket, BucketPoints>;
-  checks: Record<CheckKey, GeoScanCheckSummary>;
-  fixes: FixItem[];
 }
 
 export function normalizeGeoScanInput(input: GeoScanInput): NormalizedGeoScanInput {
