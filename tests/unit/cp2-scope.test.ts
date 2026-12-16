@@ -34,9 +34,10 @@ describe("scan overflow stays outside the hero", () => {
       const ctas = main.match(/<div class="hero-ctas">[\s\S]*?<\/div>/)?.[0] ?? "";
       expect(ctas).toContain("<a ");
       expect(ctas).toContain('class="btn btn-primary btn-lg"');
+      expect(ctas).toContain('href="#geo-scan"');
+      expect(ctas).toContain('class="btn btn-secondary"');
       expect(ctas).toContain('href="#results-call"');
       expect(ctas).not.toContain("disabled");
-      expect(ctas).not.toContain("btn-secondary");
       // deck-v2 R2.4 n=40–42 SCAN-06 removes the pending-note paragraphs.
       expect(main).not.toContain('class="tbc"');
     }

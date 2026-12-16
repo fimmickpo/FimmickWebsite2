@@ -78,7 +78,7 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
   if (caseStudy) return <div><CaseDetail content={caseStudy} locale={locale} slug={id.slice("cases/".length)} /></div>;
   if (rendersV52Media(id, from)) throw new Error(`v5.2 page ${id} renders media: pass <V52MediaBody> from its route`);
   const form = formPageDetail(id, from);
-  if (form) return <div><ContentTree content={form} locale={locale} slots={{ "scan-form": <ScanLeadForm locale={locale} />, "booking-form": <BookingForm locale={locale} /> }} /></div>;
+  if (form) return <div><ContentTree content={form} locale={locale} slots={{ "scan-form": <ScanLeadForm locale={locale} />, "booking-form": <BookingForm locale={locale} />, "geo-scan": <div data-geo-scan-placeholder="true" /> }} /></div>;
   const legal = legalDetail(id, from);
   if (legal && SECTION_INDEX_PAGES.has(id)) {
     const { tree: indexed, entries } = withSectionIndex(legal);

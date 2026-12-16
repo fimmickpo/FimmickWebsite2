@@ -9,7 +9,12 @@ Run after `verify-production.mjs` passes on `https://www.fimmick.com`. Use a des
 - [ ] Products menu: twelve products in the published order (GEO / AI SEO first, AI SME Solution last); WhatsApp AIGC is not in the menu.
 - [ ] Phone (390 px): the menu button opens the menu, Escape or the close button closes it, and nothing scrolls sideways.
 - [ ] "Book a 20-minute consultation" opens the on-site request form at `/<locale>/contact#book`; the success message says a meeting is confirmed only after the team agrees a time; no Calendly anywhere.
-- [ ] `/scan` is the GEO readiness consultation page: no URL scan widget, disabled button, one-page result, Save PDF note or GEO account link; its hero CTA jumps to `#results-call` and the form posts to `/api/scan`.
+- [ ] `/scan`: the "Run the free GEO scan" hero CTA jumps to `#geo-scan` and the secondary CTA jumps to `#results-call`; the URL field and the optional Industry/Region selects render; no control is disabled on load.
+- [ ] Run one known public URL on `/scan` (in EN, 繁 and 简): a score, grade, bucket summary, prioritised fixes and expandable check details appear; the result states how many of the 20 checks were assessed; no login, account, saved-history, share-link or automatic-report promise appears.
+- [ ] With `OPENROUTER_API_KEY` configured, the provider-backed checks (c18 factual density, c19 topical authority) are assessed unless the provider is unavailable; if the key is absent or the provider fails, those checks show as not assessed and are excluded from failure counts rather than counted as site failures.
+- [ ] Scan errors: an invalid or private URL, an unreachable host and a sixth rapid scan each show their localized message (including the rate-limit message) and never a score, grade or fake result.
+- [ ] From a result: "Print / Save as PDF" opens the print dialog and prints only the result (no header, nav, forms or buttons); "Scan another URL" clears the result and returns to a clean form; the optional consultation form below still posts to `/api/scan` and shows `#lead-sent` or the email fallback.
+- [ ] Refreshing `/scan` does not display a saved scan and no share link/account promise is made; `/en`, `/zh-hant` and `/zh-hans` home pages still link to `/scan` with the consultation label during the MVP.
 - [ ] Hero at 1440, 1280, 1024, 768 and 390 px: copy aligns with the page/logo grid, no text overlaps the orb or scroll cue, and no copy is clipped.
 - [ ] At 1024 px the full header CTA is visible and not cut off in English; at 390 px the menu button and drawer replace it.
 - [ ] Homepage product cards put copy above any loop; Play/Pause sits below the video frame and does not cover the subtitle band.

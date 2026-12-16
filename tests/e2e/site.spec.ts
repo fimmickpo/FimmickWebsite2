@@ -140,8 +140,7 @@ for (const locale of ["en", "zh-hant", "zh-hans"]) {
   });
 }
 
-// The consultation CTA and the tilted 404 record must fit on narrow phones. The old scan widget
-// (disabled URL button) is gone: /scan is a consultation request page with no disabled primary controls.
+// The scanner and consultation actions, plus the tilted 404 record, must fit on narrow phones.
 for (const width of [320, 360, 390]) {
   test(`scan and 404 pages do not overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -149,12 +148,18 @@ for (const width of [320, 360, 390]) {
       await noOverflow(page, path);
     }
     await page.goto("/en/scan");
-    await expect(page.locator(".scan-widget, #scan-url")).toHaveCount(0);
+    await expect(page.locator("#geo-scan-form")).toBeVisible();
+    await expect(page.locator("#geo-scan-url")).toHaveAttribute("type", "url");
     await expect(page.locator("main [disabled], main [aria-disabled='true']")).toHaveCount(0);
-    const button = page.locator(".sec .hero-ctas a[href='#results-call']").first();
-    await expect(button).toBeVisible();
-    const box = await button.boundingBox();
-    expect(box && box.x >= 0 && box.x + box.width <= width + 1, "consultation CTA stays inside the viewport").toBe(true);
+    for (const selector of [
+      ".sec .hero-ctas a[href='#geo-scan']",
+      ".sec .hero-ctas a[href='#results-call']",
+    ]) {
+      const button = page.locator(selector).first();
+      await expect(button).toBeVisible();
+      const box = await button.boundingBox();
+      expect(box && box.x >= 0 && box.x + box.width <= width + 1, `${selector} stays inside the viewport`).toBe(true);
+    }
     await expect(page.locator("#scan-lead[action='/api/scan']")).toBeVisible();
   });
 }

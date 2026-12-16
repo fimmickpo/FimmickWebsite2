@@ -1,6 +1,6 @@
 # Launch runbook: v5.2 site on www.fimmick.com
 
-**Status (16 Dec 2026): Option A launch scope staged; not released.** This kit changes no DNS, domain, Vercel project or environment setting. Go-live needs Willy's own approval; an agent or a PM relaying a message is not approval.
+**Status (17 Dec 2026): Option A layout fixes + Phase 2A free GEO scan scope staged; not released.** This kit changes no DNS, domain, Vercel project or environment setting. Go-live needs Willy's own approval; an agent or a PM relaying a message is not approval.
 
 This file is the short, current procedure. The full history, the environment variable table and the Content Security Policy notes stay in [`docs/redesign/release-runbook.md`](../redesign/release-runbook.md); read its "Production environment" table before step 3.
 
@@ -14,8 +14,15 @@ This file is the short, current procedure. The full history, the environment var
 | B4 | GTM container ID confirmed by the owner | owner | `--gtm=<id>` on `verify-production.mjs` |
 | B5 | Lead webhook and auto-reply settings decided (or left unset on purpose: the forms then answer with the email address) | owner | see the release runbook's environment table |
 | B6 | Open content decisions the phase 2 audit left to the owner (`docs/audit-2026-12/phase-2.md`, "Left for the owner"; updated in phase-3.md and phase-4.md, "Still for the owner") | owner | read and decide; the live launch checklist names the remaining sign-offs |
-| B7 | Option A launch scope: `/scan` is a GEO readiness consultation request page (no instant-scan widget, one-page result, Save PDF note or GEO account link); all public `/scan` CTAs say request/book a GEO consultation | product + engineering | Run `node scripts/v52/option-a-scan.mjs --check` and the full Option A checklist in [`LAUNCH-CHECKLIST.md`](LAUNCH-CHECKLIST.md) |
+| B7 | Phase 2A scan scope: `/scan` offers the free, stateless GEO readiness scan (`POST /api/geo-scan`, up to 20 checks, inline score/grade/fixes/check details, browser Print / Save as PDF) with the optional consultation form posting to `/api/scan` below it; no accounts, saved history, share links or citation guarantees; public `/scan` CTAs keep the consultation label during the MVP | product + engineering | `node scripts/v52/geo-scan-check.mjs`, `node scripts/v52/geo-scan-content.mjs --check`, `node scripts/v52/assert-scan-bundle.mjs` (after the production build), and the full checklist in [`LAUNCH-CHECKLIST.md`](LAUNCH-CHECKLIST.md) |
 | B8 | Production launch sign-off and rollback target recorded | Willy | Complete [`LAUNCH-CHECKLIST.md`](LAUNCH-CHECKLIST.md) with owners, then record the rollback deployment |
+
+**Scan environment (Phase 2A):** set in the production scope (see the release runbook table for the full list):
+
+- `OPENROUTER_API_KEY` — server-only, confirmed for launch so all 20 checks run (c18 factual density + c19 topical authority). Without it, those two checks return unassessed and the 18 deterministic checks still run; provider outages never count as customer-site failures.
+- `WIKIPEDIA_USER_AGENT` — optional contact user agent for Wikipedia / Tranco authority lookups; defaults to `FimmickWebsite2/1.0 (https://www.fimmick.com)`.
+- `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` / `KV_REST_API_TOKEN`) — optional shared store so the scan limit (5 scans per IP per 10 minutes, scope `geo-scan`) and lead-form limit (5 per IP per 10 minutes) apply across instances; otherwise the per-instance fallback applies.
+- `/api/geo-scan` sets `maxDuration = 60` and `vercel.json` pins functions to `sin1` (Singapore); verify both on preview with `vercel inspect <preview-url> --scope fimmick`. No database, auth or Stripe variables are used: scan results are stateless.
 
 ## Launch procedure
 
@@ -61,11 +68,12 @@ It exits 1 on any failure. On a local production build (8 Dec 2026), it passed 1
 Roll back when any of these happens:
 
 - widespread 5xx errors, or 404s on key routes;
-- the consultation call to action or its email fallback is missing;
+- the scan form/result, the consultation call to action, or its email fallback is missing;
+- `/api/geo-scan` fails for ordinary public sites (for example misconfigured key/provider or runtime errors), or scans routinely exceed the 60-second budget;
 - a production page is `noindex`, or canonicals point to the wrong host;
 - a serious mobile rendering regression;
 - analytics fires twice.
 
 1. Promote the deployment recorded in step 1. On Vercel this is instant, and domains and redirects revert with it. If the domain was moved between projects, move it back.
-2. The site stores no data, so nothing is lost.
+2. The site stores no scan results or account data, so nothing is lost. (Consultation requests are delivered through `LEAD_WEBHOOK_URL`; nothing is held in this app.)
 3. Record the reason, then fix it on a branch through a pull request. Never push to `main`.

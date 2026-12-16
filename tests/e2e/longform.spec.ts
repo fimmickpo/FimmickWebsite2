@@ -145,15 +145,14 @@ test("zh-Hans case pages print no Markdown asterisks and no empty headings", asy
   }
 });
 
-// Option A launch scope: /scan is a GEO readiness consultation request page. No instant-scan
-// promise, disabled URL widget, one-page result, Save PDF note or GEO account link may return.
-test("scan is consultation-only in every locale", async ({ page }) => {
+test("scan offers the free scanner and keeps the consultation form in every locale", async ({ page }) => {
   for (const locale of ["en", "zh-hant", "zh-hans"]) {
     await page.goto(`/${locale}/scan`);
-    const main = page.locator("main");
-    await expect(main).not.toContainText(/Save PDF|one-page result|一頁結果|一页结果|GEO account|GEO 帳戶|GEO 账户/);
-    await expect(page.locator(".scan-widget, #scan-url, main [disabled], main [aria-disabled='true']")).toHaveCount(0);
+    await expect(page.locator("#geo-scan-form")).toBeVisible();
+    await expect(page.locator("#geo-scan-url")).toHaveAttribute("type", "url");
+    await expect(page.locator(".sec .hero-ctas a[href='#geo-scan']")).toBeVisible();
     await expect(page.locator(".sec .hero-ctas a[href='#results-call']")).toBeVisible();
+    await expect(page.locator("main [disabled], main [aria-disabled='true']")).toHaveCount(0);
     await expect(page.locator("#scan-lead[action='/api/scan']")).toBeVisible();
   }
 });
