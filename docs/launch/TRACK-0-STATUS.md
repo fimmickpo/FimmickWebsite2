@@ -60,7 +60,7 @@ Complete section 1 of [`LAUNCH-CHECKLIST.md`](LAUNCH-CHECKLIST.md) with names/da
 
 ### T0.3 Production configuration (ops / release owner)
 
-- Set in the production scope only: `SITE_ENV=production`, owner-confirmed `NEXT_PUBLIC_GTM_ID`, `LEAD_WEBHOOK_URL` (+ `LEAD_WEBHOOK_TOKEN` if required), server-only `OPENROUTER_API_KEY` (confirmed for launch so all 20 checks run; without it c18/c19 are unassessed); optional `WIKIPEDIA_USER_AGENT`, `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` (shared scan and lead rate limits), `RESEND_API_KEY`/`LEAD_REPLY_FROM`.
+- Set in the production scope only: `SITE_ENV=production` (set), owner-confirmed `NEXT_PUBLIC_GTM_ID`, `LEAD_WEBHOOK_URL` (+ `LEAD_WEBHOOK_TOKEN` if required), server-only `OPENROUTER_API_KEY` (now set in production — 17 Dec 2026); optional `WIKIPEDIA_USER_AGENT`, `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` (shared scan and lead rate limits), `RESEND_API_KEY`/`LEAD_REPLY_FROM`.
 - Vercel function region: `vercel.json` pins functions to `sin1` (committed in `1d496cf`); production deployment metadata confirms `/api/geo-scan` runs in `sin1` with `timeout: 60`, and no server-only env names appear in client bundles. The scan is stateless: no database, auth or Stripe variables.
 - Keep the local smoke proof in mind: with `LEAD_WEBHOOK_URL` unset, both APIs return 503 `unconfigured` and forms redirect to error anchors — never success. Production must have the webhook set for real leads.
 - Confirm consent behavior for EU/EEA/UK/mainland-China visitors and privacy-reviewed GTM tags.
@@ -81,7 +81,7 @@ Complete section 1 of [`LAUNCH-CHECKLIST.md`](LAUNCH-CHECKLIST.md) with names/da
 
 - `vercel inspect <production> --scope fimmick -F json`: the `api/geo-scan` lambda is deployed to `["sin1"]` with `runtime: nodejs26.x`, `timeout: 60`, `memorySize: 2048`; all functions and middleware are in `sin1`. The build's `.next/server/functions-config-manifest.json` also shows `/api/geo-scan` with `maxDuration: 60`.
 - Why production directly: the Vercel plan has no **Protection Bypass for Automation**, and the CLI/connector accounts lack permission to create one (403). The owner approved deploying the CI-green branch to production instead of bypassing the protected preview. No public/shareable preview link was created.
-- Vercel env (verified with `vercel env ls`): production has only `SITE_ENV=production`; preview has none. `OPENROUTER_API_KEY`, `LEAD_WEBHOOK_URL`, `NEXT_PUBLIC_GTM_ID`, `WIKIPEDIA_USER_AGENT` and Upstash are **not configured**. With no provider key, c18/c19 are unassessed (18/20 assessed).
+- Vercel env (verified via the Vercel API, 17 Dec 2026): production now has `SITE_ENV=production` and `OPENROUTER_API_KEY` (sensitive, production target); preview has none. `LEAD_WEBHOOK_URL`, `NEXT_PUBLIC_GTM_ID`, `WIKIPEDIA_USER_AGENT` and Upstash are **not configured**. The earlier 18/20 validation was before the key was set; the redeploy and 20-check validation are recorded below.
 
 ### Production validation (`https://fimmick-website2-orcin.vercel.app`)
 
@@ -144,7 +144,7 @@ Evidence: `C:\Users\laich\Documents\FimmickWebsite2\work\audit-t2a6\local-real-s
 
 ### Remaining owner / ops / legal items
 
-1. Set `OPENROUTER_API_KEY` in Vercel Production (and Preview if wanted) so c18/c19 are assessed (full 20 checks); confirm with a real scan. Set `LEAD_WEBHOOK_URL` (+ token if required) so the consultation form delivers leads instead of the 503/email fallback. Optional: `NEXT_PUBLIC_GTM_ID`, `UPSTASH_REDIS_REST_URL`/`TOKEN` for a shared 5-per-10-minute limit, `WIKIPEDIA_USER_AGENT`.
+1. **Done:** `OPENROUTER_API_KEY` is set in Vercel Production (17 Dec 2026); the redeploy and 20-check validation results are appended below. **Still open:** set `LEAD_WEBHOOK_URL` (+ token if required) so the consultation form delivers leads instead of the 503/email fallback. Optional: `NEXT_PUBLIC_GTM_ID`, `UPSTASH_REDIS_REST_URL`/`TOKEN` for a shared 5-per-10-minute limit, `WIKIPEDIA_USER_AGENT`.
 2. Final copy + legal sign-off for scan copy, check explanations and the provider disclosure (section 1 of [`LAUNCH-CHECKLIST.md`](LAUNCH-CHECKLIST.md)).
 3. `www.fimmick.com` cutover: this Vercel project's production aliases are updated (`fimmick-website2-orcin.vercel.app` etc.), but `www.fimmick.com` is not attached and remains unchanged. Use the full launch checklist, production env and `verify-production.mjs` before attaching the domain, then re-run the smoke checklist.
 
