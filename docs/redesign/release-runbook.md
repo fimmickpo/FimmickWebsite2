@@ -1,6 +1,6 @@
 # Release runbook: v5.2 site go-live
 
-**Status (11 Nov 2026): code ready for review; not released.** No DNS, domain, Vercel project or environment setting has been changed by this work. Go-live needs Willy's own approval (an agent or PM relay is not approval). The decisions that remain are in "Decisions before go-live" below; none of them is a code change that is waiting on engineering. The wider plan for further development is [`docs/v52/DEVELOPMENT-PLAN.md`](../v52/DEVELOPMENT-PLAN.md).
+**Status (11 Nov 2026; site scope updated 17 Dec 2026): code ready for review; not released.** No DNS, domain, Vercel project or environment setting has been changed by this work. Go-live needs Willy's own approval (an agent or PM relay is not approval). The decisions that remain are in "Decisions before go-live" below; none of them is a code change that is waiting on engineering. The wider plan for further development is [`docs/v52/DEVELOPMENT-PLAN.md`](../v52/DEVELOPMENT-PLAN.md).
 
 Replaces the 8 Oct 2026 runbook, which described the pre-v5.2 site (Calendly booking, enquiry form, "Discuss" availability).
 
@@ -64,13 +64,13 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 | G1 | **Go-live itself:** move `www.fimmick.com` (and `fimmick.com`) from the old site's project to `fimmick-website2`, or connect the old project to this repo | www serves the old site; this site is preview-only |
 | G2 | **Indexing:** set `SITE_ENV=production` (and the GTM ID) for the production scope only, at go-live | every build is `noindex`; no analytics |
 | G3 | **Product images:** 47 page views show an "image TBD" placeholder box (scenario cards on `/solutions` and `/solutions/{property,management}`, service cards on `/services`, all three locales) | interim (24 Nov 2026): labelled illustrative photographs ("Illustrative photograph / 示意相片"); approved images still to come |
-| G4 | **Held copy:** D8 PDPO wording on AI CRM, D6 metadata translations, F01 services-vs-subscription (neutral sentence used), platform console scope, AI Website "Live" qualifier, AI Ops new-client availability, C15 partner delivery wording, Concept product scope | each shows its 待確認 chip or the neutral approved wording. Option A (16 Dec 2026): `/scan` is now a consultation-request page; instant-scan promises, the disabled URL widget, Save PDF note and GEO account link are removed |
+| G4 | **Held copy:** D8 PDPO wording on AI CRM, D6 metadata translations, F01 services-vs-subscription (neutral sentence used), platform console scope, AI Website "Live" qualifier, AI Ops new-client availability, C15 partner delivery wording, Concept product scope | each shows its 待確認 chip or the neutral approved wording. Phase 2A (17 Dec 2026, supersedes Option A's consultation-only `/scan`): `/scan` offers the free, stateless GEO readiness scan (`POST /api/geo-scan`, up to 20 checks, inline result, browser print-to-PDF) with the consultation request form posting to `/api/scan` below; still no accounts, saved history, share links or automatic report emails |
 | G5 | **Legal:** official Traditional Chinese Cookies body; Privacy / Data Deletion EN↔ZH consistency | zh-Hant Cookies shows the official English body with a 待確認 note; bodies unchanged |
 | G6 | **zh-Hans review:** Solutions and Services menu labels, several page bodies (`/solutions/management`, `/seminars`, `/data-deletion`, service detail pages, legal) and Traditional document titles have no approved Simplified source | English or Traditional text, marked; listed in `docs/next-stage-t839s3994/COPY-GAPS.md` |
 | G7 | **Routes:** `/events` → `/seminars`, and `/platform`, `/platform/pricing` | kept: English events archive and the platform pages stay reachable, outside the five-item nav |
 | G8 | **Footer and contact:** group entity links; whether to keep the public phone number (+852 3622 5388) | group names without links; phone shown as before |
 | G9 | ~~**Workshops**~~ **Decided 11 Nov 2026 (Willy): keep the Seminars page** as the destination for workshops and training | `/workshop`, `/ai-workshop` and `/services/ai-training` redirect to Seminars; the Resources workshop card links there; buttons say "Join a seminar" |
-| G10 | **Hero secondary CTA:** `/scan` consultation journey | `/scan` (Option A: links to the consultation request page, not an instant scan) |
+| G10 | **Hero secondary CTA:** `/scan` readiness journey | `/scan` (Phase 2A: free stateless GEO scan with the consultation form below; home CTAs keep the consultation label until the owner decides to switch to "Run the free GEO scan") |
 
 ## Environment variables
 
@@ -80,12 +80,16 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 | `NEXT_PUBLIC_GTM_ID` | unset | the GTM container the owner confirms (the 8 Oct runbook recorded `GTM-55RBW4F` from the old site) |
 | `LEAD_WEBHOOK_URL` | unset → `/api/scan` and `/api/contact` answer 503 and their forms show the "email business@fimmick.com" message; nothing is sent | the CRM or automation endpoint that receives scan-call requests (`type: scan_call_request`) and contact booking requests (`type: call_request`) as JSON; set it for every scope where the forms should work |
 | `LEAD_WEBHOOK_TOKEN` | unset → no `Authorization` header | optional; sent as `Authorization: Bearer <token>` to `LEAD_WEBHOOK_URL` |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL`, `KV_REST_API_TOKEN` from Vercel's Upstash integration) | unset → the lead forms' limit (5 requests per client per 10 minutes) is counted per server instance | optional (R13); an Upstash Redis database's REST URL and token: the count is then shared by every instance (`lib/rate-limit.ts`). If Redis is slow or down, the per-instance limit applies; keys hold a hash of the client address, not the address |
+| `OPENROUTER_API_KEY` | unset → the two provider-backed scan checks (c18 factual density, c19 topical authority) return unassessed and the 18 deterministic checks still run | server-only; confirmed for launch so all 20 checks run (`lib/v52/geo-scan/ai.ts`). If the key is missing or OpenRouter fails, c18/c19 are unassessed rather than counted as site failures. Never expose in client bundles |
+| `WIKIPEDIA_USER_AGENT` | unset → `FimmickWebsite2/1.0 (https://www.fimmick.com)` | optional contact user-agent string sent to Wikipedia and Tranco for authority lookups |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL`, `KV_REST_API_TOKEN` from Vercel's Upstash integration) | unset → the scan limit (5 scans per client per 10 minutes, scope `geo-scan`) and the lead forms' limit (5 requests per client per 10 minutes, scope `lead`) are counted per server instance | optional (R13); an Upstash Redis database's REST URL and token: the count is then shared by every instance (`lib/rate-limit.ts`). If Redis is slow or down, the per-instance limit applies; keys hold a hash of the client address, not the address |
 | `RESEND_API_KEY`, `LEAD_REPLY_FROM` (optional `LEAD_REPLY_TO`) | unset → no acknowledgement email | optional; a Resend API key and a sender on a domain verified in Resend (e.g. `FIMMICK <hello@mail.fimmick.com>`). After a request reaches `LEAD_WEBHOOK_URL`, the sender gets one fixed reply in the page language (`lib/auto-reply.ts`, copy pending sign-off) with reply-to `business@fimmick.com` (or `LEAD_REPLY_TO`). The reply contains nothing typed into the form. A failed send is logged and does not change the form's answer |
 | `NEXT_PUBLIC_CANONICAL_ORIGIN` | default `https://www.fimmick.com` | same |
 | `ENQUIRY_FORWARD_URL` | not used | not used: the old `/api/enquiries` endpoint was removed (plan E3). Both current forms (`/api/contact` and `/api/scan`) deliver through `LEAD_WEBHOOK_URL`, with the email address as the visible fallback |
 
 **Content Security Policy (21 Nov 2026).** `next.config.ts` enforces `frame-ancestors`, `base-uri`, `object-src` and `form-action`, and sends the full policy as `Content-Security-Policy-Report-Only`. After a production week with the live GTM container, read the `csp-report` lines in the server logs (from `/api/csp-report`); when there are none, move the full policy into the enforced header. HSTS is one year for www only; `includeSubDomains` and `preload` need every fimmick.com subdomain on HTTPS first.
+
+**Phase 2A scan (17 Dec 2026).** `POST /api/geo-scan` is the free, stateless scanner (`maxDuration = 60`); `POST /api/scan` stays the consultation lead form. No database, auth or Stripe variables are used and scan results are not stored. The scan limit is 5 per client per 10 minutes (`scope: "geo-scan"`), shared through Upstash when configured. Verify the Vercel plan's 60-second duration and the Asia function region (preferred `sin1`) on preview, and confirm the key never appears in client bundles or responses.
 
 **Indexability is decided when the site is built, not when it is served.** A preview build ships `noindex` and `Disallow: /`. Never promote a preview deployment to production; production is always a fresh build with `SITE_ENV=production` set for that scope.
 
@@ -101,15 +105,15 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
    - `/` → `/en` (307); `/en`, `/zh-hant`, `/zh-hans` return 200 with the hero film.
    - Products menu shows twelve products in six groups, each with its status tag; WhatsApp AIGC is not in the menu.
    - Old slugs redirect in one hop: `/en/products/aiso` → `/en/products/geo`, `/en/products/website-cms` → `/en/products/ai-website`, `/en/products/customer-ops` → `/en/products/crm-ops`, `/en/case-studies` → `/en/cases`, `/en/workshop` → `/en/seminars`, `/zh-hk/contact` → `/zh-hant/contact`.
-   - "Book a 20-minute consultation" opens the on-site form at `/<locale>/contact#book` in all three locales; the form reports a request, not a booked meeting; no Calendly anywhere. `/scan` is a consultation request page with no instant-scan or account promise.
+   - "Book a 20-minute consultation" opens the on-site form at `/<locale>/contact#book` in all three locales; the form reports a request, not a booked meeting; no Calendly anywhere. `/scan` runs the free, stateless GEO readiness scan (score/grade/prioritised fixes/expandable checks, browser Print / Save as PDF; no account, saved history, share link or citation guarantee) and keeps the consultation request form posting to `/api/scan` below it.
    - `robots.txt` allows crawling and lists the sitemap; `sitemap.xml` loads; no `X-Robots-Tag` on HTML; `llms.txt` loads.
    - GTM fires exactly once per page view.
 7. Within 24 hours: submit `sitemap.xml` in Search Console; watch 404s and redirect errors.
 
 ## Rollback
 
-Triggers: widespread 5xx or 404 on key routes; the consultation CTA or its email fallback missing; a production `noindex` or wrong canonicals; a serious mobile rendering regression; analytics firing twice.
+Triggers: widespread 5xx or 404 on key routes; the scan form/result, consultation CTA or email fallback missing; `/api/geo-scan` failing for ordinary public sites or scans routinely exceeding 60 seconds; a production `noindex` or wrong canonicals; a serious mobile rendering regression; analytics firing twice.
 
 1. Promote the recorded previous deployment in the hosting project (instant on Vercel; domains and redirects revert with it). If the domain was moved between projects, move it back.
-2. Nothing is stored by this application, so no data is lost.
+2. Nothing is stored by this application (scan results are stateless; lead requests go to `LEAD_WEBHOOK_URL`), so no data is lost.
 3. Record the reason, then fix it on a branch through a pull request.
