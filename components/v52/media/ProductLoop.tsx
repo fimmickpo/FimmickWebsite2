@@ -70,6 +70,9 @@ export function ProductLoop({ id, locale, priority = false, sizes }: { id: Produ
           {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
           decoding="async"
         />
+      </div>
+      <div className="vl-loop__foot">
+        <figcaption className="vl-loop__caption">{s.caption}</figcaption>
         <button
           type="button"
           className="vl-loop__btn"
@@ -82,7 +85,6 @@ export function ProductLoop({ id, locale, priority = false, sizes }: { id: Produ
           {s.play}
         </button>
       </div>
-      <figcaption className="vl-loop__caption">{s.caption}</figcaption>
     </figure>
   );
 }

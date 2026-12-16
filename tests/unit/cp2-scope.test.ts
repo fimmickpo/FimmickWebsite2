@@ -28,13 +28,15 @@ describe("scan overflow stays outside the hero", () => {
     ]);
   });
 
-  it("does not match the hero button or a pending-note", () => {
+  it("does not match the active hero CTA or a pending-note", () => {
     for (const locale of ["en", "zh-hant"] as const) {
       const main = publishedMain(locale, "scan");
-      const hero = main.match(/<button\b[^>]*id="hero-cta"[^>]*>/)?.[0] ?? "";
-      expect(hero).toContain('class="btn btn-primary btn-lg"');
-      expect(hero.startsWith("<button")).toBe(true);
-      expect(hero).not.toContain("btn-secondary");
+      const ctas = main.match(/<div class="hero-ctas">[\s\S]*?<\/div>/)?.[0] ?? "";
+      expect(ctas).toContain("<a ");
+      expect(ctas).toContain('class="btn btn-primary btn-lg"');
+      expect(ctas).toContain('href="#results-call"');
+      expect(ctas).not.toContain("disabled");
+      expect(ctas).not.toContain("btn-secondary");
       // deck-v2 R2.4 n=40–42 SCAN-06 removes the pending-note paragraphs.
       expect(main).not.toContain('class="tbc"');
     }

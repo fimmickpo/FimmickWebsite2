@@ -81,6 +81,7 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
         const nav = document.querySelector(".nav-desktop")!;
         const triggers = [...document.querySelectorAll<HTMLElement>(".nav-desktop .nav-link")].filter((b) => b.getClientRects().length > 0);
         const cta = document.querySelector(".header-cta")!.getBoundingClientRect();
+        const header = document.querySelector(".header-inner")!.getBoundingClientRect();
         const last = triggers[triggers.length - 1].getBoundingClientRect();
         return {
           nav: getComputedStyle(nav).display,
@@ -89,6 +90,10 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
           rows: new Set(triggers.map((b) => Math.round(b.getBoundingClientRect().top))).size,
           gapToCta: cta.left - last.right,
           ctaVisible: cta.width > 0,
+          ctaLeft: cta.left,
+          ctaRight: cta.right,
+          headerLeft: header.left,
+          headerRight: header.right,
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         };
       });
@@ -98,6 +103,10 @@ test.describe("1.2 navigation from 1024 px; drawer as a sheet", () => {
       expect(layout.rows, `${width} ${locale}`).toBe(1);
       expect(layout.gapToCta, `${width} ${locale}`).toBeGreaterThanOrEqual(8);
       expect(layout.ctaVisible).toBe(true);
+      expect(layout.ctaLeft, `${width} ${locale}: CTA inside left edge`).toBeGreaterThanOrEqual(0);
+      expect(layout.ctaRight, `${width} ${locale}: CTA inside right edge`).toBeLessThanOrEqual(width + 1);
+      expect(layout.headerLeft, `${width} ${locale}: header inside left edge`).toBeGreaterThanOrEqual(-1);
+      expect(layout.headerRight, `${width} ${locale}: header inside right edge`).toBeLessThanOrEqual(width + 1);
       expect(layout.overflow).toBeLessThanOrEqual(0);
     }
   });

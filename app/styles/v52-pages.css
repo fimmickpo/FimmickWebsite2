@@ -237,7 +237,6 @@
 :is(.v52-page, .v52-chrome) .faq-item{border:1px solid var(--c-line);border-radius:var(--r-md);padding:12px 16px;background:#fff}
 :is(.v52-page, .v52-chrome) .faq-item summary{font-weight:700;cursor:pointer}
 :is(.v52-page, .v52-chrome) .faq-item p{margin-top:8px;font-weight:300}
-:is(.v52-page, .v52-chrome) .scan-widget .field{margin-bottom:var(--s-4)}
 
 /* New B3 expansions (t790u, t792u). */
 :is(.v52-page, .v52-chrome) .scenario-expansions-t789u{margin-top:48px}
@@ -262,8 +261,6 @@
 .v52-page{padding-top:var(--header-h,64px)}
 :is(.v52-page,.v52-chrome) .final .link-arrow{color:#fff}
 :is(.v52-page,.v52-chrome) .pcard{transition:border-color .15s}
-/* Scan widget: the long English button label wraps on narrow phones instead of widening the page. */
-:is(.v52-page, .v52-chrome) .scan-widget .btn{white-space:normal;max-width:100%;text-align:center}
 
 /* Steers 11–13: feature rows stay one column. The twelve-product index is a grid. */
 .v52-products{overflow-x:hidden}

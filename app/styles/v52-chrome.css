@@ -23,7 +23,7 @@
 :is(.v52-page, .v52-chrome) *{box-sizing:border-box}
 :is(.v52-page, .v52-chrome){scroll-padding-top:calc(var(--header-h) + 8px)}
 :is(.v52-page, .v52-chrome){margin:0;font-family:var(--font-en);color:var(--c-text);background:var(--c-white);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-:is(.v52-page, .v52-chrome) :lang(zh-Hant){font-family:var(--font-zh)}
+:is(.v52-page, .v52-chrome) :is(:lang(zh-Hant), :lang(zh-Hans)){font-family:var(--font-zh)}
 :is(.v52-page, .v52-chrome) h1, :is(.v52-page, .v52-chrome) h2, :is(.v52-page, .v52-chrome) h3{color:var(--c-title);margin:0;font-weight:700}
 :is(.v52-page, .v52-chrome) p{margin:0}
 :is(.v52-page, .v52-chrome) a{color:inherit}
@@ -34,7 +34,7 @@
 
 /* Buttons */
 :is(.v52-page, .v52-chrome) .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 24px;border-radius:var(--r-md);font:700 16px/24px var(--font-en);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
-:is(.v52-page, .v52-chrome) :lang(zh-Hant) .btn{font-family:var(--font-zh)}
+:is(.v52-page, .v52-chrome) :is(:lang(zh-Hant), :lang(zh-Hans)) .btn{font-family:var(--font-zh)}
 :is(.v52-page, .v52-chrome) .btn-primary{background:var(--c-magenta-700);color:#fff}
 :is(.v52-page, .v52-chrome) .btn-primary:hover{background:var(--c-magenta-800)}
 :is(.v52-page, .v52-chrome) .btn-primary:active{background:#8E0059}
@@ -143,10 +143,11 @@
   :is(.v52-page, .v52-chrome) .nav-desktop{margin-left:0}
 }
 @media (min-width:1024px) and (max-width:1199px){
-  :is(.v52-page, .v52-chrome) .header-inner{gap:10px}
-  :is(.v52-page, .v52-chrome) .nav-link{padding-inline:8px}
-  :is(.v52-page, .v52-chrome) .header-cta{padding-inline:12px;white-space:nowrap}
-  :is(.v52-page, .v52-chrome) .lang a{min-width:32px}
+  :is(.v52-page, .v52-chrome) .header-inner{gap:6px}
+  :is(.v52-page, .v52-chrome) .nav-desktop{gap:0}
+  :is(.v52-page, .v52-chrome) .nav-link{padding-inline:6px}
+  :is(.v52-page, .v52-chrome) .header-cta{padding-inline:10px;white-space:nowrap}
+  :is(.v52-page, .v52-chrome) .lang a{min-width:30px}
   /* Five link columns: the brand takes its own row so the contact email keeps its column. */
   :is(.v52-page, .v52-chrome) .footer-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
   :is(.v52-page, .v52-chrome) .footer-brand{grid-column:1/-1}

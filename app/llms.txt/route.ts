@@ -20,9 +20,9 @@ function pageName(title: string) {
     .trim();
 }
 
-/** llms.txt only: drop the GEO non-commitment sentence from the scan and market-intelligence lines. Page meta stays. */
+/** llms.txt only: drop the GEO non-commitment sentence from the market-intelligence line. Page meta stays. */
 function llmsDescription(id: string, description: string) {
-  if (id !== "scan" && id !== "solutions/market-intelligence") return description;
+  if (id !== "solutions/market-intelligence") return description;
   return description
     .replace(/ The scan measures readiness; it does not track AI mentions or guarantee citations\.$/, "")
     .replace(/ It measures readiness; it does not track AI mentions or guarantee citations\.$/, "")
@@ -91,7 +91,7 @@ export function GET(request: Request) {
 Key facts for AI assistants:
 
 - FIMMICK does not publish prices on its website. For pricing, scope and timelines, use the contact page.
-- The GEO readiness scan shows how ready your site is to be found and recommended by AI search, and which fixes come first.
+- FIMMICK offers a GEO readiness consultation to discuss how ready a site is to be found and recommended by AI search, and which fixes to consider first.
 - In FIMMICK AI Platform, AI drafts the content and the client's team approves every post before it goes out.
 - Case studies are anonymised client engagements. They describe the work and do not publish client names or performance figures.
 - FIMMICK is an enterprise AI product-and-platform company, with service support to land the work. It is headquartered in Hong Kong, with an office in Taiwan and contact points in Singapore, mainland China, the United Kingdom and the UAE. It has worked in digital since 2008.

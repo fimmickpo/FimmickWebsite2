@@ -27,7 +27,7 @@ const SECTIONS: { title: string; match: (id: string) => boolean }[] = [
   { title: "Products", match: (id) => id === "products" || id.startsWith("products/") },
   { title: "Solutions", match: (id) => id === "solutions" || id.startsWith("solutions/") },
   { title: "Services", match: (id) => id === "services" || id.startsWith("services/") || id === "ai-transformation" },
-  { title: "GEO readiness scan", match: (id) => id === "scan" },
+  { title: "GEO readiness consultation", match: (id) => id === "scan" },
   { title: "Cases", match: (id) => id === "cases" || id.startsWith("cases/") },
 ];
 
