@@ -140,7 +140,7 @@ for (const locale of ["en", "zh-hant", "zh-hans"]) {
   });
 }
 
-// The scan button label and the tilted 404 record used to widen the page on narrow phones.
+// The scanner and consultation actions, plus the tilted 404 record, must fit on narrow phones.
 for (const width of [320, 360, 390]) {
   test(`scan and 404 pages do not overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -148,10 +148,19 @@ for (const width of [320, 360, 390]) {
       await noOverflow(page, path);
     }
     await page.goto("/en/scan");
-    const button = page.locator(".scan-widget .btn").first();
-    await expect(button).toBeVisible();
-    const box = await button.boundingBox();
-    expect(box && box.x >= 0 && box.x + box.width <= width + 1, "scan button stays inside the viewport").toBe(true);
+    await expect(page.locator("#geo-scan-form")).toBeVisible();
+    await expect(page.locator("#geo-scan-url")).toHaveAttribute("type", "url");
+    await expect(page.locator("main [disabled], main [aria-disabled='true']")).toHaveCount(0);
+    for (const selector of [
+      ".sec .hero-ctas a[href='#geo-scan']",
+      ".sec .hero-ctas a[href='#results-call']",
+    ]) {
+      const button = page.locator(selector).first();
+      await expect(button).toBeVisible();
+      const box = await button.boundingBox();
+      expect(box && box.x >= 0 && box.x + box.width <= width + 1, `${selector} stays inside the viewport`).toBe(true);
+    }
+    await expect(page.locator("#scan-lead[action='/api/scan']")).toBeVisible();
   });
 }
 

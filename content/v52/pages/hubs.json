@@ -896,7 +896,7 @@
                     "cls": "btn btn-secondary btn-ondark btn-lg",
                     "href": "/en/scan",
                     "c": [
-                      "Start a GEO readiness scan"
+                      "Request a GEO consultation"
                     ]
                   }
                 ]
@@ -2072,7 +2072,7 @@
                     "cls": "btn btn-secondary btn-ondark btn-lg",
                     "href": "/zh-hant/scan",
                     "c": [
-                      "開始 GEO 就緒度體檢"
+                      "預約 GEO 就緒度諮詢"
                     ]
                   }
                 ]
@@ -3076,7 +3076,7 @@
                     "cls": "btn btn-secondary btn-ondark btn-lg",
                     "href": "/zh-hans/scan",
                     "c": [
-                      "开始 GEO 就绪度体检"
+                      "预约 GEO 就绪度咨询"
                     ]
                   }
                 ]
@@ -6281,7 +6281,7 @@
                     "cls": "btn btn-secondary btn-ondark btn-lg",
                     "href": "/en/scan",
                     "c": [
-                      "Start a GEO readiness scan"
+                      "Request a GEO consultation"
                     ]
                   }
                 ]
@@ -6844,7 +6844,7 @@
                     "cls": "btn btn-secondary btn-ondark btn-lg",
                     "href": "/zh-hant/scan",
                     "c": [
-                      "開始 GEO 就緒度體檢"
+                      "預約 GEO 就緒度諮詢"
                     ]
                   }
                 ]
@@ -7407,7 +7407,7 @@
                     "cls": "btn btn-secondary btn-ondark btn-lg",
                     "href": "/zh-hans/scan",
                     "c": [
-                      "开始 GEO 就绪度体检"
+                      "预约 GEO 就绪度咨询"
                     ]
                   }
                 ]
@@ -10588,7 +10588,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "For product enquiries, book a 20-minute call, or start with a GEO readiness scan. For anything else, email us at business@fimmick.com."
+                      "For product enquiries, book a 20-minute call, or request a GEO consultation. For anything else, email us at business@fimmick.com."
                     ]
                   },
                   {
@@ -10608,7 +10608,7 @@
                         "cls": "btn btn-secondary btn-ondark btn-lg",
                         "href": "/en/scan",
                         "c": [
-                          "Start a GEO readiness scan"
+                          "Request a GEO consultation"
                         ]
                       }
                     ]
@@ -10809,7 +10809,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "如有產品查詢，可預約 20 分鐘諮詢，或以 GEO 就緒度體檢開始。其他事宜，請電郵至 business@fimmick.com。"
+                      "如有產品查詢，可預約 20 分鐘諮詢，或申請 GEO 就緒度諮詢。其他事宜，請電郵至 business@fimmick.com。"
                     ]
                   },
                   {
@@ -10829,7 +10829,7 @@
                         "cls": "btn btn-secondary btn-ondark btn-lg",
                         "href": "/zh-hant/scan",
                         "c": [
-                          "開始 GEO 就緒度體檢"
+                          "預約 GEO 就緒度諮詢"
                         ]
                       }
                     ]
@@ -11070,7 +11070,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "如有产品查询，可先进行 GEO 就绪度体检，或预约 20 分钟咨询。其他事宜，请发送电子邮件至 business@fimmick.com。"
+                      "如有产品查询，可先申请 GEO 就绪度咨询，或预约 20 分钟咨询。其他事宜，请发送电子邮件至 business@fimmick.com。"
                     ]
                   },
                   {
@@ -11185,10 +11185,10 @@
                       {
                         "el": "b",
                         "c": [
-                          "GEO readiness scan for your clients."
+                          "GEO readiness consultation for your clients."
                         ]
                       },
-                      " You can run the GEO readiness scan for your own clients."
+                      " You can request a GEO readiness consultation for your own clients."
                     ]
                   },
                   {
@@ -11230,7 +11230,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "Products your customers can start with quickly, beginning with the GEO readiness scan. Sector focus includes property and healthcare: tools for property teams, and AI-readiness work for healthcare. We will walk you through how delivery works."
+                      "Products your customers can start with quickly, beginning with a GEO readiness consultation. Sector focus includes property and healthcare: tools for property teams, and AI-readiness work for healthcare. We will walk you through how delivery works."
                     ]
                   }
                 ]
@@ -11335,10 +11335,10 @@
                       {
                         "el": "b",
                         "c": [
-                          "為客戶進行 GEO 就緒度體檢。"
+                          "為客戶安排 GEO 就緒度諮詢。"
                         ]
                       },
-                      "您可為客戶進行 GEO 就緒度體檢。"
+                      "您可為客戶安排 GEO 就緒度諮詢。"
                     ]
                   },
                   {
@@ -11380,7 +11380,7 @@
                   {
                     "el": "p",
                     "c": [
-                      "客戶可迅速上手的產品，並以 GEO 就緒度體檢作為起點。行業重點包括地產及醫療：為地產團隊提供工具，並為醫療機構提供 AI 搜尋就緒度工作。我們會向您講解交付安排。"
+                      "客戶可迅速上手的產品，並以 GEO 就緒度諮詢作為起點。行業重點包括地產及醫療：為地產團隊提供工具，並為醫療機構提供 AI 搜尋就緒度工作。我們會向您講解交付安排。"
                     ]
                   }
                 ]
@@ -11500,10 +11500,10 @@
                           {
                             "el": "strong",
                             "c": [
-                              "为客户进行 GEO 就绪度体检。"
+                              "为客户安排 GEO 就绪度咨询。"
                             ]
                           },
-                          "您可为客户进行 GEO 就绪度体检。"
+                          "您可为客户安排 GEO 就绪度咨询。"
                         ]
                       },
                       {
@@ -11557,7 +11557,7 @@
                       {
                         "el": "li",
                         "c": [
-                          "客户可迅速上手的产品，并以 GEO 就绪度体检作为起点。"
+                          "客户可迅速上手的产品，并以 GEO 就绪度咨询作为起点。"
                         ]
                       },
                       {

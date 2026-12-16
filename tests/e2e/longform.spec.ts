@@ -145,14 +145,15 @@ test("zh-Hans case pages print no Markdown asterisks and no empty headings", asy
   }
 });
 
-// Sales pass (4 Dec 2026): zh-Hans scan is converted from zh-Hant (npm run i18n:hans), so it shares the
-// en / zh-Hant structure (.sec > .container > .prod-sec) instead of its old separate .tess-body layout.
-test("scan keeps its Save PDF note inside the page, beside the result it describes", async ({ page }) => {
+test("scan offers the free scanner and keeps the consultation form in every locale", async ({ page }) => {
   for (const locale of ["en", "zh-hant", "zh-hans"]) {
     await page.goto(`/${locale}/scan`);
-    const note = page.locator("main p", { hasText: "Save PDF" });
-    await expect(note).toHaveCount(1);
-    expect(await note.evaluate((p) => !!p.closest(".sec .container .prod-sec"))).toBe(true);
+    await expect(page.locator("#geo-scan-form")).toBeVisible();
+    await expect(page.locator("#geo-scan-url")).toHaveAttribute("type", "url");
+    await expect(page.locator(".sec .hero-ctas a[href='#geo-scan']")).toBeVisible();
+    await expect(page.locator(".sec .hero-ctas a[href='#results-call']")).toBeVisible();
+    await expect(page.locator("main [disabled], main [aria-disabled='true']")).toHaveCount(0);
+    await expect(page.locator("#scan-lead[action='/api/scan']")).toBeVisible();
   }
 });
 

@@ -53,7 +53,7 @@ describe("t839s3994 public fields", () => {
     expect(publishedMain("en", "products/crm-ops")).not.toContain("What is live today");
     expect(publishedMain("en", "products/geo")).toContain("Help AI search engines read and assess your website accurately — backed by weekly AI-agent monitoring and optimisation.");
     expect(publishedMain("en", "products/geo")).not.toContain("does not track AI mentions or guarantee citations");
-    expect(publishedMain("zh-hans", "scan")).toContain("体检量度的是就绪程度");
+    expect(publishedMain("zh-hans", "scan")).toContain("免费 GEO 就绪度扫描");
     // Approved rewrite (23 Nov 2026): the intro points to the booking form first, email second. The form's
     // status line still says a request does not confirm a meeting (lib/v52/booking.ts).
     expect(publishedMain("en", "contact")).toContain("Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.");
@@ -421,19 +421,16 @@ describe("PR32 a11y, placeholders and post-pack catalog hygiene", () => {
     }
   });
 
-  it("drops the A004–A006 scan scoring lines (deck-v2 R2.4 SCAN-06) and has no per-group check counts on scan pages", () => {
+  it("drops the A004–A006 scan scoring lines and has no per-group check counts on scan pages", () => {
     const en = publishedMain("en", "scan");
     expect(en).not.toContain("Core 45 points");
     expect(en).not.toContain("Extended 30 points");
     expect(en).not.toContain("GEO 25 points");
-    expect(en).not.toContain("20 checks");
     const hant = publishedMain("zh-hant", "scan");
     expect(hant).not.toContain("核心 45 分");
-    expect(hant).not.toContain("20 項檢查");
     const hans = publishedMain("zh-hans", "scan");
     expect(hans).not.toContain("核心 45 分");
     expect(hans).not.toContain("延伸 30 分");
-    expect(hans).not.toContain("20 项检查");
     for (const [locale, main] of [["en", en], ["zh-hant", hant], ["zh-hans", hans]] as const) {
       expect(main, locale).not.toMatch(/\(\d+\s*checks\)/);
       expect(main, locale).not.toMatch(/（\d+\s*項檢查）/);

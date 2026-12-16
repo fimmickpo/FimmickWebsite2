@@ -97,7 +97,10 @@ export function withHomeVisuals(tree: TreeNode[], solutionScreens: ReadonlySet<s
       const link = isEl(h3) ? h3.c?.find((c) => isTag(c, "a", "card-title")) : undefined;
       const key = isEl(link) ? link.href?.match(/^\/[^/]+\/products\/([^/?#]+)$/)?.[1] : undefined;
       if (!key || !hasLoop(key)) return el;
-      const at = el.c.indexOf(h3 as TreeNode);
+      // Copy first, optional film second: every card shares the same title/description grid,
+      // and the loop cannot push a paragraph out of line with its neighbours.
+      const paragraph = el.c.find((c) => isTag(c, "p"));
+      const at = el.c.indexOf((paragraph ?? h3) as TreeNode);
       return { ...el, c: [...el.c.slice(0, at + 1), { slot: `catalog-loop-${key}` }, ...el.c.slice(at + 1)] };
     })[0];
   });

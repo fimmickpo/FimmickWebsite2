@@ -62,31 +62,37 @@ test("pages end on one closing panel, separated from the footer", async ({ page 
   }
 });
 
-// Round 5: the hero spec keeps the copy column clear of Orb v2's solid disk (plate x 760-1158). On tall
-// windows the plate scaled up and the disk slid under the copy (69 px at 1024x1366); it is now anchored
-// at 40 % there. Checked at tall, tablet and desktop sizes in both scripts.
-test("the homepage hero copy stays clear of the solid disk at every window shape", async ({ page }) => {
+// The hero uses the page grid: desktop puts copy left and the orb plate in the right column; 1100px
+// and below stacks copy above the 16:9 plate. Check no copy clips and no text touches the particle field.
+test("the homepage hero copy stays clear of the orb and is never clipped at every window shape", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const [w, h] of [[901, 1000], [1024, 768], [1024, 1366], [1180, 900], [1440, 900], [1920, 1080]]) {
+  for (const [w, h] of [[390, 844], [768, 1024], [901, 1000], [1024, 768], [1024, 1366], [1101, 768], [1180, 900], [1280, 720], [1440, 900], [1920, 1080]]) {
     await page.setViewportSize({ width: w, height: h });
-    for (const locale of ["en", "zh-hant"]) {
+    for (const locale of ["en", "zh-hant", "zh-hans"]) {
       await page.goto(`/${locale}`);
       const r = await page.evaluate(() => {
         const hero = document.querySelector(".c2-hero")!;
         const img = hero.querySelector(".c2-poster") as HTMLElement;
         const box = img.getBoundingClientRect();
-        const posX = parseFloat(getComputedStyle(img).objectPosition.split(" ")[0]) / 100;
-        const s = Math.max(box.width / 1920, box.height / 1080);
-        const discLeft = box.left + (box.width - 1920 * s) * posX + 760 * s;
+        const particlesLeft = box.left + box.width * (285 / 960);
         let copyRight = 0;
+        let copyBottom = 0;
         for (const e of hero.querySelectorAll(".c2-copy h1, .c2-copy p, .c2-copy .c2-ctas a")) {
           const range = document.createRange();
           range.selectNodeContents(e);
-          for (const rect of range.getClientRects()) copyRight = Math.max(copyRight, rect.right);
+          for (const rect of range.getClientRects()) {
+            copyRight = Math.max(copyRight, rect.right);
+            copyBottom = Math.max(copyBottom, rect.bottom);
+          }
         }
-        return { discLeft, copyRight };
+        return { particlesLeft, copyRight, copyBottom, posterTop: box.top, heroBottom: hero.getBoundingClientRect().bottom };
       });
-      expect(r.discLeft - r.copyRight, `${locale} ${w}x${h}`).toBeGreaterThanOrEqual(16);
+      if (w >= 1101) {
+        expect(r.particlesLeft - r.copyRight, `${locale} ${w}x${h}: particle field clear of copy`).toBeGreaterThanOrEqual(16);
+      } else {
+        expect(r.posterTop, `${locale} ${w}x${h}: poster below copy`).toBeGreaterThanOrEqual(r.copyBottom - 1);
+      }
+      expect(r.copyBottom, `${locale} ${w}x${h}: copy within hero`).toBeLessThanOrEqual(r.heroBottom + 1);
     }
   }
 });

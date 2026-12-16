@@ -124,6 +124,33 @@ test("a loop below the fold loads only its poster until scrolled to", async ({ p
     .toBe(true);
 });
 
+test("home catalogue cards put copy before the loop and the Play control below the video frame", async ({ page }) => {
+  await page.goto("/en");
+  const card = page.locator(".catalog .pcard:has(.vl-loop)").first();
+  await card.scrollIntoViewIfNeeded();
+  const layout = await card.evaluate((c) => {
+    const paragraph = c.querySelector(":scope > p")!.getBoundingClientRect();
+    const loop = c.querySelector(".vl-loop")!.getBoundingClientRect();
+    const frame = c.querySelector(".vl-loop > div")!.getBoundingClientRect();
+    const button = c.querySelector(".vl-loop__btn")!.getBoundingClientRect();
+    const foot = c.querySelector(".vl-loop__foot")!.getBoundingClientRect();
+    const cardBox = c.getBoundingClientRect();
+    return {
+      paragraphBottom: paragraph.bottom,
+      loopTop: loop.top,
+      frameBottom: frame.bottom,
+      buttonTop: button.top,
+      buttonRight: button.right,
+      footTop: foot.top,
+      cardRight: cardBox.right,
+    };
+  });
+  expect(layout.paragraphBottom).toBeLessThanOrEqual(layout.loopTop + 1);
+  expect(layout.footTop).toBeGreaterThanOrEqual(layout.frameBottom - 1);
+  expect(layout.buttonTop).toBeGreaterThanOrEqual(layout.frameBottom);
+  expect(layout.buttonRight).toBeLessThanOrEqual(layout.cardRight + 1);
+});
+
 test.describe("loop sources", () => {
   test("server HTML ships no loop sources", async ({ request }) => {
     const html = await (await request.get("/en")).text();
@@ -401,14 +428,23 @@ test("hiding the tab pauses the playing loop", async ({ page }) => {
 test("a loop whose files both fail gives up the autoplay slot and its Play pauses nothing", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "media requests are not routable in Playwright's WebKit");
   await page.setViewportSize({ width: 1440, height: 2400 });
+  // The capped desktop hero puts the first job loop in view at mount, so it starts before a route
+  // installed after load. Block its two files before navigating: it must fail on its first play.
+  const html = await (await page.request.get("/en")).text();
+  const firstVideo = html.match(/<figure[^>]*data-loop="[^"]*"[^>]*>[\s\S]*?<video[^>]*>/)?.[0] ?? "";
+  const files = [
+    firstVideo.match(/data-webm="([^"]+)"/)?.[1] ?? "",
+    firstVideo.match(/data-mp4="([^"]+)"/)?.[1] ?? "",
+  ];
+  expect(files[0]).toBeTruthy();
+  expect(files[1]).toBeTruthy();
+  await page.route((url) => files.includes(url.pathname), (route) => route.fulfill({ status: 404, body: "" }));
   await page.goto("/en");
   await skipUnlessLoopsPlay(page);
   const loops = page.locator("[data-loop]");
   await expect.poll(() => loops.count()).toBeGreaterThanOrEqual(2);
-  const files = await loops.first().locator("video").evaluate((v) => [(v as HTMLVideoElement).dataset.webm!, (v as HTMLVideoElement).dataset.mp4!]);
   const second = await loops.nth(1).locator("video").evaluate((v) => (v as HTMLVideoElement).dataset.webm);
   expect(second).not.toBe(files[0]);
-  await page.route((url) => files.includes(url.pathname), (route) => route.fulfill({ status: 404, body: "" }));
   // The first loop wholly in view and the second at least half (but less): the broken first loop is the more
   // visible, so only skipping it lets the second autoplay.
   // Repeated: sections below the fold skip rendering (content-visibility: auto) until near, so the first

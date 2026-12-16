@@ -261,8 +261,8 @@ describe("visual layer tree transforms", () => {
       const infographics = (t: TreeNode[]) => find(t, (n) => n.el === "img" && cls(n).includes("infographic")).length;
       expect(infographics(out)).toBe(infographics(input));
       const geo = find(out, (n) => n.el === "article" && cls(n).includes("pcard") && JSON.stringify(n).includes(`/${l}/products/geo"`))[0];
-      const h3 = geo.c!.findIndex((c) => typeof c === "object" && "el" in c && c.el === "h3");
-      expect(geo.c![h3 + 1]).toEqual({ slot: "catalog-loop-geo" });
+      const paragraph = geo.c!.findIndex((c) => typeof c === "object" && "el" in c && c.el === "p");
+      expect(geo.c![paragraph + 1]).toEqual({ slot: "catalog-loop-geo" });
     }
   });
 
