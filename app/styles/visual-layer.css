@@ -88,10 +88,16 @@
   object-fit: contain;
 }
 .vl-loop__poster { position: absolute; inset: 0; }
+.vl-loop__foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
 .vl-loop__btn {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
+  position: static;
+  flex: none;
   box-sizing: border-box;
   min-width: 44px;
   min-height: 44px;
@@ -114,7 +120,9 @@
   box-shadow: var(--focus);
 }
 .vl-loop__caption {
-  margin: 8px 0 0;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
   color: var(--c-muted, #6b6b6a);
   font-size: 0.875rem;
   line-height: 1.5;

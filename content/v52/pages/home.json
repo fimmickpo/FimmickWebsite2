@@ -119,7 +119,7 @@
                     "cls": "c2-scan",
                     "href": "/en/scan",
                     "c": [
-                      "Start a GEO readiness scan"
+                      "Request a GEO consultation"
                     ]
                   }
                 ]
@@ -128,7 +128,7 @@
                 "el": "p",
                 "cls": "c2-disc",
                 "c": [
-                  "It measures readiness; it does not track AI mentions or guarantee citations."
+                  "A consultation helps your team understand readiness; it does not track AI mentions or guarantee citations."
                 ]
               }
             ]
@@ -272,14 +272,14 @@
                       {
                         "el": "p",
                         "c": [
-                          "When prospective customers ask an AI tool which brand or provider to choose, a site that is not ready risks missing the shortlist before a conversation even begins. The GEO readiness scan checks how ready your brand and website are for AI search and highlights which fixes should come first, so your team can decide what to address."
+                          "When prospective customers ask an AI tool which brand or provider to choose, a site that is not ready risks missing the shortlist before a conversation even begins. A GEO readiness consultation helps your team understand how ready your brand and website are for AI search and which fixes to consider first, so you can decide what to address."
                         ]
                       },
                       {
                         "el": "p",
                         "cls": "disclaimer",
                         "c": [
-                          "It measures readiness; it does not track AI mentions or guarantee citations."
+                          "A consultation helps your team understand readiness; it does not track AI mentions or guarantee citations."
                         ]
                       },
                       {
@@ -291,7 +291,7 @@
                             "cls": "link-arrow",
                             "href": "/en/scan",
                             "c": [
-                              "Start a GEO readiness scan",
+                              "Request a GEO consultation",
                               " ",
                               {
                                 "el": "span",
@@ -1440,7 +1440,23 @@
                       {
                         "el": "h3",
                         "c": [
-                          "AI GTM OS →"
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/en/products/ai-gtm-os",
+                            "c": [
+                              "AI GTM OS ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
                         ]
                       },
                       {
@@ -1922,8 +1938,8 @@
                     "a": "Start with the job that most affects whether you win the customer. A call first narrows the scope; you do not need to take every product at once. Small and medium-sized teams can start with AI SME Solution. Mid-sized and larger organisations can start with one product. You can use FIMMICK AI Platform on its own, and choose any other product independently. AI GTM OS can be added in parallel when you are entering a new market or going global."
                   },
                   {
-                    "q": "What does the GEO readiness scan actually measure?",
-                    "a": "The GEO readiness scan shows how ready your site is to be found and recommended by AI search, and which fixes come first. It measures readiness; it does not track AI mentions or guarantee citations."
+                    "q": "What does a GEO readiness consultation cover?",
+                    "a": "A GEO readiness consultation helps your team understand how ready your site is to be found and recommended by AI search, and which fixes to consider first. It does not track AI mentions or guarantee citations."
                   }
                 ]
               }
@@ -1962,7 +1978,7 @@
                     "cls": "btn btn-secondary btn-lg",
                     "href": "/en/scan",
                     "c": [
-                      "Start a GEO readiness scan"
+                      "Request a GEO consultation"
                     ]
                   }
                 ]
@@ -2117,7 +2133,7 @@
                     "cls": "c2-scan",
                     "href": "/zh-hant/scan",
                     "c": [
-                      "開始 GEO 就緒度體檢"
+                      "預約 GEO 就緒度諮詢"
                     ]
                   }
                 ]
@@ -2126,7 +2142,7 @@
                 "el": "p",
                 "cls": "c2-disc",
                 "c": [
-                  "體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                  "諮詢協助您的團隊了解就緒程度，並非追蹤 AI 提及次數，亦不保證被引用。"
                 ]
               }
             ]
@@ -2278,14 +2294,14 @@
                       {
                         "el": "p",
                         "c": [
-                          "當潛在客戶向 AI 查詢應選擇哪一家品牌或公司時，網站若未準備就緒，連進入考慮名單的機會亦可能白白流失。GEO 就緒度體檢會評估您的品牌及網站對 AI 搜尋的就緒情況，並列出應優先處理的修正項目，交由您的團隊決定如何跟進。"
+                          "當潛在客戶向 AI 查詢應選擇哪一家品牌或公司時，網站若未準備就緒，連進入考慮名單的機會亦可能白白流失。GEO 就緒度諮詢協助您的團隊了解品牌及網站對 AI 搜尋的就緒情況，以及可優先考慮的修正，由您決定如何跟進。"
                         ]
                       },
                       {
                         "el": "p",
                         "cls": "disclaimer",
                         "c": [
-                          "體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                          "諮詢協助您的團隊了解就緒程度，並非追蹤 AI 提及次數，亦不保證被引用。"
                         ]
                       },
                       {
@@ -2297,7 +2313,7 @@
                             "cls": "link-arrow",
                             "href": "/zh-hant/scan",
                             "c": [
-                              "開始 GEO 就緒度體檢",
+                              "預約 GEO 就緒度諮詢",
                               " ",
                               {
                                 "el": "span",
@@ -3452,7 +3468,23 @@
                       {
                         "el": "h3",
                         "c": [
-                          "AI GTM OS →"
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hant/products/ai-gtm-os",
+                            "c": [
+                              "AI GTM OS ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
                         ]
                       },
                       {
@@ -3941,8 +3973,8 @@
                     "a": "建議先處理眼前最影響您贏得客戶的那一項工作。諮詢會先協助您釐清重點、收窄範圍，您毋須一次過採用所有產品。中小企團隊可由 AI SME Solution 開始。中大型機構可由單項產品開始。您可單獨選用 FIMMICK AI Platform，亦可獨立使用其他產品。若您正在進入新市場或出海，亦可同時加購 AI GTM OS。"
                   },
                   {
-                    "q": "GEO 就緒度體檢實際量度甚麼？",
-                    "a": "GEO 就緒度體檢顯示您的網站是否準備就緒、能被 AI 搜尋找到並推薦，並列出應優先處理的修正。體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。"
+                    "q": "GEO 就緒度諮詢涵蓋甚麼？",
+                    "a": "GEO 就緒度諮詢協助您的團隊了解網站是否準備好被 AI 搜尋找到及推薦，以及可優先考慮的修正；並不追蹤 AI 實際提及次數，亦不保證被引用。"
                   }
                 ]
               }
@@ -3981,7 +4013,7 @@
                     "cls": "btn btn-secondary btn-lg",
                     "href": "/zh-hant/scan",
                     "c": [
-                      "開始 GEO 就緒度體檢"
+                      "預約 GEO 就緒度諮詢"
                     ]
                   }
                 ]
@@ -4136,7 +4168,7 @@
                     "cls": "c2-scan",
                     "href": "/zh-hans/scan",
                     "c": [
-                      "开始 GEO 就绪度体检"
+                      "预约 GEO 就绪度咨询"
                     ]
                   }
                 ]
@@ -4145,7 +4177,7 @@
                 "el": "p",
                 "cls": "c2-disc",
                 "c": [
-                  "体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                  "咨询协助您的团队了解就绪程度，并非追踪 AI 提及次数，也不保证被引用。"
                 ]
               }
             ]
@@ -4297,14 +4329,14 @@
                       {
                         "el": "p",
                         "c": [
-                          "当潜在客户向 AI 查询应选择哪一家品牌或公司时，网站若未准备就绪，连进入考虑名单的机会亦可能白白流失。GEO 就绪度体检会评估您的品牌及网站对 AI 搜索的就绪情况，并列出应优先处理的修正项目，交由您的团队决定如何跟进。"
+                          "当潜在客户向 AI 查询应选择哪一家品牌或公司时，网站若未准备就绪，连进入考虑名单的机会亦可能白白流失。GEO 就绪度咨询协助您的团队了解品牌及网站对 AI 搜索的就绪情况，以及可优先考虑的修正，由您决定如何跟进。"
                         ]
                       },
                       {
                         "el": "p",
                         "cls": "disclaimer",
                         "c": [
-                          "体检衡量的是就绪程度，并非 AI 实际提及次数，也不保证被引用。"
+                          "咨询协助您的团队了解就绪程度，并非追踪 AI 提及次数，也不保证被引用。"
                         ]
                       },
                       {
@@ -4316,7 +4348,7 @@
                             "cls": "link-arrow",
                             "href": "/zh-hans/scan",
                             "c": [
-                              "开始 GEO 就绪度体检",
+                              "预约 GEO 就绪度咨询",
                               " ",
                               {
                                 "el": "span",
@@ -5471,7 +5503,23 @@
                       {
                         "el": "h3",
                         "c": [
-                          "AI GTM OS →"
+                          {
+                            "el": "a",
+                            "cls": "card-title",
+                            "href": "/zh-hans/products/ai-gtm-os",
+                            "c": [
+                              "AI GTM OS ",
+                              {
+                                "el": "span",
+                                "attrs": {
+                                  "aria-hidden": "true"
+                                },
+                                "c": [
+                                  "→"
+                                ]
+                              }
+                            ]
+                          }
                         ]
                       },
                       {
@@ -5960,8 +6008,8 @@
                     "a": "建议先处理眼前最影响您赢得客户的那一项工作。咨询会先协助您厘清重点、收窄范围，您毋须一次过采用所有产品。中小企团队可以 AI SME Solution 开始。中大型机构可由单项产品开始。FIMMICK AI Platform 是独立官方产品，并非使用其他产品的前提。若您正在进入新市场或出海，亦可平行加购 AI GTM OS。"
                   },
                   {
-                    "q": "GEO 就绪度体检实际量度什么？",
-                    "a": "GEO 就绪度体检显示您的网站是否准备就绪、能被 AI 搜索找到并推荐，并列出应优先处理的修正。体检量度的是就绪程度，并非 AI 实际提及次数，亦不保证被引用。"
+                    "q": "GEO 就绪度咨询涵盖什么？",
+                    "a": "GEO 就绪度咨询协助您的团队了解网站是否准备好被 AI 搜索找到及推荐，以及可优先考虑的修正；并不追踪 AI 实际提及次数，也不保证被引用。"
                   }
                 ]
               }
@@ -6000,7 +6048,7 @@
                     "cls": "btn btn-secondary btn-lg",
                     "href": "/zh-hans/scan",
                     "c": [
-                      "开始 GEO 就绪度体检"
+                      "预约 GEO 就绪度咨询"
                     ]
                   }
                 ]

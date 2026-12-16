@@ -1,6 +1,6 @@
 # Launch runbook: v5.2 site on www.fimmick.com
 
-**Status (8 Dec 2026): code ready for review; not released.** This kit changes no DNS, domain, Vercel project or environment setting. Go-live needs Willy's own approval; an agent or a PM relaying a message is not approval.
+**Status (16 Dec 2026): Option A launch scope staged; not released.** This kit changes no DNS, domain, Vercel project or environment setting. Go-live needs Willy's own approval; an agent or a PM relaying a message is not approval.
 
 This file is the short, current procedure. The full history, the environment variable table and the Content Security Policy notes stay in [`docs/redesign/release-runbook.md`](../redesign/release-runbook.md); read its "Production environment" table before step 3.
 
@@ -9,11 +9,13 @@ This file is the short, current procedure. The full history, the environment var
 | # | Item | Who | How to check |
 |---|---|---|---|
 | B1 | CI green on the commit that ships: every step, including Playwright on all five projects and the Lighthouse gate | engineering | GitHub Actions on the PR head |
-| B2 | Copy reread: no staff notes, roadmap notes, writer instructions or draft markers on public pages | content owner | `npx vitest run tests/unit/editorial-notes.test.ts tests/unit/meta-descriptions.test.ts tests/unit/llms.test.ts`, then `node scripts/v52/assert-public-copy.mjs` on a production build |
+| B2 | Copy reread: no staff notes, roadmap notes, writer instructions or draft markers on public pages | content owner | `npx vitest run tests/unit/editorial-notes.test.ts tests/unit/meta-descriptions.test.ts tests/unit/llms.test.ts`, then `node scripts/content/assert-public-copy.mjs` on a production build |
 | B3 | `Sitemap:` line in `robots.txt` (R1) | engineering | Done in code (phase 3, 8 Dec 2026): `app/robots.ts` writes `Sitemap: https://www.fimmick.com/sitemap.xml` on production builds only, so review builds stay without it. Check with `verify-production.mjs`; `--sitemap-line=optional` is no longer needed on a production build. |
 | B4 | GTM container ID confirmed by the owner | owner | `--gtm=<id>` on `verify-production.mjs` |
 | B5 | Lead webhook and auto-reply settings decided (or left unset on purpose: the forms then answer with the email address) | owner | see the release runbook's environment table |
-| B6 | Open content decisions the phase 2 audit left to the owner (`docs/audit-2026-12/phase-2.md`, "Left for the owner"; updated in phase-3.md and phase-4.md, "Still for the owner") | owner | read and decide; none blocks the build |
+| B6 | Open content decisions the phase 2 audit left to the owner (`docs/audit-2026-12/phase-2.md`, "Left for the owner"; updated in phase-3.md and phase-4.md, "Still for the owner") | owner | read and decide; the live launch checklist names the remaining sign-offs |
+| B7 | Option A launch scope: `/scan` is a GEO readiness consultation request page (no instant-scan widget, one-page result, Save PDF note or GEO account link); all public `/scan` CTAs say request/book a GEO consultation | product + engineering | Run `node scripts/v52/option-a-scan.mjs --check` and the full Option A checklist in [`LAUNCH-CHECKLIST.md`](LAUNCH-CHECKLIST.md) |
+| B8 | Production launch sign-off and rollback target recorded | Willy | Complete [`LAUNCH-CHECKLIST.md`](LAUNCH-CHECKLIST.md) with owners, then record the rollback deployment |
 
 ## Launch procedure
 
@@ -43,7 +45,7 @@ Plain HTTP requests, no browser, nothing submitted:
 - Fifteen key pages (home, products, solutions, services and contact, in each language) return 200 and:
   - are indexable (production) or `noindex` (review);
   - have a self-canonical on the canonical origin;
-  - link `mailto:business@fimmick.com`;
+  - link `mailto:business@fimmick.com` (the email fallback beside the on-site consultation form);
   - send HSTS and a Content-Security-Policy;
   - have no Calendly link;
   - load the GTM container exactly once when `--gtm` is given.
@@ -59,7 +61,7 @@ It exits 1 on any failure. On a local production build (8 Dec 2026), it passed 1
 Roll back when any of these happens:
 
 - widespread 5xx errors, or 404s on key routes;
-- the mailto call to action is missing;
+- the consultation call to action or its email fallback is missing;
 - a production page is `noindex`, or canonicals point to the wrong host;
 - a serious mobile rendering regression;
 - analytics fires twice.

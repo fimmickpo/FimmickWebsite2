@@ -64,13 +64,13 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 | G1 | **Go-live itself:** move `www.fimmick.com` (and `fimmick.com`) from the old site's project to `fimmick-website2`, or connect the old project to this repo | www serves the old site; this site is preview-only |
 | G2 | **Indexing:** set `SITE_ENV=production` (and the GTM ID) for the production scope only, at go-live | every build is `noindex`; no analytics |
 | G3 | **Product images:** 47 page views show an "image TBD" placeholder box (scenario cards on `/solutions` and `/solutions/{property,management}`, service cards on `/services`, all three locales) | interim (24 Nov 2026): labelled illustrative photographs ("Illustrative photograph / 示意相片"); approved images still to come |
-| G4 | **Held copy:** MK-03 scan "Unwired · static" (F02 sentence), D8 PDPO wording on AI CRM, D6 metadata translations, F01 services-vs-subscription (neutral sentence used), platform console scope, AI Website "Live" qualifier, AI Ops new-client availability, C15 partner delivery wording, Concept product scope, scan 45/30/25 allocation | each shows its 待確認 chip or the neutral approved wording |
+| G4 | **Held copy:** D8 PDPO wording on AI CRM, D6 metadata translations, F01 services-vs-subscription (neutral sentence used), platform console scope, AI Website "Live" qualifier, AI Ops new-client availability, C15 partner delivery wording, Concept product scope | each shows its 待確認 chip or the neutral approved wording. Option A (16 Dec 2026): `/scan` is now a consultation-request page; instant-scan promises, the disabled URL widget, Save PDF note and GEO account link are removed |
 | G5 | **Legal:** official Traditional Chinese Cookies body; Privacy / Data Deletion EN↔ZH consistency | zh-Hant Cookies shows the official English body with a 待確認 note; bodies unchanged |
 | G6 | **zh-Hans review:** Solutions and Services menu labels, several page bodies (`/solutions/management`, `/seminars`, `/data-deletion`, service detail pages, legal) and Traditional document titles have no approved Simplified source | English or Traditional text, marked; listed in `docs/next-stage-t839s3994/COPY-GAPS.md` |
 | G7 | **Routes:** `/events` → `/seminars`, and `/platform`, `/platform/pricing` | kept: English events archive and the platform pages stay reachable, outside the five-item nav |
 | G8 | **Footer and contact:** group entity links; whether to keep the public phone number (+852 3622 5388) | group names without links; phone shown as before |
 | G9 | ~~**Workshops**~~ **Decided 11 Nov 2026 (Willy): keep the Seminars page** as the destination for workshops and training | `/workshop`, `/ai-workshop` and `/services/ai-training` redirect to Seminars; the Resources workshop card links there; buttons say "Join a seminar" |
-| G10 | **Hero secondary CTA:** `/scan` or `#scan` | `/scan` |
+| G10 | **Hero secondary CTA:** `/scan` consultation journey | `/scan` (Option A: links to the consultation request page, not an instant scan) |
 
 ## Environment variables
 
@@ -83,7 +83,7 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL`, `KV_REST_API_TOKEN` from Vercel's Upstash integration) | unset → the lead forms' limit (5 requests per client per 10 minutes) is counted per server instance | optional (R13); an Upstash Redis database's REST URL and token: the count is then shared by every instance (`lib/rate-limit.ts`). If Redis is slow or down, the per-instance limit applies; keys hold a hash of the client address, not the address |
 | `RESEND_API_KEY`, `LEAD_REPLY_FROM` (optional `LEAD_REPLY_TO`) | unset → no acknowledgement email | optional; a Resend API key and a sender on a domain verified in Resend (e.g. `FIMMICK <hello@mail.fimmick.com>`). After a request reaches `LEAD_WEBHOOK_URL`, the sender gets one fixed reply in the page language (`lib/auto-reply.ts`, copy pending sign-off) with reply-to `business@fimmick.com` (or `LEAD_REPLY_TO`). The reply contains nothing typed into the form. A failed send is logged and does not change the form's answer |
 | `NEXT_PUBLIC_CANONICAL_ORIGIN` | default `https://www.fimmick.com` | same |
-| `ENQUIRY_FORWARD_URL` | not used | not used: every contact path is `mailto:business@fimmick.com`, and the old `/api/enquiries` endpoint was removed (plan E3) |
+| `ENQUIRY_FORWARD_URL` | not used | not used: the old `/api/enquiries` endpoint was removed (plan E3). Both current forms (`/api/contact` and `/api/scan`) deliver through `LEAD_WEBHOOK_URL`, with the email address as the visible fallback |
 
 **Content Security Policy (21 Nov 2026).** `next.config.ts` enforces `frame-ancestors`, `base-uri`, `object-src` and `form-action`, and sends the full policy as `Content-Security-Policy-Report-Only`. After a production week with the live GTM container, read the `csp-report` lines in the server logs (from `/api/csp-report`); when there are none, move the full policy into the enforced header. HSTS is one year for www only; `includeSubDomains` and `preload` need every fimmick.com subdomain on HTTPS first.
 
@@ -101,14 +101,14 @@ Engineering cannot settle these. Each is a 待確認 item from the t979u brief o
    - `/` → `/en` (307); `/en`, `/zh-hant`, `/zh-hans` return 200 with the hero film.
    - Products menu shows twelve products in six groups, each with its status tag; WhatsApp AIGC is not in the menu.
    - Old slugs redirect in one hop: `/en/products/aiso` → `/en/products/geo`, `/en/products/website-cms` → `/en/products/ai-website`, `/en/products/customer-ops` → `/en/products/crm-ops`, `/en/case-studies` → `/en/cases`, `/en/workshop` → `/en/seminars`, `/zh-hk/contact` → `/zh-hant/contact`.
-   - "Book a 20-minute call" opens `mailto:business@fimmick.com` in all three locales; no Calendly anywhere.
+   - "Book a 20-minute consultation" opens the on-site form at `/<locale>/contact#book` in all three locales; the form reports a request, not a booked meeting; no Calendly anywhere. `/scan` is a consultation request page with no instant-scan or account promise.
    - `robots.txt` allows crawling and lists the sitemap; `sitemap.xml` loads; no `X-Robots-Tag` on HTML; `llms.txt` loads.
    - GTM fires exactly once per page view.
 7. Within 24 hours: submit `sitemap.xml` in Search Console; watch 404s and redirect errors.
 
 ## Rollback
 
-Triggers: widespread 5xx or 404 on key routes; the mailto CTA missing; a production `noindex` or wrong canonicals; a serious mobile rendering regression; analytics firing twice.
+Triggers: widespread 5xx or 404 on key routes; the consultation CTA or its email fallback missing; a production `noindex` or wrong canonicals; a serious mobile rendering regression; analytics firing twice.
 
 1. Promote the recorded previous deployment in the hosting project (instant on Vercel; domains and redirects revert with it). If the domain was moved between projects, move it back.
 2. Nothing is stored by this application, so no data is lost.

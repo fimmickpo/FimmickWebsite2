@@ -3,7 +3,7 @@
 @font-face{font-family:C2Roboto;src:url("/assets/hero/Roboto-VariableFont_wdth,wght.woff2");font-weight:100 900;font-display:block}
 @font-face{font-family:C2TC;src:url("/assets/hero/NotoSansTC-Regular-hero-v0.2.3.woff2");font-weight:400;font-display:block}
 @font-face{font-family:C2TC;src:url("/assets/hero/NotoSansTC-Bold-hero-v0.2.3.woff2");font-weight:700 900;font-display:block}
-.c2-hero{--c2-offset:106px;--m:80px;--g:24px;--cd:min(600px,max(560px,calc(100vw - 766px)),calc(100vw - 596px));--cl:min(810px,calc(100vw + 44px - var(--cd)));--cx:calc(var(--cl) + var(--cd)/2);--ct:max(80px,calc((100vh - 10px + 80px - var(--cd) - 16px - 48px)/2));position:relative;isolation:isolate;background:#000;color:#CFCFCD;width:100%;height:calc(100vh - var(--c2-offset));min-height:440px;padding:0;overflow:hidden;font-family:C2Roboto,C2TC,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-kerning:normal}
+.c2-hero{--c2-offset:106px;--m:max(var(--gutter,20px),calc((100vw - var(--maxw,1200px)) / 2 + var(--gutter,20px)));--g:24px;--cd:min(600px,max(560px,calc(100vw - 766px)),calc(100vw - 596px));--cl:min(810px,calc(100vw + 44px - var(--cd)));--cx:calc(var(--cl) + var(--cd)/2);--ct:max(80px,calc((100vh - 10px + 80px - var(--cd) - 16px - 48px)/2));position:relative;isolation:isolate;background:#000;color:#CFCFCD;width:100%;height:calc(100vh - var(--c2-offset));min-height:440px;padding:0;overflow:hidden;font-family:C2Roboto,C2TC,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-kerning:normal}
 #c2-field{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .c2-circle{position:absolute;border-radius:50%;background:#EB008B;width:var(--cd);height:var(--cd);left:var(--cl);top:calc(var(--ct) - var(--c2-offset));z-index:2}
 .c2-copy{position:absolute;left:var(--m);top:calc(226px - var(--c2-offset));width:720px;z-index:4}
@@ -19,7 +19,7 @@
 .c2-scan{color:#fff;font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.5px;text-decoration-color:#CFCFCD;display:inline-flex;align-items:center;height:60px}
 .c2-disc{font-size:15px;line-height:1.55;font-weight:400;color:#CFCFCD;margin:20px 0 0;max-width:640px}
 .c2-hero[data-lang^="zh"] :is(.c2-call,.c2-scan,.c2-disc){letter-spacing:0}
-.c2-scroll{position:absolute;left:var(--m);bottom:40px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;z-index:4;box-shadow:inset 0 0 0 1px #424241;color:#CFCFCD;font-size:24px}
+.c2-scroll{position:absolute;left:var(--m);bottom:24px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;z-index:4;box-shadow:inset 0 0 0 1px #424241;color:#CFCFCD;font-size:24px}
 .c2-ticks{position:absolute;left:var(--m);right:var(--m);bottom:0;height:10px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);z-index:1;pointer-events:none}.c2-ticks i{border-left:1px solid #2A2A29;height:10px}.c2-ticks i:last-child{border-right:1px solid #2A2A29}
 /* MP4s are full-comp recordings, NOT transparent plates. The controller maps them to the live circle; masks exclude their baked nav, copy, scene labels and controls. All functional copy stays native. */
 .c2-video{position:absolute;max-width:none;z-index:3;pointer-events:none;display:none;clip-path:polygon(56.25% 8.889%,100% 8.889%,100% 85.444%,56.25% 85.444%)}
@@ -49,45 +49,51 @@
 .c2-video{clip-path:none;mask-image:url('/assets/hero/video-mask-mobile.svg');mask-size:100% 100%;mask-repeat:no-repeat}
 }
 @media(prefers-reduced-motion:reduce){.c2-hero .c2-video,.c2-hero .c2-controls{display:none!important}.c2-scene{visibility:hidden!important}}
-/* Hero Orb v2: centred 1920×1080 plate. Copy stays in a narrow left column so it does not cover the solid disk (about x 760–1158 on the plate). */
+/* Hero Orb v2: the plate and copy share the page container. Desktop uses two safe zones (copy on the
+   left, a 16:9 plate centred in the right 24 % of the stage); the stacked layout starts at 1100px so
+   laptop widths never compress the copy into the particle field. */
 .c2-hero[data-orb="v2"]{background:#000}
-.c2-hero[data-orb="v2"] .c2-poster{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;background:#000;z-index:1;pointer-events:none}
-.c2-hero[data-orb="v2"] .c2-video{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;background:transparent;clip-path:none;mask-image:none;z-index:0}
-.c2-hero[data-orb="v2"][data-motion="playing"] .c2-video,.c2-hero[data-orb="v2"][data-motion="paused"] .c2-video{z-index:2}
 .c2-hero[data-orb="v2"] #c2-field,.c2-hero[data-orb="v2"] .c2-circle,.c2-hero[data-orb="v2"] .c2-scene{display:none}
-.c2-hero[data-orb="v2"] .c2-copy{width:min(420px,26vw);max-width:420px;z-index:4}
+.c2-hero[data-orb="v2"] .c2-poster{position:absolute;max-width:none;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%;background:#000;z-index:1;pointer-events:none}
+.c2-hero[data-orb="v2"] .c2-video{display:block;position:absolute;max-width:none;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%;background:transparent;clip-path:none;mask-image:none;pointer-events:none;z-index:0}
+.c2-hero[data-orb="v2"][data-motion="playing"] .c2-video,.c2-hero[data-orb="v2"][data-motion="paused"] .c2-video{z-index:2}
+.c2-hero[data-lang^="zh"] #c2-h1>span{display:inline-block}
+@media (min-width:1101px){
+.c2-hero[data-orb="v2"]{display:flex;align-items:center;height:clamp(620px,calc(100vh - var(--header-h,76px)),900px);min-height:0;overflow:clip;padding:0}
+.c2-hero[data-orb="v2"] .c2-copy{position:relative;left:auto;top:auto;width:clamp(380px,38vw,500px);max-width:none;margin-left:var(--m);padding:0;z-index:4}
 .c2-hero[data-orb="v2"] h1{font-size:clamp(40px,3.2vw,56px);line-height:1.16;letter-spacing:0}
-/* Chinese copy keeps whole words together from 901px up. The column widens toward the solid disk (plate x 760) and stops short of it. */
-@media (min-width:901px){
-.c2-hero[data-orb="v2"][data-lang^="zh"] .c2-copy{width:min(540px,calc(50vw - 200px * max(100vw / 1920px,(100vh - 106px) / 1080px) - 112px));max-width:none}
-.c2-hero[data-orb="v2"][data-lang^="zh"] :is(h1,.c2-sub,.c2-disc,.c2-scan,.c2-call){word-break:keep-all;line-break:strict;text-wrap:wrap;overflow-wrap:normal}
+.c2-hero[data-orb="v2"][data-lang^="zh"] h1{font-size:clamp(40px,3.2vw,56px);line-height:1.2;letter-spacing:0}
+.c2-hero[data-orb="v2"] .c2-sub{margin-top:24px;font-size:clamp(21px,1.8vw,26px);line-height:1.45;letter-spacing:0;max-width:34ch;text-wrap:pretty}
+.c2-hero[data-orb="v2"][data-lang^="zh"] .c2-sub{line-height:1.55;letter-spacing:0;max-width:100%}
+.c2-hero[data-orb="v2"] .c2-ctas{margin-top:clamp(28px,4vh,44px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+.c2-hero[data-orb="v2"] .c2-call{max-width:100%;height:auto;min-height:60px;white-space:normal;text-align:center}
+.c2-hero[data-orb="v2"] .c2-scan{max-width:100%;height:auto;min-height:44px;white-space:normal;text-underline-offset:6px}
+.c2-hero[data-orb="v2"] .c2-disc{margin-top:16px;font-size:15px;line-height:1.55;letter-spacing:0;max-width:100%}
+.c2-hero[data-orb="v2"] .c2-poster,.c2-hero[data-orb="v2"] .c2-video{top:0;bottom:auto;left:76%;height:100%;width:auto;transform:translateX(-50%)}
+.c2-hero[data-orb="v2"] .c2-controls{left:auto;right:var(--m);bottom:24px}
+.c2-hero[data-orb="v2"] .c2-scroll{left:var(--m);bottom:24px}
 }
-@media(max-width:900px){
-.c2-hero[data-orb="v2"]{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}
-.c2-hero[data-orb="v2"] .c2-copy,.c2-hero[data-orb="v2"][data-lang^="zh"] .c2-copy{position:relative;left:auto;top:auto;width:auto;max-width:40rem;padding:36px var(--m) 8px}
-.c2-hero[data-orb="v2"] .c2-poster{position:relative;order:2;width:100%;height:auto;aspect-ratio:16/9}
-.c2-hero[data-orb="v2"] .c2-video{position:absolute;inset:auto;left:0;bottom:0;width:100%;height:auto;aspect-ratio:16/9}
+@media (max-width:1100px){
+.c2-hero[data-orb="v2"]{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible;padding:0}
+.c2-hero[data-orb="v2"] .c2-copy{position:relative;left:auto;top:auto;width:auto;max-width:none;margin:0;padding:40px var(--m) 28px}
+.c2-hero[data-orb="v2"] h1{font-size:clamp(2.1rem,6.4vw,3.25rem);line-height:1.12;letter-spacing:0}
+.c2-hero[data-orb="v2"][data-lang^="zh"] h1{font-size:clamp(2rem,6.4vw,3.25rem);line-height:1.2;letter-spacing:0}
+.c2-hero[data-orb="v2"] .c2-sub{margin-top:16px;font-size:18px;line-height:1.55;letter-spacing:0}
+.c2-hero[data-orb="v2"] .c2-ctas{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.c2-hero[data-orb="v2"] .c2-call{height:auto;min-height:56px;max-width:100%;white-space:normal;text-align:center}
+.c2-hero[data-orb="v2"] .c2-scan{height:auto;min-height:44px;max-width:100%;padding:6px 0;white-space:normal}
+.c2-hero[data-orb="v2"] .c2-disc{margin-top:12px;font-size:15px;line-height:1.6;letter-spacing:0;max-width:42rem}
+.c2-hero[data-orb="v2"] .c2-poster{position:relative;inset:auto;order:2;left:auto;width:100%;height:auto;transform:none}
+.c2-hero[data-orb="v2"] .c2-video{position:absolute;inset:auto;left:0;bottom:0;width:100%;height:auto;transform:none}
 .c2-hero[data-orb="v2"] .c2-scroll,.c2-hero[data-orb="v2"] .c2-ticks{display:none}
+.c2-hero[data-orb="v2"] .c2-controls{left:auto;right:var(--m);bottom:20px}
+}
+@media (max-width:600px){
+.c2-hero[data-orb="v2"] .c2-copy{padding-top:32px}
+.c2-hero[data-orb="v2"] h1,.c2-hero[data-orb="v2"][data-lang^="zh"] h1{font-size:clamp(2rem,10.5vw,3.25rem)}
+.c2-hero[data-orb="v2"] .c2-ctas{flex-direction:column;align-items:stretch;gap:4px}
+.c2-hero[data-orb="v2"] .c2-call{width:100%}
+.c2-hero[data-orb="v2"] .c2-scan{width:100%;justify-content:center;font-size:17px}
+.c2-hero[data-orb="v2"] .c2-disc{margin-top:8px;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){.c2-hero[data-orb="v2"] .c2-video{display:none!important}}
-/* Orb v2, desktop: the copy column is 26vw (374px at 1440), narrower than button + gap + scan link, so
-   "Scan your site for free" broke over two lines beside the button. The link now keeps one line and, when
-   the pair does not fit, drops under the button, above the disclaimer that qualifies it. */
-@media (min-width:901px){
-.c2-hero[data-orb="v2"] .c2-ctas{flex-wrap:wrap;row-gap:4px}
-/* The approved labels are wider than the 26vw column at 901px. They wrap inside the column so the text stays clear of the solid disk. */
-.c2-hero[data-orb="v2"] .c2-call{max-width:100%;height:auto;min-height:60px;white-space:normal;text-align:center}
-.c2-hero[data-orb="v2"] .c2-scan{max-width:100%;height:auto;min-height:44px;white-space:normal}
-}
-/* Chinese hero headline (content fixes, 2 Dec): two phrase boxes, so it breaks 為 AI 時代而設的 / AI 方案
-   instead of leaving 方案 alone; a box still wraps inside itself on a narrow phone. And from 901 px the scan
-   link takes its own line under the button with its disclaimer below it, as in English. */
-.c2-hero[data-lang^="zh"] #c2-h1>span{display:inline-block}
-@media (min-width:901px){.c2-hero[data-orb="v2"][data-lang^="zh"] .c2-scan{flex-basis:100%}}
-/* Orb v2 on tall windows (round 5, 2 Dec 2026): the plate covers the hero by its height, so on a window
-   narrower than 4:3 it scales up and its centred disk slid left under the copy (69 px at 1024x1366,
-   24-37 px at 901x1000). Anchoring the plate at 40 % keeps the disk clear of the copy column, as the spec
-   above requires; poster and film move together. Landscape windows wider than 4:3 are unchanged. */
-@media (min-width:901px) and (max-aspect-ratio:4/3){
-.c2-hero[data-orb="v2"] :is(.c2-poster,.c2-video){object-position:40% 50%}
-}

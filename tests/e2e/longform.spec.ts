@@ -145,14 +145,16 @@ test("zh-Hans case pages print no Markdown asterisks and no empty headings", asy
   }
 });
 
-// Sales pass (4 Dec 2026): zh-Hans scan is converted from zh-Hant (npm run i18n:hans), so it shares the
-// en / zh-Hant structure (.sec > .container > .prod-sec) instead of its old separate .tess-body layout.
-test("scan keeps its Save PDF note inside the page, beside the result it describes", async ({ page }) => {
+// Option A launch scope: /scan is a GEO readiness consultation request page. No instant-scan
+// promise, disabled URL widget, one-page result, Save PDF note or GEO account link may return.
+test("scan is consultation-only in every locale", async ({ page }) => {
   for (const locale of ["en", "zh-hant", "zh-hans"]) {
     await page.goto(`/${locale}/scan`);
-    const note = page.locator("main p", { hasText: "Save PDF" });
-    await expect(note).toHaveCount(1);
-    expect(await note.evaluate((p) => !!p.closest(".sec .container .prod-sec"))).toBe(true);
+    const main = page.locator("main");
+    await expect(main).not.toContainText(/Save PDF|one-page result|一頁結果|一页结果|GEO account|GEO 帳戶|GEO 账户/);
+    await expect(page.locator(".scan-widget, #scan-url, main [disabled], main [aria-disabled='true']")).toHaveCount(0);
+    await expect(page.locator(".sec .hero-ctas a[href='#results-call']")).toBeVisible();
+    await expect(page.locator("#scan-lead[action='/api/scan']")).toBeVisible();
   }
 });
 

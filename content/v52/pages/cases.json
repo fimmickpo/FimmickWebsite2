@@ -57,7 +57,7 @@
       ],
       "cta": {
         "href": "/en/scan",
-        "label": "Start a GEO readiness scan"
+        "label": "Request a GEO consultation"
       },
       "back": {
         "href": "/en/cases",
@@ -121,7 +121,7 @@
       ],
       "cta": {
         "href": "/zh-hant/scan",
-        "label": "開始 GEO 就緒度體檢"
+        "label": "預約 GEO 就緒度諮詢"
       },
       "back": {
         "href": "/zh-hant/cases",
@@ -167,7 +167,7 @@
         {
           "heading": "下一步",
           "paragraphs": [
-            " 开始 GEO 就绪度体检"
+            " 预约 GEO 就绪度咨询"
           ]
         }
       ],
@@ -223,7 +223,7 @@
       ],
       "cta": {
         "href": "/en/scan",
-        "label": "Start a GEO readiness scan"
+        "label": "Request a GEO consultation"
       },
       "back": {
         "href": "/en/cases",
@@ -275,7 +275,7 @@
       ],
       "cta": {
         "href": "/zh-hant/scan",
-        "label": "開始 GEO 就緒度體檢"
+        "label": "預約 GEO 就緒度諮詢"
       },
       "back": {
         "href": "/zh-hant/cases",
@@ -314,7 +314,7 @@
         {
           "heading": "下一步",
           "paragraphs": [
-            " 开始 GEO 就绪度体检"
+            " 预约 GEO 就绪度咨询"
           ]
         }
       ],

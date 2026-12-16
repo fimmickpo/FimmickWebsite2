@@ -148,11 +148,11 @@ test.describe("4.4 share images", () => {
 });
 
 test.describe("4.5 hero at 1920", () => {
-  test("the headline sits on at most two lines in a copy column at least 640 px wide", async ({ page }) => {
+  test("the headline sits on at most two lines and the copy shares the page grid", async ({ page }) => {
     await page.setViewportSize({ width: 1920, height: 1080 });
     await page.goto("/en");
     await page.waitForTimeout(1500);
-    const { lines, column } = await page.locator("h1").evaluate((h1) => {
+    const { lines, column, left, logoLeft } = await page.locator("h1").evaluate((h1) => {
       const range = document.createRange();
       range.selectNodeContents(h1);
       const size = parseFloat(getComputedStyle(h1).fontSize);
@@ -160,11 +160,14 @@ test.describe("4.5 hero at 1920", () => {
       let lines = 0;
       let current = -Infinity;
       for (const top of tops) if (top > current + size * 0.6) { lines++; current = top; }
-      const copy = h1.closest(".c2-hero")!;
+      const copy = h1.closest(".c2-copy")!;
       const cs = getComputedStyle(copy);
-      return { lines, column: copy.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) };
+      const copyBox = copy.getBoundingClientRect();
+      const logo = document.querySelector<HTMLElement>(".site-header .logo")!.getBoundingClientRect();
+      return { lines, column: copyBox.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), left: copyBox.left, logoLeft: logo.left };
     });
     expect(lines).toBeLessThanOrEqual(2);
-    expect(column).toBeGreaterThanOrEqual(640);
+    expect(column).toBeGreaterThanOrEqual(480);
+    expect(Math.abs(left - logoLeft), "hero copy aligns with the header logo").toBeLessThanOrEqual(1);
   });
 });

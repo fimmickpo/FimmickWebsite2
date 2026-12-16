@@ -51,7 +51,7 @@ describe("t839s3994 public fields", () => {
     expect(publishedMain("en", "products/crm-ops")).not.toContain("What is live today");
     expect(publishedMain("en", "products/geo")).toContain("Help AI search engines read and assess your website accurately — backed by weekly AI-agent monitoring and optimisation.");
     expect(publishedMain("en", "products/geo")).not.toContain("does not track AI mentions or guarantee citations");
-    expect(publishedMain("zh-hans", "scan")).toContain("体检量度的是就绪程度");
+    expect(publishedMain("zh-hans", "scan")).toContain("本页不提供即时扫描、仪表板或自动 PDF 报告");
     // Approved rewrite (23 Nov 2026): the intro points to the booking form first, email second. The form's
     // status line still says a request does not confirm a meeting (lib/v52/booking.ts).
     expect(publishedMain("en", "contact")).toContain("Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.");

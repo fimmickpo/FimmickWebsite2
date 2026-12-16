@@ -195,7 +195,7 @@ export function CompanyCloser({ locale, title, body }: { locale: Locale; title?:
             {BOOKING_LABEL[locale]}
           </Link>
           <Link className="btn btn-secondary btn-ondark btn-lg" href={href(locale, "/scan")}>
-            {en ? "Start a GEO readiness scan" : zh("開始 GEO 就緒度體檢", locale)}
+            {en ? "Request a GEO consultation" : zh("預約 GEO 就緒度諮詢", locale)}
           </Link>
           <p className="co-closer__contact">
             <a href="mailto:business@fimmick.com">business@fimmick.com</a>
