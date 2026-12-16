@@ -1,6 +1,6 @@
 # Track 0 Launch Status — Automated Pre-Cutover Evidence (16 Dec 2026; Phase 2A update 17 Dec 2026)
 
-**Status (updated 17 Dec 2026, 04:15 HKT):** PR [#150](https://github.com/fimmickpo/FimmickWebsite2/pull/150) merged to `main` as `688e364`. Phase 2A was committed in `76d46bc` (T2A.1), `3e234ad` (T2A.2), `03bb456` (T2A.3), `b3434cd` (T2A.4), `ca40bfd` (T2A.5) and `1d496cf` (Vercel `sin1` region), then merged to `main` as `29a3f99` via PR [#151](https://github.com/fimmickpo/FimmickWebsite2/pull/151) and deployed by Vercel to the project's **production** environment (`fimmick-website2-orcin.vercel.app`, deployment `fimmick-website2-o3icvapgr-fimmick.vercel.app`). The scan was validated on production (section 3). `www.fimmick.com` is **not** attached to this Vercel project and was not changed. Track 0 is still **not** complete: owner sign-offs, production env (`OPENROUTER_API_KEY`, `LEAD_WEBHOOK_URL`, GTM/Upstash), real lead delivery, DNS cutover and the smoke checklist remain owner-gated (T0.2–T0.3, T0.5–T0.6).
+**Status (updated 17 Dec 2026, 04:50 HKT):** PR [#150](https://github.com/fimmickpo/FimmickWebsite2/pull/150) merged to `main` as `688e364`. Phase 2A was committed in `76d46bc` (T2A.1), `3e234ad` (T2A.2), `03bb456` (T2A.3), `b3434cd` (T2A.4), `ca40bfd` (T2A.5) and `1d496cf` (Vercel `sin1` region), then merged to `main` as `29a3f99` via PR [#151](https://github.com/fimmickpo/FimmickWebsite2/pull/151) and deployed by Vercel to the project's **production** environment (`fimmick-website2-orcin.vercel.app`). `OPENROUTER_API_KEY` is now set in Vercel Production; after a redeploy from `main` `74e3eec` (deployment `fimmick-website2-2vg0lmpwa-fimmick.vercel.app`, `dpl_GESuGZWZu87Sb1wYZ8WAMJFc4QqK`), the **full 20 checks were verified on production** (`nextjs.org`: 20/20 assessed, 9.2s; details in section 3). `www.fimmick.com` is **not** attached to this Vercel project and was not changed. Track 0 is still **not** complete: `LEAD_WEBHOOK_URL` (still absent from the project), GTM/Upstash, owner sign-offs, real lead delivery, DNS cutover and the smoke checklist remain owner-gated (T0.2–T0.3, T0.5–T0.6).
 
 **Phase 2A plan:** [`docs/superpowers/plans/2026-12-16-phase-2a-geo-scan-mvp.md`](../superpowers/plans/2026-12-16-phase-2a-geo-scan-mvp.md). The Option A consultation-only `/scan` scope recorded below is **historical**: Phase 2A supersedes it with the free, stateless GEO readiness scan (`POST /api/geo-scan`) and keeps the consultation form posting to `/api/scan` below.
 
@@ -81,7 +81,7 @@ Complete section 1 of [`LAUNCH-CHECKLIST.md`](LAUNCH-CHECKLIST.md) with names/da
 
 - `vercel inspect <production> --scope fimmick -F json`: the `api/geo-scan` lambda is deployed to `["sin1"]` with `runtime: nodejs26.x`, `timeout: 60`, `memorySize: 2048`; all functions and middleware are in `sin1`. The build's `.next/server/functions-config-manifest.json` also shows `/api/geo-scan` with `maxDuration: 60`.
 - Why production directly: the Vercel plan has no **Protection Bypass for Automation**, and the CLI/connector accounts lack permission to create one (403). The owner approved deploying the CI-green branch to production instead of bypassing the protected preview. No public/shareable preview link was created.
-- Vercel env (verified via the Vercel API, 17 Dec 2026): production now has `SITE_ENV=production` and `OPENROUTER_API_KEY` (sensitive, production target); preview has none. `LEAD_WEBHOOK_URL`, `NEXT_PUBLIC_GTM_ID`, `WIKIPEDIA_USER_AGENT` and Upstash are **not configured**. The earlier 18/20 validation was before the key was set; the redeploy and 20-check validation are recorded below.
+- Vercel env (verified via the Vercel API, 17 Dec 2026): production has `SITE_ENV=production` and `OPENROUTER_API_KEY` (sensitive, production target); preview has none. `LEAD_WEBHOOK_URL`, `NEXT_PUBLIC_GTM_ID`, `WIKIPEDIA_USER_AGENT` and Upstash are **not configured** (re-checked after the redeploy). A redeploy from `main` `74e3eec` (PR #153) produced production deployment `fimmick-website2-2vg0lmpwa-fimmick.vercel.app` (`dpl_GESuGZWZu87Sb1wYZ8WAMJFc4QqK`, `● Ready`, `sin1`) so the provider key took effect.
 
 ### Production validation (`https://fimmick-website2-orcin.vercel.app`)
 
@@ -114,6 +114,19 @@ Evidence: `C:\Users\laich\Documents\FimmickWebsite2\work\audit-t2a6\prod-validat
 - POST `/api/scan` with a valid payload and no `LEAD_WEBHOOK_URL` → **503** `{ ok: false, error: "unconfigured" }` (never success); an invalid payload → 422 with field errors.
 - Note: without Upstash the scan limit is per function instance, so the exact 5-per-10-minute cap is not guaranteed across instances; 429 appeared once the same instance counted beyond 5. Configure Upstash for a shared limit.
 
+### 20-check validation after `OPENROUTER_API_KEY` (production)
+
+Evidence: `C:\Users\laich\Documents\FimmickWebsite2\work\audit-t2a6\prod-20-check.json` (17 Dec 2026, `https://fimmick-website2-orcin.vercel.app`).
+
+| Case | HTTP | Time | Result |
+|---|---|---|---|
+| `https://nextjs.org/` (API) | 200 | 9.2s | **20/20 assessed**, 64.5 C, 8 fixes; c18 `factual_density_warn` (collection complete, qualityScore 21.5), c19 `topical_authority_pass` (topicalCoverageScore 89, 5 clusters); geo bucket 12.5/25 |
+| `https://example.com/` (API) | 200 | 2.0s | **19/20 assessed**, 14.17 F, 18 fixes; c18 `factual_density_warn` (qualityScore 20.02); c19 `topical_authority_no_sitemap` → `collection: "unsupported"`, `reason: "no-input"` — correctly unassessed because the site has no sitemap, not an AI failure |
+| Browser `/en/scan` (`example.com`) | 200 | 2.2s | UI shows "19 of 20 checks assessed", 20 check rows, c18 pill "Warning", c19 pill "Not assessed", counts "1 passed 1 warnings 17 failed 1 not assessed", no console errors |
+
+- The provider-backed checks are now running: c18/c19 return real statuses/messages and `geoDetails` instead of `*_unavailable`.
+- Timings remain far inside the 60-second function limit (9.2s for the well-optimised site with both AI checks assessed).
+
 ### Local real-scan validation (earlier, built review server, outbound HTTPS, no provider key)
 
 Evidence: `C:\Users\laich\Documents\FimmickWebsite2\work\audit-t2a6\local-real-scan.json`.
@@ -144,7 +157,7 @@ Evidence: `C:\Users\laich\Documents\FimmickWebsite2\work\audit-t2a6\local-real-s
 
 ### Remaining owner / ops / legal items
 
-1. **Done:** `OPENROUTER_API_KEY` is set in Vercel Production (17 Dec 2026); the redeploy and 20-check validation results are appended below. **Still open:** set `LEAD_WEBHOOK_URL` (+ token if required) so the consultation form delivers leads instead of the 503/email fallback. Optional: `NEXT_PUBLIC_GTM_ID`, `UPSTASH_REDIS_REST_URL`/`TOKEN` for a shared 5-per-10-minute limit, `WIKIPEDIA_USER_AGENT`.
+1. **Done:** `OPENROUTER_API_KEY` is set in Vercel Production (17 Dec 2026) and the redeploy verified the full 20 checks (20/20 assessed on `nextjs.org`). **Still open:** `LEAD_WEBHOOK_URL` is still absent from the project (re-checked after the redeploy), so the consultation form remains at the 503/email fallback; set it (+ token if required) to deliver leads. Optional: `NEXT_PUBLIC_GTM_ID`, `UPSTASH_REDIS_REST_URL`/`TOKEN` for a shared 5-per-10-minute limit, `WIKIPEDIA_USER_AGENT`.
 2. Final copy + legal sign-off for scan copy, check explanations and the provider disclosure (section 1 of [`LAUNCH-CHECKLIST.md`](LAUNCH-CHECKLIST.md)).
 3. `www.fimmick.com` cutover: this Vercel project's production aliases are updated (`fimmick-website2-orcin.vercel.app` etc.), but `www.fimmick.com` is not attached and remains unchanged. Use the full launch checklist, production env and `verify-production.mjs` before attaching the domain, then re-run the smoke checklist.
 
