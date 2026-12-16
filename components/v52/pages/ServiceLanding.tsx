@@ -86,6 +86,7 @@ export function ServiceLanding({ id, content, locale }: { id: string; content: S
           </div>
         ) : heroScreen ? (
           <figure className={heroScreen.src.includes("geo-sample-report-card") ? "service-hero-screen service-hero-screen--portrait" : "service-hero-screen"}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- an approved hero screen served as is */}
             <img src={heroScreen.src} alt={heroScreen.alt} />
           </figure>
         ) : undefined}
