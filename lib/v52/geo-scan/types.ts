@@ -111,6 +111,25 @@ export type RegionCode =
 
 export type AuthorityTier = "tier1" | "tier2" | "tier3" | "other" | "blacklist";
 
+export interface AuthorityBreakdown {
+  layer1_tld: { baseScore: number; category: string };
+  layer2_signals: { signalScore: number; signals: Record<string, unknown> };
+  layer3_industry: { score: number; tier: AuthorityTier; multiplier: number };
+  layer4_regional: { score: number; tier: AuthorityTier };
+  layer5_dynamic: {
+    zScore: number;
+    dynamicBoost: number;
+    citationFrequency90d: number;
+  } | null;
+  finalScore: number;
+  tier: AuthorityTier;
+  totalScore?: number;
+  layer1Score?: number;
+  layer2Score?: number;
+  layer3Score?: number;
+  layer4Score?: number;
+}
+
 export interface CheckContext {
   industry: IndustryCode;
   region: RegionCode;

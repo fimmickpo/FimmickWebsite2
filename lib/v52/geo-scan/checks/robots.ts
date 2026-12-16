@@ -1,5 +1,34 @@
 import { AI_CRAWLER_ROLES, evaluateRobotsPolicy } from "../robots-policy";
+import type { PublicUrlFetch } from "../public-url";
 import type { CheckResult, CollectorAccess } from "../types";
+import { GEO_SCAN_USER_AGENT } from "../user-agent";
+
+export async function checkRobots(baseUrl: string, fetcher: PublicUrlFetch): Promise<CheckResult> {
+  const robotsUrl = new URL("/robots.txt", baseUrl).toString();
+  try {
+    const response = await fetcher(robotsUrl, {
+      signal: AbortSignal.timeout(8000),
+      headers: { "User-Agent": GEO_SCAN_USER_AGENT },
+    });
+    if (!response.ok) {
+      const observedAbsence = response.status === 404 || response.status === 410;
+      return {
+        status: "fail",
+        message: "robots_not_found",
+        diagnostic: observedAbsence
+          ? { collection: "complete" }
+          : { collection: "failed", reason: "fetch-failed" },
+      };
+    }
+    return analyzeRobotsTxt(await response.text());
+  } catch {
+    return {
+      status: "fail",
+      message: "robots_fetch_error",
+      diagnostic: { collection: "failed", reason: "fetch-failed" },
+    };
+  }
+}
 
 export function analyzeRobotsTxt(text: string): CheckResult {
   const collectorAccess: CollectorAccess[] = AI_CRAWLER_ROLES.filter(

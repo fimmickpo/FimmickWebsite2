@@ -1,7 +1,8 @@
+import { GEO_SCAN_USER_AGENT } from "./user-agent";
+
 export type SitemapFetcher = (url: URL, init: RequestInit) => Promise<Response>;
 
 const MAX_URLS = 200;
-const USER_AGENT = "FimmickWebsite2/1.0 (https://www.fimmick.com)";
 
 function locs(xml: string): string[] {
   return (xml.match(/<loc>([^<]+)<\/loc>/g) ?? []).map((match) =>
@@ -15,7 +16,7 @@ export async function fetchSitemapPageUrls(
   { timeoutMs }: { timeoutMs: number },
 ): Promise<string[]> {
   const signal = AbortSignal.timeout(timeoutMs);
-  const init = { headers: { "User-Agent": USER_AGENT }, signal };
+  const init = { headers: { "User-Agent": GEO_SCAN_USER_AGENT }, signal };
   const origin = new URL(baseUrl).origin;
 
   const root = await fetcher(new URL("/sitemap.xml", baseUrl), init);

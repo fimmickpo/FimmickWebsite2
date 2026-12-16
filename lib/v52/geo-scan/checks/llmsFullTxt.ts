@@ -1,4 +1,35 @@
+import type { PublicUrlFetch } from "../public-url";
 import type { CheckResult } from "../types";
+import { GEO_SCAN_USER_AGENT } from "../user-agent";
+
+export async function checkLlmsFullTxt(
+  baseUrl: string,
+  fetcher: PublicUrlFetch,
+): Promise<CheckResult> {
+  try {
+    const response = await fetcher(new URL("/llms.txt", baseUrl).toString(), {
+      headers: { "User-Agent": GEO_SCAN_USER_AGENT },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) {
+      if (response.status === 404 || response.status === 410) {
+        return { status: "fail", message: "llms_full_txt_missing" };
+      }
+      return {
+        status: "fail",
+        message: "llms_full_txt_fetch_error",
+        diagnostic: { collection: "failed", reason: "fetch-failed" },
+      };
+    }
+    return analyzeLlmsFullTxt(await response.text(), baseUrl);
+  } catch {
+    return {
+      status: "fail",
+      message: "llms_full_txt_fetch_error",
+      diagnostic: { collection: "failed", reason: "fetch-failed" },
+    };
+  }
+}
 
 export function analyzeLlmsFullTxt(text: string, baseUrl: string): CheckResult {
   if (!text.trim()) return { status: "fail", message: "llms_full_txt_missing" };
