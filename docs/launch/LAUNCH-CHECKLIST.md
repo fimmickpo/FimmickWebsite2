@@ -68,7 +68,7 @@
 - [ ] Set server-only `OPENROUTER_API_KEY` in the production scope (confirmed for launch so all 20 checks run). Without it, c18/c19 degrade to unassessed and the 18 deterministic checks still run. Verify the key never appears in client bundles or responses.
 - [ ] Optionally set `WIKIPEDIA_USER_AGENT` (contact user agent for Wikipedia/Tranco authority lookups; defaults to `FimmickWebsite2/1.0 (https://www.fimmick.com)`).
 - [ ] Configure shared Upstash Redis (`UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` or the Vercel `KV_REST_API_*` pair) so the scan limit (5 scans per IP per 10 minutes, scope `geo-scan`) and lead-form limits (5 per IP per 10 minutes) are shared across instances; without it the per-instance fallback applies.
-- [ ] Confirm on preview that `/api/geo-scan` runs with `maxDuration = 60` and the Asia function region (preferred `sin1`), and that a real scan completes inside 60 seconds. No database, auth or Stripe variables are required.
+- [ ] Confirm on preview (`vercel inspect <preview-url> --scope fimmick`) that Vercel functions run in `sin1` (`vercel.json` `regions`), `/api/geo-scan` has `maxDuration = 60`, and a real scan completes inside 60 seconds. No database, auth or Stripe variables are required.
 - [ ] Confirm consent behavior for EU/EEA/UK/mainland-China visitors and the privacy-reviewed GTM tags.
 - [ ] Run `BASE_URL=<preview> node scripts/launch/verify-production.mjs --expect=review` on a preview build; do not promote it.
 - [ ] Build production on the exact shipping commit; run `BASE_URL=<production-deployment> CANONICAL_ORIGIN=https://www.fimmick.com node scripts/launch/verify-production.mjs --gtm=<id>`.

@@ -22,7 +22,7 @@ This file is the short, current procedure. The full history, the environment var
 - `OPENROUTER_API_KEY` — server-only, confirmed for launch so all 20 checks run (c18 factual density + c19 topical authority). Without it, those two checks return unassessed and the 18 deterministic checks still run; provider outages never count as customer-site failures.
 - `WIKIPEDIA_USER_AGENT` — optional contact user agent for Wikipedia / Tranco authority lookups; defaults to `FimmickWebsite2/1.0 (https://www.fimmick.com)`.
 - `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` / `KV_REST_API_TOKEN`) — optional shared store so the scan limit (5 scans per IP per 10 minutes, scope `geo-scan`) and lead-form limit (5 per IP per 10 minutes) apply across instances; otherwise the per-instance fallback applies.
-- `/api/geo-scan` sets `maxDuration = 60`; verify on preview that the Vercel plan allows it and which Asia region the function runs in (preferred `sin1`). No database, auth or Stripe variables are used: scan results are stateless.
+- `/api/geo-scan` sets `maxDuration = 60` and `vercel.json` pins functions to `sin1` (Singapore); verify both on preview with `vercel inspect <preview-url> --scope fimmick`. No database, auth or Stripe variables are used: scan results are stateless.
 
 ## Launch procedure
 
