@@ -4,6 +4,8 @@
 
 **Launch rule:** Every box is ticked with an owner and evidence before DNS/indexing cutover. Do not promote a review/noindex build.
 
+**Current state (17 Dec 2026):** Phase 2A is merged (`main` `29a3f99`, PR #151) and deployed to this Vercel project's production environment (`https://fimmick-website2-orcin.vercel.app`); the scan was validated there (see [`TRACK-0-STATUS.md`](TRACK-0-STATUS.md)). Production env currently has only `SITE_ENV=production`: `OPENROUTER_API_KEY`, `LEAD_WEBHOOK_URL`, `NEXT_PUBLIC_GTM_ID`, Upstash and `WIKIPEDIA_USER_AGENT` remain open (section 5), as do the content/legal sign-offs (section 1). `www.fimmick.com` is not attached to this Vercel project yet and is unchanged.
+
 ## 1. Scope and content decisions
 
 - [ ] **Phase 2A scan scope approved:** `/scan` runs the real, free, stateless scan (`POST /api/geo-scan`, up to 20 checks) and keeps the consultation request form posting to `/api/scan` below it. No accounts, saved history, share links, automatic report emails or citation/ranking guarantees. The Option A consultation-only `/scan` scope is superseded.
