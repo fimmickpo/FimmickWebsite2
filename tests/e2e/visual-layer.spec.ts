@@ -638,9 +638,12 @@ test("product heroes show the loop or an approved screen", async ({ page }) => {
 
   await page.goto("/en/products/ad-copilot");
   await expect(hero().locator(".vl-feature")).toHaveCount(1);
+  await expect(hero().locator(".vl-feature img")).toHaveAttribute("src", "/media/product-screens/ads-analysis.png");
   await expect(hero().locator(".vl-feature img")).toHaveAttribute("fetchpriority", "high");
   await expect(hero().locator(".vl-feature")).toBeVisible();
   await expect(hero().locator("img.infographic")).toHaveCount(0);
+  const stillSrcs = await page.locator("main img.still").evaluateAll((imgs) => imgs.map((img) => img.getAttribute("src")));
+  expect(stillSrcs[0]).toBe("/media/product-screens/ads-overview.png");
 
   await page.goto("/en/products/ai-ops");
   await expect(hero().locator("img.infographic")).toHaveCount(1);
