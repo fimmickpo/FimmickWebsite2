@@ -10,6 +10,8 @@ The conversion is **an accepted request**: `lead_submitted` with `form: call` fr
 
 Booking and scan CTAs send `cta_clicked` before navigation: `cta: book` for a booking button to `#book`, `cta: scan` for a `/scan` link, and `cta: contact` for any other contact link. `intent` is allowlisted to the enquiry intents (unknown values become `other`), while `placement` and `path` say where the click happened. The last CTA click is kept in `sessionStorage` (`fm_cta`) only when a production data layer exists and analytics consent allows storage, with those IDs and a 30-minute expiry but no personal data. `form_started`, `lead_submitted` and `lead_failed` copy it as `origin_cta`, `origin_placement`, `origin_path` and `origin_intent` only when the CTA matches that form's funnel (`scan` to scan; `book` or `contact` to the call form). A successful delivery clears it; withdrawing consent or expiry also clears it. This joins the page view, CTA click and accepted lead by origin; it stores no visitor ID.
 
+The lead webhook separately receives the validated CTA origin, `landingPath` and the five allowlisted UTM IDs (`utmSource`, `utmMedium`, `utmCampaign`, `utmContent`, `utmTerm`), with empty strings when unavailable. They are stored only with analytics storage consent, are not pushed to `dataLayer`, and are validated again by the API; see [`docs/track-2/T2A-revenue-conversion.md`](track-2/T2A-revenue-conversion.md) for the CRM contract.
+
 | `placement` | Where the booking button (or email link) sits |
 | --- | --- |
 | `header` | the header button, or the pinned button in the mobile menu |

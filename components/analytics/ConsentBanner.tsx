@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CONSENT_SETTINGS_HASH, bannerNeeded, choiceCookie, type ConsentChoice } from "@/lib/analytics/consent.mjs";
 import type { ConsentCopy } from "@/lib/analytics/consent-copy";
-import { forgetCta } from "@/lib/analytics/attribution";
+import { forgetCta, forgetLeadAttribution, rememberLanding } from "@/lib/analytics/attribution";
 import styles from "./ConsentBanner.module.css";
 
 declare global {
@@ -31,7 +31,12 @@ export function ConsentBanner({ copy, policyHref }: { copy: ConsentCopy; policyH
   function choose(choice: ConsentChoice) {
     document.cookie = choiceCookie(choice, { secure: window.location.protocol === "https:" });
     window.gtag?.("consent", "update", { analytics_storage: choice });
-    if (choice === "denied") forgetCta();
+    if (choice === "denied") {
+      forgetCta();
+      forgetLeadAttribution();
+    } else {
+      rememberLanding(window.location.pathname, window.location.search);
+    }
     if (window.location.hash === CONSENT_SETTINGS_HASH) {
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
     }

@@ -4,12 +4,13 @@
  * option values must match these (that module checks the option values when it loads).
  */
 import { locales, type Locale } from "@/lib/i18n";
+import { parseLeadAttribution, type LeadAttribution } from "@/lib/lead-attribution";
 
 /** Option values. Labels are per locale in the catalog markup. */
 export const INDUSTRIES = ["property", "b2b", "food-beverage", "hospitality", "ecommerce", "education", "other"] as const;
 export const SOURCES = ["search", "ai-assistant", "social", "event", "partner", "other"] as const;
 
-export type ScanLead = {
+export type ScanLead = LeadAttribution & {
   locale: Locale;
   name: string;
   email: string;
@@ -99,6 +100,7 @@ export function parseScanLead(input: Input): LeadResult {
       phone,
       consentContact: true,
       consentUpdates: checked(input, "consent_updates"),
+      ...parseLeadAttribution(input, "scan"),
     },
   };
 }
@@ -109,7 +111,7 @@ export function parseScanLead(input: Input): LeadResult {
  */
 export const PREFERRED_TIMES = ["weekday-morning", "weekday-afternoon", "any"] as const;
 
-export type CallLead = {
+export type CallLead = LeadAttribution & {
   locale: Locale;
   name: string;
   email: string;
@@ -156,6 +158,7 @@ export function parseCallLead(input: Input): { ok: true; lead: CallLead; spam: b
       message,
       consentContact: true,
       consentUpdates: checked(input, "consent_updates"),
+      ...parseLeadAttribution(input, "call"),
     },
   };
 }

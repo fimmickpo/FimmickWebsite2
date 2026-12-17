@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { track } from "@/lib/analytics";
-import { rememberCta, safeEventId, type CtaName } from "@/lib/analytics/attribution";
+import { rememberCta, rememberLanding, rememberLeadOrigin, safeEventId, type CtaName } from "@/lib/analytics/attribution";
 import { canonicalIntent } from "@/lib/intent-parse";
 
 const LOCALE_PATH = /^\/(en|zh-hant|zh-hans)(\/|$)/;
@@ -27,11 +27,12 @@ function placement(link: Element): string {
 /**
  * One delegated listener for the site's link events (docs/analytics.md), so no component has to wire
  * them: calls to action that open the enquiry form (with their intent and placement), language
- * changes and links that leave the site. It only reads the link that was clicked; `track` sends
- * nothing until GTM has created the dataLayer (production builds only).
+ * changes and links that leave the site. It also records the tab's consent-gated landing attribution;
+ * `track` sends nothing until GTM has created the dataLayer (production builds only).
  */
 export function ClickTracker() {
   useEffect(() => {
+    rememberLanding(window.location.pathname, window.location.search);
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.("a[href]");
       if (!link) return;
@@ -62,6 +63,7 @@ export function ClickTracker() {
         const context = { cta, intent, placement: placement(link), path: window.location.pathname };
         track("cta_clicked", context);
         rememberCta(context);
+        rememberLeadOrigin(context);
       }
     };
     document.addEventListener("click", onClick, { capture: true });

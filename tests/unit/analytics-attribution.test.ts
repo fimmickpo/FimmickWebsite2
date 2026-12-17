@@ -2,9 +2,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   CTA_TTL_MS,
   ctaMatchesForm,
+  leadAttribution,
   parseCtaContext,
+  readLanding,
   readCta,
+  readLeadOrigin,
+  rememberLanding,
   rememberCta,
+  rememberLeadOrigin,
   safeChoice,
   safeEventId,
 } from "@/lib/analytics/attribution";
@@ -79,7 +84,10 @@ function installBrowser({ dataLayer = [] as unknown[] | null, cookie = "" } = {}
   return { store, doc };
 }
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 describe("CTA origin storage", () => {
   it("stores nothing without a production data layer", () => {
@@ -106,5 +114,79 @@ describe("CTA origin storage", () => {
     expect(readCta(20_000 + CTA_TTL_MS - 1)).toEqual(context);
     expect(readCta(20_000 + CTA_TTL_MS + 1)).toBeNull();
     expect(store.size).toBe(0);
+  });
+
+  it("stores the first landing path and allowlisted UTM IDs with consent, without requiring GTM", () => {
+    const { store, doc } = installBrowser({ dataLayer: null });
+    rememberLanding(
+      "/en/products/geo",
+      "?utm_source=Newsletter&utm_medium=email&utm_campaign=geo_launch&utm_content=private%40example.com&ref=secret",
+    );
+    expect(readLanding()).toEqual({
+      landingPath: "/en/products/geo",
+      utmSource: "newsletter",
+      utmMedium: "email",
+      utmCampaign: "geo_launch",
+      utmContent: "",
+      utmTerm: "",
+    });
+    rememberLanding("/en/contact", "?utm_source=other&utm_campaign=later");
+    expect(readLanding()).toMatchObject({ landingPath: "/en/products/geo", utmSource: "newsletter", utmCampaign: "geo_launch" });
+    doc.cookie = "fm_cr=1";
+    expect(readLanding()).toBeNull();
+    expect(store.size).toBe(0);
+  });
+
+  it("does not store landing or CRM origin when consent is denied", () => {
+    const { store } = installBrowser({ dataLayer: null, cookie: "fm_cr=1" });
+    rememberLanding("/en/products/geo", "?utm_source=newsletter");
+    rememberLeadOrigin(context);
+    expect(store.size).toBe(0);
+  });
+
+  it("stores a consent-gated CRM origin for the lead payload and expires it", () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(10_000);
+    const { store } = installBrowser({ dataLayer: null });
+    rememberLeadOrigin(context);
+    rememberLanding("/en/products/geo", "?utm_source=Newsletter&utm_medium=email");
+    expect(readLeadOrigin()).toEqual(context);
+    expect(leadAttribution("call")).toEqual({
+      payload: {
+        originCta: "book",
+        originPlacement: "hero",
+        originPath: "/en/products/geo",
+        originIntent: "general",
+        landingPath: "/en/products/geo",
+        utmSource: "newsletter",
+        utmMedium: "email",
+        utmCampaign: "",
+        utmContent: "",
+        utmTerm: "",
+      },
+      fields: {
+        origin_cta: "book",
+        origin_placement: "hero",
+        origin_path: "/en/products/geo",
+        origin_intent: "general",
+        landing_path: "/en/products/geo",
+        utm_source: "newsletter",
+        utm_medium: "email",
+        utm_campaign: "",
+        utm_content: "",
+        utm_term: "",
+      },
+    });
+    expect(leadAttribution("scan").payload).toMatchObject({
+      originCta: "",
+      originPlacement: "",
+      originPath: "",
+      originIntent: "",
+      landingPath: "/en/products/geo",
+      utmSource: "newsletter",
+    });
+    now.mockReturnValue(10_000 + CTA_TTL_MS + 1);
+    expect(readLeadOrigin()).toBeNull();
+    expect(store.has("fm_lead_origin")).toBe(false);
+    expect(leadAttribution("call").payload.originCta).toBe("");
   });
 });

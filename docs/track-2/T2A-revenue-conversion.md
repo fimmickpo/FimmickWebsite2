@@ -22,11 +22,34 @@ Preview validation remain go-live steps.
   after a successful lead, expiry or withdrawal of consent. See [`docs/analytics.md`](../analytics.md) for the
   event table and GTM container setup.
 
+## T2A.2 — CRM attribution
+
+**Status:** Implemented on this branch; local tests pass. The payload contract is ready for the owner's CRM
+field mapping and privacy-wording confirmation before campaign attribution is relied on in production.
+
+- Both lead webhooks now carry the validated fields `originCta`, `originPlacement`, `originPath`,
+  `originIntent`, `landingPath`, `utmSource`, `utmMedium`, `utmCampaign`, `utmContent` and `utmTerm`. Every
+  field is an empty string when unavailable, so the schema stays stable for CRM mapping.
+- `landingPath` is the first locale-prefixed site path in the tab (no query, hash, userinfo or control
+  characters; bounded to 100 characters). Only the five allowlisted query parameters `utm_source`,
+  `utm_medium`, `utm_campaign`, `utm_content` and `utm_term` are read. Their values are lowercased and limited
+  to `[a-z0-9][a-z0-9_-]{0,39}`; free text, email addresses, URLs and unknown parameters are discarded. No raw
+  query string is stored or forwarded.
+- Browser storage is split by purpose. `fm_landing` keeps the first landing/UTM IDs for the tab and
+  `fm_lead_origin` keeps the latest CTA origin with the same 30-minute expiry and same-funnel rule as
+  analytics. Both require analytics storage consent (`defaultAnalyticsStorage(document.cookie) === "granted"`);
+  denial clears them, and a delivered lead clears `fm_lead_origin` while keeping the session's landing/UTM
+  context. These CRM fields work without GTM because they do not depend on `window.dataLayer`.
+- With JavaScript, the form submit appends `origin_cta`, `origin_placement`, `origin_path`, `origin_intent`,
+  `landing_path`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` and `utm_term` to the request body.
+  Without JavaScript those fields are absent and the server stores empty strings. The API revalidates every
+  value in `lib/lead-attribution.ts`: an invalid value or an origin from the other funnel is dropped, never
+  treated as a form error.
+- The legal/privacy copy has not been changed here. The owner and legal reviewer must confirm the CRM field
+  mapping and any privacy/cookie wording update before launch.
+
 ## Next
 
-- **T2A.2 — CRM attribution:** carry the validated origin CTA, landing path and allowlisted UTM fields into the
-  lead webhook payload after the owner confirms the CRM schema and privacy wording. Keep the values IDs only
-  and bounded; do not forward free text or query strings.
 - **T2A.3 — Funnel UX and qualification:** test clearer form labels, preferred-time options and optional
   qualification fields with copy, privacy and legal approval. Measure `form_started` to `lead_submitted`.
 - **T2A.4 — Reporting cadence:** define a qualified lead in the CRM, review `lead_submitted` by origin

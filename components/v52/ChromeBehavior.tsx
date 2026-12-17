@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { track } from "@/lib/analytics";
-import { ctaMatchesForm, forgetCta, readCta, safeChoice } from "@/lib/analytics/attribution";
+import { ctaMatchesForm, forgetCta, forgetLeadOrigin, leadAttribution, readCta, safeChoice } from "@/lib/analytics/attribution";
 import { stripLocale } from "@/lib/i18n";
 import { INDUSTRIES, PREFERRED_TIMES, SOURCES } from "@/lib/lead";
 import { safeQueryForLocaleSwitch } from "@/lib/safe-query";
@@ -257,6 +257,8 @@ export function ChromeBehavior() {
               ? { preferred_time: safeChoice(formData.get("preferred_time"), PREFERRED_TIMES) }
               : {};
         const context = eventContext(extra);
+        const attribution = leadAttribution(leadForm);
+        for (const [key, value] of Object.entries(attribution.fields)) formData.set(key, value);
         try {
           const res = await fetch(form.action, {
             method: "POST",
@@ -271,6 +273,7 @@ export function ChromeBehavior() {
             if (data.delivered === true) {
               track("lead_submitted", context);
               forgetCta();
+              forgetLeadOrigin();
             }
           } else {
             show(failed);

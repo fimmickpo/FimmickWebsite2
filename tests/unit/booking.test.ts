@@ -47,6 +47,10 @@ describe("parseCallLead", () => {
     const r = parseCallLead(valid);
     expect(r.ok && r.lead).toMatchObject({ preferredTime: "", message: "", phone: "", consentContact: true });
   });
+  it("drops a scan origin from the call form", () => {
+    const r = parseCallLead({ ...valid, origin_cta: "scan", origin_placement: "hero", origin_path: "/en/scan", origin_intent: "general" });
+    expect(r.ok && r.lead).toMatchObject({ originCta: "", originPlacement: "", originPath: "", originIntent: "" });
+  });
   it("names invalid fields", () => {
     expect(parseCallLead({ locale: "en", email: "x", preferred_time: "midnight", phone: "abc" })).toEqual({ ok: false, errors: ["name", "email", "company", "phone", "preferredTime", "consentContact"] });
   });
@@ -77,6 +81,39 @@ describe("POST /api/contact", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true, delivered: true });
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ type: "call_request", page: "/zh-hans/contact", preferredTime: "any", message: "Hello" });
+  });
+  it("carries validated call attribution and drops free text", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));
+    const res = await post(
+      {
+        ...valid,
+        origin_cta: "book",
+        origin_placement: "closing_band",
+        origin_path: "/en/products/geo",
+        origin_intent: "demo",
+        landing_path: "/en/products/geo",
+        utm_source: "LinkedIn",
+        utm_medium: "paid_social",
+        utm_campaign: "geo_q1",
+        utm_content: "https://example.com",
+        utm_term: "a@b.com",
+      },
+      "application/json",
+      "10.1.0.4",
+    );
+    expect(res.status).toBe(200);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
+      originCta: "book",
+      originPlacement: "closing_band",
+      originPath: "/en/products/geo",
+      originIntent: "demo",
+      landingPath: "/en/products/geo",
+      utmSource: "linkedin",
+      utmMedium: "paid_social",
+      utmCampaign: "geo_q1",
+      utmContent: "",
+      utmTerm: "",
+    });
   });
   it("redirects a no-JavaScript post to #book-sent or #book-error", async () => {
     fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));

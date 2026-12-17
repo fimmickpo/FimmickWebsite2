@@ -84,7 +84,67 @@ describe("POST /api/scan", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("https://hooks.example.test/lead");
     expect(init.headers.authorization).toBe("Bearer t0ken");
-    expect(JSON.parse(init.body)).toMatchObject({ type: "scan_call_request", page: "/en/scan", email: "tai.man@example.com", consentContact: true });
+    expect(JSON.parse(init.body)).toMatchObject({
+      type: "scan_call_request",
+      page: "/en/scan",
+      email: "tai.man@example.com",
+      consentContact: true,
+      originCta: "",
+      landingPath: "",
+      utmSource: "",
+    });
+  });
+
+  it("forwards validated scan attribution and drops free text", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));
+    const res = await post({
+      ...valid,
+      origin_cta: "scan",
+      origin_placement: "hero",
+      origin_path: "/en/products/geo",
+      origin_intent: "audit",
+      landing_path: "/en/products/geo",
+      utm_source: "Newsletter",
+      utm_medium: "email",
+      utm_campaign: "geo_launch",
+      utm_content: "private@example.com",
+      utm_term: "free text",
+    });
+    expect(res.status).toBe(200);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
+      originCta: "scan",
+      originPlacement: "hero",
+      originPath: "/en/products/geo",
+      originIntent: "transformation",
+      landingPath: "/en/products/geo",
+      utmSource: "newsletter",
+      utmMedium: "email",
+      utmCampaign: "geo_launch",
+      utmContent: "",
+      utmTerm: "",
+    });
+  });
+
+  it("drops a booking origin sent to the scan handler", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));
+    const res = await post({
+      ...valid,
+      origin_cta: "book",
+      origin_placement: "hero",
+      origin_path: "/en/products/geo",
+      origin_intent: "demo",
+      landing_path: "/en/scan",
+      utm_source: "search",
+    });
+    expect(res.status).toBe(200);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
+      originCta: "",
+      originPlacement: "",
+      originPath: "",
+      originIntent: "",
+      landingPath: "/en/scan",
+      utmSource: "search",
+    });
   });
 
   it("rejects an invalid request with the field list and sends nothing", async () => {
