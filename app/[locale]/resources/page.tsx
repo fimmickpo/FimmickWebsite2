@@ -15,7 +15,7 @@ import { resourceRows } from "./rows";
 
 const copy = {
   title: { en: "Resource Centre", zh: "資源中心" },
-  lead: { en: "Articles, guides, the product explainer, events and workshops — searchable and filterable. Older articles are kept with their original dates and language.", zh: "文章、指南、產品示範影片、活動及工作坊，均可搜尋及篩選。較舊的文章保留原有日期及語言。" },
+  lead: { en: "Articles, guides, the product explainer, events and workshops — searchable and filterable. Older articles are kept with their original dates and language.", zh: "文章、指南、產品示範影片、活動及工作坊，可按類型、主題搜尋或篩選。較舊的文章保留原有日期及語言。" },
 };
 
 const chip = { article: "chip", guide: "chip chip--lime", video: "chip chip--magenta", event: "chip chip--sky", workshop: "chip chip--sky" } as const;

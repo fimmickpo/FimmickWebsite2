@@ -9,6 +9,7 @@ describe("zh-Hans glossary", () => {
   const glossary: [string, string][] = [
     ["質素", "质量"], ["搜尋", "搜索"], ["預設", "默认"], ["介面", "界面"], ["程式", "程序"], ["影片", "视频"],
     ["檔案", "文件"], ["存取", "访问"], ["登入", "登录"], ["電郵", "邮件"], ["資訊", "信息"], ["軟件", "软件"],
+    ["連結", "链接"], ["行銷", "营销"],
   ];
   it.each(glossary)("%s → %s", (hk, cn) => {
     expect(toHans(hk)).toBe(cn);
@@ -18,6 +19,8 @@ describe("zh-Hans glossary", () => {
     expect(toHans("工作電郵")).toBe("工作邮件");
     expect(toHans("產品示範影片")).toBe("产品示范视频");
     expect(toHans("搜尋標題及摘要")).toBe("搜索标题及摘要");
+    expect(toHans("附公開來源連結的洞察簡報")).toBe("附公开来源链接的洞察简报");
+    expect(toHans("數位行銷及行銷自動化")).toBe("数位营销及营销自动化");
     expect(toHans("FIMMICK AI Platform 登入")).toBe("FIMMICK AI Platform 登录");
     expect(toHans("FIMMICK AI Platform 登入（現有客戶）")).toBe("FIMMICK AI Platform 登录（现有客户）");
   });

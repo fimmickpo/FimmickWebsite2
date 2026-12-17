@@ -196,7 +196,7 @@ ${catalogSection(origin, "zh-hant", "solutions")}
 ${catalogSection(origin, "zh-hant", "cases")}
 
 - [講座](${origin}/zh-hant/seminars)：為管理層而設的 AI 轉型工作坊實務課程。工作坊形式見 AI 培訓頁。
-- [聯絡我們](${origin}/zh-hant/contact)：想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。
+- [聯絡我們](${origin}/zh-hant/contact)：想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。亦可使用頁面上的表格申請 20 分鐘諮詢。
 
 ## Optional
 
