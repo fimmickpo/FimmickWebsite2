@@ -29,7 +29,8 @@ export default async function HomePage({ params }: Props) {
   // Latin and Chinese, the preload made Roboto arrive after the first paint and the heading re-wrapped (CLS
   // 0.157 on SEO/AEO), and those pages were already within budget. zh-Hans pages fetch these files later, as
   // sections below the first screen are drawn; preloaded, they competed with the zh-Hans hero (home LCP 976 →
-  // 1,924 ms).
+  // 1,924 ms). Track 1 (T1.1b): zh-Hans pages now inline Noto Sans SC, and its core subsets load as sections
+  // draw; do not preload them (the same phase 5 measurement applies).
   if (locale === "zh-hant") for (const href of notoCore) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <Shell locale={locale} pathname={localePath(locale)}>

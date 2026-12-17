@@ -174,8 +174,7 @@ body[data-menu-open="true"] { overflow: hidden; }
   .footer-bottom nav a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
-/* The Simplified language label "简" (U+7B80) is not in Noto Sans TC, but one of its unicode-range
-   slices still claims it, so every Chinese page fetched that 70 KB slice and then drew the label in
-   a system face anyway. The label skips Noto Sans TC and goes straight to the Simplified system
-   faces (audit fix 6). */
-:is(.lang, .mm-lang, .lang-switch) a[lang="zh-Hans"] { font-family: var(--font-roboto), "Roboto", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
+/* The Simplified language label "简" (U+7B80) is in the Noto Sans SC core subsets (Track 1, T1.1a). On zh-Hans
+   pages the SC faces are inlined, so the label leads with Noto Sans SC; on other locales the face is not
+   declared and the stack falls back to the Simplified system faces (audit fix 6). */
+:is(.lang, .mm-lang, .lang-switch) a[lang="zh-Hans"] { font-family: var(--font-roboto), "Roboto", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }

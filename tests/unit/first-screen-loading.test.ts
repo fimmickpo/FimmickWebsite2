@@ -40,7 +40,7 @@ describe("the first screen loads without waiting", () => {
   // /en/platform). The next/font variable carries both names.
   it("the v5.2 font stacks start with the next/font variable and its fallback", () => {
     const css = readFileSync("app/styles/v52-chrome.css", "utf8");
-    for (const name of ["--font-en", "--font-zh"]) {
+    for (const name of ["--font-en", "--font-zh", "--font-hans"]) {
       const stack = new RegExp(`${name}:([^;]+);`).exec(css)?.[1] ?? "";
       expect(stack.startsWith("var(--font-roboto"), `${name}: ${stack}`).toBe(true);
     }

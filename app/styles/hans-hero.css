@@ -3,3 +3,5 @@
 .c2-hero[data-lang="zh-hans"] .c2-sub{line-height:1.6;letter-spacing:0}
 .c2-hero[data-lang="zh-hans"] :is(.c2-call,.c2-scan,.c2-disc){letter-spacing:0}
 .c2-hero[data-lang="zh-hans"] .c2-controls button{padding:0 18px}
+.c2-hero[data-lang="zh-hans"]{font-family:C2Roboto,"Noto Sans SC",C2TC,sans-serif}
+.c2-hero[data-lang="zh-hans"] .c2-controls button{font-family:C2Roboto,"Noto Sans SC",C2TC,sans-serif}

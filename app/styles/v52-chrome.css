@@ -12,6 +12,7 @@
      throttling). Without it the swap was from system-ui (Segoe UI, SF Pro), whose metrics differ. */
   --font-en:var(--font-roboto,"Roboto"),"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --font-zh:var(--font-roboto,"Roboto"),"Roboto","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
+  --font-hans:var(--font-roboto,"Roboto"),"Roboto","Noto Sans SC","Noto Sans TC","PingFang SC","Microsoft YaHei",sans-serif;
   --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;
   --r-sm:4px;--r-md:8px;--r-lg:16px;--r-pill:999px;
   --sh-1:0 1px 2px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.08);
@@ -23,7 +24,8 @@
 :is(.v52-page, .v52-chrome) *{box-sizing:border-box}
 :is(.v52-page, .v52-chrome){scroll-padding-top:calc(var(--header-h) + 8px)}
 :is(.v52-page, .v52-chrome){margin:0;font-family:var(--font-en);color:var(--c-text);background:var(--c-white);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-:is(.v52-page, .v52-chrome) :is(:lang(zh-Hant), :lang(zh-Hans)){font-family:var(--font-zh)}
+:is(.v52-page, .v52-chrome) :lang(zh-Hant){font-family:var(--font-zh)}
+:is(.v52-page, .v52-chrome) :lang(zh-Hans){font-family:var(--font-hans)}
 :is(.v52-page, .v52-chrome) h1, :is(.v52-page, .v52-chrome) h2, :is(.v52-page, .v52-chrome) h3{color:var(--c-title);margin:0;font-weight:700}
 :is(.v52-page, .v52-chrome) p{margin:0}
 :is(.v52-page, .v52-chrome) a{color:inherit}
@@ -34,7 +36,8 @@
 
 /* Buttons */
 :is(.v52-page, .v52-chrome) .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 24px;border-radius:var(--r-md);font:700 16px/24px var(--font-en);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
-:is(.v52-page, .v52-chrome) :is(:lang(zh-Hant), :lang(zh-Hans)) .btn{font-family:var(--font-zh)}
+:is(.v52-page, .v52-chrome) :lang(zh-Hant) .btn{font-family:var(--font-zh)}
+:is(.v52-page, .v52-chrome) :lang(zh-Hans) .btn{font-family:var(--font-hans)}
 :is(.v52-page, .v52-chrome) .btn-primary{background:var(--c-magenta-700);color:#fff}
 :is(.v52-page, .v52-chrome) .btn-primary:hover{background:var(--c-magenta-800)}
 :is(.v52-page, .v52-chrome) .btn-primary:active{background:#8E0059}
