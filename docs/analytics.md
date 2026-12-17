@@ -65,3 +65,8 @@ Tests: `tests/e2e/analytics.spec.ts` (every event, CTA/lead origin, form options
 - **Language:** `locale_switched` by `from` / `to`, to see whether visitors land in the wrong language.
 - **Phone:** `outbound_clicked` with `kind: phone`, if the owner keeps the public number (runbook G8).
 - **Field performance:** `web_vitals` by `path` and locale, reviewed with the field p75 reports in `docs/monitoring.md`.
+
+Run the monthly revenue review using [`monthly-revenue-template.csv`](track-2/monthly-revenue-template.csv),
+`node scripts/monitoring/revenue-report.mjs <file> --month=YYYY-MM`, and the
+[CTA and landing-page decision log](track-2/CTA-LANDING-DECISION-LOG.md). The cadence and qualified-lead
+definition are in [T2A4-reporting-cadence.md](track-2/T2A4-reporting-cadence.md).

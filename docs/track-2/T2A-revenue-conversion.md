@@ -75,10 +75,33 @@ before the new wording and optional qualification fields are treated as approved
   and the T2A.2 landing/UTM fields are reflected in the privacy/cookie wording before launch; this change
   does not edit the legal copy.
 
-## Next
+## T2A.4 — Reporting cadence
 
-- **T2A.4 — Reporting cadence:** define a qualified lead in the CRM, review `lead_submitted` by origin
-  placement/path/locale monthly, and maintain a decision log for CTA and landing-page experiments.
+**Status:** Protocol, templates, offline report tool and decision log added; the first real monthly report
+awaits live GA4 events and CRM qualification statuses.
+
+- A qualified lead is defined in the CRM, not by the website: a real business contact with a relevant need
+  and an actionable next step, marked with `lead_status`, `qualified_at`, `disqualified_reason` and an
+  internal owner. The full definition and cohort rule are in
+  [`T2A4-reporting-cadence.md`](T2A4-reporting-cadence.md).
+- The analytics/report owner, CRM/sales owner and website/UX owner run the monthly review during the first
+  three business days after month-end. The review covers delivery quality, `form_started` →
+  `lead_submitted`, CRM qualified-lead rate, optional qualification mix and open decisions.
+- Copy [`monthly-revenue-template.csv`](monthly-revenue-template.csv), fill aggregate counts from GA4 and
+  the CRM, then run `node scripts/monitoring/revenue-report.mjs path/to/monthly.csv --month=YYYY-MM`. The
+  tool validates the allowlisted dimensions and prints totals and breakdowns by form/locale, CTA origin and
+  landing path, and optional qualification.
+- Record every CTA or landing-page experiment in [`CTA-LANDING-DECISION-LOG.md`](CTA-LANDING-DECISION-LOG.md)
+  with its hypothesis, baseline, 28-day window, guardrails and `keep` / `iterate` / `stop` / `hold`
+  decision. No PII or raw CRM exports belong in the repository or GA4.
+- `crm_leads_received` is the source of truth for delivered leads: no-JavaScript and consent-denied leads
+  may be absent from GA4. Do not present `qualified_leads ÷ lead_submitted` as total business conversion.
+
+## Operational follow-ups
+
+- Confirm the CRM field mapping and privacy wording for T2A.2 attribution and T2A.3 qualification fields.
+- Approve the pending copy/privacy/legal wording before launch.
+- Publish the GTM container, run the first monthly review and record the first real decision-log outcomes.
 
 ## Guardrails
 
