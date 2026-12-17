@@ -222,44 +222,138 @@
     "zh-hant": {
       "eyebrow": "Business Intelligence",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
-      "title": "商業智慧與分析：開儀表板之前先定義指標",
+      "scopeNote": "",
+      "title": "商業智能：先有共識指標，數字才變成決定",
       "intro": [
-        "在建立另一個儀表板之前，建議先與我們協定您需要量度甚麼，以及由誰負責解讀。如要取得市場證據，可使用 **Market Intelligence & AI Search Readiness**（市場洞察與 AI 搜尋就緒）；如要了解公開對話，可使用 **AI Social Listening / Insight Discovery**。",
-        "我們先與您**訂明指標**，確認要回答的問題、證據來源、更新頻率及負責解讀的人員，再選擇工具。您可透過 **Market Intelligence & AI Search Readiness** 審視市場資訊，如需評估搜尋就緒程度，可使用 **GEO / AI SEO**。如要了解公眾討論，可使用 **AI Social Listening / Insight Discovery**。"
-      ],
-      "lead": [
-        {
-          "type": "ul",
-          "items": [
-            "了解市場洞察與 AI 搜尋就緒方案（[Market Intelligence & AI Search Readiness](/zh-hant/solutions/market-intelligence)）",
-            "[GEO / AI SEO](/zh-hant/products/geo) — 如需了解 AI 搜尋準備程度：**體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。**",
-            "[AI Social Listening / Insight Discovery](/zh-hant/products/social-listening) — 洞察報告，不是自動回覆；不承諾即時警示、精確 SOV 或私人訊息。"
-          ]
-        },
-        {
-          "type": "p",
-          "text": "當 AI 準備證據報告時：**AI 負責準備，決定權在您的團隊。**"
-        }
+        "FIMMICK 為你執行商業智能服務：先和你定好要回答的問題、量度指標和由誰解讀，再建立儀表板和報告周期。AI 會就數據變化草擬文字評述，交分析師審閱後成為建議。"
       ],
       "sections": [
         {
-          "heading": "工作不是甚麼",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "本服務並非 BI 平台產品，不承諾排名或引用，不保證精確的聲量佔有率（SOV），亦不會在未定義指標前就把儀表板作為交付成果。"
+              "text": "各團隊計算方式不一，每月報告要花數日整理。再建一個無人解讀的儀表板，幫不了每週決策。"
             }
           ]
         },
         {
-          "heading": "有界線的起步",
+          "heading": "我們解決甚麼",
           "blocks": [
             {
               "type": "p",
-              "text": "起步時，建議先選定一個團隊必須作出的決定，並列出會影響該決定的指標、證據來源，以及負責解讀的人員。"
+              "text": "先有共識指標，數字才能變成決定。"
             }
           ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 先和你定好要回答的問題、量度指標和由誰解讀，再建立儀表板和報告周期。AI 會就數據變化草擬文字評述，交分析師審閱。例如，可先回答「本週哪條產品線的詢盤上升」，以合格詢盤數及來源作為指標。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 提供商業智能服務：先對準要回答的業務問題，再建立儀表板和報告，讓數字變成可執行的決定。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶自行建立儀表板",
+                  "往往先出圖表，較少先統一指標",
+                  "FIMMICK 先訂定問題、指標與解讀人，再建立報告"
+                ],
+                [
+                  "AI 怎樣幫",
+                  "工具交給客戶使用",
+                  "不一定包含文字評述",
+                  "FIMMICK 用 AI 就數據變化草擬文字評述，供分析師審閱"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "儀表板工具",
+                  "圖表",
+                  "共識指標、儀表板、報告周期，以及書面決策簡報"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "指標與報告怎樣支援決策",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們先和你**定好指標**：要回答的問題、證據來源、更新頻率，以及由誰負責解讀，然後才建立儀表板和報告安排。FIMMICK 會用 AI 就數據變化草擬文字評述，交你的分析師審閱後用於決策。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "了解市場洞察與 AI 搜尋就緒方案（[Market Intelligence & AI Search Readiness](/zh-hant/solutions/market-intelligence)）",
+                "[GEO / AI SEO](/zh-hant/products/geo) — 檢視網站在 AI 搜尋中的準備情況。",
+                "[AI Social Listening / Insight Discovery](/zh-hant/products/social-listening) — 整理附來源的公開討論洞察。"
+              ]
+            }
+          ],
+          "eyebrow": "服務說明"
+        },
+        {
+          "heading": "由來源資料到經審閱的成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "AI 就數據變化草擬文字評述，供分析師審閱。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**定義**：指標及負責人。",
+                "**連接**：來源及質素檢查。",
+                "**視覺化**：團隊會用的儀表板。",
+                "**簡報**：有何變化及原因。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "資料來源及存取權",
+                "業務問題",
+                "現有報告"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "共識指標定義",
+                "儀表板",
+                "報告周期",
+                "書面決策簡報"
+              ]
+            }
+          ],
+          "eyebrow": "建議流程"
         },
         {
           "heading": "常見問題",
@@ -269,19 +363,19 @@
               "items": [
                 {
                   "q": "是否出售 BI 儀表板產品？",
-                  "a": "不是。我們會協助您決定需要量度甚麼，以及哪些市場或社交聆聽證據能回答您的問題。"
+                  "a": "我們提供商業智能服務：先和你定好要回答的問題和指標，再建立儀表板和報告周期，並用 AI 草擬數據評述，交分析師審閱後使用。"
                 },
                 {
-                  "q": "就緒指標能否保證 AI 引用？",
-                  "a": "不能。**體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。**"
+                  "q": "搜尋就緒與商業智能怎樣分工？",
+                  "a": "搜尋準備情況由 [SEO、GEO 與 AEO](/zh-hant/services/seo-aeo) 服務以 GEO / AI SEO 檢視。商業智能服務則先統一指標，再建立儀表板與報告。"
                 },
                 {
-                  "q": "社交聆聽會否自動回覆留言？",
-                  "a": "不會。您的團隊可一併審閱證據與相關解讀，然後再決定如何處理。了解[社交聆聽](/zh-hant/services/social-listening)。"
+                  "q": "商業智能服務會交付甚麼？",
+                  "a": "交付共識指標定義、儀表板、報告周期，以及書面決策簡報。FIMMICK 會用 AI 就數據變化草擬文字評述，交你的分析師審閱後用於決策。"
                 },
                 {
-                  "q": "搜尋就緒屬於哪項服務？",
-                  "a": "如要評估搜尋就緒程度，可透過 [SEO、GEO 與 AEO](/zh-hant/services/seo-aeo) 服務使用 **GEO / AI SEO**。"
+                  "q": "商業智能和數據中樞與整合有甚麼不同？",
+                  "a": "數據中樞與整合整理數據來源、用途與串接，建立可共用的資料基礎；商業智能則先統一指標，再建立儀表板與報告，讓數字支援業務決策。"
                 }
               ]
             }
@@ -289,8 +383,8 @@
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -441,65 +535,197 @@
     "zh-hant": {
       "eyebrow": "Content & Creative",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
-      "title": "讓創意簡報與品牌方向一致。",
+      "scopeNote": "",
+      "title": "內容創作與品牌素材：多語言、多版本仍守住品牌與事實。",
       "intro": [
-        "當草稿、版本與簡報各自回應不同問題，內容便難以統籌。起步時，先確認工作目的、必須依從的品牌及事實資料，以及團隊將如何審閱產出。"
+        "FIMMICK 為你執行內容創作：整理簡報、準備初稿和版本。**AI Content Studio** 加快起草文案、視覺和影片，品牌團隊就可以在同一方向下審閱和定稿。"
       ],
       "sections": [
         {
-          "heading": "適用對象",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "正在籌備活動或定期內容，並需要各版本緊扣同一簡報的市場推廣及品牌團隊。當需要更多版本，同時不能偏離品牌或事實時，可由此開始。"
+              "text": "團隊需要更多語言、更多版本，草稿、版本與簡報卻各自回應不同問題，又不能偏離品牌或事實。"
             }
           ]
         },
         {
-          "heading": "建議做法",
+          "heading": "我們解決甚麼",
           "blocks": [
             {
-              "type": "ul",
-              "items": [
-                "檢視您的簡報、品牌素材及可分享的已確認資料，釐清訊息何處已清楚、何處仍待決定。",
-                "按議定渠道及語言準備草稿及（如已商定）不同版本，供您的團隊審閱。",
-                "確認團隊在使用前如何審閱，以及完成的素材如何整理移交。執行工作以雙方議定的範圍為限。"
+              "type": "p",
+              "text": "讓各語言、各渠道的版本緊扣同一份簡報，並守住品牌與事實。"
+            }
+          ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 為你整理簡報、準備初稿和版本，並用 **AI Content Studio** 加快起草。製作包括文案、視覺和影片，交品牌團隊審閱和定稿。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 承接內容製作，交付可審閱的文案、視覺與影片版本；團隊審閱定稿即可使用，不必只靠起草工具自行生產。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶團隊自行起草",
+                  "往往只做單一格式或單一語言",
+                  "FIMMICK 整理簡報，並準備初稿與多語言、多渠道版本"
+                ],
+                [
+                  "AI 產品的角色",
+                  "工具交給客戶使用",
+                  "不一定納入製作流程",
+                  "FIMMICK 用 AI Content Studio 加快起草，再由團隊審閱"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "起草工具",
+                  "單一成品",
+                  "內容計劃與日程、文案、視覺與影片草稿，以及按渠道和語言整理的版本"
+                ]
               ]
             }
           ]
         },
         {
-          "heading": "可商定的交付方向",
+          "heading": "內容創作怎樣進行",
           "blocks": [
             {
+              "type": "subheading",
+              "text": "適合誰"
+            },
+            {
               "type": "p",
-              "text": "供商討的內容計劃、草稿及議定版本，以及審閱與移交安排。實際數量、格式、渠道及語言須按項目商定，並非每項工作均包含所有內容。"
+              "text": "正在籌備活動或定期內容，並需要各版本緊扣同一簡報的市場推廣及品牌團隊。需要更多版本，又不能偏離品牌或事實時，可以從這裏開始。"
+            },
+            {
+              "type": "subheading",
+              "text": "服務怎樣展開"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "檢視你的簡報、品牌素材及可分享的已確認資料，釐清訊息何處已清楚、何處仍待決定。",
+                "用 AI Content Studio 按確認的渠道和語言準備草稿，需要時再準備不同版本，供品牌團隊審閱。",
+                "我們交付已標示、可取用的素材包，並訂明審閱輪次及移交方式，方便團隊直接用於各渠道。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你會得到甚麼"
+            },
+            {
+              "type": "p",
+              "text": "內容計劃與日程、文案、視覺與影片草稿，以及清晰的審閱與移交安排，方便一次宣傳用雙語或多渠道版本推進。"
+            },
+            {
+              "type": "subheading",
+              "text": "開始前你可以準備"
+            },
+            {
+              "type": "p",
+              "text": "工作簡報、品牌指引、已確認資料，以及你有權分享的現有素材；並指定誰負責審閱定稿。"
+            },
+            {
+              "type": "subheading",
+              "text": "品牌團隊怎樣接手"
+            },
+            {
+              "type": "p",
+              "text": "FIMMICK 交付可審閱的版本；品牌團隊定稿後即可用於各渠道。"
             }
-          ]
+          ],
+          "eyebrow": "服務說明"
         },
         {
-          "heading": "您可準備的資料",
+          "heading": "由來源資料到經審閱的成果",
           "blocks": [
             {
               "type": "p",
-              "text": "工作簡報、品牌指引、已確認資料，以及您有權分享的現有素材；同時確認誰可審閱有關工作，並決定是否採用。"
+              "text": "FIMMICK 用 AI Content Studio 為你準備文案、視覺和影片初稿，並按渠道和語言做出不同版本供審閱。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**策略**：主題及日程。",
+                "**製作**：文案、視覺、影片。",
+                "**審閱**：品牌及事實檢查。",
+                "**交付**：整理妥當並已標示的素材。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "品牌指引",
+                "已確認資料",
+                "宣傳簡報"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "內容策略及日程",
+                "文案、視覺及影片製作",
+                "按渠道及語言的版本",
+                "審閱流程及交付"
+              ]
             }
-          ]
+          ],
+          "eyebrow": "建議流程"
         },
         {
-          "heading": "由您的團隊決定",
+          "heading": "常見問題",
           "blocks": [
             {
-              "type": "p",
-              "text": "草稿、版本及完成的素材是否採用，均由您的團隊決定。此服務不包括代為發佈，亦不保證特定推廣成果。"
+              "type": "faq",
+              "items": [
+                {
+                  "q": "內容創作服務包括哪些製作？",
+                  "a": "製作包括文案、視覺、影片。FIMMICK 為你整理簡報，用 AI Content Studio 準備初稿，並按渠道和語言準備草稿，需要時再準備不同版本，交品牌團隊審閱和定稿。"
+                },
+                {
+                  "q": "需要中英文或多語言版本，怎樣保持品牌一致？",
+                  "a": "所有版本緊扣同一份簡報與已確認資料。FIMMICK 用 AI Content Studio 加快起草，再按品牌及事實檢查審閱，讓各語言、各渠道的版本保持同一方向。"
+                },
+                {
+                  "q": "AI 起草的內容可以直接使用嗎？",
+                  "a": "不可以直接使用。FIMMICK 用 AI Content Studio 準備初稿和版本，經品牌及事實檢查，由品牌團隊審閱定稿後，即可用於各渠道。"
+                }
+              ]
             }
           ]
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -642,30 +868,139 @@
     "zh-hant": {
       "eyebrow": "CRM & Sales Automation",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
-      "title": "CRM 與銷售（AI CRM）：自動化之前先定責任",
+      "scopeNote": "",
+      "title": "CRM 與銷售：每個潛在客戶都有負責人，跟進不再靠記憶",
       "intro": [
-        "在推行任何跟進自動化之前，建議先確定誰負責起草、誰負責審核、誰負責發送。在 FIMMICK，這項工作由 **Customer Engagement & Follow-up**（客戶互動與商機跟進）方案下的 **AI CRM** 支援。",
-        "您的團隊可用 **AI CRM** 草擬回覆，經 **AI Review** 審閱後，由指定人員發送。**AI 負責準備，決定權在您的團隊。**"
+        "FIMMICK 先為你定好紀錄結構、負責人和銷售階段，再用 **Customer Engagement & Follow-up**（客戶互動與商機跟進）方案下的 **AI CRM** 準備跟進草稿和工作提醒。"
       ],
       "sections": [
         {
-          "heading": "工作是甚麼",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "我們會與您協定如何在 [**AI CRM**](/zh-hant/products/crm-ops) 處理對話和跟進、準備及審閱草稿，並指定發送人員。了解客戶互動與商機跟進方案（[Customer Engagement & Follow-up](/zh-hant/solutions/customer-engagement)）。"
+              "text": "潛在客戶分散在不同收件箱及試算表，跟進與否取決於有沒有人記得。"
             }
           ]
         },
         {
-          "heading": "有界線的起步",
+          "heading": "我們解決甚麼",
           "blocks": [
             {
               "type": "p",
-              "text": "起步時，建議先選定一個跟進情境，並確定起草人、AI Review 負責人，以及負責發送的人員。第一輪只處理該情境。"
+              "text": "讓每個潛在客戶都有負責人，跟進不再靠記憶。"
             }
           ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 先為你定好紀錄結構、負責人和銷售階段，再用 **AI CRM** 準備跟進草稿和工作提醒，讓商機有人跟，回應也有目標時間。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 把紀錄、分派規則和跟進草稿一併設計好；AI CRM 用來準備跟進，銷售團隊專注回應商機。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶自行設定 CRM",
+                  "往往只整理名單或只做外展",
+                  "FIMMICK 定好紀錄、負責人與銷售階段，並準備跟進"
+                ],
+                [
+                  "AI 產品的角色",
+                  "系統交給客戶使用",
+                  "不一定包含跟進草稿",
+                  "FIMMICK 用 AI CRM 準備跟進草稿與工作提醒"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "一套系統",
+                  "名單或單次外展",
+                  "CRM 紀錄結構及階段、分派及負責規則、跟進範本，以及銷售進度報告"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "商機跟進怎樣安排",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 用 **AI CRM** 為你草擬跟進回覆和下一步建議，經 **AI Review** 審閱後，由你指定的同事發送。"
+            },
+            {
+              "type": "subheading",
+              "text": "工作是甚麼"
+            },
+            {
+              "type": "p",
+              "text": "我們會為你設計 [**AI CRM**](/zh-hant/products/crm-ops) 的分派規則、對話和跟進方式，以及準備和審閱草稿的流程，並指定發送人員，讓每個商機都有專人負責，回應也有目標時間。了解客戶互動與商機跟進方案（[Customer Engagement & Follow-up](/zh-hant/solutions/customer-engagement)）。"
+            }
+          ],
+          "eyebrow": "服務說明"
+        },
+        {
+          "heading": "由來源資料到經審閱的成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "AI CRM 建議分派、根據已確認答案草擬跟進內容，並總結銷售進度變化。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**描繪銷售階段**：來源、階段、負責人。",
+                "**整理紀錄**：欄位、規則、重複紀錄。",
+                "**自動化跟進**：工作、提醒、草稿。",
+                "**報告**：銷售進度及回應時間。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "商機來源",
+                "銷售流程及階段",
+                "團隊及負責區域",
+                "CRM 存取權"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "CRM 紀錄結構及階段",
+                "分派及負責規則",
+                "跟進範本及工作",
+                "銷售進度報告"
+              ]
+            }
+          ],
+          "eyebrow": "建議流程"
         },
         {
           "heading": "常見問題",
@@ -675,15 +1010,23 @@
               "items": [
                 {
                   "q": "AI CRM 會否自行發送訊息？",
-                  "a": "不會。由人發送。**AI 負責準備，決定權在您的團隊。**"
+                  "a": "不會。FIMMICK 用 AI CRM 草擬跟進回覆，經審閱後由指定的同事發送。"
                 },
                 {
                   "q": "AI Review 是否獨立產品？",
-                  "a": "不是。您可直接在 AI CRM 內使用 AI Review 審閱草稿。"
+                  "a": "AI Review 在 AI CRM 內審閱跟進草稿，是跟進流程的一部分。"
                 },
                 {
                   "q": "如果需要設定客戶旅程中的條件（而不只是訊息），應選擇哪項服務？",
                   "a": "如要安排後續聯絡，可參閱[市場推廣自動化](/zh-hant/services/marketing-automation)服務，了解如何使用 **AI CRM** 跟進，並在需要時用 **AI Content Calendar** 安排內容檔期。"
+                },
+                {
+                  "q": "公司還未有 CRM，可以開始嗎？",
+                  "a": "可以。FIMMICK 先和你畫出銷售階段，定好商機來源、階段和負責人，再整理紀錄欄位和分派規則。你可在諮詢時說明現時用收件箱、試算表還是哪個系統記錄商機。"
+                },
+                {
+                  "q": "怎樣避免銷售跟進遺漏潛在客戶？",
+                  "a": "為每個潛在客戶定好負責人，並用 AI CRM 準備跟進草稿和工作提醒，讓回應有目標時間。銷售進度報告會總結進度及回應時間，方便主管看到哪些商機待跟進。"
                 }
               ]
             }
@@ -691,8 +1034,8 @@
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -771,35 +1114,138 @@
     "zh-hant": {
       "eyebrow": "Customer Experience",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定方案。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
-      "title": "客戶體驗顧問：定義答案與下一步",
+      "scopeNote": "",
+      "title": "客戶體驗顧問（AI CRM、AI Website / AI eCommerce Site）：定好答案和下一步",
       "intro": [
-        "我們的客戶體驗顧問服務協助您釐清如何回應客戶，以及下一步由誰負責；客戶體驗並非單一平台產品。您可用 **AI CRM** 跟進查詢，並用 **AI Website / AI eCommerce Site** 在網站上引導訪客。",
-        "先釐清客戶需要甚麼**答案**，再決定由誰負責**下一步**。透過 **Customer Engagement & Follow-up**（客戶互動與商機跟進），您可用 **AI CRM** 管理對話與跟進。透過 **Website & Operations**（網站與日常營運），您可用 **AI Website / AI eCommerce Site** 在網站展示您的產品與優惠，讓訪客知道下一步可以怎樣做。"
-      ],
-      "lead": [
-        {
-          "type": "ul",
-          "items": [
-            "[**AI CRM**](/zh-hant/products/crm-ops)",
-            "[**AI Website / AI eCommerce Site**](/zh-hant/products/ai-website)",
-            "了解如何跟進客戶（[Customer Engagement & Follow-up](/zh-hant/solutions/customer-engagement)）及管理網站（[Website & Operations](/zh-hant/solutions/website-operations)）"
-          ]
-        },
-        {
-          "type": "p",
-          "text": "**AI 負責準備，決定權在您的團隊。**"
-        }
+        "FIMMICK 為你執行客戶體驗顧問服務：弄清楚怎樣回應、由誰接手。**AI CRM** 負責分類查詢和草擬回覆，**AI Website / AI eCommerce Site** 在網站引導訪客走下一步。"
       ],
       "sections": [
         {
-          "heading": "有界線的起步",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "起步時，建議先選定一個客戶問題，整理已批准的答案及下一步行動，並與我們一起判斷應由跟進工作（AI CRM）還是公開網站（AI Website / AI eCommerce Site）處理。"
+              "text": "例行問題淹沒團隊，複雜個案卻要等很久才轉到合適的人，服務旅程就在這裏斷開。"
             }
           ]
+        },
+        {
+          "heading": "我們解決甚麼",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "讓客戶得到清晰答案，並知道下一步由誰跟進。"
+            }
+          ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 先弄清楚客戶需要甚麼答案、下一步由誰負責，以及哪些類別要交專人處理。然後用 **AI CRM** 分類查詢和草擬回覆，並用 **AI Website / AI eCommerce Site** 在網站引導訪客走下一步。例如，保養申索若屬專人處理的類別，便直接轉交客戶服務團隊。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 把答案、分流和網站引導放在同一項客戶體驗服務裏，讓查詢與下一步連成一條路。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶自行設定客服工具",
+                  "往往只處理回覆或只處理網站",
+                  "FIMMICK 設計服務旅程、答案和轉交安排"
+                ],
+                [
+                  "AI 產品的角色",
+                  "工具交給客戶使用",
+                  "不一定同時覆蓋跟進與網站",
+                  "FIMMICK 用 AI CRM 分類查詢並草擬回覆，用 AI Website / AI eCommerce Site 引導下一步"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "客服工具",
+                  "單一段回覆流程",
+                  "服務旅程地圖、已確認答案庫、分派規則，以及體驗指標"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "客戶答案與下一步怎樣安排",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們先弄清楚客戶需要甚麼**答案**，再定好由誰負責**下一步**，以及哪些類別要交專人。FIMMICK 透過 **Customer Engagement & Follow-up**（客戶互動與商機跟進），用 **AI CRM** 管理對話和跟進；透過 **Website & Operations**（網站與日常營運），用 **AI Website / AI eCommerce Site** 在網站展示產品和優惠，讓訪客知道下一步可以怎樣做。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "[**AI CRM**](/zh-hant/products/crm-ops)",
+                "[**AI Website / AI eCommerce Site**](/zh-hant/products/ai-website)",
+                "了解如何跟進客戶（[Customer Engagement & Follow-up](/zh-hant/solutions/customer-engagement)）及管理網站（[Website & Operations](/zh-hant/solutions/website-operations)）"
+              ]
+            }
+          ],
+          "eyebrow": "服務說明"
+        },
+        {
+          "heading": "由來源資料到經審閱的成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "AI CRM 分類查詢，並根據已確認答案草擬回覆。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**描繪**：旅程及痛點。",
+                "**知識**：已確認答案。",
+                "**分流**：規則及何時轉交專人。",
+                "**衡量**：體驗及補救。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "查詢記錄",
+                "服務政策",
+                "團隊架構"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "服務旅程地圖",
+                "已確認答案庫",
+                "分派規則及何時轉交專人",
+                "體驗指標"
+              ]
+            }
+          ],
+          "eyebrow": "建議流程"
         },
         {
           "heading": "常見問題",
@@ -809,15 +1255,23 @@
               "items": [
                 {
                   "q": "FIMMICK 是否提供客戶體驗（Customer Experience）產品？",
-                  "a": "沒有。客戶體驗是一項服務，由 AI CRM 與 AI Website / AI eCommerce Site 支援。"
+                  "a": "客戶體驗是 FIMMICK 的一項顧問服務。我們為你設計服務旅程和已確認答案庫，定好分派和轉交專人的規則，並用 AI CRM 草擬跟進回覆、用 AI Website / AI eCommerce Site 引導網站訪客。"
                 },
                 {
                   "q": "客戶體驗工作會否自動回覆？",
-                  "a": "不會。由人發送。**AI 負責準備，決定權在您的團隊。**"
+                  "a": "不會。FIMMICK 用 AI CRM 草擬跟進回覆，經審閱後由指定的同事發送。"
                 },
                 {
                   "q": "這與數碼體驗或 CRM 與銷售有何不同？",
                   "a": "如需釐清頁面用途及上線安排，請參閱[數碼體驗](/zh-hant/services/digital-experience)服務；如需在自動化之前先確定跟進責任，請參閱 [CRM 與銷售](/zh-hant/services/crm-sales)服務。"
+                },
+                {
+                  "q": "客戶體驗顧問服務包括甚麼？",
+                  "a": "包括描繪服務旅程及痛點、整理已確認答案庫、訂明分派規則及何時轉交專人，以及訂定體驗指標。FIMMICK 用 AI CRM 分類查詢和草擬回覆，用 AI Website / AI eCommerce Site 在網站引導訪客走下一步。"
+                },
+                {
+                  "q": "客戶體驗和 WhatsApp 自動化有何分別？",
+                  "a": "客戶體驗整理整體答案、分派與下一步。WhatsApp 自動化則為 WhatsApp 這一個渠道訂明查詢回覆規則。"
                 }
               ]
             }
@@ -825,8 +1279,8 @@
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -982,43 +1436,138 @@
     "zh-hant": {
       "eyebrow": "Data Hub & Integration",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "scopeNote": "",
       "title": "數據中樞與整合：先釐清數據來自哪裏、可以怎樣用",
       "intro": [
-        "數據整合工作，由釐清數據來源與使用權限開始，並非新的 Data Hub 產品。",
-        "FIMMICK 提供的是整合服務，**沒有**獨立的 Data Hub 產品。我們會與您確認數據來自哪個系統、可以怎樣使用、誰有權批准存取，以及哪項產品會使用這些數據。您可選用 **FIMMICK AI Platform** 管理團隊的存取權限及員工 AI 用量，亦可獨立購買其他產品。"
+        "FIMMICK 為你執行數據中樞與整合服務：由弄清楚數據來源、用途和使用權限開始，整理出可以共用的資料基礎，讓之後的 AI CRM 跟進和自動化都建基於清晰資料。"
       ],
       "sections": [
         {
-          "heading": "工作是甚麼",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "我們會與您確認數據來源、可用範圍，以及如何把數據送到團隊使用的產品，例如用於 [Market Intelligence & AI Search Readiness](/zh-hant/solutions/market-intelligence)（市場洞察與 AI 搜尋就緒）的市場洞察證據摘要、CRM 跟進規則或內容管理。您亦可選用 [**FIMMICK AI Platform**](/zh-hant/products/aip) 管理團隊權限。"
+              "text": "同一位顧客在多個系統留下重複或互相矛盾的紀錄，後續跟進與自動化會把這些混亂一併放大。"
             }
           ]
         },
         {
-          "heading": "工作不是甚麼",
+          "heading": "我們解決甚麼",
           "blocks": [
             {
               "type": "p",
-              "text": "本服務並非 Data Hub 產品；我們只會按數據擁有者批准的範圍存取您的數據，亦不要求您先購買 **FIMMICK AI Platform** 才能使用其他產品。"
+              "text": "整理可共用的資料基礎，讓後續跟進與自動化建基於清晰資料。"
+            }
+          ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 和你確認數據來自哪個系統、可以怎樣使用、誰有權批准存取，以及哪項產品會使用這些數據，並交付來源地圖、質素準則、串接流程和移交文件。整理好的資料，之後可供 AI CRM 跟進使用。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 提供數據中樞與整合服務，把來源、用途和串接整理好，讓之後的 AI CRM 跟進和自動化可以直接使用清晰資料。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶自行對照各系統資料",
+                  "往往只搬數據，較少釐清用途",
+                  "FIMMICK 釐清來源、用途與存取，並建立串接"
+                ],
+                [
+                  "之後誰用這些數據",
+                  "由客戶自己接到其他工具",
+                  "不一定交回業務流程",
+                  "整理後的資料可供 AI CRM 跟進、內容管理和市場洞察使用"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "資料庫或連接工具",
+                  "一次過的資料搬遷",
+                  "來源地圖、質素準則、串接流程，以及移交文件"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "數據來源與串接怎樣整理",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 提供數據中樞與整合服務。我們會和你確認數據來自哪個系統、可以怎樣使用、誰有權批准存取，以及哪項產品會使用這些數據，並交付來源地圖、質素準則、串接流程和移交文件，方便你的團隊日後維護。你可選用 **FIMMICK AI Platform** 管理團隊存取權限及員工 AI 用量；其他產品亦可按需要獨立選用。"
+            },
+            {
+              "type": "subheading",
+              "text": "工作是甚麼"
             },
             {
               "type": "p",
-              "text": "當整合後的數據用於準備草稿或支援自動化時：**AI 負責準備，決定權在您的團隊。**"
+              "text": "我們會和你確認數據來源、用途和存取安排，以及怎樣把數據送到團隊使用的產品，例如用於 [Market Intelligence & AI Search Readiness](/zh-hant/solutions/market-intelligence)（市場洞察與 AI 搜尋就緒）的市場洞察證據摘要、AI CRM 跟進規則或內容管理。你亦可選用 [**FIMMICK AI Platform**](/zh-hant/products/aip) 管理團隊權限。"
             }
-          ]
+          ],
+          "eyebrow": "服務說明"
         },
         {
-          "heading": "有界線的起步",
+          "heading": "由來源資料到經審閱的成果",
           "blocks": [
             {
               "type": "p",
-              "text": "建議先選一個數據來源，確認一項已獲批准的用途、誰有權批准存取，以及哪項產品會使用首批數據。"
+              "text": "協助你的團隊找出重複紀錄，並標示異常資料供核對；整理好的資料可交給 AI CRM 等產品使用。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**對照來源**：現有資料及負責人。",
+                "**定義**：共用定義及規則。",
+                "**串接**：建立及測試流程。",
+                "**移交**：監察及文件。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "系統存取權",
+                "資料負責人",
+                "私隱及同意要求"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "來源地圖",
+                "整理資料及檢查質素的準則",
+                "串接流程",
+                "移交文件"
+              ]
             }
-          ]
+          ],
+          "eyebrow": "建議流程"
         },
         {
           "heading": "常見問題",
@@ -1028,15 +1577,15 @@
               "items": [
                 {
                   "q": "Data Hub 是否 FIMMICK 產品？",
-                  "a": "不是。我們提供數據中樞與整合服務，協助您釐清數據來自哪裏，以及您可以怎樣使用。"
+                  "a": "FIMMICK 提供的是數據中樞與整合服務，為你釐清來源、用途與串接。"
                 },
                 {
-                  "q": "是否必須先購買 FIMMICK AI Platform？",
-                  "a": "不必。您可以獨立使用其他產品，按需要選用 FIMMICK AI Platform。"
+                  "q": "需要先購買 FIMMICK AI Platform 嗎？",
+                  "a": "不必。其他產品可獨立選用；FIMMICK AI Platform 按需要加入即可。"
                 },
                 {
-                  "q": "整合會否自動發佈或自動發送？",
-                  "a": "不會。**AI 負責準備，決定權在您的團隊。**"
+                  "q": "數據中樞與整合服務會交付甚麼？",
+                  "a": "交付來源地圖、整理資料及檢查質素的準則、串接流程，以及移交文件，方便你的團隊日後維護，並供 AI CRM 跟進、內容管理和市場洞察使用。"
                 }
               ]
             }
@@ -1044,8 +1593,8 @@
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -1197,39 +1746,139 @@
     "zh-hant": {
       "eyebrow": "Digital Experience",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
-      "title": "數碼體驗（AI Website / AI eCommerce Site）：為頁面訂明清晰目的",
+      "scopeNote": "",
+      "title": "數碼體驗（AI Website / AI eCommerce Site）：為每頁定清楚用途",
       "intro": [
-        "每個公開頁面，在考慮設計之前，都應先釐清它要達成的目的。這項工作由 **Website & Operations**（網站與日常營運）方案下的 **AI Website / AI eCommerce Site** 支援。上線與否，由您的團隊決定。",
-        "我們先與您**釐清每頁的用途**：誰會瀏覽、訪客想知道甚麼，以及看完可以怎樣做。您可用 **AI Website / AI eCommerce Site** 協助準備網站。**上線仍由您的團隊決定。**"
-      ],
-      "lead": [
-        {
-          "type": "ul",
-          "items": [
-            "了解如何用 [AI Website / AI eCommerce Site](/zh-hant/products/ai-website) 準備網站內容",
-            "了解 [Website & Operations](/zh-hant/solutions/website-operations) 如何協助管理網站"
-          ]
-        }
+        "FIMMICK 為你執行數碼體驗服務：弄清楚每頁用途，設計並建立網站和顧客旅程。**Website & Operations**（網站與日常營運）方案下的 **AI Website / AI eCommerce Site** 會準備好網站結構和內容。"
       ],
       "sections": [
         {
-          "heading": "工作不是甚麼",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "本服務不包括網站自動上線，亦不作「一站式」體驗平台的承諾。"
+              "text": "網站與登陸頁目的不清，宣傳內容各說各話，訪客看完仍不知道下一步，修改頁面又要等待開發人員。"
             }
           ]
         },
         {
-          "heading": "有界線的起步",
+          "heading": "我們解決甚麼",
           "blocks": [
             {
               "type": "p",
-              "text": "起步時，建議先選定一個網址（或頁面範本），並確定目標對象、該頁面的唯一用途，以及負責批准上線的人員。"
+              "text": "讓每個頁面有清晰用途，引導訪客查詢、預約或購買。"
             }
           ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 先和你弄清楚每頁用途：誰會看、訪客想知道甚麼、看完可以怎樣做。然後設計並建立網站和顧客旅程，並用 **AI Website / AI eCommerce Site** 準備結構和內容，交一個方便維護的版本給你。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 從每頁要完成的事開始，用 AI Website / AI eCommerce Site 準備網站結構和內容，讓訪客一看就知道下一步。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶自行用建站工具",
+                  "往往先做視覺，較少先訂每頁用途",
+                  "FIMMICK 釐清每頁用途，並設計、建立網站與顧客旅程"
+                ],
+                [
+                  "AI 產品的角色",
+                  "工具交給客戶使用",
+                  "不一定用來準備結構與內容",
+                  "FIMMICK 用 AI Website / AI eCommerce Site 準備結構與內容"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "建站工具",
+                  "設計稿",
+                  "顧客旅程圖、頁面結構、頁面設計，以及方便團隊日後更新的網站"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "網站與頁面怎樣訂明用途",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們先和你**弄清楚每頁的用途**：誰會看、訪客想知道甚麼，以及看完可以怎樣做（查詢、預約或購買）。然後 FIMMICK 用 **AI Website / AI eCommerce Site** 為你準備網站結構和內容，交一個方便維護的版本給你。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "了解如何用 [AI Website / AI eCommerce Site](/zh-hant/products/ai-website) 準備網站內容",
+                "了解 [Website & Operations](/zh-hant/solutions/website-operations) 如何協助管理網站"
+              ]
+            }
+          ],
+          "eyebrow": "服務說明"
+        },
+        {
+          "heading": "由來源資料到經審閱的成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "AI Website / AI eCommerce Site 根據已確認的資料草擬頁面文字，按確認的頁面要求檢查草稿，並指出還欠哪些資料。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**探索**：受眾、目標任務及現有旅程缺口。",
+                "**設計**：與你確認網站結構、每頁應包含的資料及版面設計。",
+                "**建立**：在選定平台上建立無障礙、可衡量的頁面。",
+                "**推出及改善**：推出前檢查、衡量，再持續優化。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "業務目標及受眾",
+                "品牌指引及現有內容",
+                "平台及託管存取權",
+                "分析工具存取權"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "顧客旅程圖及頁面結構",
+                "頁面及登陸頁設計",
+                "於選定平台上建立",
+                "方便團隊日後更新內容的結構",
+                "成效衡量計劃及推出前檢查"
+              ]
+            }
+          ],
+          "eyebrow": "建議流程"
         },
         {
           "heading": "常見問題",
@@ -1239,15 +1888,23 @@
               "items": [
                 {
                   "q": "我們可以用哪項產品準備網站？",
-                  "a": "由網站與日常營運（**Website & Operations**）方案下的 **AI Website / AI eCommerce Site** 支援。"
+                  "a": "FIMMICK 用網站與日常營運（**Website & Operations**）方案下的 **AI Website / AI eCommerce Site** 為你準備網站內容和結構，確認後，再由團隊安排上線。"
                 },
                 {
                   "q": "網站會否自動上線？",
-                  "a": "不會。上線與否，由您的團隊決定。**AI 負責準備，決定權在您的團隊。**"
+                  "a": "不會。FIMMICK 用 AI Website / AI eCommerce Site 準備網站結構和內容，交一個方便維護的版本給團隊推出。"
                 },
                 {
                   "q": "如果需要的是客戶答案與下一步，而不是頁面用途，應選擇哪項服務？",
-                  "a": "如要釐清訪客在網站上應看到甚麼，以及查詢後由誰跟進，可參閱[客戶體驗](/zh-hant/services/customer-experience)服務。您的團隊可用 **AI Website / AI eCommerce Site** 準備網站，並用 **AI CRM** 跟進查詢。"
+                  "a": "如要釐清訪客在網站上應看到甚麼，以及查詢後由誰跟進，可參閱[客戶體驗](/zh-hant/services/customer-experience)服務。FIMMICK 用 **AI Website / AI eCommerce Site** 準備網站，並用 **AI CRM** 跟進查詢。"
+                },
+                {
+                  "q": "數碼體驗服務會交付甚麼？",
+                  "a": "交付顧客旅程圖及頁面結構、頁面及登陸頁設計、於選定平台上建立的網站、方便團隊日後更新內容的結構，以及成效衡量計劃及推出前檢查。"
+                },
+                {
+                  "q": "登陸頁應該怎樣寫，訪客才知道下一步？",
+                  "a": "先訂明這一頁給誰看、訪客想知道甚麼，以及看完可以怎樣做（查詢、預約或購買），再按這個目的安排內容與按鈕。FIMMICK 會和你確認每頁用途，再用 AI Website / AI eCommerce Site 準備頁面結構和內容。"
                 }
               ]
             }
@@ -1255,8 +1912,8 @@
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -1424,55 +2081,147 @@
     "zh-hant": {
       "eyebrow": "Digital Marketing",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
-      "title": "數碼市場推廣（AI Content Studio、AI Content Calendar、AI Ad Copilot）：把整場活動作為整體來規劃",
+      "scopeNote": "",
+      "title": "數碼市場推廣（AI Content Studio、AI Content Calendar、AI Ad Copilot）：整場活動，一齊規劃",
       "intro": [
-        "規劃推廣活動時，您的團隊可分別用 AI Content Studio 準備素材草稿、用 AI Content Calendar 安排檔期，並用 AI Ad Copilot 準備付費媒體提案，交由人員審批。",
-        "有用的下一步，是把整場活動作為整體來規劃：釐清哪些內容需要起草、哪些需要排期，以及哪些付費提案需要人工把關。在 FIMMICK，這項工作由 **Content & Creative Production**（內容創作與品牌素材）方案下的 **AI Content Studio**、**AI Content Calendar** 與 **AI Ad Copilot** 支援。"
+        "FIMMICK 為你執行整場活動。AI Content Studio 先準備素材草稿，AI Content Calendar 安排檔期，AI Ad Copilot 準備付費媒體提案，交你指定的同事審批後才執行。"
       ],
       "sections": [
         {
-          "heading": "三項工作",
+          "heading": "客戶面對的問題",
           "blocks": [
+            {
+              "type": "p",
+              "text": "各渠道分開規劃、創意遲交，報告只回顧上月，團隊不知道下週該推甚麼。"
+            }
+          ]
+        },
+        {
+          "heading": "我們解決甚麼",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "把整場活動當成一件事來規劃和執行，讓下一週有可跟進的行動。"
+            }
+          ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 為你規劃推廣策略，執行付費與自然渠道。**AI Content Studio** 先準備素材草稿，**AI Content Calendar** 安排檔期，**AI Ad Copilot** 準備付費媒體提案，你的團隊只需審批和決定。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 提供整場活動的服務，並用旗下 AI 產品把素材、檔期和投放提案準備好：專家執行，產品用來準備工作，渠道不必拆開各自處理。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶團隊自行操作工具",
+                  "各渠道往往分開跟進",
+                  "FIMMICK 為你規劃並執行整場活動"
+                ],
+                [
+                  "AI 產品的角色",
+                  "工具交給客戶使用",
+                  "不一定連起內容、檔期與投放",
+                  "FIMMICK 用 AI Content Studio、AI Content Calendar 與 AI Ad Copilot 準備素材、檔期與提案"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "一套工具",
+                  "單一渠道的產出",
+                  "宣傳計劃、渠道執行、創意文案，以及附下一步行動的成效報告"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "整場活動怎樣規劃與執行",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們把內容起草、檔期和付費提案當成同一場活動來做，讓你每週都有可以跟進的行動清單。這項服務由 **Content & Creative Production**（內容創作與品牌素材）方案下的 **AI Content Studio**、**AI Content Calendar** 與 **AI Ad Copilot** 支援。"
+            },
+            {
+              "type": "subheading",
+              "text": "三項工作"
+            },
             {
               "type": "ul",
               "items": [
-                "**AI Content Studio** — 團隊內部素材畫布。[AI Content Studio](/zh-hant/products/content-studio)",
-                "**AI Content Calendar** — 發佈前安排檔期及審批。[AI Content Calendar](/zh-hant/products/content-calendar)",
-                "**AI Ad Copilot** — 為支援的付費媒體分析，準備受人工把關的優化提案。[AI Ad Copilot](/zh-hant/products/ad-copilot)"
+                "**AI Content Studio** — FIMMICK 用它為你起草多渠道推廣素材，交你審批後再用在活動上。[AI Content Studio](/zh-hant/products/content-studio)",
+                "**AI Content Calendar** — 發佈前安排好檔期，方便審批。[AI Content Calendar](/zh-hant/products/content-calendar)",
+                "**AI Ad Copilot** — 分析支援的付費媒體，準備優化提案，由人員把關。[AI Ad Copilot](/zh-hant/products/ad-copilot)"
               ]
             },
             {
               "type": "p",
               "text": "了解 [Content & Creative Production](/zh-hant/solutions/content-production) 如何協助規劃活動。"
-            },
-            {
-              "type": "p",
-              "text": "當涉及 Ad Copilot 時：**Meta 維持只作分析——不會改動帳戶。**"
-            },
-            {
-              "type": "p",
-              "text": "當草稿走向發佈或付費變更時：**AI 負責準備，決定權在您的團隊。**"
             }
-          ]
+          ],
+          "eyebrow": "服務說明"
         },
         {
-          "heading": "工作不是甚麼",
+          "heading": "由來源資料到經審閱的成果",
           "blocks": [
             {
               "type": "p",
-              "text": "本服務不包括合併的「數碼市場推廣產品」、自動發佈、價目表或排名承諾。創作者計劃工作請參閱「KOC 與社群」服務及 **AI Creator Studio**。"
-            }
-          ]
-        },
-        {
-          "heading": "有界線的起步",
-          "blocks": [
+              "text": "AI Content Studio 準備文案版本；AI Ad Copilot 總結成效，並標示異常的成效數據。"
+            },
             {
-              "type": "p",
-              "text": "起步時，建議先選定一輪活動，並確定 AI Content Studio 草稿、AI Content Calendar 檔期批核，以及審視 AI Ad Copilot 提案的負責人。第一輪只聚焦該輪活動。"
+              "type": "ul",
+              "items": [
+                "**規劃**：目標、受眾、渠道、指標。",
+                "**製作**：各渠道的創意及文案。",
+                "**執行**：推出、監察及優化。",
+                "**報告**：發生了甚麼、要改變甚麼。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "業務目標及預算",
+                "品牌指引",
+                "受眾及過往成效",
+                "廣告帳戶存取權"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "宣傳計劃及渠道組合",
+                "付費及自然流量執行",
+                "創意及文案製作",
+                "附下一步行動的成效報告"
+              ]
             }
-          ]
+          ],
+          "eyebrow": "建議流程"
         },
         {
           "heading": "常見問題",
@@ -1482,23 +2231,31 @@
               "items": [
                 {
                   "q": "數碼市場推廣是否 FIMMICK 單一產品？",
-                  "a": "不是。數碼市場推廣是一項服務，由 AI Content Studio、AI Content Calendar 與 AI Ad Copilot 支援。"
+                  "a": "數碼市場推廣是 FIMMICK 為你執行的一項服務。AI Content Studio、AI Content Calendar 與 AI Ad Copilot 先準備好素材、檔期和投放提案，再由人員審批。"
                 },
                 {
                   "q": "AI Ad Copilot 會否把變更寫入 Meta Ads？",
-                  "a": "不會。**Meta 維持只作分析——不會改動帳戶。**"
+                  "a": "AI Ad Copilot 分析支援的付費媒體，並準備優化提案供你審閱。它不會把變更寫入 Meta Ads。"
                 },
                 {
                   "q": "內容會否自動發佈？",
-                  "a": "不會。AI Content Calendar 與 AI Content Studio 在發佈前保留人工批核。**AI 負責準備，決定權在您的團隊。**"
+                  "a": "不會。FIMMICK 用 AI Content Studio 準備素材，用 AI Content Calendar 安排檔期，發佈前由品牌團隊批核。"
                 },
                 {
                   "q": "KOC／網紅計劃屬於哪項服務？",
-                  "a": "[KOC 與社群](/zh-hant/services/koc-community) → **AI Creator Studio**（[AI Creator Studio](/zh-hant/products/ai-creator-studio)），不是 AI Content Studio。"
+                  "a": "需要外部創作者計劃時，請看 [KOC 與社群](/zh-hant/services/koc-community)：FIMMICK 以 **AI Creator Studio**（[AI Creator Studio](/zh-hant/products/ai-creator-studio)）管理簡報與審核；內部推廣素材則屬本服務，用 AI Content Studio。"
                 },
                 {
                   "q": "搜尋就緒屬於哪項服務？",
-                  "a": "如要評估搜尋就緒程度，可參閱 [SEO、GEO 與 AEO](/zh-hant/services/seo-aeo) 服務。我們會用 **GEO / AI SEO** 協助您釐清搜尋工作的優先次序，與活動規劃分開處理。"
+                  "a": "如要評估搜尋就緒程度，可參閱 [SEO、GEO 與 AEO](/zh-hant/services/seo-aeo) 服務。我們會用 **GEO / AI SEO** 協助你釐清搜尋工作的優先次序，與活動規劃分開處理。"
+                },
+                {
+                  "q": "數碼市場推廣服務包括哪些工作？",
+                  "a": "包括宣傳計劃及渠道組合、付費及自然流量執行、創意及文案製作，以及附下一步行動的成效報告。FIMMICK 用 AI Content Studio 準備素材草稿、用 AI Content Calendar 安排檔期、用 AI Ad Copilot 準備付費媒體提案。"
+                },
+                {
+                  "q": "付費廣告和自然流量可以由同一個團隊規劃嗎？",
+                  "a": "可以。FIMMICK 把付費與自然渠道放在同一份宣傳計劃和渠道組合內規劃，並一併執行，讓各渠道回應同一個活動目標。"
                 }
               ]
             }
@@ -1506,8 +2263,8 @@
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -1589,65 +2346,198 @@
     "zh-hant": {
       "eyebrow": "E-commerce Growth",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
-      "title": "檢視由產品目錄至結帳的旅程。",
+      "scopeNote": "",
+      "title": "電商增長：補齊產品頁資料，找出訪客卡點，改善至結帳的旅程。",
       "intro": [
-        "當產品頁資料不全，又難以判斷訪客卡在哪一步，網店便難以改善。起步時，先確認產品目錄須說明的內容、旅程應如何運作，以及團隊將如何檢視結果。"
+        "FIMMICK 為你檢視產品目錄，以及由瀏覽到結帳的旅程。**AI Website / AI eCommerce Site** 會根據產品欄位草擬頁面文字，並整理出卡點說明和可以審批的改善建議。"
       ],
       "sections": [
         {
-          "heading": "適用對象",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "負責網店、需要更清晰地由產品資料走到完成訂購的團隊。當產品頁資料不全，或難以判斷應先處理哪一項改動時，可由此開始。"
+              "text": "產品頁資料不全，顧客在結帳前離開，團隊卻難以判斷訪客卡在哪一步、哪項改善最重要。"
             }
           ]
         },
         {
-          "heading": "建議做法",
+          "heading": "我們解決甚麼",
           "blocks": [
             {
-              "type": "ul",
-              "items": [
-                "按您可分享的商店存取權、產品資料及報告，檢視產品目錄、產品頁及訪客步驟，釐清哪些頁面或步驟已清楚、哪些仍待決定。",
-                "擬訂產品頁及旅程的改善方向供您審閱，並確認工作應解答的商業問題。",
-                "在您確認的系統內，按議定範圍處理內容及旅程工作。所需系統按項目接駁。執行工作以雙方議定的範圍為限。"
+              "type": "p",
+              "text": "補齊產品頁資料，找出訪客卡點，改善由瀏覽到結帳的旅程。"
+            }
+          ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 為你檢視產品目錄和購物旅程。**AI Website / AI eCommerce Site** 根據產品欄位草擬頁面文字，並整理出卡點說明和可以審批的改善建議。例如，產品頁若缺少容量與物料，FIMMICK 會草擬規格表與常見問題文案。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 同時處理產品內容和購物旅程，並用 AI 產品草擬可審批的頁面文字，讓改善對準結帳前的卡點。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶自行改網店",
+                  "往往只改設計或只交分析",
+                  "FIMMICK 檢視產品目錄與旅程，並草擬頁面改善"
+                ],
+                [
+                  "AI 產品的角色",
+                  "工具交給客戶使用",
+                  "不一定根據產品欄位起草",
+                  "FIMMICK 用 AI Website / AI eCommerce Site 根據欄位草擬頁面文字"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "網店工具",
+                  "設計稿或分析報告",
+                  "產品內容檢視、產品頁改善、旅程調整，以及圍繞商業問題的報告"
+                ]
               ]
             }
           ]
         },
         {
-          "heading": "可商定的交付方向",
+          "heading": "電商增長怎樣進行",
           "blocks": [
             {
+              "type": "subheading",
+              "text": "適合誰"
+            },
+            {
               "type": "p",
-              "text": "產品內容檢視、議定的產品頁改善、範圍內的旅程調整，以及圍繞您所訂商業問題整理的報告。實際產品範圍、頁面及系統須按項目商定，並非每項工作均包含所有內容。"
+              "text": "負責網店、想讓顧客由看產品資料順利走到完成訂購的團隊。產品頁資料不全，或難以判斷應先改哪一項時，可以從這裏開始。"
+            },
+            {
+              "type": "subheading",
+              "text": "服務怎樣展開"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "按你可分享的商店存取權、產品資料及報告，檢視產品目錄、產品頁及訪客步驟，釐清哪些頁面或步驟已清楚、哪些仍待決定。",
+                "用 AI Website / AI eCommerce Site 擬訂產品頁和旅程的改善方向供你審閱，並確認工作要解答的商業問題。",
+                "我們在你確認的系統內改善產品內容與購物旅程，並交付可審閱的改善建議。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你會得到甚麼"
+            },
+            {
+              "type": "p",
+              "text": "產品內容檢視、產品頁改善、旅程調整，以及圍繞你想解答的商業問題（例如哪一步流失最多）整理的報告。"
+            },
+            {
+              "type": "subheading",
+              "text": "開始前你可以準備"
+            },
+            {
+              "type": "p",
+              "text": "你可分享的商店存取權、產品資料、相關報告，以及推廣或商品陳列的背景；並指定產品內容與旅程改動的負責人。"
+            },
+            {
+              "type": "subheading",
+              "text": "團隊怎樣接手"
+            },
+            {
+              "type": "p",
+              "text": "FIMMICK 交付產品內容與購物旅程的改善建議；電商團隊審閱後即可採用。"
             }
-          ]
+          ],
+          "eyebrow": "服務說明"
         },
         {
-          "heading": "您可準備的資料",
+          "heading": "由來源資料到經審閱的成果",
           "blocks": [
             {
               "type": "p",
-              "text": "您可分享的商店存取權、產品資料、相關報告，以及推廣或商品陳列的背景；同時確認誰可決定產品內容及旅程改動。"
+              "text": "FIMMICK 用 AI Website / AI eCommerce Site 檢查產品紀錄是否齊備，並根據欄位為你草擬可以審批的頁面文字。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**審核**：產品目錄及旅程缺口。",
+                "**修正內容**：按欄位整理的產品紀錄及頁面。",
+                "**改善旅程**：測試及調整。",
+                "**衡量**：商業報告。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "網店平台存取權",
+                "產品資料",
+                "分析數據",
+                "宣傳日程"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "產品內容審核",
+                "產品頁改善",
+                "旅程及轉化修正",
+                "商業報告"
+              ]
             }
-          ]
+          ],
+          "eyebrow": "建議流程"
         },
         {
-          "heading": "由您的團隊決定",
+          "heading": "常見問題",
           "blocks": [
             {
-              "type": "p",
-              "text": "產品內容、旅程改動以及有關工作是否上線，均由您的團隊決定。此服務不包括庫存或訂單的日常運作，亦不保證特定銷售成果。"
+              "type": "faq",
+              "items": [
+                {
+                  "q": "電商增長服務包括甚麼？",
+                  "a": "包括產品內容檢視、產品頁改善、旅程及轉化修正，以及圍繞商業問題整理的報告。FIMMICK 用 AI Website / AI eCommerce Site 根據產品欄位草擬頁面文字。"
+                },
+                {
+                  "q": "產品頁應該寫哪些資料？",
+                  "a": "顧客決定購買前想知道的資料，例如規格、容量、物料與常見問題。若產品頁缺少容量與物料，FIMMICK 會根據產品欄位草擬規格表與常見問題文案，供你審批。"
+                },
+                {
+                  "q": "電商增長和數碼體驗有何分別？",
+                  "a": "電商增長補齊產品頁資料，並改善由瀏覽到結帳的旅程。數碼體驗則為網站與登陸頁訂明清晰目的，引導訪客查詢、預約或購買。"
+                }
+              ]
             }
           ]
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -1811,39 +2701,138 @@
     "zh-hant": {
       "eyebrow": "Influencer, KOL & KOC",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
-      "title": "KOC 與社群（AI Creator Studio）：清晰簡報，慎重候選名單",
+      "scopeNote": "",
+      "title": "KOC 與社群（AI Creator Studio）：簡報寫清楚，候選名單揀得仔細",
       "intro": [
-        "在 FIMMICK，管理品牌 KOC 計劃應使用 **AI Creator Studio**（品牌端 KOC 計劃管理工作室）——不是 **AI Content Studio**，亦不是另一份內容推廣範本。",
-        "我們協助您**寫清楚合作簡報**、**審慎挑選候選人**，並在內容對外發出前安排人員把關。透過 **Content & Creative Production**（內容創作與品牌素材），品牌可用 **AI Creator Studio** 管理與外部創作者合作的簡報、草稿及合規審核。AI Content Studio 則供內部團隊製作素材。AI Creator Studio 不提供創作者市集，亦不會自動發佈內容。"
+        "FIMMICK 為你執行 KOC 與社群服務：篩選、洽談和協調都由我們處理，**AI Creator Studio** 則集中管理簡報、草稿和合規審核。"
       ],
       "sections": [
         {
-          "heading": "工作是甚麼",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "您的品牌可用 [AI Creator Studio](/zh-hant/products/ai-creator-studio) 訂立候選人準則、批准合作簡報、審閱草稿及檢查內容是否合規。了解內容創作與品牌素材方案（[Content & Creative Production](/zh-hant/solutions/content-production)）。**AI 負責準備，決定權在您的團隊。**"
+              "text": "找不到合適創作者、簡報寫不清，草稿發出前無人把關，KOC 計劃容易失控。"
             }
           ]
         },
         {
-          "heading": "工作不是甚麼",
+          "heading": "我們解決甚麼",
           "blocks": [
             {
               "type": "p",
-              "text": "本服務不提供固定的 KOC／KOL 內容推廣範本或創作者人脈配對，亦不會自動發佈創作者帖文。如由內部團隊自行製作素材，可用 [AI Content Studio](/zh-hant/products/content-studio) 起草。"
+              "text": "讓創作者計劃有清晰簡報和仔細揀出的候選名單，內容對外發出前由品牌把關。"
             }
           ]
         },
         {
-          "heading": "有界線的起步",
+          "heading": "我們怎樣幫",
           "blocks": [
             {
               "type": "p",
-              "text": "起步時，建議先選定一個創作者計劃或一輪活動，確定負責審核活動簡報與草稿的品牌人員，以及第一輪必須遵守的候選名單規則。"
+              "text": "FIMMICK 為你完成篩選、洽談和協調，寫清楚合作簡報。**AI Creator Studio** 集中管理簡報、草稿和合規審核，讓品牌在發佈前掌握每個版本。"
             }
           ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 管理的是創作者計劃本身：篩選、簡報、協調和發佈前審核。重點是適配與把關，而不只按粉絲數目交一份名單。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "品牌自行在工具裏管理",
+                  "較常按粉絲數目提交人選",
+                  "FIMMICK 為你篩選、洽談、協調，並寫清簡報"
+                ],
+                [
+                  "AI 產品的角色",
+                  "工具交給品牌自己用",
+                  "不一定有簡報與草稿管理",
+                  "FIMMICK 用 AI Creator Studio 管理簡報、草稿與合規審核"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "一個管理工具",
+                  "一份人選名單",
+                  "附適配說明的創作者名單、簡報、內容審閱流程和計劃報告"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "創作者計劃怎樣進行",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們為你**寫清楚合作簡報**、**仔細挑選候選人**，並在內容對外發出前安排人員把關。FIMMICK 透過 **Content & Creative Production**（內容創作與品牌素材），用 **AI Creator Studio** 管理與外部創作者合作的簡報、草稿和合規審核，品牌在發佈前掌握最終決定。內部團隊素材則由 FIMMICK 以 AI Content Studio 準備。"
+            },
+            {
+              "type": "subheading",
+              "text": "工作是甚麼"
+            },
+            {
+              "type": "p",
+              "text": "FIMMICK 用 [AI Creator Studio](/zh-hant/products/ai-creator-studio) 為你整理候選人準則、合作簡報、草稿和合規檢查。了解內容創作與品牌素材方案（[Content & Creative Production](/zh-hant/solutions/content-production)）。"
+            }
+          ],
+          "eyebrow": "服務說明"
+        },
+        {
+          "heading": "由來源資料到經審閱的成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "AI Creator Studio 協助篩選、按簡報檢查提交內容，並草擬報告。創作者內容經品牌批准後，再對外發出。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**篩選**：適配度、受眾及品牌安全。",
+                "**簡報**：清晰的必要事項及清單。",
+                "**審閱**：發佈前檢查內容。",
+                "**衡量**：按目標衡量成效。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "宣傳目標及受眾",
+                "品牌指引及必要事項",
+                "預算及時間"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "附適配說明的創作者名單",
+                "簡報及內容檢查清單",
+                "內容審閱流程",
+                "計劃報告"
+              ]
+            }
+          ],
+          "eyebrow": "建議流程"
         },
         {
           "heading": "常見問題",
@@ -1853,27 +2842,35 @@
               "items": [
                 {
                   "q": "FIMMICK 是香港的 KOL／網紅代理嗎？",
-                  "a": "我們協助品牌用 **AI Creator Studio** 寫清楚合作簡報、審慎挑選候選人，並安排人員審批。本服務不提供人才網絡或固定的內容推廣範本。"
+                  "a": "FIMMICK 提供創作者計劃管理：篩選和洽談、寫清楚合作簡報，並用 **AI Creator Studio** 管理草稿與合規審核，讓內容對外發出前先經品牌把關。"
                 },
                 {
                   "q": "品牌可以用哪項產品管理創作者計劃？",
-                  "a": "您可用 **AI Creator Studio** 管理外部創作者計劃。AI Content Studio 則供內部團隊製作素材。"
+                  "a": "FIMMICK 用 **AI Creator Studio** 管理外部創作者計劃。內部團隊素材則用 AI Content Studio 準備。"
                 },
                 {
                   "q": "會否自動發佈創作者帖文？",
-                  "a": "不會。保留人工把關。**AI 負責準備，決定權在您的團隊。**"
+                  "a": "不會。FIMMICK 用 AI Creator Studio 管理草稿與合規審核，內容對外發出前由品牌把關。"
                 },
                 {
                   "q": "這是否創作者市集？",
-                  "a": "不是。AI Creator Studio 是供品牌方管理 KOC 計劃的工具。"
+                  "a": "AI Creator Studio 用來管理 KOC 計劃的簡報、草稿與審核。FIMMICK 用它為你管理創作者合作，從簡報到審核一路跟進。"
                 },
                 {
                   "q": "內部團隊可以在哪裏製作社交媒體素材？",
-                  "a": "您可用 **AI Content Studio** 製作社交媒體素材，再用 **AI Content Calendar** 安排及管理檔期。"
+                  "a": "內部社交媒體素材可由 FIMMICK 以 **AI Content Studio** 準備，再以 **AI Content Calendar** 安排檔期。"
                 },
                 {
                   "q": "整場活動規劃屬於哪項服務？",
                   "a": "整場活動規劃屬於[數碼市場推廣](/zh-hant/services/digitalmarketing)服務，由 AI Content Studio、AI Content Calendar 與 AI Ad Copilot 支援。創作者計劃則屬於本服務。"
+                },
+                {
+                  "q": "KOL 和 KOC 有甚麼分別？",
+                  "a": "KOL 一般指有較大影響力的意見領袖；KOC 一般指以真實使用經驗分享的小型創作者或顧客。FIMMICK 的 KOC 與社群服務按宣傳目標與受眾篩選合適人選，人選附適配說明，而不只看粉絲數目。"
+                },
+                {
+                  "q": "怎樣挑選適合品牌的 KOC？",
+                  "a": "先訂明宣傳目標、受眾與品牌安全要求，再按適配度、受眾及品牌安全篩選。FIMMICK 交付附適配說明的創作者名單，並寫清合作簡報，讓創作者知道要準備甚麼。"
                 }
               ]
             }
@@ -1881,8 +2878,8 @@
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -2026,31 +3023,139 @@
     "zh-hant": {
       "eyebrow": "Marketing Automation",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
-      "title": "市場推廣自動化服務：先設計條件，不只寫訊息",
+      "scopeNote": "",
+      "title": "市場推廣自動化（AI CRM、AI Content Calendar）：歡迎、提醒和挽回旅程按條件準備，不用只靠人手記得發",
       "intro": [
-        "設計訊息前，先釐清何時需要聯絡、誰負責跟進，以及何時應停止。透過市場推廣自動化服務，您可用 **AI CRM** 安排跟進，並用 **AI Content Calendar** 規劃內容檔期。",
-        "我們會與您訂明**聯絡條件**：何時啟動、哪些情況應排除、誰要審閱，以及誰可以發送或發佈。您可用 **AI CRM** 訂立對話及跟進規則，如需安排內容檔期，則可用 **AI Content Calendar**。**AI 負責準備，決定權在您的團隊。**"
-      ],
-      "lead": [
-        {
-          "type": "ul",
-          "items": [
-            "**AI CRM** — 草稿 → AI Review → 人工發送。[AI CRM](/zh-hant/products/crm-ops)",
-            "**AI Content Calendar** — 發佈前安排檔期及審批。[AI Content Calendar](/zh-hant/products/content-calendar)",
-            "互動方案：[Customer Engagement & Follow-up](/zh-hant/solutions/customer-engagement)"
-          ]
-        }
+        "FIMMICK 為你執行市場推廣自動化服務：設計觸發條件、排除規則和旅程步驟。**AI CRM** 安排跟進並準備跟進草稿，**AI Content Calendar** 規劃內容檔期，測試後交給你的團隊運作。"
       ],
       "sections": [
         {
-          "heading": "有界線的起步",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "起步時，建議先為一條旅程訂立一組條件：進入規則、排除條件、審核人，以及負責發送或發佈的人員。待該組條件運作順暢後，才加入第二條旅程。"
+              "text": "歡迎、提醒及挽回訊息靠人手發送，有些發得太遲，有些則漏發。"
             }
           ]
+        },
+        {
+          "heading": "我們解決甚麼",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "讓跟進按條件準備，不再只靠人手記得發。"
+            }
+          ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 為你設計觸發條件、排除規則和旅程步驟。**AI CRM** 安排跟進並準備跟進草稿，**AI Content Calendar** 規劃內容檔期，測試後交給你的團隊運作。例如，挽回旅程可以在顧客首次購買後 60 日仍未再購買時，送出保養提示。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 設計旅程和每一步的訊息，並用 AI CRM 與 AI Content Calendar 準備跟進和檔期，測試後即可由團隊運作。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶自行設定自動化工具",
+                  "跟進往往靠人手記得發",
+                  "FIMMICK 設計觸發條件、旅程步驟和訊息"
+                ],
+                [
+                  "AI 產品的角色",
+                  "工具交給客戶使用",
+                  "不一定連起跟進與內容檔期",
+                  "FIMMICK 用 AI CRM 安排跟進和準備跟進草稿，用 AI Content Calendar 規劃檔期"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "自動化工具",
+                  "人手發送的訊息",
+                  "附觸發條件的旅程地圖、每步訊息、設定好的自動化步驟，以及移交指南"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "歡迎、提醒與挽回旅程怎樣準備",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們會為你定好**聯絡條件**：何時啟動、哪些情況要排除、誰要審閱，以及誰可以發送或發佈。FIMMICK 用 **AI CRM** 設定對話和跟進規則，需要時用 **AI Content Calendar** 安排內容檔期；啟動前，每則訊息和同意規則都經你確認。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**AI CRM** — 先準備跟進草稿，經 AI Review 審閱，再由指定人員發送。[AI CRM](/zh-hant/products/crm-ops)",
+                "**AI Content Calendar** — 發佈前安排好檔期，方便審批。[AI Content Calendar](/zh-hant/products/content-calendar)",
+                "互動方案：[Customer Engagement & Follow-up](/zh-hant/solutions/customer-engagement)"
+              ]
+            }
+          ],
+          "eyebrow": "服務說明"
+        },
+        {
+          "heading": "由來源資料到經審閱的成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "AI CRM 草擬訊息版本，並總結旅程成效。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**描繪旅程**：觸發條件、時機及受眾。",
+                "**撰寫內容**：每一步的訊息。",
+                "**設定及測試**：在你的平台設定及測試。",
+                "**移交**：培訓負責人，並安排檢討節奏。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "顧客生命周期資料",
+                "同意紀錄",
+                "品牌內容規範",
+                "自動化平台存取權"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "附觸發條件的旅程地圖",
+                "每一步的訊息內容",
+                "在你平台上設定的自動化步驟",
+                "測試結果及移交指南"
+              ]
+            }
+          ],
+          "eyebrow": "建議流程"
         },
         {
           "heading": "常見問題",
@@ -2060,15 +3165,19 @@
               "items": [
                 {
                   "q": "FIMMICK 有否 Marketing Automation 產品？",
-                  "a": "沒有。我們提供市場推廣自動化服務，協助您用 AI CRM 跟進客戶，並用 AI Content Calendar 安排內容檔期。"
+                  "a": "我們提供市場推廣自動化服務：為你設計觸發條件和旅程、撰寫每步訊息，並用 AI CRM 設定跟進、用 AI Content Calendar 安排內容檔期，測試後交給你的團隊。"
                 },
                 {
                   "q": "旅程會否自動發送？",
-                  "a": "不會。由人員發送，並批核發佈。**AI 負責準備，決定權在您的團隊。**"
+                  "a": "不會自動發送。FIMMICK 準備旅程和訊息，測試後交給團隊運作。"
                 },
                 {
                   "q": "如需在自動化之前先確定責任，應選擇哪項服務？",
-                  "a": "可參閱[CRM 與銷售](/zh-hant/services/crm-sales)服務，了解如何用 **AI CRM** 草擬回覆，經 AI Review 審閱後交由人員發送。"
+                  "a": "可參閱[CRM 與銷售](/zh-hant/services/crm-sales)服務，了解怎樣用 **AI CRM** 草擬回覆，經 AI Review 審閱後交由人員發送。"
+                },
+                {
+                  "q": "市場推廣自動化可以設計哪些顧客旅程？",
+                  "a": "例如新顧客的歡迎旅程、預約或續期的提醒旅程，以及購買後的挽回旅程。FIMMICK 為每條旅程訂明觸發條件、排除規則與步驟，並撰寫每一步的訊息內容。"
                 }
               ]
             }
@@ -2076,8 +3185,8 @@
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -2168,43 +3277,139 @@
     "zh-hant": {
       "eyebrow": "SEO, GEO & AEO",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "scopeNote": "",
       "title": "SEO、GEO 與 AEO（GEO / AI SEO）：先講清楚哪些搜尋工作最重要",
       "intro": [
-        "FIMMICK 的搜尋就緒工作，由 **Market Intelligence & AI Search Readiness**（市場洞察與 AI 搜尋就緒）方案下的 **GEO / AI SEO** 支援。就緒工作不等於排名承諾。",
-        "如果您正在香港尋找 SEO 或 AEO 服務夥伴，建議先釐清目前需要傳統 SEO 報告，還是想知道網站是否已為 AI 搜尋評估作好準備。您可用 **GEO / AI SEO** 進行體檢。**體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。**"
+        "FIMMICK 為你提供搜尋與內容改善服務。**Market Intelligence & AI Search Readiness**（市場洞察與 AI 搜尋就緒）方案下的 **GEO / AI SEO** 會先檢查網站在 AI 搜尋中準備得怎樣，讓你知道應該先改哪裏。"
       ],
       "sections": [
         {
-          "heading": "工作是甚麼",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "我們會與您確認要檢視哪些公開頁面。您指定的負責人會審閱體檢結果，決定採用哪些建議。體檢不會自行改動已上線的頁面。了解 [GEO / AI SEO](/zh-hant/products/geo) 如何評估網站，以及 [Market Intelligence & AI Search Readiness](/zh-hant/solutions/market-intelligence) 如何協助團隊審視結果。"
+              "text": "網頁難以被搜尋引擎及 AI 助手理解，搜尋結果和 AI 答案引用的往往是競爭對手。"
             }
           ]
         },
         {
-          "heading": "工作不是甚麼",
+          "heading": "我們解決甚麼",
           "blocks": [
             {
               "type": "p",
-              "text": "本服務並非工具總覽或引用次數 KPI 計劃，亦不保證排名或 AI 提及。"
+              "text": "找出最值得先做的搜尋工作，並改善頁面，讓網站更容易被搜尋引擎與 AI 助手理解。"
+            }
+          ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 審核你指定的公開頁面，按工作量和價值排出優先修正清單，並用 **GEO / AI SEO** 檢查網站在 AI 搜尋中準備得怎樣，再準備更容易被理解的頁面內容。例如，產品頁若未列明容量與物料，修正項目可以是加入規格表及常見問題。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "審核、優先修正清單和頁面改善由同一項服務完成，並用 GEO / AI SEO 看清 AI 搜尋這一部分，你不必自己解讀一堆檢查結果。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶自行用工具檢查",
+                  "多半交付一份 SEO 報告",
+                  "FIMMICK 審核頁面、排出修正清單，並準備頁面改善"
+                ],
+                [
+                  "AI 搜尋",
+                  "工具由客戶自己解讀",
+                  "傳統報告較少處理 AI 答案",
+                  "FIMMICK 用 GEO / AI SEO 檢查網站在 AI 搜尋中準備得怎樣"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "檢查結果",
+                  "報告",
+                  "技術及內容審核、優先修正清單，以及改善後的頁面內容"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "搜尋與內容改善怎樣進行",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "如果你正在香港找 SEO 或 AEO 服務夥伴，FIMMICK 會先弄清楚你需要的是傳統 SEO 改善，還是想知道網站在 AI 搜尋中準備得怎樣，再用 **GEO / AI SEO** 檢查網站。"
+            },
+            {
+              "type": "subheading",
+              "text": "工作是甚麼"
             },
             {
               "type": "p",
-              "text": "當就緒發現導向內容或網站變更時：**AI 負責準備，決定權在您的團隊。**"
+              "text": "我們會審核你指定的公開頁面，按工作量和價值排出優先修正清單。GEO / AI SEO 按既定問題做 AI 答案檢查，FIMMICK 再準備更容易被搜尋引擎與 AI 理解的頁面內容。例如，產品頁若未列明容量與物料，修正項目可以是加入規格表及常見問題，並標為優先次序高、工作量低。了解 [GEO / AI SEO](/zh-hant/products/geo) 如何評估網站，以及 [Market Intelligence & AI Search Readiness](/zh-hant/solutions/market-intelligence) 如何協助團隊審視結果。"
             }
-          ]
+          ],
+          "eyebrow": "服務說明"
         },
         {
-          "heading": "有界線的起步",
+          "heading": "由來源資料到經審閱的成果",
           "blocks": [
             {
               "type": "p",
-              "text": "起步時，建議先選定第一個需要進行就緒審視的公開網站或頁面，並確定負責審核結果的人員。第一輪只聚焦該範圍。"
+              "text": "GEO / AI SEO 草擬內容改善，並按既定問題做 AI 答案檢查。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**審核**：技術狀況及內容缺口。",
+                "**排序**：按工作量及價值排列修正項目。",
+                "**改善**：改善頁面內容、網站結構，以及供搜尋引擎理解每個頁面的資料。",
+                "**檢查**：按日期檢視搜尋及 AI 答案。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "網站存取權",
+                "重點產品或服務",
+                "Search Console 資料",
+                "已確認資料"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "技術及內容審核",
+                "按優先次序排列的修正清單",
+                "更適合被搜尋引擎與 AI 助手理解的頁面內容",
+                "既定問題的 AI 答案檢查（透過 GEO）"
+              ]
             }
-          ]
+          ],
+          "eyebrow": "建議流程"
         },
         {
           "heading": "常見問題",
@@ -2214,19 +3419,27 @@
               "items": [
                 {
                   "q": "FIMMICK 在香港提供 AEO 或 AI SEO 服務嗎？",
-                  "a": "我們會先與您議定要評估的範圍，再用 **GEO / AI SEO** 檢視網站的 AI 搜尋就緒程度。這項服務不包括長期顧問聘用安排或工具清單。"
+                  "a": "會。FIMMICK 為你做搜尋及內容改善：用 **GEO / AI SEO** 檢查 AI 搜尋準備情況，並交付審核結果、優先修正清單與頁面改善。"
                 },
                 {
-                  "q": "就緒是否保證被引用或排名？",
-                  "a": "不會。**體檢量度的是就緒程度，並非 AI 實際提及次數，亦不保證被引用。**"
+                  "q": "就緒審視會交付甚麼？",
+                  "a": "審核結果、優先修正清單與頁面改善，讓搜尋引擎與 AI 助手更容易理解你的頁面。"
                 },
                 {
                   "q": "就緒審視會否自動改動已上線頁面？",
-                  "a": "不會。由您的團隊決定套用哪些建議修正。"
+                  "a": "不會。FIMMICK 交付審核結果與修正建議，再按你確認的項目準備頁面改善。"
                 },
                 {
-                  "q": "這與商業智慧或數碼市場推廣服務有何不同？",
-                  "a": "如要評估網站的搜尋就緒程度，可使用 **GEO / AI SEO**。如需在建立儀表板前先釐清指標，可參閱[商業智慧](/zh-hant/services/business-intelligence)服務。如要規劃整場活動，可參閱[數碼市場推廣](/zh-hant/services/digitalmarketing)服務。"
+                  "q": "這與商業智能或數碼市場推廣服務有何不同？",
+                  "a": "如要評估網站的搜尋就緒程度，可使用 **GEO / AI SEO**。如需在建立儀表板前先釐清指標，可參閱[商業智能](/zh-hant/services/business-intelligence)服務。如要規劃整場活動，可參閱[數碼市場推廣](/zh-hant/services/digitalmarketing)服務。"
+                },
+                {
+                  "q": "SEO、GEO 與 AEO 有甚麼分別？",
+                  "a": "SEO 著重讓網頁更容易被搜尋引擎找到和理解；AEO 著重讓內容清楚回答問題，方便答案型搜尋取用；GEO 著重網站在 AI 搜尋與 AI 答案中的準備情況。FIMMICK 的 SEO、GEO 與 AEO 服務把三者放在同一項搜尋改善工作內處理，並用 GEO / AI SEO 檢查 AI 搜尋準備情況。"
+                },
+                {
+                  "q": "怎樣令網站內容更容易被 AI 助手理解？",
+                  "a": "把資料寫清楚、結構寫整齊：例如在產品頁列明容量與物料等規格，加入常見問題，並整理網站結構及供搜尋引擎理解每個頁面的資料。FIMMICK 會審核你指定的公開頁面，按工作量與價值排出優先修正清單，再準備頁面改善。"
                 }
               ]
             }
@@ -2234,8 +3447,8 @@
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -2314,31 +3527,130 @@
     "zh-hant": {
       "eyebrow": "Social Listening",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "scopeNote": "",
       "title": "社交聆聽（AI Social Listening / Insight Discovery）：把證據與解讀一併保留",
       "intro": [
-        "您可用 **AI Social Listening / Insight Discovery** 查閱每項解讀背後的證據。服務不會自動回覆、提供精確的聲量佔比或讀取私人訊息。",
-        "我們會用 **AI Social Listening / Insight Discovery** 為您整理洞察報告，**每項解讀都附有相關證據**，方便團隊審閱後決定如何回應。**AI 負責準備，決定權在您的團隊。**",
-        "了解如何用 [AI Social Listening / Insight Discovery](/zh-hant/products/social-listening) 審視公眾討論，或透過 [Market Intelligence & AI Search Readiness](/zh-hant/solutions/market-intelligence) 掌握市場資訊。"
+        "FIMMICK 為你執行社交聆聽服務。**AI Social Listening / Insight Discovery** 會整理公開討論、草擬解讀，並附上相關證據，讓團隊查閱後再決定怎樣回應。"
       ],
       "sections": [
         {
-          "heading": "工作不是甚麼",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "本服務不承諾提供即時警示產品，不保證精確的聲量佔有率（SOV），不涉及私人訊息存取，亦不會自動回覆公開留言。"
+              "text": "團隊只對被截圖轉發的內容作出反應，決策容易偏離證據。"
             }
           ]
         },
         {
-          "heading": "有界線的起步",
+          "heading": "我們解決甚麼",
           "blocks": [
             {
               "type": "p",
-              "text": "起步時，建議先訂立一個聆聽問題，確定範圍內的公開來源、負責解讀的分析人員，以及這份洞察需要支援的決定。"
+              "text": "把公開討論整理成附有證據的洞察，讓團隊按證據決定如何回應。"
             }
           ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 用 **AI Social Listening / Insight Discovery** 為你整理公開討論和草擬摘要。報告先列出主題與情緒摘要，每項解讀附上公開來源連結，再提出可供團隊考慮的回應方向。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 用 AI Social Listening / Insight Discovery 整理洞察，交付附證據的報告，再交給團隊決定：來源和解讀放在一起，方便直接行動。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶自行查看聆聽工具",
+                  "往往轉發截圖或只報聲量",
+                  "FIMMICK 整理公開討論，並寫出附證據的解讀"
+                ],
+                [
+                  "AI 產品的角色",
+                  "工具交給客戶使用",
+                  "不一定把來源和解讀放在一起",
+                  "FIMMICK 用 AI Social Listening / Insight Discovery 整理洞察，並附上來源"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "聆聽工具",
+                  "截圖或聲量摘要",
+                  "附證據連結的洞察簡報，以及可供考慮的回應方向"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "社交聆聽怎樣保留證據與解讀",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們會用 **AI Social Listening / Insight Discovery** 為你整理洞察報告，**每項解讀都附有相關證據**，方便團隊審閱後決定怎樣回應。了解如何用 [AI Social Listening / Insight Discovery](/zh-hant/products/social-listening) 審視公眾討論，或透過 [Market Intelligence & AI Search Readiness](/zh-hant/solutions/market-intelligence) 掌握市場資訊。"
+            }
+          ],
+          "eyebrow": "服務說明"
+        },
+        {
+          "heading": "由來源資料到經審閱的成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "AI Social Listening / Insight Discovery 歸納提及內容、草擬摘要，並連上證據。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**設定監察**：話題、來源、權限。",
+                "**監察**：收集及分類。",
+                "**解讀**：分析師審閱及解釋。",
+                "**行動**：建議及跟進。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "品牌、競爭對手及話題",
+                "市場及語言",
+                "洞察要支援的決策"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "監察設定",
+                "附證據連結的洞察簡報",
+                "警示審閱",
+                "建議工作坊"
+              ]
+            }
+          ],
+          "eyebrow": "建議流程"
         },
         {
           "heading": "常見問題",
@@ -2347,20 +3659,20 @@
               "type": "faq",
               "items": [
                 {
-                  "q": "這是哪個產品？",
-                  "a": "**AI Social Listening / Insight Discovery。**"
+                  "q": "社交聆聽服務會用哪項產品？",
+                  "a": "社交聆聽是 FIMMICK 為你執行的服務，用 **AI Social Listening / Insight Discovery** 整理公開討論和草擬摘要，每項解讀附來源。"
                 },
                 {
-                  "q": "是否承諾即時警示或精確 SOV%？",
-                  "a": "不。"
+                  "q": "社交聆聽報告會包括甚麼？",
+                  "a": "報告先列出主題與情緒摘要，每項解讀附上公開來源連結，再提出可供團隊考慮的回應方向，方便團隊查閱證據後決定怎樣回應。"
                 },
                 {
                   "q": "聆聽會否自動回覆客戶？",
-                  "a": "不會。準備洞察與自動回覆客戶是兩回事；本服務不會自動回覆客戶。**AI 負責準備，決定權在您的團隊。**"
+                  "a": "社交聆聽交付附證據的洞察，方便團隊決定如何回應。客戶訊息跟進可參閱 CRM 與銷售服務。"
                 },
                 {
-                  "q": "這項服務與商業智慧或 SEO／AEO 服務有何分別？",
-                  "a": "如需在建立儀表板前先定義指標，請參閱[商業智慧](/zh-hant/services/business-intelligence)服務；如需處理搜尋就緒，請參閱 [SEO、GEO 與 AEO](/zh-hant/services/seo-aeo) 服務。"
+                  "q": "這項服務與商業智能或 SEO／AEO 服務有何分別？",
+                  "a": "如需在建立儀表板前先定義指標，請參閱[商業智能](/zh-hant/services/business-intelligence)服務；如需處理搜尋就緒，請參閱 [SEO、GEO 與 AEO](/zh-hant/services/seo-aeo) 服務。"
                 }
               ]
             }
@@ -2368,8 +3680,8 @@
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -2520,65 +3832,198 @@
     "zh-hant": {
       "eyebrow": "WhatsApp Automation",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
-      "title": "先定對話，再談系統。",
+      "scopeNote": "",
+      "title": "WhatsApp 自動化（AI CRM）：讓查詢回覆有規則，不靠誰剛好拿着電話",
       "intro": [
-        "若尚未釐清對話內容，訊息工作便難以設計。起步時，先確認顧客可以提出甚麼、哪些問題可按已確認資料作答，以及何時必須交由專人接手。"
+        "FIMMICK 為你執行 WhatsApp 自動化：設計對話、範本和轉交規則。**AI CRM** 會分類傳入訊息，根據已確認答案草擬回覆，再按你確認的規則發送或交專人。"
       ],
       "sections": [
         {
-          "heading": "適用對象",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "透過 WhatsApp 接收顧客查詢或通知，並需要在設定系統前先釐清對話設計的團隊。當回覆目前取決於當時有誰在場時，可由此開始。"
+              "text": "顧客透過 WhatsApp 查詢，回覆卻取決於誰拿着電話。例行問題無人答，複雜個案又轉得慢。"
             }
           ]
         },
         {
-          "heading": "建議做法",
+          "heading": "我們解決甚麼",
           "blocks": [
             {
-              "type": "ul",
-              "items": [
-                "檢視現時對話如何進行、重複出現的問題、您可分享的已確認答案，以及適用的同意紀錄。",
-                "擬訂對話及通知流程、已確認的訊息範本，以及轉交專人的規則，供您的團隊審閱。",
-                "確認對話將如何審閱及報告。所需系統按項目連接。執行工作以雙方議定的範圍為限。自動訊息流程只在同意及您團隊的規則允許下運行；已設計的流程並不表示每則訊息都會在沒有專人參與的情況下發出。"
+              "type": "p",
+              "text": "讓查詢回覆有規則，例行問題有答案，複雜個案交到專人。"
+            }
+          ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 為你設計對話、範本和轉交規則。**AI CRM** 會分類傳入訊息，並根據已確認答案草擬回覆。例如，顧客查詢門市營業時間時，回覆草稿取自已確認的營業時間答案。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 設計查詢怎樣回覆和轉交，並用 AI CRM 準備回覆草稿：規則、範本和轉交一次過齊備。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶自行設定訊息工具",
+                  "回覆往往靠當值同事",
+                  "FIMMICK 設計對話、範本與轉交規則"
+                ],
+                [
+                  "AI 產品的角色",
+                  "工具交給客戶使用",
+                  "不一定根據已確認答案起草",
+                  "FIMMICK 用 AI CRM 分類訊息，並根據已確認答案草擬回覆"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "訊息工具",
+                  "人手回覆",
+                  "對話及通知流程、訊息範本、轉交專人的安排，以及對話報告"
+                ]
               ]
             }
           ]
         },
         {
-          "heading": "可商定的交付方向",
+          "heading": "WhatsApp 查詢回覆怎樣訂規則",
           "blocks": [
             {
+              "type": "subheading",
+              "text": "適合誰"
+            },
+            {
               "type": "p",
-              "text": "供商討的對話及通知流程、已確認的訊息範本、轉交專人處理的安排，以及對話報告。實際流程及渠道須按項目商定，並非每項工作均包含所有內容。"
+              "text": "透過 WhatsApp 接收顧客查詢或通知，想在設定系統前先想清楚對話怎樣設計的團隊。如果回覆現在要看當時有誰在場，可以從這裏開始。"
+            },
+            {
+              "type": "subheading",
+              "text": "服務怎樣展開"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "檢視現時對話如何進行、重複出現的問題、你可分享的已確認答案，以及適用的同意紀錄。",
+                "擬訂對話及通知流程、已確認的訊息範本，以及轉交專人的規則，供你的團隊審閱；AI CRM 按這些範本和已確認答案準備回覆草稿。",
+                "我們會與你確認對話如何審閱及報告，接駁所需系統，完成測試後移交團隊運作。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你會得到甚麼"
+            },
+            {
+              "type": "p",
+              "text": "對話及通知流程、已確認的訊息範本、轉交專人處理的安排，以及對話數量與回應情況的報告。"
+            },
+            {
+              "type": "subheading",
+              "text": "開始前你可以準備"
+            },
+            {
+              "type": "p",
+              "text": "現時對話的進行方式、你可分享的同意紀錄、已確認答案庫，以及專人處理個案的負責人；並指定範本與對話分派的負責人。"
+            },
+            {
+              "type": "subheading",
+              "text": "團隊怎樣接手"
+            },
+            {
+              "type": "p",
+              "text": "FIMMICK 交付對話流程、訊息範本與轉交專人安排；客服團隊可按同一套規則回覆查詢。"
             }
-          ]
+          ],
+          "eyebrow": "服務說明"
         },
         {
-          "heading": "您可準備的資料",
+          "heading": "由來源資料到經審閱的成果",
           "blocks": [
             {
               "type": "p",
-              "text": "現時對話的進行方式、您可分享的同意紀錄、已確認答案庫，以及只限專人處理個案的負責人；同時確認誰可決定範本及對話分派規則。"
+              "text": "AI CRM 分類傳入訊息，並根據已確認答案草擬回覆。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**設計流程**：查詢及通知路徑。",
+                "**範本**：已批准的訊息範本。",
+                "**分流**：需要時轉交專人。",
+                "**報告**：數量、回應、結果。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "透過認可供應商開設的 WhatsApp Business 帳戶",
+                "同意紀錄",
+                "答案庫",
+                "團隊負責人"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "對話及通知流程",
+                "已批准的訊息範本",
+                "轉交專人處理的安排",
+                "對話報告"
+              ]
             }
-          ]
+          ],
+          "eyebrow": "建議流程"
         },
         {
-          "heading": "由您的團隊決定",
+          "heading": "常見問題",
           "blocks": [
             {
-              "type": "p",
-              "text": "範本、同意規則，以及必須交由專人處理的類別，均由您的團隊決定。此服務不包括向不應聯絡的對象發訊息，亦不保證特定回應或業務成果。須遵守 WhatsApp Business 及相關供應商的規則。"
+              "type": "faq",
+              "items": [
+                {
+                  "q": "WhatsApp 自動化可以處理哪些顧客查詢？",
+                  "a": "適合處理重複出現、已有確認答案的例行問題，例如門市營業時間；FIMMICK 用 AI CRM 分類傳入訊息，並根據已確認答案草擬回覆。複雜個案則按轉交規則交專人處理。"
+                },
+                {
+                  "q": "需要準備 WhatsApp Business 帳戶嗎？",
+                  "a": "需要一個透過認可供應商開設的 WhatsApp Business 帳戶。你也可以準備同意紀錄和答案庫，並指定團隊負責人；FIMMICK 會和你確認對話流程、範本和轉交規則。"
+                },
+                {
+                  "q": "WhatsApp 自動化和 CRM 與銷售有甚麼不同？",
+                  "a": "WhatsApp 自動化專注顧客在 WhatsApp 的查詢與通知：對話流程、訊息範本與轉交專人安排。CRM 與銷售則整理商機紀錄、負責人與銷售階段，讓每個潛在客戶都有人跟進。兩者都可使用 AI CRM。"
+                }
+              ]
             }
           ]
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {
@@ -2722,31 +4167,135 @@
     "zh-hant": {
       "eyebrow": "Workflow Automation",
       "eyebrowLang": "en",
-      "scopeNote": "以下內容是商討工作的起點，並非固定套餐。開展工作前，我們會與您確認工作範圍、所需資料、審閱責任及相關系統限制。",
+      "scopeNote": "",
       "title": "工作流自動化（AI Ops）：步驟之外，也要畫出例外",
       "intro": [
-        "使用 **AI Ops** 設計流程前，先與團隊確認遇上例外情況時如何處理、誰有權簽批，以及哪些工作可交由 AI 準備。",
-        "真實營運需要把**例外**與步驟一齊畫出：誰負責上報例外情況、誰可批准、甚麼會停止執行。在 FIMMICK，該產品是 **AI Ops**。AI 負責準備；獲授權人員簽署。**AI 負責準備，決定權在您的團隊。**",
-        "[AI Ops](/zh-hant/products/ai-ops)"
+        "FIMMICK 為你執行工作流自動化：先和你確認例外怎樣處理、誰有權簽批，以及哪些步驟可以交由 AI 準備，再用 **AI Ops** 設計和建置流程。"
       ],
       "sections": [
         {
-          "heading": "工作不是甚麼",
+          "heading": "客戶面對的問題",
           "blocks": [
             {
               "type": "p",
-              "text": "把工作流自動化當成自動發送 CRM。網站用途與上線留在數碼體驗 → AI Website / AI eCommerce Site。"
+              "text": "工作靠電郵往來和人手複製貼上，例外情況容易被忽略，也沒有人看得清哪些工作有待處理。"
             }
           ]
         },
         {
-          "heading": "有界線的起步",
+          "heading": "我們解決甚麼",
           "blocks": [
             {
               "type": "p",
-              "text": "起步時，建議先選定一條內部批核工作流程，列出首三個例外情況、各例外的獲授權簽署人，以及簽署前由 AI 準備的內容。"
+              "text": "讓重複工作有規則，例外有人接手，待處理的工作看得清。"
             }
           ]
+        },
+        {
+          "heading": "我們怎樣幫",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 把例外和步驟一齊畫出來：誰負責上報、誰可以批准、甚麼情況要轉交，並建立待處理例外清單。再用 **AI Ops** 設計、建置和測試流程，在既定步驟中整理和檢查資料。例如，驗證物業資料時若欠缺實用面積，該例外可轉交物業資料統籌，並標示為等待補交。"
+            }
+          ]
+        },
+        {
+          "heading": "與其他做法有何不同",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "FIMMICK 連例外、接手人和待處理清單一併設計，並用 AI Ops 建置流程，讓每個例外都有人跟。"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "比較",
+                "只提供工具的供應商",
+                "只做單一環節的代理或內部做法",
+                "FIMMICK"
+              ],
+              "rows": [
+                [
+                  "誰來完成工作",
+                  "客戶自行設定流程工具",
+                  "往往只自動化順利的步驟",
+                  "FIMMICK 設計步驟與例外，並建置、測試流程"
+                ],
+                [
+                  "AI 產品的角色",
+                  "工具交給客戶使用",
+                  "不一定處理例外",
+                  "FIMMICK 用 AI Ops 設計、建置並測試流程"
+                ],
+                [
+                  "客戶得到甚麼",
+                  "流程工具",
+                  "單一步驟自動化",
+                  "流程地圖、附批核的自動化步驟、待處理例外清單，以及營運手冊"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "工作流與例外怎樣設計",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "我們會把**例外**和步驟一齊畫出來：誰負責上報、誰可以批准、甚麼情況會停止執行，並建立待處理例外清單。FIMMICK 的自動化專家用 **AI Ops** 為你設計、建置和測試流程。"
+            },
+            {
+              "type": "p",
+              "text": "[AI Ops](/zh-hant/products/ai-ops)"
+            }
+          ],
+          "eyebrow": "服務說明"
+        },
+        {
+          "heading": "由來源資料到經審閱的成果",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "AI Ops 在既定步驟中整理資料，並加以分類和檢查。"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**描繪**：逐步梳理現行流程，釐清每一步由誰接手。",
+                "**設計**：人員、AI 及系統角色。",
+                "**建置**：設定確認後的流程並進行測試。",
+                "**營運**：負責人、指標、改善。"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "你需要提供"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "流程負責人",
+                "真實例子",
+                "系統存取權",
+                "批核上限"
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": "交付成果"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "流程地圖",
+                "附批核的自動化步驟",
+                "待處理例外清單",
+                "營運手冊"
+              ]
+            }
+          ],
+          "eyebrow": "建議流程"
         },
         {
           "heading": "常見問題",
@@ -2755,16 +4304,20 @@
               "type": "faq",
               "items": [
                 {
-                  "q": "這是哪個產品？",
-                  "a": "**AI Ops。**"
+                  "q": "工作流自動化包括哪些工作？",
+                  "a": "FIMMICK 用 **AI Ops** 為你設計、建置和測試工作流程，交付流程地圖、附批核的自動化步驟、待處理例外清單，以及營運手冊。"
                 },
                 {
                   "q": "AI Ops 會否發送客戶訊息？",
-                  "a": "不會。向客戶發送訊息由 **AI CRM** 處理，詳情請參閱 [CRM 與銷售](/zh-hant/services/crm-sales)服務。AI Ops 用於內部批核與後台工作流程。"
+                  "a": "AI Ops 用於內部批核與後台工作流程。向客戶發送訊息由 **AI CRM** 處理，詳情請參閱 [CRM 與銷售](/zh-hant/services/crm-sales)服務。"
                 },
                 {
                   "q": "例外會否自動批准？",
-                  "a": "不會。由獲授權人員簽署。**AI 負責準備，決定權在您的團隊。**"
+                  "a": "不會。FIMMICK 用 AI Ops 準備流程和待處理例外清單，例外由獲授權人員處理。"
+                },
+                {
+                  "q": "工作流自動化和市場推廣自動化有甚麼不同？",
+                  "a": "工作流自動化以 AI Ops 處理內部批核與後台工作流程；市場推廣自動化則設計歡迎、提醒與挽回等顧客旅程，並以 AI CRM 安排跟進。"
                 }
               ]
             }
@@ -2772,8 +4325,8 @@
         }
       ],
       "cta": {
-        "heading": "先釐清工作，再選擇方案。",
-        "body": "請帶同一項目前的挑戰、現有資料及需要作出的決定，與 FIMMICK 商討切實可行的起步範圍。",
+        "heading": "準備好開始？",
+        "body": "告訴我們你現在面對的業務問題，FIMMICK 會說明可以怎樣用服務和旗下 AI 產品幫你。",
         "label": "預約 20 分鐘諮詢"
       },
       "back": {

@@ -74,73 +74,73 @@
   },
   "services/business-intelligence": {
     "en": "Before you commission another dashboard, agree what you want to measure and who will interpret the results.",
-    "zh-hant": "在建立另一個儀表板之前，建議先與我們協定您需要量度甚麼，以及由誰負責解讀。",
+    "zh-hant": "FIMMICK 為你執行商業智能服務：先和你定好要回答的問題、量度指標和由誰解讀，再建立儀表板和報告周期。AI 會就數據變化草擬文字評述，交分析師審閱後成為建議。",
     "zh-hans": "当各团队以不同方式计算同一项工作，报告便难以使用。起步时，先确认报告应解答的问题、各项指标的定义，以及由谁对结论负责。"
   },
   "services/content-creative": {
     "en": "Content becomes difficult to manage when drafts, variants and the brief answer different questions.",
-    "zh-hant": "當草稿、版本與簡報各自回應不同問題，內容便難以統籌。起步時，先確認工作目的、必須依從的品牌及事實資料，以及團隊將如何審閱產出。",
+    "zh-hant": "FIMMICK 承接內容製作，交付可審閱的文案、視覺與影片版本；團隊審閱定稿即可使用，不必只靠起草工具自行生產。",
     "zh-hans": "当草稿、版本与简报各自回应不同问题，内容便难以统筹。起步时，先确认工作目的、必须依从的品牌及事实资料，以及团队将如何审阅产出。"
   },
   "services/crm-sales": {
     "en": "Before any follow-up automation, name who drafts, who reviews, and who sends.",
-    "zh-hant": "在推行任何跟進自動化之前，建議先確定誰負責起草、誰負責審核、誰負責發送。"
+    "zh-hant": "FIMMICK 把紀錄、分派規則和跟進草稿一併設計好；AI CRM 用來準備跟進，銷售團隊專注回應商機。"
   },
   "services/customer-experience": {
-    "zh-hant": "FIMMICK 的客戶體驗工作，着重為客戶提供清晰的回答路徑，並確定下一步行動。",
+    "zh-hant": "FIMMICK 把答案、分流和網站引導放在同一項客戶體驗服務裏，讓查詢與下一步連成一條路。",
     "zh-hans": "当例行问题与复杂个案走同一条路径，服务工作便难以处理。起步时，先确认哪些问题可按已确认资料作答、查询应如何分流，以及何时必须交由专人处理。",
     "en": "CX work here means a clear answer path and a named next step — not a CX platform product."
   },
   "services/data-hub": {
     "en": "Integration work starts with where the data comes from and how you may use it — not a new Data Hub product.",
-    "zh-hant": "數據整合工作，由釐清數據來源與使用權限開始，並非新的 Data Hub 產品。",
+    "zh-hant": "FIMMICK 為你執行數據中樞與整合服務：由弄清楚數據來源、用途和使用權限開始，整理出可以共用的資料基礎，讓之後的 AI CRM 跟進和自動化都建基於清晰資料。",
     "zh-hans": "当同一记录存放于多处，或用途及权限并不清楚，接驳后的工作便会承接下来的问题。起步时，先确认来源是什么、由谁负责，以及获准的用途。"
   },
   "services/digital-experience": {
-    "zh-hant": "每個公開頁面，在考慮設計之前，都應先釐清它要達成的目的。上線與否，由您的團隊決定。",
+    "zh-hant": "FIMMICK 從每頁要完成的事開始，用 AI Website / AI eCommerce Site 準備網站結構和內容，讓訪客一看就知道下一步。",
     "zh-hans": "当页面、推广活动与下一步各自表述不同，网站便难以使用。起步时，先确认每个页面的目的、访客应能完成的任务，以及内容如何结构化，让团队可持续更新。",
     "en": "Every public page needs a job before it needs decoration. Go-live stays with your team."
   },
   "services/digitalmarketing": {
     "en": "Your team needs to prepare creative drafts, agree when to publish and review paid-media proposals. Three separate FIMMICK products help with those decisions.",
-    "zh-hant": "規劃推廣活動時，您的團隊可分別用 AI Content Studio 準備素材草稿、用 AI Content Calendar 安排檔期，並用 AI Ad Copilot 準備付費媒體提案，交由人員審批。"
+    "zh-hant": "FIMMICK 為你執行整場活動。AI Content Studio 先準備素材草稿，AI Content Calendar 安排檔期，AI Ad Copilot 準備付費媒體提案，交你指定的同事審批後才執行。"
   },
   "services/ecommerce-growth": {
     "en": "An online store is difficult to improve when product pages are incomplete and it is unclear which step a visitor finds hard to finish.",
-    "zh-hant": "當產品頁資料不全，又難以判斷訪客卡在哪一步，網店便難以改善。起步時，先確認產品目錄須說明的內容、旅程應如何運作，以及團隊將如何檢視結果。",
+    "zh-hant": "FIMMICK 同時處理產品內容和購物旅程，並用 AI 產品草擬可審批的頁面文字，讓改善對準結帳前的卡點。",
     "zh-hans": "当产品页资料不全，又难以判断访客在哪一步难以完成，网店便难以改善。起步时，先确认产品目录须说明的内容、旅程应如何运作，以及团队将如何检视结果。"
   },
   "services/koc-community": {
     "en": "Your team approves the brief, reviews drafts and checks compliance before anything goes out.",
-    "zh-hant": "起步時，建議先選定一個創作者計劃或一輪活動，確定負責審核活動簡報與草稿的品牌人員，以及第一輪必須遵守的候選名單規則。",
+    "zh-hant": "FIMMICK 管理的是創作者計劃本身：篩選、簡報、協調和發佈前審核。重點是適配與把關，而不只按粉絲數目交一份名單。",
     "zh-hans": "当简报不清楚、名单又难以比较，创作者计划便难以推行。起步时，先确认工作目的、简报必须包含的内容，以及团队将如何审阅名单及内容。"
   },
   "services/marketing-automation": {
     "en": "Before writing a message, agree what triggers it, who owns the follow-up and when it should stop.",
-    "zh-hant": "設計訊息前，先釐清何時需要聯絡、誰負責跟進，以及何時應停止。"
+    "zh-hant": "FIMMICK 設計旅程和每一步的訊息，並用 AI CRM 與 AI Content Calendar 準備跟進和檔期，測試後即可由團隊運作。"
   },
   "services/seo-aeo": {
     "en": "If you are looking for an SEO or AEO agency in Hong Kong, first decide whether you need traditional SEO reporting or an assessment of your site’s readiness for AI search.",
-    "zh-hant": "如果您正在香港尋找 SEO 或 AEO 服務夥伴，建議先釐清目前需要傳統 SEO 報告，還是想知道網站是否已為 AI 搜尋評估作好準備。"
+    "zh-hant": "審核、優先修正清單和頁面改善由同一項服務完成，並用 GEO / AI SEO 看清 AI 搜尋這一部分，你不必自己解讀一堆檢查結果。"
   },
   "services/social-listening": {
     "en": "The service does not send automatic replies, provide an exact share-of-voice percentage or access private messages.",
-    "zh-hant": "您可用 AI Social Listening / Insight Discovery 查閱每項解讀背後的證據。服務不會自動回覆、提供精確的聲量佔比或讀取私人訊息。",
+    "zh-hant": "FIMMICK 用 AI Social Listening / Insight Discovery 整理洞察，交付附證據的報告，再交給團隊決定：來源和解讀放在一起，方便直接行動。",
     "zh-hans": "当摘要没有附上依据，公开讨论便难以使用。起步时，先确认要观察的题目及来源、适用的权限，以及团队将如何阅读解读。"
   },
   "services/whatsapp-automation": {
     "en": "Messaging work is difficult to design when the conversation has not been agreed.",
-    "zh-hant": "若尚未釐清對話內容，訊息工作便難以設計。起步時，先確認顧客可以提出甚麼、哪些問題可按已確認資料作答，以及何時必須交由專人接手。",
+    "zh-hant": "FIMMICK 設計查詢怎樣回覆和轉交，並用 AI CRM 準備回覆草稿：規則、範本和轉交一次過齊備。",
     "zh-hans": "若尚未厘清对话内容，消息工作便难以设计。起步时，先确认客户可以提出什么、哪些问题可按已确认资料作答，以及何时必须交由专人接手。"
   },
   "services/workflow-automation": {
     "en": "Document one internal approval workflow, its top three exceptions, the authorised signer for each, and what AI prepares before that sign-off.",
-    "zh-hant": "使用 AI Ops 設計流程前，先與團隊確認遇上例外情況時如何處理、誰有權簽批，以及哪些工作可交由 AI 準備。AI 負責準備；由獲授權人員簽署。",
+    "zh-hant": "FIMMICK 連例外、接手人和待處理清單一併設計，並用 AI Ops 建置流程，讓每個例外都有人跟。",
     "zh-hans": "若只说明惯常步骤、却未说明例外，流程便难以改善。起步时，先确认现行步骤、何处必须由人决定，以及例外将如何被看见及处理。"
   },
   "services": {
     "en": "We combine AI transformation, digital marketing, marketing automation, CRM and sales, and search to help your team work with fewer manual steps.",
-    "zh-hant": "我們結合 AI 轉型、數碼營銷、營銷自動化、CRM 與銷售及搜尋優化，協助您的團隊減少人手步驟。每項合作都由一個問題開始，訂明由人審閱的環節，並在開展前確認範圍。",
+    "zh-hant": "FIMMICK 為你提供數碼營銷、搜尋優化、CRM 與銷售、營銷自動化等服務。旗下 AI 產品先準備好素材、跟進草稿和檔期，關鍵決定由專人把關，團隊就可以專心做真正重要的事。想開始，預約 20 分鐘諮詢就可以。",
     "zh-hans": "当产品需要专业支持方能顺利推出时，我们的团队会提供协助。服务范围与您共同确定，并由您的团队决定。"
   },
   "terms": {

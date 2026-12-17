@@ -14,6 +14,8 @@ export type ServiceBlock =
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
+  | { type: "subheading"; text: string }
+  | { type: "table"; headers: string[]; rows: string[][] }
   | { type: "faq"; items: { q: string; a: string }[] };
 
 export type ServiceDetailContent = {
@@ -24,7 +26,7 @@ export type ServiceDetailContent = {
   intro: string[];
   /** Blocks between the intro and the first section (a list of product links, for example). */
   lead?: ServiceBlock[];
-  sections: { heading: string; blocks: ServiceBlock[] }[];
+  sections: { eyebrow?: string; heading: string; blocks: ServiceBlock[] }[];
   cta: { heading: string; body: string; label: string };
   back: { href: string; label: string };
 };

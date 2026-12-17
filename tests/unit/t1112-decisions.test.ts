@@ -42,14 +42,16 @@ describe("12 Nov copy decisions", () => {
     expect(publishedMain("en", "products/geo")).not.toContain("does not track AI mentions or guarantee citations");
     expect(publishedMain("en", "products/geo")).not.toContain("top 3");
     expect(publishedMain("en", "solutions/management")).toContain("Before moving work to AI, decide where to start and which steps a person must review.");
-    expect(publishedMain("zh-hant", "products/crm-ops")).toContain("批准一項建議，並不代表該建議已在外部渠道執行。");
+    const crm = publishedMain("zh-hant", "products/crm-ops");
+    expect(crm).toContain("AI Review 建議下一步。");
+    expect(crm).toContain("由人員發送。");
     // deck-v2 n=196 CRM-01
     expect(publishedMain("en", "products/crm-ops")).not.toContain("WhatsApp inbox reporting and enquiry workflows, set up per client with our WhatsApp Business partner, so your team can see which enquiries remain open.");
   });
 
   it("uses the Content File wording verbatim", () => {
     expect(publishedMain("en", "products")).toContain("Start with the job that most affects whether you win the customer.");
-    expect(publishedMain("zh-hant", "products")).toContain("先處理現在最影響您贏得客戶的那一項工作。");
+    expect(publishedMain("zh-hant", "products")).toContain("先處理現在最影響你贏得客戶的那一項工作");
     expect(publishedMain("en", "products/social-listening")).toContain('<h1 class="scan-h1">AI Social Listening / Insight Discovery</h1>');
     expect(publishedMain("zh-hant", "products/social-listening")).toContain('<h1 class="scan-h1">AI Social Listening / Insight Discovery</h1>');
     expect(publishedMain("en", "solutions/management")).toContain("Before moving work to AI, decide where to start and which steps a person must review.");

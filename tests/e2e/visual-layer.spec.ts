@@ -881,11 +881,12 @@ test.describe("sections that skip rendering until near the viewport", () => {
       // An in-page link is an App Router navigation, so Back is a popstate in the same document: the navigation type stays
       // the first load's, and the boot script's popstate listener (app/[locale]/layout.tsx) sets data-cv-off.
       await page.setViewportSize({ width: 390, height: 844 });
-      const top = () => page.locator("#p-team h2").evaluate((el) => Math.round(el.getBoundingClientRect().top));
+      const section = page.locator("#p-value");
+      const top = () => section.locator("h2").evaluate((el) => Math.round(el.getBoundingClientRect().top));
       await page.goto(path, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
       await scrollThrough(page);
-      await page.locator("#p-team").evaluate((el) => { el.scrollIntoView({ behavior: "instant" }); window.scrollBy({ top: -120, behavior: "instant" }); });
+      await section.evaluate((el) => { el.scrollIntoView({ behavior: "instant" }); window.scrollBy({ top: -120, behavior: "instant" }); });
       await settle(page);
       await page.waitForTimeout(300);
       const before = await top();
