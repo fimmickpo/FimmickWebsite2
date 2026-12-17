@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  checks:
+  checks_core:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -111,13 +111,6 @@ jobs:
       - name: End-to-end, accessibility and craft tests
         timeout-minutes: 20
         run: npx playwright test --project=chromium
-      # Lighthouse mobile /en, median of 5 (10 when under the floor), against the CI baseline in
-      # docs/redesign/award-2/quality-baseline.json: fails on a drop of more than 2 points. When the
-      # floor is still missed, the base commit is built and measured on this same runner: the gate
-      # then passes only if the base misses the floor too and this build is within 2 points of it
-      # (a slow runner, not a slow change; scripts/award-2/lighthouse-judge.mjs).
-      - name: Lighthouse gate
-        run: node scripts/award-2/quality-gate.mjs --only=lighthouse --env=ci --no-write --compare=${{ github.event.pull_request.base.sha || github.event.before }}
       # The exact baseline passes only when the known rows still match. New rows
       # fail and resolved rows fail. The upload is the full inventory.
       - name: Locale 404 exact baseline
@@ -149,10 +142,44 @@ jobs:
           path: test-results/
           retention-days: 7
 
-  # The other engines, in parallel with `checks` so the run takes as long as the slower job, not
-  # both. Firefox, WebKit and iPhone 14 run the smoke, visual-layer, reflow-focus, menu-a11y,
-  # enquiry and craft specs; iPad landscape runs the smoke set (playwright.config.ts). Same review
-  # build as `checks` (the e2e suite's noindex assertions describe it).
+  # Lighthouse mobile /en, median of 5 (10 when under the floor), against the CI baseline in
+  # docs/redesign/award-2/quality-baseline.json: fails on a drop of more than 2 points. When the
+  # floor is still missed, the base commit is built and measured on this same runner: the gate
+  # then passes only if the base misses the floor too and this build is within 2 points of it
+  # (a slow runner, not a slow change; scripts/award-2/lighthouse-judge.mjs). This runs beside
+  # checks_core so the sequential 7-minute gate no longer extends the whole checks path.
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # The slow-runner fallback builds the base commit by SHA; keep history available.
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Review build (what previews serve)
+        run: npx next build && node scripts/v52/assert-unstamped-locale-nav.mjs && node scripts/v52/stamp-locale-hrefs.mjs && node scripts/v52/home-font-hints.mjs && node scripts/v52/flight-css.mjs && node scripts/v52/csp-meta.mjs && node scripts/v52/mark-cp1-build.mjs --kind=review
+      - name: Use the main Ubuntu archive for browser OS packages
+        run: |
+          for f in /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list; do
+            if [ -f "$f" ]; then sudo sed -i 's|http://azure.archive.ubuntu.com/ubuntu|http://archive.ubuntu.com/ubuntu|g' "$f"; fi
+          done
+          printf 'Acquire::Retries "3";\nAcquire::http::Timeout "15";\n' | sudo tee /etc/apt/apt.conf.d/99-ci-network
+      - name: Install Chromium
+        timeout-minutes: 15
+        run: npx playwright install --with-deps chromium
+      - name: Lighthouse gate
+        run: node scripts/award-2/quality-gate.mjs --only=lighthouse --env=ci --no-write --compare=${{ github.event.pull_request.base.sha || github.event.before }}
+
+  # The other engines, in parallel with checks_core and lighthouse so the run takes as long as the
+  # slower job, not all of them. Firefox, WebKit and iPhone 14 run the smoke, visual-layer,
+  # reflow-focus, menu-a11y, enquiry and craft specs; iPad landscape runs the smoke set
+  # (playwright.config.ts). Same review build as checks_core (the e2e suite's noindex assertions
+  # describe it).
   browsers:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -184,3 +211,15 @@ jobs:
           name: playwright-results-browsers
           path: test-results/
           retention-days: 7
+
+  # Keep the existing required `checks` status as the aggregate of the core job and Lighthouse.
+  checks:
+    if: always()
+    needs: [checks_core, lighthouse]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require checks_core and lighthouse
+        run: |
+          test "${{ needs.checks_core.result }}" = "success"
+          test "${{ needs.lighthouse.result }}" = "success"

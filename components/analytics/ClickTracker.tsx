@@ -2,10 +2,12 @@
 
 import { useEffect } from "react";
 import { track } from "@/lib/analytics";
+import { rememberCta, safeEventId, type CtaName } from "@/lib/analytics/attribution";
+import { canonicalIntent } from "@/lib/intent-parse";
 
 const LOCALE_PATH = /^\/(en|zh-hant|zh-hans)(\/|$)/;
 const CONTACT_PATH = /^\/(en|zh-hant|zh-hans)\/contact\/?$/;
-const SAFE_ID = /^[a-z0-9-]{1,40}$/;
+const SCAN_PATH = /^\/(en|zh-hant|zh-hans)\/scan\/?$/;
 
 /**
  * Where on the page a link sits, as a short ID (docs/analytics.md): the header (including the
@@ -15,11 +17,11 @@ function placement(link: Element): string {
   if (link.closest(".site-header, .drawer, .mobile-menu")) return "header";
   if (link.closest(".sticky-bar")) return "sticky_bar";
   if (link.closest(".site-footer")) return "footer";
-  if (link.id === "hero-cta" || link.closest(".hero, .hero-ctas")) return "hero";
+  if (link.id === "hero-cta" || link.closest(".c2-hero, .hero, .hero-ctas, .page-hero")) return "hero";
   if (link.closest(".cta-band, .final")) return "closing_band";
   const section = link.closest("section[aria-labelledby]");
   const id = section?.getAttribute("aria-labelledby") ?? "";
-  return SAFE_ID.test(id) ? id : "page";
+  return safeEventId(id) ?? "page";
 }
 
 /**
@@ -40,7 +42,7 @@ export function ClickTracker() {
         return;
       }
       if (url.protocol === "mailto:" || url.protocol === "tel:") {
-        track("outbound_clicked", { kind: url.protocol === "mailto:" ? "email" : "phone", placement: placement(link) });
+        track("outbound_clicked", { kind: url.protocol === "mailto:" ? "email" : "phone", placement: placement(link), host: "" });
         return;
       }
       if (url.origin !== window.location.origin) {
@@ -53,11 +55,13 @@ export function ClickTracker() {
         if (to && to !== from) track("locale_switched", { from, to });
         return;
       }
-      if (CONTACT_PATH.test(url.pathname)) {
-        const intent = url.searchParams.get("intent") ?? "general";
-        // "Book a 20-minute consultation" buttons open the request form at /contact#book (audit fix 2).
-        const cta = url.hash === "#book" ? "book" : "contact";
-        track("cta_clicked", { cta, intent: SAFE_ID.test(intent) ? intent : "other", placement: placement(link) });
+      if (CONTACT_PATH.test(url.pathname) || SCAN_PATH.test(url.pathname)) {
+        const rawIntent = url.searchParams.get("intent");
+        const intent = rawIntent ? (canonicalIntent(rawIntent) ?? "other") : "general";
+        const cta: CtaName = SCAN_PATH.test(url.pathname) ? "scan" : url.hash === "#book" ? "book" : "contact";
+        const context = { cta, intent, placement: placement(link), path: window.location.pathname };
+        track("cta_clicked", context);
+        rememberCta(context);
       }
     };
     document.addEventListener("click", onClick, { capture: true });

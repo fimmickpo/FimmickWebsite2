@@ -8,13 +8,12 @@ export type AnalyticsEvent =
   | "example_exported"
   | "video_started"
   | "video_completed"
-  // Post-launch measurement (docs/analytics.md): links that leave the site (the email click is the
-  // conversion), calls to action that open the contact page, language changes, dead ends.
+  // Lead funnel events (docs/analytics.md): CTA click, form start, lead submission or failure.
   | "cta_clicked"
+  | "form_started"
   | "locale_switched"
   | "outbound_clicked"
   | "page_not_found"
-  // The /scan call-request form (POST /api/scan): accepted, or not accepted (with the HTTP status).
   | "lead_submitted"
   | "lead_failed"
   // Field Core Web Vitals for the page view (components/analytics/FieldMonitor.tsx, R11): numbers only.

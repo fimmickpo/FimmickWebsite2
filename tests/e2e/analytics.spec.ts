@@ -22,7 +22,7 @@ test("a call to action that opens the form reports its intent and placement", as
   await page.goto("/en/platform");
   await page.locator(".cta-band a[href*='/contact']").first().click();
   const [hit] = await events(page, "cta_clicked");
-  expect(hit).toMatchObject({ cta: "contact", placement: "closing_band" });
+  expect(hit).toMatchObject({ cta: "contact", placement: "closing_band", path: "/en/platform" });
   expect(String(hit.intent)).toMatch(/^[a-z0-9-]+$/);
 });
 
@@ -30,7 +30,7 @@ test("the header consultation link reports a booking click from the header", asy
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en/platform");
   await page.locator(".site-header a[href$='/contact#book']").first().click();
-  expect(await events(page, "cta_clicked")).toEqual([expect.objectContaining({ cta: "book", placement: "header" })]);
+  expect(await events(page, "cta_clicked")).toEqual([expect.objectContaining({ cta: "book", placement: "header", path: "/en/platform" })]);
   expect(await events(page, "outbound_clicked")).toEqual([]);
 });
 
@@ -53,14 +53,182 @@ test("every booking call to action reports where it sits", async ({ page }) => {
     await page.goto(route);
     await page.evaluate(() => ((window as unknown as { dataLayer: unknown[] }).dataLayer.length = 0));
     await page.locator(selector).first().evaluate((a) => (a as HTMLAnchorElement).click());
-    expect(await events(page, "cta_clicked"), `${route} ${selector}`).toEqual([{ event: "cta_clicked", cta: "book", intent: "general", placement }]);
+    expect(await events(page, "cta_clicked"), `${route} ${selector}`).toEqual([{ event: "cta_clicked", cta: "book", intent: "general", placement, path: route }]);
     expect(await events(page, "outbound_clicked"), `${route} ${selector}`).toEqual([]);
   }
   // The footer address is still an email link.
   await page.goto("/en/scan");
   await page.evaluate(() => ((window as unknown as { dataLayer: unknown[] }).dataLayer.length = 0));
   await page.locator(".site-footer a[href^='mailto:']").first().evaluate((a) => (a as HTMLAnchorElement).click());
-  expect(await events(page, "outbound_clicked")).toEqual([{ event: "outbound_clicked", kind: "email", placement: "footer" }]);
+  expect(await events(page, "outbound_clicked")).toEqual([{ event: "outbound_clicked", kind: "email", placement: "footer", host: "" }]);
+});
+
+test("scan calls to action report scan intent, placement and page", async ({ page }) => {
+  await page.goto("/en");
+  await page.locator(".c2-scan").click();
+  expect(await events(page, "cta_clicked")).toEqual([expect.objectContaining({ cta: "scan", intent: "general", placement: "hero", path: "/en" })]);
+});
+
+test("query intent is allowlisted instead of copied from the URL", async ({ page }) => {
+  await page.goto("/en/products/geo");
+  await page.evaluate(() => {
+    const link = document.createElement("a");
+    link.href = "/en/contact?intent=secret-code#book";
+    link.textContent = "Probe";
+    document.body.append(link);
+    link.click();
+  });
+  expect(await events(page, "cta_clicked")).toEqual([expect.objectContaining({ cta: "book", intent: "other", path: "/en/products/geo" })]);
+  expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("fm_cta") ?? "{}").intent)).toBe("other");
+});
+
+test("the contact form reports start and conversion with safe origin and option context", async ({ page }) => {
+  await page.goto("/en/products/geo");
+  await page.locator("#hero-cta").click();
+  await page.goto("/en/contact");
+  await page.route("**/api/contact", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, delivered: true }) }));
+  await page.locator("#book-name").focus();
+  await page.fill("#book-name", "Test Person");
+  await page.fill("#book-email", "test@example.com");
+  await page.fill("#book-company", "Example Co");
+  await page.selectOption("#book-time", "weekday-morning");
+  await page.fill("#book-message", "Private note");
+  await page.check("form#book input[name='consent_contact']");
+  await page.click("form#book button[type='submit']");
+  await expect(page.locator("#book-sent")).toBeVisible();
+
+  const started = await events(page, "form_started");
+  expect(started).toHaveLength(1);
+  expect(started[0]).toMatchObject({
+    form: "call",
+    locale: "en",
+    path: "/en/contact",
+    preferred_time: "",
+    source: "",
+    industry: "",
+    origin_cta: "book",
+    origin_placement: "hero",
+    origin_path: "/en/products/geo",
+    origin_intent: "general",
+  });
+  const submitted = await events(page, "lead_submitted");
+  expect(submitted).toHaveLength(1);
+  expect(submitted[0]).toMatchObject({
+    form: "call",
+    locale: "en",
+    path: "/en/contact",
+    preferred_time: "weekday-morning",
+    source: "",
+    industry: "",
+    origin_cta: "book",
+    origin_placement: "hero",
+    origin_path: "/en/products/geo",
+    origin_intent: "general",
+  });
+  const all = JSON.stringify(await page.evaluate(() => (window as unknown as { dataLayer: unknown[] }).dataLayer));
+  expect(all).not.toMatch(/@|Test Person|Example Co|Private note/);
+  expect(await page.evaluate(() => sessionStorage.getItem("fm_cta"))).toBeNull();
+});
+
+test("the scan form keeps safe source and industry IDs on the conversion", async ({ page }) => {
+  await page.goto("/en/products/geo");
+  await page.locator("#hero-cta").click();
+  await page.goto("/en/scan");
+  await page.route("**/api/scan", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, delivered: true }) }));
+  await page.fill("#scan-name", "Test Person");
+  await page.fill("#scan-email", "test@example.com");
+  await page.fill("#scan-company", "Example Co");
+  await page.fill("#scan-form-url", "https://example.com");
+  await page.selectOption("#scan-industry", "property");
+  await page.selectOption("#scan-source", "search");
+  await page.check("form#scan-lead input[name='consent_contact']");
+  await page.click("form#scan-lead button[type='submit']");
+  await expect(page.locator("#lead-sent")).toBeVisible();
+
+  const submitted = await events(page, "lead_submitted");
+  expect(submitted).toHaveLength(1);
+  expect(submitted[0]).toMatchObject({
+    form: "scan",
+    locale: "en",
+    path: "/en/scan",
+    preferred_time: "",
+    source: "search",
+    industry: "property",
+    origin_cta: "",
+    origin_placement: "",
+    origin_path: "",
+    origin_intent: "",
+  });
+  const all = JSON.stringify(await page.evaluate(() => (window as unknown as { dataLayer: unknown[] }).dataLayer));
+  expect(all).not.toMatch(/@|Test Person|Example Co|example\.com/);
+});
+
+test("a booking CTA does not attribute a scan form from another funnel", async ({ page }) => {
+  await page.goto("/en/products/geo");
+  await page.locator("#hero-cta").click();
+  expect(await page.evaluate(() => sessionStorage.getItem("fm_cta"))).toContain('"cta":"book"');
+  await page.goto("/en/scan");
+  await page.locator("#scan-name").focus();
+  expect((await events(page, "form_started"))[0]).toMatchObject({ form: "scan", origin_cta: "", origin_path: "" });
+});
+
+test("honeypot success shows the sent message without counting a lead", async ({ page }) => {
+  await page.goto("/en/products/geo");
+  await page.locator("#hero-cta").click();
+  await page.goto("/en/contact");
+  await page.route("**/api/contact", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, delivered: false }) }));
+  await page.fill("#book-name", "Test Person");
+  await page.fill("#book-email", "test@example.com");
+  await page.fill("#book-company", "Example Co");
+  await page.check("form#book input[name='consent_contact']");
+  await page.click("form#book button[type='submit']");
+  await expect(page.locator("#book-sent")).toBeVisible();
+  expect(await events(page, "lead_submitted")).toEqual([]);
+  expect(await page.evaluate(() => sessionStorage.getItem("fm_cta"))).toContain('"cta":"book"');
+});
+
+test("a failed submit reports its status and keeps the CTA origin for a retry", async ({ page }) => {
+  await page.goto("/en/products/geo");
+  await page.locator("#hero-cta").click();
+  await page.goto("/en/contact");
+  await page.route("**/api/contact", (route) => route.fulfill({ status: 502, contentType: "application/json", body: JSON.stringify({ ok: false, error: "failed" }) }));
+  await page.fill("#book-name", "Test Person");
+  await page.fill("#book-email", "test@example.com");
+  await page.fill("#book-company", "Example Co");
+  await page.check("form#book input[name='consent_contact']");
+  await page.click("form#book button[type='submit']");
+  await expect(page.locator("#book-error")).toBeVisible();
+  expect((await events(page, "lead_failed"))[0]).toMatchObject({
+    form: "call",
+    status: 502,
+    preferred_time: "",
+    source: "",
+    industry: "",
+    origin_cta: "book",
+    origin_path: "/en/products/geo",
+  });
+  expect(await page.evaluate(() => sessionStorage.getItem("fm_cta"))).toContain('"cta":"book"');
+});
+
+test("analytics stores no CTA origin without a data layer or with consent denied", async ({ page }) => {
+  await page.goto("/en/products/geo");
+  await page.evaluate(() => {
+    delete (window as unknown as { dataLayer?: unknown[] }).dataLayer;
+  });
+  await page.locator("#hero-cta").click();
+  expect(await page.evaluate(() => sessionStorage.getItem("fm_cta"))).toBeNull();
+
+  await page.goto("/en/products/geo");
+  await page.evaluate(() => {
+    document.cookie = "fm_cr=1; Path=/";
+    sessionStorage.setItem("fm_cta", JSON.stringify({ cta: "book", placement: "hero", path: "/en/products/geo", intent: "general", savedAt: Date.now() }));
+  });
+  await page.locator("#hero-cta").click();
+  expect(await page.evaluate(() => sessionStorage.getItem("fm_cta"))).toBeNull();
+  await page.goto("/en/contact");
+  await page.locator("#book-name").focus();
+  expect((await events(page, "form_started"))[0]).toMatchObject({ form: "call", origin_cta: "", origin_path: "" });
+  expect(await page.evaluate(() => sessionStorage.getItem("fm_cta"))).toBeNull();
 });
 
 test("switching language reports from and to", async ({ page }) => {
@@ -73,12 +241,20 @@ test("switching language reports from and to", async ({ page }) => {
 test("links that leave the site report the host, email and phone links their kind", async ({ page }) => {
   await page.goto("/en/contact");
   await expect(page.locator("form#book")).toBeVisible();
+  await page.evaluate(() => {
+    const link = document.createElement("a");
+    link.href = "https://example.com/path";
+    link.textContent = "External probe";
+    document.body.append(link);
+    link.click();
+  });
   await page.locator(".site-footer a[href^='mailto:']").first().click();
   await page.locator(".site-footer a[href^='tel:']").first().click();
   const out = await events(page, "outbound_clicked");
   expect(out).toEqual([
-    expect.objectContaining({ kind: "email", placement: "footer" }),
-    expect.objectContaining({ kind: "phone", placement: "footer" }),
+    expect.objectContaining({ kind: "link", host: "example.com", placement: "page" }),
+    expect.objectContaining({ kind: "email", host: "", placement: "footer" }),
+    expect.objectContaining({ kind: "phone", host: "", placement: "footer" }),
   ]);
   // Never the address or number itself.
   expect(JSON.stringify(out)).not.toMatch(/@|\+852/);

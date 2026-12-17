@@ -29,12 +29,19 @@ function read(source: ParamSource, key: string): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
+/** Normalise a known intent (including a legacy alias); null for anything outside the contract. */
+export function canonicalIntent(value: string): Intent | null {
+  const raw = value.toLowerCase().slice(0, 40);
+  if ((intents as readonly string[]).includes(raw)) return raw as Intent;
+  return Object.hasOwn(legacyIntent, raw) ? legacyIntent[raw] : null;
+}
+
 /** Parse a context, keeping only the values `known` accepts. */
 export function parseContextWith(source: ParamSource, known: (key: ContextKey, value: string) => boolean): EnquiryContext {
   const rawIntent = (read(source, "intent") || "").toLowerCase().slice(0, 40);
   const context: EnquiryContext = {
     // Own keys only: ?intent=constructor must not read Object.prototype.
-    intent: (intents as readonly string[]).includes(rawIntent) ? (rawIntent as Intent) : Object.hasOwn(legacyIntent, rawIntent) ? legacyIntent[rawIntent] : "general",
+    intent: canonicalIntent(rawIntent) ?? "general",
   };
   for (const key of contextKeys) {
     const value = (read(source, key) || "").toLowerCase().slice(0, 80);

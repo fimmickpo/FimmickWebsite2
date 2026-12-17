@@ -80,7 +80,7 @@ describe("POST /api/scan", () => {
     fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));
     const res = await post(valid);
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ ok: true });
+    expect(await res.json()).toEqual({ ok: true, delivered: true });
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("https://hooks.example.test/lead");
     expect(init.headers.authorization).toBe("Bearer t0ken");
@@ -109,6 +109,7 @@ describe("POST /api/scan", () => {
   it("answers a honeypot submission like a person but sends nothing", async () => {
     const res = await post({ ...valid, company_website: "x" });
     expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true, delivered: false });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

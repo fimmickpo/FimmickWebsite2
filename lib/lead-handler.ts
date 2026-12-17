@@ -7,6 +7,8 @@
  * Zapier/Make hook or similar), with LEAD_WEBHOOK_TOKEN as a bearer token when set. Without
  * LEAD_WEBHOOK_URL the route answers 503 and the page points people to business@fimmick.com, so a
  * request is never reported as sent when it went nowhere. robots.txt already disallows /api/.
+ * JSON success includes `delivered: true` only when the webhook accepted the request; a honeypot
+ * submission gets the same `ok: true` response with `delivered: false` and nothing is sent.
  */
 import { locales, type Locale } from "@/lib/i18n";
 import { isLimited } from "@/lib/rate-limit";
@@ -95,7 +97,7 @@ export function createLeadHandler<T extends { locale: Locale }>(form: LeadForm<T
     const parsed = form.parse(body);
     if (!parsed.ok) return respond(request, locale, 422, { ok: false, error: "invalid", fields: parsed.errors });
     // A bot that filled the hidden field gets the same answer as a person, and nothing is sent.
-    if (parsed.spam) return respond(request, locale, 200, { ok: true });
+    if (parsed.spam) return respond(request, locale, 200, { ok: true, delivered: false });
 
     const outcome = await deliver({
       type: form.type,
@@ -111,7 +113,7 @@ export function createLeadHandler<T extends { locale: Locale }>(form: LeadForm<T
         const reply = await sendAutoReply(email, parsed.lead.locale);
         if (reply === "failed") console.error(`${form.log}: the acknowledgement email was not accepted`);
       }
-      return respond(request, locale, 200, { ok: true });
+      return respond(request, locale, 200, { ok: true, delivered: true });
     }
     if (outcome === "unconfigured") console.error(`${form.log}: LEAD_WEBHOOK_URL is not set; the request was not delivered`);
     else console.error(`${form.log}: lead webhook did not accept the request`);
