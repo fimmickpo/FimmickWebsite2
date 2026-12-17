@@ -48,10 +48,35 @@ field mapping and privacy-wording confirmation before campaign attribution is re
 - The legal/privacy copy has not been changed here. The owner and legal reviewer must confirm the CRM field
   mapping and any privacy/cookie wording update before launch.
 
+## T2A.3 — Funnel UX and qualification
+
+**Status:** Implemented on this branch; local tests pass. Copy, privacy and legal approval remain required
+before the new wording and optional qualification fields are treated as approved for launch.
+
+- Both forms use clearer field labels in EN, zh-Hant and zh-Hans: `Full name`, `Company name`,
+  `Company website`, `How did you hear about FIMMICK?`, `I was referred by a FIMMICK partner`,
+  `Phone or WhatsApp (optional)`, and `What would you like to cover in the 20-minute consultation? (optional)`.
+  Preferred-time labels now state the Hong Kong windows: weekday morning 09:00–12:00 HKT, weekday afternoon
+  12:00–18:00 HKT, or any time in HKT. Option values are unchanged.
+- Both forms add two optional selects: **Company size** (`1-50`, `51-200`, `201-1000`, `1001-plus`) and
+  **When are you looking to start?** (`exploring`, `within-3-months`, `within-6-months`, `not-sure`). Empty
+  remains the default; the API rejects unknown non-empty values, and the CRM payload carries the IDs as
+  `companySize` and `timeline`.
+- `lead_submitted` and `lead_failed` analytics events carry the allowlisted IDs as `company_size` and
+  `timeline`. `form_started` sends both as empty strings, keeping the GTM clear-field rule. This supports
+  comparing completed submissions with form starts by form, locale, CTA placement/path and qualification.
+- Measure the funnel as `lead_submitted ÷ form_started` for the same form and period. In GA4 Explore, segment
+  by `form`, `locale`, `origin_placement`, `origin_path`, `source`, `company_size` and `timeline`; compare
+  equal-length windows (default 28 days) and record event counts before calling a change an improvement.
+  Pair the rate with the CRM's manual qualified-lead review; do not count `cta_clicked` or `form_started`
+  as conversions.
+- Review the pending strings in `NEW_BOOKING_COPY_FOR_APPROVAL`, `NEW_COPY_FOR_APPROVAL` and
+  `NEW_QUALIFICATION_COPY_FOR_APPROVAL`. Privacy/legal must confirm that the optional qualification fields
+  and the T2A.2 landing/UTM fields are reflected in the privacy/cookie wording before launch; this change
+  does not edit the legal copy.
+
 ## Next
 
-- **T2A.3 — Funnel UX and qualification:** test clearer form labels, preferred-time options and optional
-  qualification fields with copy, privacy and legal approval. Measure `form_started` to `lead_submitted`.
 - **T2A.4 — Reporting cadence:** define a qualified lead in the CRM, review `lead_submitted` by origin
   placement/path/locale monthly, and maintain a decision log for CTA and landing-page experiments.
 

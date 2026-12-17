@@ -29,8 +29,8 @@ A mail client opening is not a sent email, so this measures intent to write, not
 | --- | --- | --- | --- |
 | `outbound_clicked` | a link leaves the site | `kind` (`email`, `phone`, `link`), `host` (hostname for `link`, `""` otherwise), `placement` (table above) | `ClickTracker.tsx` |
 | `cta_clicked` | a link to a contact or scan page is clicked | `cta` (`book`, `scan` or `contact`), `intent` (`general`, `event`, `configuration`, … or `other`), `placement`, `path` (the page containing the link) | `ClickTracker.tsx` |
-| `form_started` | the first focus inside a lead form | `form` (`scan` or `call`), `locale`, `path`, `preferred_time`, `source`, `industry` (empty at start), `origin_*` (matching CTA or empty) | `ChromeBehavior.tsx` |
-| `lead_submitted` | a lead form was accepted by the webhook | `form` (`scan` or `call`), `locale`, `path`, `preferred_time`, `source`, `industry` (allowlisted ID or `""`), `origin_*` (matching CTA or `""`) | `ChromeBehavior.tsx` |
+| `form_started` | the first focus inside a lead form | `form` (`scan` or `call`), `locale`, `path`, `preferred_time`, `source`, `industry`, `company_size`, `timeline` (empty at start), `origin_*` (matching CTA or empty) | `ChromeBehavior.tsx` |
+| `lead_submitted` | a lead form was accepted by the webhook | `form` (`scan` or `call`), `locale`, `path`, `preferred_time`, `source`, `industry`, `company_size`, `timeline` (allowlisted ID or `""`), `origin_*` (matching CTA or `""`) | `ChromeBehavior.tsx` |
 | `lead_failed` | the form was refused or could not be sent | the same fields as `lead_submitted`, plus `status` (HTTP status, `0` for a network error) | `ChromeBehavior.tsx` |
 | `locale_switched` | the language switch is used | `from`, `to` (`en`, `zh-hant`, `zh-hans`) | `ClickTracker.tsx` |
 | `page_not_found` | the locale 404 renders | `path` (no query or hash, ≤ 80 characters), `referrer` (host, or `direct`) | `LocaleNotFound.tsx` |
@@ -42,24 +42,25 @@ A mail client opening is not a sent email, so this measures intent to write, not
 The `enquiry_*` events belonged to the retired enquiry form and are no longer sent.
 
 Lead-form optional properties are always present, using `""` when not applicable, so a GTM Data Layer
-Variable cannot reuse `preferred_time`, `source`, `industry` or an `origin_*` value from an earlier event.
-`source`, `industry` and `preferred_time` are checked against the published option lists in `lib/lead.ts`,
+Variable cannot reuse `preferred_time`, `source`, `industry`, `company_size`, `timeline` or an `origin_*` value from an earlier event.
+Those option IDs are checked against the published option lists in `lib/lead.ts`,
 not merely against a character pattern.
 
 Tests: `tests/e2e/analytics.spec.ts` (every event, CTA/lead origin, form options, and the no-personal-data rule) and `tests/unit/analytics-attribution.test.ts` (stored attribution validation).
 
 ## GTM setup (at go-live, by the container owner)
 
-1. **Variables:** one Data Layer Variable per property above (`cta`, `placement`, `intent`, `path`, `form`, `locale`, `preferred_time`, `source`, `industry`, `origin_cta`, `origin_placement`, `origin_path`, `origin_intent`, `status`, `kind`, `host`, `video`, `from`, `to`, `referrer`, `example`, `scenario`).
+1. **Variables:** one Data Layer Variable per property above (`cta`, `placement`, `intent`, `path`, `form`, `locale`, `preferred_time`, `source`, `industry`, `company_size`, `timeline`, `origin_cta`, `origin_placement`, `origin_path`, `origin_intent`, `status`, `kind`, `host`, `video`, `from`, `to`, `referrer`, `example`, `scenario`).
 2. **Triggers:** Custom Event triggers for `form_started`, `lead_submitted`, `lead_failed`, `cta_clicked`, `outbound_clicked`, `locale_switched`, `page_not_found`, `web_vitals`, `example_.*` and `video_.*`. Use a `lead_submitted` trigger for the conversion; if you report `call` and `scan` separately, use two triggers on `form` instead.
-3. **Tags:** a GA4 Event tag per trigger, event name `{{Event}}`, parameters from the variables. Register `cta`, `placement`, `intent`, `path`, `form`, `locale`, `preferred_time`, `source`, `industry`, `origin_cta`, `origin_placement`, `origin_path`, `origin_intent`, `kind` and `host` as custom dimensions in GA4.
+3. **Tags:** a GA4 Event tag per trigger, event name `{{Event}}`, parameters from the variables. Register `cta`, `placement`, `intent`, `path`, `form`, `locale`, `preferred_time`, `source`, `industry`, `company_size`, `timeline`, `origin_cta`, `origin_placement`, `origin_path`, `origin_intent`, `kind` and `host` as custom dimensions in GA4.
 4. **Key event:** mark `lead_submitted` as the key event in GA4. Do not mark `form_started`, `cta_clicked` or `outbound_clicked` as key events: they measure intent, not received enquiries. Do not mark `example_*` or `video_*` as leads. Replace any old email-click (`contact_email_clicked`) key-event setup from the legacy container.
 5. **Preview check:** on the production URL verify one container load and one page view per page; one `cta_clicked` per placement with `path`; one `form_started` on the first field focus; one `lead_submitted` with the matching `origin_*`, `path`, `form` and safe option IDs after a successful submission; `lead_failed` on an error; empty strings rather than previous-event values for inapplicable optional fields; and no email, phone, name, company or message text in the data layer. Check one call form and one scan form in EN, zh-Hant and zh-Hans.
 
 ## What to watch after launch
 
 - **Conversions by origin:** `lead_submitted` by `form`, `origin_cta`, `origin_placement`, `origin_path` and locale. Compare the `cta_clicked` → `form_started` → `lead_submitted` funnel to see which pages and buttons earn their place.
-- **Lead mix:** `source`, `industry` and `preferred_time` on `lead_submitted` to prioritise content and sales follow-up.
+- **Lead mix:** `source`, `industry`, `company_size`, `timeline` and `preferred_time` on `lead_submitted` to prioritise content and sales follow-up.
+- **Form completion:** divide `lead_submitted` by `form_started` for each `form`, locale and CTA placement; compare the T2A.3 form after a full observation window before calling it an improvement.
 - **Dead ends:** `page_not_found` by `path` and `referrer`. A path that keeps arriving from an external host is a candidate for a redirect (`lib/redirects.ts`).
 - **Language:** `locale_switched` by `from` / `to`, to see whether visitors land in the wrong language.
 - **Phone:** `outbound_clicked` with `kind: phone`, if the owner keeps the public number (runbook G8).

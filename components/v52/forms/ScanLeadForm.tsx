@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { scanFormCopy } from "@/lib/v52/scan-form";
+import { qualificationFormCopy } from "@/lib/v52/qualification";
 
 /**
  * The /scan call-request form (audit fix 1), posting to /api/scan. Its markup is the one the string
@@ -8,6 +9,7 @@ import { scanFormCopy } from "@/lib/v52/scan-form";
  */
 export function ScanLeadForm({ locale }: { locale: Locale }) {
   const { labels: t, industry, source, sent, error, honeypot } = scanFormCopy(locale);
+  const q = qualificationFormCopy(locale);
   return (
     <>
       <form className="wl-form" id="scan-lead" action="/api/scan" method="post" data-lead-form="scan">
@@ -38,6 +40,18 @@ export function ScanLeadForm({ locale }: { locale: Locale }) {
           <label htmlFor="scan-source">{t.source}</label>
           <select id="scan-source" name="source" required>
             <Options list={source} />
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="scan-company-size">{q.companySize}</label>
+          <select id="scan-company-size" name="company_size">
+            <Options list={q.companySizes} />
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="scan-timeline">{q.timeline}</label>
+          <select id="scan-timeline" name="timeline">
+            <Options list={q.timelines} />
           </select>
         </div>
         <div className="field">

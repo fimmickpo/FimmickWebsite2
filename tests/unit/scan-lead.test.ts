@@ -23,6 +23,18 @@ describe("parseScanLead", () => {
     expect(result.lead).toMatchObject({ email: "tai.man@example.com", website: "https://example.com/", referredByPartner: false, consentUpdates: false, consentContact: true });
   });
 
+  it("accepts optional qualification IDs and rejects unknown values", () => {
+    expect(parseScanLead({ ...valid, company_size: "51-200", timeline: "within-3-months" })).toMatchObject({
+      ok: true,
+      lead: { companySize: "51-200", timeline: "within-3-months" },
+    });
+    expect(parseScanLead({ ...valid, company_size: "999", timeline: "next week" })).toEqual({
+      ok: false,
+      errors: ["companySize", "timeline"],
+    });
+    expect(parseScanLead(valid)).toMatchObject({ ok: true, lead: { companySize: "", timeline: "" } });
+  });
+
   it("names every missing or invalid field", () => {
     const result = parseScanLead({ locale: "fr", email: "nope", website: "javascript:alert(1)", industry: "x", source: "", phone: "abc" });
     expect(result).toEqual({ ok: false, errors: ["locale", "name", "email", "company", "website", "industry", "source", "phone", "consentContact"] });
@@ -92,6 +104,8 @@ describe("POST /api/scan", () => {
       originCta: "",
       landingPath: "",
       utmSource: "",
+      companySize: "",
+      timeline: "",
     });
   });
 
@@ -109,6 +123,8 @@ describe("POST /api/scan", () => {
       utm_campaign: "geo_launch",
       utm_content: "private@example.com",
       utm_term: "free text",
+      company_size: "51-200",
+      timeline: "within-3-months",
     });
     expect(res.status).toBe(200);
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
@@ -122,6 +138,8 @@ describe("POST /api/scan", () => {
       utmCampaign: "geo_launch",
       utmContent: "",
       utmTerm: "",
+      companySize: "51-200",
+      timeline: "within-3-months",
     });
   });
 
@@ -208,6 +226,11 @@ describe("scan form markup", () => {
     expect(main).toContain('id="lead-sent"');
     expect(main).toContain('id="lead-error"');
     expect(main).not.toMatch(/<form[^>]*data-static|onsubmit="return false"/);
+    for (const name of ["company_size", "timeline"]) {
+      const select = main.match(new RegExp(`<select[^>]*name="${name}"[^>]*>`))?.[0] ?? "";
+      expect(select, `${locale} ${name}`).not.toBe("");
+      expect(select, `${locale} ${name} is optional`).not.toContain("required");
+    }
   });
 
 });

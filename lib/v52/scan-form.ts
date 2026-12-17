@@ -10,6 +10,7 @@ import type { Locale } from "@/lib/i18n";
 import { INDUSTRIES, SOURCES } from "@/lib/lead";
 
 type Option = readonly [value: string, label: string];
+type Labels = { name: string; email: string; company: string; url: string; industry: string; source: string; referred: string; phone: string; consent: string; updates: string; button: string };
 
 /** Labels already on the site: the /cases sector filter, plus "Other". */
 const INDUSTRY: Record<Locale, Option[]> = {
@@ -18,8 +19,34 @@ const INDUSTRY: Record<Locale, Option[]> = {
   "zh-hans": [["property", "地产"], ["b2b", "B2B"], ["food-beverage", "餐饮"], ["hospitality", "酒店"], ["ecommerce", "电子商务"], ["education", "教育"], ["other", "其他"]],
 };
 
-/** New strings, pending copy approval. */
+/** New strings, pending T2A.3 copy approval. */
 export const NEW_COPY_FOR_APPROVAL = {
+  labels: {
+    en: {
+      name: "Full name",
+      company: "Company name",
+      url: "Company website",
+      source: "How did you hear about FIMMICK?",
+      referred: "I was referred by a FIMMICK partner",
+      phone: "Phone or WhatsApp (optional)",
+    },
+    "zh-hant": {
+      name: "全名",
+      company: "公司名稱",
+      url: "公司網站",
+      source: "您如何得知 FIMMICK？",
+      referred: "本人由 FIMMICK 合作夥伴轉介",
+      phone: "電話或 WhatsApp（選填）",
+    },
+    "zh-hans": {
+      name: "全名",
+      company: "公司名称",
+      url: "公司网站",
+      source: "您如何得知 FIMMICK？",
+      referred: "本人由 FIMMICK 合作伙伴转介",
+      phone: "电话或 WhatsApp（选填）",
+    },
+  } satisfies Record<Locale, Partial<Labels>>,
   source: {
     en: [["search", "Search engine"], ["ai-assistant", "AI assistant (for example ChatGPT)"], ["social", "Social media"], ["event", "Seminar or event"], ["partner", "Partner"], ["other", "Other"]],
     "zh-hant": [["search", "搜尋引擎"], ["ai-assistant", "AI 助理（例如 ChatGPT）"], ["social", "社交媒體"], ["event", "講座或活動"], ["partner", "合作夥伴"], ["other", "其他"]],
@@ -38,8 +65,6 @@ export const NEW_COPY_FOR_APPROVAL = {
   honeypot: { en: "Leave this field empty", "zh-hant": "請勿填寫此欄", "zh-hans": "请勿填写此栏" } satisfies Record<Locale, string>,
 };
 
-type Labels = { name: string; email: string; company: string; url: string; industry: string; source: string; referred: string; phone: string; consent: string; updates: string; button: string };
-
 /** The catalog's current (approved) labels, matched exactly. */
 const LABELS: Record<Locale, Labels> = {
   en: { name: "Name", email: "Work email", company: "Company", url: "Website URL", industry: "Industry", source: "How did you hear about us?", referred: "Referred by partner", phone: "WhatsApp / phone (optional)", consent: "I agree to be contacted about this GEO readiness consultation.", updates: "Send me occasional updates on AI and AI search from FIMMICK.", button: "Book a 20-minute consultation" },
@@ -50,7 +75,14 @@ const LABELS: Record<Locale, Labels> = {
 /** Everything the scan form shows, for components/v52/forms/ScanLeadForm.tsx (the React form). */
 export function scanFormCopy(locale: Locale) {
   const copy = NEW_COPY_FOR_APPROVAL;
-  return { labels: LABELS[locale], industry: INDUSTRY[locale], source: copy.source[locale], sent: copy.sent[locale], error: copy.error[locale], honeypot: copy.honeypot[locale] };
+  return {
+    labels: { ...LABELS[locale], ...copy.labels[locale] },
+    industry: INDUSTRY[locale],
+    source: copy.source[locale],
+    sent: copy.sent[locale],
+    error: copy.error[locale],
+    honeypot: copy.honeypot[locale],
+  };
 }
 
 // The option values must stay the ones /api/scan accepts.

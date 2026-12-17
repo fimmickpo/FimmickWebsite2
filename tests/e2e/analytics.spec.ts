@@ -97,6 +97,8 @@ test("the contact form reports start and conversion with safe origin and option 
   await page.fill("#book-name", "Test Person");
   await page.fill("#book-email", "test@example.com");
   await page.fill("#book-company", "Example Co");
+  await page.selectOption("#book-company-size", "51-200");
+  await page.selectOption("#book-timeline", "within-3-months");
   await page.selectOption("#book-time", "weekday-morning");
   await page.fill("#book-message", "Private note");
   await page.check("form#book input[name='consent_contact']");
@@ -112,6 +114,8 @@ test("the contact form reports start and conversion with safe origin and option 
     preferred_time: "",
     source: "",
     industry: "",
+    company_size: "",
+    timeline: "",
     origin_cta: "book",
     origin_placement: "hero",
     origin_path: "/en/products/geo",
@@ -126,6 +130,8 @@ test("the contact form reports start and conversion with safe origin and option 
     preferred_time: "weekday-morning",
     source: "",
     industry: "",
+    company_size: "51-200",
+    timeline: "within-3-months",
     origin_cta: "book",
     origin_placement: "hero",
     origin_path: "/en/products/geo",
@@ -145,6 +151,8 @@ test("the contact form reports start and conversion with safe origin and option 
   expect(requestFields.get("utm_campaign")).toBe("geo_launch");
   expect(requestFields.get("utm_content")).toBe("");
   expect(requestFields.get("utm_term")).toBe("");
+  expect(requestFields.get("company_size")).toBe("51-200");
+  expect(requestFields.get("timeline")).toBe("within-3-months");
   expect(requestFields.has("ref")).toBe(false);
 });
 
@@ -159,6 +167,8 @@ test("the scan form keeps safe source and industry IDs on the conversion", async
   await page.fill("#scan-form-url", "https://example.com");
   await page.selectOption("#scan-industry", "property");
   await page.selectOption("#scan-source", "search");
+  await page.selectOption("#scan-company-size", "201-1000");
+  await page.selectOption("#scan-timeline", "within-6-months");
   await page.check("form#scan-lead input[name='consent_contact']");
   await page.click("form#scan-lead button[type='submit']");
   await expect(page.locator("#lead-sent")).toBeVisible();
@@ -172,6 +182,8 @@ test("the scan form keeps safe source and industry IDs on the conversion", async
     preferred_time: "",
     source: "search",
     industry: "property",
+    company_size: "201-1000",
+    timeline: "within-6-months",
     origin_cta: "",
     origin_placement: "",
     origin_path: "",
