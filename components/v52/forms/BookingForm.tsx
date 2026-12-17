@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { bookingFormCopy } from "@/lib/v52/booking";
+import { qualificationFormCopy } from "@/lib/v52/qualification";
 import { LeadStatus, Options } from "@/components/v52/forms/ScanLeadForm";
 
 /**
@@ -9,6 +10,7 @@ import { LeadStatus, Options } from "@/components/v52/forms/ScanLeadForm";
  */
 export function BookingForm({ locale }: { locale: Locale }) {
   const c = bookingFormCopy(locale);
+  const q = qualificationFormCopy(locale);
   const t = c.labels;
   return (
     <section className="prod-sec" id="call">
@@ -30,6 +32,18 @@ export function BookingForm({ locale }: { locale: Locale }) {
         <div className="field">
           <label htmlFor="book-phone">{t.phone}</label>
           <input id="book-phone" name="phone" type="tel" autoComplete="tel" maxLength={30} />
+        </div>
+        <div className="field">
+          <label htmlFor="book-company-size">{q.companySize}</label>
+          <select id="book-company-size" name="company_size">
+            <Options list={q.companySizes} />
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="book-timeline">{q.timeline}</label>
+          <select id="book-timeline" name="timeline">
+            <Options list={q.timelines} />
+          </select>
         </div>
         <div className="field">
           <label htmlFor="book-time">{c.preferredTime}</label>

@@ -3,9 +3,9 @@
 import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { track } from "@/lib/analytics";
-import { ctaMatchesForm, forgetCta, readCta, safeChoice } from "@/lib/analytics/attribution";
+import { ctaMatchesForm, forgetCta, forgetLeadOrigin, leadAttribution, readCta, safeChoice } from "@/lib/analytics/attribution";
 import { stripLocale } from "@/lib/i18n";
-import { INDUSTRIES, PREFERRED_TIMES, SOURCES } from "@/lib/lead";
+import { COMPANY_SIZES, INDUSTRIES, PREFERRED_TIMES, SOURCES, TIMELINES } from "@/lib/lead";
 import { safeQueryForLocaleSwitch } from "@/lib/safe-query";
 import { encodePathSegment } from "@/lib/v52/server-pathname";
 
@@ -215,7 +215,9 @@ export function ChromeBehavior() {
       const sent = document.getElementById(`${status}-sent`);
       const failed = document.getElementById(`${status}-error`);
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-      const eventContext = (extra: { preferred_time?: string; source?: string; industry?: string } = {}) => {
+      const eventContext = (
+        extra: { preferred_time?: string; source?: string; industry?: string; company_size?: string; timeline?: string } = {},
+      ) => {
         const stored = readCta();
         const origin = stored && ctaMatchesForm(stored, leadForm) ? stored : null;
         return {
@@ -225,6 +227,8 @@ export function ChromeBehavior() {
           preferred_time: extra.preferred_time ?? "",
           source: extra.source ?? "",
           industry: extra.industry ?? "",
+          company_size: extra.company_size ?? "",
+          timeline: extra.timeline ?? "",
           origin_cta: origin?.cta ?? "",
           origin_placement: origin?.placement ?? "",
           origin_path: origin?.path ?? "",
@@ -250,13 +254,17 @@ export function ChromeBehavior() {
         if (button) button.disabled = true;
         form.setAttribute("aria-busy", "true");
         const formData = new FormData(form);
+        const companySize = safeChoice(formData.get("company_size"), COMPANY_SIZES);
+        const timeline = safeChoice(formData.get("timeline"), TIMELINES);
         const extra =
           leadForm === "scan"
-            ? { source: safeChoice(formData.get("source"), SOURCES), industry: safeChoice(formData.get("industry"), INDUSTRIES) }
+            ? { company_size: companySize, timeline, source: safeChoice(formData.get("source"), SOURCES), industry: safeChoice(formData.get("industry"), INDUSTRIES) }
             : leadForm === "call"
-              ? { preferred_time: safeChoice(formData.get("preferred_time"), PREFERRED_TIMES) }
+              ? { company_size: companySize, timeline, preferred_time: safeChoice(formData.get("preferred_time"), PREFERRED_TIMES) }
               : {};
         const context = eventContext(extra);
+        const attribution = leadAttribution(leadForm);
+        for (const [key, value] of Object.entries(attribution.fields)) formData.set(key, value);
         try {
           const res = await fetch(form.action, {
             method: "POST",
@@ -271,6 +279,7 @@ export function ChromeBehavior() {
             if (data.delivered === true) {
               track("lead_submitted", context);
               forgetCta();
+              forgetLeadOrigin();
             }
           } else {
             show(failed);

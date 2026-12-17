@@ -34,16 +34,26 @@ export function rewriteBookingLinks(html: string, locale: Locale): string {
 }
 
 type Option = readonly [value: string, label: string];
+type BaseLabels = { name: string; email: string; company: string; phone: string; updates: string };
 
-/** New strings, pending copy approval. */
+/** New strings, pending T2A.3 copy approval. */
 export const NEW_BOOKING_COPY_FOR_APPROVAL = {
-  preferredTime: { en: "Preferred time (optional)", "zh-hant": "方便時段（選填）", "zh-hans": "方便时段（选填）" },
+  labels: {
+    en: { name: "Full name", company: "Company name", phone: "Phone or WhatsApp (optional)" },
+    "zh-hant": { name: "全名", company: "公司名稱", phone: "電話或 WhatsApp（選填）" },
+    "zh-hans": { name: "全名", company: "公司名称", phone: "电话或 WhatsApp（选填）" },
+  } satisfies Record<Locale, Partial<BaseLabels>>,
+  preferredTime: { en: "Preferred time to talk (optional)", "zh-hant": "方便通話時段（選填）", "zh-hans": "方便通话时段（选填）" },
   times: {
-    en: [["weekday-morning", "Weekday morning (HKT)"], ["weekday-afternoon", "Weekday afternoon (HKT)"], ["any", "Any time"]],
-    "zh-hant": [["weekday-morning", "平日上午（香港時間）"], ["weekday-afternoon", "平日下午（香港時間）"], ["any", "任何時間"]],
-    "zh-hans": [["weekday-morning", "工作日上午（香港时间）"], ["weekday-afternoon", "工作日下午（香港时间）"], ["any", "任何时间"]],
+    en: [["weekday-morning", "Weekday morning (09:00–12:00 HKT)"], ["weekday-afternoon", "Weekday afternoon (12:00–18:00 HKT)"], ["any", "Any time (HKT)"]],
+    "zh-hant": [["weekday-morning", "平日上午（09:00–12:00 香港時間）"], ["weekday-afternoon", "平日下午（12:00–18:00 香港時間）"], ["any", "任何時間（香港時間）"]],
+    "zh-hans": [["weekday-morning", "工作日上午（09:00–12:00 香港时间）"], ["weekday-afternoon", "工作日下午（12:00–18:00 香港时间）"], ["any", "任何时间（香港时间）"]],
   } satisfies Record<Locale, Option[]>,
-  message: { en: "What would you like to discuss? (optional)", "zh-hant": "您想商討甚麼？（選填）", "zh-hans": "您想讨论什么？（选填）" },
+  message: {
+    en: "What would you like to cover in the 20-minute consultation? (optional)",
+    "zh-hant": "您希望 20 分鐘諮詢涵蓋甚麼？（選填）",
+    "zh-hans": "您希望 20 分钟咨询涵盖什么？（选填）",
+  },
   consent: {
     en: "I agree to be contacted about this enquiry.",
     "zh-hant": "本人同意 FIMMICK 就是次查詢與本人聯絡。",
@@ -63,7 +73,7 @@ export const NEW_BOOKING_COPY_FOR_APPROVAL = {
 };
 
 /** Labels already published on the scan form, except zh-Hans "工作邮箱" (mainland wording; the scan form's "工作电邮" fails the Simplified word check on /contact). */
-const LABELS: Record<Locale, { name: string; email: string; company: string; phone: string; updates: string }> = {
+const LABELS: Record<Locale, BaseLabels> = {
   en: { name: "Name", email: "Work email", company: "Company", phone: "WhatsApp / phone (optional)", updates: "Send me occasional updates on AI and AI search from FIMMICK." },
   "zh-hant": { name: "姓名", email: "工作電郵", company: "公司", phone: "WhatsApp／電話（選填）", updates: "本人願意接收 FIMMICK 不定期發出的 AI 及 AI 搜尋資訊。" },
   "zh-hans": { name: "姓名", email: "工作邮箱", company: "公司", phone: "WhatsApp／电话（选填）", updates: "本人愿意接收 FIMMICK 不定期发出的 AI 及 AI 搜索资讯。" },
@@ -81,7 +91,7 @@ export function bookingFormCopy(locale: Locale) {
   const c = NEW_BOOKING_COPY_FOR_APPROVAL;
   return {
     heading: BOOKING_LABEL[locale],
-    labels: LABELS[locale],
+    labels: { ...LABELS[locale], ...c.labels[locale] },
     preferredTime: c.preferredTime[locale],
     times: c.times[locale],
     message: c.message[locale],

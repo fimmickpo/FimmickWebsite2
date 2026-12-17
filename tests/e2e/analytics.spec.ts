@@ -83,14 +83,22 @@ test("query intent is allowlisted instead of copied from the URL", async ({ page
 });
 
 test("the contact form reports start and conversion with safe origin and option context", async ({ page }) => {
-  await page.goto("/en/products/geo");
+  await page.goto(
+    "/en/products/geo?utm_source=Newsletter&utm_medium=email&utm_campaign=geo_launch&utm_content=private%40example.com&utm_term=free%20text&ref=secret",
+  );
   await page.locator("#hero-cta").click();
   await page.goto("/en/contact");
-  await page.route("**/api/contact", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, delivered: true }) }));
+  let posted = "";
+  await page.route("**/api/contact", async (route) => {
+    posted = route.request().postData() ?? "";
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, delivered: true }) });
+  });
   await page.locator("#book-name").focus();
   await page.fill("#book-name", "Test Person");
   await page.fill("#book-email", "test@example.com");
   await page.fill("#book-company", "Example Co");
+  await page.selectOption("#book-company-size", "51-200");
+  await page.selectOption("#book-timeline", "within-3-months");
   await page.selectOption("#book-time", "weekday-morning");
   await page.fill("#book-message", "Private note");
   await page.check("form#book input[name='consent_contact']");
@@ -106,6 +114,8 @@ test("the contact form reports start and conversion with safe origin and option 
     preferred_time: "",
     source: "",
     industry: "",
+    company_size: "",
+    timeline: "",
     origin_cta: "book",
     origin_placement: "hero",
     origin_path: "/en/products/geo",
@@ -120,6 +130,8 @@ test("the contact form reports start and conversion with safe origin and option 
     preferred_time: "weekday-morning",
     source: "",
     industry: "",
+    company_size: "51-200",
+    timeline: "within-3-months",
     origin_cta: "book",
     origin_placement: "hero",
     origin_path: "/en/products/geo",
@@ -128,6 +140,20 @@ test("the contact form reports start and conversion with safe origin and option 
   const all = JSON.stringify(await page.evaluate(() => (window as unknown as { dataLayer: unknown[] }).dataLayer));
   expect(all).not.toMatch(/@|Test Person|Example Co|Private note/);
   expect(await page.evaluate(() => sessionStorage.getItem("fm_cta"))).toBeNull();
+  const requestFields = new URLSearchParams(posted);
+  expect(requestFields.get("origin_cta")).toBe("book");
+  expect(requestFields.get("origin_placement")).toBe("hero");
+  expect(requestFields.get("origin_path")).toBe("/en/products/geo");
+  expect(requestFields.get("origin_intent")).toBe("general");
+  expect(requestFields.get("landing_path")).toBe("/en/products/geo");
+  expect(requestFields.get("utm_source")).toBe("newsletter");
+  expect(requestFields.get("utm_medium")).toBe("email");
+  expect(requestFields.get("utm_campaign")).toBe("geo_launch");
+  expect(requestFields.get("utm_content")).toBe("");
+  expect(requestFields.get("utm_term")).toBe("");
+  expect(requestFields.get("company_size")).toBe("51-200");
+  expect(requestFields.get("timeline")).toBe("within-3-months");
+  expect(requestFields.has("ref")).toBe(false);
 });
 
 test("the scan form keeps safe source and industry IDs on the conversion", async ({ page }) => {
@@ -141,6 +167,8 @@ test("the scan form keeps safe source and industry IDs on the conversion", async
   await page.fill("#scan-form-url", "https://example.com");
   await page.selectOption("#scan-industry", "property");
   await page.selectOption("#scan-source", "search");
+  await page.selectOption("#scan-company-size", "201-1000");
+  await page.selectOption("#scan-timeline", "within-6-months");
   await page.check("form#scan-lead input[name='consent_contact']");
   await page.click("form#scan-lead button[type='submit']");
   await expect(page.locator("#lead-sent")).toBeVisible();
@@ -154,6 +182,8 @@ test("the scan form keeps safe source and industry IDs on the conversion", async
     preferred_time: "",
     source: "search",
     industry: "property",
+    company_size: "201-1000",
+    timeline: "within-6-months",
     origin_cta: "",
     origin_placement: "",
     origin_path: "",
@@ -229,6 +259,8 @@ test("analytics stores no CTA origin without a data layer or with consent denied
   await page.locator("#book-name").focus();
   expect((await events(page, "form_started"))[0]).toMatchObject({ form: "call", origin_cta: "", origin_path: "" });
   expect(await page.evaluate(() => sessionStorage.getItem("fm_cta"))).toBeNull();
+  expect(await page.evaluate(() => sessionStorage.getItem("fm_landing"))).toBeNull();
+  expect(await page.evaluate(() => sessionStorage.getItem("fm_lead_origin"))).toBeNull();
 });
 
 test("switching language reports from and to", async ({ page }) => {
