@@ -113,3 +113,9 @@ and `vitest`. On the Windows machine used, the same 8 tests in three suites fail
 branch, for local reasons: `fs.symlinkSync` `EPERM` in `locale-html-artifacts`, the adapter layout in
 `postbuild-adapter-layout`, the hero font path in `fonts`. CI on Linux runs them. `assert-known-baseline`
 and the `routes` check were run with a local fix for their Windows path handling, not committed.
+
+## Track 1 follow-up (17 Dec 2026)
+
+T1.1 self-hosted Noto Sans SC, T1.2 approved glossary and metadata edits, T1.3a truthful loop captions and
+T1.4's Ad Copilot hero correction shipped in `main` at `82c26e4`. Remaining copy, film, product-capture and
+case-photo decisions are recorded in the [T1.5 regression and release record](../track-1/T1.5-regression-and-release.md).

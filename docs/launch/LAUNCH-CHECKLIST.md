@@ -15,7 +15,7 @@
 - [ ] **Consent copy approval:** approve `NEW_CONSENT_COPY_FOR_APPROVAL` and add the cookie-settings link to the cookie policy (owner + legal).
 - [ ] **Product GEO copy sign-off:** product owner confirms the GEO / AI SEO product page descriptions (score, account, sample report, scan capability) match what is actually offered. The MVP returns a score, grade and fixes, but has no account, saved history or share link.
 - [ ] **Open owner decisions closed or explicitly deferred:** homepage CTA wording (currently "Request a GEO consultation" during the MVP; switch to "Run the free GEO scan" only if approved), exact Asia function region for `/api/geo-scan` (`sin1` preferred), product count/WhatsApp AIGC page, NGO line, “Alert review”, 掃描 / 體檢 terminology, and any held qualifiers in `docs/audit-2026-12/phase-2.md`.
-- [ ] **Imagery/captions decision:** approve or replace Traditional-Chinese-only loop captions, the “1-minute demo” reference, missing approved product screens and case photos.
+- [ ] **Visual asset decisions:** confirm Ad Copilot’s hero still and the deferred product captures and case photos in the [T1.4 intake record](../track-1/T1.4-visual-assets-review.md). Loop captions now describe the short clips and disclose the on-screen Traditional Chinese subtitles.
 
 ## 2. Automated checks (run on the shipping commit)
 
@@ -88,7 +88,7 @@
 - Scan results are stateless: they are shown on `/scan` for the current visit only, are not saved to an account or database, and have no share link or emailed report. Leaving the page loses the result; visitors can use Print / Save as PDF or copy the page.
 - The scanner reads the public homepage HTML and public files; it does not log in, submit forms, execute page JavaScript or access private pages. It is a point-in-time diagnostic of public signals; it does not measure actual AI mentions/rankings or guarantee citations or business results.
 - Provider-backed checks (c18 factual density, c19 topical authority) are unassessed when `OPENROUTER_API_KEY` is missing or OpenRouter fails; access-denied pages are reported ungraded (no score). Unassessed checks are excluded from failure counts.
-- zh-Hans pages use Roboto + self-hosted Noto Sans SC subsets (Track 1, T1.1); all 3,771 published zh-Hans CJK characters are covered, with no system-CJK fallback for published glyphs.
+- Seven product pages await approved captures and six case pages await client-permitted photos. See the [T1.4 intake record](../track-1/T1.4-visual-assets-review.md).
 - Product GEO page capability copy (account, sample report, etc.) remains pending product-owner sign-off or rewrite (see section 1).
 
 ## Sign-off

@@ -10,20 +10,16 @@ const formsPath = "content/v52/pages/forms.json";
 const catalogPath = "content/v52/catalog.json";
 
 const convert = OpenCC.Converter({ from: "hk", to: "cn" });
-const phrases = [
-  ["著名", "著名"], ["顯著", "显著"], ["著作", "著作"], ["名著", "名著"], ["原著", "原著"], ["土著", "土著"],
-  ["編著", "编著"], ["論著", "论著"], ["專著", "专著"], ["著稱", "著称"], ["卓著", "卓著"], ["甚麼", "什么"],
-  ["回覆", "回复"], ["反覆", "反复"], ["答覆", "答复"], ["質素", "质量"], ["搜尋", "搜索"], ["預設", "默认"],
-  ["介面", "界面"], ["程式", "程序"], ["影片", "视频"], ["檔案", "文件"], ["存取", "访问"], ["登入", "登录"],
-  ["電郵", "邮件"], ["資訊", "信息"], ["軟件", "软件"], ["帳戶", "账户"], ["紀錄", "记录"], ["部份", "部分"],
-  ["透過", "通过"], ["營運", "运营"], ["睇樓預約", "看房预约"], ["放進袋中", "放进包里"],
-];
-const escapedPhrase = phrases
+const hansSource = fs.readFileSync(path.join(root, "lib/hans-table.ts"), "utf8");
+const phrasesLine = hansSource.split("\n").find((line) => line.startsWith("export const hansPhrases"));
+if (!phrasesLine) throw new Error("could not read lib/hans-table.ts; run node scripts/i18n/build-hans-table.mjs");
+const hansPhrases = JSON.parse(phrasesLine.slice(phrasesLine.indexOf(" = ") + 3).replace(/;$/, ""));
+const escapedPhrase = hansPhrases
   .map(([from]) => from)
   .sort((a, b) => b.length - a.length)
   .map((item) => item.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
   .join("|");
-const phraseMap = new Map(phrases);
+const phraseMap = new Map(hansPhrases);
 const phrasePattern = new RegExp(escapedPhrase, "g");
 
 function toHans(text) {

@@ -97,3 +97,5 @@ Looked at: English b2b-exporter at 1440 and zh-Hans Content Calendar at 390. The
 - **(b) Product screens on case pages.** The only product screens a case names are GEO's, and both show an illustrative score, so they are excluded under the no-figures rule. A figure-free GEO capture would let b2b-exporter show one. property names AI Ops, which has no approved screen.
 - **(c) Placement.** A case visual goes at the end of the products section, not the top. Measured: a 131 KB screen at the top put the zh-Hant b2b-exporter LCP at 3.7 s, over the 2.5 s budget.
 - **(d) AV1 codecs string.** `av01.0.04M.08` was checked against the files but not on a real iPhone.
+
+**Track 1 follow-up (17 Dec 2026):** The case-photo and figure-free GEO capture decisions remain deferred in the [T1.4 intake record](../track-1/T1.4-visual-assets-review.md); no placeholder or unapproved visual was added.

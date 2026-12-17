@@ -8,7 +8,7 @@
 
 /* Hero: the copy beside the product's brand plate from 1024 px; stacked on phones. */
 .v52-product>.sec:first-child{padding:var(--s-7) 0 var(--s-8)}
-.v52-product>.sec:first-child>.container{display:grid;row-gap:var(--s-4)}
+.v52-product>.sec:first-child>.container{display:grid;grid-template-columns:minmax(0,1fr);row-gap:var(--s-4)}
 .v52-product>.sec:first-child .scan-h1{margin:0;max-width:14ch}
 .v52-product>.sec:first-child .infographic{border-radius:var(--r-lg);margin:var(--s-2) 0}
 .v52-product>.sec:first-child .scan-h1~p{max-width:34em;margin:0;font-size:20px;line-height:32px;font-weight:300;color:var(--c-text)}

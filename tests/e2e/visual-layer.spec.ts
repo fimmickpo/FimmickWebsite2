@@ -645,6 +645,14 @@ test("product heroes show the loop or an approved screen", async ({ page }) => {
   const stillSrcs = await page.locator("main img.still").evaluateAll((imgs) => imgs.map((img) => img.getAttribute("src")));
   expect(stillSrcs[0]).toBe("/media/product-screens/ads-overview.png");
 
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.evaluate(() => document.fonts.ready);
+  await expect.poll(() => hero().locator(".vl-feature").evaluate((card) => {
+    const container = card.closest(".container")!;
+    const rightEdge = container.getBoundingClientRect().right - parseFloat(getComputedStyle(container).paddingRight);
+    return card.getBoundingClientRect().right - rightEdge;
+  })).toBeLessThanOrEqual(1);
+
   await page.goto("/en/products/ai-ops");
   await expect(hero().locator("img.infographic")).toHaveCount(1);
   await expect(hero().locator("[data-loop]")).toHaveCount(0);

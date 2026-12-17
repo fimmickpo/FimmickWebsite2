@@ -109,3 +109,5 @@ Looked at: zh-Hant CRM Ops at 1440 (the loop sits in the hero, the approved scre
 - **No solution page currently has a steps list in its copy**, so the step-diagram styling is ready but not visible.
 - **7 products have neither a loop nor an approved screen** and keep their illustration: ai-website, social-listening, ai-ops, aip, ai-gtm-os, ai-sme-solution, ai-creator-studio. Owner screen captures would let them join.
 - **The hero loop poster is drawn 1 px larger than its box** so Chrome keeps it as the largest paint; no visible change.
+
+**Track 1 follow-up (17 Dec 2026):** T1.3a replaced the unpublished "1-minute demo" reference with an explicit short-clip caption and subtitle disclosure. T1.4 uses the approved `WA-ADS-02` Conversational analysis still for the Ad Copilot hero so it no longer repeats the first still in its screens section. Remaining product captures are recorded in the [T1.4 intake record](../track-1/T1.4-visual-assets-review.md).
