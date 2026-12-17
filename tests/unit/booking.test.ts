@@ -75,6 +75,7 @@ describe("POST /api/contact", () => {
     fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));
     const res = await post(valid, "application/json", "10.1.0.1");
     expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true, delivered: true });
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ type: "call_request", page: "/zh-hans/contact", preferredTime: "any", message: "Hello" });
   });
   it("redirects a no-JavaScript post to #book-sent or #book-error", async () => {

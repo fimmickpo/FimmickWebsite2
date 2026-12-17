@@ -3,7 +3,9 @@
 import { useEffect, useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { track } from "@/lib/analytics";
+import { ctaMatchesForm, forgetCta, readCta, safeChoice } from "@/lib/analytics/attribution";
 import { stripLocale } from "@/lib/i18n";
+import { INDUSTRIES, PREFERRED_TIMES, SOURCES } from "@/lib/lead";
 import { safeQueryForLocaleSwitch } from "@/lib/safe-query";
 import { encodePathSegment } from "@/lib/v52/server-pathname";
 
@@ -208,10 +210,35 @@ export function ChromeBehavior() {
     // the scan form uses "lead", the contact booking form "book" via data-status).
     // With JavaScript the same request goes through fetch and the same message is shown in place.
     document.querySelectorAll<HTMLFormElement>("form[data-lead-form]").forEach((form) => {
+      const leadForm = form.dataset.leadForm || "lead";
       const status = form.dataset.status || "lead";
       const sent = document.getElementById(`${status}-sent`);
       const failed = document.getElementById(`${status}-error`);
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const eventContext = (extra: { preferred_time?: string; source?: string; industry?: string } = {}) => {
+        const stored = readCta();
+        const origin = stored && ctaMatchesForm(stored, leadForm) ? stored : null;
+        return {
+          form: leadForm,
+          locale: document.documentElement.lang,
+          path: location.pathname,
+          preferred_time: extra.preferred_time ?? "",
+          source: extra.source ?? "",
+          industry: extra.industry ?? "",
+          origin_cta: origin?.cta ?? "",
+          origin_placement: origin?.placement ?? "",
+          origin_path: origin?.path ?? "",
+          origin_intent: origin?.intent ?? "",
+        };
+      };
+      let started = false;
+      const onStart = () => {
+        if (started) return;
+        started = true;
+        track("form_started", eventContext());
+      };
+      form.addEventListener("focusin", onStart);
+      cleanups.push(() => form.removeEventListener("focusin", onStart));
       const show = (target: HTMLElement | null) => {
         for (const el of [sent, failed]) el?.classList.toggle("is-shown", el === target);
         target?.focus();
@@ -222,25 +249,36 @@ export function ChromeBehavior() {
         form.dataset.busy = "true";
         if (button) button.disabled = true;
         form.setAttribute("aria-busy", "true");
+        const formData = new FormData(form);
+        const extra =
+          leadForm === "scan"
+            ? { source: safeChoice(formData.get("source"), SOURCES), industry: safeChoice(formData.get("industry"), INDUSTRIES) }
+            : leadForm === "call"
+              ? { preferred_time: safeChoice(formData.get("preferred_time"), PREFERRED_TIMES) }
+              : {};
+        const context = eventContext(extra);
         try {
           const res = await fetch(form.action, {
             method: "POST",
             headers: { accept: "application/json", "content-type": "application/x-www-form-urlencoded" },
-            body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString(),
+            body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
           });
-          const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
+          const data = (await res.json().catch(() => ({}))) as { ok?: boolean; delivered?: boolean };
           if (res.ok && data.ok) {
             form.reset();
             form.style.display = "none";
             show(sent);
-            track("lead_submitted", { form: form.dataset.leadForm, locale: document.documentElement.lang });
+            if (data.delivered === true) {
+              track("lead_submitted", context);
+              forgetCta();
+            }
           } else {
             show(failed);
-            track("lead_failed", { form: form.dataset.leadForm, status: res.status });
+            track("lead_failed", { ...context, status: res.status });
           }
         } catch {
           show(failed);
-          track("lead_failed", { form: form.dataset.leadForm, status: 0 });
+          track("lead_failed", { ...context, status: 0 });
         } finally {
           delete form.dataset.busy;
           form.removeAttribute("aria-busy");
