@@ -17,7 +17,7 @@ import { IndustryMapBlock } from "@/components/blocks-diagrams";
 
 const copy = {
   title: { en: "Industries", zh: "行業應用" },
-  lead: { en: "The same products and services, applied to the operating problems of eight sectors. Each page shows a suggested workflow, the review points and a starting scope.", zh: "同一套產品及服務，應用於八個行業的營運問題。每頁展示建議流程、審閱環節及起步範圍。" },
+  lead: { en: "The same products and services, applied to the operating problems of eight sectors. Each page shows a suggested workflow, the review points and a starting scope.", zh: "同一套產品及服務，應用於八個行業的營運問題。可按行業探索，查看建議流程、審閱環節及起步範圍。" },
 };
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {

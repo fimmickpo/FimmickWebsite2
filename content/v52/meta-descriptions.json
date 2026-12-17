@@ -6,7 +6,7 @@
   },
   "cases/b2b-exporter": {
     "en": "Issues found in the baseline scan were fixed and re-checked. The site is now better prepared to be found and recommended by AI search.",
-    "zh-hant": "基線掃描發現的問題已逐一修正並再次核實，網站現已更有準備，能被 AI 搜尋找到並推薦。",
+    "zh-hant": "基線掃描發現的問題已逐一修正並再次核實，網站現已更有準備，能被 AI 搜尋找到並推薦。就緒程度掃描會檢視 AI 搜尋能在多大程度上讀取和理解網站內容。",
     "zh-hans": "当买家向 AI 助理查询这家出口商所属类别的供应商时，答案取决于 AI 能在网络上读取和理解的资料。"
   },
   "cases/cross-border-ecommerce": {
@@ -26,7 +26,7 @@
   },
   "cases/hospitality": {
     "en": "Managers now see guest feedback in one place, urgent issues surface earlier, and every recovery reply is sent only after a manager has reviewed it.",
-    "zh-hant": "經理現可在同一處查看賓客意見，緊急事項更早浮現，每則補救回覆亦經經理審閱後發出。",
+    "zh-hant": "經理現可在同一處查看賓客意見，緊急事項更早浮現，每則補救回覆亦經經理審閱後發出。補救回覆亦能更早送達賓客。",
     "zh-hans": "宾客意见分散于评论网站、问卷、电子邮件及前台记录，过往须逐一来源阅读，补救工作亦逐宗个别处理。我们把宾客意见集中处理、分类并标示紧急事项，并为管理团队整理客人意见中的重复重点。"
   },
   "cases/property": {
@@ -36,13 +36,13 @@
   },
   "cases": {
     "en": "Anonymised examples of how our products are used and where people review. Clients are not named, and each case is described, not quantified.",
-    "zh-hant": "以匿名案例說明各產品的使用方式及由人審閱的環節。案例不具名，只作描述、不列數字。",
-    "zh-hans": "以匿名案例说明各产品的使用方式及由人审阅的环节。案例不具名，只作描述、不列数字。"
+    "zh-hant": "以匿名案例說明各產品的使用方式及由人審閱的環節。案例不具名，只作描述、不列數字。可按產品及行業篩選，點擊卡片查看完整案例。",
+    "zh-hans": "以匿名案例说明各产品的使用方式及由人审阅的环节。案例不具名，只作描述、不列数字。可按产品及行业筛选，点击卡片查看完整案例。"
   },
   "contact": {
     "en": "Prefer email? Write to business@fimmick.com and we'll reply to arrange a time.",
-    "zh-hant": "想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。",
-    "zh-hans": "想以邮件联络？请写信至 business@fimmick.com，我们会回复并安排时间。"
+    "zh-hant": "想以電郵聯絡？請寫信至 business@fimmick.com，我們會回覆並安排時間。亦可使用頁面上的表格申請 20 分鐘諮詢。",
+    "zh-hans": "想以邮件联络？请写信至 business@fimmick.com，我们会回复并安排时间。亦可使用页面上的表格申请 20 分钟咨询。"
   },
   "cookies": {
     "en": "Cookies are small text files placed on your device when you visit a website.",
