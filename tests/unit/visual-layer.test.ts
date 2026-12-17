@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { ProductLoop } from "@/components/v52/media/ProductLoop";
 import { PRODUCT_LOOPS } from "@/content/product-loops";
 import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
-import { PRODUCT_SCREENS, firstScreen, screenById } from "@/lib/v52/demos/screens";
+import { PRODUCT_SCREENS, firstScreen, heroScreen, screenById } from "@/lib/v52/demos/screens";
 import { toHans } from "@/lib/hans";
 import type { Locale } from "@/lib/i18n";
 import { homeDetail } from "@/lib/v52/pages/home";
@@ -203,6 +203,14 @@ describe("ScreenFeature", () => {
   it("firstScreen covers exactly the four products with approved screens", () => {
     expect(["geo", "content-studio", "crm-ops", "ad-copilot"].every((k) => firstScreen(k))).toBe(true);
     expect(firstScreen("ai-ops")).toBeUndefined();
+  });
+
+  it("Ad Copilot uses a different hero screen than the first still in its screens section", () => {
+    expect(firstScreen("ad-copilot")?.id).toBe("WA-ADS-01");
+    expect(heroScreen("ad-copilot")?.id).toBe("WA-ADS-02");
+    expect(heroScreen("ad-copilot")?.id).not.toBe(firstScreen("ad-copilot")?.id);
+    expect(heroScreen("geo")?.id).toBe(firstScreen("geo")?.id);
+    expect(heroScreen("ai-ops")).toBeUndefined();
   });
 });
 

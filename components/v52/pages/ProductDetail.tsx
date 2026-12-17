@@ -10,7 +10,7 @@ import { v52MetaDoc } from "@/lib/v52/catalog";
 import { pageName } from "@/lib/v52/product-context";
 import { withProductHeroVisual } from "@/lib/v52/visual-layer";
 import { hasLoop } from "@/content/product-loops";
-import { firstScreen } from "@/lib/v52/demos/screens";
+import { heroScreen } from "@/lib/v52/demos/screens";
 import { ProductLoop } from "@/components/v52/media/ProductLoop";
 import { LoopPlayer } from "@/components/v52/media/LoopPlayer";
 import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
@@ -31,7 +31,7 @@ import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
  * itself is unchanged.
  *
  * The visual layer (lib/v52/visual-layer.ts): the hero's brand plate gives way to the product's loop or,
- * without one, its first approved screen ("product-hero-visual"). Either is above the fold, so it takes
+ * without one, its approved hero screen ("product-hero-visual"). Either is above the fold, so it takes
  * fetch priority (the LCP candidate). Products with neither keep their infographic. LoopPlayer scans the
  * loops once at mount, so it lives here in the page body, not in a layout that outlives a navigation.
  */
@@ -39,7 +39,7 @@ export function ProductDetail({ slug, content, locale }: { slug: string; content
   const final = content.findIndex((node) => typeof node === "object" && "el" in node && node.el === "section" && (node as { cls?: string }).cls === "final");
   const at = final < 0 ? content.length : final;
   const withContext: ProductNode[] = [...content.slice(0, at), { slot: "product-context" }, ...content.slice(at)];
-  const screen = firstScreen(slug);
+  const screen = heroScreen(slug);
   const heroVisual = hasLoop(slug) ? (
     <ProductLoop id={slug} locale={locale} priority />
   ) : screen ? (

@@ -217,3 +217,12 @@ export const screenById = (id: string): ProductScreen | undefined =>
 
 /** The first approved screen of a product, or undefined when the product has none. */
 export const firstScreen = (productKey: string): ProductScreen | undefined => PRODUCT_SCREENS[productKey]?.[0]?.screens[0];
+
+/** Product-page hero overrides. Ad Copilot uses its second still so the hero does not repeat the first one below. */
+const HERO_SCREEN_ID: Record<string, string> = { "ad-copilot": "WA-ADS-02" };
+
+/** The approved screen for a product-page hero, falling back to the first approved screen. */
+export const heroScreen = (productKey: string): ProductScreen | undefined => {
+  const id = HERO_SCREEN_ID[productKey];
+  return id ? screenById(id) : firstScreen(productKey);
+};
