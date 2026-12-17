@@ -9,7 +9,7 @@ const HANT = {
   pause: "暫停",
   labelPlay: (p: string) => `播放 ${p} 片段`,
   labelPause: (p: string) => `暫停 ${p} 片段`,
-  caption: (p: string) => `${p}：1 分鐘示範的片段。`,
+  caption: (p: string, subtitled: boolean) => `${p}：簡短產品片段${subtitled ? "，畫面附繁體中文字幕" : ""}。`,
 };
 
 function strings(locale: Locale, product: string, subtitled: boolean) {
@@ -19,7 +19,7 @@ function strings(locale: Locale, product: string, subtitled: boolean) {
       pause: "Pause",
       labelPlay: `Play the ${product} clip`,
       labelPause: `Pause the ${product} clip`,
-      caption: `${product}: a short clip from the 1-minute demo.${subtitled ? " Subtitles in Traditional Chinese." : ""}`,
+      caption: `${product}: a short product clip.${subtitled ? " On-screen subtitles are in Traditional Chinese." : ""}`,
     };
   }
   const t = locale === "zh-hans" ? toHans : (s: string) => s;
@@ -28,7 +28,7 @@ function strings(locale: Locale, product: string, subtitled: boolean) {
     pause: t(HANT.pause),
     labelPlay: t(HANT.labelPlay(product)),
     labelPause: t(HANT.labelPause(product)),
-    caption: t(HANT.caption(product)),
+    caption: t(HANT.caption(product, subtitled)),
   };
 }
 

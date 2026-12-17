@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ProductLoop } from "@/components/v52/media/ProductLoop";
+import { PRODUCT_LOOPS } from "@/content/product-loops";
 import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
 import { PRODUCT_SCREENS, firstScreen, screenById } from "@/lib/v52/demos/screens";
 import { toHans } from "@/lib/hans";
@@ -143,18 +144,37 @@ describe("ProductLoop", () => {
     expect(en).toMatch(/<button[^>]*class="vl-loop__btn"[^>]*aria-label="Play the GEO \/ AI SEO clip"[^>]*>Play<\/button>/);
     // The visible text and label carry the state; a toggle that also renames itself must not be aria-pressed.
     expect(en).not.toContain("aria-pressed");
-    expect(en).toContain("GEO / AI SEO: a short clip from the 1-minute demo. Subtitles in Traditional Chinese.</figcaption>");
+    expect(en).toContain("GEO / AI SEO: a short product clip. On-screen subtitles are in Traditional Chinese.</figcaption>");
 
     const hant = html("zh-hant");
     expect(hant).toContain(">播放</button>");
     expect(hant).toContain('aria-label="播放 GEO / AI SEO 片段"');
-    expect(hant).toContain("GEO / AI SEO：1 分鐘示範的片段。</figcaption>");
+    expect(hant).toContain("GEO / AI SEO：簡短產品片段，畫面附繁體中文字幕。</figcaption>");
     expect(hant).not.toContain("Subtitles");
 
     const hans = html("zh-hans");
     expect(hans).toContain(`>${toHans("播放")}</button>`);
     expect(hans).toContain(`aria-label="${toHans("播放 GEO / AI SEO 片段")}"`);
-    expect(hans).toContain(`GEO / AI SEO${toHans("：1 分鐘示範的片段。")}</figcaption>`);
+    expect(hans).toContain(`GEO / AI SEO${toHans("：簡短產品片段，畫面附繁體中文字幕。")}</figcaption>`);
+  });
+
+  it("never claims an unpublished demo film and always discloses the subtitle language", () => {
+    for (const id of Object.keys(PRODUCT_LOOPS)) {
+      for (const locale of ["en", "zh-hant", "zh-hans"] as Locale[]) {
+        const html = renderToStaticMarkup(ProductLoop({ id: id as never, locale }) ?? null);
+        const caption = html.match(/<figcaption[^>]*>([^<]*)<\/figcaption>/)?.[1] ?? "";
+        expect(caption, `${id} ${locale}`).not.toMatch(/1[\s-]?minute\s+demo|1\s*分鐘示範|1\s*分钟示范/i);
+        if (locale === "en") {
+          expect(caption, `${id} en`).toContain("On-screen subtitles are in Traditional Chinese.");
+        } else if (locale === "zh-hant") {
+          expect(caption, `${id} zh-hant`).toContain("畫面附繁體中文字幕");
+        } else {
+          expect(caption, `${id} zh-hans`).toContain(toHans("畫面附繁體中文字幕"));
+        }
+      }
+    }
+    const source = readFileSync(join(process.cwd(), "components/v52/media/ProductLoop.tsx"), "utf8");
+    expect(source).not.toMatch(/1[\s-]?minute\s+demo|1\s*分鐘示範/i);
   });
 
   it("renders nothing for a product without a loop", () => {
