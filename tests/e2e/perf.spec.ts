@@ -204,16 +204,19 @@ test("8.2.5 the header logo is at most 248 px wide", async ({ page }) => {
   expect(box!.width).toBeLessThanOrEqual(248);
 });
 
-test("8.2.6 Chinese pages lead with Roboto, then Noto Sans TC", async ({ page }) => {
-  for (const route of ["/zh-hant", "/zh-hans"] as const) {
+test("8.2.6 Chinese pages lead with Roboto, then Noto Sans TC or SC", async ({ page }) => {
+  for (const [route, notoFamily, systemFamily] of [
+    ["/zh-hant", "Noto Sans TC", "PingFang HK"],
+    ["/zh-hans", "Noto Sans SC", "PingFang SC"],
+  ] as const) {
     await page.goto(route);
     const names = await page.evaluate(() => getComputedStyle(document.body).fontFamily.split(",").map((part) => part.replace(/["']/g, "").trim()));
     // next/font names the self-hosted face "roboto" (lowercase), ahead of Noto.
     expect(names[0], route).toMatch(/^roboto$/i);
-    const noto = names.indexOf("Noto Sans TC");
-    const pingfang = names.indexOf("PingFang HK");
+    const noto = names.indexOf(notoFamily);
+    const system = names.indexOf(systemFamily);
     expect(noto, route).toBeGreaterThan(0);
-    expect(pingfang, route).toBeGreaterThan(noto);
+    expect(system, route).toBeGreaterThan(noto);
   }
   await page.goto("/en");
   expect((await page.evaluate(() => getComputedStyle(document.body).fontFamily)).split(",")[0]).not.toMatch(/PingFang/);

@@ -41,7 +41,7 @@
 
 - [ ] Test widths **320, 360, 390, 768, 901, 1024, 1101, 1180, 1280, 1440, 1920** in EN, zh-Hant and zh-Hans.
 - [ ] Hero copy left aligns with the logo/section grid at every desktop width (not only 1280px).
-- [ ] Hero headline stays on two lines at desktop widths in all three locales; confirm the zh-Hans mixed-font rendering is acceptable (Noto Sans TC lacks some simplified-only glyphs, which fall back to the system CJK face).
+- [ ] Hero headline stays on two lines at desktop widths in all three locales; zh-Hans now renders with self-hosted Noto Sans SC (Track 1, T1.1) — confirm the Latin/CJK mix looks right.
 - [ ] Hero copy never overlaps the particle field, solid disk, scroll cue or bottom edge; no text is clipped.
 - [ ] At 1024px the full English header navigation, language switch and CTA stay inside the viewport.
 - [ ] Homepage product cards put title and description before any video; description baselines align across cards in a row.
@@ -88,7 +88,7 @@
 - Scan results are stateless: they are shown on `/scan` for the current visit only, are not saved to an account or database, and have no share link or emailed report. Leaving the page loses the result; visitors can use Print / Save as PDF or copy the page.
 - The scanner reads the public homepage HTML and public files; it does not log in, submit forms, execute page JavaScript or access private pages. It is a point-in-time diagnostic of public signals; it does not measure actual AI mentions/rankings or guarantee citations or business results.
 - Provider-backed checks (c18 factual density, c19 topical authority) are unassessed when `OPENROUTER_API_KEY` is missing or OpenRouter fails; access-denied pages are reported ungraded (no score). Unassessed checks are excluded from failure counts.
-- zh-Hans pages use Roboto + Noto Sans TC; simplified-only glyphs missing from Noto Sans TC fall back to the system CJK font. A dedicated Noto Sans SC subset is a post-launch improvement.
+- zh-Hans pages use Roboto + self-hosted Noto Sans SC subsets (Track 1, T1.1); all 3,771 published zh-Hans CJK characters are covered, with no system-CJK fallback for published glyphs.
 - Product GEO page capability copy (account, sample report, etc.) remains pending product-owner sign-off or rewrite (see section 1).
 
 ## Sign-off

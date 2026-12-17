@@ -116,7 +116,7 @@ export function notFoundDocument(pathname: string) {
   const main = locale
     ? `<main id="main" class="legacy-main">${fallback}${localeBody(pathname, locale)}</main>`
     : `<main id="main" class="nf legacy-main">${fallback}${prefixlessBody()}</main>`;
-  const noto = locale && locale !== "en" ? `<link rel="stylesheet" href="/fonts/noto-sans-tc.css"/>` : "";
+  const noto = locale === "zh-hans" ? `<link rel="stylesheet" href="/fonts/noto-sans-sc.css"/>` : locale === "zh-hant" ? `<link rel="stylesheet" href="/fonts/noto-sans-tc.css"/>` : "";
   // The v5.2 rules come first, where the 404 used to link /v52/scoped.css (now bundled for the app).
   const css = `${v52ChromeCss}\n${locale ? localeSheetsCss : prefixlessSheetsCss}\n${locale ? notFoundCss : ""}\n${FALLBACK_CSS}`;
   return `<!DOCTYPE html><html lang="${HTML_LANG[shell]}"><head><meta http-equiv="Content-Security-Policy" content="${SCRIPT_POLICY}"/><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>${escapeText(titleFor(pathname, locale))}</title><meta name="robots" content="noindex, nofollow"/>${noto}<style>${css}</style><script>${JS_CLASS}</script></head><body><div class="v52-chrome">${header}</div>${main}<div class="v52-chrome">${chrome.footer}</div><script>${TRACK_404}</script><script>${MENU}</script></body></html>`;

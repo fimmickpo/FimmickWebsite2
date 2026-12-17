@@ -122,10 +122,12 @@
 
 /* Cleo's --font-zh: Roboto, then Noto Sans TC, PingFang HK, Microsoft JhengHei.
    var(--font-roboto) is the self-hosted next/font face and resolves to Roboto.
-   Noto is linked on these routes only (app/[locale]/layout.tsx). */
-:root:lang(zh-Hant-HK),
-:root:lang(zh-Hans) {
+   Track 1 (T1.1b): zh-Hans leads with its own Noto Sans SC subsets (inlined on zh-Hans only in app/[locale]/layout.tsx). */
+:root:lang(zh-Hant-HK) {
   --font-sans: var(--font-roboto), "Roboto", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+}
+:root:lang(zh-Hans) {
+  --font-sans: var(--font-roboto), "Roboto", "Noto Sans SC", "Noto Sans TC", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 /* One type scale for every page headline and section title (design audit, 2 Dec 2026). Before it,

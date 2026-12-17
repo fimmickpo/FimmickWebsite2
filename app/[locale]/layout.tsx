@@ -30,6 +30,7 @@ import { canonicalOrigin, isProduction } from "@/lib/env";
 import { localeUrl, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { hubChildren } from "@/lib/v52/hub-children";
 import { notoFaces } from "@/lib/noto";
+import { notoScFaces } from "@/lib/noto-sc";
 
 
 export const dynamicParams = false;
@@ -79,7 +80,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           // and re-shaped the whole page in one 400–900 ms task. Inlined, the faces are known at the first
           // style pass: TBT on the zh-Hant hubs fell from 350–470 ms to about 110 ms and LCP improved, with
           // the same fonts (font-display: swap). English pages still carry none of it.
-          <style id="noto-faces" dangerouslySetInnerHTML={{ __html: notoFaces }} />
+          // Track 1 (T1.1b): zh-Hant inlines Noto Sans TC; zh-Hans inlines its own Noto Sans SC subsets.
+          <style id="noto-faces" dangerouslySetInnerHTML={{ __html: locale === "zh-hans" ? notoScFaces : notoFaces }} />
         ) : null}
         <JsonLd data={{ ...organizationJsonLd(), hasOfferCatalog: productCatalog(locale) }} />
         <JsonLd data={websiteJsonLd(locale)} />
