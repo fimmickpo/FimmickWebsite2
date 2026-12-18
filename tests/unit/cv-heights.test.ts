@@ -27,13 +27,14 @@ describe("cv heights", () => {
     for (const [section, values] of Object.entries(pages.geo.en)) {
       expect(CV_SECTIONS).toContain(section);
       expect(values).toHaveLength(table.points.length);
-      values.forEach((v, i) => { if (v > 0) expected.push(`--cv-p-${section.replace(/^p-/, "")}-${i + 1}`); });
+      values.forEach((v, i) => { if (v > 0) expected.push(`--cv-p-${section.replace(/^(?:p-|buyer-)/, "")}-${i + 1}`); });
     }
     expect(Object.keys(style).sort()).toEqual(expected.sort());
     for (const value of Object.values(style)) expect(value).toMatch(/^\d+px$/);
     // Every section but the third (#p-who, rendered from 1024 px) is lazily rendered at every point.
     expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-who-")).sort()).toEqual(["1", "2", "3", "4", "5", "6", "7", "8"].map((i) => `--cv-p-who-${i}`));
     expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-how-"))).toHaveLength(table.points.length);
+    expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-answers-"))).toHaveLength(table.points.length);
   });
 
   it("only reserves sections the CSS reserves: #p-who below 1024 px, the others at every point", () => {
@@ -60,6 +61,6 @@ describe("cv heights", () => {
 
 function styleOf(heights: Heights) {
   const out: Record<string, string> = {};
-  for (const [section, values] of Object.entries(heights)) values.forEach((v, i) => { if (v > 0) out[`--cv-p-${section.replace(/^p-/, "")}-${i + 1}`] = `${v}px`; });
+  for (const [section, values] of Object.entries(heights)) values.forEach((v, i) => { if (v > 0) out[`--cv-p-${section.replace(/^(?:p-|buyer-)/, "")}-${i + 1}`] = `${v}px`; });
   return out;
 }

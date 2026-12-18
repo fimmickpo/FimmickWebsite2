@@ -239,10 +239,9 @@ describe("t979u Content File metadata (9 Nov 2026)", () => {
   });
 
   it("uses the approved GEO descriptions", () => {
-    // Sales-pass corpus (4 Dec 2026) meta_description; D3 is open, so the scan is not called free.
-    expect(v52Doc("en", "products/geo").description).toBe("Help AI search engines read and assess your website accurately — backed by weekly AI-agent monitoring and optimisation.");
-    expect(v52Doc("zh-hant", "products/geo").description).toBe("協助 AI 搜尋引擎準確讀取與評估您的網站，並由 AI agents 每週持續監察及優化。");
-    for (const locale of ["en", "zh-hant"] as const) expect(v52Doc(locale, "products/geo").description).not.toMatch(/free|免費/i);
+    // Phase 2A made the public scan free and stateless. The product description matches that scan and does not promise citations.
+    expect(v52Doc("en", "products/geo").description).toBe("A free point-in-time scan of a public homepage and public files. It shows a score, a grade and the fixes to consider first. It does not create an account or measure citations.");
+    expect(v52Doc("zh-hant", "products/geo").description).toBe("掃描公開網站的首頁及公開檔案，查看分數、評級及應先考慮的修正。掃描不會改動網站，也不會建立帳戶。");
     expect(v52Doc("en", "products/geo").description).not.toMatch(/top 3|首三項/);
   });
 
