@@ -4,7 +4,7 @@
 
 **Launch rule:** Every box is ticked with an owner and evidence before DNS/indexing cutover. Do not promote a review/noindex build.
 
-**Current state (17 Dec 2026):** Phase 2A is merged (`main` `29a3f99`, PR #151) and deployed to this Vercel project's production environment (`https://fimmick-website2-orcin.vercel.app`); the scan was validated there (see [`TRACK-0-STATUS.md`](TRACK-0-STATUS.md)). Production env now has `SITE_ENV=production` and `OPENROUTER_API_KEY` (full 20 checks verified: 20/20 assessed on `nextjs.org`); `LEAD_WEBHOOK_URL`, `NEXT_PUBLIC_GTM_ID`, Upstash and `WIKIPEDIA_USER_AGENT` remain open (section 5), as do the content/legal sign-offs (section 1). `www.fimmick.com` is not attached to this Vercel project yet and is unchanged.
+**Current state (19 Dec 2026 HKT):** `main` is at `e5fe5d0` (PR #166, GEO copy review) and this project's production alias `https://fimmick-website2-orcin.vercel.app` serves it (production deployment `fimmick-website2-kcwwevhuw-fimmick.vercel.app`, READY, built 18 Dec 2026 15:29 UTC). The read-only launch verifier passes 121/121 on that alias. Production env has only `SITE_ENV` and `OPENROUTER_API_KEY`; `LEAD_WEBHOOK_URL` and `NEXT_PUBLIC_GTM_ID` are unset, both lead endpoints answer 503 `unconfigured` to a controlled test POST (nothing was sent), and live HTML loads no GTM container. `fimmick.com` and `www.fimmick.com` remain attached to the separate `fimmick-studio` Vercel project (Cloudflare DNS) and still serve the old site, so cutover has not happened. Evidence and next steps: [`T6-launch-activation.md`](../track-6/T6-launch-activation.md); 17 Dec Phase 2A history: [`TRACK-0-STATUS.md`](TRACK-0-STATUS.md).
 
 ## 1. Scope and content decisions
 
@@ -13,7 +13,7 @@
 - [ ] **Provider disclosure approval:** the privacy wording discloses stateless processing, fetching the submitted public URL, sending validated sitemap URLs and page excerpts to OpenRouter for the provider-backed checks (c18 factual density, c19 topical authority), and sending domain names to Wikipedia and Tranco for authority lookups.
 - [ ] **Legal sign-off:** privacy and data-deletion translations, the data-deletion closing line and the consent wording on `/scan` (scan disclosure + separate consultation consent) are approved.
 - [ ] **Consent copy approval:** approve `NEW_CONSENT_COPY_FOR_APPROVAL` and add the cookie-settings link to the cookie policy (owner + legal).
-- [ ] **Product GEO copy sign-off:** product owner confirms the GEO / AI SEO product page descriptions (score, account, sample report, scan capability) match what is actually offered. The MVP returns a score, grade and fixes, but has no account, saved history or share link.
+- [ ] **Product GEO copy sign-off:** product owner confirms the current GEO / AI SEO product page, hub card, catalog description and `llms.txt` entry match the stateless scan (up to 20 checks; current-visit score, grade and prioritised fixes; no account, saved history, share link or citation guarantee). The rewritten copy is live on the production alias; owner sign-off of it is still outstanding.
 - [ ] **Open owner decisions closed or explicitly deferred:** homepage CTA wording (currently "Request a GEO consultation" during the MVP; switch to "Run the free GEO scan" only if approved), exact Asia function region for `/api/geo-scan` (`sin1` preferred), product count/WhatsApp AIGC page, NGO line, “Alert review”, 掃描 / 體檢 terminology, and any held qualifiers in `docs/audit-2026-12/phase-2.md`.
 - [ ] **Visual asset decisions:** confirm Ad Copilot’s hero still and the deferred product captures and case photos in the [T1.4 intake record](../track-1/T1.4-visual-assets-review.md). Loop captions now describe the short clips and disclose the on-screen Traditional Chinese subtitles.
 
@@ -89,7 +89,7 @@
 - The scanner reads the public homepage HTML and public files; it does not log in, submit forms, execute page JavaScript or access private pages. It is a point-in-time diagnostic of public signals; it does not measure actual AI mentions/rankings or guarantee citations or business results.
 - Provider-backed checks (c18 factual density, c19 topical authority) are unassessed when `OPENROUTER_API_KEY` is missing or OpenRouter fails; access-denied pages are reported ungraded (no score). Unassessed checks are excluded from failure counts.
 - Seven product pages await approved captures and six case pages await client-permitted photos. See the [T1.4 intake record](../track-1/T1.4-visual-assets-review.md).
-- Product GEO page capability copy (account, sample report, etc.) remains pending product-owner sign-off or rewrite (see section 1).
+- The GEO product page was rewritten for the stateless scan and is live on the production alias; product-owner sign-off of the rewritten copy remains open (see section 1).
 
 ## Sign-off
 
