@@ -787,7 +787,7 @@ html[data-searching] .v52-page .site-search-browse{display:none}
   .v52-product>#p-team{--cv-h:var(--cv-team,var(--cv-p-team))}
   .v52-product>#p-screens{--cv-h:var(--cv-screens,var(--cv-p-screens))}
   .v52-product>#p-context{--cv-h:var(--cv-context,var(--cv-p-context))}
-  .v52-product>#buyer-answers{--cv-h:var(--cv-answers,var(--cv-p-answers))}
+  .v52-product>#buyer-answers{content-visibility:visible}
   .v52-product>.final{--cv-h:var(--cv-final,var(--cv-p-final))}
   .v52-product{--cv-who:var(--cv-p-who-1);--cv-problem:var(--cv-p-problem-1);--cv-how:var(--cv-p-how-1);--cv-does:var(--cv-p-does-1);--cv-value:var(--cv-p-value-1);--cv-team:var(--cv-p-team-1);--cv-screens:var(--cv-p-screens-1);--cv-context:var(--cv-p-context-1);--cv-answers:var(--cv-p-answers-1);--cv-final:var(--cv-p-final-1)}
   @media (min-width:375px){.v52-product{--cv-who:var(--cv-p-who-2);--cv-problem:var(--cv-p-problem-2);--cv-how:var(--cv-p-how-2);--cv-does:var(--cv-p-does-2);--cv-value:var(--cv-p-value-2);--cv-team:var(--cv-p-team-2);--cv-screens:var(--cv-p-screens-2);--cv-context:var(--cv-p-context-2);--cv-answers:var(--cv-p-answers-2);--cv-final:var(--cv-p-final-2)}}
