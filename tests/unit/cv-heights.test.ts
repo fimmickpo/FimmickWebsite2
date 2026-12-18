@@ -34,13 +34,13 @@ describe("cv heights", () => {
     // Every section but the third (#p-who, rendered from 1024 px) is lazily rendered at every point.
     expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-who-")).sort()).toEqual(["1", "2", "3", "4", "5", "6", "7", "8"].map((i) => `--cv-p-who-${i}`));
     expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-how-"))).toHaveLength(table.points.length);
-    expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-answers-"))).toHaveLength(0);
+    expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-answers-"))).toHaveLength(table.points.length);
   });
 
   it("only reserves sections the CSS reserves: #p-who below 1024 px, the others at every point", () => {
     for (const [slug, byLocale] of Object.entries(pages)) for (const [locale, heights] of Object.entries(byLocale)) for (const [section, values] of Object.entries(heights)) {
       values.forEach((v, i) => {
-        const lazy = section !== "buyer-answers" && (section !== "p-who" || table.points[i] < 1024);
+        const lazy = section !== "p-who" || table.points[i] < 1024;
         expect(v > 0, `${slug} ${locale} ${section} @${table.points[i]}`).toBe(lazy);
         expect(Number.isInteger(v), `${slug} ${locale} ${section} @${table.points[i]}`).toBe(true);
       });
