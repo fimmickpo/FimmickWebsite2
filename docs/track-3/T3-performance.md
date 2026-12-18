@@ -57,6 +57,10 @@ that use it.
   202,913 B gzip. This removes another 4,592 B raw and 1,392 B gzip relative to T3.1/T3.2,
   or 6,394 B raw and 2,018 B gzip relative to the baseline. These are build-artifact sizes,
   not measured improvements in real-user loading time.
+- The first PR run found the shared services CSS at 161 KiB against the existing 160 KiB
+  rounded budget. Consolidate the product-section height aliases by breakpoint on the parent
+  wrapper and resolve fallback heights at each section. This removes repeated selectors and
+  fallback declarations while retaining the existing measured height table and all breakpoints.
 
 ## T3.4 — Production field check
 
