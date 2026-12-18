@@ -234,7 +234,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "Help AI search engines read and assess your website accurately. AI agents check the site weekly and help improve it. The scan measures readiness. It does not track AI mentions or guarantee citations."
+                              "A free point-in-time scan of a public homepage and public files, with a score, grade and prioritised fixes. It does not create an account, track mentions or guarantee citations."
                             ]
                           }
                         ]
@@ -1190,7 +1190,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "讓 AI 搜尋引擎更容易讀懂及評估你的網站，並提供優先修正清單及可審閱的優化建議，讓團隊知道該先改哪裏。"
+                              "免費掃描公開網站首頁及公開檔案，查看分數、評級及優先修正。掃描不會建立帳戶，不追蹤 AI 提及，亦不保證被引用。"
                             ]
                           }
                         ]
@@ -2407,7 +2407,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "将企业网站转化为 AI 搜索引擎易于读取与评估的结构化资料源，并由 AI agents 每周持续监察及优化。体检量度的是就绪程度，并非 AI 实际提及次数，亦不保证被引用。"
+                              "免费扫描公开网站首页及公开文件，查看分数、评级及优先修正。扫描不会建立账户，不追踪 AI 提及，也不保证被引用。"
                             ]
                           }
                         ]
