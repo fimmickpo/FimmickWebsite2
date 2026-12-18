@@ -58,7 +58,7 @@ export function v52ContentLocale(id: string, locale: Locale): Locale {
 
 /**
  * The pages that play or show product media (players, loops, screens, thumbnails): the products, home and
- * the /products hub. Their bodies live in V52MediaBody, which their routes pass to V52Screen, so the media
+ * the /products hub. Their bodies live in V52MediaBody or V52ProductBody, which their routes pass to V52Screen, so the media
  * code reaches only the routes that render it (a route's client code is collected from its imports).
  */
 export function rendersV52Media(id: string, content: Locale): boolean {
@@ -76,7 +76,7 @@ function V52Body({ id, content: from, locale }: { id: string; content: Locale; l
   if (service) return <div><ServiceDetail id={id} content={service} locale={locale} /></div>;
   const caseStudy = caseDetail(id, from);
   if (caseStudy) return <div><CaseDetail content={caseStudy} locale={locale} slug={id.slice("cases/".length)} /></div>;
-  if (rendersV52Media(id, from)) throw new Error(`v5.2 page ${id} renders media: pass <V52MediaBody> from its route`);
+  if (rendersV52Media(id, from)) throw new Error(`v5.2 page ${id} renders media: pass its media body from the route`);
   const form = formPageDetail(id, from);
   if (form) return <div><ContentTree content={form} locale={locale} slots={{ "scan-form": <ScanLeadForm locale={locale} />, "booking-form": <BookingForm locale={locale} />, "geo-scan": <div data-geo-scan-placeholder="true" /> }} /></div>;
   const legal = legalDetail(id, from);

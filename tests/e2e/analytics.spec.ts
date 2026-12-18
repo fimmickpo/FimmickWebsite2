@@ -71,6 +71,7 @@ test("scan calls to action report scan intent, placement and page", async ({ pag
 
 test("query intent is allowlisted instead of copied from the URL", async ({ page }) => {
   await page.goto("/en/products/geo");
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("fm_landing"))).toContain("/en/products/geo");
   await page.evaluate(() => {
     const link = document.createElement("a");
     link.href = "/en/contact?intent=secret-code#book";

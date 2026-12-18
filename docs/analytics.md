@@ -29,9 +29,9 @@ A mail client opening is not a sent email, so this measures intent to write, not
 | --- | --- | --- | --- |
 | `outbound_clicked` | a link leaves the site | `kind` (`email`, `phone`, `link`), `host` (hostname for `link`, `""` otherwise), `placement` (table above) | `ClickTracker.tsx` |
 | `cta_clicked` | a link to a contact or scan page is clicked | `cta` (`book`, `scan` or `contact`), `intent` (`general`, `event`, `configuration`, … or `other`), `placement`, `path` (the page containing the link) | `ClickTracker.tsx` |
-| `form_started` | the first focus inside a lead form | `form` (`scan` or `call`), `locale`, `path`, `preferred_time`, `source`, `industry`, `company_size`, `timeline` (empty at start), `origin_*` (matching CTA or empty) | `ChromeBehavior.tsx` |
-| `lead_submitted` | a lead form was accepted by the webhook | `form` (`scan` or `call`), `locale`, `path`, `preferred_time`, `source`, `industry`, `company_size`, `timeline` (allowlisted ID or `""`), `origin_*` (matching CTA or `""`) | `ChromeBehavior.tsx` |
-| `lead_failed` | the form was refused or could not be sent | the same fields as `lead_submitted`, plus `status` (HTTP status, `0` for a network error) | `ChromeBehavior.tsx` |
+| `form_started` | the first focus inside a lead form, or submission if focus was missed during loading | `form` (`scan` or `call`), `locale`, `path`, `preferred_time`, `source`, `industry`, `company_size`, `timeline` (empty at start), `origin_*` (matching CTA or empty) | `LeadFormBehavior.tsx` |
+| `lead_submitted` | a lead form was accepted by the webhook | `form` (`scan` or `call`), `locale`, `path`, `preferred_time`, `source`, `industry`, `company_size`, `timeline` (allowlisted ID or `""`), `origin_*` (matching CTA or `""`) | `LeadFormBehavior.tsx` |
+| `lead_failed` | the form was refused or could not be sent | the same fields as `lead_submitted`, plus `status` (HTTP status, `0` for a network error) | `LeadFormBehavior.tsx` |
 | `locale_switched` | the language switch is used | `from`, `to` (`en`, `zh-hant`, `zh-hans`) | `ClickTracker.tsx` |
 | `page_not_found` | the locale 404 renders | `path` (no query or hash, ≤ 80 characters), `referrer` (host, or `direct`) | `LocaleNotFound.tsx` |
 | `example_opened` | an interactive example opens | `example`, `sample: true` | `ExampleViewer.tsx` |

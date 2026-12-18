@@ -31,6 +31,6 @@ Turn it off with `NEXT_PUBLIC_RUM=off` (build-time). It is off in development.
 Each report is a log line `rum {json}` (`console.log` for vitals, `console.warn` for errors).
 
 1. Vercel → the project → Logs: filter by `rum`, pick the time range, export (or `vercel logs <deployment-url> > logs.txt`).
-2. `node scripts/monitoring/rum-summary.mjs logs.txt --min 5` prints the p75 of each metric per page (pages with at least 5 views) and for the whole site, rated against the thresholds above, then the script errors by count.
+2. `node scripts/monitoring/rum-summary.mjs logs.txt --min 5` prints the p75 of each metric by page, locale and for the whole site, with the number of observations per metric. Pages and locales with fewer than 5 views are omitted, and individual metrics with fewer than 5 observations are marked insufficient. Review script errors by count at the end.
 
 Field p75 is what Google's page-experience assessment uses; the Lighthouse numbers in CI are lab numbers from one simulated device.

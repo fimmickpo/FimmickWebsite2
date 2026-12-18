@@ -36,6 +36,7 @@ node scripts/build-noto-subset.mjs        # re-subset Noto Sans TC after new Chi
 node scripts/fonts/noto-load-chars.mjs    # measure the CJK characters zh-Hant pages draw at load (server on :3100); kept for a future subset re-cut, nothing reads it
 node scripts/i18n/check-hans.mjs          # scan built zh-Hans pages for leftover Traditional text (server on :3100)
 node scripts/v52/assert-cp1-build-output.mjs --expect=production --checks=nav,notes,routes  # locale nav, 169 public notes, expected routes
+node scripts/perf/assert-home-bundle.mjs   # homepage initial JS budget and route-local lead-form guard (after build)
 node scripts/v52/assert-review-build.mjs   # after a review build: exact X-Robots-Tag noindex, separate from the production indexability check
 node scripts/v52/assert-known-baseline.mjs --part=html  # exact full-DOM marker, KH fallback, and og/twitter inventory
 node scripts/v52/run-locale-404.mjs        # raw 404 status, heading, lang, and locale nav; stops only its own server

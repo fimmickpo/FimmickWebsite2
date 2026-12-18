@@ -24,4 +24,11 @@ describe("v5.2 media imports", () => {
       expect(paths.filter((path) => MEDIA.some((re) => re.test(path)))).toEqual([]);
     });
   }
+  it("keeps full product detail renderers out of the home and catalogue media entry", () => {
+    const paths = importPaths(readFileSync("components/v52/V52MediaBody.tsx", "utf8"));
+    expect(paths).not.toContain("components/v52/pages/ProductDetail");
+    expect(paths).not.toContain("components/v52/V52ProductBody");
+    expect(paths).not.toContain("components/v52/demos/ProductFilm");
+    expect(paths).not.toContain("components/v52/demos/ProductVideo");
+  });
 });

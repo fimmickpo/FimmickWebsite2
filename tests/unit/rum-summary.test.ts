@@ -21,6 +21,17 @@ describe("rum-summary (R11)", () => {
     const { rows, errors } = summarise([...views, { k: "e", p: "/en", msg: "boom" }, { k: "e", p: "/zh-hant", msg: "boom" }]);
     expect(rows[0]).toMatchObject({ page: "(site)", views: 4, lcp: 3000 });
     expect(rows[1]).toMatchObject({ page: "/en/products/geo", views: 4 });
+    expect(rows.find((row) => row.page === "(locale: en)")).toMatchObject({ views: 4, lcp: 3000, samples: { lcp: 4, inp: 0 } });
     expect(errors).toEqual([{ error: "boom @ ?:?", count: 2, pages: ["/en", "/zh-hant"] }]);
+  });
+
+  it("counts each metric independently and keeps locale totals separate", () => {
+    const { rows } = summarise([
+      { k: "v", p: "/zh-hant", m: { lcp: 1000, cls: 0 } },
+      { k: "v", p: "/zh-hant/products/geo", m: { lcp: 2000 } },
+      { k: "v", p: "/zh-hans", m: { inp: 100 } },
+    ]);
+    expect(rows.find((row) => row.page === "(locale: zh-hant)")).toMatchObject({ views: 2, lcp: 2000, samples: { lcp: 2, cls: 1, inp: 0 } });
+    expect(rows[0]).toMatchObject({ page: "(site)", views: 3, samples: { lcp: 2, inp: 1 } });
   });
 });

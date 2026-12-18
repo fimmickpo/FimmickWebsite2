@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n";
 import { bookingFormCopy } from "@/lib/v52/booking";
 import { qualificationFormCopy } from "@/lib/v52/qualification";
 import { LeadStatus, Options } from "@/components/v52/forms/ScanLeadForm";
+import { LeadFormMount } from "@/components/v52/LeadFormMount";
 
 /**
  * The /contact#book request form (audit fix 2), posting to /api/contact. Its markup is the one the string
@@ -76,6 +77,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
           </a>
         </div>
       </form>
+      <LeadFormMount formId="book" />
       <LeadStatus id="book" sent={c.sent} error={c.error} locale={locale} />
     </section>
   );
