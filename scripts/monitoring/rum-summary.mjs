@@ -51,7 +51,9 @@ export function summarise(reports, min = 1) {
   const errors = new Map();
   for (const r of reports) {
     if (r.k === "v") {
-      for (const key of [r.p, "(site)"]) {
+      const locale = /^\/(en|zh-hant|zh-hans)(?:\/|$)/.exec(r.p)?.[1];
+      const keys = [r.p, "(site)", ...(locale ? [`(locale: ${locale})`] : [])];
+      for (const key of keys) {
         const page = pages.get(key) ?? { views: 0, metrics: {} };
         page.views += 1;
         for (const [m, v] of Object.entries(r.m ?? {})) (page.metrics[m] ??= []).push(v);
@@ -69,6 +71,7 @@ export function summarise(reports, min = 1) {
     page,
     views: p.views,
     ...Object.fromEntries(Object.keys(THRESHOLDS).map((m) => [m, p75(p.metrics[m] ?? [])])),
+    samples: Object.fromEntries(Object.keys(THRESHOLDS).map((m) => [m, (p.metrics[m] ?? []).length])),
   }));
   rows.sort((a, b) => (a.page === "(site)" ? -1 : b.page === "(site)" ? 1 : b.views - a.views));
   return { rows, errors: [...errors].sort((a, b) => b[1].count - a[1].count).map(([key, e]) => ({ error: key, count: e.count, pages: [...e.pages].slice(0, 3) })) };
@@ -82,8 +85,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const min = process.argv.includes("--min") ? Number(process.argv[process.argv.indexOf("--min") + 1]) : 1;
   const { rows, errors } = summarise(readReports(readFileSync(file, "utf8")), min);
-  const fmt = (m, v) => (v === undefined ? "–" : `${m === "cls" ? v : Math.round(v)} (${rating(m, v)})`);
+  const fmt = (m, v, count) => (v === undefined ? "–" : `${m === "cls" ? v : Math.round(v)} (${count < min ? "insufficient samples" : rating(m, v)}; n=${count})`);
   console.log("| Page | Views | LCP p75 | INP p75 | CLS p75 | FCP p75 | TTFB p75 |\n| --- | --- | --- | --- | --- | --- | --- |");
-  for (const r of rows) console.log(`| ${r.page} | ${r.views} | ${["lcp", "inp", "cls", "fcp", "ttfb"].map((m) => fmt(m, r[m])).join(" | ")} |`);
+  for (const r of rows) console.log(`| ${r.page} | ${r.views} | ${["lcp", "inp", "cls", "fcp", "ttfb"].map((m) => fmt(m, r[m], r.samples[m])).join(" | ")} |`);
   console.log(errors.length ? `\nScript errors:\n${errors.map((e) => `- ${e.count}× ${e.error} (${e.pages.join(", ")})`).join("\n")}` : "\nNo script errors reported.");
 }

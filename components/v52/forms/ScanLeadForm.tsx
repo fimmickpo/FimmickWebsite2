@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import { scanFormCopy } from "@/lib/v52/scan-form";
 import { qualificationFormCopy } from "@/lib/v52/qualification";
+import { LeadFormMount } from "@/components/v52/LeadFormMount";
 
 /**
  * The /scan call-request form (audit fix 1), posting to /api/scan. Its markup is the one the string
@@ -81,6 +82,7 @@ export function ScanLeadForm({ locale }: { locale: Locale }) {
           </button>
         </div>
       </form>
+      <LeadFormMount formId="scan-lead" />
       <LeadStatus id="lead" sent={sent} error={error} locale={locale} />
     </>
   );

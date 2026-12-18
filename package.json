@@ -15,6 +15,7 @@
     "test": "vitest run && node scripts/i18n/build-hans-table.mjs --check && node scripts/build-noto-sc-subset.mjs --check && node scripts/v52/geo-scan-check.mjs",
     "test:e2e": "playwright test",
     "test:i18n": "node scripts/i18n/build-hans-table.mjs --check && node scripts/i18n/check-hans.mjs",
+    "perf:home-bundle": "node scripts/perf/assert-home-bundle.mjs",
     "video:render": "node video/render.mjs",
     "i18n:hans": "node scripts/i18n/build-hans-table.mjs"
   },

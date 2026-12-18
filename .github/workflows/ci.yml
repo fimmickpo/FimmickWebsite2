@@ -41,6 +41,8 @@ jobs:
           SITE_ENV: production
       - name: Production build is indexable
         run: node scripts/award-2/assert-production-build.mjs
+      - name: Homepage initial JS budget and route-local lead forms
+        run: node scripts/perf/assert-home-bundle.mjs
       - name: No published page shows an internal working marker
         run: node scripts/content/assert-public-copy.mjs
       - name: Every page carries a script policy matching its inline scripts (R10)
