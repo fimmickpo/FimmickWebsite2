@@ -480,6 +480,139 @@
       },
       {
         "el": "section",
+        "cls": "sec",
+        "id": "buyer-answers",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "Which partner should a Hong Kong company look for?"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Choose a partner that can show how AI search reads the public website, keep site readiness separate from mentions and citations, and leave every change for the team to review. A readiness check is not evidence that an assistant will recommend the brand."
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "Can the partner work on the public site itself, including headings, answer pages and files such as llms.txt, or does the partner only hand over recommendations?"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Do the English, Traditional Chinese and Simplified Chinese pages state the same facts?"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Are site readiness, mentions, citations and visits reported separately?"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Does a person approve every change before it can reach the live site?"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "How can a B2B team measure whether AI assistants cite its website?"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "Keep four records separate: whether AI tools can read the site, whether an answer names the brand, whether an answer links to an owned page, and whether anyone visits. Repeat the same buyer questions, save the answer and its sources, and treat one reply as a sample rather than a ranking."
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "A mention means the answer text names the brand. A citation means a source link points to an owned page. Either can happen without the other."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Analytics shows visits that follow a link. An answer can name or cite the brand and send no visit."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Use the same questions, market and language each time. Record the date, the engine, and where the raw answer is kept."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "If an engine shows no answer, or the answer is blocked, record it as unavailable. Do not record it as a no."
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "Ask new enquiries how they first heard about the company, and keep that reply beside the analytics."
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "a",
+                "cls": "link-arrow",
+                "href": "/en/scan",
+                "c": [
+                  "Run the free GEO scan"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "Questions"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "Does a readiness result mean AI assistants will cite the website?",
+                    "a": "No. Readiness describes how easily AI tools can read and assess the public site. A mention or a citation is a separate observation, and neither is guaranteed."
+                  },
+                  {
+                    "q": "What should a fixed set of AI questions record?",
+                    "a": "Record the date, market, language, exact question, whether the answer names the brand, whether a source links to an owned page, that page URL, the other cited domains, and where the raw answer is stored."
+                  },
+                  {
+                    "q": "Does the readiness scan measure citations or change the website?",
+                    "a": "No. The free scan reads the public homepage and public files. It does not change the site, create an account or save the result, and it does not measure whether an assistant mentions or cites the brand. A 20-minute consultation is optional and is arranged only when a time is confirmed by email."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
         "cls": "final",
         "c": [
           {
@@ -1127,6 +1260,139 @@
       },
       {
         "el": "section",
+        "cls": "sec",
+        "id": "buyer-answers",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "香港公司挑選 AI 搜尋就緒夥伴時，應先看甚麼？"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "先看對方能否說明 AI 搜尋怎樣讀取公開網站，是否把網站就緒與被提及或引用分開，以及任何修改是否先交由團隊審閱。就緒度檢查不能證明 AI 助理會推薦這個品牌。"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "對方是直接處理公開網站的標題、回答頁及 llms.txt 等檔案，還是只提交建議？"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "英文、繁體中文及簡體中文頁面是否陳述相同事實？"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "網站就緒、提及、引用和到訪是否分開報告？"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "正式網站上的每項修改，是否都先由人員批准？"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "B2B 團隊可以怎樣量度 AI 助理有否引用公司網站？"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "把四項紀錄分開：網站能否被讀取、答案有沒有寫出品牌名稱、答案有沒有連結到自有頁面，以及有沒有人到訪。用同一組買家問題重做，保存答案和來源，並把單一次回應當成樣本，而不是排名。"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "提及是指答案正文寫出品牌名稱。引用是指來源連結指向自有頁面。兩者可以各自出現。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "分析工具只顯示有人循連結到訪。答案可以提及或引用品牌，卻沒有帶來到訪。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "每次使用相同問題、市場及語言。記錄日期、引擎，以及原始答案存放在哪裡。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "如果引擎沒有答案，或答案被擋住，應記錄為未能取得，不應記錄為沒有。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "在新查詢中詢問對方最初如何認識公司，並把回覆與分析數據一併保留。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "a",
+                "cls": "link-arrow",
+                "href": "/zh-hant/scan",
+                "c": [
+                  "免費執行 GEO 掃描"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "問題"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "就緒度結果是否代表 AI 助理會引用網站？",
+                    "a": "不是。就緒度描述 AI 工具能否讀取並評估公開網站。提及和引用是另一項觀察，兩者都沒有保證。"
+                  },
+                  {
+                    "q": "一組固定的 AI 問題應記錄甚麼？",
+                    "a": "記錄日期、市場、語言、問題原文、答案有沒有寫出品牌名稱、來源有沒有連結到自有頁面、該頁網址、同時被引用的其他網域，以及原始答案存放在哪裡。"
+                  },
+                  {
+                    "q": "免費 GEO 掃描會量度引用，或改動網站嗎？",
+                    "a": "不會。免費掃描只讀取公開首頁及公開檔案。掃描不會改動網站、不會建立帳戶，亦不會儲存結果，也不會量度 AI 助理有沒有提及或引用品牌。20 分鐘諮詢並非必須；雙方以電郵確認時間後，才算是已安排會面。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
         "cls": "final",
         "c": [
           {
@@ -1643,6 +1909,139 @@
                     "c": [
                       "完整高度的 GEO 样本报告。画面上的数字并非结果。"
                     ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "el": "section",
+        "cls": "sec",
+        "id": "buyer-answers",
+        "c": [
+          {
+            "el": "div",
+            "cls": "container",
+            "c": [
+              {
+                "el": "h2",
+                "c": [
+                  "香港公司选择 AI 搜索就绪伙伴时，应先看什么？"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "先看对方能否说明 AI 搜索如何读取公开网站，是否把网站就绪与被提及或引用分开，以及任何修改是否先交给团队审阅。就绪度检查不能证明 AI 助理会推荐这个品牌。"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "对方是直接处理公开网站的标题、回答页及 llms.txt 等文件，还是只提交建议？"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "英文、繁体中文及简体中文页面是否陈述相同事实？"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "网站就绪、提及、引用和到访是否分开报告？"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "正式网站上的每项修改，是否都先由人员批准？"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "B2B 团队可以怎样衡量 AI 助理是否引用公司网站？"
+                ]
+              },
+              {
+                "el": "p",
+                "c": [
+                  "把四项记录分开：网站能否被读取、答案有没有写出品牌名称、答案有没有链接到自有页面，以及有没有人到访。用同一组买家问题重做，保存答案和来源，并把单一次回答当成样本，而不是排名。"
+                ]
+              },
+              {
+                "el": "ul",
+                "cls": "bul",
+                "c": [
+                  {
+                    "el": "li",
+                    "c": [
+                      "提及是指答案正文写出品牌名称。引用是指来源链接指向自有页面。两者可以各自出现。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "分析工具只显示有人沿链接到访。答案可以提及或引用品牌，却没有带来到访。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "每次使用相同问题、市场及语言。记录日期、引擎，以及原始答案存放在哪里。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "如果引擎没有答案，或答案被挡住，应记录为未能取得，不应记录为没有。"
+                    ]
+                  },
+                  {
+                    "el": "li",
+                    "c": [
+                      "在新的咨询中询问对方最初如何认识公司，并把回复与分析数据一并保留。"
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "a",
+                "cls": "link-arrow",
+                "href": "/zh-hans/scan",
+                "c": [
+                  "免费执行 GEO 扫描"
+                ]
+              },
+              {
+                "el": "h2",
+                "c": [
+                  "问题"
+                ]
+              },
+              {
+                "faq": [
+                  {
+                    "q": "就绪度结果是否代表 AI 助理会引用网站？",
+                    "a": "不是。就绪度描述 AI 工具能否读取并评估公开网站。提及和引用是另一项观察，两者都没有保证。"
+                  },
+                  {
+                    "q": "一组固定的 AI 问题应记录什么？",
+                    "a": "记录日期、市场、语言、问题原文、答案有没有写出品牌名称、来源有没有链接到自有页面、该页网址、同时被引用的其他域名，以及原始答案存放在哪里。"
+                  },
+                  {
+                    "q": "免费 GEO 扫描会衡量引用，或改动网站吗？",
+                    "a": "不会。免费扫描只读取公开首页及公开文件。扫描不会改动网站、不会建立账户，亦不会保存结果，也不会衡量 AI 助理有没有提及或引用品牌。20 分钟咨询并非必须；双方以邮件确认时间后，才算是已安排会面。"
                   }
                 ]
               }
