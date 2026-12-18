@@ -34,6 +34,7 @@ describe("cv heights", () => {
     // Every section but the third (#p-who, rendered from 1024 px) is lazily rendered at every point.
     expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-who-")).sort()).toEqual(["1", "2", "3", "4", "5", "6", "7", "8"].map((i) => `--cv-p-who-${i}`));
     expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-how-"))).toHaveLength(table.points.length);
+    expect(Object.keys(style).filter((k) => k.startsWith("--cv-p-buyer-answers-"))).toHaveLength(table.points.length);
   });
 
   it("only reserves sections the CSS reserves: #p-who below 1024 px, the others at every point", () => {
