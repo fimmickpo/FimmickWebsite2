@@ -24,7 +24,7 @@ export function cvHeightStyle(slug: string, locale: Locale): CSSProperties | und
   if (!heights) return undefined;
   const style: Record<string, string> = {};
   for (const [section, values] of Object.entries(heights)) {
-    values.forEach((v, i) => { if (v > 0) style[`--cv-p-${section.replace(/^p-/, "")}-${i + 1}`] = `${v}px`; });
+    values.forEach((v, i) => { if (v > 0) style[`--cv-p-${section.replace(/^(?:p-|buyer-)/, "")}-${i + 1}`] = `${v}px`; });
   }
   return style as CSSProperties;
 }
