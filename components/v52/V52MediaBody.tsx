@@ -13,7 +13,6 @@ import type { ProductVideoKey } from "@/content/product-videos";
 import { CATALOG_LOOP_SIZES, ProductLoop } from "@/components/v52/media/ProductLoop";
 import { LoopPlayer } from "@/components/v52/media/LoopPlayer";
 import { V52PageBody, rendersV52Media, v52ContentLocale } from "@/components/v52/V52PageBody";
-import { ProductsHubBody } from "@/components/v53/ProductsHubBody";
 
 /** Every product with a loop; withHomeVisuals adds a `catalog-loop-<key>` slot only for catalogue cards among them. */
 const LOOP_KEYS = Object.keys(PRODUCT_LOOPS) as ProductVideoKey[];
@@ -49,7 +48,9 @@ export function V52MediaBody({ id, locale }: { id: string; locale: Locale }) {
     );
   }
   const hub = hubDetail(id, from);
-  if (hub && id === "products") return <ProductsHubBody locale={locale} />;
+  // The v5.3 products hub is a client catalogue. Keep it off this module: the homepage imports
+  // V52MediaBody, and Next collects a route's client code from its imports, not from what it renders.
+  if (hub && id === "products") throw new Error("products hub: pass ProductsHubBody from its route");
   if (hub) return <div className="v52-products"><ContentTree content={hub} locale={locale} slots={{ ...photoSlots(locale, id), ...productPreviews() }} /></div>;
   throw new Error(`V52MediaBody: no typed content for "${id}" (${locale})`);
 }
