@@ -299,6 +299,9 @@ def main() -> None:
         (OUT_CONTENT / f"home-{locale}.html").write_text(strip_review_chrome(body), encoding="utf-8")
         (OUT_PUBLIC / f"home-{locale}.js").write_text(transform_js(script), encoding="utf-8")
         print(f"wrote {locale}: css={len(scoped)} html={(OUT_CONTENT / f'home-{locale}.html').stat().st_size} js={(OUT_PUBLIC / f'home-{locale}.js').stat().st_size}")
+    from importlib.machinery import SourceFileLoader
+
+    SourceFileLoader("apply_product_graphics", str(Path(__file__).with_name("apply-product-graphics.py"))).load_module().apply()
 
 
 if __name__ == "__main__":
