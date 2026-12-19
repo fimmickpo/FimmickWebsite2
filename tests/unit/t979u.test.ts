@@ -92,8 +92,10 @@ describe("t979u product names, order and groups", () => {
       // 2 Dec 2026 (approved content fixes, products redesign): the cards sit under the menu's own groups.
       const names = [...main.matchAll(/<article class="pcard"[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
       expect(names).toEqual(MENU_ORDER);
-      const groups = [...main.matchAll(/<div class="prod-group"[^>]*><h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
-      expect(groups).toEqual(GROUPS[locale]);
+      const all = locale === "en" ? "All 12 products" : locale === "zh-hant" ? "全部 12 項產品" : "全部 12 项产品";
+      expect(main).toContain(all);
+      expect(main).toContain('class="v53-filter"');
+      expect(main).not.toContain('class="prod-group"');
       for (const slug of ["geo", "content-studio", "ai-ops", "ai-gtm-os", "ai-sme-solution", "ai-creator-studio"]) {
         expect(main).toContain(`/${locale}/products/${slug}`);
       }

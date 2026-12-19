@@ -9,11 +9,12 @@ import { ProductContextSection } from "@/components/v52/pages/ProductContextSect
 import { v52MetaDoc } from "@/lib/v52/catalog";
 import { pageName } from "@/lib/v52/product-context";
 import { withProductHeroVisual } from "@/lib/v52/visual-layer";
-import { hasLoop } from "@/content/product-loops";
-import { heroScreen } from "@/lib/v52/demos/screens";
-import { ProductLoop } from "@/components/v52/media/ProductLoop";
-import { LoopPlayer } from "@/components/v52/media/LoopPlayer";
-import { ScreenFeature } from "@/components/v52/screens/ScreenFeature";
+import { ProductHeroStage } from "@/components/v53/ProductHeroStage";
+import { ApprovalFlow } from "@/components/v53/ApprovalFlow";
+import { ProductSimulator } from "@/components/v53/ProductSimulator";
+import { CalendarScreens } from "@/components/v53/CalendarScreens";
+import { productHowSteps } from "@/lib/v53/how-steps";
+import type { TreeElementNode, TreeNode } from "@/lib/v52/pages/tree";
 
 /**
  * A v5.2 product detail page as a component (R9). The pages are near-bespoke, so the content is a
@@ -39,32 +40,47 @@ export function ProductDetail({ slug, content, locale }: { slug: string; content
   const final = content.findIndex((node) => typeof node === "object" && "el" in node && node.el === "section" && (node as { cls?: string }).cls === "final");
   const at = final < 0 ? content.length : final;
   const withContext: ProductNode[] = [...content.slice(0, at), { slot: "product-context" }, ...content.slice(at)];
-  const screen = heroScreen(slug);
-  const heroVisual = hasLoop(slug) ? (
-    <ProductLoop id={slug} locale={locale} priority />
-  ) : screen ? (
-    <ScreenFeature screen={screen} locale={locale} priority />
-  ) : null;
+  const withHero = withProductHeroVisual(withContext, slug);
+  const first = withHero.findIndex((node) => typeof node === "object" && "el" in node && node.el === "section");
+  const withFlow: ProductNode[] = first < 0
+    ? withHero
+    : [...withHero.slice(0, first + 1), { slot: "v53-flow" }, { slot: "v53-sim" }, ...withHero.slice(first + 1)];
+  const rendered = slug === "content-calendar" ? withCalendarScreens(withFlow) : withFlow;
   return (
-    <>
-      <ContentTree
-        content={withProductHeroVisual(withContext, slug)}
-        locale={locale}
-        slots={{
-          "product-demo": (
-            <>
-              <ProductScreens id={slug} locale={locale} />
-              <ProductProcess id={slug} locale={locale} />
-              <ProductVideo id={slug} locale={locale} />
-            </>
-          ),
-          "product-film": <ProductFilm locale={locale} />,
-          "product-video-studio": <ProductVideo id="content-studio" locale={locale} />,
-          "product-context": <ProductContextSection slug={slug} name={pageName(v52MetaDoc(locale, `products/${slug}`).title)} locale={locale} />,
-          "product-hero-visual": <div className="vl-hero-visual">{heroVisual}</div>,
-        }}
-      />
-      {hasLoop(slug) ? <LoopPlayer /> : null}
-    </>
+    <ContentTree
+      content={rendered}
+      locale={locale}
+      slots={{
+        "product-demo": (
+          <>
+            <ProductScreens id={slug} locale={locale} />
+            <ProductProcess id={slug} locale={locale} />
+            <ProductVideo id={slug} locale={locale} />
+          </>
+        ),
+        "product-film": <ProductFilm locale={locale} />,
+        "product-video-studio": <ProductVideo id="content-studio" locale={locale} />,
+        "product-context": <ProductContextSection slug={slug} name={pageName(v52MetaDoc(locale, `products/${slug}`).title)} locale={locale} />,
+        "product-hero-visual": <div className="vl-hero-visual"><ProductHeroStage slug={slug} locale={locale} /></div>,
+        "v53-flow": <ApprovalFlow locale={locale} steps={productHowSteps(slug, locale)} />,
+        "v53-sim": <ProductSimulator slug={slug} locale={locale} />,
+        "v53-calendar-screens": <CalendarScreens locale={locale} />,
+      }}
+    />
   );
+}
+
+const isEl = (n: TreeNode | undefined): n is TreeElementNode => typeof n === "object" && n !== null && "el" in n;
+
+/** Put the calendar graphic into #p-screens, which otherwise has review steps and no visual. */
+function withCalendarScreens(tree: ProductNode[]): ProductNode[] {
+  return tree.map((node) => {
+    if (!isEl(node) || node.id !== "p-screens") return node;
+    const container = node.c?.find((child) => isEl(child) && child.cls === "container");
+    if (!container || !isEl(container)) return node;
+    return {
+      ...node,
+      c: [{ ...container, c: [...(container.c ?? []), { slot: "v53-calendar-screens" }] }],
+    };
+  });
 }

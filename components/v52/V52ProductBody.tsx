@@ -9,5 +9,5 @@ export function V52ProductBody({ id, locale }: { id: string; locale: Locale }) {
   const product = productDetail(id, from);
   if (!product) throw new Error(`v5.2 product ${id} has no typed content`);
   const slug = id.slice("products/".length);
-  return <div className="v52-product" style={cvHeightStyle(slug, from)}><ProductDetail slug={slug} content={product} locale={locale} /></div>;
+  return <div className="v52-product v53-products" style={cvHeightStyle(slug, from)}><ProductDetail slug={slug} content={product} locale={locale} /></div>;
 }

@@ -1,0 +1,155 @@
+/* Preview v5.3 product hub and detail pages. Scoped so other inner pages stay unchanged. */
+
+.v53-products .v53-hub h2{margin:0 0 16px;font-size:28px;line-height:1.25;font-weight:900;color:#111111}
+.v53-products .v53-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.v53-products .v53-filter,
+.v53-products .v53-flow-btn,
+.v53-products .v53-sim-choice{
+  min-height:44px;
+  min-width:44px;
+  padding:8px 16px;
+  border:1px solid #E6E6E4;
+  border-radius:999px;
+  background:#FFFFFF;
+  color:#111111;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+.v53-products .v53-filter[aria-pressed="true"],
+.v53-products .v53-flow-btn.is-active,
+.v53-products .v53-sim-choice[aria-pressed="true"]{
+  background:#FDE6F3;
+  border-color:#C4007A;
+  color:#111111;
+}
+.v53-products .v53-filter:focus-visible,
+.v53-products .v53-flow-btn:focus-visible,
+.v53-products .v53-sim-choice:focus-visible,
+.v53-products .v53-pcard-link:focus-visible{
+  outline:3px solid #C4007A;
+  outline-offset:2px;
+}
+.v53-products .v53-hub-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:701px){.v53-products .v53-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
+@media (min-width:1101px){.v53-products .v53-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+.v53-products .v53-hub .pcard{min-width:0;border:1px solid #E6E6E4;border-radius:16px;background:#FFFFFF;overflow:hidden}
+.v53-products .v53-pcard-link{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+.v53-products .v53-pcard-body{padding:16px 18px 20px}
+.v53-products .v53-hub .pcard h3{margin:4px 0 8px;font-size:20px;line-height:1.3;font-weight:900;color:#111111}
+.v53-products .v53-hub .pcard .svc-name{margin:0;font-size:13px;font-weight:700;color:#C4007A}
+.v53-products .v53-hub .pcard .svc-desc{margin:0;font-size:15px;line-height:1.55;color:#343434}
+.v53-products .v53-anchor{display:block;height:0;scroll-margin-top:96px}
+.v53-products .pg .gfx{height:220px}
+
+/* Hero stage */
+.v53-products .v53-hero-scene{
+  background:#F5F5F4;
+  border:1px solid #E6E6E4;
+  border-radius:16px;
+  padding:16px;
+  min-height:280px;
+}
+.v53-products .v53-hero-scene .hfs-mv{display:block}
+.v53-products .v53-hero-scene .hfs-mv-bar{display:block;height:8px;border-radius:3px;background:#ECECEA;overflow:hidden;margin:6px 0}
+.v53-products .v53-hero-scene .hfs-mv-bar-fill{display:block;height:100%;border-radius:3px;background:#111111}
+.v53-products .v53-hero-scene .hfs-mv-bar-fill.is-magenta{background:#C4007A}
+.v53-products .v53-hero-scene .hfs-mv-bar-fill.is-green{background:#7FB53A}
+.v53-products .v53-hero-scene .hfs-mv-bar-fill.is-muted{background:#BDBDB9}
+.v53-products .v53-hero-scene .mv-geo-row,
+.v53-products .v53-hero-scene .mv-ads-row,
+.v53-products .v53-hero-scene .mv-stu-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin:0 0 10px}
+.v53-products .v53-hero-scene .mv-geo-lbl,
+.v53-products .v53-hero-scene .mv-ads-lbl,
+.v53-products .v53-hero-scene .mv-stu-ch{font-size:13px;font-weight:700;color:#111111}
+.v53-products .v53-hero-scene .mv-geo-chip,
+.v53-products .v53-hero-scene .mv-ads-qual,
+.v53-products .v53-hero-scene .mv-lis-src,
+.v53-products .v53-hero-scene .mv-stu-lock,
+.v53-products .v53-hero-scene .mv-crm-badge,
+.v53-products .v53-hero-scene .mv-crm-dtag{
+  display:inline-flex;align-items:center;min-height:28px;padding:2px 8px;border-radius:999px;
+  border:1px solid #E6E6E4;background:#FFFFFF;font-size:12px;font-weight:700;color:#343434
+}
+.v53-products .v53-hero-scene .mv-geo-chip.is-ok,
+.v53-products .v53-hero-scene .is-ok{background:#EAF5DC;border-color:#D6EBBB;color:#2F6B12}
+.v53-products .v53-hero-scene .mv-geo-chip.is-focus,
+.v53-products .v53-hero-scene .mv-ads-qual.is-focus{background:#FDE6F3;border-color:#F6CBE4;color:#C4007A}
+.v53-products .v53-hero-scene .hfs-mv-foot,
+.v53-products .v53-hero-scene .mv-ads-guard{margin-top:10px;font-size:13px;line-height:1.45;color:#343434}
+.v53-products .v53-hero-scene .mv-lis-grid,
+.v53-products .v53-hero-scene .mv-plt-nodes{display:flex;flex-wrap:wrap;gap:8px}
+.v53-products .v53-hero-scene .mv-lis-card,
+.v53-products .v53-hero-scene .mv-crm-in,
+.v53-products .v53-hero-scene .mv-crm-draft,
+.v53-products .v53-hero-scene .mv-plt-gov{
+  background:#FFFFFF;border:1px solid #E6E6E4;border-radius:12px;padding:10px;margin-top:8px
+}
+.v53-products .v53-hero-graphic .pg .gfx{height:260px}
+.v53-products .v53-stage-gfx .vp{background:transparent;border:0}
+@media (prefers-reduced-motion: no-preference){
+  .v53-products .v53-hero-scene .hfs-mv-bar-fill{animation:v53-bar 2.8s ease-in-out infinite alternate}
+  .v53-products .v53-hero-graphic .pg{animation:v53-float 4.5s ease-in-out infinite}
+}
+@keyframes v53-bar{from{filter:none}to{opacity:.72}}
+@keyframes v53-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* Approval flow and simulator */
+.v53-products .v53-flow-note{margin:0 0 12px;color:#343434}
+.v53-products .v53-flow-steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.v53-products .v53-flow-detail{margin:14px 0 0;padding:14px 16px;border:1px solid #E6E6E4;border-radius:12px;background:#FFFFFF;color:#111111}
+.v53-products .v53-sim-name{font-weight:800;color:#111111}
+.v53-products .v53-sim-choices,
+.v53-products .v53-sim-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.v53-products .v53-sim-choice:disabled{opacity:.55;cursor:not-allowed}
+.v53-products .v53-sim-preview{padding:14px 16px;border:1px solid #E6E6E4;border-radius:12px;background:#F5F5F4;color:#111111}
+.v53-products .v53-sim-status{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#EAF5DC;color:#2F6B12;font-weight:700}
+.v53-products .v53-cal-screens{margin-top:20px;padding:16px;border:1px solid #E6E6E4;border-radius:16px;background:#FFFFFF}
+.v53-products .v53-cal-screens h2{margin:0 0 8px;font-size:20px;color:#111111}
+.v53-products #p-screens .hitl-layout{display:grid;gap:16px}
+
+/* Mode A light: closing CTA, team panel, footer. Product routes only. */
+.v52-page .v53-products .final,
+.v52-page .v53-products section.final,
+.v52-page .v53-products section.final > .container,
+.v52-page .v53-products .container > section.final{
+  background:#FFFFFF;
+  background-image:none;
+  color:#111111;
+  border:1px solid #E6E6E4;
+}
+.v52-page .v53-products section.final > .container > h2,
+.v52-page .v53-products section.final > .container > p,
+.v52-page .v53-products section.final > .container:not(:has(> h2)) > p:first-child,
+.v52-page .v53-products section.final > .container > p:not(:first-child),
+.v52-page .v53-products section.final > .container > .note,
+.v52-page .v53-products section.final > .container > .note a,
+.v52-page .v53-products section.final .link-arrow,
+.v52-page .v53-products section.final .svc-contact a{color:#111111}
+.v52-page .v53-products .final .btn-ondark.btn-secondary,
+.v52-page .v53-products section.final .btn-secondary{background:#FFFFFF;color:#111111;border-color:#E6E6E4}
+.v52-page .v53-products #p-team>.container{background:#F5F5F4;color:#111111;border:1px solid #E6E6E4}
+.v52-page .v53-products #p-team>.container>h2{color:#111111}
+.v52-page .v53-products #p-team .bul>li{color:#111111}
+body:has(.v53-products) .v52-chrome > .site-footer{
+  background-color:#F5F5F4;
+  background-image:none;
+  color:#111111;
+  border-top:1px solid #E6E6E4;
+}
+body:has(.v53-products) .v52-chrome > .site-footer h2,
+body:has(.v53-products) .v52-chrome > .site-footer p,
+body:has(.v53-products) .v52-chrome > .site-footer .brandline,
+body:has(.v53-products) .v52-chrome > .site-footer .fgroup,
+body:has(.v53-products) .v52-chrome > .site-footer .copy,
+body:has(.v53-products) .v52-chrome > .site-footer li a,
+body:has(.v53-products) .v52-chrome > .site-footer .footer-bottom a,
+body:has(.v53-products) .v52-chrome > .site-footer a{color:#111111}
+body:has(.v53-products) .v52-chrome > .site-footer li a:hover,
+body:has(.v53-products) .v52-chrome > .site-footer a:hover{color:#111111;text-decoration:underline}
+body:has(.v53-products) .v52-chrome > .site-footer .footer-bottom{border-top:1px solid #E6E6E4}
+
+@media (prefers-reduced-motion: reduce){
+  .v53-products .v53-hero-scene .hfs-mv-bar-fill,
+  .v53-products .v53-hero-graphic .pg{animation:none}
+}

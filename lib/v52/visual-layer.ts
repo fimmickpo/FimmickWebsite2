@@ -4,7 +4,7 @@
  * them mutates its input; untouched subtrees are shared, touched paths are rebuilt.
  */
 import { hasLoop } from "@/content/product-loops";
-import { firstScreen, heroScreen, type ProductScreen } from "@/lib/v52/demos/screens";
+import { firstScreen, type ProductScreen } from "@/lib/v52/demos/screens";
 import type { Locale } from "@/lib/i18n";
 import { solutionRelated } from "@/lib/v52/related-links";
 import type { TreeElementNode, TreeNode } from "@/lib/v52/pages/tree";
@@ -119,7 +119,8 @@ export function withHomeVisuals(tree: TreeNode[], solutionScreens: ReadonlySet<s
 export function withProductHeroVisual(tree: TreeNode[], slug: string): TreeNode[] {
   const firstAt = tree.findIndex((n) => isTag(n, "section"));
   if (firstAt < 0) return tree;
-  const swap = hasLoop(slug) || Boolean(heroScreen(slug));
+  // Preview v5.3: every official product hero uses the v5.3 scene or graphic.
+  const swap = slug.length > 0;
   const out = tree.map((n, i) => {
     if (i !== firstAt || !swap) return n;
     return mapEl([n], (el) => (isTag(el, "img", "infographic") ? { slot: "product-hero-visual" } : el))[0];

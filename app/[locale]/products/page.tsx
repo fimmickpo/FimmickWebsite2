@@ -1,5 +1,7 @@
 import "@/app/styles/v52-pages.css";
 import "@/app/styles/products.css";
+import "@/app/styles/v53-product-graphics.css";
+import "@/app/styles/v53-products.css";
 import type { Metadata } from "next";
 import { Shell } from "@/components/shell/Shell";
 import { resolveLocale, type LocaleParams } from "@/lib/page";

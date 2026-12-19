@@ -356,7 +356,7 @@ describe("visual layer tree transforms", () => {
     }
   });
 
-  it("withProductHeroVisual adds a hero slot for geo and leaves ai-ops unchanged", () => {
+  it("withProductHeroVisual adds a hero slot for geo and ai-ops", () => {
     for (const l of LOCALES) {
       const geo = product("geo", l);
       const out = withProductHeroVisual(geo, "geo");
@@ -372,8 +372,8 @@ describe("visual layer tree transforms", () => {
 
       const ops = product("ai-ops", l);
       const opsOut = withProductHeroVisual(ops, "ai-ops");
-      expect(slots(opsOut)).toEqual([]);
-      expect(find([opsOut[0]], (n) => n.el === "img" && cls(n).includes("infographic"))).toHaveLength(1);
+      expect(slots(opsOut)).toEqual(["product-hero-visual"]);
+      expect(find([opsOut[0]], (n) => n.el === "img" && cls(n).includes("infographic"))).toHaveLength(0);
     }
   });
 

@@ -74,22 +74,25 @@ for (const path of ["/en/products/aip", "/zh-hant/products/geo", "/zh-hans/produ
   });
 }
 
-test("the products hub groups the twelve products by job, with a working jump index", async ({ page }) => {
+test("the products hub shows the twelve v5.3 cards and category filters", async ({ page }) => {
   for (const locale of ["en", "zh-hant", "zh-hans"]) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`/${locale}/products`);
-    // Sales pass (4 Dec 2026): five job groups per the corpus; the sixth jump is "Start here" (#pg-start).
-    await expect(page.locator(".prod-group")).toHaveCount(5);
-    await expect(page.locator(".prod-group .pcard")).toHaveCount(12);
-    await expect(page.locator(".prod-group .pcard .svc-name")).toHaveCount(12);
+    await expect(page.locator(".v53-hub .pcard")).toHaveCount(12);
+    await expect(page.locator(".v53-hub .pcard .gfx")).toHaveCount(12);
+    await expect(page.locator("body")).not.toContainText("whatsapp-aigc");
+    const all = locale === "en" ? "All 12 products" : locale === "zh-hant" ? "全部 12 項產品" : "全部 12 项产品";
+    await expect(page.getByRole("button", { name: all })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: locale === "en" ? "Leads & Growth" : locale === "zh-hant" ? "客源與增長" : "客源与增长" }).click();
+    await expect(page.locator(".v53-hub .pcard")).toHaveCount(4);
+    await page.getByRole("button", { name: all }).click();
+    await expect(page.locator(".v53-hub .pcard")).toHaveCount(12);
     const jumps = page.locator("main .ptags a.ptag");
     await expect(jumps).toHaveCount(6);
     for (const a of await jumps.all()) await expect(page.locator((await a.getAttribute("href"))!)).toHaveCount(1);
-    // each card is one link (the whole card is its hit area)
-    const card = page.locator(".prod-group .pcard").first();
+    const card = page.locator(".v53-hub .pcard").first();
     await card.scrollIntoViewIfNeeded();
-    const box = (await card.boundingBox())!;
-    await page.mouse.click(box.x + box.width - 12, box.y + box.height - 12);
+    await card.locator("a").click();
     await expect(page).toHaveURL(/\/products\/geo$/);
   }
 });
