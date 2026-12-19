@@ -1,0 +1,860 @@
+<div class="grain-layer" aria-hidden="true"></div>
+
+<main id="viewport-shell">
+
+  <!-- ULTRA-CLEAN PRODUCTION TOP NAVIGATION -->
+  <header class="site-nav" role="banner">
+    <div class="site-nav-inner">
+      <a href="#hero" class="site-brand" aria-label="FIMMICK 首頁">
+        <img class="site-logo" src="/v53/fimmick-wordmark.png" alt="FIMMICK" />
+      </a>
+      <nav class="site-links" aria-label="主導覽">
+        <a href="#paths">起步路徑</a>
+        <a href="#bundles">產品組合</a>
+        <a href="#products">十二項產品</a>
+        <a href="#approval">審批機制</a>
+        <a href="#solutions">業務方案</a>
+        <a href="#scenarios">行業情境</a>
+        <a href="#faq">常見問題</a>
+      </nav>
+      <a href="#finale" class="nav-cta">預約 20 分鐘諮詢</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       STAGE 1: BORDERLESS FULL-BLEED 3D WEBGL HERO SCULPTURE
+       ========================================================= -->
+  <section id="hero" class="hero-stage">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-layout">
+      <div class="hero-content">
+        <div class="hero-eyebrow-row">
+          <div class="hero-eyebrow"><span class="pulse-dot"></span>香港企業級 AI 系統架構</div>
+          <div class="hero-context-tag" data-hero-context-tag aria-live="polite">01 · 官網搜尋就緒</div>
+        </div>
+        <h1 class="hero-h1">
+          為 AI 時代而設的
+          <span class="sheen">AI 方案</span>
+        </h1>
+        <p class="hero-sub">AI 負責準備，決定權在您的<span class="keep-together">團隊</span>。</p>
+        <p class="hero-desc">
+          從搜尋能見度、內容協作到客戶互動與營運流程，FIMMICK 將分散的 AI 工具整合為可管治、可溯源的系統。每一份輸出皆先以內部草稿形式呈現，經團隊審閱並拍板後方會執行。
+        </p>
+        <div class="hero-actions">
+          <a href="#approval" class="btn-primary-dark">體驗人機審批控制台</a>
+          <a href="#paths" class="btn-ghost-dark">探索兩條起步路徑</a>
+        </div>
+      </div>
+
+      <div class="hero-stage-3d hfs" id="hero-3d-viewport" data-scene="geo" data-approval="pending">
+        <canvas data-hero-field aria-hidden="true"></canvas>
+        <svg data-hero-tracks viewBox="0 0 620 708" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <g class="hfs-grid" fill="none" stroke="#E6E6E4" stroke-width="1">
+            <path d="M0 44H620M0 688H620" opacity="0.8" />
+            <path d="M22 0V708M598 0V708" opacity="0.55" />
+            <path d="M16 44h12M16 688h12M22 38v12M598 38v12M22 682v12M598 682v12" opacity="0.8" />
+          </g>
+          <g class="hfs-track-base" fill="none" stroke="#D6D6D3" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+            <path data-track-id="1-2" d="M372 280V302H236V326" />
+            <path data-track-id="2-3" d="M522 520V542H470V564" />
+          </g>
+          <g class="hfs-track-accent" fill="none" stroke="#C4007A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path data-track-id="1-2" pathLength="1" d="M372 280V302H236V326" />
+            <path data-track-id="2-3" pathLength="1" d="M522 520V542H470V564" />
+          </g>
+          <g class="hfs-track-nodes">
+            <circle cx="372" cy="286" r="3.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+            <circle cx="236" cy="320" r="3.5" fill="#C4007A" />
+            <circle cx="522" cy="526" r="3.5" fill="#C4007A" />
+            <circle class="hfs-node-end" cx="470" cy="558" r="3.5" fill="#FFFFFF" stroke="#BDBDB9" stroke-width="1.5" />
+          </g>
+        </svg>
+
+        <div class="hfs-scenes" role="region" aria-label="切換 6 個 FIMMICK 業務場景">
+          <div class="hfs-nav-group">
+            <button type="button" class="hfs-nav-btn" data-hero-prev aria-label="上一個場景">‹</button>
+            <span class="hfs-counter" data-hero-counter aria-live="polite">01 / 06</span>
+            <button type="button" class="hfs-nav-btn" data-hero-next aria-label="下一個場景">›</button>
+          </div>
+          <div class="hfs-pills-scroll" role="tablist" aria-label="業務場景切換">
+            <button type="button" class="hfs-pill is-active" data-scene="geo" role="tab" aria-selected="true" aria-pressed="true">GEO</button>
+            <button type="button" class="hfs-pill" data-scene="listening" role="tab" aria-selected="false" aria-pressed="false">Social Listening</button>
+            <button type="button" class="hfs-pill" data-scene="studio" role="tab" aria-selected="false" aria-pressed="false">Content Studio</button>
+            <button type="button" class="hfs-pill" data-scene="crm" role="tab" aria-selected="false" aria-pressed="false">AI CRM</button>
+            <button type="button" class="hfs-pill" data-scene="adcopilot" role="tab" aria-selected="false" aria-pressed="false">Ad Copilot</button>
+            <button type="button" class="hfs-pill" data-scene="platform" role="tab" aria-selected="false" aria-pressed="false">AI Platform</button>
+          </div>
+          <div class="hfs-progress-track" aria-hidden="true">
+            <span class="hfs-progress-bar" data-hero-progress></span>
+          </div>
+        </div>
+
+        <article class="hfs-card hfs-card-1" data-stage="1" aria-label="01 AI 準備草稿">
+          <header class="hfs-card-head">
+            <span class="hfs-step"><i class="hfs-step-mark"></i>01 · PREPARE</span>
+            <span class="hfs-tag hfs-tag-neutral" data-bind="c1tag">內部草稿</span>
+          </header>
+          <h3 class="hfs-card-title" data-bind="c1title">GEO / AI SEO 事實結構建議</h3>
+
+          <div class="hfs-mv-stage">
+            <!-- 01 GEO / AI SEO -->
+            <div class="hfs-mv is-active" data-mv="geo">
+              <div class="mv-geo-list">
+                <div class="mv-geo-row">
+                  <span class="mv-geo-lbl">官方事實核對</span>
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-green" style="width:86%"></span></span>
+                  <span class="mv-geo-chip is-ok">已對照</span>
+                </div>
+                <div class="mv-geo-row">
+                  <span class="mv-geo-lbl">結構化標記</span>
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-magenta" style="width:72%"></span></span>
+                  <span class="mv-geo-chip is-focus">Schema 草稿</span>
+                </div>
+                <div class="mv-geo-row">
+                  <span class="mv-geo-lbl">IT × 市場排期</span>
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-muted" style="width:54%"></span></span>
+                  <span class="mv-geo-chip">待確認</span>
+                </div>
+              </div>
+              <div class="hfs-mv-foot">官網事實一目了然，團隊掌握優化方向</div>
+            </div>
+
+            <!-- 02 AI Social Listening -->
+            <div class="hfs-mv" data-mv="listening">
+              <div class="mv-lis-head">
+                <span class="mv-lis-src"><i></i>FB · IG · Threads 公開</span>
+                <span>公開討論摘要</span>
+              </div>
+              <div class="mv-lis-grid">
+                <div class="mv-lis-card is-risk">
+                  <span class="mv-lis-tag"><i></i>潛在風險預警</span>
+                  <div class="mv-lis-lines">
+                    <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-magenta" style="width:78%"></span></span>
+                    <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-muted" style="width:52%"></span></span>
+                  </div>
+                </div>
+                <div class="mv-lis-card is-trend">
+                  <span class="mv-lis-tag"><i></i>值得關注動向</span>
+                  <div class="mv-lis-lines">
+                    <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill" style="width:82%"></span></span>
+                    <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-muted" style="width:60%"></span></span>
+                  </div>
+                </div>
+                <div class="mv-lis-card is-idea">
+                  <span class="mv-lis-tag"><i></i>內容選題建議</span>
+                  <div class="mv-lis-lines">
+                    <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-green" style="width:74%"></span></span>
+                    <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-muted" style="width:48%"></span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="hfs-mv-foot">公開討論濃縮成重點，及早掌握品牌動向</div>
+            </div>
+
+            <!-- 03 AI Content Studio -->
+            <div class="hfs-mv" data-mv="studio">
+              <div class="mv-stu-top">
+                <span class="mv-stu-sub">多渠道草稿與建議排期</span>
+                <span class="mv-stu-lock">品牌語氣鎖定</span>
+              </div>
+              <div class="mv-stu-rows">
+                <div class="mv-stu-row">
+                  <span class="mv-stu-ch">LinkedIn</span>
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-magenta" style="width:84%"></span></span>
+                  <span class="mv-stu-slots" aria-hidden="true"><i class="mv-stu-slot is-on"></i><i class="mv-stu-slot"></i><i class="mv-stu-slot is-green"></i><i class="mv-stu-slot"></i></span>
+                </div>
+                <div class="mv-stu-row">
+                  <span class="mv-stu-ch">IG</span>
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill" style="width:68%"></span></span>
+                  <span class="mv-stu-slots" aria-hidden="true"><i class="mv-stu-slot"></i><i class="mv-stu-slot is-ink"></i><i class="mv-stu-slot"></i><i class="mv-stu-slot is-on"></i></span>
+                </div>
+                <div class="mv-stu-row">
+                  <span class="mv-stu-ch">EDM</span>
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-green" style="width:76%"></span></span>
+                  <span class="mv-stu-slots" aria-hidden="true"><i class="mv-stu-slot"></i><i class="mv-stu-slot"></i><i class="mv-stu-slot is-green"></i><i class="mv-stu-slot"></i></span>
+                </div>
+              </div>
+              <div class="hfs-mv-foot">多格式初稿齊備 · 核准後方進入發佈流程</div>
+            </div>
+
+            <!-- 04 AI CRM -->
+            <div class="hfs-mv" data-mv="crm">
+              <div class="mv-crm-in">
+                <span class="mv-crm-badge">第一方查詢脈絡</span>
+                <div class="mv-crm-lines">
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill" style="width:80%"></span></span>
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-muted" style="width:56%"></span></span>
+                </div>
+              </div>
+              <div class="mv-crm-draft">
+                <div class="mv-crm-dhead">
+                  <span class="mv-crm-dtitle">AI Review · 建議下一步跟進草稿</span>
+                  <span class="mv-crm-dtag">草稿待審</span>
+                </div>
+                <div class="mv-crm-lines">
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-magenta" style="width:88%"></span></span>
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-muted" style="width:62%"></span></span>
+                </div>
+              </div>
+              <div class="hfs-mv-foot">銷售／客服審核後方發送</div>
+            </div>
+
+            <!-- 05 AI Ad Copilot -->
+            <div class="hfs-mv" data-mv="adcopilot">
+              <div class="mv-ads-list">
+                <div class="mv-ads-row">
+                  <span class="mv-ads-lbl">素材組 A</span>
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-magenta" style="width:86%"></span></span>
+                  <span class="mv-ads-qual is-focus">相對較佳</span>
+                </div>
+                <div class="mv-ads-row">
+                  <span class="mv-ads-lbl">素材組 B</span>
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill" style="width:62%"></span></span>
+                  <span class="mv-ads-qual">表現穩定</span>
+                </div>
+                <div class="mv-ads-row">
+                  <span class="mv-ads-lbl">受眾分組</span>
+                  <span class="hfs-mv-bar"><span class="hfs-mv-bar-fill is-muted" style="width:44%"></span></span>
+                  <span class="mv-ads-qual">建議觀察</span>
+                </div>
+              </div>
+              <div class="mv-ads-guard">表現重點與優化建議 · 由投放團隊掌握決定</div>
+            </div>
+
+            <!-- 06 FIMMICK AI Platform -->
+            <div class="hfs-mv" data-mv="platform">
+              <div class="mv-plt-nodes">
+                <span class="mv-plt-node">市場部</span>
+                <span class="mv-plt-link" aria-hidden="true"></span>
+                <span class="mv-plt-node">內容組</span>
+                <span class="mv-plt-link" aria-hidden="true"></span>
+                <span class="mv-plt-node">營運組</span>
+                <span class="mv-plt-link" aria-hidden="true"></span>
+                <span class="mv-plt-node is-hub">彙整草稿</span>
+              </div>
+              <div class="mv-plt-gov">
+                <span class="mv-plt-rbac">權限分級 RBAC <span>起草</span><span>審閱</span><span class="is-gate">核准</span></span>
+                <span class="mv-plt-ver">版本留痕 v1 → v2</span>
+              </div>
+              <div class="hfs-mv-foot">由指定負責人經審批閘門核准後方執行</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="hfs-card hfs-card-2" data-stage="2" aria-label="02 團隊審批閘門">
+          <header class="hfs-card-head">
+            <span class="hfs-step hfs-step-gate"><i class="hfs-step-mark"></i>02 · GATE</span>
+            <span class="hfs-tag hfs-tag-status" data-approval-status aria-live="polite">待團隊審閱</span>
+          </header>
+          <h3 class="hfs-card-title">團隊審批閘門</h3>
+          <p class="hfs-card-desc" data-bind="c2desc">GEO / AI SEO 事實結構建議 · 由團隊成員審閱標記與事實核對草稿後決定是否放行。</p>
+          <button type="button" class="hfs-approval" data-approval-track role="switch" aria-checked="false" aria-label="審批閘門：團隊審閱或核准放行">
+            <span class="hfs-approval-thumb" data-approval-thumb aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="hfs-ic-arrow" d="M4 10h11M11 6l4 4-4 4"/><path class="hfs-ic-check" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+            </span>
+            <span class="hfs-approval-label hfs-approval-label-pending" aria-hidden="true">團隊審閱</span>
+            <span class="hfs-approval-label hfs-approval-label-approved" aria-hidden="true">核准放行</span>
+          </button>
+        </article>
+
+        <article class="hfs-card hfs-card-3" data-stage="3" data-stamp aria-label="03 核准放行紀錄">
+          <header class="hfs-card-head">
+            <span class="hfs-step hfs-step-decide"><i class="hfs-step-mark"></i>03 · DECIDE</span>
+            <span class="hfs-stamp-state"><i class="hfs-stamp-dot" aria-hidden="true"></i><span data-stamp-state>待核准</span></span>
+          </header>
+          <h3 class="hfs-card-title hfs-stamp-title" data-bind="c3title">核准後方更新 · 完整版本紀錄</h3>
+          <p class="hfs-card-desc" data-bind="c3desc">團隊核准後，方可交付 IT 與市場團隊排期更新</p>
+        </article>
+      </div>
+
+        <div class="hero-gov-strip">
+          <div class="gov-chip">
+            <div class="gov-chip-step">01 · PREPARE</div>
+            <div class="gov-chip-title">AI 整理結構化草稿</div>
+          </div>
+          <div class="gov-chip highlight">
+            <div class="gov-chip-step">02 · GATE</div>
+            <div class="gov-chip-title">團隊審閱與把關</div>
+          </div>
+          <div class="gov-chip">
+            <div class="gov-chip-step">03 · DECIDE</div>
+            <div class="gov-chip-title">核准後方執行發佈</div>
+          </div>
+        </div>
+    </div>
+
+  </section>
+
+  <div class="seam-dark-to-light" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STAGE 2: TWO STARTING PATHS — INTERACTIVE SPLIT-BEAM RAILWAY
+       ========================================================= -->
+  <section id="paths" class="section-light sec-pad">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="kicker-dot"></span>兩條起步路徑</div>
+        <h2 class="sec-title">按企業階段選擇節奏，同時預留跨區擴展軌道</h2>
+        <p class="sec-lead">無論您希望以輕量模組快速起步，或按既有合規與架構分階段整合，兩條主軌均可隨時疊加並行的 AI GTM OS 市場拓展層。</p>
+      </div>
+
+      <div class="paths-shell">
+        <div class="paths-switcher" role="tablist" aria-label="選擇起步路徑">
+          <button type="button" class="path-tab active" data-path="sme" role="tab" aria-selected="true">
+            <div class="path-tab-head">
+              <span class="path-tab-title">中小企快軌</span>
+              <span class="path-pill">AI SME Solution</span>
+            </div>
+            <p class="path-tab-desc">開箱即用的精簡模組組合，針對客源、內容與日常回覆建立清晰工作流，讓團隊快速掌握可驗證的 AI 協作模式。</p>
+          </button>
+          <button type="button" class="path-tab" data-path="ent" role="tab" aria-selected="false">
+            <div class="path-tab-head">
+              <span class="path-tab-title">企業專軌</span>
+              <span class="path-pill">分階段整合與管治</span>
+            </div>
+            <p class="path-tab-desc">圍繞企業權限分級、跨部門審批閘門與既有系統銜接而設，分階段部署多個產品並確保所有輸出留存完整審閱紀錄。</p>
+          </button>
+        </div>
+
+        <div class="railway-stage">
+          <canvas id="railway-canvas" aria-label="中小企快軌與企業專軌動態光流圖"></canvas>
+          <div class="railway-legend">
+            <div class="rail-node-card active-track" id="rail-card-sme">
+              <div class="rail-node-label"><span class="rail-dot" style="background:#C4007A;"></span>上軌 · 輕量部署</div>
+              <div class="rail-node-title">中小企快軌（AI SME Solution）</div>
+              <div class="rail-node-text">聚焦核心獲客與內容協作模組，零繁瑣前期基建，團隊經簡單培訓即可投入審閱運作。</div>
+            </div>
+            <div class="rail-node-card" id="rail-card-ent">
+              <div class="rail-node-label"><span class="rail-dot" style="background:#111111;"></span>中軌 · 企業管治</div>
+              <div class="rail-node-title">企業專軌（客製架構整合）</div>
+              <div class="rail-node-text">配合品牌規範、部門角色權限與階段性上線節奏，全面納入人手審批關卡與審計軌跡。</div>
+            </div>
+            <div class="rail-node-card parallel-track">
+              <div class="rail-node-label"><span class="rail-dot" style="background:#7FB53A;"></span>底層並行 · 隨時疊加</div>
+              <div class="rail-node-title">並行層：AI GTM OS</div>
+              <div class="rail-node-text">支援香港及海外市場拓展節奏，與上述任一主軌並行運作，協助團隊籌備多地區推廣資產。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: THREE PRODUCT BUNDLES — 3D CONSTELLATION STAGE
+       ========================================================= -->
+  <section id="bundles" class="bundles-stage sec-pad">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="kicker-dot"></span>三個產品組合</div>
+        <h2 class="sec-title">模組之間彼此聯動，形成完整業務閉環</h2>
+        <p class="sec-lead">點選不同業務目標，即時檢視 FIMMICK 各項產品如何透過結構化訊號與審批節點協同運作。</p>
+      </div>
+
+      <div class="bundle-layout">
+        <div class="bundle-tabs" role="tablist" aria-label="產品組合選擇">
+          <button type="button" class="bundle-btn active" data-bundle="0" role="tab" aria-selected="true">
+            <div class="bundle-num">BUNDLE 01</div>
+            <div class="bundle-name">01 獲客與出海</div>
+            <div class="bundle-sub">串聯 GEO / AI SEO、AI Website / AI eCommerce Site、AI GTM OS 與 AI CRM，有系統地承接每個高意向查詢。</div>
+            <div class="bundle-tags">
+              <span class="bundle-tag">GEO / AI SEO</span>
+              <span class="bundle-tag">AI Website / AI eCommerce Site</span>
+              <span class="bundle-tag">AI GTM OS</span>
+              <span class="bundle-tag">AI CRM</span>
+            </div>
+          </button>
+
+          <button type="button" class="bundle-btn" data-bundle="1" role="tab" aria-selected="false">
+            <div class="bundle-num">BUNDLE 02</div>
+            <div class="bundle-name">02 掌握品牌聲譽，策劃合適內容</div>
+            <div class="bundle-sub">從公開社媒洞察出發，交由 AI Content Studio 產出貼合品牌的草稿，再以 AI Content Calendar 安排經團隊審批的內容排期，並配合 GEO / AI SEO 整備內容結構。</div>
+            <div class="bundle-tags">
+              <span class="bundle-tag">AI Social Listening / Insight Discovery</span>
+              <span class="bundle-tag">AI Content Studio</span>
+              <span class="bundle-tag">AI Content Calendar</span>
+              <span class="bundle-tag">GEO / AI SEO</span>
+            </div>
+          </button>
+
+          <button type="button" class="bundle-btn" data-bundle="2" role="tab" aria-selected="false">
+            <div class="bundle-num">BUNDLE 03</div>
+            <div class="bundle-name">03 治理型營運升級</div>
+            <div class="bundle-sub">以統一平台層管治跨部門流程、自動化分流日常工單，每一項執行都由團隊最終核准。</div>
+            <div class="bundle-tags">
+              <span class="bundle-tag">FIMMICK AI Platform</span>
+              <span class="bundle-tag">AI Ops</span>
+              <span class="bundle-tag">AI CRM</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="constellation-panel">
+          <canvas id="constellation-canvas" aria-label="三個產品組合互動節點星圖"></canvas>
+          <div class="constellation-foot">
+            <span class="constellation-foot-text" id="constellation-caption">組合 01：由 AI 搜尋與網站入口承接訊號，經團隊審閱後導入 AI CRM 跟進。</span>
+            <span class="constellation-badge">Spring Physics 實時連線</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="seam-dark-to-light" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STAGE 4: 12 PRODUCTS — 8 RICH TACTILE BENTO MICRO-DEMOS
+       ========================================================= -->
+  <section id="products" class="section-light-alt sec-pad">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="kicker-dot"></span>十二項 AI 產品矩陣</div>
+        <h2 class="sec-title">八大實時互動微演示，配搭四項旗艦影片產品</h2>
+        <p class="sec-lead">將滑鼠移至任一卡片，即時體驗各項產品如何協助團隊準備工作、更快起步。</p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="篩選產品類別">
+        <button type="button" class="filter-btn active" data-filter="all">全部 8 項動態模組</button>
+        <button type="button" class="filter-btn" data-filter="growth">客源與增長</button>
+        <button type="button" class="filter-btn" data-filter="brand">品牌與輿情</button>
+        <button type="button" class="filter-btn" data-filter="ops">營運與平台</button>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card span-2" data-cat="growth">
+          <div class="mini-viewport">
+            <canvas class="mini-canvas" data-mini="web" aria-label="AI Website / AI eCommerce Site 模組化介面與實時轉換微演示"></canvas>
+          </div>
+          <div class="mini-body">
+            <div class="mini-cat">客源與轉換</div>
+            <h3 class="mini-title">AI Website / AI eCommerce Site</h3>
+            <p class="mini-desc">以結構化元件與清晰資訊架構構建品牌網站及電商體驗，兼顧訪客轉換動線與搜尋引擎可讀性。</p>
+          </div>
+        </article>
+
+        <article class="bento-card" data-cat="growth">
+          <div class="mini-viewport">
+            <canvas class="mini-canvas" data-mini="ads" aria-label="AI Ad Copilot 多渠道素材協作微演示"></canvas>
+          </div>
+          <div class="mini-body">
+            <div class="mini-cat">廣告協作</div>
+            <h3 class="mini-title">AI Ad Copilot</h3>
+            <p class="mini-desc">協助整理 Meta 與 Google Ads 的多渠道素材變體、表現分析與優化建議，讓投放團隊更快看清重點，掌握每一次調整決定。</p>
+          </div>
+        </article>
+
+        <article class="bento-card" data-cat="brand">
+          <div class="mini-viewport">
+            <canvas class="mini-canvas" data-mini="lis" aria-label="AI Social Listening / Insight Discovery 公開社媒雷達微演示"></canvas>
+          </div>
+          <div class="mini-body">
+            <div class="mini-cat">公開社媒洞察</div>
+            <h3 class="mini-title">AI Social Listening / Insight Discovery</h3>
+            <p class="mini-desc">從 Facebook、Instagram 及 Threads 的公開討論中歸納主題與聲譽變化，協助團隊及早掌握市場動向與內容機會。</p>
+          </div>
+        </article>
+
+        <article class="bento-card" data-cat="ops">
+          <div class="mini-viewport">
+            <canvas class="mini-canvas" data-mini="ops" aria-label="AI Ops 跨部門工單分流微演示"></canvas>
+          </div>
+          <div class="mini-body">
+            <div class="mini-cat">營運自動化</div>
+            <h3 class="mini-title">AI Ops</h3>
+            <p class="mini-desc">將日常查詢、內部交接與例行任務自動分類並推送至對應負責人，減少重複人手搬運。</p>
+          </div>
+        </article>
+
+        <article class="bento-card" data-cat="ops">
+          <div class="mini-viewport">
+            <canvas class="mini-canvas" data-mini="plt" aria-label="FIMMICK AI Platform 立體三層架構微演示"></canvas>
+          </div>
+          <div class="mini-body">
+            <div class="mini-cat">統一管治中樞</div>
+            <h3 class="mini-title">FIMMICK AI Platform</h3>
+            <p class="mini-desc">在單一平台上集中管理知識庫、角色權限與人手審批規則，讓各部門在同一套規則下順暢協作。</p>
+          </div>
+        </article>
+
+        <article class="bento-card span-2" data-cat="growth">
+          <div class="mini-viewport">
+            <canvas class="mini-canvas" data-mini="gtm" aria-label="AI GTM OS 3D 球體跨區航線微演示"></canvas>
+          </div>
+          <div class="mini-body">
+            <div class="mini-cat">跨區市場拓展</div>
+            <h3 class="mini-title">AI GTM OS</h3>
+            <p class="mini-desc">以香港為起點，協助團隊規劃本地與海外市場推廣節奏，同步籌備多語言溝通素材與銷售觸點。</p>
+          </div>
+        </article>
+
+        <article class="bento-card span-2" data-cat="ops">
+          <div class="mini-viewport">
+            <canvas class="mini-canvas" data-mini="sme" aria-label="AI SME Solution 輕量工作空間啟動微演示"></canvas>
+          </div>
+          <div class="mini-body">
+            <div class="mini-cat">中小企快軌</div>
+            <h3 class="mini-title">AI SME Solution</h3>
+            <p class="mini-desc">專為成長型團隊設計的精簡開箱套裝，快速啟動內容協作、查詢整理與基礎客戶跟進。</p>
+          </div>
+        </article>
+
+        <article class="bento-card span-2" data-cat="brand">
+          <div class="mini-viewport">
+            <canvas class="mini-canvas" data-mini="cre" aria-label="AI Creator Studio 創作者計劃審閱微演示"></canvas>
+          </div>
+          <div class="mini-body">
+            <div class="mini-cat">創作者與社群協作</div>
+            <h3 class="mini-title">AI Creator Studio</h3>
+            <p class="mini-sub">品牌端 KOC 計劃管理工作室</p>
+            <p class="mini-desc">協助品牌端管理 KOC 計劃：起草活動簡報、集中審閱創作者稿件與修改追蹤，並掌握發佈排期進度。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="flagship-strip" aria-label="四項現有實景影片產品">
+        <div class="flagship-tile">
+          <div>
+            <div class="flagship-tile-title">GEO / AI SEO</div>
+            <div class="flagship-tile-sub">檢視 AI 搜尋就緒程度，整備清晰可信的官方內容結構</div>
+          </div>
+          <span class="video-pill">保留現有影片</span>
+        </div>
+        <div class="flagship-tile">
+          <div>
+            <div class="flagship-tile-title">AI Content Studio</div>
+            <div class="flagship-tile-sub">貼合品牌語調的多格式內容草稿協作</div>
+          </div>
+          <span class="video-pill">保留現有影片</span>
+        </div>
+        <div class="flagship-tile">
+          <div>
+            <div class="flagship-tile-title">AI Content Calendar</div>
+            <div class="flagship-tile-sub">跨平台內容排程與發佈審批治理</div>
+          </div>
+          <span class="video-pill">保留現有影片</span>
+        </div>
+        <div class="flagship-tile">
+          <div>
+            <div class="flagship-tile-title">AI CRM</div>
+            <div class="flagship-tile-sub">客戶互動脈絡整理與跟進提醒</div>
+          </div>
+          <span class="video-pill">保留現有影片</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 5: TACTILE HUMAN-IN-THE-LOOP APPROVAL CONSOLE (WOW #2)
+       ========================================================= -->
+  <section id="approval" class="console-stage sec-pad">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="kicker-dot"></span>由草稿到執行 · 互動體驗控制台</div>
+        <h2 class="sec-title">AI 負責準備，決定權在您的團隊</h2>
+        <p class="sec-lead">親手拖動或點擊中央的審批開關，體驗 FIMMICK 如何確保所有對外內容與動作均在人類團隊核准後方可放行；亦可點擊「提出修訂要求」觀察系統即時回傳並生成新版本草稿。</p>
+        <p class="approval-disclaimer">每一項建議的下一步，都由您的團隊決定。</p>
+      </div>
+
+      <div class="console-shell" id="console-shell">
+        <svg class="console-arc-svg" id="revision-arc-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="revArcGrad" x1="100%" y1="0%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#C4007A" />
+              <stop offset="100%" stop-color="#C4007A" />
+            </linearGradient>
+          </defs>
+          <path id="revision-arc-path" d="" fill="none" stroke="#C4007A" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round" opacity="0" />
+          <circle id="revision-arc-dot" r="4.5" fill="#FFFFFF" stroke="#C4007A" stroke-width="1.5" opacity="0" />
+        </svg>
+
+        <div class="console-grid">
+          <div class="step-module is-active" id="console-step-1">
+            <div>
+              <div class="step-head">
+                <span class="step-code">STEP 01</span>
+                <span class="step-state-pill magenta" id="step1-pill">內部草稿已備妥</span>
+              </div>
+              <h3 class="step-title">AI 準備結構化草稿</h3>
+              <p class="step-desc">依據品牌指引與已核實資料起草內容、回覆或工作建議，清楚標註來源與待確認項目，交由團隊審閱把關。</p>
+            </div>
+            <div class="draft-paper" id="draft-paper">
+              <div class="scan-beam" id="draft-scan-beam"></div>
+              <div class="draft-doc-head">
+                <span>品牌溝通草稿 · 待團隊審閱</span>
+                <span class="draft-ver-badge" id="draft-ver-badge">v1</span>
+              </div>
+              <div class="draft-lines">
+                <div class="draft-line accent" style="width:72%;"></div>
+                <div class="draft-line" style="width:94%;"></div>
+                <div class="draft-line" style="width:86%;"></div>
+                <div class="draft-line" style="width:62%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-module is-active" id="console-step-2">
+            <div>
+              <div class="step-head">
+                <span class="step-code">STEP 02</span>
+                <span class="step-state-pill magenta" id="step2-pill">等待團隊把關</span>
+              </div>
+              <h3 class="step-title">團隊審閱與人手把關</h3>
+              <p class="step-desc">負責人可隨時檢視草稿、提出修訂意見讓系統重寫，或在完全滿意時滑動授權開關放行。</p>
+            </div>
+            <div class="gate-switch-wrap">
+              <div class="slide-track" id="approve-track" role="slider" tabindex="0" aria-label="滑動或點擊核准放行" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="slide-fill" id="approve-fill"></div>
+                <span class="slide-label" id="approve-label">滑動或點擊以核准放行 →</span>
+                <div class="slide-knob" id="approve-knob" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 6l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <div class="gate-actions">
+                <button type="button" class="gate-btn-revise" id="btn-revise">↺ 提出修訂要求（重寫草稿）</button>
+                <button type="button" class="gate-btn-reset" id="btn-reset-console">重設</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-module" id="console-step-3">
+            <div>
+              <div class="step-head">
+                <span class="step-code">STEP 03</span>
+                <span class="step-state-pill" id="step3-pill">已鎖定 · 等待核准</span>
+              </div>
+              <h3 class="step-title">團隊決定下一步</h3>
+              <p class="step-desc">團隊核准後即可安排執行與排程，審批時間與版本歷程完整記錄，方便隨時追溯。</p>
+            </div>
+            <div class="seal-box" id="seal-box">
+              <div class="seal-ring">
+                <div class="seal-ripple"></div>
+                <svg id="seal-icon-lock" width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg id="seal-icon-check" width="28" height="28" viewBox="0 0 24 24" fill="none" style="display:none;"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="seal-status" id="seal-status">執行閘門已鎖定</div>
+              <div class="seal-sub" id="seal-sub">待團隊核准後，由團隊決定發佈節奏</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="seam-dark-to-light" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STAGE 6: SIX BUSINESS SOLUTIONS — CURSOR SPOTLIGHT GRID
+       ========================================================= -->
+  <section id="solutions" class="section-light sec-pad">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="kicker-dot"></span>六個業務方案</div>
+        <h2 class="sec-title">貼合不同部門決策者的日常工作情境</h2>
+        <p class="sec-lead">每個方案均以清晰輸入、AI 結構化整理及團隊最終審批為骨幹，讓跨部門協作一目了然。</p>
+      </div>
+
+      <div class="solutions-grid">
+        <article class="sol-card">
+          <div class="sol-top">
+            <div class="sol-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 20V7l6-3v16M10 10l10-3v13M2 20h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="sol-live-dot"></span>
+          </div>
+          <h3 class="sol-title">地產與物業</h3>
+          <p class="sol-desc">整合樓盤賣點、公開市場討論與潛在買家查詢，協助銷售及市務團隊快速籌備多語系溝通資料。</p>
+          <div class="sol-flow">物業資料 → <strong>AI 結構整理</strong> → 團隊審閱發佈</div>
+        </article>
+
+        <article class="sol-card">
+          <div class="sol-top">
+            <div class="sol-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <span class="sol-live-dot"></span>
+          </div>
+          <h3 class="sol-title">管理層決策</h3>
+          <p class="sol-desc">定期匯總跨部門進度與公開市場動向，化繁為簡呈獻清晰決策重點，縮短資訊整理時間。</p>
+          <div class="sol-flow">分散報表 → <strong>AI 摘要提煉</strong> → 管理層拍板</div>
+        </article>
+
+        <article class="sol-card">
+          <div class="sol-top">
+            <div class="sol-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 19l4-1 10-10-3-3L5 15l-1 4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <span class="sol-live-dot"></span>
+          </div>
+          <h3 class="sol-title">內容創作團隊</h3>
+          <p class="sol-desc">依循品牌語調規範生成初稿與多平台適配版本，讓創意人員專注於策略定調與最終質感打磨。</p>
+          <div class="sol-flow">品牌規範 → <strong>AI 多版本初稿</strong> → 編輯審定</div>
+        </article>
+
+        <article class="sol-card">
+          <div class="sol-top">
+            <div class="sol-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v10H9l-5 4V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            <span class="sol-live-dot"></span>
+          </div>
+          <h3 class="sol-title">客戶互動與銷售</h3>
+          <p class="sol-desc">自動歸納客戶對話脈絡並草擬下一步跟進建議，確保銷售團隊回應及時且資訊一致。</p>
+          <div class="sol-flow">客戶查詢 → <strong>AI 回覆建議</strong> → 顧問確認跟進</div>
+        </article>
+
+        <article class="sol-card">
+          <div class="sol-top">
+            <div class="sol-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <span class="sol-live-dot"></span>
+          </div>
+          <h3 class="sol-title">市場洞察</h3>
+          <p class="sol-desc">持續追蹤公開社媒討論趨勢與行業話題，協助團隊及早發現品牌機會與潛在聲譽風險。</p>
+          <div class="sol-flow">公開訊號 → <strong>AI 主題分類</strong> → 團隊策略應用</div>
+        </article>
+
+        <article class="sol-card">
+          <div class="sol-top">
+            <div class="sol-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 21h8M12 18v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <span class="sol-live-dot"></span>
+          </div>
+          <h3 class="sol-title">網站與電商營運</h3>
+          <p class="sol-desc">檢視網站內容結構、頁面體驗與搜尋可讀性，配合團隊排程持續優化訪客旅程。</p>
+          <div class="sol-flow">頁面結構 → <strong>AI 優化建議</strong> → 團隊審批上線</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 6b (NEW in v5): 行業應用情境
+       ========================================================= -->
+  <section id="scenarios" class="scenarios-stage sec-pad">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="kicker-dot"></span>行業應用</div>
+        <h2 class="sec-title">不同行業，都能更快起步</h2>
+        <p class="sec-lead">看看 FIMMICK 如何在酒店款待、時尚零售與快消食品等行業，為團隊準備草稿與建議，讓您更快起步，並由團隊掌握每一步方向。</p>
+      </div>
+
+      <div class="scenario-tabs" role="tablist" aria-label="篩選行業情境">
+        <button type="button" class="scenario-tab active" id="sctab-all" data-scenario="all" role="tab" aria-selected="true">全部情境</button>
+        <button type="button" class="scenario-tab" id="sctab-hotel" data-scenario="hotel" role="tab" aria-selected="false">01 酒店及款待業務</button>
+        <button type="button" class="scenario-tab" id="sctab-fashion" data-scenario="fashion" role="tab" aria-selected="false">02 多地區時尚零售品牌</button>
+        <button type="button" class="scenario-tab" id="sctab-fmcg" data-scenario="fmcg" role="tab" aria-selected="false">03 快消食品品牌</button>
+      </div>
+
+      <div class="scenario-grid" id="scenario-grid">
+        <article class="scenario-card" data-scenario="hotel" role="tabpanel">
+          <div class="sc-head">
+            <div class="sc-meta"><span class="sc-num">情境 01</span></div>
+            <h3 class="sc-title">01｜酒店及款待業務</h3>
+            <div class="sc-products" aria-label="對應官方產品"><span class="sc-product">GEO / AI SEO</span><span class="sc-product">AI Website / AI eCommerce Site</span></div>
+          </div>
+          <div class="sc-block"><div class="sc-label">核心痛點</div><p class="sc-text">旅客轉以 AI 搜尋比較住宿與餐飲，但官網結構化事實分散，市場與 IT 團隊缺乏共同優先順序。</p></div>
+          <div class="sc-block"><div class="sc-label">FIMMICK 方案與審批流程</div><ol class="sc-steps"><li>檢視公開官網搜尋就緒程度與結構化事實缺口</li><li>AI 整理修訂建議與 IT × 市場部協作路線圖</li><li>經客戶團隊審閱核准後方落實更新</li></ol></div>
+          <div class="sc-block sc-boundary"><div class="sc-label">您會得到</div><p class="sc-text">搜尋就緒程度檢視、結構化事實修訂建議，以及 IT 與市場團隊共用的分階段路線圖；更新優先次序由您的團隊決定。</p></div>
+          <div class="sc-flow"><svg viewBox="0 0 300 222" role="img" aria-label="工作流程：公開官網檢視，AI 結構建議，團隊審批閘門，分階段路線圖"><line class="flow-line" x1="22" y1="31" x2="22" y2="65" stroke="#CFCFCC" stroke-width="1"/><circle cx="22" cy="22" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.25"/><text x="44" y="27" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-size="13.5" font-weight="500" fill="#111111">公開官網檢視</text><text x="294" y="26" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#767672">01</text><line class="flow-line" x1="22" y1="83" x2="22" y2="117" stroke="#CFCFCC" stroke-width="1"/><circle cx="22" cy="74" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.25"/><text x="44" y="79" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-size="13.5" font-weight="500" fill="#111111">AI 結構建議</text><text x="294" y="78" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#767672">02</text><line class="flow-line" x1="22" y1="135" x2="22" y2="169" stroke="#CFCFCC" stroke-width="1"/><rect x="13" y="117" width="18" height="18" fill="#FFFFFF" stroke="#C4007A" stroke-width="1.5"/><circle cx="22" cy="126" r="3.5" fill="#C4007A"/><text x="44" y="131" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-size="13.5" font-weight="600" fill="#111111">團隊審批閘門</text><text x="294" y="130" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#767672">03</text><circle cx="22" cy="178" r="8" fill="#EAF5DC" stroke="#7FB53A" stroke-width="1.5"/><circle cx="22" cy="178" r="3" fill="#7FB53A"/><text x="44" y="183" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-size="13.5" font-weight="500" fill="#2F6B12">分階段路線圖</text><text x="294" y="182" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#767672">04</text></svg><div class="sc-flow-caption">工作流程</div></div>
+          <a class="sc-cta" href="#finale">討論類似落地配置 → 預約 20 分鐘諮詢</a>
+        </article>
+
+        <article class="scenario-card" data-scenario="fashion" role="tabpanel">
+          <div class="sc-head">
+            <div class="sc-meta"><span class="sc-num">情境 02</span></div>
+            <h3 class="sc-title">02｜多地區時尚零售品牌</h3>
+            <div class="sc-products" aria-label="對應官方產品"><span class="sc-product">FIMMICK AI Platform</span><span class="sc-product">GEO / AI SEO</span><span class="sc-product">AI GTM OS</span><span class="sc-product optional">可按需配 AI Ops</span></div>
+          </div>
+          <div class="sc-block"><div class="sc-label">核心痛點</div><p class="sc-text">跨地區市場推展節奏緊湊，團隊希望導入 AI 提升內容與數碼營運效率，同時必須守住品牌語氣與企業審批管治。</p></div>
+          <div class="sc-block"><div class="sc-label">FIMMICK 方案與審批流程</div><ol class="sc-steps"><li>以 FIMMICK AI Platform 建立權限分級與審計底座，配合專責顧問與 AI 工作流準備日常草稿及搜尋就緒建議</li><li>所有對外發佈與跨境調整均須客戶指定負責人核准</li></ol></div>
+          <div class="sc-block sc-boundary"><div class="sc-label">您會得到</div><p class="sc-text">專責團隊與 AI 工作流準備的日常草稿和搜尋就緒建議，配合權限分級與完整審批紀錄；對外發佈與跨境調整，由您指定的負責人拍板。</p></div>
+          <div class="sc-flow"><svg viewBox="0 0 300 222" role="img" aria-label="工作流程：跨區營銷需求，AI 與專責準備，企業審批管治，團隊核准交付"><line class="flow-line" x1="22" y1="31" x2="22" y2="65" stroke="#CFCFCC" stroke-width="1"/><circle cx="22" cy="22" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.25"/><text x="44" y="27" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-size="13.5" font-weight="500" fill="#111111">跨區營銷需求</text><text x="294" y="26" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#767672">01</text><line class="flow-line" x1="22" y1="83" x2="22" y2="117" stroke="#CFCFCC" stroke-width="1"/><circle cx="22" cy="74" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.25"/><text x="44" y="79" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-size="13.5" font-weight="500" fill="#111111">AI 與專責準備</text><text x="294" y="78" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#767672">02</text><line class="flow-line" x1="22" y1="135" x2="22" y2="169" stroke="#CFCFCC" stroke-width="1"/><rect x="13" y="117" width="18" height="18" fill="#FFFFFF" stroke="#C4007A" stroke-width="1.5"/><circle cx="22" cy="126" r="3.5" fill="#C4007A"/><text x="44" y="131" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-size="13.5" font-weight="600" fill="#111111">企業審批管治</text><text x="294" y="130" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#767672">03</text><circle cx="22" cy="178" r="8" fill="#EAF5DC" stroke="#7FB53A" stroke-width="1.5"/><circle cx="22" cy="178" r="3" fill="#7FB53A"/><text x="44" y="183" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-size="13.5" font-weight="500" fill="#2F6B12">團隊核准交付</text><text x="294" y="182" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#767672">04</text></svg><div class="sc-flow-caption">工作流程</div></div>
+          <a class="sc-cta" href="#finale">討論類似落地配置 → 預約 20 分鐘諮詢</a>
+        </article>
+
+        <article class="scenario-card" data-scenario="fmcg" role="tabpanel">
+          <div class="sc-head">
+            <div class="sc-meta"><span class="sc-num">情境 03</span></div>
+            <h3 class="sc-title">03｜快消食品品牌</h3>
+            <div class="sc-products" aria-label="對應官方產品"><span class="sc-product">AI Social Listening / Insight Discovery</span><span class="sc-product optional">可選配 GEO / AI SEO</span></div>
+          </div>
+          <div class="sc-block"><div class="sc-label">核心痛點</div><p class="sc-text">社媒討論與新品反饋分散於多個公開平台，人手整理報表耗時，難以快速辨識風險訊號與內容選題。</p></div>
+          <div class="sc-block"><div class="sc-label">FIMMICK 方案與審批流程</div><ol class="sc-steps"><li>持續整理公開社媒討論並歸類為「潛在風險預警／值得關注動向／內容選題建議」</li><li>AI 生成重點摘要與後續草稿</li><li>由品牌團隊審閱決定回應或發佈方向</li></ol></div>
+          <div class="sc-block sc-boundary"><div class="sc-label">您會得到</div><p class="sc-text">Facebook、Instagram 及 Threads 公開討論的主題歸類、重點摘要、內容選題與定期洞察報告，讓品牌團隊更快掌握回應與發佈方向。</p></div>
+          <div class="sc-flow"><svg viewBox="0 0 300 222" role="img" aria-label="工作流程：公開社媒訊號，AI 洞察歸類，品牌團隊審閱，定期洞察報告"><line class="flow-line" x1="22" y1="31" x2="22" y2="65" stroke="#CFCFCC" stroke-width="1"/><circle cx="22" cy="22" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.25"/><text x="44" y="27" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-size="13.5" font-weight="500" fill="#111111">公開社媒訊號</text><text x="294" y="26" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#767672">01</text><line class="flow-line" x1="22" y1="83" x2="22" y2="117" stroke="#CFCFCC" stroke-width="1"/><circle cx="22" cy="74" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.25"/><text x="44" y="79" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-size="13.5" font-weight="500" fill="#111111">AI 洞察歸類</text><text x="294" y="78" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#767672">02</text><line class="flow-line" x1="22" y1="135" x2="22" y2="169" stroke="#CFCFCC" stroke-width="1"/><rect x="13" y="117" width="18" height="18" fill="#FFFFFF" stroke="#C4007A" stroke-width="1.5"/><circle cx="22" cy="126" r="3.5" fill="#C4007A"/><text x="44" y="131" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-size="13.5" font-weight="600" fill="#111111">品牌團隊審閱</text><text x="294" y="130" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#767672">03</text><circle cx="22" cy="178" r="8" fill="#EAF5DC" stroke="#7FB53A" stroke-width="1.5"/><circle cx="22" cy="178" r="3" fill="#7FB53A"/><text x="44" y="183" font-family="'Noto Sans TC','Noto Sans CJK TC',sans-serif" font-size="13.5" font-weight="500" fill="#2F6B12">定期洞察報告</text><text x="294" y="182" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" fill="#767672">04</text></svg><div class="sc-flow-caption">工作流程</div></div>
+          <a class="sc-cta" href="#finale">討論類似落地配置 → 預約 20 分鐘諮詢</a>
+        </article>
+      </div>
+      <p class="scenario-note">想了解哪種配置最適合您的團隊？預約 20 分鐘諮詢，一起規劃起步路徑。</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 7: FAQ
+       ========================================================= -->
+  <section id="faq" class="section-light-alt sec-pad">
+    <div class="wrap">
+      <div class="faq-layout">
+        <div>
+          <div class="sec-kicker"><span class="kicker-dot"></span>常見問題</div>
+          <h2 class="sec-title">團隊掌握方向，安心展開協作</h2>
+          <div class="faq-gov-card">
+            <strong style="font-size:15px;color:#111114;">FIMMICK 三項合作承諾</strong>
+            <div class="faq-gov-list">
+              <div class="faq-gov-item"><span class="faq-gov-badge">01</span><span><strong>AI 先準備草稿：</strong>AI 先整理建議與草稿，團隊審閱及核准後，再決定如何推進。</span></div>
+              <div class="faq-gov-item"><span class="faq-gov-badge">02</span><span><strong>洞察來自公開討論：</strong>從公開平台整理討論主題與聲譽動向，協助團隊更快掌握市場訊號。</span></div>
+              <div class="faq-gov-item"><span class="faq-gov-badge">03</span><span><strong>務實提升基礎：</strong>協助企業整備清晰、可信的官方內容與工作流程，讓團隊掌握優化方向。</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>AI 會否未經同意自動向客戶發送訊息或發佈內容？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">不會。FIMMICK 的核心設計是「AI 負責準備，決定權在您的團隊」。所有內容草稿、回覆建議與操作項目均會先停留於審批閘門，由指定團隊成員核准後方會執行。</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>GEO / AI 搜尋優化能否保證品牌必定被 AI 平台引用或排第一？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">AI 平台的引用與排名由第三方系統決定，並會持續演變，因此我們不作保證。FIMMICK 的重點，是協助企業建立清晰、可信且結構完整的官方內容與持續監察機制，務實提升品牌被正確理解的基礎。</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Social Listening 涵蓋哪些平台與資料範圍？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">AI Social Listening / Insight Discovery 會整理 Facebook、Instagram 及 Threads 上的公開討論，歸納討論主題、聲譽動向與內容機會，協助團隊更快掌握值得關注的市場訊號。</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>中小企與大型企業應如何決定從哪一條路徑起步？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">若團隊希望快速驗證單一或少數核心工作流，可先從「中小企快軌（AI SME Solution）」起步；若涉及跨部門權限、既有系統對接或分階段合規審批，則建議採用「企業專軌」。兩者日後均可按需要疊加 AI GTM OS。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE A LIGHT FINALE CTA — FINE ARCHITECTURAL CONCENTRIC RINGS -->
+  <section id="finale" class="finale-stage">
+    <canvas id="finale-3d-canvas" aria-hidden="true"></canvas>
+    <div class="finale-scrim" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="finale-content">
+        <img class="finale-logo" src="/v53/fimmick-wordmark.png" alt="FIMMICK" />
+        <h2 class="finale-title">準備好為團隊建立可控、可擴展的 AI 工作系統？</h2>
+        <p class="finale-sub">預約 20 分鐘諮詢，按您的業務階段與管治要求，規劃最合適的 FIMMICK 起步路徑與產品組合。</p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a href="#finale" class="btn-primary-dark">預約 20 分鐘諮詢</a>
+          <a href="#hero" class="btn-ghost-dark">回到頁面頂部</a>
+        </div>
+      </div>
+      <footer class="finale-footer">
+        <span>© 2026 Fimmick Limited. All rights reserved.</span>
+        
+      </footer>
+    </div>
+  </section>
+
+</main>

@@ -14,5 +14,5 @@ export default defineConfig([
       "no-restricted-imports": ["error", { paths: [{ name: "next/link", message: "Import Link from \"@/components/AppLink\" (prefetch is off by default there)." }] }],
     },
   },
-  globalIgnores([".next/**", "out/**", "next-env.d.ts", "video/frames/**", "playwright-report/**", "test-results/**", "public/hero-c2.js"]),
+  globalIgnores([".next/**", "out/**", "next-env.d.ts", "video/frames/**", "playwright-report/**", "test-results/**", "public/hero-c2.js", "public/v53/**"]),
 ]);
