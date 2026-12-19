@@ -627,36 +627,24 @@ test("home sections never fade: every reveal section is fully opaque at rest, en
   }
 });
 
-test("product heroes show the loop or an approved screen", async ({ page }) => {
+test("product heroes show the v5.3 scene or graphic", async ({ page }) => {
   const hero = () => page.locator(".v52-product > section").first();
-  for (const path of ["/en/products/geo", "/zh-hant/products/crm-ops", "/zh-hans/products/content-calendar"]) {
+  for (const path of ["/en/products/geo", "/zh-hant/products/crm-ops", "/en/products/ad-copilot"]) {
     await page.goto(path);
-    await expect(hero().locator("[data-loop]"), path).toHaveCount(1);
-    await expect(hero().locator("[data-loop] img.vl-loop__poster"), path).toHaveAttribute("fetchpriority", "high");
+    await expect(hero().locator(".v53-hero-scene .hfs-mv"), path).toHaveCount(1);
     await expect(hero().locator("img.infographic"), path).toHaveCount(0);
+    await expect(page.locator("#p-flow")).toContainText("01 · PREPARE");
+    await expect(page.locator("#p-sim")).toBeVisible();
   }
 
-  await page.goto("/en/products/ad-copilot");
-  await expect(hero().locator(".vl-feature")).toHaveCount(1);
-  await expect(hero().locator(".vl-feature img")).toHaveAttribute("src", "/media/product-screens/ads-analysis.png");
-  await expect(hero().locator(".vl-feature img")).toHaveAttribute("fetchpriority", "high");
-  await expect(hero().locator(".vl-feature")).toBeVisible();
-  await expect(hero().locator("img.infographic")).toHaveCount(0);
-  const stillSrcs = await page.locator("main img.still").evaluateAll((imgs) => imgs.map((img) => img.getAttribute("src")));
-  expect(stillSrcs[0]).toBe("/media/product-screens/ads-overview.png");
-
-  await page.setViewportSize({ width: 320, height: 844 });
-  await page.evaluate(() => document.fonts.ready);
-  await expect.poll(() => hero().locator(".vl-feature").evaluate((card) => {
-    const container = card.closest(".container")!;
-    const rightEdge = container.getBoundingClientRect().right - parseFloat(getComputedStyle(container).paddingRight);
-    return card.getBoundingClientRect().right - rightEdge;
-  })).toBeLessThanOrEqual(1);
+  await page.goto("/zh-hans/products/content-calendar");
+  await expect(hero().locator(".v53-hero-graphic")).toHaveCount(1);
+  await expect(page.locator("#p-screens .v53-cal-screens .gfx")).toHaveCount(1);
 
   await page.goto("/en/products/ai-ops");
-  await expect(hero().locator("img.infographic")).toHaveCount(1);
+  await expect(hero().locator(".v53-hero-graphic")).toHaveCount(1);
+  await expect(hero().locator("img.infographic")).toHaveCount(0);
   await expect(hero().locator("[data-loop]")).toHaveCount(0);
-  await expect(hero().locator(".vl-feature")).toHaveCount(0);
 });
 
 test("solution pages draw their steps and show approved screens only for listed products", async ({ page }) => {

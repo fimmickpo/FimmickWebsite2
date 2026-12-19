@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { V52MediaBody } from "@/components/v52/V52MediaBody";
 import { V52ProductBody } from "@/components/v52/V52ProductBody";
+import { ProductsHubBody } from "@/components/v53/ProductsHubBody";
 import { productDetail } from "@/lib/v52/pages/products";
 import { v52ContentLocale } from "@/components/v52/V52PageBody";
 import { LocaleChrome, LocaleFooter } from "@/components/v52/LocaleChrome";
@@ -18,6 +19,7 @@ const plainQuotes = (html: string) => html.split(/(<[^>]+>)/).map((part) => (par
 
 /** The published HTML of a v5.2 page body (what the site renders, from typed content). */
 export function publishedMain(locale: Locale, id: string): string {
+  if (id === "products") return plainQuotes(renderToStaticMarkup(createElement(ProductsHubBody, { locale })));
   const Body = productDetail(id, v52ContentLocale(id, locale)) ? V52ProductBody : V52MediaBody;
   return plainQuotes(renderToStaticMarkup(createElement(Body, { id, locale })));
 }

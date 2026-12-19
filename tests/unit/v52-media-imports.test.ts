@@ -30,5 +30,7 @@ describe("v5.2 media imports", () => {
     expect(paths).not.toContain("components/v52/V52ProductBody");
     expect(paths).not.toContain("components/v52/demos/ProductFilm");
     expect(paths).not.toContain("components/v52/demos/ProductVideo");
+    expect(paths).not.toContain("components/v53/ProductsHubBody");
+    expect(paths).not.toContain("components/v53/ProductsHub");
   });
 });

@@ -63,9 +63,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * otherwise skip rendering until near the viewport (v52-pages.css, v52-chrome.css) render at once. A soft
  * Back/Forward (an App Router popstate: the navigation type stays the first load's) sets it too, from then on
  * for this document. This listener is added before the router's, so it runs first and the restored page is
- * laid out at full height before its scroll position is restored.
+ * laid out at full height before its scroll position is restored. The same listener turns smooth scrolling
+ * off and forces a reflow before that restoration: with scroll-behavior smooth, Firefox animates the
+ * restored offset and clamps it to the scroll range of the page being left, so Back onto a deeper page
+ * lands short. The previous scroll behavior returns on the following frames.
  */
-const bootScript = `document.documentElement.classList.add('js');try{var n=performance.getEntriesByType('navigation')[0];if(n&&(n.type==='reload'||n.type==='back_forward'))document.documentElement.setAttribute('data-cv-off','')}catch(e){}addEventListener('popstate',function(){document.documentElement.setAttribute('data-cv-off','')});`;
+const bootScript = `document.documentElement.classList.add('js');try{var n=performance.getEntriesByType('navigation')[0];if(n&&(n.type==='reload'||n.type==='back_forward'))document.documentElement.setAttribute('data-cv-off','')}catch(e){}addEventListener('popstate',function(){var h=document.documentElement;h.setAttribute('data-cv-off','');var b=h.style.scrollBehavior;h.style.scrollBehavior='auto';h.getClientRects();var r=function(){h.style.scrollBehavior=b};requestAnimationFrame(function(){requestAnimationFrame(r)})});`;
 
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;

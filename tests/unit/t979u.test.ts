@@ -92,8 +92,10 @@ describe("t979u product names, order and groups", () => {
       // 2 Dec 2026 (approved content fixes, products redesign): the cards sit under the menu's own groups.
       const names = [...main.matchAll(/<article class="pcard"[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
       expect(names).toEqual(MENU_ORDER);
-      const groups = [...main.matchAll(/<div class="prod-group"[^>]*><h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
-      expect(groups).toEqual(GROUPS[locale]);
+      const all = locale === "en" ? "All 12 products" : locale === "zh-hant" ? "全部 12 項產品" : "全部 12 项产品";
+      expect(main).toContain(all);
+      expect(main).toContain('class="v53-filter"');
+      expect(main).not.toContain('class="prod-group"');
       for (const slug of ["geo", "content-studio", "ai-ops", "ai-gtm-os", "ai-sme-solution", "ai-creator-studio"]) {
         expect(main).toContain(`/${locale}/products/${slug}`);
       }
@@ -240,8 +242,8 @@ describe("t979u Content File metadata (9 Nov 2026)", () => {
 
   it("uses the approved GEO descriptions", () => {
     // Phase 2A made the public scan free and stateless. The product description matches that scan and does not promise citations.
-    expect(v52Doc("en", "products/geo").description).toBe("A free point-in-time scan of a public homepage and public files. It shows a score, a grade and the fixes to consider first. It does not create an account or measure citations.");
-    expect(v52Doc("zh-hant", "products/geo").description).toBe("掃描公開網站的首頁及公開檔案，查看分數、評級及應先考慮的修正。掃描不會改動網站，也不會建立帳戶。");
+    expect(v52Doc("en", "products/geo").description).toBe("A free point-in-time scan of a public homepage and public files. It shows the readiness checks and the fixes to consider first. It does not create an account or measure citations.");
+    expect(v52Doc("zh-hant", "products/geo").description).toBe("掃描公開網站的首頁及公開檔案，查看就緒檢查及應先考慮的修正。掃描不會改動網站，也不會建立帳戶。");
     expect(v52Doc("en", "products/geo").description).not.toMatch(/top 3|首三項/);
   });
 

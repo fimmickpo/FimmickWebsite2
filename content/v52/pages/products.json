@@ -43,7 +43,7 @@
               {
                 "el": "p",
                 "c": [
-                  "A free point-in-time scan of a public homepage and public files. It shows a score, a grade and the fixes to consider first. It does not create an account or measure citations."
+                  "A free point-in-time scan of a public homepage and public files. It shows the readiness checks and the fixes to consider first. It does not create an account or measure citations."
                 ]
               },
               {
@@ -83,13 +83,13 @@
               {
                 "el": "p",
                 "c": [
-                  "Buyers increasingly ask ChatGPT, Perplexity and Google AI to shortlist and compare vendors. The free GEO scan reads the public homepage and public files such as robots.txt, llms.txt and sitemap.xml, then shows up to 20 checks, a 0–100 score and an A+ to F grade."
+                  "Buyers increasingly ask ChatGPT, Perplexity and Google AI to shortlist and compare vendors. The free GEO scan reads the public homepage and public files such as robots.txt, llms.txt and sitemap.xml, then shows up to 20 readiness checks and the fixes to consider first."
                 ]
               },
               {
                 "el": "p",
                 "c": [
-                  "The result is shown for this visit only. The scan does not create an account, save a history or change the website. Your team reviews the fixes and applies any change through its own process. A 20-minute consultation is optional, and a meeting exists only after we confirm a time by email."
+                  "The result is shown for this visit only. The scan does not create an account, save a history or change the website. Your team reviews the fixes and applies any change through its own process. A 20-minute consultation is optional. A meeting exists only after we confirm a time by email."
                 ]
               }
             ]
@@ -114,7 +114,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Teams that want to know how ready a public site is for AI search, and which fixes to consider first: lean teams, agencies working for clients, and organisations that review website findings as part of their own process."
+                  "Teams that want to know how ready a public site is for AI search, and which fixes to consider first: lean teams, agencies working for clients, and organisations that review website findings in their own process."
                 ]
               }
             ]
@@ -212,7 +212,7 @@
                       "Up to 20 checks run."
                         ]
                       },
-                      " They produce a 0–100 score and an A+ to F grade when the required checks can be assessed. A check is marked not assessed when its file or optional provider is unavailable. The sample screens use illustrative figures, not a live result."
+                      " They show which checks passed and which need attention when the required checks can be assessed. A check is marked not assessed when its file or optional provider is unavailable. The sample screens use illustrative figures, not a live result."
                     ]
                   },
                   {
@@ -225,7 +225,7 @@
                       "Read the result on this page."
                         ]
                       },
-                      " You see the score, grade and prioritised fixes for this visit. Nothing is saved to an account, and there is no share link."
+                      " You see the checks and prioritised fixes for this visit. Nothing is saved to an account, and there is no share link."
                     ]
                   },
                   {
@@ -235,7 +235,7 @@
                       {
                         "el": "strong",
                         "c": [
-                          "Your team decides on fixes."
+                          "The team decides on fixes."
                         ]
                       },
                       " The scan does not draft or publish changes. Your web team reviews each suggestion and applies it through your own site process."
@@ -282,7 +282,7 @@
                   {
                     "el": "li",
                     "c": [
-                    "A free scan of the public homepage and public files, with a score, grade and prioritised fixes"
+                    "A free scan of the public homepage and public files, with the checks and prioritised fixes"
                     ]
                   },
                   {
@@ -410,7 +410,7 @@
                   {
                     "el": "li",
                     "c": [
-                    "It does not measure mentions, citations, rankings or business results. For public conversation, see AI Social Listening / Insight Discovery. For a new site, see AI Website / AI eCommerce Site."
+                    "It does not measure mentions, citations, rankings or business results. For public conversation, see AI Social Listening / Insight Discovery. For a new site, see AI Website or AI eCommerce."
                     ]
                   }
                 ]
@@ -437,7 +437,7 @@
                     "cls": "still",
                     "attrs": {
                       "src": "/media/product-screens/geo-scan.png",
-                      "alt": "GEO scan page before a scan starts, showing an example score rather than a scan result.",
+                      "alt": "GEO scan page before a scan starts, showing an example readiness view rather than a scan result.",
                       "width": "1920",
                       "height": "1072",
                       "loading": "lazy"
@@ -446,7 +446,7 @@
                   {
                     "el": "figcaption",
                     "c": [
-                      "GEO scan page with an unpressed scan button. The score on screen is an illustration, not a result."
+                      "GEO scan page with an unpressed scan button. The figures on screen are an illustration, not a result."
                     ]
                   }
                 ]
@@ -701,7 +701,7 @@
               {
                 "el": "p",
                 "c": [
-                  "免費掃描公開網站的首頁及公開檔案，查看分數、評級及應先考慮的修正。掃描不會改動網站，也不會建立帳戶。"
+                  "免費掃描公開網站的首頁及公開檔案，查看就緒檢查及應先考慮的修正。掃描不會改動網站，也不會建立帳戶。"
                 ]
               },
               {
@@ -747,7 +747,7 @@
               {
                 "el": "p",
                 "c": [
-                  "免費掃描會讀取公開首頁及公開檔案，列出今次到訪的分數、評級及優先修正。"
+                  "免費掃描會讀取公開首頁及公開檔案，列出今次到訪的就緒檢查及優先修正。"
                 ]
               },
               {
@@ -766,7 +766,7 @@
                       "標準化就緒度體檢"
                     ]
                   },
-                      "（0–100 分、A+ 至 F 等級，最多 20 項檢查），並按優先次序列出今次到訪的修正。掃描只讀取公開首頁及公開檔案，不會登入、不會改動網站，也不會建立帳戶。"
+                      "（最多 20 項檢查），並按優先次序列出今次到訪的修正。掃描只讀取公開首頁及公開檔案，不會登入、不會改動網站，也不會建立帳戶。"
                 ]
               },
               {
@@ -879,7 +879,7 @@
                                   "data-label": "只提供工具的供應商"
                                 },
                                 "c": [
-                                  "單次掃描分數"
+                                  "單次掃描結果"
                                 ]
                               },
                               {
@@ -897,7 +897,7 @@
                                   "data-label": "FIMMICK"
                                 },
                                 "c": [
-                      "一次顯示分數、評級及優先修正"
+                      "一次顯示就緒檢查及優先修正"
                                 ]
                               }
                             ]
@@ -938,7 +938,7 @@
                                   "data-label": "FIMMICK"
                                 },
                                 "c": [
-                      "今次到訪的分數、評級及優先修正，不會儲存"
+                      "今次到訪的就緒檢查及優先修正，不會儲存"
                                 ]
                               }
                             ]
@@ -1020,7 +1020,7 @@
                           "進行就緒度檢查。"
                         ]
                       },
-                      " 最多 20 項檢查會得出 0–100 分及 A+ 至 F 等級；未能評估的項目會標明。示範畫面採用樣本數字，並非即時掃描結果。"
+                      " 最多 20 項檢查會列出通過與需要留意的項目；未能評估的項目會標明。示範畫面採用樣本數字，並非即時掃描結果。"
                     ]
                   },
                   {
@@ -1033,7 +1033,7 @@
                           "查看結果。"
                         ]
                       },
-                      " 今次到訪可看到分數、評級及優先修正。結果不會儲存到帳戶，也沒有分享連結。"
+                      " 今次到訪可看到就緒檢查及優先修正。結果不會儲存到帳戶，也沒有分享連結。"
                     ]
                   },
                   {
@@ -1108,7 +1108,7 @@
                   {
                     "el": "li",
                     "c": [
-                    "只顯示今次到訪的分數與評級，不會建立帳戶或儲存結果"
+                    "只顯示今次到訪的就緒檢查，不會建立帳戶或儲存結果"
                     ]
                   },
                   {
@@ -1217,7 +1217,7 @@
                     "cls": "still",
                     "attrs": {
                       "src": "/media/product-screens/geo-scan.png",
-                      "alt": "GEO 體檢頁，掃描尚未開始。分數僅作示範，並非掃描結果。",
+                      "alt": "GEO 體檢頁，掃描尚未開始。畫面僅作示範，並非掃描結果。",
                       "width": "1920",
                       "height": "1072",
                       "loading": "lazy"
@@ -1226,7 +1226,7 @@
                   {
                     "el": "figcaption",
                     "c": [
-                      "GEO 體檢頁，掃描按鈕尚未按下。畫面上的分數只供示意，並非結果。"
+                      "GEO 體檢頁，掃描按鈕尚未按下。畫面上的數字只供示意，並非結果。"
                     ]
                   }
                 ]
@@ -1481,7 +1481,7 @@
               {
                 "el": "p",
                 "c": [
-                  "免费扫描公开网站的首页及公开文件，查看分数、评级及应先考虑的修正。扫描不会改动网站，也不会建立账户。"
+                  "免费扫描公开网站的首页及公开文件，查看就绪检查及应先考虑的修正。扫描不会改动网站，也不会建立账户。"
                 ]
               },
               {
@@ -1521,7 +1521,7 @@
               {
                 "el": "p",
                 "c": [
-                  "客户寻找及比较供应商的方式正在转变，愈来愈多决策者直接向 ChatGPT、Perplexity 及 Google AI 查询推荐名单。免费 GEO 扫描读取公开首页及公开文件，例如 robots.txt、llms.txt 和 sitemap.xml，然后显示最多 20 项检查、0 至 100 的分数及 A+ 至 F 的评级。"
+                  "客户寻找及比较供应商的方式正在转变，愈来愈多决策者直接向 ChatGPT、Perplexity 及 Google AI 查询推荐名单。免费 GEO 扫描读取公开首页及公开文件，例如 robots.txt、llms.txt 和 sitemap.xml，然后显示最多 20 项就绪检查及应先考虑的修正。"
                 ]
               },
               {
@@ -1650,7 +1650,7 @@
                       "执行最多 20 项检查。"
                         ]
                       },
-                      " 必需检查可以评估时，会得出 0 至 100 的分数及 A+ 至 F 的评级。文件或可选供应商不可用时，该检查会标为未能评估。样本画面中的数字仅供示意，并非即时结果。"
+                      " 必需检查可以评估时，会列出通过与需要留意的项目。文件或可选供应商不可用时，该检查会标为未能评估。样本画面中的数字仅供示意，并非即时结果。"
                     ]
                   },
                   {
@@ -1663,7 +1663,7 @@
                       "在本页阅读结果。"
                         ]
                       },
-                      " 这次访问可以看到分数、评级及优先修正。结果不会保存到账户，也没有分享链接。"
+                      " 这次访问可以看到就绪检查及优先修正。结果不会保存到账户，也没有分享链接。"
                     ]
                   },
                   {
@@ -1720,7 +1720,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "免费扫描公开首页及公开文件，并提供分数、评级及优先修正"
+                      "免费扫描公开首页及公开文件，并提供就绪检查及优先修正"
                     ]
                   },
                   {
@@ -1738,7 +1738,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "只显示这次访问的分数与评级，不会建立账户或保存结果"
+                      "只显示这次访问的就绪检查，不会建立账户或保存结果"
                     ]
                   },
                   {
@@ -1875,7 +1875,7 @@
                     "cls": "still",
                     "attrs": {
                       "src": "/media/product-screens/geo-scan.png",
-                      "alt": "GEO 体检页，扫描按钮尚未按下。画面上的分数只供示意，并非结果。",
+                      "alt": "GEO 体检页，扫描按钮尚未按下。画面上的数字只供示意，并非结果。",
                       "width": "1920",
                       "height": "1072",
                       "loading": "lazy"
@@ -1884,7 +1884,7 @@
                   {
                     "el": "figcaption",
                     "c": [
-                      "GEO 体检页，扫描按钮尚未按下。画面上的分数只供示意，并非结果。"
+                      "GEO 体检页，扫描按钮尚未按下。画面上的数字只供示意，并非结果。"
                     ]
                   }
                 ]
@@ -6808,7 +6808,7 @@
               {
                 "el": "p",
                 "c": [
-                  "Plan campaigns in an AI chat workspace that draws on your brand information and bidding strategy. Review suggested changes to bids and budgets before deciding what to approve. Your team approves each Google Ads change and can check the full change history. Meta Ads is analysis only."
+                  "Plan campaigns in an AI chat workspace that draws on your brand information and bidding strategy. Review suggested changes to bids and budgets before deciding what to approve. Your team approves each Google Ads change and can check the full change history. Meta Ads stays analysis only."
                 ]
               }
             ]
@@ -7006,7 +7006,7 @@
                   {
                     "el": "li",
                     "c": [
-                      "Use your own AI, saved brand information and strategy in a ready-to-use chat workspace to shape placement and bidding proposals."
+                      "Use your own AI, saved brand information and strategy in a ready chat workspace to shape placement and bidding proposals."
                     ]
                   }
                 ]

@@ -48,6 +48,9 @@ export function V52MediaBody({ id, locale }: { id: string; locale: Locale }) {
     );
   }
   const hub = hubDetail(id, from);
+  // The v5.3 products hub is a client catalogue. Keep it off this module: the homepage imports
+  // V52MediaBody, and Next collects a route's client code from its imports, not from what it renders.
+  if (hub && id === "products") throw new Error("products hub: pass ProductsHubBody from its route");
   if (hub) return <div className="v52-products"><ContentTree content={hub} locale={locale} slots={{ ...photoSlots(locale, id), ...productPreviews() }} /></div>;
   throw new Error(`V52MediaBody: no typed content for "${id}" (${locale})`);
 }

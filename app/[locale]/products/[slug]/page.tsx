@@ -2,6 +2,8 @@
 import "@/app/styles/v52-pages.css";
 import "@/app/styles/products.css";
 import "@/app/styles/visual-layer.css";
+import "@/app/styles/v53-product-graphics.css";
+import "@/app/styles/v53-products.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { V52Screen, v52Metadata } from "@/components/v52/V52Screen";

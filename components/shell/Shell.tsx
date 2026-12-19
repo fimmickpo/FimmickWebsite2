@@ -11,11 +11,11 @@ export function languageOptions(current: LegacyLocale, available: LegacyLocale[]
   return available.map((code) => ({ code, label: localeMeta[code].label, short: localeMeta[code].short, lang: localeMeta[code].htmlLang, current: code === current }));
 }
 
-export function Shell({ locale, pathname, children }: { locale: Locale; pathname: string; children: ReactNode }) {
+export function Shell({ locale, pathname, children, mainClassName }: { locale: Locale; pathname: string; children: ReactNode; mainClassName?: string }) {
   return (
     <>
       <LocaleChrome pathname={pathname} locale={locale} />
-      <V52Main pathname={pathname}>{children}</V52Main>
+      <V52Main pathname={pathname} className={mainClassName}>{children}</V52Main>
       <LocaleFooter locale={locale} />
       <ChromeBehavior />
       <RevealObserver />

@@ -6,9 +6,9 @@ import table from "@/lib/v52/cv-heights.json";
  * The product sections that skip rendering below the first screen (content-visibility: auto, v52-pages.css), in page order.
  * Each reserves its own measured content-box height per page, locale and width point: lib/v52/cv-heights.json, written by
  * `node scripts/v52/cv-heights.mjs` against a production build. A 0 marks a point where the section always renders
- * (#p-who from 1024 px), so the CSS never reads a value there.
+ * (#p-flow at every width, #p-sim from 1024 px), so the CSS never reads a value there.
  */
-export const CV_SECTIONS = ["p-who", "p-problem", "p-how", "p-does", "p-value", "p-team", "p-screens", "p-context", "buyer-answers", "final"] as const;
+export const CV_SECTIONS = ["p-flow", "p-sim", "p-overview", "p-who", "p-problem", "p-how", "p-does", "p-value", "p-team", "p-screens", "p-context", "buyer-answers", "final"] as const;
 
 type Heights = Partial<Record<(typeof CV_SECTIONS)[number], number[]>>;
 const pages = table.pages as Record<string, Partial<Record<Locale, Heights>>>;
