@@ -31,7 +31,6 @@
   /* Prototype review dock omitted on the public preview. */
   function tickFps() {}
   if (state.reducedMotion) {
-    document.body.classList.add("reduced-motion");
     var v53root = document.querySelector(".v53-home");
     if (v53root) v53root.classList.add("reduced-motion");
   }
@@ -944,8 +943,8 @@
   /* =========================================================
      7. STAGE 4 — 8 RICH TACTILE BENTO MICRO-DEMOS
      ========================================================= */
-  var filterBtns = document.querySelectorAll(".filter-btn");
-  var bentoCards = document.querySelectorAll(".bento-card");
+  var filterBtns = document.querySelectorAll(".v53-home .filter-btn");
+  var bentoCards = document.querySelectorAll(".v53-home .bento-card");
   filterBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var f = btn.getAttribute("data-filter");

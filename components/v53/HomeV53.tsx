@@ -9,7 +9,7 @@ const MARKUP = {
 
 /**
  * Approved v5.3 Mode A homepage for /en and /zh-hant. Prototype review chrome is omitted.
- * Consultation CTAs stay on in-page #finale until a booking URL is confirmed.
+ * The site Shell supplies navigation and the legal footer. Consultation CTAs go to /{locale}/contact#book.
  */
 export function HomeV53({ locale }: { locale: "en" | "zh-hant" }) {
   return (

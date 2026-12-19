@@ -33,8 +33,14 @@ export default async function HomePage({ params }: Props) {
   // 1,924 ms). Track 1 (T1.1b): zh-Hans pages now inline Noto Sans SC, and its core subsets load as sections
   // draw; do not preload them (the same phase 5 measurement applies).
   if (locale === "zh-hant") for (const href of notoCore) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
-  // zh-hans keeps the current v5.2 homepage. /en and /zh-hant land the approved v5.3 preview.
-  if (locale === "en" || locale === "zh-hant") return <HomeV53 locale={locale} />;
+  // zh-hans keeps the current v5.2 homepage. /en and /zh-hant land the approved v5.3 preview inside the site Shell.
+  if (locale === "en" || locale === "zh-hant") {
+    return (
+      <Shell locale={locale} pathname={localePath(locale)} mainClassName="v53-shell-main">
+        <HomeV53 locale={locale} />
+      </Shell>
+    );
+  }
   return (
     <Shell locale={locale} pathname={localePath(locale)}>
       <V52Screen locale={locale} id="home" body={<V52MediaBody id="home" locale={locale} />} />

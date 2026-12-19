@@ -18,34 +18,60 @@ DRAFT_BYTES = 42482
 
 COPY = {
     "zh-hant": {
-        "heading_before": "八大實時互動微演示，配搭四項旗艦影片產品",
-        "heading_after": "十二項產品收斂圖示，配搭四項旗艦影片位",
-        "filter_before": "全部 8 項動態模組",
-        "filter_after": "全部 12 項產品圖示",
+        "heading_before": "十二項產品收斂圖示，配搭四項旗艦影片位",
+        "heading_after": "十二項官方 AI 產品，涵蓋四項旗艦核心方案",
+        "filter_before": "全部 12 項產品圖示",
+        "filter_after": "全部 12 項產品",
+        "lead_before": "將滑鼠移至任一卡片，即時體驗各項產品如何協助團隊準備工作、更快起步。",
+        "lead_after": "點擊任一卡片，即可查看產品詳情，了解各項產品如何協助團隊準備工作、更快起步。",
         "flagship": "旗艦",
         "video": "預留影片位",
         "steps_label": "01 · PREPARE、02 · GATE、03 · DECIDE",
     },
     "en": {
-        "heading_before": "Eight live interactive demos, plus four flagship video products",
-        "heading_after": "Twelve condensed product graphics, plus four flagship video slots",
-        "filter_before": "All 8 live modules",
-        "filter_after": "All 12 product graphics",
+        "heading_before": "Twelve condensed product graphics, plus four flagship video slots",
+        "heading_after": "Twelve official AI products, including four flagship solutions",
+        "filter_before": "All 12 product graphics",
+        "filter_after": "All 12 products",
+        "lead_before": "Hover over any card to see how each product helps your team prepare work and get started faster.",
+        "lead_after": "Click any card to view product details and see how each product helps your team prepare work and get started faster.",
         "flagship": "Flagship",
         "video": "Video slot ready",
         "steps_label": "01 · PREPARE, 02 · GATE, 03 · DECIDE",
     },
 }
 
+# Homepage filters are growth / brand / ops. Flagships follow the same groups as the
+# existing cards in those chrome families: Get found → growth, Create content → brand,
+# Sales and operations → ops.
 CAT = {
+    "geo": "growth",
     "web": "growth",
+    "studio": "brand",
+    "calendar": "brand",
     "ads": "growth",
     "listening": "brand",
+    "crm": "ops",
     "ops": "ops",
     "platform": "ops",
     "gtm": "growth",
     "sme": "ops",
     "creator": "brand",
+}
+
+SLUG = {
+    "geo": "geo",
+    "web": "ai-website",
+    "studio": "content-studio",
+    "calendar": "content-calendar",
+    "ads": "ad-copilot",
+    "listening": "social-listening",
+    "crm": "crm-ops",
+    "ops": "ai-ops",
+    "platform": "aip",
+    "gtm": "ai-gtm-os",
+    "sme": "ai-sme-solution",
+    "creator": "ai-creator-studio",
 }
 
 PRODUCTS = {
@@ -315,8 +341,9 @@ def gfx(locale: str, product_id: str) -> str:
 
 def card_html(locale: str, index: int, product: dict) -> str:
     copy = COPY[locale]
-    cat_attr = f' data-cat="{CAT[product["id"]]}"' if product["id"] in CAT else ""
+    cat_attr = f' data-cat="{CAT[product["id"]]}"'
     flag_attr = ' data-flagship="1"' if product.get("flag") else ""
+    href = f'/{locale}/products/{SLUG[product["id"]]}'
     badge = (
         f'<span class="vbadge">{PLAY}<span>{copy["video"]}</span></span>'
         if product.get("flag")
@@ -326,11 +353,12 @@ def card_html(locale: str, index: int, product: dict) -> str:
     n = f"{index:02d}"
     return (
         f'<article class="bento-card" data-product="{product["id"]}"{cat_attr}{flag_attr}>'
+        f'<a class="bento-link" href="{href}">'
         f'<div class="pg"><div class="vp"><div class="vp-top"><span class="idx">{n} / 12</span>{badge}</div>'
         f'<div class="gfx">{gfx(locale, product["id"])}</div>{STEPS}</div></div>'
         f'<div class="mini-body"><div class="mini-cat">{product["cat"]}</div>'
         f'<h3 class="mini-title">{product["name"]}</h3>{sub}'
-        f'<p class="mini-desc">{product["desc"]}</p></div></article>'
+        f'<p class="mini-desc">{product["desc"]}</p></div></a></article>'
     )
 
 
@@ -340,6 +368,9 @@ def products_section(locale: str, html: str) -> str:
         raise SystemExit(f"{locale} product heading missing")
     html = html.replace(copy["heading_before"], copy["heading_after"])
     html = html.replace(copy["filter_before"], copy["filter_after"])
+    html = html.replace(copy["lead_before"], copy["lead_after"])
+    if copy["heading_after"] not in html or copy["filter_after"] not in html or copy["lead_after"] not in html:
+        raise SystemExit(f"{locale} product copy was not updated")
     cards = "\n        ".join(card_html(locale, i, product) for i, product in enumerate(PRODUCTS[locale], start=1))
     replacement = (
         '      <div class="bento-grid">\n        '
@@ -442,6 +473,8 @@ def graphic_css(draft: str) -> str:
     css_text += """
 .v53-home #products .bento-grid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .v53-home #products .bento-card{ min-width: 0; }
+.v53-home #products .bento-link{ display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+.v53-home #products .bento-link:focus-visible{ outline: 2px solid #C4007A; outline-offset: 3px; }
 .v53-home #products .bento-card.span-2{ grid-column: span 1; }
 .v53-home .pg{ min-width: 0; }
 .v53-home .pg svg{ display: block; max-width: 100%; }

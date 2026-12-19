@@ -25,9 +25,6 @@ export const CHECKED_PAGES = [
 ];
 
 const LOCALES = ["en", "zh-hant", "zh-hans"];
-/** v5.3 preview homes keep the approved prototype chrome, which has no v5.2 language nav. */
-const V53_PREVIEW_HOMES = new Set(["/en", "/zh-hant"]);
-const isV53PreviewHome = (pathname, html) => V53_PREVIEW_HOMES.has(pathname) && html.includes('class="v53-home"');
 
 /**
  * Knowledge Hub articles with no genuinely English record. Their /en URL answers 308 back to zh-hant, so the
@@ -460,7 +457,6 @@ export function assertUnstampedLocaleNav(cwd) {
       continue;
     }
     const html = fs.readFileSync(record.files[0], "utf8");
-    if (isV53PreviewHome(route, html)) continue;
     const expected = expectedHrefs(route);
     for (const className of ["lang", "mm-lang"]) {
       const block = navBlock(html, className);
@@ -477,7 +473,6 @@ export function stampLocaleHrefs(cwd) {
   for (const record of resolved.records) {
     if (record.role !== "locale") continue;
     const html = fs.readFileSync(record.files[0], "utf8");
-    if (isV53PreviewHome(record.pathname, html)) continue;
     for (const className of ["lang", "mm-lang"]) {
       if (!navBlock(html, className)) throw new ArtifactError(`missing nav for ${record.pathname} ${className}`);
     }
