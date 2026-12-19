@@ -13,7 +13,6 @@ import { ProductHeroStage } from "@/components/v53/ProductHeroStage";
 import { ApprovalFlow } from "@/components/v53/ApprovalFlow";
 import { ProductSimulator } from "@/components/v53/ProductSimulator";
 import { CalendarScreens } from "@/components/v53/CalendarScreens";
-import { productHowSteps } from "@/lib/v53/how-steps";
 import { PRODUCTS } from "@/lib/v53/product-catalog";
 import type { TreeElementNode, TreeNode } from "@/lib/v52/pages/tree";
 
@@ -63,7 +62,7 @@ export function ProductDetail({ slug, content, locale }: { slug: string; content
         "product-video-studio": <ProductVideo id="content-studio" locale={locale} />,
         "product-context": <ProductContextSection slug={slug} name={pageName(v52MetaDoc(locale, `products/${slug}`).title)} locale={locale} />,
         "product-hero-visual": <div className="vl-hero-visual"><ProductHeroStage slug={slug} locale={locale} /></div>,
-        "v53-flow": <ApprovalFlow locale={locale} steps={productHowSteps(slug, locale)} />,
+        "v53-flow": <ApprovalFlow locale={locale} />,
         "v53-sim": <ProductSimulator slug={slug} locale={locale} />,
         "v53-calendar-screens": <CalendarScreens locale={locale} />,
       }}
