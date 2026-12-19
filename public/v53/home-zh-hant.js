@@ -192,7 +192,6 @@
         var on = p.getAttribute("data-scene") === currentScene;
         p.classList.toggle("is-active", on);
         p.setAttribute("aria-selected", on ? "true" : "false");
-        p.setAttribute("aria-pressed", on ? "true" : "false");
         if (on) {
           var scroller = p.parentElement;
           if (scroller && scroller.scrollWidth > scroller.clientWidth) {
@@ -1394,7 +1393,7 @@
       scenarioTabs.forEach(function (b) {
         var on = b === btn;
         b.classList.toggle("active", on);
-        b.setAttribute("aria-selected", String(on));
+        b.setAttribute("aria-pressed", String(on));
       });
       if (state.reducedMotion || !scenarioGrid) { applyScenario(key); return; }
       scenarioCards.forEach(function (c) { if (!c.hidden) c.classList.add("is-leaving"); });

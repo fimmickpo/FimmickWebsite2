@@ -14,12 +14,7 @@ const MARKUP = {
 export function HomeV53({ locale }: { locale: "en" | "zh-hant" }) {
   return (
     <>
-      {/* Locale CSS stays in public/ so /zh-hans does not load the v5.3 homepage sheet. */}
-      {locale === "en" ? (
-        // eslint-disable-next-line @next/next/no-css-tags
-        <link rel="stylesheet" href="/fonts/noto-sans-tc.css" />
-      ) : null}
-      {/* eslint-disable-next-line @next/next/no-css-tags */}
+      {/* Locale CSS stays in public/ so /zh-hans does not load the v5.3 homepage sheet. English stays on Roboto. */}
       <link rel="stylesheet" href={`/v53/home-${locale}.css`} />
       <div className="v53-home" data-locale={locale} dangerouslySetInnerHTML={{ __html: MARKUP[locale] }} />
       <HomeV53Boot locale={locale} />

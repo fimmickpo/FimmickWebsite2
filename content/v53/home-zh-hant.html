@@ -59,12 +59,12 @@
             <button type="button" class="hfs-nav-btn" data-hero-next aria-label="下一個場景">›</button>
           </div>
           <div class="hfs-pills-scroll" role="tablist" aria-label="業務場景切換">
-            <button type="button" class="hfs-pill is-active" data-scene="geo" role="tab" aria-selected="true" aria-pressed="true">GEO</button>
-            <button type="button" class="hfs-pill" data-scene="listening" role="tab" aria-selected="false" aria-pressed="false">Social Listening</button>
-            <button type="button" class="hfs-pill" data-scene="studio" role="tab" aria-selected="false" aria-pressed="false">Content Studio</button>
-            <button type="button" class="hfs-pill" data-scene="crm" role="tab" aria-selected="false" aria-pressed="false">AI CRM</button>
-            <button type="button" class="hfs-pill" data-scene="adcopilot" role="tab" aria-selected="false" aria-pressed="false">Ad Copilot</button>
-            <button type="button" class="hfs-pill" data-scene="platform" role="tab" aria-selected="false" aria-pressed="false">AI Platform</button>
+            <button type="button" class="hfs-pill is-active" data-scene="geo" role="tab" aria-selected="true">GEO</button>
+            <button type="button" class="hfs-pill" data-scene="listening" role="tab" aria-selected="false">Social Listening</button>
+            <button type="button" class="hfs-pill" data-scene="studio" role="tab" aria-selected="false">Content Studio</button>
+            <button type="button" class="hfs-pill" data-scene="crm" role="tab" aria-selected="false">AI CRM</button>
+            <button type="button" class="hfs-pill" data-scene="adcopilot" role="tab" aria-selected="false">Ad Copilot</button>
+            <button type="button" class="hfs-pill" data-scene="platform" role="tab" aria-selected="false">AI Platform</button>
           </div>
           <div class="hfs-progress-track" aria-hidden="true">
             <span class="hfs-progress-bar" data-hero-progress></span>
@@ -76,7 +76,7 @@
             <span class="hfs-step"><i class="hfs-step-mark"></i>01 · PREPARE</span>
             <span class="hfs-tag hfs-tag-neutral" data-bind="c1tag">內部草稿</span>
           </header>
-          <h3 class="hfs-card-title" data-bind="c1title">GEO / AI SEO 事實結構建議</h3>
+          <h2 class="hfs-card-title" data-bind="c1title">GEO / AI SEO 事實結構建議</h2>
 
           <div class="hfs-mv-stage">
             <!-- 01 GEO / AI SEO -->
@@ -228,7 +228,7 @@
             <span class="hfs-step hfs-step-gate"><i class="hfs-step-mark"></i>02 · GATE</span>
             <span class="hfs-tag hfs-tag-status" data-approval-status aria-live="polite">待團隊審閱</span>
           </header>
-          <h3 class="hfs-card-title">團隊審批閘門</h3>
+          <h2 class="hfs-card-title">團隊審批閘門</h2>
           <p class="hfs-card-desc" data-bind="c2desc">GEO / AI SEO 事實結構建議 · 由團隊成員審閱標記與事實核對草稿後決定是否放行。</p>
           <button type="button" class="hfs-approval" data-approval-track role="switch" aria-checked="false" aria-label="審批閘門：團隊審閱或核准放行">
             <span class="hfs-approval-thumb" data-approval-thumb aria-hidden="true">
@@ -244,7 +244,7 @@
             <span class="hfs-step hfs-step-decide"><i class="hfs-step-mark"></i>03 · DECIDE</span>
             <span class="hfs-stamp-state"><i class="hfs-stamp-dot" aria-hidden="true"></i><span data-stamp-state>待核准</span></span>
           </header>
-          <h3 class="hfs-card-title hfs-stamp-title" data-bind="c3title">核准後方更新 · 完整版本紀錄</h3>
+          <h2 class="hfs-card-title hfs-stamp-title" data-bind="c3title">核准後方更新 · 完整版本紀錄</h2>
           <p class="hfs-card-desc" data-bind="c3desc">團隊核准後，方可交付 IT 與市場團隊排期更新</p>
         </article>
       </div>
@@ -604,15 +604,15 @@
         <p class="sec-lead">看看 FIMMICK 如何在酒店款待、時尚零售與快消食品等行業，為團隊準備草稿與建議，讓您更快起步，並由團隊掌握每一步方向。</p>
       </div>
 
-      <div class="scenario-tabs" role="tablist" aria-label="篩選行業情境">
-        <button type="button" class="scenario-tab active" id="sctab-all" data-scenario="all" role="tab" aria-selected="true">全部情境</button>
-        <button type="button" class="scenario-tab" id="sctab-hotel" data-scenario="hotel" role="tab" aria-selected="false">01 酒店及款待業務</button>
-        <button type="button" class="scenario-tab" id="sctab-fashion" data-scenario="fashion" role="tab" aria-selected="false">02 多地區時尚零售品牌</button>
-        <button type="button" class="scenario-tab" id="sctab-fmcg" data-scenario="fmcg" role="tab" aria-selected="false">03 快消食品品牌</button>
+      <div class="scenario-tabs" role="group" aria-label="篩選行業情境">
+        <button type="button" class="scenario-tab active" id="sctab-all" data-scenario="all" aria-pressed="true">全部情境</button>
+        <button type="button" class="scenario-tab" id="sctab-hotel" data-scenario="hotel" aria-pressed="false">01 酒店及款待業務</button>
+        <button type="button" class="scenario-tab" id="sctab-fashion" data-scenario="fashion" aria-pressed="false">02 多地區時尚零售品牌</button>
+        <button type="button" class="scenario-tab" id="sctab-fmcg" data-scenario="fmcg" aria-pressed="false">03 快消食品品牌</button>
       </div>
 
       <div class="scenario-grid" id="scenario-grid">
-        <article class="scenario-card" data-scenario="hotel" role="tabpanel">
+        <article class="scenario-card" data-scenario="hotel">
           <div class="sc-head">
             <div class="sc-meta"><span class="sc-num">情境 01</span></div>
             <h3 class="sc-title">01｜酒店及款待業務</h3>
@@ -625,7 +625,7 @@
           <a class="sc-cta" href="/zh-hant/contact#book">討論類似落地配置 → 預約 20 分鐘諮詢</a>
         </article>
 
-        <article class="scenario-card" data-scenario="fashion" role="tabpanel">
+        <article class="scenario-card" data-scenario="fashion">
           <div class="sc-head">
             <div class="sc-meta"><span class="sc-num">情境 02</span></div>
             <h3 class="sc-title">02｜多地區時尚零售品牌</h3>
@@ -638,7 +638,7 @@
           <a class="sc-cta" href="/zh-hant/contact#book">討論類似落地配置 → 預約 20 分鐘諮詢</a>
         </article>
 
-        <article class="scenario-card" data-scenario="fmcg" role="tabpanel">
+        <article class="scenario-card" data-scenario="fmcg">
           <div class="sc-head">
             <div class="sc-meta"><span class="sc-num">情境 03</span></div>
             <h3 class="sc-title">03｜快消食品品牌</h3>
