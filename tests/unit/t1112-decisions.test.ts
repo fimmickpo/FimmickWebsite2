@@ -38,7 +38,7 @@ describe("12 Nov copy decisions", () => {
       if (!to.includes(from)) expect(text, target).not.toContain(from);
     }
     // Sales-pass corpus (4 Dec 2026) names the scan in the same honesty line: "The GEO readiness scan measures readiness; …".
-    expect(publishedMain("en", "products/geo")).toContain("A free point-in-time scan of a public homepage and public files. It shows a score, a grade and the fixes to consider first. It does not create an account or measure citations.");
+    expect(publishedMain("en", "products/geo")).toContain("A free point-in-time scan of a public homepage and public files. It shows the readiness checks and the fixes to consider first. It does not create an account or measure citations.");
     expect(publishedMain("en", "products/geo")).not.toContain("does not track AI mentions or guarantee citations");
     expect(publishedMain("en", "products/geo")).not.toContain("top 3");
     expect(publishedMain("en", "solutions/management")).toContain("Before moving work to AI, decide where to start and which steps a person must review.");

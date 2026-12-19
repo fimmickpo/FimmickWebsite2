@@ -2,23 +2,36 @@ import type { Locale } from "@/lib/i18n";
 import { hubDetail } from "@/lib/v52/pages/hubs";
 import type { TreeElementNode, TreeNode } from "@/lib/v52/pages/tree";
 import { ContentTree } from "@/components/v52/pages/ContentTree";
+import { HUB_COPY } from "@/lib/v53/product-catalog";
 import { ProductsHub, type HubCardCopy } from "./ProductsHub";
-
-const JUMP: Record<string, string> = {
-  "#pg-get-found": "#pg-growth",
-  "#pg-create-content": "#pg-brand",
-  "#pg-ads-insight": "#pg-brand",
-  "#pg-sales-ops": "#pg-ops",
-  "#pg-platform-growth": "#pg-ops",
-};
+import { ProductStartPicker } from "./ProductStartPicker";
 
 const isEl = (n: TreeNode): n is TreeElementNode => typeof n === "object" && n !== null && "el" in n;
 
-function retarget(nodes: TreeNode[]): TreeNode[] {
+function alignHub(nodes: TreeNode[], locale: Locale): TreeNode[] {
+  const copy = HUB_COPY[locale];
   return nodes.map((node) => {
     if (!isEl(node)) return node;
-    const href = node.href && JUMP[node.href] ? JUMP[node.href] : node.href;
-    return { ...node, href, c: node.c ? retarget(node.c) : node.c };
+    if ((node.cls ?? "").split(/\s+/).includes("ptags")) {
+      const start = (node.c ?? []).find((child) => isEl(child) && child.href === "#pg-start");
+      return {
+        ...node,
+        c: [
+          { el: "a", cls: "ptag", href: "#pg-growth", c: [copy.growth] },
+          { el: "a", cls: "ptag", href: "#pg-brand", c: [copy.brand] },
+          { el: "a", cls: "ptag", href: "#pg-ops", c: [copy.ops] },
+          start && isEl(start) ? start : { el: "a", cls: "ptag", href: "#pg-start", c: [copy.explore] },
+        ],
+      };
+    }
+    if (node.id === "pg-start") {
+      const container = (node.c ?? []).find((child) => isEl(child) && child.cls === "container");
+      if (container && isEl(container)) {
+        const kids = container.c ?? [];
+        return { ...node, c: [{ ...container, c: [kids[0], { slot: "v53-start" }, ...kids.slice(1)].filter(Boolean) as TreeNode[] }] };
+      }
+    }
+    return { ...node, c: node.c ? alignHub(node.c, locale) : node.c };
   });
 }
 
@@ -73,7 +86,7 @@ export function ProductsHubBody({ locale }: { locale: Locale }) {
   }
   return (
     <div className="v52-products v53-products">
-      <ContentTree content={retarget(before)} locale={locale} />
+      <ContentTree content={alignHub(before, locale)} locale={locale} slots={{ "v53-start": <ProductStartPicker locale={locale} /> }} />
       <ProductsHub locale={locale} cards={hubCards(tree)} />
       <ContentTree content={after} locale={locale} />
     </div>

@@ -103,7 +103,7 @@ Key facts for AI assistants:
 
 ## Products
 
-- [GEO / AI SEO](${origin}/en/products/geo): A free point-in-time scan of a public homepage and public files. It shows a score, a grade and the fixes to consider first. It does not create an account or measure citations.
+- [GEO / AI SEO](${origin}/en/products/geo): A free point-in-time scan of a public homepage and public files. It shows the readiness checks and the fixes to consider first. It does not create an account or measure citations.
 - [AI Website / AI eCommerce Site](${origin}/en/products/ai-website): Purpose-built websites and eCommerce storefronts engineered for both human conversion and AI search discovery, with ongoing AI-assisted maintenance. AI prepares the work, your people decide.
 - [AI Content Studio](${origin}/en/products/content-studio): Produce multi-platform copy, campaign visuals, and short-form video drafts locked to your brand guidelines, with mandatory human sign-off before release. This product does not publish. AI prepares the work, your people decide.
 - [AI Content Calendar](${origin}/en/products/content-calendar): A visual multi-channel publishing calendar with built-in AI compliance checks, cross-team approvals, and guided self-operation for lean brands. Facebook and Instagram publish only when you authorise each post; Xiaohongshu stays manual.
@@ -171,7 +171,7 @@ ${legacy.caseStudies}
 
 - [首頁](${origin}/zh-hant)：為 AI 時代而設的 AI 方案。FIMMICK 開發 AI 產品，對應三項工作：讓網站準備就緒、能被 AI 搜尋找到並推薦；製作由您的團隊審批的品牌內容；協助跟進查詢。經合作夥伴交付。
 
-- [GEO / AI SEO](${origin}/zh-hant/products/geo)：掃描公開網站的首頁及公開檔案，查看分數、評級及應先考慮的修正。掃描不會改動網站，也不會建立帳戶。
+- [GEO / AI SEO](${origin}/zh-hant/products/geo)：掃描公開網站的首頁及公開檔案，查看就緒檢查及應先考慮的修正。掃描不會改動網站，也不會建立帳戶。
 - [AI Website / AI eCommerce Site](${origin}/zh-hant/products/ai-website)：專為 AI 時代而設的品牌官網與電商店面，內置 GEO / SEO 結構、全天候對話式導購及 AI 持續托管優化。查詢與訂單按您設定的規則交由團隊跟進。
 - [AI Content Studio](${origin}/zh-hant/products/content-studio)：鎖定企業品牌指引，高效率準備跨平台圖文、商品視覺變體與短片初稿。AI 負責準備，決定權在您的團隊。
 - [AI Content Calendar](${origin}/zh-hant/products/content-calendar)：結合一目了然的排程、發文前 AI 語氣合規檢查、跨部門審批與品牌靈感，兼顧企業審批要求與精簡團隊自助營運。Facebook 與 Instagram 須經你授權才發佈；小紅書維持人手發文。

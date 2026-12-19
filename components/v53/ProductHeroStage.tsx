@@ -12,17 +12,26 @@ const SCENE_LABEL: Record<Locale, string> = {
 export function ProductHeroStage({ slug, locale }: { slug: string; locale: Locale }) {
   const product = productBySlug(slug);
   if (!product) return null;
+  const rail = (
+    <ol className="v53-hero-rail" aria-hidden="true">
+      <li>01 · PREPARE</li>
+      <li>02 · GATE</li>
+      <li>03 · DECIDE</li>
+    </ol>
+  );
   if (product.scene) {
     const html = productMarkup(locale).scenes[product.scene];
     return (
       <div className="v53-hero-scene" data-scene={product.scene} role="img" aria-label={SCENE_LABEL[locale]}>
         <div className="hfs-mv is-active" dangerouslySetInnerHTML={{ __html: html }} />
+        {rail}
       </div>
     );
   }
   return (
     <div className="v53-hero-scene v53-hero-graphic" role="img" aria-label={SCENE_LABEL[locale]}>
       <ProductGraphic slug={slug} locale={locale} stage />
+      {rail}
     </div>
   );
 }

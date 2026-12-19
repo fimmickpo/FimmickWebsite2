@@ -51,7 +51,7 @@ describe("t839s3994 public fields", () => {
     expect(crm).toContain("AI Review 建議下一步。");
     expect(crm).toContain("由人員發送。");
     expect(publishedMain("en", "products/crm-ops")).not.toContain("What is live today");
-    expect(publishedMain("en", "products/geo")).toContain("A free point-in-time scan of a public homepage and public files. It shows a score, a grade and the fixes to consider first. It does not create an account or measure citations.");
+    expect(publishedMain("en", "products/geo")).toContain("A free point-in-time scan of a public homepage and public files. It shows the readiness checks and the fixes to consider first. It does not create an account or measure citations.");
     expect(publishedMain("en", "products/geo")).not.toContain("does not track AI mentions or guarantee citations");
     expect(publishedMain("zh-hans", "scan")).toContain("免费 GEO 就绪度扫描");
     // Approved rewrite (23 Nov 2026): the intro points to the booking form first, email second. The form's

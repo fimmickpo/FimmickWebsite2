@@ -88,7 +88,7 @@ test("the products hub shows the twelve v5.3 cards and category filters", async 
     await page.getByRole("button", { name: all }).click();
     await expect(page.locator(".v53-hub .pcard")).toHaveCount(12);
     const jumps = page.locator("main .ptags a.ptag");
-    await expect(jumps).toHaveCount(6);
+    await expect(jumps).toHaveCount(4);
     for (const a of await jumps.all()) await expect(page.locator((await a.getAttribute("href"))!)).toHaveCount(1);
     const card = page.locator(".v53-hub .pcard").first();
     await card.scrollIntoViewIfNeeded();

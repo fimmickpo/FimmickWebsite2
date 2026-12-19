@@ -234,7 +234,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "A free point-in-time scan of a public homepage and public files, with a score, grade and prioritised fixes. It does not create an account, track mentions or guarantee citations."
+                              "A free point-in-time scan of a public homepage and public files, with the checks and prioritised fixes. It does not create an account, track mentions or guarantee citations."
                             ]
                           }
                         ]
@@ -1190,7 +1190,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "免費掃描公開網站首頁及公開檔案，查看分數、評級及優先修正。掃描不會建立帳戶，不追蹤 AI 提及，亦不保證被引用。"
+                              "免費掃描公開網站首頁及公開檔案，查看就緒檢查及優先修正。掃描不會建立帳戶，不追蹤 AI 提及，亦不保證被引用。"
                             ]
                           }
                         ]
@@ -2407,7 +2407,7 @@
                             "el": "p",
                             "cls": "svc-desc",
                             "c": [
-                              "免费扫描公开网站首页及公开文件，查看分数、评级及优先修正。扫描不会建立账户，不追踪 AI 提及，也不保证被引用。"
+                              "免费扫描公开网站首页及公开文件，查看就绪检查及优先修正。扫描不会建立账户，不追踪 AI 提及，也不保证被引用。"
                             ]
                           }
                         ]

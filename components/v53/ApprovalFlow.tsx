@@ -31,8 +31,10 @@ export function ApprovalFlow({ locale, steps }: { locale: Locale; steps: string[
   const copy = COPY[locale];
   const phases = [copy.prepare, copy.gate, copy.decide];
   const [phase, setPhase] = useState(0);
-  const pick = phase === 0 ? 0 : phase === 1 ? Math.min(1, Math.max(steps.length - 1, 0)) : Math.max(steps.length - 1, 0);
-  const detail = steps[pick] ?? copy.note;
+  const detailFor = (index: number) => {
+    const pick = index === 0 ? 0 : index === 1 ? Math.min(1, Math.max(steps.length - 1, 0)) : Math.max(steps.length - 1, 0);
+    return steps[pick] ?? copy.note;
+  };
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -60,7 +62,13 @@ export function ApprovalFlow({ locale, steps }: { locale: Locale; steps: string[
             </li>
           ))}
         </ol>
-        <p className="v53-flow-detail" aria-live="polite">{detail}</p>
+        <div className="v53-flow-detail">
+          {phases.map((label, i) => (
+            <p key={label} className={i === phase ? undefined : "is-idle"} aria-hidden={i !== phase} aria-live={i === phase ? "polite" : undefined}>
+              {detailFor(i)}
+            </p>
+          ))}
+        </div>
       </div>
     </section>
   );

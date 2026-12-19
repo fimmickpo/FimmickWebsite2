@@ -3,7 +3,6 @@ import { cvHeightStyle } from "@/lib/v52/cv-heights";
 import { productDetail } from "@/lib/v52/pages/products";
 import { ProductDetail } from "@/components/v52/pages/ProductDetail";
 import { v52ContentLocale } from "@/components/v52/V52PageBody";
-
 export function V52ProductBody({ id, locale }: { id: string; locale: Locale }) {
   const from = v52ContentLocale(id, locale);
   const product = productDetail(id, from);

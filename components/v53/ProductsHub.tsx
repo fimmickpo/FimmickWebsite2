@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { HUB_COPY, PRODUCTS, productMarkup, type ProductCat } from "@/lib/v53/product-catalog";
 
@@ -13,10 +13,23 @@ export function ProductsHub({ locale, cards }: { locale: Locale; cards: HubCardC
   const graphics = productMarkup(locale).cards;
   const bySlug = Object.fromEntries(cards.map((card) => [card.slug, card]));
   const [filter, setFilter] = useState<Filter>("all");
+  const [focus, setFocus] = useState<ProductCat | null>(null);
   const visible = useMemo(
     () => PRODUCTS.filter((p) => filter === "all" || p.cat === filter),
     [filter],
   );
+
+  useEffect(() => {
+    const onFocus = (event: Event) => {
+      const cat = (event as CustomEvent<ProductCat>).detail;
+      if (cat === "growth" || cat === "brand" || cat === "ops") {
+        setFocus(cat);
+        setFilter(cat);
+      }
+    };
+    window.addEventListener("v53-hub-focus", onFocus);
+    return () => window.removeEventListener("v53-hub-focus", onFocus);
+  }, []);
   const filters: { id: Filter; label: string }[] = [
     { id: "all", label: copy.all },
     { id: "growth", label: copy.growth },
@@ -35,23 +48,36 @@ export function ProductsHub({ locale, cards }: { locale: Locale; cards: HubCardC
               type="button"
               className="v53-filter"
               aria-pressed={filter === item.id}
-              onClick={() => setFilter(item.id)}
+              onClick={() => { setFilter(item.id); setFocus(item.id === "all" ? null : item.id); }}
             >
               {item.label}
             </button>
           ))}
         </div>
-        <div className="v53-hub-grid">
-          {visible.map((product) => {
+        {filter !== "all" ? <p className="v53-cat-sub">{copy[`${filter}Sub`]}</p> : null}
+        <div className="v53-hub-grid" key={filter}>
+          {visible.map((product, i) => {
             const graphic = graphics[product.graphic];
             const card = bySlug[product.slug];
             const n = String(PRODUCTS.indexOf(product) + 1).padStart(2, "0");
+            const recommended = focus === product.cat;
             return (
-              <article key={product.slug} className="pcard" data-product={product.graphic} data-cat={product.cat}>
+              <article
+                key={product.slug}
+                className="pcard"
+                data-product={product.graphic}
+                data-cat={product.cat}
+                data-flagship={product.flagship ? "true" : undefined}
+                data-recommended={recommended ? "true" : undefined}
+                style={{ ["--v53-stagger" as string]: `${i * 30}ms` }}
+              >
                 <a className="v53-pcard-link" href={`/${locale}/products/${product.slug}`}>
                   <div className="pg" aria-hidden="true">
                     <div className="vp">
-                      <div className="vp-top"><span className="idx">{n} / 12</span></div>
+                      <div className="vp-top">
+                        <span className="idx">{n} / 12</span>
+                        {product.flagship ? <span className="v53-flag">{copy.flagship}</span> : null}
+                      </div>
                       <div className="gfx" dangerouslySetInnerHTML={{ __html: graphic.gfx }} />
                     </div>
                   </div>
